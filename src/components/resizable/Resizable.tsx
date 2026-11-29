@@ -43,7 +43,7 @@ function ResizableHandle({
       data-slot="resizable-handle"
       data-thickness={thickness}
       className={cn(
-        "group/handle relative z-10 flex items-center justify-center bg-transparent outline-none focus-visible:ring-1 focus-visible:ring-ring",
+        "group/handle relative z-10 flex items-center justify-center bg-transparent outline-none",
         // Keep a 24px separator box for touch-target sizing while occupying only the 1–2px hairline in layout flow
         // and clipping pointer hits to the centered 8px rail so adjacent panel scrollbars stay reachable.
         "w-6 [clip-path:inset(0_8px)] aria-[orientation=horizontal]:h-6 aria-[orientation=horizontal]:w-full aria-[orientation=horizontal]:[clip-path:inset(8px_0)]",
@@ -54,6 +54,8 @@ function ResizableHandle({
         isStrong
           ? "before:inset-y-0 before:left-1/2 before:w-0.5 before:-translate-x-1/2 aria-[orientation=horizontal]:before:inset-x-0 aria-[orientation=horizontal]:before:inset-y-auto aria-[orientation=horizontal]:before:top-1/2 aria-[orientation=horizontal]:before:left-0 aria-[orientation=horizontal]:before:h-0.5 aria-[orientation=horizontal]:before:w-full aria-[orientation=horizontal]:before:translate-x-0 aria-[orientation=horizontal]:before:-translate-y-1/2"
           : "before:inset-y-0 before:left-1/2 before:w-px before:-translate-x-1/2 aria-[orientation=horizontal]:before:inset-x-0 aria-[orientation=horizontal]:before:inset-y-auto aria-[orientation=horizontal]:before:top-1/2 aria-[orientation=horizontal]:before:left-0 aria-[orientation=horizontal]:before:h-px aria-[orientation=horizontal]:before:w-full aria-[orientation=horizontal]:before:translate-x-0 aria-[orientation=horizontal]:before:-translate-y-1/2",
+        // The clipped rail hides anything drawn around the separator, so keyboard focus thickens and colours its line.
+        "focus-visible:before:bg-ring aria-[orientation=vertical]:focus-visible:before:w-1 aria-[orientation=horizontal]:focus-visible:before:h-1",
         "[&[aria-orientation=horizontal]>div]:rotate-90",
         className,
       )}

@@ -316,8 +316,9 @@ export function SplitView({
         else if (pending === null) openSize.current = size.inPixels;
       }}
       defaultSize={openSize.current}
-      // Its width stays in pixels while the window resizes; the content takes the difference.
-      groupResizeBehavior="preserve-pixel-size"
+      // Its width stays in pixels while the window resizes and the content takes the difference, except that an expanded
+      // sidebar keeps its share, so it stays at its maximum.
+      groupResizeBehavior={sidebarExpanded ? "preserve-relative-size" : "preserve-pixel-size"}
       minSize={minSidebarSize}
       maxSize={maxSidebarSize}
     >

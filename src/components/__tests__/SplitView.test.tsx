@@ -503,3 +503,89 @@ test("a stored width that is not a positive number falls back to the default", a
   );
   await expect.poll(() => Math.round(getBox(page.getByRole("complementary", { name: "Navigation" })).width)).toBe(288);
 });
+
+test("an expanded sidebar stays at its maximum while the window grows, and returns to its own width", async () => {
+  const storageKey = "native-expanded-growth";
+  onTestFinished(() => localStorage.removeItem(`react-resizable-panels:${storageKey}`));
+  await page.viewport(1280, 844);
+  function ExpandableView(): ReactElement {
+    const [isExpanded, setExpanded] = useState(false);
+    return (
+      <SplitView
+        storageKey={storageKey}
+        sidebarLabel="Navigation"
+        contentLabel="Content"
+        resizeLabel="Resize navigation"
+        maxSidebarSize="60%"
+        sidebarExpanded={isExpanded}
+        sidebar={
+          <button type="button" onClick={() => setExpanded(!isExpanded)}>
+            Expand
+          </button>
+        }
+      >
+        Content
+      </SplitView>
+    );
+  }
+  await render(
+    <ThemeProvider forcedTheme="dark">
+      <DensityProvider density="comfortable">
+        <ExpandableView />
+      </DensityProvider>
+    </ThemeProvider>,
+  );
+  const sidebar = page.getByRole("complementary", { name: "Navigation" });
+  const handle = page.getByRole("separator", { name: "Resize navigation" });
+  const width = getBox(sidebar).width;
+  await userEvent.click(page.getByRole("button", { name: "Expand" }));
+  await expect.poll(() => Number(handle.element().getAttribute("aria-valuenow"))).toBeCloseTo(60, 0);
+  await page.viewport(1600, 844);
+  await expect.poll(() => getBox(sidebar).width).toBeGreaterThan(900);
+  expect(Number(handle.element().getAttribute("aria-valuenow"))).toBeCloseTo(60, 0);
+  await userEvent.click(page.getByRole("button", { name: "Expand" }));
+  await expect.poll(() => getBox(sidebar).width).toBeCloseTo(width, 0);
+});
+
+test.each([1280, 390])(
+  "keyboard focus shows on the resize handle inside its clipped rail at %i px",
+  async (viewport) => {
+    const storageKey = `native-handle-focus-${viewport}`;
+    onTestFinished(() => {
+      localStorage.removeItem(`react-resizable-panels:${storageKey}`);
+      localStorage.removeItem(`react-resizable-panels:${storageKey}:strip`);
+    });
+    await page.viewport(viewport, 844);
+    await render(
+      <ThemeProvider forcedTheme="dark">
+        <DensityProvider density="comfortable">
+          <SplitView
+            storageKey={storageKey}
+            narrowLayout="strip"
+            sidebarLabel="Navigation"
+            contentLabel="Content"
+            resizeLabel="Resize navigation"
+            sidebar="Navigation"
+          >
+            Content
+          </SplitView>
+        </DensityProvider>
+      </ThemeProvider>,
+    );
+    const handle = page.getByRole("separator", { name: "Resize navigation" }).element();
+    const line = (): CSSStyleDeclaration => getComputedStyle(handle, "::before");
+    const idle = {
+      color: line().backgroundColor,
+      thickness: Math.min(parseFloat(line().width), parseFloat(line().height)),
+    };
+    await userEvent.tab();
+    await expect.element(page.elementLocator(handle)).toHaveFocus();
+    const ring = document.createElement("div");
+    ring.style.background = "var(--ring)";
+    document.body.append(ring);
+    onTestFinished(() => ring.remove());
+    expect(line().backgroundColor).toBe(getComputedStyle(ring).backgroundColor);
+    expect(line().backgroundColor).not.toBe(idle.color);
+    expect(Math.min(parseFloat(line().width), parseFloat(line().height))).toBeGreaterThan(idle.thickness);
+  },
+);
