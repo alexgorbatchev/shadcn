@@ -2,6 +2,13 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Kbd, KbdGroup } from "../../Kbd";
 import { Button } from "../../Button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuShortcut,
+  DropdownMenuTrigger,
+} from "../../DropdownMenu";
 import { Tooltip, TooltipProvider, TooltipContent, TooltipTrigger } from "../../Tooltip";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../../InputGroup";
 
@@ -47,6 +54,42 @@ export const InButton: Story = {
     await expect(onAccept).toHaveBeenCalledOnce();
   },
 };
+/** Every ordinary menu item has the default variant without a filled button's colours, so a hint keeps its own. */
+export const InMenuItem: Story = {
+  render: () => (
+    <>
+      <Kbd>R</Kbd>
+      <Button>
+        Primary <Kbd>P</Kbd>
+      </Button>
+      <DropdownMenu>
+        <DropdownMenuTrigger render={<Button variant="outline" />}>Track actions</DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem>
+            Edit
+            <DropdownMenuShortcut>
+              <Kbd>E</Kbd>
+            </DropdownMenuShortcut>
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    const reference = getComputedStyle(canvas.getByText("R"));
+    await userEvent.click(canvas.getByRole("button", { name: "Track actions" }));
+    const hint = getComputedStyle(await body.findByText("E"));
+    await expect(hint.color).toBe(reference.color);
+    await expect(hint.backgroundColor).toBe(reference.backgroundColor);
+    await expect(hint.borderTopColor).toBe(reference.borderTopColor);
+    // A hint inside a filled button takes the button's foreground.
+    const filled = canvas.getByText("P");
+    await expect(getComputedStyle(filled).color).toBe(getComputedStyle(filled.parentElement!).color);
+  },
+};
+export const InMenuItemDark: Story = { ...InMenuItem, globals: { theme: "dark" }, play: InMenuItem.play };
 export const InTooltip: Story = {
   render: () => (
     <TooltipProvider>

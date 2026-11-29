@@ -53,6 +53,36 @@ export const Search: Story = {
     await expect(input).toHaveValue("Project alpha");
   },
 };
+/** The group draws the field: its control paints no fill of its own over the group's border, in either theme. */
+export const ControlFill: Story = {
+  render: (args) => (
+    <>
+      <InputGroup {...args} aria-label="Project search">
+        <InputGroupInput aria-label="Search" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton size="icon-xs" aria-label="Copy search">
+            <CopyIcon aria-hidden />
+          </InputGroupButton>
+        </InputGroupAddon>
+      </InputGroup>
+      <InputGroup {...args} aria-label="Project notes">
+        <InputGroupTextarea aria-label="Notes" />
+      </InputGroup>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    for (const name of ["Search", "Notes"]) {
+      const control = canvas.getByRole("textbox", { name });
+      await expect(getComputedStyle(control).backgroundColor).toBe("rgba(0, 0, 0, 0)");
+    }
+    // An icon button inside the field draws no box of its own.
+    await expect(getComputedStyle(canvas.getByRole("button", { name: "Copy search" })).borderTopColor).toBe(
+      "rgba(0, 0, 0, 0)",
+    );
+  },
+};
+export const ControlFillDark: Story = { ...ControlFill, globals: { theme: "dark" }, play: ControlFill.play };
 export const WithAction: Story = {
   render: function Render(args) {
     const [value, setValue] = useState("https://example.com");
