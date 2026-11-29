@@ -104,6 +104,42 @@ test.each(["start", "end"] as const)(
   },
 );
 
+test.each([
+  ["sidebar", "Navigation draft"],
+  ["content", "Content draft"],
+] as const)("focus in the %s stays when the viewport crosses the wide breakpoint", async (_panel, focusedName) => {
+  const storageKey = "native-breakpoint-focus";
+  onTestFinished(() => localStorage.removeItem(`react-resizable-panels:${storageKey}`));
+  await page.viewport(1280, 844);
+  await render(
+    <ThemeProvider forcedTheme="dark">
+      <DensityProvider density="comfortable">
+        <SplitView
+          storageKey={storageKey}
+          sidebarLabel="Navigation"
+          contentLabel="Content"
+          resizeLabel="Resize navigation"
+          sidebar={<StatefulPanel name="Navigation" />}
+        >
+          <StatefulPanel name="Content" />
+        </SplitView>
+      </DensityProvider>
+    </ThemeProvider>,
+  );
+  const handle = page.getByRole("separator", { name: "Resize navigation" });
+  const focused = page.getByRole("textbox", { name: focusedName });
+  focused.element().focus();
+  await expect.element(focused).toHaveFocus();
+
+  await page.viewport(390, 844);
+  await expect.element(handle).not.toBeInTheDocument();
+  await expect.element(focused).toHaveFocus();
+
+  await page.viewport(1280, 844);
+  await expect.element(handle).toBeInTheDocument();
+  await expect.element(focused).toHaveFocus();
+});
+
 test("server-rendered split views hydrate in place and keep panel state across the wide breakpoint", async () => {
   await page.viewport(1280, 844);
   const view = (

@@ -155,9 +155,31 @@ function subscribeToHydration(): () => void {
   return () => {};
 }
 
-/** Moves a panel's slot into the current layout without remounting the panel. */
+/** The element that had focus inside a slot when its old host detached, until the next host attaches the slot. */
+const focusBeforeMove = new WeakMap<HTMLDivElement, HTMLElement>();
+
+/**
+ * Moves a panel's slot into the current layout without remounting the panel. React removes the old layout, and the
+ * slot with it, before the new host attaches, which takes focus from anything inside the slot; the new host returns
+ * focus to it unless something else took focus meanwhile.
+ */
 function SlotHost({ slot }: ISlotHostProps): ReactElement {
-  const attach = useCallback((host: HTMLDivElement | null) => host?.append(slot), [slot]);
+  const attach = useCallback(
+    (host: HTMLDivElement | null) => {
+      if (!host) return;
+      host.append(slot);
+      const focused = focusBeforeMove.get(slot);
+      focusBeforeMove.delete(slot);
+      const active = slot.ownerDocument.activeElement;
+      if (focused?.isConnected && slot.contains(focused) && (active === null || active === slot.ownerDocument.body))
+        focused.focus({ preventScroll: true });
+      return () => {
+        const current = slot.ownerDocument.activeElement;
+        if (current instanceof HTMLElement && slot.contains(current)) focusBeforeMove.set(slot, current);
+      };
+    },
+    [slot],
+  );
   return <div className="contents" ref={attach} />;
 }
 
