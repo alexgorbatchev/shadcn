@@ -24,7 +24,10 @@ export interface ITextDiffProps extends Omit<ComponentProps<"div">, "children"> 
   viewMode?: TextDiffViewMode | undefined;
   /** The narrowest own width, in pixels, that shows the versions side by side in `auto` mode; defaults to 560. */
   splitMinWidth?: number | undefined;
-  /** Unchanged lines kept around each change; longer unchanged runs fold behind a button. Defaults to 3. */
+  /**
+   * Unchanged lines kept around each change; longer unchanged runs fold behind a button. Defaults to 3. `Infinity` keeps
+   * every line, so nothing folds and no button shows.
+   */
   contextLines?: number | undefined;
   showLineNumbers?: boolean | undefined;
 }

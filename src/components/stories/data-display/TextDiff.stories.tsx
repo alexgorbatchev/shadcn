@@ -67,6 +67,21 @@ export const FoldedUnchangedLines: Story = {
   },
 };
 
+/** `contextLines={Infinity}` keeps every unchanged line, so nothing folds and the diff has no button. */
+export const EveryLine: Story = {
+  args: { contextLines: Number.POSITIVE_INFINITY },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const diff = canvas.getByTestId("TextDiff");
+    await expect(canvas.getByText("[server]")).toBeVisible();
+    await expect(canvas.getByText("log_format = text")).toBeVisible();
+    // 12 lines before, one changed and one added: 11 unchanged, 1 removed, 2 added.
+    await expect(diff.querySelectorAll("[data-slot=diff-viewer-line]")).toHaveLength(14);
+    await expect(diff.querySelector("[data-slot=text-diff-fold]")).toBeNull();
+    await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
+  },
+};
+
 /** From 560 px of its own width the versions sit side by side, each under its label. */
 export const SideBySide: Story = {
   render: (args) => (

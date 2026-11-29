@@ -31,3 +31,9 @@ test("shows every line when nothing changed, and nothing for empty text", () => 
 test("folds the unchanged middle between two distant changes", () => {
   expect(describeSegments("-......+", 2)).toEqual(["lines:0,1,2", "unchanged:3,4", "lines:5,6,7"]);
 });
+
+test("shows every line, with no fold, when the context is unlimited", () => {
+  expect(describeSegments("......-........+......", Number.POSITIVE_INFINITY)).toEqual([
+    "lines:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21",
+  ]);
+});
