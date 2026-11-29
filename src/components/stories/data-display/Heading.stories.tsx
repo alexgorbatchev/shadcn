@@ -10,7 +10,7 @@ const meta: Meta<typeof Heading> = {
     docs: {
       description: {
         component:
-          "Heading renders `h1`–`h6` from the required `level` so the document outline stays correct, while `size` (sm, base, lg, xl, and the display sizes 2xl and 3xl for a page's own title) sets the visual size independently. Sizes default by level: 1 xl, 2 lg, 3 base, 4–6 sm. `truncate` keeps one line.",
+          'Heading renders `h1`–`h6` from the required `level` so the document outline stays correct, while `size` (sm, base, lg, xl, and the display sizes 2xl and 3xl for a page\'s own title) sets the visual size independently. Sizes default by level: 1 xl, 2 lg, 3 base, 4–6 sm. `truncate` keeps one line. `tone="destructive"` colours a heading whose section needs attention, such as an unanswered required question after a failed submit; give it an accessible description too, because colour alone carries no meaning.',
       },
     },
   },
@@ -18,6 +18,7 @@ const meta: Meta<typeof Heading> = {
   argTypes: {
     level: { control: "select", options: [1, 2, 3, 4, 5, 6] },
     size: { control: "select", options: ["sm", "base", "lg", "xl", "2xl", "3xl"] },
+    tone: { control: "inline-radio", options: ["default", "destructive"] },
   },
 };
 export default meta;
@@ -81,6 +82,31 @@ export const DisplaySizes: Story = {
     // Display sizes sit above xl, largest first.
     await expect(size("Page title")).toBeGreaterThan(size("Smaller page title"));
     await expect(size("Smaller page title")).toBeGreaterThan(size("Default page"));
+  },
+};
+
+/** A destructive heading marks a section that needs attention, described for assistive technology by its message. */
+export const DestructiveTone: Story = {
+  render: () => (
+    <>
+      <Heading level={3} tone="destructive" aria-describedby="heading-tone-error">
+        Which layout should take precedence?
+      </Heading>
+      <p id="heading-tone-error" className="text-sm text-destructive">
+        Answer this question
+      </p>
+      <Heading level={3}>Should rows keep their padding?</Heading>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const marked = canvas.getByRole("heading", { name: "Which layout should take precedence?", level: 3 });
+    const plain = canvas.getByRole("heading", { name: "Should rows keep their padding?", level: 3 });
+    await expect(marked).toHaveAccessibleDescription("Answer this question");
+    // The marked heading takes the destructive colour of its message; an unmarked one keeps the foreground colour.
+    const message = canvas.getByText("Answer this question");
+    await expect(getComputedStyle(marked).color).toBe(getComputedStyle(message).color);
+    await expect(getComputedStyle(plain).color).not.toBe(getComputedStyle(marked).color);
   },
 };
 
