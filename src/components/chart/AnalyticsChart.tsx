@@ -1,4 +1,4 @@
-import { Area, Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis } from "recharts";
+import { Area, Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis, usePlotArea } from "recharts";
 import type { ReactElement } from "react";
 import type { IDensityProps } from "../../density/types.js";
 import { Chart, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "./Chart.js";
@@ -15,7 +15,80 @@ type AnalyticsChartProps = IDensityProps & {
   index: string;
   series: readonly AnalyticsSeries[];
   valueFormatter?: (value: number) => string;
+  /**
+   * Where the value axis starts. `"zero"` (the default) suits bars and totals; `"data"` fits the axis to the values, so a
+   * change of a few units in a series far from zero stays visible. A chart with a bar series always starts at zero.
+   */
+  baseline?: "zero" | "data";
 };
+
+/** Space between the plot and the index labels, which also keeps the lowest value label clear of them. */
+const INDEX_TICK_MARGIN = 10;
+/** The smallest gap between two index labels; recharts then shows every nth label, evenly, from the first. */
+const INDEX_TICK_GAP = 16;
+
+interface IValueAxis {
+  domain: [number, number];
+  ticks: number[];
+}
+
+/** The smallest of 1, 2 or 5 times a power of ten that is at least `rough`. */
+function niceStep(rough: number): number {
+  const power = 10 ** Math.floor(Math.log10(rough));
+  return ([1, 2, 5, 10].find((multiple) => multiple * power >= rough) ?? 10) * power;
+}
+
+/**
+ * Fits the value axis to the data: a margin of a quarter of the span on each side (a tenth of the value when every
+ * value is equal, so a flat series sits inside the plot rather than on its edge), widened to about four round steps.
+ */
+function fitValueAxis(data: AnalyticsChartProps["data"], keys: readonly string[]): IValueAxis | undefined {
+  const values = data.flatMap((row) => keys.map((key) => row[key]).filter((value) => typeof value === "number"));
+  if (!values.length) return undefined;
+  const [low, high] = [Math.min(...values), Math.max(...values)];
+  const margin = (high - low) / 4 || Math.abs(high) / 10 || 1;
+  const step = niceStep((high - low + 2 * margin) / 4);
+  const [start, end] = [Math.floor((low - margin) / step) * step, Math.ceil((high + margin) / step) * step];
+  const ticks = Array.from({ length: Math.round((end - start) / step) + 1 }, (_, i) => start + i * step);
+  return { domain: [start, end], ticks };
+}
+
+/** The spacing between neighbouring points on the index axis, from the plot area's width. */
+function usePointSpacing(count: number): number {
+  const area = usePlotArea();
+  return area && count > 1 ? area.width / (count - 1) : Number.POSITIVE_INFINITY;
+}
+
+interface ISeriesMarksProps {
+  item: AnalyticsSeries;
+  color: string;
+  showDots: boolean;
+  count: number;
+}
+
+/**
+ * A line or area series. Its markers take a quarter of the point spacing as their radius, between 1.5 and 3 px, so
+ * markers never run together however many points share a narrow plot.
+ */
+function SeriesMarks({ item, color, showDots, count }: ISeriesMarksProps): ReactElement {
+  const spacing = usePointSpacing(count);
+  const dot = showDots && { r: Math.min(3, Math.max(1.5, spacing / 4)) };
+  return item.type === "area" ? (
+    <Area
+      dataKey={item.key}
+      stroke={color}
+      fill={color}
+      fillOpacity={0.15}
+      dot={dot}
+      connectNulls={false}
+      stackId={item.stackId}
+      isAnimationActive={false}
+    />
+  ) : (
+    <Line dataKey={item.key} stroke={color} dot={dot} connectNulls={false} isAnimationActive={false} />
+  );
+}
+
 function AnalyticsChart({
   label,
   data,
@@ -23,17 +96,40 @@ function AnalyticsChart({
   series,
   valueFormatter,
   showDots = false,
+  baseline = "zero",
   density,
 }: AnalyticsChartProps): ReactElement {
   const config = Object.fromEntries(series.map((item) => [item.key, { label: item.label }]));
+  const hasBars = series.some((item) => item.type === "bar");
+  const valueAxis =
+    baseline === "data" && !hasBars
+      ? fitValueAxis(
+          data,
+          series.map((item) => item.key),
+        )
+      : undefined;
   return (
     <Chart role="region" aria-label={label} density={density} config={config} className="h-72 w-full aspect-auto">
       <ComposedChart data={data} accessibilityLayer>
         <CartesianGrid vertical={false} />
-        <XAxis dataKey={index} tickLine={false} axisLine={false} />
-        <YAxis tickLine={false} axisLine={false} tickFormatter={valueFormatter} />
+        <XAxis
+          dataKey={index}
+          tickLine={false}
+          axisLine={false}
+          interval="equidistantPreserveStart"
+          minTickGap={INDEX_TICK_GAP}
+          tickMargin={INDEX_TICK_MARGIN}
+        />
+        <YAxis
+          tickLine={false}
+          axisLine={false}
+          tickFormatter={valueFormatter}
+          domain={valueAxis?.domain}
+          ticks={valueAxis?.ticks}
+        />
         <ChartTooltip content={<ChartTooltipContent valueFormatter={valueFormatter} />} />
-        <ChartLegend content={<ChartLegendContent />} />
+        {/* A single series is named by the chart's own title, so only two or more get a legend. */}
+        {series.length > 1 && <ChartLegend content={<ChartLegendContent />} />}
         {series.map((item, i) =>
           item.type === "bar" ? (
             <Bar
@@ -43,26 +139,13 @@ function AnalyticsChart({
               stackId={item.stackId}
               isAnimationActive={false}
             />
-          ) : item.type === "area" ? (
-            <Area
-              key={item.key}
-              dataKey={item.key}
-              stroke={`var(--chart-${(i % 5) + 1})`}
-              fill={`var(--chart-${(i % 5) + 1})`}
-              fillOpacity={0.15}
-              dot={showDots}
-              connectNulls={false}
-              stackId={item.stackId}
-              isAnimationActive={false}
-            />
           ) : (
-            <Line
+            <SeriesMarks
               key={item.key}
-              dataKey={item.key}
-              stroke={`var(--chart-${(i % 5) + 1})`}
-              dot={showDots}
-              connectNulls={false}
-              isAnimationActive={false}
+              item={item}
+              color={`var(--chart-${(i % 5) + 1})`}
+              showDots={showDots}
+              count={data.length}
             />
           ),
         )}

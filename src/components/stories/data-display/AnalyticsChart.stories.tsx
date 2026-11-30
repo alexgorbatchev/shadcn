@@ -93,3 +93,102 @@ export const SingleMeasurement: Story = {
     await waitFor(() => expect(c.getByRole("status")).toHaveTextContent("-0.3 °C"));
   },
 };
+
+/** 35 nights from 2026-09-24, 420 min for four weeks then 450 min, with the last night unmeasured. */
+const nights = Array.from({ length: 35 }, (_, day) => ({
+  date: new Date(Date.UTC(2026, 8, 24 + day)).toISOString().slice(0, 10),
+  minutes: day === 34 ? null : day < 28 ? 420 : 450,
+}));
+
+function box(element: Element): DOMRect {
+  return element.getBoundingClientRect();
+}
+
+/**
+ * Measures a dated single-series chart: index labels evenly spaced from the first date and clear of each other and of
+ * the value labels, markers apart, no legend repeating the series, a value axis fitted to the data, and axis text in
+ * the muted foreground colour.
+ */
+async function expectReadableDatedChart(canvasElement: HTMLElement): Promise<void> {
+  await waitFor(() => expect(canvasElement.querySelectorAll(".recharts-line-dot")).toHaveLength(34));
+  const chart = canvasElement.querySelector("[data-slot=chart]");
+  if (!chart) throw new Error("No chart");
+  // A single series is named by the chart's title, so it has no legend.
+  await expect(chart.querySelector(".recharts-legend-wrapper")).toBeNull();
+  const xLabels = [...chart.querySelectorAll(".recharts-xAxis-tick-labels .recharts-cartesian-axis-tick-value")];
+  const yLabels = [...chart.querySelectorAll(".recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value")];
+  const dates = xLabels.map((label) => label.textContent ?? "");
+  // The labels start at the range's first date and step through it evenly.
+  await expect(dates[0]).toBe("2026-09-24");
+  await expect(dates.length).toBeGreaterThanOrEqual(3);
+  const positions = dates.map((date) => nights.findIndex((night) => night.date === date));
+  const steps = new Set(positions.slice(1).map((position, i) => position - (positions[i] ?? 0)));
+  await expect(steps.size).toBe(1);
+  // No two date labels touch.
+  for (let i = 1; i < xLabels.length; i += 1) {
+    const [previous, current] = [xLabels[i - 1], xLabels[i]];
+    if (!previous || !current) continue;
+    await expect(box(current).left - box(previous).right).toBeGreaterThanOrEqual(4);
+  }
+  const firstDate = xLabels[0];
+  if (!firstDate) throw new Error("No date labels");
+  // The lowest value label sits clear above the date labels, so the first date, centred on the first point, never
+  // touches it.
+  const lowestValueBottom = Math.max(...yLabels.map((label) => box(label).bottom));
+  await expect(box(firstDate).top - lowestValueBottom).toBeGreaterThanOrEqual(2);
+  // Markers never run together: neighbours keep a 2 px gap between their painted edges, strokes included (a circle's
+  // bounding box leaves its stroke out).
+  const marks = [...chart.querySelectorAll(".recharts-line-dot")];
+  const edges = marks.map((mark) => {
+    const centre = Number(mark.getAttribute("cx"));
+    const reach = Number(mark.getAttribute("r")) + Number.parseFloat(getComputedStyle(mark).strokeWidth) / 2;
+    return { left: centre - reach, right: centre + reach };
+  });
+  for (let i = 1; i < edges.length; i += 1) {
+    const [previous, current] = [edges[i - 1], edges[i]];
+    if (!previous || !current) continue;
+    await expect(current.left - previous.right).toBeGreaterThanOrEqual(2);
+  }
+  const dots = marks.map((mark) => box(mark));
+  // The value axis fits the data, so the 30 minute step spans a fifth of the plot or more, and zero is not on it.
+  await expect(yLabels.map((label) => label.textContent)).not.toContain("0 min");
+  const plot = chart.querySelector(".recharts-cartesian-grid");
+  const [before, after] = [dots[0], dots[30]];
+  if (!plot || !before || !after) throw new Error("No plot or markers");
+  await expect(before.top - after.top).toBeGreaterThanOrEqual(box(plot).height / 5);
+  // Axis text uses the muted foreground colour, not the library default grey.
+  const probe = document.createElement("span");
+  probe.className = "text-muted-foreground";
+  chart.append(probe);
+  const muted = getComputedStyle(probe).color;
+  probe.remove();
+  for (const label of [...xLabels, ...yLabels]) await expect(getComputedStyle(label).fill).toBe(muted);
+}
+
+export const DatedSeries: Story = {
+  args: {
+    label: "Sleep duration",
+    index: "date",
+    data: nights,
+    series: [{ key: "minutes", label: "Sleep duration" }],
+    showDots: true,
+    baseline: "data",
+    valueFormatter: (value) => `${Math.round(value)} min`,
+  },
+  render: (args) => (
+    <div style={{ width: 448 }}>
+      <AnalyticsChart {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => expectReadableDatedChart(canvasElement),
+};
+
+/** The same chart in a phone's card, 358 px wide inside 16 px gutters. */
+export const DatedSeriesOnPhone: Story = {
+  ...DatedSeries,
+  render: (args) => (
+    <div style={{ width: 310 }}>
+      <AnalyticsChart {...args} />
+    </div>
+  ),
+};
