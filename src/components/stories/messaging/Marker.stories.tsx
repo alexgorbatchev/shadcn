@@ -205,6 +205,7 @@ export const Link: Story = {
     await userEvent.tab();
     await expect(link).toHaveFocus();
     await expect(getComputedStyle(link).textDecorationLine).toBe("underline");
+    await expect(getComputedStyle(link).outlineStyle).toBe("solid");
     await userEvent.keyboard("{Enter}");
     await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
@@ -222,6 +223,7 @@ export const Action: Story = {
     const button = within(canvasElement).getByRole("button", { name: "Revert change" });
     await userEvent.tab();
     await expect(button).toHaveFocus();
+    await expect(getComputedStyle(button).outlineStyle).toBe("solid");
     await expect(Number.parseFloat(getComputedStyle(button).outlineWidth)).toBeGreaterThan(0);
     await userEvent.keyboard("{Enter}");
     await userEvent.keyboard(" ");
