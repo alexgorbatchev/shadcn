@@ -231,6 +231,27 @@ export const Action: Story = {
     await expect(renderedAction).toHaveBeenCalledTimes(2);
   },
 };
+/** A Marker that fills a clipping container keeps its whole focus outline, because the outline lies inside its edge. */
+export const FlushAction: Story = {
+  render: (args) => (
+    <div className="w-60 overflow-hidden">
+      <Marker {...args} render={<button type="button" />}>
+        <MarkerContent>Revert change</MarkerContent>
+      </Marker>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole("button", { name: "Revert change" });
+    await expect(getComputedStyle(button).outlineStyle).toBe("none");
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    const style = getComputedStyle(button);
+    await expect(style.outlineStyle).toBe("solid");
+    await expect(Number.parseFloat(style.outlineWidth)).toBeGreaterThan(0);
+    await expect(Number.parseFloat(style.outlineWidth) + Number.parseFloat(style.outlineOffset)).toBeLessThanOrEqual(0);
+  },
+};
+export const RightToLeftFlushAction: Story = { ...FlushAction, args: { dir: "rtl" } };
 export const RenderCallback: Story = {
   args: { variant: "border", onClick: fn() },
   render: (args) => (
