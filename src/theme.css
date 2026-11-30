@@ -710,6 +710,45 @@
   }
 }
 
+/* Centres an Alert's icon on the text above an action inside the description, such as a retry button below an error
+   message, however the two are nested. The text ends with the first element that an action, or a part holding one,
+   directly follows; without such an element it is one line. A button inside a paragraph is part of the text. An icon
+   with its own size class is left alone, because the column kept for an out-of-flow icon fits only the default size.
+   Browsers without anchor positioning keep the icon on the first line. */
+@utility alert-text-icon {
+  &:has(> svg:not([class*="size-"]) ~ [data-slot="alert-description"] :is(button, [data-slot="button-link"]):not(p *)) {
+    > svg {
+      align-self: start;
+      margin-block-start: calc((1lh - 1rem) / 2);
+    }
+
+    @supports (anchor-scope: --alert-text) {
+      --alert-icon-column: 1rem;
+      anchor-scope: --alert-text;
+
+      > svg {
+        position: absolute;
+        grid-row: 1;
+        inset-block: 0 anchor(--alert-text bottom, calc(100% - 1lh));
+        margin-block: auto;
+      }
+
+      > [data-slot="alert-description"] {
+        :has(+ :is(button, [data-slot="button-link"]), + * :is(button, [data-slot="button-link"]):not(p *)) {
+          anchor-name: --alert-text;
+
+          /* Not inside a paragraph, not an action or a part holding one, and nothing after the end of the text. */
+          &:is(p *, button, [data-slot="button-link"], :has(:is(button, [data-slot="button-link"]):not(p *))),
+          & ~ *,
+          & ~ * * {
+            anchor-name: none;
+          }
+        }
+      }
+    }
+  }
+}
+
 /* Pointer-following border highlight and surface glow. useCardSpotlight writes --card-spotlight-x/y while the
    pointer is inside the card; without them both gradients sit off-screen and the frame shows the plain border.
    Forced colors compute gradient backgrounds to none and force border-color, leaving the native system border. */

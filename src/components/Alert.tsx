@@ -5,10 +5,11 @@ import { cn } from "../utils/cn.js";
 
 const alertVariants = cva(
   [
-    "group/alert relative grid w-full grid-cols-[1fr] gap-x-2 gap-y-0.5 rounded-sm border p-panel text-start text-sm",
+    "group/alert alert-text-icon relative grid w-full grid-cols-[1fr] gap-x-2 gap-y-0.5 rounded-sm border p-panel text-start text-sm",
     // Columns: the icon, the text, the action. An action sits in the grid on the title's line, not over the padding.
-    "has-[>svg]:grid-cols-[auto_1fr] has-data-[slot=alert-action]:grid-cols-[1fr_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_1fr_auto]",
+    "has-[>svg]:grid-cols-[var(--alert-icon-column,auto)_1fr] has-data-[slot=alert-action]:grid-cols-[1fr_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[var(--alert-icon-column,auto)_1fr_auto]",
     // The icon is centred on the whole text block: the title and the description below it, however many lines each.
+    // `alert-text-icon` leaves an action inside the description out of that block.
     "*:[svg]:col-start-1 *:[svg]:row-start-1 *:[svg]:self-center has-data-[slot=alert-title]:has-data-[slot=alert-description]:*:[svg]:row-span-2",
     "*:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
   ].join(" "),

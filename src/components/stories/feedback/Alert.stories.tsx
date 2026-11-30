@@ -1,8 +1,10 @@
+import type { ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CircleAlertIcon, TriangleAlertIcon } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "../../Alert";
 import { Button } from "../../Button";
+import { ButtonLink } from "../../ButtonLink";
 
 const meta: Meta<typeof Alert> = {
   title: "@alexgorbatchev/shadcn/components/feedback/Alert",
@@ -349,6 +351,176 @@ export const ActionOnTitleBaseline: Story = {
         const content = Math.max(button.getBoundingClientRect().height, title.getBoundingClientRect().height);
         await expect(alert.getBoundingClientRect().height).toBeLessThanOrEqual(content + chrome + 0.5);
       } else await expect(Math.abs(gap(alert) - gap(twin))).toBeLessThanOrEqual(0.5);
+    }
+  },
+};
+
+const lineCounts = [1, 2, 3] as const;
+
+function renderMessage(lines: number): ReactElement {
+  return (
+    <p data-message={lines}>
+      {Array.from({ length: lines }, (_, line) => (
+        <span key={line} className="block">
+          The update failed. Line {line + 1}.
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** Ways to put a message and what to do about it into one description. `hasAction` says whether the action is there. */
+const actionLayouts: Record<string, (lines: number, hasAction: boolean) => ReactElement> = {
+  siblings: (lines, hasAction) => (
+    <>
+      {renderMessage(lines)}
+      {hasAction && <Button>Retry</Button>}
+    </>
+  ),
+  column: (lines, hasAction) => (
+    <div className="flex flex-col gap-2">
+      {renderMessage(lines)}
+      {hasAction && <Button>Retry</Button>}
+    </div>
+  ),
+  nested: (lines, hasAction) => (
+    <div className="flex flex-col gap-4">
+      <div>{renderMessage(lines)}</div>
+      {hasAction && (
+        <div>
+          <div>
+            <Button>Retry</Button>
+          </div>
+        </div>
+      )}
+    </div>
+  ),
+  several: (lines, hasAction) => (
+    <>
+      {renderMessage(lines)}
+      {hasAction && (
+        <>
+          <Button>Retry</Button> <Button variant="outline">Dismiss</Button>
+        </>
+      )}
+    </>
+  ),
+  panel: (lines, hasAction) => (
+    <div className="flex flex-col gap-2">
+      {renderMessage(lines)}
+      {hasAction && (
+        <div className="contents">
+          <ul>
+            <li>First change</li>
+            <li>Second change</li>
+          </ul>
+          <Button>Review changes</Button>
+          <span>Both changes stay as they are.</span>
+        </div>
+      )}
+      {hasAction && <Button>Retry</Button>}
+    </div>
+  ),
+  link: (lines, hasAction) => (
+    <>
+      {renderMessage(lines)}
+      {hasAction && <ButtonLink href="#details">Show details</ButtonLink>}
+    </>
+  ),
+};
+
+const iconFollowsMessage: NonNullable<Story["play"]> = async ({ canvasElement }) => {
+  const alerts = within(canvasElement).getAllByRole("alert");
+  await expect(alerts).toHaveLength(densities.length * Object.keys(actionLayouts).length * lineCounts.length * 2 * 2);
+  for (const alert of alerts) {
+    const name = `${alert.dataset.layout}, ${alert.dataset.case}, ${alert.dataset.density}`;
+    const icon = (alert.querySelector("svg") as SVGElement).getBoundingClientRect();
+    const message = alert.querySelector<HTMLElement>("[data-message]");
+    if (!message) throw new Error("The alert has no message");
+    const messageRect = message.getBoundingClientRect();
+    const lineHeight = Number.parseFloat(getComputedStyle(message).lineHeight);
+    await expect(Math.round(messageRect.height / lineHeight)).toBe(Number(message.dataset.message));
+    const title = alert.querySelector("[data-slot=alert-title]");
+    const top = (title ?? message).getBoundingClientRect().top;
+    const offset = Math.abs(getCentre(icon) - (top + messageRect.bottom) / 2);
+    await expect(offset, name).toBeLessThanOrEqual(1);
+    // The icon keeps its column, as far from the text as in any alert.
+    await expect(messageRect.left - icon.right, name).toBeCloseTo(8, 0);
+    for (const action of alert.querySelectorAll("[data-slot=button], [data-slot=button-link]"))
+      await expect(icon.bottom, name).toBeLessThanOrEqual(action.getBoundingClientRect().top);
+  }
+};
+
+/**
+ * In a description that holds an action, the icon is centred on the text above the action, with a title and without,
+ * for one, two and three lines and however the two are nested. Without an action it is centred on the whole text.
+ */
+export const IconCentredOnMessageLight: Story = {
+  globals: { theme: "light" },
+  render: () => (
+    <div className="flex flex-col gap-2">
+      {densities.flatMap((density) =>
+        Object.entries(actionLayouts).flatMap(([layout, renderLayout]) =>
+          [true, false].flatMap((hasTitle) =>
+            [true, false].flatMap((hasAction) =>
+              lineCounts.map((lines) => (
+                <Alert
+                  key={`${density}-${layout}-${String(hasTitle)}-${String(hasAction)}-${lines}`}
+                  variant="destructive"
+                  density={density}
+                  data-layout={layout}
+                  data-case={`${lines} lines, ${hasTitle ? "title" : "no title"}, ${hasAction ? "action" : "no action"}`}
+                >
+                  <CircleAlertIcon aria-hidden="true" />
+                  {hasTitle && <AlertTitle>Update failed</AlertTitle>}
+                  <AlertDescription>{renderLayout(lines, hasAction)}</AlertDescription>
+                </Alert>
+              )),
+            ),
+          ),
+        ),
+      )}
+    </div>
+  ),
+  play: iconFollowsMessage,
+};
+export const IconCentredOnMessageDark: Story = { ...IconCentredOnMessageLight, globals: { theme: "dark" } };
+
+/**
+ * Text that stands directly beside an action has no box of its own to centre on, so the icon is centred on the first
+ * line. A button inside a paragraph is part of the text and leaves the icon centred on it.
+ */
+export const IconBesideInlineAction: Story = {
+  render: () => (
+    <div className="flex w-80 flex-col gap-2">
+      <Alert variant="destructive" data-case="bare">
+        <CircleAlertIcon aria-hidden="true" />
+        <AlertDescription>
+          The update failed.
+          <Button fullWidth>Retry</Button>
+        </AlertDescription>
+      </Alert>
+      <Alert variant="destructive" data-case="paragraph">
+        <CircleAlertIcon aria-hidden="true" />
+        <AlertDescription>
+          <p>
+            The update failed because the server did not answer in time. Check the connection and{" "}
+            <Button variant="link">try again</Button> when it is back.
+          </p>
+        </AlertDescription>
+      </Alert>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const alerts = within(canvasElement).getAllByRole("alert");
+    await expect(alerts).toHaveLength(2);
+    for (const alert of alerts) {
+      const icon = getCentre((alert.querySelector("svg") as SVGElement).getBoundingClientRect());
+      const description = getSlot(alert, "alert-description").getBoundingClientRect();
+      const lineHeight = Number.parseFloat(getComputedStyle(getSlot(alert, "alert-description")).lineHeight);
+      const expected = alert.dataset.case === "bare" ? description.top + lineHeight / 2 : getCentre(description);
+      await expect(description.height).toBeGreaterThan(lineHeight * 1.5);
+      await expect(Math.abs(icon - expected), alert.dataset.case).toBeLessThanOrEqual(1);
     }
   },
 };
