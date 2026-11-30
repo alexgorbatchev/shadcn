@@ -201,6 +201,8 @@ export const RefusedChoiceUnselected: Story = {
     await expect(getComputedStyle(homepage).borderTopColor).toBe("rgba(0, 0, 0, 0)");
     await expect(getComputedStyle(homepage).cursor).toBe("not-allowed");
     homepage.focus();
+    // The refused row draws a thinner focus line than a choosable row's ring, but still a visible one.
+    await expect(getComputedStyle(homepage).outlineStyle).toBe("solid");
     await expect(getComputedStyle(homepage).boxShadow).toBe("none");
     await expect(getComputedStyle(homepage).backgroundColor).toBe("rgba(0, 0, 0, 0)");
     const dimmedLabel = homepage.querySelector<HTMLElement>("[data-slot=tree-item-description]");
