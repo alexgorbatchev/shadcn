@@ -374,7 +374,7 @@ export const RevealOpensHidingContainers: Story = {
     await expect(canvas.getByRole("tab", { name: "Decide" })).toHaveAttribute("aria-selected", "true");
     await waitFor(() => expect(canvas.getByText("Probe inSection")).toHaveFocus());
     await userEvent.click(canvas.getByRole("tab", { name: "Overview" }));
-    await expect(canvas.getByText("Probe inTab")).not.toBeVisible();
+    await waitFor(() => expect(canvas.getByText("Probe inTab")).not.toBeVisible());
     await userEvent.click(canvas.getByRole("button", { name: "Go to inTab" }));
     await waitFor(() => expect(canvas.getByText("Probe inTab")).toHaveFocus());
     await expect(canvas.getByText("Probe inTab")).toBeVisible();
