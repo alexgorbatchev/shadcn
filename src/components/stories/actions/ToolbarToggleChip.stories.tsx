@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from "react";
+import { useState, type ComponentProps, type ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, within } from "storybook/test";
 import { Toolbar } from "../../Toolbar";
@@ -185,5 +185,60 @@ export const BesideSelect: Story = {
     await userEvent.click(mine);
     await expect(mine).toHaveAttribute("aria-pressed", "true");
     await expect(mine.querySelector("[data-slot='toolbar-toggle-chip-check']")).toBeInTheDocument();
+  },
+};
+
+function ControlledChip({
+  label,
+  ...props
+}: Omit<ComponentProps<typeof ToolbarToggleChip>, "pressed" | "onPressedChange" | "children"> & {
+  label: string;
+}): ReactElement {
+  const [pressed, setPressed] = useState<ToggleChipPressed>("mixed");
+  return (
+    <ToolbarToggleChip {...props} pressed={pressed} onPressedChange={setPressed}>
+      {label}
+    </ToolbarToggleChip>
+  );
+}
+
+/** Mixed, pressed and unpressed share one indicator box, so the label and the chip's width hold still in every density. */
+export const StableAcrossStates: Story = {
+  render: function Example(): ReactElement {
+    return (
+      <div className="flex flex-col items-start gap-4">
+        <Toolbar aria-label="Comfortable filters" density="comfortable">
+          <ControlledChip label="Earliest" />
+          <ControlledChip label="Red" swatch="#d94f4f" hideLabel />
+        </Toolbar>
+        <Toolbar aria-label="Compact filters" density="compact">
+          <ControlledChip label="Latest" />
+        </Toolbar>
+      </div>
+    );
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    for (const name of ["Earliest", "Latest", "Red"]) {
+      const chip = canvas.getByRole("button", { name });
+      const label = within(chip).getByText(name);
+      const measure = (): { state: string | null; labelLeft: number; width: number } => ({
+        state: chip.getAttribute("aria-pressed"),
+        labelLeft: label.getBoundingClientRect().left - chip.getBoundingClientRect().left,
+        width: chip.getBoundingClientRect().width,
+      });
+      const states = [measure()];
+      // Mixed, then pressed, then unpressed, then pressed again.
+      for (let step = 0; step < 3; step += 1) {
+        await userEvent.click(chip);
+        states.push(measure());
+      }
+      await expect(states.map((entry) => entry.state)).toEqual(["mixed", "true", "false", "true"]);
+      const [first] = states;
+      for (const entry of states) {
+        await expect(Math.abs(entry.labelLeft - (first?.labelLeft ?? 0))).toBeLessThanOrEqual(0.5);
+        await expect(Math.abs(entry.width - (first?.width ?? 0))).toBeLessThanOrEqual(0.5);
+      }
+    }
   },
 };

@@ -112,19 +112,19 @@ export function ToolbarToggleChip({
         if (!isDisabled) trackedChange(pressed !== true);
       }}
     >
-      {/* A toggle indicator in every state sets a filter chip apart from a select trigger beside it. */}
-      {!swatch && !hideLabel && pressed === true && (
-        <CheckIcon aria-hidden="true" data-slot="toolbar-toggle-chip-check" className="size-3.5 shrink-0" />
-      )}
-      {!swatch && !hideLabel && pressed === "mixed" && (
-        <MinusIcon aria-hidden="true" data-slot="toolbar-toggle-chip-mixed" className="size-3.5 shrink-0" />
-      )}
-      {!swatch && !hideLabel && pressed === false && (
-        <span
-          aria-hidden="true"
-          data-slot="toolbar-toggle-chip-indicator"
-          className="size-2.5 shrink-0 rounded-full border border-current/70"
-        />
+      {/* A toggle indicator in every state sets a filter chip apart from a select trigger beside it. Every state
+          shares one box the size of the check, so the label never moves when the state changes. */}
+      {!swatch && !hideLabel && (
+        <span aria-hidden="true" className="grid size-3.5 shrink-0 place-items-center">
+          {pressed === true && <CheckIcon data-slot="toolbar-toggle-chip-check" className="size-3.5" />}
+          {pressed === "mixed" && <MinusIcon data-slot="toolbar-toggle-chip-mixed" className="size-3.5" />}
+          {pressed === false && (
+            <span
+              data-slot="toolbar-toggle-chip-indicator"
+              className="size-2.5 rounded-full border border-current/70"
+            />
+          )}
+        </span>
       )}
       {swatch && (
         <span
