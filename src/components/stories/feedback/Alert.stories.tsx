@@ -8,7 +8,10 @@ const meta: Meta<typeof Alert> = {
   title: "@alexgorbatchev/shadcn/components/feedback/Alert",
   component: Alert,
   tags: ["autodocs", "test"],
-  argTypes: { variant: { control: "select", options: ["default", "destructive", "success", "warning", "info"] } },
+  argTypes: {
+    variant: { control: "select", options: ["default", "destructive", "success", "warning", "info"] },
+    appearance: { control: "select", options: ["tint", "outline"] },
+  },
   render: (args) => (
     <Alert {...args}>
       <CircleAlertIcon />
@@ -109,6 +112,91 @@ export const RightToLeftAction: Story = {
 
 const variants = ["default", "destructive", "success", "warning", "info"] as const;
 const densities = ["comfortable", "compact"] as const;
+const appearances = ["tint", "outline"] as const;
+
+/** A computed CSS colour as 0-255 red, green and blue with a 0-1 alpha, whatever syntax the browser serialises it in. */
+function getRgba(color: string): [number, number, number, number] {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1;
+  canvas.height = 1;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) throw new Error("No canvas to resolve the colour with");
+  context.fillStyle = color;
+  context.fillRect(0, 0, 1, 1);
+  const [red = 0, green = 0, blue = 0, alpha = 0] = context.getImageData(0, 0, 1, 1).data;
+  return [red, green, blue, alpha / 255];
+}
+
+/** #4671: an alert in the outline appearance, its tone in the border, title, description and icon, with no fill. */
+export const Outline: Story = {
+  args: { appearance: "outline", variant: "success" },
+  play: async ({ canvasElement }) => {
+    const alert = within(canvasElement).getByRole("alert");
+    const style = getComputedStyle(alert);
+    await expect(alert).toHaveAttribute("data-appearance", "outline");
+    await expect(getRgba(style.backgroundColor)[3]).toBe(0);
+    await expect(getRgba(style.borderTopColor)).toEqual(getRgba(style.color));
+  },
+};
+
+/**
+ * #4671: every variant shares one weight scale. In the tint appearance each has a pale wash of its tone (at most 10%
+ * opaque) behind text in that tone, so a routine success is no louder than a failure; in the outline appearance each
+ * has no fill and a fully opaque border in its tone. Coloured variants colour the title, the description and the icon
+ * alike; the default keeps the ordinary border and a muted description.
+ */
+export const TintAndOutlineScale: Story = {
+  render: () => (
+    <div className="flex w-80 flex-col gap-2">
+      {appearances.map((appearance) =>
+        variants.map((variant) => (
+          <Alert key={`${appearance}-${variant}`} variant={variant} appearance={appearance} data-variant={variant}>
+            <CircleAlertIcon />
+            <AlertTitle>Changes saved</AlertTitle>
+            <AlertDescription>Your project is up to date.</AlertDescription>
+          </Alert>
+        )),
+      )}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const alerts = within(canvasElement).getAllByRole("alert");
+    await expect(alerts).toHaveLength(appearances.length * variants.length);
+    const tintAlphas: number[] = [];
+    for (const alert of alerts) {
+      const style = getComputedStyle(alert);
+      const text = getRgba(style.color);
+      const background = getRgba(style.backgroundColor);
+      const border = getRgba(style.borderTopColor);
+      const title = getRgba(getComputedStyle(getSlot(alert, "alert-title")).color);
+      const description = getRgba(getComputedStyle(getSlot(alert, "alert-description")).color);
+      const icon = getRgba(getComputedStyle(alert.querySelector("svg") as SVGElement).color);
+      const isDefault = alert.dataset.variant === "default";
+      await expect(title).toEqual(text);
+      await expect(icon).toEqual(text);
+      if (isDefault) await expect(description).not.toEqual(text);
+      else await expect(description).toEqual(text);
+      if (alert.dataset.appearance === "tint") {
+        await expect(background[3]).toBeGreaterThan(0);
+        await expect(background[3]).toBeLessThanOrEqual(0.1);
+        // The wash is the text's own tone, not a neutral grey, for coloured variants. A canvas keeps a colour this
+        // transparent at about 20 alpha levels, so its channels round to within 16 of the opaque tone.
+        if (!isDefault) {
+          await expect(Math.abs(background[0] - text[0])).toBeLessThanOrEqual(16);
+          await expect(Math.abs(background[1] - text[1])).toBeLessThanOrEqual(16);
+          await expect(Math.abs(background[2] - text[2])).toBeLessThanOrEqual(16);
+          await expect(border[3]).toBeLessThan(1);
+          tintAlphas.push(background[3]);
+        }
+      } else {
+        await expect(background[3]).toBe(0);
+        if (!isDefault) await expect(border).toEqual(text);
+      }
+    }
+    // One scale: every coloured variant's wash has the same strength.
+    await expect(Math.max(...tintAlphas) - Math.min(...tintAlphas)).toBeLessThanOrEqual(0.01);
+  },
+};
 const wrappingDescription =
   "Your project is up to date, every pending change was written, and the next sync runs in a few minutes.";
 

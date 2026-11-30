@@ -14,30 +14,45 @@ const alertVariants = cva(
   ].join(" "),
   {
     variants: {
+      // The variant names the tone. Every variant but `default` colours the title, the description and the icon.
       variant: {
-        default: "bg-card text-card-foreground",
-        success: "bg-success text-success-foreground *:data-[slot=alert-description]:text-success-foreground",
-        warning: "bg-warning text-warning-foreground *:data-[slot=alert-description]:text-warning-foreground",
-        info: "bg-card text-primary *:data-[slot=alert-description]:text-primary/90",
+        default: "text-card-foreground [--alert-tone:var(--color-foreground)]",
+        success: "text-success [--alert-tone:var(--color-success)] *:data-[slot=alert-description]:text-current",
+        warning: "text-warning [--alert-tone:var(--color-warning)] *:data-[slot=alert-description]:text-current",
+        info: "text-primary [--alert-tone:var(--color-primary)] *:data-[slot=alert-description]:text-current",
         destructive:
-          "border-destructive/50 bg-destructive-soft/50 text-destructive *:data-[slot=alert-description]:text-destructive *:[svg]:text-current",
+          "text-destructive [--alert-tone:var(--color-destructive)] *:data-[slot=alert-description]:text-current",
+      },
+      // The appearance paints the tone. `tint` lays a pale wash of the tone behind the text, for a message that stands
+      // on its own. `outline` has no fill, only a border in the tone, for a message inside a surface that already has a
+      // background, such as a card.
+      appearance: {
+        tint: "border-(--alert-tone)/40 bg-(--alert-tone)/8",
+        outline: "border-(--alert-tone) bg-transparent",
       },
     },
+    compoundVariants: [
+      // The neutral tone keeps the ordinary border, so a default message is no louder than the surface around it.
+      { variant: "default", appearance: "tint", className: "border-border bg-(--alert-tone)/4" },
+      { variant: "default", appearance: "outline", className: "border-border" },
+    ],
     defaultVariants: {
       variant: "default",
+      appearance: "tint",
     },
   },
 );
 
 type AlertProps = ComponentProps<"div"> & VariantProps<typeof alertVariants> & IDensityProps;
 
-function Alert({ density, className, variant, ...props }: AlertProps): ReactElement {
+function Alert({ density, className, variant, appearance, ...props }: AlertProps): ReactElement {
   return (
     <div
       data-density={density}
       data-slot="alert"
+      data-appearance={appearance ?? "tint"}
       role="alert"
-      className={cn(alertVariants({ variant }), className)}
+      className={cn(alertVariants({ variant, appearance }), className)}
       {...props}
     />
   );
