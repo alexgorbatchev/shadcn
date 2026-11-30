@@ -291,3 +291,32 @@ export const VerticalRightToLeft: Story = {
     await Default.play?.(context);
   },
 };
+/** A horizontal scrollbar keeps its own strip below the content, so it never reads as an underline of the last line. */
+export const HorizontalScrollbarClearsContent: Story = {
+  render: () => (
+    <ScrollArea
+      aria-label="Release names"
+      className="w-64 border border-border"
+      scrollbars={<ScrollBar orientation="horizontal" />}
+    >
+      <ol className="w-max px-panel pt-panel">
+        <li>Release 1 — the first public build with native scrolling</li>
+        <li data-testid="last-line">Release 2 — the build that added horizontal scrollbars</li>
+      </ol>
+    </ScrollArea>
+  ),
+  play: async ({ canvasElement }) => {
+    const track = await waitFor(() => {
+      const element = canvasElement.querySelector<HTMLElement>(
+        '[data-slot="scroll-area-scrollbar"][data-orientation="horizontal"]',
+      );
+      if (!element) throw new Error("The horizontal scrollbar is not shown");
+      return element;
+    });
+    await waitFor(() => expect(track.getBoundingClientRect().height).toBeGreaterThan(8));
+    const lastLine = within(canvasElement).getByTestId("last-line");
+    const textBottom = lastLine.getBoundingClientRect().bottom;
+    // The whole track sits below the last line of text, so no part of it overlaps the content.
+    await expect(track.getBoundingClientRect().top).toBeGreaterThanOrEqual(textBottom);
+  },
+};

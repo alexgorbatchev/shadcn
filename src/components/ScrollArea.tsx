@@ -25,16 +25,18 @@ function ScrollArea({
       data-slot="scroll-area"
       className={(state) =>
         cn(
-          "relative flex min-h-0 flex-col",
+          "group/scroll-area relative flex min-h-0 flex-col",
           grow && "min-w-0 flex-1",
           typeof className === "function" ? className(state) : className,
         )
       }
       {...props}
     >
+      {/* A horizontal scrollbar overlays the bottom edge, so while one shows the viewport keeps that strip clear and the
+          last line of content never sits under the track. */}
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="size-full min-h-0 flex-1 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1"
+        className="size-full min-h-0 flex-1 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1 group-data-has-overflow-x/scroll-area:group-has-[>[data-slot=scroll-area-scrollbar][data-orientation=horizontal]]/scroll-area:pb-2.5"
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
