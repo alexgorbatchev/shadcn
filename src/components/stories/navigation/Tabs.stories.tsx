@@ -143,6 +143,30 @@ export const Line: Story = {
     await expect(canvas.getByRole("tab", { name: "Overview" })).toHaveFocus();
   },
 };
+/** A consumer can still clear the line variant's selected border. */
+export const LineBorderOverride: Story = {
+  render: (args) => (
+    <Tabs {...args}>
+      <TabsList variant="line" aria-label="Project sections">
+        <TabsTrigger value="overview" className="data-active:border-transparent">
+          Overview
+        </TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">Project overview.</TabsContent>
+    </Tabs>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const overview = canvas.getByRole("tab", { name: "Overview" });
+    const settings = canvas.getByRole("tab", { name: "Settings" });
+    const border = (element: Element): string => getComputedStyle(element).borderTopColor;
+    await Promise.all(document.getAnimations().map((animation) => animation.finished));
+    await expect(border(overview)).toBe("rgba(0, 0, 0, 0)");
+    await userEvent.click(settings);
+    await waitFor(() => expect(border(settings)).not.toBe("rgba(0, 0, 0, 0)"));
+  },
+};
 export const NativeRootCallback: Story = {
   args: { className: (state) => (state.orientation === "horizontal" ? "gap-6" : "gap-2") },
   play: async ({ canvasElement }) => {
