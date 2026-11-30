@@ -162,15 +162,20 @@ function ItemTitle({ density, className, wrap = false, truncate = false, ...prop
   );
 }
 
-type ItemDescriptionProps = ComponentProps<"p"> & IDensityProps;
+type ItemDescriptionProps = ComponentProps<"p"> &
+  IDensityProps & {
+    /** Keep every line of the description visible instead of clamping it to two lines. */
+    wrap?: boolean;
+  };
 
-function ItemDescription({ density, className, ...props }: ItemDescriptionProps): ReactElement {
+function ItemDescription({ density, className, wrap = false, ...props }: ItemDescriptionProps): ReactElement {
   return (
     <p
       data-density={density}
       data-slot="item-description"
       className={cn(
-        "line-clamp-2 text-start text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
+        wrap ? "min-w-0 max-w-full wrap-break-word" : "line-clamp-2",
+        "text-start text-sm leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary",
         className,
       )}
       {...props}

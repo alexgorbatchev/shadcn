@@ -2,7 +2,7 @@ import type { Separator } from "@base-ui/react/separator";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { useState, type MouseEvent } from "react";
-import { FileIcon } from "lucide-react";
+import { ChevronRightIcon, FileIcon } from "lucide-react";
 import { Button } from "../../Button";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../../Avatar";
 import {
@@ -146,6 +146,50 @@ export const WrappedTitle: Story = {
       Number.parseFloat(getComputedStyle(title).lineHeight) * 2,
     );
     await expect(canvas.getByRole("definition")).toHaveTextContent("Saved item details");
+  },
+};
+
+/**
+ * A list row on a phone: the title over one wrapping description. `wrap` keeps every line of the description, and the
+ * leading icon sits on the title's first line while the trailing chevron stays centred on the row.
+ */
+export const WrappedDescription: Story = {
+  render: (args) => (
+    <div data-testid="phone-row" className="w-72">
+      <Item {...args} size="xs" variant="outline">
+        <ItemMedia data-testid="leading-icon" variant="icon" aria-hidden="true">
+          <FileIcon />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle wrap>Brand questionnaire</ItemTitle>
+          <ItemDescription wrap>
+            Studio › Marketing › Launch planning · 3 decisions · waiting 2 d · Your agent replied to your comment
+          </ItemDescription>
+        </ItemContent>
+        <ItemMedia data-testid="trailing-icon" variant="icon" aria-hidden="true">
+          <ChevronRightIcon />
+        </ItemMedia>
+      </Item>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const row = canvas.getByTestId("phone-row");
+    const title = row.querySelector<HTMLElement>('[data-slot="item-title"]')!;
+    const description = row.querySelector<HTMLElement>('[data-slot="item-description"]')!;
+    // Every line of the description shows: it wraps to three lines here and nothing is clamped.
+    const lineHeight = Number.parseFloat(getComputedStyle(description).lineHeight);
+    await expect(description.getBoundingClientRect().height).toBeGreaterThan(lineHeight * 2.5);
+    await expect(description.scrollHeight).toBeLessThanOrEqual(description.clientHeight);
+    // The leading icon is centred on the title's first line, not on the whole block.
+    const titleBox = title.getBoundingClientRect();
+    const titleLine = Number.parseFloat(getComputedStyle(title).lineHeight);
+    const icon = canvas.getByTestId("leading-icon").querySelector("svg")!.getBoundingClientRect();
+    await expect(Math.abs(icon.top + icon.height / 2 - (titleBox.top + titleLine / 2))).toBeLessThanOrEqual(0.5);
+    // The chevron stays centred on the row.
+    const rowBox = row.querySelector('[data-slot="item"]')!.getBoundingClientRect();
+    const chevron = canvas.getByTestId("trailing-icon").getBoundingClientRect();
+    await expect(Math.abs(chevron.top + chevron.height / 2 - (rowBox.top + rowBox.height / 2))).toBeLessThanOrEqual(1);
   },
 };
 
