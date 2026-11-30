@@ -147,49 +147,57 @@ test("Tab into a scrolled data grid shows the cursor row's whole ring below the 
   expect(row.getBoundingClientRect().bottom).toBeLessThanOrEqual(viewport.getBoundingClientRect().bottom);
 });
 
-/** The columns at the row's leading edge that show the colour, read at the row's middle. */
+/** The columns, counted from the row's leading edge, that show the colour, read at the row's middle. */
 async function leadingColumns(row: HTMLElement, color: string): Promise<number[]> {
   const container = row.closest<HTMLElement>("[data-slot=table-container]")!;
   const pixelAt = await readPaintedPixels(container);
   const bounds = row.getBoundingClientRect();
   const y = bounds.top - container.getBoundingClientRect().top + bounds.height / 2;
   const expected = tokenColor(container, color);
-  return Array.from({ length: 12 }, (_, x) => x).filter((x) => isSameColor(pixelAt(x + 0.5, y), expected));
+  const isRightToLeft = getComputedStyle(row).direction === "rtl";
+  return Array.from({ length: 12 }, (_, x) => x).filter((x) =>
+    isSameColor(pixelAt(isRightToLeft ? bounds.width - x - 0.5 : x + 0.5, y), expected),
+  );
 }
 
 // The Neutral dark preset gives the ring and the selection edge different colours, so each can be counted alone.
-test("a focused selected row keeps its selection edge and its stripe beside the ring", async () => {
-  const screen = await render(
-    <ThemeProvider forcedTheme="dark" preset="shadcn">
-      <div className="w-64 bg-background p-4 text-foreground">
-        <Button>Before</Button>
-        <Table aria-label="Deployments" className="transition-none [&_tr]:transition-none">
-          <TableBody>
-            <TableRow tabIndex={0} aria-selected>
-              <TableCell className="ps-10">Selected</TableCell>
-            </TableRow>
-            <TableRow tabIndex={0} aria-selected stripe="rgb(0, 144, 255)">
-              <TableCell className="ps-10">Both</TableCell>
-            </TableRow>
-          </TableBody>
-        </Table>
-      </div>
-    </ThemeProvider>,
-  );
-  const selected = screen.getByRole("row", { name: "Selected" }).element() as HTMLElement;
-  const both = screen.getByRole("row", { name: "Both" }).element() as HTMLElement;
-  expect(await leadingColumns(selected, "var(--primary)")).toEqual([0, 1, 2]);
-  expect(await leadingColumns(both, "rgb(0, 144, 255)")).toEqual([3, 4, 5, 6]);
-  screen.getByRole("button", { name: "Before" }).element().focus();
-  await userEvent.keyboard("{Tab}");
-  expect(focusedRow()).toBe(selected);
-  expect(await leadingColumns(selected, "var(--primary)")).toEqual([2, 3, 4]);
-  await userEvent.keyboard("{Tab}");
-  expect(focusedRow()).toBe(both);
-  // Both cues stay visible in the space they take without the ring, so neither reaches further under the text.
-  expect(await leadingColumns(both, "var(--primary)")).toEqual([2, 3]);
-  expect(await leadingColumns(both, "rgb(0, 144, 255)")).toEqual([4, 5, 6]);
-});
+test.each(["ltr", "rtl"])(
+  "a focused selected row keeps its selection edge and stripe beside the ring in %s",
+  async (dir) => {
+    const screen = await render(
+      <ThemeProvider forcedTheme="dark" preset="shadcn">
+        <div className="w-64 bg-background p-4 text-foreground">
+          <Button>Before</Button>
+          <Table aria-label="Deployments" dir={dir} className="transition-none [&_tr]:transition-none">
+            <TableBody>
+              <TableRow tabIndex={0} aria-selected>
+                <TableCell className="ps-10">Selected</TableCell>
+                <TableCell />
+              </TableRow>
+              <TableRow tabIndex={0} aria-selected stripe="rgb(0, 144, 255)">
+                <TableCell className="ps-10">Both</TableCell>
+                <TableCell />
+              </TableRow>
+            </TableBody>
+          </Table>
+        </div>
+      </ThemeProvider>,
+    );
+    const selected = screen.getByRole("row", { name: "Selected" }).element() as HTMLElement;
+    const both = screen.getByRole("row", { name: "Both" }).element() as HTMLElement;
+    expect(await leadingColumns(selected, "var(--primary)")).toEqual([0, 1, 2]);
+    expect(await leadingColumns(both, "rgb(0, 144, 255)")).toEqual([3, 4, 5, 6]);
+    screen.getByRole("button", { name: "Before" }).element().focus();
+    await userEvent.keyboard("{Tab}");
+    expect(focusedRow()).toBe(selected);
+    expect(await leadingColumns(selected, "var(--primary)")).toEqual([2, 3, 4]);
+    await userEvent.keyboard("{Tab}");
+    expect(focusedRow()).toBe(both);
+    // Both cues stay visible in the space they take without the ring, so neither reaches further under the text.
+    expect(await leadingColumns(both, "var(--primary)")).toEqual([2, 3]);
+    expect(await leadingColumns(both, "rgb(0, 144, 255)")).toEqual([4, 5, 6]);
+  },
+);
 
 test("forced colors paint the ring over a pinned column and a whole outline on a flush Marker", async () => {
   await commands.emulateForcedColors("active");

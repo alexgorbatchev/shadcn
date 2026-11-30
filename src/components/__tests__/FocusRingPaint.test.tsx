@@ -380,17 +380,20 @@ test.each(pins)("focus moves no row or cell when the column is pinned: %s", asyn
   expect([container.scrollWidth, container.scrollHeight]).toEqual(overflow);
 });
 
-test.each(appearances)(
-  "a focused striped row keeps its whole stripe beside the ring in $preset $theme $density",
-  async ({ preset, theme, density }) => {
+const directedAppearances = appearances.flatMap((appearance) => directions.map((dir) => ({ ...appearance, dir })));
+
+test.each(directedAppearances)(
+  "a focused striped row keeps its whole stripe beside the ring in $preset $theme $density $dir",
+  async ({ preset, theme, density, dir }) => {
     const screen = await render(
       <ThemeProvider forcedTheme={theme} preset={preset}>
         <DensityProvider density={density}>
           <div className="w-64 bg-background p-4">
-            <Table aria-label="Deployments">
+            <Table aria-label="Deployments" dir={dir} layout="fixed">
               <TableBody>
                 <TableRow tabIndex={0} aria-label="Striped" stripe={stripeColor}>
                   <TableCell className="ps-8">Striped</TableCell>
+                  <TableCell>Live</TableCell>
                 </TableRow>
               </TableBody>
             </Table>
@@ -401,10 +404,14 @@ test.each(appearances)(
     const row = screen.getByRole("row", { name: "Striped" }).element() as HTMLElement;
     const container = row.closest<HTMLElement>("[data-slot=table-container]")!;
     const stripe = tokenColor(container, stripeColor);
+    const { width } = container.getBoundingClientRect();
+    /** The stripe's pixel columns, counted from the row's leading edge. */
     const stripeColumns = async (): Promise<number[]> => {
       const pixelAt = await readPaintedPixels(container);
       const y = row.getBoundingClientRect().height / 2;
-      return [0, 1, 2, 3, 4, 5, 6, 7, 8].filter((x) => isSameColor(pixelAt(x + 0.5, y), stripe));
+      return Array.from({ length: width }, (_, x) => x).filter((x) =>
+        isSameColor(pixelAt(dir === "rtl" ? width - x - 0.5 : x + 0.5, y), stripe),
+      );
     };
     expect(await stripeColumns()).toEqual([0, 1, 2, 3]);
     focusVisibly(row);
@@ -412,9 +419,7 @@ test.each(appearances)(
   },
 );
 
-const markerCases = appearances.flatMap((appearance) => directions.map((dir) => ({ ...appearance, dir })));
-
-test.each(markerCases)(
+test.each(directedAppearances)(
   "a Marker flush with a clipping container shows its whole outline in $preset $theme $density $dir",
   async ({ preset, theme, density, dir }) => {
     const screen = await render(

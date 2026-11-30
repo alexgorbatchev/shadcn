@@ -99,17 +99,19 @@ function TableRow({ density, className, stripe, style, ...props }: TableRowProps
       data-stripe={stripe ? "" : undefined}
       style={stripe ? { ...style, ["--row-stripe" as string]: stripe } : style}
       className={cn(
-        "border-b transition-colors outline-none hover:bg-muted/50 has-aria-expanded:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid data-[state=selected]:bg-muted aria-selected:bg-primary/10 aria-selected:shadow-[inset_3px_0_0_var(--primary)] aria-selected:hover:bg-primary/15",
+        "border-b transition-colors outline-none hover:bg-muted/50 has-aria-expanded:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid data-[state=selected]:bg-muted aria-selected:bg-primary/10 aria-selected:shadow-[inset_calc(3*var(--row-lead))_0_0_var(--primary)] aria-selected:hover:bg-primary/15",
         // Scroll containers clip anything outside a row, so the ring stays inside it; `!` outranks the forced-colors outline in
         // theme.css, which would otherwise draw it outside.
         "forced-colors:focus-visible:-outline-offset-2!",
         // An opaque pinned cell hides the row's ring, so it draws its own part of it again. The other cells stay unpositioned:
         // they show the row's ring, and a position would cover a pinned cell and capture a link stretched over the row.
         "[&:focus-visible>:is(.sticky,[style*=sticky])]:after:pointer-events-none [&:focus-visible>:is(.sticky,[style*=sticky])]:after:absolute [&:focus-visible>:is(.sticky,[style*=sticky])]:after:inset-0 [&:focus-visible>:is(.sticky,[style*=sticky])]:after:border-y-2 [&:focus-visible>:is(.sticky,[style*=sticky])]:after:border-ring [&:focus-visible>:is(.sticky,[style*=sticky]):first-child]:after:border-s-2 [&:focus-visible>:is(.sticky,[style*=sticky]):last-child]:after:border-e-2 forced-colors:[&:focus-visible>:is(.sticky,[style*=sticky])]:after:border-[Highlight]",
-        "data-stripe:[&>td:first-child]:shadow-[inset_4px_0_0_var(--row-stripe)] data-stripe:aria-selected:[&>td:first-child]:shadow-[inset_3px_0_0_var(--primary),inset_7px_0_0_var(--row-stripe)]",
+        // Shadow offsets are physical, so the selection edge and the stripe take their sign from the row's direction.
+        "[--row-lead:1px] [&:dir(rtl)]:[--row-lead:-1px]",
+        "data-stripe:[&>td:first-child]:shadow-[inset_calc(4*var(--row-lead))_0_0_var(--row-stripe)] data-stripe:aria-selected:[&>td:first-child]:shadow-[inset_calc(3*var(--row-lead))_0_0_var(--primary),inset_calc(7*var(--row-lead))_0_0_var(--row-stripe)]",
         // The ring covers the outer 2px, so the selection edge and the stripe move inside it. Together they narrow to stay
         // within their usual 7px, which already reaches the text in the compact density.
-        "focus-visible:aria-selected:shadow-[inset_5px_0_0_var(--primary)] focus-visible:data-stripe:[&>td:first-child]:shadow-[inset_6px_0_0_var(--row-stripe)] focus-visible:data-stripe:aria-selected:[&>td:first-child]:shadow-[inset_4px_0_0_var(--primary),inset_7px_0_0_var(--row-stripe)]",
+        "focus-visible:aria-selected:shadow-[inset_calc(5*var(--row-lead))_0_0_var(--primary)] focus-visible:data-stripe:[&>td:first-child]:shadow-[inset_calc(6*var(--row-lead))_0_0_var(--row-stripe)] focus-visible:data-stripe:aria-selected:[&>td:first-child]:shadow-[inset_calc(4*var(--row-lead))_0_0_var(--primary),inset_calc(7*var(--row-lead))_0_0_var(--row-stripe)]",
         className,
       )}
       {...props}
