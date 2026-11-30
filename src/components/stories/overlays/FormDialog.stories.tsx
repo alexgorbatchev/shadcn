@@ -226,6 +226,53 @@ export const ErrorActionLight: Story = {
 };
 export const ErrorActionDark: Story = { ...ErrorActionLight, globals: { theme: "dark" } };
 
+/** Enter in a field submits the form once, and Enter on the error's action runs only the action. */
+export const ErrorActionKeyboard: Story = {
+  args: {
+    error: renderErrorLines(1),
+    errorAction: (
+      <>
+        <Button onClick={onReload}>Reload project</Button>
+        <button type="button" onClick={onReload}>
+          Reload settings
+        </button>
+      </>
+    ),
+  },
+  play: async ({ canvasElement, userEvent, args }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Edit project" }));
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Edit project" });
+    await waitFor(() => expect(dialog).toBeVisible());
+    onReload.mockClear();
+    await userEvent.click(within(dialog).getByRole("textbox", { name: "Project name" }));
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onSubmit).toHaveBeenCalledOnce();
+    await expect(onReload).not.toHaveBeenCalled();
+    for (const [index, name] of ["Reload project", "Reload settings"].entries()) {
+      await userEvent.tab();
+      await expect(within(dialog).getByRole("button", { name })).toHaveFocus();
+      await userEvent.keyboard("{Enter}");
+      await expect(onReload).toHaveBeenCalledTimes(index + 1);
+    }
+    await expect(args.onSubmit).toHaveBeenCalledOnce();
+    await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+  },
+};
+
+/** A number from a condition such as `count && <Button />` stays in the actions row, outside the message. */
+export const ErrorActionNumber: Story = {
+  args: { error: renderErrorLines(1), errorAction: 0 },
+  play: async ({ canvasElement, userEvent }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Edit project" }));
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Edit project" });
+    await waitFor(() => expect(dialog).toBeVisible());
+    const alert = within(dialog).getByRole("alert");
+    await expect(alert.querySelector('[data-slot="alert-actions"]')).toHaveTextContent("0");
+    await expectIconBesideMessage(alert);
+    await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+  },
+};
+
 /** Without an error there is no alert, and its action is not shown. */
 export const ErrorActionWithoutError: Story = {
   args: { errorAction: <Button>Reload project</Button> },

@@ -30,7 +30,10 @@ interface IFormDialogProps extends IDensityProps {
   cancelLabel?: string;
   /** The message of an error alert below the body. The alert is a live region, so its message is announced. */
   error?: ReactNode;
-  /** What to do about the error, below its message and announced with it. Renders nothing without `error`. */
+  /**
+   * A button that acts on the error, below its message and in the same alert. Use `Button`, or a native button with
+   * `type="button"`, so it never submits the form. Renders nothing without `error`.
+   */
   errorAction?: ReactNode;
   children: ReactNode;
 }
@@ -55,6 +58,7 @@ export function FormDialog({
   children,
 }: IFormDialogProps): ReactElement {
   const isFullscreen = size === "fullscreen";
+  const hasErrorAction = errorAction != null && typeof errorAction !== "boolean";
   const body = (
     <>
       <ScrollArea density={density} grow={isFullscreen}>
@@ -64,7 +68,7 @@ export function FormDialog({
             <Alert variant="destructive" density={density}>
               <CircleAlertIcon aria-hidden="true" />
               <AlertDescription>{error}</AlertDescription>
-              {errorAction && <AlertActions>{errorAction}</AlertActions>}
+              {hasErrorAction && <AlertActions>{errorAction}</AlertActions>}
             </Alert>
           )}
         </div>

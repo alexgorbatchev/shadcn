@@ -115,9 +115,9 @@ function AlertAction({ density, className, ...props }: AlertActionProps): ReactE
 type AlertActionsProps = ComponentProps<"div"> & IDensityProps;
 
 /**
- * Actions in a row of their own below the alert's title and description. Use it, rather than the description, for
- * buttons that follow the message: the icon stays centred on the title and the description. Without content it takes up
- * no space.
+ * Actions in a row of their own below the alert's title and description. Place it after them. Use it, rather than the
+ * description, for buttons that follow the message: the icon stays centred on the title and the description. Without
+ * content it takes up no space.
  */
 function AlertActions({ density, className, ...props }: AlertActionsProps): ReactElement {
   return (
