@@ -1,9 +1,11 @@
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import { beforeEach, expect, test } from "vitest";
 import { render } from "vitest-browser-react";
+import { userEvent } from "vitest/browser";
 import { fitViewport, isSameColor, readPaintedPixels, tokenColor } from "../../../.storybook/paintedPixels";
 import type { Density } from "../../density/types";
 import type { ThemePreset } from "../../theme/types";
+import { Button } from "../Button";
 import { DensityProvider } from "../DensityProvider";
 import { Marker, MarkerContent } from "../Marker";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../Table";
@@ -20,17 +22,29 @@ interface IAppearance {
   density: Density;
 }
 
+/** How a consumer pins the first column: with a z-index, without one, with an inline style, or not at all. */
+type Pin = "stacked" | "unstacked" | "inline" | "none";
+
 interface IPinnedRowsProps extends IAppearance {
   dir: Direction;
   width: number;
-  isPinned?: boolean;
+  pin?: Pin;
 }
 
 const stripeColor = "rgb(0, 144, 255)";
+const siblingColor = "rgb(0, 200, 80)";
 
-function PinnedRows({ preset, theme, density, dir, width, isPinned = true }: IPinnedRowsProps): ReactElement {
-  const pinned = isPinned ? "sticky start-0 z-10 w-40 bg-background" : "w-40";
-  const cellClass = isPinned ? "bg-background" : undefined;
+const pinClasses: Record<Pin, string> = {
+  stacked: "sticky start-0 z-10 w-40 bg-background",
+  unstacked: "sticky start-0 w-40 bg-background",
+  inline: "w-40 bg-background",
+  none: "w-40",
+};
+
+function PinnedRows({ preset, theme, density, dir, width, pin = "stacked" }: IPinnedRowsProps): ReactElement {
+  const pinStyle: CSSProperties | undefined =
+    pin === "inline" ? { position: "sticky", insetInlineStart: 0 } : undefined;
+  const cellClass = pin === "none" ? undefined : "bg-background";
   return (
     <ThemeProvider forcedTheme={theme} preset={preset}>
       <DensityProvider density={density}>
@@ -44,7 +58,9 @@ function PinnedRows({ preset, theme, density, dir, width, isPinned = true }: IPi
               <TableBody>
                 {["Gateway", "Worker", "Scheduler"].map((name) => (
                   <TableRow key={name} tabIndex={0} aria-label={name}>
-                    <TableCell className={pinned}>{name}</TableCell>
+                    <TableCell className={pinClasses[pin]} style={pinStyle}>
+                      {name}
+                    </TableCell>
                     <TableCell className={cellClass}>Live</TableCell>
                   </TableRow>
                 ))}
@@ -100,6 +116,10 @@ const appearances = presets.flatMap((preset) =>
 const pinnedCases = appearances.flatMap((appearance) =>
   directions.flatMap((dir) => [365, 150].map((width) => ({ ...appearance, dir, width }))),
 );
+const pins = ["stacked", "unstacked", "inline", "none"] as const;
+const otherPinCases = (["unstacked", "inline"] as const).flatMap((pin) =>
+  directions.flatMap((dir) => densities.map((density) => ({ pin, dir, density }))),
+);
 const reference: IAppearance = { preset: "devhost", theme: "light", density: "comfortable" };
 
 test.each(pinnedCases)(
@@ -121,9 +141,131 @@ test.each(pinnedCases)(
   },
 );
 
+test.each(otherPinCases)(
+  "a focused row keeps its $pin pinned column above the cells it covers, ring included, in $density $dir",
+  async ({ pin, dir, density }) => {
+    const screen = await render(<PinnedRows {...reference} density={density} dir={dir} width={365} pin={pin} />);
+    const row = screen.getByRole("row", { name: "Worker" }).element() as HTMLTableRowElement;
+    const container = row.closest<HTMLElement>("[data-slot=table-container]")!;
+    const pinned = row.cells[0]!;
+    const sibling = row.cells[1]!;
+    // Nothing else has the sibling's colour, so a pixel shows which cell is on top.
+    sibling.style.backgroundColor = siblingColor;
+    container.scrollLeft = dir === "rtl" ? -95 : 95;
+    const view = container.getBoundingClientRect();
+    const bounds = row.getBoundingClientRect();
+    const offsets = [8, 100, 150].map((offset) => (dir === "rtl" ? view.width - offset : offset));
+    const expectPinnedOnTop = async (): Promise<void> => {
+      const pixelAt = await readPaintedPixels(container);
+      const covered = tokenColor(container, siblingColor);
+      for (const x of offsets) {
+        expect(document.elementFromPoint(view.left + x, bounds.top + bounds.height / 2)).toBe(pinned);
+        for (const depth of [4.5, bounds.height / 2, bounds.height - 4.5])
+          expect(isSameColor(pixelAt(x, bounds.top - view.top + depth), covered)).toBe(false);
+      }
+    };
+    await expectPinnedOnTop();
+    focusVisibly(row);
+    await expectPinnedOnTop();
+    for (const x of [...offsets, dir === "rtl" ? 6 : view.width - 6]) await expectWholeRing(row, container, x);
+  },
+);
+
+const stretchedLinks = [
+  { link: "a link", className: "absolute inset-0", pseudo: undefined },
+  { link: "a link's overlay", className: "after:absolute after:inset-0", pseudo: "::after" },
+];
+const stretchedRows = [
+  { name: "plain", props: {} },
+  { name: "selected", props: { "aria-selected": true } },
+  { name: "striped", props: { stripe: stripeColor } },
+  { name: "selected and striped", props: { "aria-selected": true, stripe: stripeColor } },
+];
+const stretchedCases = stretchedLinks.flatMap((link) =>
+  stretchedRows.flatMap((row) => directions.map((dir) => ({ ...link, ...row, dir }))),
+);
+
+test.each(stretchedCases)(
+  "Tab leaves $link stretched over a $name row in $dir",
+  async ({ className, pseudo, props, dir }) => {
+    const screen = await render(
+      <ThemeProvider forcedTheme="light">
+        <div className="w-96 bg-background p-4">
+          <Button>Before</Button>
+          <Table aria-label="Deployments" dir={dir} layout="fixed">
+            <TableBody>
+              <TableRow tabIndex={0} aria-label="Gateway" className="relative" {...props}>
+                <TableCell>
+                  <a href="#gateway" className={className}>
+                    Gateway
+                  </a>
+                </TableCell>
+                <TableCell>Live</TableCell>
+              </TableRow>
+            </TableBody>
+          </Table>
+        </div>
+      </ThemeProvider>,
+    );
+    const row = screen.getByRole("row", { name: "Gateway" }).element() as HTMLTableRowElement;
+    const anchor = screen.getByRole("link", { name: "Gateway" }).element();
+    const bounds = row.getBoundingClientRect();
+    const expectStretched = (): void => {
+      for (const fraction of [0.02, 0.25, 0.49, 0.51, 0.75, 0.98])
+        expect(
+          document.elementFromPoint(bounds.left + bounds.width * fraction, bounds.top + bounds.height / 2),
+          `${fraction} of the row`,
+        ).toBe(anchor);
+    };
+    const measure = (): object => {
+      const { width, height } = getComputedStyle(anchor, pseudo);
+      return { width, height, bounds: anchor.getBoundingClientRect().toJSON() as object };
+    };
+    expectStretched();
+    const before = measure();
+    screen.getByRole("button", { name: "Before" }).element().focus();
+    await userEvent.keyboard("{Tab}");
+    expect(document.activeElement).toBe(row);
+    expect(getComputedStyle(row).outlineStyle).toBe("solid");
+    expectStretched();
+    expect(measure()).toEqual(before);
+  },
+);
+
+test("focus leaves a consumer's own cell decoration alone", async () => {
+  const screen = await render(
+    <ThemeProvider forcedTheme="light">
+      <div className="w-96 bg-background p-4">
+        <Table aria-label="Deployments" layout="fixed">
+          <TableBody>
+            <TableRow tabIndex={0} aria-label="Gateway">
+              <TableCell className="relative after:absolute after:end-2 after:top-2 after:size-2 after:bg-success">
+                Gateway
+              </TableCell>
+              <TableCell>Live</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </div>
+    </ThemeProvider>,
+  );
+  const row = screen.getByRole("row", { name: "Gateway" }).element() as HTMLTableRowElement;
+  const decoration = getComputedStyle(row.cells[0]!, "::after");
+  const measure = (): string[] => [
+    decoration.top,
+    decoration.width,
+    decoration.height,
+    decoration.borderTopWidth,
+    decoration.pointerEvents,
+  ];
+  const before = measure();
+  focusVisibly(row);
+  expect(measure()).toEqual(before);
+});
+
 // The devhost ring is magenta, which no text antialiases to, so the whole table can be searched for it.
-test.each([true, false])("no part of the ring leaves the row when the column is pinned: %s", async (isPinned) => {
-  const screen = await render(<PinnedRows {...reference} dir="ltr" width={365} isPinned={isPinned} />);
+test.each(pins)("no part of the ring leaves the row when the column is pinned: %s", async (pin) => {
+  const screen = await render(<PinnedRows {...reference} dir="ltr" width={365} pin={pin} />);
   const row = screen.getByRole("row", { name: "Worker" }).element() as HTMLTableRowElement;
   const container = row.closest<HTMLElement>("[data-slot=table-container]")!;
   focusVisibly(row);
@@ -222,8 +364,8 @@ test.each(directions)("a column pinned at the reading end draws the ring's end e
   await expectWholeRing(row, container, dir === "rtl" ? 10 : width - 10);
 });
 
-test.each([true, false])("focus moves no row or cell when the column is pinned: %s", async (isPinned) => {
-  const screen = await render(<PinnedRows {...reference} dir="ltr" width={365} isPinned={isPinned} />);
+test.each(pins)("focus moves no row or cell when the column is pinned: %s", async (pin) => {
+  const screen = await render(<PinnedRows {...reference} dir="ltr" width={365} pin={pin} />);
   const row = screen.getByRole("row", { name: "Worker" }).element() as HTMLTableRowElement;
   const container = row.closest<HTMLElement>("[data-slot=table-container]")!;
   const measure = (): number[] =>

@@ -103,9 +103,9 @@ function TableRow({ density, className, stripe, style, ...props }: TableRowProps
         // Scroll containers clip anything outside a row, so the ring stays inside it; `!` outranks the forced-colors outline in
         // theme.css, which would otherwise draw it outside.
         "forced-colors:focus-visible:-outline-offset-2!",
-        // An opaque pinned cell hides the row's ring, so each cell draws its own part of it again. `:where` positions cells for
-        // that without overriding a pinned cell's own position.
-        "[:where(&:focus-visible>*)]:relative [&:focus-visible>*]:after:pointer-events-none [&:focus-visible>*]:after:absolute [&:focus-visible>*]:after:inset-0 [&:focus-visible>*]:after:border-y-2 [&:focus-visible>*]:after:border-ring [&:focus-visible>*:first-child]:after:border-s-2 [&:focus-visible>*:last-child]:after:border-e-2 forced-colors:[&:focus-visible>*]:after:border-[Highlight]",
+        // An opaque pinned cell hides the row's ring, so it draws its own part of it again. The other cells stay unpositioned:
+        // they show the row's ring, and a position would cover a pinned cell and capture a link stretched over the row.
+        "[&:focus-visible>:is(.sticky,[style*=sticky])]:after:pointer-events-none [&:focus-visible>:is(.sticky,[style*=sticky])]:after:absolute [&:focus-visible>:is(.sticky,[style*=sticky])]:after:inset-0 [&:focus-visible>:is(.sticky,[style*=sticky])]:after:border-y-2 [&:focus-visible>:is(.sticky,[style*=sticky])]:after:border-ring [&:focus-visible>:is(.sticky,[style*=sticky]):first-child]:after:border-s-2 [&:focus-visible>:is(.sticky,[style*=sticky]):last-child]:after:border-e-2 forced-colors:[&:focus-visible>:is(.sticky,[style*=sticky])]:after:border-[Highlight]",
         "data-stripe:[&>td:first-child]:shadow-[inset_4px_0_0_var(--row-stripe)] data-stripe:aria-selected:[&>td:first-child]:shadow-[inset_3px_0_0_var(--primary),inset_7px_0_0_var(--row-stripe)]",
         // The ring covers the outer 2px, so the selection edge and the stripe move inside it. Together they narrow to stay
         // within their usual 7px, which already reaches the text in the compact density.

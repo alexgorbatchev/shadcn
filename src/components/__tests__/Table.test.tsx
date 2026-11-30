@@ -201,8 +201,8 @@ test("forced colors paint the ring over a pinned column and a whole outline on a
         <Table aria-label="Deployments" className="w-[690px] table-fixed [&_tr]:transition-none">
           <TableBody>
             <TableRow tabIndex={0}>
-              <TableCell className="sticky start-0 z-10 w-40 bg-background">Pinned</TableCell>
-              <TableCell>Live</TableCell>
+              <TableCell className="sticky start-0 w-40 bg-background">Pinned</TableCell>
+              <TableCell className="bg-background">Live</TableCell>
             </TableRow>
           </TableBody>
         </Table>
@@ -223,8 +223,11 @@ test("forced colors paint the ring over a pinned column and a whole outline on a
   const highlight = tokenColor(container, "Highlight");
   const bottom = row.getBoundingClientRect().bottom - container.getBoundingClientRect().top;
   const depths = [0.5, 1.5, 2.5];
-  expect(depths.some((depth) => isSameColor(rowPixels(100, depth), highlight))).toBe(true);
-  expect(depths.some((depth) => isSameColor(rowPixels(100, bottom - depth), highlight))).toBe(true);
+  // The pinned cell and the ordinary one beyond it.
+  for (const x of [100, 200]) {
+    expect(depths.some((depth) => isSameColor(rowPixels(x, depth), highlight))).toBe(true);
+    expect(depths.some((depth) => isSameColor(rowPixels(x, bottom - depth), highlight))).toBe(true);
+  }
   await userEvent.keyboard("{Tab}");
   const button = screen.getByRole("button", { name: "Revert change" }).element();
   expect(document.activeElement).toBe(button);

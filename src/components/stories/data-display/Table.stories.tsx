@@ -779,8 +779,9 @@ function PinnedColumnExample(args: ComponentProps<typeof Table>): ReactElement {
 }
 
 /**
- * A pinned column's opaque cells hide the ring the row paints beneath them. Each cell draws its own part of the ring
- * again, so it stays visible while the table scrolls under the pinned column.
+ * A pinned column's opaque cells hide the ring the row paints beneath them. A cell pinned by the `sticky` class or an
+ * inline `position: sticky` draws its own part of the ring again in its `::after`, so the ring stays visible while the
+ * table scrolls under it. Focus leaves the row's other cells as they are.
  */
 export const KeyboardFocusPinnedColumn: Story = {
   render: PinnedColumnExample,
@@ -795,6 +796,9 @@ export const KeyboardFocusPinnedColumn: Story = {
     const ring = getComputedStyle(pinned, "::after");
     const bounds = pinned.getBoundingClientRect();
     await expect(getComputedStyle(pinned).position).toBe("sticky");
+    const ordinary = within(row).getByRole("cell", { name: "Live" });
+    await expect(getComputedStyle(ordinary).position).toBe("static");
+    await expect(getComputedStyle(ordinary, "::after").content).toBe("none");
     // The pinned cell draws the ring's top, bottom and leading edges over its own background, and lets the pointer through.
     for (const width of [ring.borderTopWidth, ring.borderBottomWidth, ring.borderInlineStartWidth])
       await expect(width).toBe("2px");
