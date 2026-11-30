@@ -1,7 +1,8 @@
+import type { ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CircleAlertIcon, TriangleAlertIcon } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";
-import { Alert, AlertAction, AlertDescription, AlertTitle } from "../../Alert";
+import { Alert, AlertAction, AlertActions, AlertDescription, AlertTitle } from "../../Alert";
 import { Button } from "../../Button";
 
 const meta: Meta<typeof Alert> = {
@@ -127,7 +128,7 @@ function getRgba(color: string): [number, number, number, number] {
   return [red, green, blue, alpha / 255];
 }
 
-/** #4671: an alert in the outline appearance, its tone in the border, title, description and icon, with no fill. */
+/** An alert in the outline appearance, its tone in the border, title, description and icon, with no fill. */
 export const Outline: Story = {
   args: { appearance: "outline", variant: "success" },
   play: async ({ canvasElement }) => {
@@ -140,7 +141,7 @@ export const Outline: Story = {
 };
 
 /**
- * #4671: every variant shares one weight scale. In the tint appearance each has a pale wash of its tone (at most 10%
+ * Every variant shares one weight scale. In the tint appearance each has a pale wash of its tone (at most 10%
  * opaque) behind text in that tone, so a routine success is no louder than a failure; in the outline appearance each
  * has no fill and a fully opaque border in its tone. Coloured variants colour the title, the description and the icon
  * alike; the default keeps the ordinary border and a muted description.
@@ -237,7 +238,7 @@ function getTextBlock(alert: HTMLElement): DOMRect {
 }
 
 /**
- * #4630: the icon is centred on the whole text block, title and description together, with a title only, a one-line
+ * The icon is centred on the whole text block, title and description together, with a title only, a one-line
  * description and a wrapping one, in every variant and density.
  */
 export const IconCentredOnText: Story = {
@@ -281,7 +282,7 @@ export const IconCentredOnText: Story = {
 };
 
 /**
- * #4630: an action's label shares the title's baseline, it adds no space between the title and the description, and a
+ * An action's label shares the title's baseline, it adds no space between the title and the description, and a
  * title-only alert with an action is no taller than the action plus the alert's padding.
  */
 export const ActionOnTitleBaseline: Story = {
@@ -350,5 +351,311 @@ export const ActionOnTitleBaseline: Story = {
         await expect(alert.getBoundingClientRect().height).toBeLessThanOrEqual(content + chrome + 0.5);
       } else await expect(Math.abs(gap(alert) - gap(twin))).toBeLessThanOrEqual(0.5);
     }
+  },
+};
+
+const lineCounts = [1, 2, 3] as const;
+const directions = ["ltr", "rtl"] as const;
+
+function renderLines(lines: number): ReactElement {
+  return (
+    <>
+      {Array.from({ length: lines }, (_, line) => (
+        <span key={line} className="block">
+          Line {line + 1} of it.
+        </span>
+      ))}
+    </>
+  );
+}
+
+function getChild(alert: HTMLElement, slot: string): HTMLElement | null {
+  return alert.querySelector<HTMLElement>(`:scope > [data-slot=${slot}]`);
+}
+
+/** The alert's own title and description, without those of an alert nested in it. */
+function getOwnText(alert: HTMLElement): DOMRect[] {
+  return [getChild(alert, "alert-title"), getChild(alert, "alert-description")].flatMap((part) =>
+    part ? [part.getBoundingClientRect()] : [],
+  );
+}
+
+/**
+ * The icon is centred on the alert's own title and description and 8px from them, and the actions stand below the text,
+ * from the text's start to the alert's inside edge.
+ */
+async function expectActionsBelowText(alert: HTMLElement): Promise<void> {
+  const name = alert.dataset.case;
+  const icon = alert.querySelector(":scope > svg")?.getBoundingClientRect();
+  const actions = getChild(alert, "alert-actions")?.getBoundingClientRect();
+  if (!icon || !actions) throw new Error(`The alert has no icon or no actions: ${name}`);
+  const text = getOwnText(alert);
+  const top = Math.min(...text.map((rect) => rect.top));
+  const bottom = Math.max(...text.map((rect) => rect.bottom));
+  await expect(Math.abs(getCentre(icon) - (top + bottom) / 2), name).toBeLessThanOrEqual(1);
+  await expect(actions.top, name).toBeGreaterThan(bottom);
+  const isRtl = getComputedStyle(alert).direction === "rtl";
+  const bounds = alert.getBoundingClientRect();
+  for (const rect of [...text, actions]) {
+    await expect(isRtl ? icon.left - rect.right : rect.left - icon.right, name).toBeCloseTo(8, 0);
+    await expect(rect.left, name).toBeGreaterThanOrEqual(bounds.left);
+    await expect(rect.right, name).toBeLessThanOrEqual(bounds.right);
+  }
+  const controls = alert.querySelectorAll(":scope > [data-slot=alert-actions] [data-slot=button]");
+  await expect(controls.length, name).toBeGreaterThan(0);
+  for (const control of controls) {
+    const rect = control.getBoundingClientRect();
+    await expect(rect.left, name).toBeGreaterThanOrEqual(actions.left - 0.5);
+    await expect(rect.right, name).toBeLessThanOrEqual(actions.right + 0.5);
+  }
+}
+
+const onRetry = fn();
+
+/** Actions that follow the message go in `AlertActions`, a row below the text that leaves the icon beside the text. */
+export const WithActions: Story = {
+  args: { variant: "destructive" },
+  render: (args) => (
+    <Alert {...args}>
+      <CircleAlertIcon aria-hidden="true" />
+      <AlertTitle>Changes not saved</AlertTitle>
+      <AlertDescription>The server did not answer. Check the connection, then save again.</AlertDescription>
+      <AlertActions>
+        <Button size="sm" variant="outline" onClick={onRetry}>
+          Save again
+        </Button>
+        <Button size="sm" variant="ghost">
+          Discard changes
+        </Button>
+      </AlertActions>
+    </Alert>
+  ),
+  play: async ({ canvasElement }) => {
+    const alert = within(canvasElement).getByRole("alert");
+    await expectActionsBelowText(alert);
+    await userEvent.click(within(alert).getByRole("button", { name: "Save again" }));
+    await expect(onRetry).toHaveBeenCalledOnce();
+  },
+};
+
+/**
+ * With an `AlertActions` row the icon stays centred on the title and the description, for one, two and three lines, with
+ * a title or without, with an `AlertAction` or without, in both directions and densities.
+ */
+export const ActionsBelowText: Story = {
+  render: () => (
+    <div className="flex w-80 flex-col gap-2">
+      {directions.flatMap((dir) =>
+        densities.flatMap((density) =>
+          lineCounts.flatMap((lines) =>
+            [true, false].flatMap((hasTitle) =>
+              [true, false].map((hasAction) => {
+                const name = `${dir}, ${density}, ${lines} lines, title ${hasTitle}, action ${hasAction}`;
+                return (
+                  <Alert key={name} dir={dir} density={density} variant="destructive" data-case={name}>
+                    <CircleAlertIcon aria-hidden="true" />
+                    {hasTitle && <AlertTitle>Update failed</AlertTitle>}
+                    <AlertDescription data-lines={lines}>{renderLines(lines)}</AlertDescription>
+                    {hasAction && (
+                      <AlertAction>
+                        <Button size="xs">Dismiss</Button>
+                      </AlertAction>
+                    )}
+                    <AlertActions>
+                      <Button>Retry</Button>
+                    </AlertActions>
+                  </Alert>
+                );
+              }),
+            ),
+          ),
+        ),
+      )}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const alerts = within(canvasElement).getAllByRole("alert");
+    await expect(alerts).toHaveLength(48);
+    for (const alert of alerts) {
+      await expectActionsBelowText(alert);
+      const description = getSlot(alert, "alert-description");
+      const lineHeight = Number.parseFloat(getComputedStyle(description).lineHeight);
+      await expect(Math.round(description.getBoundingClientRect().height / lineHeight)).toBe(
+        Number(description.dataset.lines),
+      );
+    }
+  },
+};
+
+/** Every variant and appearance places the actions alike, and the row adds nothing above itself. */
+export const ActionsInEveryVariant: Story = {
+  render: () => (
+    <div className="flex w-80 flex-col gap-2">
+      {appearances.flatMap((appearance) =>
+        variants.flatMap((variant) =>
+          [true, false].flatMap((hasTitle) =>
+            [true, false].map((hasActions) => (
+              <Alert
+                key={`${appearance}-${variant}-${hasTitle}-${hasActions}`}
+                appearance={appearance}
+                variant={variant}
+                data-case={`${appearance}, ${variant}, title ${hasTitle}`}
+                data-actions={hasActions}
+              >
+                <CircleAlertIcon aria-hidden="true" />
+                {hasTitle && <AlertTitle>Changes saved</AlertTitle>}
+                <AlertDescription>{wrappingDescription}</AlertDescription>
+                {hasActions && (
+                  <AlertActions>
+                    <Button variant="outline">Show changes</Button>
+                  </AlertActions>
+                )}
+              </Alert>
+            )),
+          ),
+        ),
+      )}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const alerts = within(canvasElement).getAllByRole("alert");
+    const withActions = alerts.filter((alert) => alert.dataset.actions === "true");
+    await expect(withActions).toHaveLength(appearances.length * variants.length * 2);
+    const offsets = (alert: HTMLElement) => {
+      const bounds = alert.getBoundingClientRect();
+      const icon = (alert.querySelector("svg") as SVGElement).getBoundingClientRect();
+      const parts = [icon, ...getOwnText(alert)];
+      return parts.flatMap((rect) => [rect.left - bounds.left, rect.top - bounds.top, rect.width, rect.height]);
+    };
+    for (const alert of withActions) {
+      await expectActionsBelowText(alert);
+      const twin = alerts.find(
+        (candidate) => candidate.dataset.actions === "false" && candidate.dataset.case === alert.dataset.case,
+      );
+      if (!twin) throw new Error("No alert without actions to compare with");
+      const expected = offsets(twin);
+      for (const [index, offset] of offsets(alert).entries())
+        await expect(Math.abs(offset - expected[index]), alert.dataset.case).toBeLessThanOrEqual(0.1);
+    }
+  },
+};
+
+/** In a 240px column the message and the actions wrap, and the icon stays centred on the message. */
+export const ActionsInNarrowAlert: Story = {
+  render: () => (
+    <div className="flex w-60 flex-col gap-2">
+      {directions.flatMap((dir) =>
+        [true, false].map((hasTitle) => (
+          <Alert
+            key={`${dir}-${hasTitle}`}
+            dir={dir}
+            variant="destructive"
+            data-case={`${dir}, title ${String(hasTitle)}`}
+          >
+            <CircleAlertIcon aria-hidden="true" />
+            {hasTitle && <AlertTitle>Update failed</AlertTitle>}
+            <AlertDescription>{wrappingDescription}</AlertDescription>
+            <AlertActions>
+              <Button>Check again</Button>
+              <Button variant="outline">Show all changes</Button>
+            </AlertActions>
+          </Alert>
+        )),
+      )}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const alerts = within(canvasElement).getAllByRole("alert");
+    await expect(alerts).toHaveLength(4);
+    for (const alert of alerts) {
+      await expectActionsBelowText(alert);
+      const description = getSlot(alert, "alert-description");
+      const lineHeight = Number.parseFloat(getComputedStyle(description).lineHeight);
+      await expect(description.getBoundingClientRect().height / lineHeight).toBeGreaterThan(3.5);
+      const first = within(alert).getByRole("button", { name: "Check again" }).getBoundingClientRect();
+      const second = within(alert).getByRole("button", { name: "Show all changes" }).getBoundingClientRect();
+      await expect(second.top).toBeGreaterThanOrEqual(first.bottom);
+    }
+  },
+};
+
+/** An alert inside another alert's description neither moves the outer icon nor takes its own columns from it. */
+export const ActionsInNestedAlerts: Story = {
+  render: () => (
+    <div className="flex w-96 flex-col gap-2">
+      <Alert variant="destructive" data-case="outer actions">
+        <CircleAlertIcon aria-hidden="true" />
+        <AlertDescription>
+          <p>The import stopped.</p>
+          <Alert variant="warning" appearance="outline" data-case="inner text">
+            <TriangleAlertIcon aria-hidden="true" />
+            <AlertTitle>Two files are missing</AlertTitle>
+            <AlertDescription>They moved after the import started.</AlertDescription>
+            <AlertAction>
+              <Button size="xs">Show</Button>
+            </AlertAction>
+          </Alert>
+        </AlertDescription>
+        <AlertActions>
+          <Button>Import again</Button>
+        </AlertActions>
+      </Alert>
+      <Alert variant="warning" data-case="outer text">
+        <TriangleAlertIcon aria-hidden="true" />
+        <AlertDescription>
+          <p>The import stopped.</p>
+          <Alert variant="destructive" appearance="outline" data-case="inner actions">
+            <CircleAlertIcon aria-hidden="true" />
+            <AlertTitle>Two files are missing</AlertTitle>
+            <AlertDescription>They moved after the import started.</AlertDescription>
+            <AlertActions>
+              <Button>Find files</Button>
+            </AlertActions>
+          </Alert>
+        </AlertDescription>
+      </Alert>
+      <Alert variant="destructive" data-case="both actions">
+        <CircleAlertIcon aria-hidden="true" />
+        <AlertTitle>The import stopped</AlertTitle>
+        <AlertDescription>
+          <Alert variant="warning" appearance="outline" data-case="inner actions without an icon">
+            <AlertTitle>Two files are missing</AlertTitle>
+            <AlertDescription>They moved after the import started.</AlertDescription>
+            <AlertActions>
+              <Button>Find files</Button>
+            </AlertActions>
+          </Alert>
+        </AlertDescription>
+        <AlertActions>
+          <Button>Import again</Button>
+        </AlertActions>
+      </Alert>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const getCase = (name: string): HTMLElement => {
+      const alert = canvasElement.querySelector<HTMLElement>(`[data-case="${name}"]`);
+      if (!alert) throw new Error(`No alert: ${name}`);
+      return alert;
+    };
+    await expectActionsBelowText(getCase("outer actions"));
+    await expectActionsBelowText(getCase("inner actions"));
+    await expectActionsBelowText(getCase("both actions"));
+    const iconless = getCase("inner actions without an icon");
+    const bounds = iconless.getBoundingClientRect();
+    const inset =
+      Number.parseFloat(getComputedStyle(iconless).paddingLeft) +
+      Number.parseFloat(getComputedStyle(iconless).borderLeftWidth);
+    const actions = getChild(iconless, "alert-actions");
+    if (!actions) throw new Error("The nested alert has no actions");
+    for (const rect of [...getOwnText(iconless), actions.getBoundingClientRect()]) {
+      await expect(rect.left - bounds.left).toBeCloseTo(inset, 0);
+      await expect(bounds.right - rect.right).toBeCloseTo(inset, 0);
+    }
+    // The outer alert without actions keeps its icon centred on its own text.
+    const outer = getCase("outer text");
+    const icon = (outer.querySelector(":scope > svg") as SVGElement).getBoundingClientRect();
+    const [text] = getOwnText(outer);
+    await expect(Math.abs(getCentre(icon) - getCentre(text))).toBeLessThanOrEqual(1.5);
   },
 };

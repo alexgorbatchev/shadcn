@@ -1,6 +1,8 @@
-import { useState, type ReactElement } from "react";
+import { useState, type ComponentProps, type ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, within, waitFor } from "storybook/test";
+import { CircleAlertIcon } from "lucide-react";
+import { Alert, AlertDescription } from "../../Alert";
 import { FormDialog } from "../../FormDialog";
 import { Input } from "../../Input";
 import { Button } from "../../Button";
@@ -146,5 +148,144 @@ export const Fullscreen: Story = {
     ).toBeLessThanOrEqual(2);
     await expect(viewport.getBoundingClientRect().height).toBeGreaterThan(100);
     await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+  },
+};
+
+const errorLines = ["The change was not saved.", "Reload the project.", "Then try again."];
+const errors = [1, 2, 3].flatMap((lines) => [true, false].map((hasAction) => ({ lines, hasAction })));
+const onReload = fn();
+
+function renderErrorLines(lines: number): ReactElement {
+  return (
+    <p data-message={lines}>
+      {errorLines.slice(0, lines).map((line) => (
+        <span key={line} className="block">
+          {line}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** A dialog that shows each error in turn, with and without an action. */
+function ErrorDialog(args: ComponentProps<typeof FormDialog>): ReactElement {
+  const [index, setIndex] = useState(0);
+  const current = errors[index];
+  return (
+    <FormDialog
+      {...args}
+      open
+      error={current && renderErrorLines(current.lines)}
+      errorAction={current?.hasAction && <Button onClick={onReload}>Reload project</Button>}
+    >
+      <Button onClick={() => setIndex((shown) => shown + 1)}>Next error</Button>
+    </FormDialog>
+  );
+}
+
+async function expectIconBesideMessage(alert: HTMLElement): Promise<void> {
+  const message = alert.querySelector("[data-message]") as HTMLElement;
+  const rect = message.getBoundingClientRect();
+  const lineHeight = Number.parseFloat(getComputedStyle(message).lineHeight);
+  await expect(Math.round(rect.height / lineHeight)).toBe(Number(message.dataset.message));
+  const icon = (alert.querySelector("svg") as SVGElement).getBoundingClientRect();
+  const offset = Math.abs(icon.top + icon.height / 2 - (rect.top + rect.height / 2));
+  await expect(offset, `${message.dataset.message} lines`).toBeLessThanOrEqual(1);
+  await expect(rect.left - icon.right).toBeCloseTo(8, 0);
+  const action = within(alert).queryByRole("button", { name: "Reload project" });
+  if (!action) return;
+  await expect(action.getBoundingClientRect().top).toBeGreaterThan(rect.bottom);
+  await expect(action.getBoundingClientRect().left).toBeCloseTo(rect.left, 0);
+}
+
+/**
+ * `errorAction` stands below the error's message and leaves the icon centred on the message. Both are in the one alert,
+ * so the action's label is announced after the message. Using the action does not submit the form.
+ */
+export const ErrorActionLight: Story = {
+  globals: { theme: "light" },
+  render: ErrorDialog,
+  play: async ({ canvasElement, userEvent, args }) => {
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Edit project" });
+    await waitFor(() => expect(dialog).toBeVisible());
+    await waitFor(() => expect(dialog.getAnimations()).toHaveLength(0));
+    onReload.mockClear();
+    for (const { lines, hasAction } of errors) {
+      const alert = within(dialog).getByRole("alert");
+      const message = errorLines.slice(0, lines).join("");
+      await expect(alert).toHaveTextContent(hasAction ? `${message}Reload project` : message);
+      await expectIconBesideMessage(alert);
+      if (hasAction) await userEvent.click(within(alert).getByRole("button", { name: "Reload project" }));
+      else await expect(within(alert).queryByRole("button")).not.toBeInTheDocument();
+      await userEvent.click(within(dialog).getByRole("button", { name: "Next error" }));
+    }
+    await expect(onReload).toHaveBeenCalledTimes(3);
+    await expect(args.onSubmit).not.toHaveBeenCalled();
+    await expect(within(dialog).queryByRole("alert")).not.toBeInTheDocument();
+  },
+};
+export const ErrorActionDark: Story = { ...ErrorActionLight, globals: { theme: "dark" } };
+
+/** Without an error there is no alert, and its action is not shown. */
+export const ErrorActionWithoutError: Story = {
+  args: { errorAction: <Button>Reload project</Button> },
+  play: async ({ canvasElement, userEvent }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Edit project" }));
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Edit project" });
+    await waitFor(() => expect(dialog).toBeVisible());
+    await expect(within(dialog).queryByRole("alert")).not.toBeInTheDocument();
+    await expect(within(dialog).queryByRole("button", { name: "Reload project" })).not.toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+  },
+};
+
+/** The error and its action scroll with a long body, and the icon stays with its message. */
+export const ErrorActionInScrollingBody: Story = {
+  args: {
+    children: Array.from({ length: 60 }, (_, index) => <p key={index}>Project detail {index + 1}</p>),
+    error: renderErrorLines(2),
+    errorAction: <Button>Reload project</Button>,
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Edit project" }));
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Edit project" });
+    await waitFor(() => expect(dialog).toBeVisible());
+    await waitFor(() => expect(dialog.getAnimations()).toHaveLength(0));
+    const viewport = dialog.querySelector('[data-slot="scroll-area-viewport"]') as HTMLElement;
+    const alert = within(viewport).getByRole("alert");
+    // The dialog focuses the action, its first control, when it opens, which brings it into view.
+    viewport.scrollTo({ top: 0, behavior: "instant" });
+    const before = alert.getBoundingClientRect().top;
+    await expect(before).toBeGreaterThan(viewport.getBoundingClientRect().bottom);
+    await expectIconBesideMessage(alert);
+    viewport.scrollTo({ top: viewport.scrollHeight, behavior: "instant" });
+    await waitFor(() => expect(alert.getBoundingClientRect().top).toBeLessThan(before));
+    await expectIconBesideMessage(alert);
+    await expect(alert.getBoundingClientRect().bottom).toBeLessThanOrEqual(viewport.getBoundingClientRect().bottom + 1);
+    await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+  },
+};
+
+function NoAction(): null {
+  return null;
+}
+
+/** An action that renders nothing leaves the alert as tall as one without an action. */
+export const ErrorActionRenderingNothing: Story = {
+  render: (args) => (
+    <FormDialog {...args} open error="The change was not saved." errorAction={<NoAction />}>
+      <Alert variant="destructive">
+        <CircleAlertIcon aria-hidden="true" />
+        <AlertDescription>The change was not saved.</AlertDescription>
+      </Alert>
+    </FormDialog>
+  ),
+  play: async ({ canvasElement }) => {
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Edit project" });
+    await waitFor(() => expect(dialog).toBeVisible());
+    await waitFor(() => expect(dialog.getAnimations()).toHaveLength(0));
+    const [plain, error] = within(dialog).getAllByRole("alert");
+    await expect(error.querySelector('[data-slot="alert-actions"]')).toBeInTheDocument();
+    await expect(error.getBoundingClientRect().height).toBeCloseTo(plain.getBoundingClientRect().height, 1);
   },
 };

@@ -1,7 +1,7 @@
 import type { ComponentProps, FormEventHandler, ReactElement, ReactNode } from "react";
 import { CircleAlertIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
-import { Alert, AlertDescription } from "./Alert.js";
+import { Alert, AlertActions, AlertDescription } from "./Alert.js";
 import { Button } from "./Button.js";
 import {
   Dialog,
@@ -28,7 +28,10 @@ interface IFormDialogProps extends IDensityProps {
   submitDisabled?: boolean;
   primaryAction?: ReactNode;
   cancelLabel?: string;
+  /** The message of an error alert below the body. The alert is a live region, so its message is announced. */
   error?: ReactNode;
+  /** What to do about the error, below its message and announced with it. Renders nothing without `error`. */
+  errorAction?: ReactNode;
   children: ReactNode;
 }
 
@@ -48,6 +51,7 @@ export function FormDialog({
   primaryAction,
   cancelLabel = "Cancel",
   error,
+  errorAction,
   children,
 }: IFormDialogProps): ReactElement {
   const isFullscreen = size === "fullscreen";
@@ -60,6 +64,7 @@ export function FormDialog({
             <Alert variant="destructive" density={density}>
               <CircleAlertIcon aria-hidden="true" />
               <AlertDescription>{error}</AlertDescription>
+              {errorAction && <AlertActions>{errorAction}</AlertActions>}
             </Alert>
           )}
         </div>

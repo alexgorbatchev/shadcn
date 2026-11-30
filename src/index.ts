@@ -199,7 +199,7 @@ export { AspectRatio } from "./components/AspectRatio.js";
 export type { IAspectRatioProps } from "./components/AspectRatio.js";
 export { DirectionProvider, useDirection } from "./components/DirectionProvider.js";
 
-export { Alert, AlertTitle, AlertDescription, AlertAction } from "./components/Alert.js";
+export { Alert, AlertTitle, AlertDescription, AlertAction, AlertActions } from "./components/Alert.js";
 
 export {
   Avatar,

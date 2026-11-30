@@ -9,7 +9,14 @@ const alertVariants = cva(
     // Columns: the icon, the text, the action. An action sits in the grid on the title's line, not over the padding.
     "has-[>svg]:grid-cols-[auto_1fr] has-data-[slot=alert-action]:grid-cols-[1fr_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_1fr_auto]",
     // The icon is centred on the whole text block: the title and the description below it, however many lines each.
-    "*:[svg]:col-start-1 *:[svg]:row-start-1 *:[svg]:self-center has-data-[slot=alert-title]:has-data-[slot=alert-description]:*:[svg]:row-span-2",
+    "*:[svg]:col-start-1 *:[svg]:row-start-1 *:[svg]:self-center not-has-[>[data-slot=alert-actions]]:has-data-[slot=alert-title]:has-data-[slot=alert-description]:*:[svg]:row-span-2",
+    // With an AlertActions row the icon spans only the rows of this alert's own title and description, so neither the
+    // row below nor an alert nested in the description moves it. An action without a title takes the row above the text.
+    "has-[>[data-slot=alert-actions]]:has-[>[data-slot=alert-title]]:has-[>[data-slot=alert-description]]:*:[svg]:row-[1/3]",
+    "has-[>[data-slot=alert-actions]]:has-[>[data-slot=alert-action]]:not-has-[>[data-slot=alert-title]]:*:[svg]:row-start-2",
+    // An alert without an icon keeps its text in the first column even inside an alert that has one.
+    "has-[>[data-slot=alert-actions]]:not-has-[>svg]:*:data-[slot=alert-title]:col-start-1 has-[>[data-slot=alert-actions]]:not-has-[>svg]:*:data-[slot=alert-description]:col-start-1",
+    "*:data-[slot=alert-actions]:col-span-full has-[>svg]:*:data-[slot=alert-actions]:col-start-2",
     "*:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
   ].join(" "),
   {
@@ -105,4 +112,22 @@ function AlertAction({ density, className, ...props }: AlertActionProps): ReactE
   );
 }
 
-export { Alert, AlertTitle, AlertDescription, AlertAction };
+type AlertActionsProps = ComponentProps<"div"> & IDensityProps;
+
+/**
+ * Actions in a row of their own below the alert's title and description. Use it, rather than the description, for
+ * buttons that follow the message: the icon stays centred on the title and the description. Without content it takes up
+ * no space.
+ */
+function AlertActions({ density, className, ...props }: AlertActionsProps): ReactElement {
+  return (
+    <div
+      data-density={density}
+      data-slot="alert-actions"
+      className={cn("mt-control-gap flex min-w-0 flex-wrap items-center gap-control-gap empty:hidden", className)}
+      {...props}
+    />
+  );
+}
+
+export { Alert, AlertTitle, AlertDescription, AlertAction, AlertActions };
