@@ -85,6 +85,61 @@ export function boundaryContrast(element: Element): number {
   return Math.max(edge, fill);
 }
 
+interface IShadowRing {
+  color: string;
+  spread: number;
+}
+
+// Splits a computed box-shadow list on its top-level commas; colour functions carry commas of their own.
+function shadowLayers(boxShadow: string): string[] {
+  const layers: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let index = 0; index < boxShadow.length; index += 1) {
+    const character = boxShadow[index];
+    if (character === "(") depth += 1;
+    else if (character === ")") depth -= 1;
+    else if (character === "," && depth === 0) {
+      layers.push(boxShadow.slice(start, index).trim());
+      start = index + 1;
+    }
+  }
+  layers.push(boxShadow.slice(start).trim());
+  return layers.filter((layer) => layer !== "" && layer !== "none");
+}
+
+// The outer, unblurred, unshifted shadows: the solid rings a focus indicator draws around the box, in paint order.
+function solidRings(boxShadow: string): IShadowRing[] {
+  return shadowLayers(boxShadow).flatMap((layer) => {
+    const match = /^(.*?)\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px\s+(-?[\d.]+)px$/.exec(layer);
+    if (!match) return [];
+    const [, color = "", x = "", y = "", blur = "", spread = ""] = match;
+    const isSolidRing = Number(x) === 0 && Number(y) === 0 && Number(blur) === 0 && Number(spread) > 0;
+    return isSolidRing ? [{ color, spread: Number(spread) }] : [];
+  });
+}
+
+/**
+ * Measures a focused control's box-shadow focus indicator from the inside out: the contrast of the control's painted
+ * edge (its border over its fill) against the first ring band, of each band against the next, and of the last band
+ * against the surface behind the control. A ring the colour of the fill it touches measures 1 at that step.
+ */
+export function focusIndicatorContrasts(element: Element): number[] {
+  const style = getComputedStyle(element);
+  const surface = surfaceBehind(element);
+  const fill = paint(style.backgroundColor, surface);
+  const edge = Number.parseFloat(style.borderTopWidth) > 0 ? paint(style.borderTopColor, fill) : fill;
+  const rings = solidRings(style.boxShadow);
+  // Each band between consecutive spreads shows the first-listed ring that reaches it; earlier shadows paint on top.
+  const spreads = [...new Set(rings.map((ring) => ring.spread))].sort((first, second) => first - second);
+  const bands = spreads.map((spread) => {
+    const ring = rings.find((candidate) => candidate.spread >= spread);
+    return ring ? paint(ring.color, surface) : surface;
+  });
+  const colors = [edge, ...bands, surface];
+  return colors.slice(1).map((color, index) => contrast(colors[index] ?? color, color));
+}
+
 // Visible text, as opposed to an icon with an accessible name or a visually hidden label.
 function hasVisibleText(element: Element): boolean {
   const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);

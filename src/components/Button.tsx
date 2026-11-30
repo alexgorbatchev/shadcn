@@ -20,7 +20,10 @@ const buttonVariants = cva(
       variant: {
         plain: "",
         pad: "rounded-none border-border bg-secondary text-secondary-foreground hover:bg-muted data-disabled:border-solid data-disabled:bg-secondary data-disabled:text-muted-foreground",
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        // Filled variants paint up to their edge, where a theme may set the ring to the fill colour. A background-coloured
+        // offset separates the ring from the fill so focus reads against both the fill and the surface.
+        default:
+          "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         outline:
           "border-input bg-background text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground",
         secondary:
@@ -28,8 +31,10 @@ const buttonVariants = cva(
         ghost: "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground ",
         destructive:
           "border-destructive bg-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground focus-visible:border-destructive/40 focus-visible:ring-destructive",
-        success: "bg-success text-success-foreground hover:bg-success/90",
-        warning: "bg-warning text-warning-foreground hover:bg-warning/90",
+        success:
+          "bg-success text-success-foreground hover:bg-success/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+        warning:
+          "bg-warning text-warning-foreground hover:bg-warning/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {

@@ -6,6 +6,7 @@ import { ArrowRightIcon, BookmarkIcon } from "lucide-react";
 import { Alert, AlertDescription } from "../../Alert";
 import { Kbd } from "../../Kbd";
 import { Spinner } from "../../Spinner";
+import { focusIndicatorContrasts, minimumBoundaryContrast } from "../../../../.storybook/controlBoundary";
 import { useState, type ReactElement, type FormEvent, type ComponentProps } from "react";
 
 const disabledReason = "Close the editor before importing tracks.";
@@ -508,4 +509,38 @@ export const ExtraSmallPairWithKbd: Story = {
     await expect(post.getBoundingClientRect().height - kbd.getBoundingClientRect().height).toBeGreaterThanOrEqual(2);
     await expect(getComputedStyle(kbd).color).toBe(getComputedStyle(post).color);
   },
+};
+
+const filledVariants = ["default", "success", "warning"] as const;
+
+// The filled variants paint their fill up to the box edge, where a ring of the same colour would vanish. The devhost
+// preset sets `--ring` to `--primary` in both themes, the worst case for the default variant.
+export const FocusIndicatorDark: Story = {
+  globals: { theme: "dark", density: "comfortable" },
+  render: () => (
+    <div className="flex flex-wrap items-center gap-4 p-panel">
+      {filledVariants.map((variant) => (
+        <Button key={variant} variant={variant}>
+          {`Focus ${variant}`}
+        </Button>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    for (const variant of filledVariants) {
+      await userEvent.tab();
+      const button = within(canvasElement).getByRole("button", { name: `Focus ${variant}` });
+      await expect(button).toHaveFocus();
+      await expect(button).toHaveAttribute("data-variant", variant);
+      await waitFor(() => expect(button.getAnimations()).toHaveLength(0));
+      const contrasts = focusIndicatorContrasts(button);
+      // Fill to gap, gap to ring, ring to surface: every step of the indicator reads at 3:1 or more.
+      await expect(contrasts.filter((ratio) => ratio < minimumBoundaryContrast)).toEqual([]);
+      await expect(contrasts).toHaveLength(3);
+    }
+  },
+};
+export const FocusIndicatorLight: Story = {
+  ...FocusIndicatorDark,
+  globals: { theme: "light", density: "comfortable" },
 };
