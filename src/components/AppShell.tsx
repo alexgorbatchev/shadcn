@@ -15,7 +15,6 @@ import {
   SidebarMenuButton,
 } from "./Sidebar.js";
 import { ScrollArea } from "./ScrollArea.js";
-import { Separator } from "./Separator.js";
 type AppShellNavigationItem = {
   id: string;
   label: string;
@@ -105,7 +104,6 @@ function AppShell({
           className="flex shrink-0 items-center gap-control-gap border-b border-border p-panel"
         >
           <SidebarTrigger />
-          <Separator orientation="vertical" className="h-control" />
           {header}
         </header>
         {content === "fill" ? (
