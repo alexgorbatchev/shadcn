@@ -86,6 +86,40 @@ export function ToolbarToggleChip({
     // Without this, a native button would still click on Space's release.
     if (!spaceActivates && event.key === " ") event.preventDefault();
   };
+  // A colour sample, framed in the media edge so even a swatch close to the chip's own colour keeps a 3:1 outline. Beside
+  // a visible label it sits in the label's line, centred on its capitals as the state indicator is; alone it is the
+  // chip's only content.
+  const swatchMark = swatch && (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "inline-block size-3 shrink-0 overflow-hidden",
+        !hideLabel && "me-1.5 align-[calc(0.5cap-0.375rem)]",
+      )}
+    >
+      <span
+        data-slot="toolbar-toggle-chip-swatch"
+        className="relative block size-full rounded-sm border border-media-edge"
+        style={{ backgroundColor: swatch }}
+      >
+        {/* Pressed and mixed differ from unpressed by more than colour (WCAG 1.4.1). The mark is drawn twice, a wide
+            stroke in the page colour under a narrow one in the text colour, so it reads on any swatch. It covers the
+            swatch's border box, so it centres on the whole swatch. */}
+        {pressed === true && (
+          <span data-slot="toolbar-toggle-chip-check" className="absolute -inset-px grid place-items-center">
+            <CheckIcon strokeWidth={6} className="col-start-1 row-start-1 size-3 text-background" />
+            <CheckIcon strokeWidth={3} className="col-start-1 row-start-1 size-3 text-foreground" />
+          </span>
+        )}
+        {pressed === "mixed" && (
+          <span data-slot="toolbar-toggle-chip-mixed" className="absolute -inset-px grid place-items-center">
+            <MinusIcon strokeWidth={6} className="col-start-1 row-start-1 size-3 text-background" />
+            <MinusIcon strokeWidth={3} className="col-start-1 row-start-1 size-3 text-foreground" />
+          </span>
+        )}
+      </span>
+    </span>
+  );
   const button = (
     <ToolbarPrimitive.Button
       data-density={density}
@@ -112,29 +146,33 @@ export function ToolbarToggleChip({
         if (!isDisabled) trackedChange(pressed !== true);
       }}
     >
-      {/* A toggle indicator in every state sets a filter chip apart from a select trigger beside it. Every state
-          shares one box the size of the check, so the label never moves when the state changes. */}
-      {!swatch && !hideLabel && (
-        <span aria-hidden="true" className="grid size-3.5 shrink-0 place-items-center">
-          {pressed === true && <CheckIcon data-slot="toolbar-toggle-chip-check" className="size-3.5" />}
-          {pressed === "mixed" && <MinusIcon data-slot="toolbar-toggle-chip-mixed" className="size-3.5" />}
-          {pressed === false && (
-            <span
-              data-slot="toolbar-toggle-chip-indicator"
-              className="size-2.5 rounded-full border border-current/70"
-            />
-          )}
-        </span>
-      )}
-      {swatch && (
-        <span
-          aria-hidden="true"
-          data-slot="toolbar-toggle-chip-swatch"
-          className="size-3 shrink-0 rounded-sm border border-border"
-          style={{ backgroundColor: swatch }}
-        />
-      )}
-      <span className={hideLabel ? "sr-only" : "min-w-0 truncate"}>{children}</span>
+      {hideLabel && swatchMark}
+      <span className={hideLabel ? "sr-only" : "min-w-0 truncate"}>
+        {!hideLabel && swatchMark}
+        {/* A toggle indicator in every state sets a filter chip apart from a select trigger beside it. Every state
+            shares one box the size of the check, so the label never moves when the state changes. The box sits in the
+            label's line and its centre on the label's capitals (half a cap height above the baseline) in any font,
+            rather than on the chip's box, where it would hang below the text. */}
+        {!swatch && !hideLabel && (
+          <span
+            aria-hidden="true"
+            data-slot="toolbar-toggle-chip-state"
+            className="me-1.5 inline-block size-3.5 overflow-hidden align-[calc(0.5cap-0.4375rem)]"
+          >
+            <span className="grid size-full place-items-center">
+              {pressed === true && <CheckIcon data-slot="toolbar-toggle-chip-check" className="size-3.5" />}
+              {pressed === "mixed" && <MinusIcon data-slot="toolbar-toggle-chip-mixed" className="size-3.5" />}
+              {pressed === false && (
+                <span
+                  data-slot="toolbar-toggle-chip-indicator"
+                  className="size-2.5 rounded-full border border-current/70"
+                />
+              )}
+            </span>
+          </span>
+        )}
+        {children}
+      </span>
       {detail !== undefined && (
         <span data-slot="toolbar-toggle-chip-detail" className="text-xs text-muted-foreground">
           {" · "}

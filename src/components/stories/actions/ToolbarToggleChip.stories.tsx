@@ -188,6 +188,114 @@ export const BesideSelect: Story = {
   },
 };
 
+/**
+ * A swatch chip tells pressed from unpressed by more than colour (WCAG 1.4.1): pressed and mixed swatches carry a check
+ * or a minus over the colour, drawn with a halo so it reads on any swatch, and the chip keeps its size.
+ */
+export const SwatchStates: Story = {
+  render: function Example(): ReactElement {
+    return (
+      <Toolbar aria-label="Colors">
+        <ControlledChip label="Red" swatch="#e5484d" hideLabel />
+        <ControlledChip label="Yellow" swatch="#ffe629" hideLabel />
+        <ControlledChip label="Navy" swatch="#1b2a4a" />
+      </Toolbar>
+    );
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    for (const name of ["Red", "Yellow", "Navy"]) {
+      const chip = canvas.getByRole("button", { name });
+      const swatch = chip.querySelector<HTMLElement>("[data-slot='toolbar-toggle-chip-swatch']");
+      if (!swatch) throw new Error(`${name} has no swatch`);
+      const size = (): string => `${chip.getBoundingClientRect().width}x${chip.getBoundingClientRect().height}`;
+      const marks = (): string[] =>
+        ["check", "mixed"].filter((mark) => swatch.querySelector(`[data-slot='toolbar-toggle-chip-${mark}']`));
+      const mixedSize = size();
+      await expect(chip).toHaveAttribute("aria-pressed", "mixed");
+      await expect(marks()).toEqual(["mixed"]);
+      await userEvent.click(chip);
+      await expect(chip).toHaveAttribute("aria-pressed", "true");
+      await expect(marks()).toEqual(["check"]);
+      await expect(size()).toBe(mixedSize);
+      // The check centres on the whole swatch, its border included.
+      const check = swatch.querySelector("[data-slot='toolbar-toggle-chip-check'] svg");
+      if (!check) throw new Error(`${name} has no check`);
+      const [checkBox, swatchBox] = [check.getBoundingClientRect(), swatch.getBoundingClientRect()];
+      await expect(Math.abs(checkBox.left + checkBox.width / 2 - (swatchBox.left + swatchBox.width / 2))).toBeLessThan(
+        0.5,
+      );
+      await expect(Math.abs(middle(check) - middle(swatch))).toBeLessThan(0.5);
+      // Beside a visible label, the swatch centres on the label's capitals, as the state indicator does.
+      if (name === "Navy") {
+        await expect(Math.abs(middle(swatch) - capCentre(within(chip).getByText(name)))).toBeLessThanOrEqual(0.5);
+      }
+      await userEvent.click(chip);
+      await expect(chip).toHaveAttribute("aria-pressed", "false");
+      await expect(marks()).toEqual([]);
+      await expect(size()).toBe(mixedSize);
+    }
+  },
+};
+
+/** The vertical centre of `element`'s capital letters: its baseline, read from a zero-height probe, less half the cap height. */
+function capCentre(element: HTMLElement): number {
+  const probe = document.createElement("span");
+  probe.style.cssText = "display: inline-block; width: 0; height: 0";
+  element.append(probe);
+  const baseline = probe.getBoundingClientRect().bottom;
+  probe.remove();
+  const style = getComputedStyle(element);
+  const context = document.createElement("canvas").getContext("2d");
+  if (!context) throw new Error("No 2D canvas");
+  context.font = `${style.fontStyle} ${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+  return baseline - context.measureText("H").actualBoundingBoxAscent / 2;
+}
+
+function middle(element: Element): number {
+  const box = element.getBoundingClientRect();
+  return box.top + box.height / 2;
+}
+
+const alignedChips = (
+  <div className="flex flex-col items-start gap-4">
+    <Toolbar aria-label="Comfortable filters" density="comfortable">
+      <ControlledChip label="Earliest" />
+    </Toolbar>
+    <Toolbar aria-label="Compact filters" density="compact">
+      <ControlledChip label="Latest" />
+    </Toolbar>
+  </div>
+);
+
+const playIndicatorOnCaps: Story["play"] = async ({ canvasElement, userEvent }) => {
+  const canvas = within(canvasElement);
+  for (const name of ["Earliest", "Latest"]) {
+    const chip = canvas.getByRole("button", { name });
+    const label = within(chip).getByText(name);
+    // Mixed, pressed, then unpressed: each indicator centres on the label's capitals.
+    for (let step = 0; step < 3; step += 1) {
+      const indicator = chip.querySelector("[data-slot='toolbar-toggle-chip-state']");
+      if (!indicator) throw new Error(`${name} has no state indicator`);
+      await expect(Math.abs(middle(indicator) - capCentre(label))).toBeLessThanOrEqual(0.5);
+      await userEvent.click(chip);
+    }
+  }
+};
+
+/** The state indicator centres on the label's capital letters, not on the chip's box, in both densities. */
+export const IndicatorOnCaps: Story = {
+  render: () => alignedChips,
+  play: playIndicatorOnCaps,
+};
+
+/** The same in the Neutral preset, whose sans-serif text sits differently in its line. */
+export const IndicatorOnCapsNeutral: Story = {
+  globals: { preset: "shadcn" },
+  render: () => alignedChips,
+  play: playIndicatorOnCaps,
+};
+
 function ControlledChip({
   label,
   ...props
