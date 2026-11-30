@@ -316,11 +316,15 @@ export const RowCursorKeyboard: Story = {
     canvas.getByRole("checkbox", { name: "Select all files" }).focus();
     for (let step = 0; step < 10 && document.activeElement?.tagName !== "TR"; step++) await userEvent.tab();
     await expect(rowOf(canvasElement, "File 0")).toHaveFocus();
+    await expect(getComputedStyle(rowOf(canvasElement, "File 0")).outlineStyle).toBe("solid");
     await expect(selectedNames(canvasElement)).toEqual([]);
     // While at most one row is selected, ↓ moves the selection with the cursor.
     await userEvent.keyboard("{ArrowDown}");
     await expect(rowOf(canvasElement, "File 1")).toHaveFocus();
     await expect(selectedNames(canvasElement)).toEqual(["File 1"]);
+    // The ring follows the cursor, on a selected row as well.
+    await expect(getComputedStyle(rowOf(canvasElement, "File 1")).outlineStyle).toBe("solid");
+    await expect(getComputedStyle(rowOf(canvasElement, "File 0")).outlineStyle).toBe("none");
     await userEvent.keyboard("{ArrowDown}");
     await expect(selectedNames(canvasElement)).toEqual(["File 2"]);
     // Shift+↓ extends from the anchor; once two rows are selected, ↓ moves only the cursor.
