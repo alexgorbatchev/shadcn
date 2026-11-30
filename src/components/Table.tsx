@@ -99,7 +99,10 @@ function TableRow({ density, className, stripe, style, ...props }: TableRowProps
       data-stripe={stripe ? "" : undefined}
       style={stripe ? { ...style, ["--row-stripe" as string]: stripe } : style}
       className={cn(
-        "border-b transition-colors outline-none hover:bg-muted/50 has-aria-expanded:bg-muted/50 focus:outline-2 focus:-outline-offset-2 focus:outline-ring data-[state=selected]:bg-muted aria-selected:bg-primary/10 aria-selected:shadow-[inset_3px_0_0_var(--primary)] aria-selected:hover:bg-primary/15",
+        "border-b transition-colors outline-none hover:bg-muted/50 has-aria-expanded:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid data-[state=selected]:bg-muted aria-selected:bg-primary/10 aria-selected:shadow-[inset_3px_0_0_var(--primary)] aria-selected:hover:bg-primary/15",
+        // Scroll containers clip anything outside a row, so the ring stays inside it; `!` outranks the forced-colors outline in
+        // theme.css, which would otherwise draw it outside.
+        "forced-colors:focus-visible:-outline-offset-2!",
         "data-stripe:[&>td:first-child]:shadow-[inset_4px_0_0_var(--row-stripe)] data-stripe:aria-selected:[&>td:first-child]:shadow-[inset_3px_0_0_var(--primary),inset_7px_0_0_var(--row-stripe)]",
         className,
       )}

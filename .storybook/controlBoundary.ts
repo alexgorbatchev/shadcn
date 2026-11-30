@@ -9,7 +9,7 @@ const invisibleContrast = 1.1;
 const textButtonSelector = '[data-slot="button"], [data-slot="toolbar-button"], [data-slot="toolbar-link"]';
 
 // Resolves any CSS colour, including translucent and color-mix() values, to the sRGB pixel it paints over `under`.
-function paint(color: string, under: Rgb): Rgb {
+export function paint(color: string, under: Rgb): Rgb {
   const canvas = document.createElement("canvas");
   canvas.width = 1;
   canvas.height = 1;
@@ -31,13 +31,13 @@ function luminance([red, green, blue]: Rgb): number {
   return 0.2126 * channel(red) + 0.7152 * channel(green) + 0.0722 * channel(blue);
 }
 
-function contrast(first: Rgb, second: Rgb): number {
+export function contrast(first: Rgb, second: Rgb): number {
   const [lighter = 0, darker = 0] = [luminance(first), luminance(second)].sort((a, b) => b - a);
   return (lighter + 0.05) / (darker + 0.05);
 }
 
 // The surface a control sits on: the ancestors' backgrounds, composited down to the first opaque one.
-function surfaceBehind(element: Element): Rgb {
+export function surfaceBehind(element: Element): Rgb {
   const layers: string[] = [];
   for (let node = element.parentElement; node; node = node.parentElement) {
     const background = getComputedStyle(node).backgroundColor;

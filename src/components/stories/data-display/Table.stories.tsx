@@ -687,6 +687,75 @@ export const RowStripes: Story = {
   },
 };
 
+function FocusableRowsExample(args: ComponentProps<typeof Table>): ReactElement {
+  return (
+    <Table aria-label="Deployments" {...args}>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Service</TableHead>
+          <TableHead>Status</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow tabIndex={0}>
+          <TableCell>Gateway</TableCell>
+          <TableCell>Live</TableCell>
+        </TableRow>
+        <TableRow tabIndex={0} aria-selected>
+          <TableCell>Worker</TableCell>
+          <TableCell>Selected</TableCell>
+        </TableRow>
+        <TableRow tabIndex={0} stripe="rgb(0, 144, 255)" data-state="selected">
+          <TableCell>Scheduler</TableCell>
+          <TableCell>Striped</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
+
+/**
+ * Tab shows the focus ring on a focusable row, drawn inside the row so the table's scroll container never clips it. The
+ * row that loses focus drops it.
+ */
+export const KeyboardFocus: Story = {
+  render: FocusableRowsExample,
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const container = canvasElement.querySelector("[data-slot=table-container]") ?? canvasElement;
+    const rows = ["Gateway Live", "Worker Selected", "Scheduler Striped"].map((name) =>
+      canvas.getByRole("row", { name }),
+    );
+    for (const row of rows) await expect(getComputedStyle(row).outlineStyle).toBe("none");
+    for (const row of rows) {
+      await userEvent.tab();
+      await expect(row).toHaveFocus();
+      const style = getComputedStyle(row);
+      await expect(style.outlineStyle).toBe("solid");
+      await expect(Number.parseFloat(style.outlineWidth)).toBeGreaterThanOrEqual(2);
+      // The whole ring lies inside the row, and the row inside its scroll container.
+      const outset = Number.parseFloat(style.outlineWidth) + Number.parseFloat(style.outlineOffset);
+      const bounds = row.getBoundingClientRect();
+      const view = container.getBoundingClientRect();
+      await expect(outset).toBeLessThanOrEqual(0);
+      await expect(bounds.left).toBeGreaterThanOrEqual(view.left);
+      await expect(bounds.right).toBeLessThanOrEqual(view.right);
+      await expect(bounds.bottom).toBeLessThanOrEqual(view.bottom);
+      for (const other of rows.filter((candidate) => candidate !== row))
+        await expect(getComputedStyle(other).outlineStyle).toBe("none");
+    }
+    await userEvent.tab({ shift: true });
+    await expect(rows[1]).toHaveFocus();
+    await expect(getComputedStyle(rows[1] ?? canvasElement).outlineStyle).toBe("solid");
+  },
+};
+
+export const KeyboardFocusCompact: Story = { ...KeyboardFocus, globals: { density: "compact" } };
+
+export const KeyboardFocusTouch: Story = { ...KeyboardFocus, globals: { density: "touch" } };
+
+export const KeyboardFocusRightToLeft: Story = { ...KeyboardFocus, args: { dir: "rtl" } };
+
 /** A wrapping column gives up width to its neighbours: its long label breaks between words, so the table fits a phone. */
 export const WrappedColumn: Story = {
   render: () => (
