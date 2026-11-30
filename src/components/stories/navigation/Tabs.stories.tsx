@@ -54,7 +54,7 @@ export const Default: Story = {
     await expect(overview).toHaveFocus();
   },
 };
-const selectedTabIsFilled: Story["play"] = async ({ canvasElement, userEvent, globals }) => {
+const selectedTabShowsThePage: Story["play"] = async ({ canvasElement, userEvent, globals }) => {
   const canvas = within(canvasElement);
   // Measure the story's own theme, not the one the previous story left on the document.
   await waitFor(() => expect(document.documentElement.dataset.theme).toBe(globals.theme));
@@ -62,43 +62,44 @@ const selectedTabIsFilled: Story["play"] = async ({ canvasElement, userEvent, gl
   const settings = canvas.getByRole("tab", { name: "Settings" });
   const list = canvas.getByRole("tablist");
   const transparent = "rgba(0, 0, 0, 0)";
-  const fill = (tab: HTMLElement): string => getComputedStyle(tab).backgroundColor;
-  const channels = (color: string): number[] => (color.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
-  const distance = (a: string, b: string): number => {
-    const [x, y] = [channels(a), channels(b)];
-    return Math.hypot(...x.map((value, index) => value - (y[index] ?? 0)));
-  };
-  // The surface the list sits on: the nearest painted ancestor, or the page.
-  const surface = (): string => {
-    for (let element = list.parentElement; element; element = element.parentElement) {
-      const color = getComputedStyle(element).backgroundColor;
-      if (color !== transparent) return color;
-    }
-    return getComputedStyle(document.documentElement).backgroundColor;
+  const fill = (element: Element): string => getComputedStyle(element).backgroundColor;
+  const border = (element: Element): string => getComputedStyle(element).borderTopColor;
+  const themeFill = (token: string): string => {
+    const probe = document.createElement("div");
+    probe.style.backgroundColor = `var(${token})`;
+    canvasElement.append(probe);
+    const color = fill(probe);
+    probe.remove();
+    return color;
   };
   // The tab's colors transition from the previous theme; measure the settled values.
   await Promise.all(document.getAnimations().map((animation) => animation.finished));
-  // The selected tab stands further from the surface than the track does, so it reads as the filled one; the
-  // unselected tab shows the track through it.
-  await expect(distance(fill(overview), surface())).toBeGreaterThan(
-    distance(getComputedStyle(list).backgroundColor, surface()),
-  );
+  const page = themeFill("--background");
+  await expect(fill(document.body)).toBe(page);
+  // The list is a muted fill without an outline, and an unselected tab shows it.
+  await expect(fill(list)).toBe(themeFill("--muted"));
+  await expect(fill(list)).not.toBe(page);
+  await expect(getComputedStyle(list).boxShadow).toBe("none");
   await expect(fill(settings)).toBe(transparent);
+  // The selected tab takes the page's background without an outline.
+  await expect(fill(overview)).toBe(page);
+  await expect(border(overview)).toBe(transparent);
   await userEvent.click(settings);
   await waitFor(() => expect(fill(overview)).toBe(transparent));
-  await waitFor(() => expect(fill(settings)).not.toBe(transparent));
+  await waitFor(() => expect(fill(settings)).toBe(page));
+  await waitFor(() => expect(border(settings)).toBe(transparent));
 };
-/** In light theme the selected tab is the filled one, as in dark, so the selection never reads inverted. */
-export const SelectedFilledLight: Story = {
+/** In light theme the list is a muted fill and the selected tab takes the page's background. */
+export const MutedListLight: Story = {
   args: { defaultValue: "overview" },
   globals: { theme: "light" },
-  play: selectedTabIsFilled,
+  play: selectedTabShowsThePage,
 };
-/** In dark theme the selected tab is the filled one. */
-export const SelectedFilledDark: Story = {
+/** In dark theme the list is a muted fill and the selected tab takes the page's background. */
+export const MutedListDark: Story = {
   args: { defaultValue: "overview" },
   globals: { theme: "dark" },
-  play: selectedTabIsFilled,
+  play: selectedTabShowsThePage,
 };
 export const Settings: Story = {
   args: { defaultValue: "settings" },
