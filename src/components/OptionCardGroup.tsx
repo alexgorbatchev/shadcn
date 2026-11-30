@@ -130,9 +130,10 @@ interface IOptionCardSpanProps {
 }
 
 // A recommended card keeps the plain frame: only the checked card has a coloured frame, so a recommendation never
-// reads as the selection. Its Recommended tag says it.
+// reads as the selection. Its Recommended tag says it. The leading column fits its mark, so a radio card's label and a
+// checkbox card's label start at the same x when the two kinds stack.
 const CARD_CLASS =
-  "group/option-card grid h-full w-full cursor-pointer grid-cols-[1.25rem_minmax(0,1fr)] content-start items-start gap-x-2 rounded-md border border-input bg-card p-panel-sm text-start text-sm text-card-foreground transition-colors outline-none hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid data-checked:border-primary data-checked:ring-1 data-checked:ring-primary forced-colors:data-checked:border-[color:Highlight] aria-invalid:not-data-checked:border-destructive data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-card data-readonly:cursor-default data-folding:pb-10";
+  "group/option-card grid h-full w-full cursor-pointer grid-cols-[max-content_minmax(0,1fr)] content-start items-start gap-x-2 rounded-md border border-input bg-card p-panel-sm text-start text-sm text-card-foreground transition-colors outline-none hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid data-checked:border-primary data-checked:ring-1 data-checked:ring-primary forced-colors:data-checked:border-[color:Highlight] aria-invalid:not-data-checked:border-destructive data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-card data-readonly:cursor-default data-folding:pb-10";
 
 const CARD_CONTROL_SELECTOR = '[data-slot="option-card"], [data-slot="option-checkbox-card"]';
 
@@ -366,13 +367,7 @@ function OptionCard({
         data-folding={fold.isFoldable || undefined}
         aria-labelledby={recommended ? `${ids.label} ${ids.tag}` : ids.label}
         aria-describedby={getDescribedBy(ids, content)}
-        className={(state) =>
-          cn(
-            CARD_CLASS,
-            "grid-cols-[max-content_minmax(0,1fr)]",
-            typeof className === "function" ? className(state) : className,
-          )
-        }
+        className={(state) => cn(CARD_CLASS, typeof className === "function" ? className(state) : className)}
         {...props}
       >
         <OptionCardContent ids={ids} fold={fold} {...content} />

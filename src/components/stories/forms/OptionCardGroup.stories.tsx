@@ -569,6 +569,32 @@ export const MultipleChoice: Story = {
   },
 };
 
+/** A single-choice group stacked over a choose-any group: marks and labels share one x, so the two read as one column. */
+export const MixedChoiceAlignment: Story = {
+  render: () => (
+    <div className="flex w-96 flex-col gap-4">
+      <OptionCardGroup aria-label="Strategy">
+        <OptionCard value="rolling" label="Rolling update" description="One instance at a time." />
+        <OptionCard value="blue-green" label="Blue-green" description="Switch traffic at once." recommended />
+      </OptionCardGroup>
+      <OptionCheckboxGroup aria-label="Teams">
+        <OptionCheckboxCard value="support" label="Support" description="Answers customers." />
+        <OptionCheckboxCard value="finance" label="Finance" />
+      </OptionCheckboxGroup>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const left = (selector: string) =>
+      [...canvasElement.querySelectorAll(selector)].map((element) => element.getBoundingClientRect().left);
+    const marks = left("[data-slot=option-card-radio], [data-slot=option-checkbox-indicator]");
+    const labels = left("[data-slot=option-card-label]");
+    await expect(marks).toHaveLength(4);
+    await expect(labels).toHaveLength(4);
+    for (const mark of marks) await expect(mark).toBeCloseTo(marks[0] ?? Number.NaN, 1);
+    for (const label of labels) await expect(label).toBeCloseTo(labels[0] ?? Number.NaN, 1);
+  },
+};
+
 export const CompactProseDescription: Story = {
   render: (args) => (
     <div className="w-96">
