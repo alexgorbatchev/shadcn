@@ -686,3 +686,44 @@ export const RowStripes: Story = {
     await expect(shadow("Uncolored track")).toBe("none");
   },
 };
+
+/** A wrapping column gives up width to its neighbours: its long label breaks between words, so the table fits a phone. */
+export const WrappedColumn: Story = {
+  render: () => (
+    <div data-testid="narrow" className="w-[300px]">
+      <Table aria-label="Weekly change">
+        <TableHeader>
+          <TableRow>
+            <TableHead wrap>Measure</TableHead>
+            <TableHead>Change</TableHead>
+            <TableHead>Last 7 days</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell wrap>Lowest overnight heart rate</TableCell>
+            <TableCell>+2 bpm</TableCell>
+            <TableCell>52 bpm</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </div>
+  ),
+  async play({ canvasElement }) {
+    const canvas = within(canvasElement);
+    const label = canvas.getByRole("cell", { name: "Lowest overnight heart rate" });
+    const change = canvas.getByRole("cell", { name: "+2 bpm" });
+    const narrow = canvas.getByTestId("narrow");
+    const container = narrow.querySelector<HTMLElement>('[data-slot="table-container"]');
+    if (!container) throw new Error("The table has no container");
+    await expect(getComputedStyle(label).whiteSpace).toBe("normal");
+    await expect(getComputedStyle(change).whiteSpace).toBe("nowrap");
+    // The label takes several lines instead of widening the table past its 300 px container.
+    const range = document.createRange();
+    range.selectNodeContents(label);
+    const lines = new Set(Array.from(range.getClientRects(), (rect) => Math.round(rect.top)));
+    await expect(lines.size).toBeGreaterThan(1);
+    await expect(container.scrollWidth).toBeLessThanOrEqual(container.clientWidth);
+    await expect(change.getBoundingClientRect().right).toBeLessThanOrEqual(narrow.getBoundingClientRect().right);
+  },
+};

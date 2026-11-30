@@ -133,6 +133,8 @@ const columnVisibilityClasses: Record<TableVisibility, string> = {
 };
 interface ITableCellOptions {
   truncate?: boolean;
+  /** Lets the text wrap between words, so a long label narrows its column instead of widening the table. */
+  wrap?: boolean;
   textAlign?: TableTextAlign;
   visibleFrom?: TableVisibility;
 }
@@ -143,6 +145,7 @@ function TableHead({
   density,
   className,
   truncate = false,
+  wrap = false,
   textAlign = "start",
   visibleFrom,
   ...props
@@ -155,6 +158,7 @@ function TableHead({
         "h-control-lg px-control-x align-middle leading-(--ag-cell-leading) font-semibold whitespace-nowrap text-foreground [&:has([role=checkbox])]:pe-0 [&_[data-slot=button]]:font-[weight:inherit]",
         alignmentClasses[textAlign],
         truncate && "truncate",
+        wrap && "whitespace-normal",
         visibleFrom && visibilityClasses[visibleFrom],
         className,
       )}
@@ -169,6 +173,7 @@ function TableCell({
   density,
   className,
   truncate = false,
+  wrap = false,
   textAlign,
   visibleFrom,
   ...props
@@ -181,6 +186,7 @@ function TableCell({
         "px-control-x py-control-gap align-middle leading-(--ag-cell-leading) whitespace-nowrap [&:has([role=checkbox])]:pe-0",
         textAlign && alignmentClasses[textAlign],
         truncate && "truncate",
+        wrap && "whitespace-normal",
         visibleFrom && visibilityClasses[visibleFrom],
         className,
       )}
