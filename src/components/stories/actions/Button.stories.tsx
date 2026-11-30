@@ -544,3 +544,13 @@ export const FocusIndicatorLight: Story = {
   ...FocusIndicatorDark,
   globals: { theme: "light", density: "comfortable" },
 };
+
+// The opt-in Neutral (`shadcn`) preset draws its own `--ring`, which must also clear 3:1 against the page in both themes.
+export const FocusIndicatorNeutralDark: Story = {
+  ...FocusIndicatorDark,
+  globals: { theme: "dark", density: "comfortable", preset: "shadcn" },
+};
+export const FocusIndicatorNeutralLight: Story = {
+  ...FocusIndicatorDark,
+  globals: { theme: "light", density: "comfortable", preset: "shadcn" },
+};
