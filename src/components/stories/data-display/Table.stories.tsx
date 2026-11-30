@@ -756,6 +756,59 @@ export const KeyboardFocusTouch: Story = { ...KeyboardFocus, globals: { density:
 
 export const KeyboardFocusRightToLeft: Story = { ...KeyboardFocus, args: { dir: "rtl" } };
 
+function PinnedColumnExample(args: ComponentProps<typeof Table>): ReactElement {
+  return (
+    <div className="w-80">
+      <Table aria-label="Deployments" {...args} className="w-[600px] table-fixed">
+        <TableBody>
+          {["Gateway", "Worker", "Scheduler"].map((name, index) => (
+            <TableRow
+              key={name}
+              tabIndex={0}
+              aria-selected={index === 1}
+              stripe={index === 2 ? "rgb(0, 144, 255)" : undefined}
+            >
+              <TableCell className="sticky start-0 z-10 w-40 bg-background">{name}</TableCell>
+              <TableCell>Live</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}
+
+/**
+ * A pinned column's opaque cells hide the ring the row paints beneath them. Each cell draws its own part of the ring
+ * again, so it stays visible while the table scrolls under the pinned column.
+ */
+export const KeyboardFocusPinnedColumn: Story = {
+  render: PinnedColumnExample,
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const container = canvasElement.querySelector("[data-slot=table-container]") ?? canvasElement;
+    const row = canvas.getByRole("row", { name: "Worker Live" });
+    const pinned = canvas.getByRole("cell", { name: "Worker" });
+    container.scrollLeft = getComputedStyle(container).direction === "rtl" ? -95 : 95;
+    while (document.activeElement !== row) await userEvent.tab();
+    const before = canvas.getByRole("row", { name: "Scheduler Live" }).getBoundingClientRect();
+    const ring = getComputedStyle(pinned, "::after");
+    const bounds = pinned.getBoundingClientRect();
+    await expect(getComputedStyle(pinned).position).toBe("sticky");
+    // The pinned cell draws the ring's top, bottom and leading edges over its own background, and lets the pointer through.
+    for (const width of [ring.borderTopWidth, ring.borderBottomWidth, ring.borderInlineStartWidth])
+      await expect(width).toBe("2px");
+    await expect(ring.borderInlineEndWidth).toBe("0px");
+    await waitFor(() => expect(ring.borderTopColor).toBe(getComputedStyle(row).outlineColor));
+    await expect(Number.parseFloat(ring.width)).toBeCloseTo(bounds.width, 0);
+    await expect(ring.pointerEvents).toBe("none");
+    await expect(getComputedStyle(canvas.getByRole("cell", { name: "Scheduler" }), "::after").content).toBe("none");
+    await expect(canvas.getByRole("row", { name: "Scheduler Live" }).getBoundingClientRect()).toEqual(before);
+  },
+};
+
+export const KeyboardFocusPinnedColumnRightToLeft: Story = { ...KeyboardFocusPinnedColumn, args: { dir: "rtl" } };
+
 /** A wrapping column gives up width to its neighbours: its long label breaks between words, so the table fits a phone. */
 export const WrappedColumn: Story = {
   render: () => (

@@ -1,16 +1,20 @@
 import type { ReactElement } from "react";
-import { expect, onTestFinished, test } from "vitest";
+import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { commands, userEvent } from "vitest/browser";
 import { contrast, minimumBoundaryContrast, paint, surfaceBehind } from "../../../.storybook/controlBoundary";
+import { fitViewport, isSameColor, readPaintedPixels, tokenColor } from "../../../.storybook/paintedPixels";
 import type { Density } from "../../density/types";
 import type { ThemePreset } from "../../theme/types";
 import { Button } from "../Button";
 import { DensityProvider } from "../DensityProvider";
+import { Marker, MarkerContent } from "../Marker";
 import { Table, TableBody, TableCell, TableRow } from "../Table";
 import { ThemeProvider } from "../ThemeProvider";
 import { VirtualDataGridExample, fixture_gridFiles } from "../stories/fixtures";
 import "../../../.storybook/preview.css";
+
+beforeEach(fitViewport);
 
 const rowNames = ["Plain", "Selected", "Checked", "Striped"] as const;
 
@@ -141,4 +145,96 @@ test("Tab into a scrolled data grid shows the cursor row's whole ring below the 
     .poll(() => row.getBoundingClientRect().top - header.getBoundingClientRect().bottom)
     .toBeGreaterThanOrEqual(-0.5);
   expect(row.getBoundingClientRect().bottom).toBeLessThanOrEqual(viewport.getBoundingClientRect().bottom);
+});
+
+/** The columns at the row's leading edge that show the colour, read at the row's middle. */
+async function leadingColumns(row: HTMLElement, color: string): Promise<number[]> {
+  const container = row.closest<HTMLElement>("[data-slot=table-container]")!;
+  const pixelAt = await readPaintedPixels(container);
+  const bounds = row.getBoundingClientRect();
+  const y = bounds.top - container.getBoundingClientRect().top + bounds.height / 2;
+  const expected = tokenColor(container, color);
+  return Array.from({ length: 12 }, (_, x) => x).filter((x) => isSameColor(pixelAt(x + 0.5, y), expected));
+}
+
+// The Neutral dark preset gives the ring and the selection edge different colours, so each can be counted alone.
+test("a focused selected row keeps its selection edge and its stripe beside the ring", async () => {
+  const screen = await render(
+    <ThemeProvider forcedTheme="dark" preset="shadcn">
+      <div className="w-64 bg-background p-4 text-foreground">
+        <Button>Before</Button>
+        <Table aria-label="Deployments" className="transition-none [&_tr]:transition-none">
+          <TableBody>
+            <TableRow tabIndex={0} aria-selected>
+              <TableCell className="ps-10">Selected</TableCell>
+            </TableRow>
+            <TableRow tabIndex={0} aria-selected stripe="rgb(0, 144, 255)">
+              <TableCell className="ps-10">Both</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </div>
+    </ThemeProvider>,
+  );
+  const selected = screen.getByRole("row", { name: "Selected" }).element() as HTMLElement;
+  const both = screen.getByRole("row", { name: "Both" }).element() as HTMLElement;
+  expect(await leadingColumns(selected, "var(--primary)")).toEqual([0, 1, 2]);
+  expect(await leadingColumns(both, "rgb(0, 144, 255)")).toEqual([3, 4, 5, 6]);
+  screen.getByRole("button", { name: "Before" }).element().focus();
+  await userEvent.keyboard("{Tab}");
+  expect(focusedRow()).toBe(selected);
+  expect(await leadingColumns(selected, "var(--primary)")).toEqual([2, 3, 4]);
+  await userEvent.keyboard("{Tab}");
+  expect(focusedRow()).toBe(both);
+  // Both cues stay visible in the space they take without the ring, so neither reaches further under the text.
+  expect(await leadingColumns(both, "var(--primary)")).toEqual([2, 3]);
+  expect(await leadingColumns(both, "rgb(0, 144, 255)")).toEqual([4, 5, 6]);
+});
+
+test("forced colors paint the ring over a pinned column and a whole outline on a flush Marker", async () => {
+  await commands.emulateForcedColors("active");
+  onTestFinished(() => commands.emulateForcedColors(null));
+  const screen = await render(
+    <ThemeProvider forcedTheme="light">
+      <div className="w-64 bg-background p-4">
+        <Button>Before</Button>
+        <Table aria-label="Deployments" className="w-[690px] table-fixed [&_tr]:transition-none">
+          <TableBody>
+            <TableRow tabIndex={0}>
+              <TableCell className="sticky start-0 z-10 w-40 bg-background">Pinned</TableCell>
+              <TableCell>Live</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+        <div role="group" aria-label="Timeline" className="overflow-hidden">
+          <Marker render={<button type="button" />}>
+            <MarkerContent>Revert change</MarkerContent>
+          </Marker>
+        </div>
+      </div>
+    </ThemeProvider>,
+  );
+  screen.getByRole("button", { name: "Before" }).element().focus();
+  await userEvent.keyboard("{Tab}");
+  const row = focusedRow();
+  const container = row.closest<HTMLElement>("[data-slot=table-container]")!;
+  container.scrollLeft = 95;
+  const rowPixels = await readPaintedPixels(container);
+  const highlight = tokenColor(container, "Highlight");
+  const bottom = row.getBoundingClientRect().bottom - container.getBoundingClientRect().top;
+  const depths = [0.5, 1.5, 2.5];
+  expect(depths.some((depth) => isSameColor(rowPixels(100, depth), highlight))).toBe(true);
+  expect(depths.some((depth) => isSameColor(rowPixels(100, bottom - depth), highlight))).toBe(true);
+  await userEvent.keyboard("{Tab}");
+  const button = screen.getByRole("button", { name: "Revert change" }).element();
+  expect(document.activeElement).toBe(button);
+  const group = screen.getByRole("group", { name: "Timeline" }).element() as HTMLElement;
+  const markerPixels = await readPaintedPixels(group);
+  const { width, height } = group.getBoundingClientRect();
+  const isRing = (x: number, y: number): boolean => isSameColor(markerPixels(x, y), highlight);
+  expect(depths.some((depth) => isRing(width / 2, depth))).toBe(true);
+  expect(depths.some((depth) => isRing(width / 2, height - depth))).toBe(true);
+  // Highlight may be translucent, so the sides are read above the text.
+  expect(depths.some((depth) => isRing(depth, 3.5))).toBe(true);
+  expect(depths.some((depth) => isRing(width - depth, 3.5))).toBe(true);
 });
