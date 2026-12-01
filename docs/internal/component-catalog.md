@@ -35,7 +35,7 @@ TagInput is a multiple-selection Combobox over supplied string options. Its chan
 
 FilterBar supplies controlled search and single-value facets with a clear action. A facet can set `allLabel` when the default "All {label}" does not read correctly. Consumers apply those values to domain data. It is not a query-language parser.
 
-Kanban receives controlled items, ordered columns, and `onItemsChange`. Column selectors and up/down buttons offer keyboard equivalents to dragging. `canMove` is domain validation. Board drag types are scoped to each instance, so an unrelated board cannot transfer cards accidentally. Consumers must keep IDs unique and column IDs valid.
+Kanban receives controlled items, ordered columns, and `onItemsChange`. Column selectors and up/down buttons offer keyboard equivalents to dragging. Without `onItemsChange` the board is read-only: no dragging or move controls, one Tab stop, arrow keys, Home and End move between cards, and Enter activates a card's first link or button. Columns share the width from a 48rem container, scroll sideways below 14rem each, and stack in narrower containers; `emptyLabel` names an empty column. `canMove` is domain validation. Board drag types are scoped to each instance, so an unrelated board cannot transfer cards accidentally. Consumers must keep IDs unique and column IDs valid.
 
 StatCard's `changeIntent` describes a positive, negative or neutral outcome independently of the change text's sign. A decrease in churn can therefore use positive presentation.
 

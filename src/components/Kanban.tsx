@@ -1,4 +1,4 @@
-import { useId, type ReactElement, type ReactNode } from "react";
+import { useId, useState, type KeyboardEvent, type ReactElement, type ReactNode } from "react";
 import type { IDensityProps } from "../density/types.js";
 import { DragDropProvider } from "./DragDropProvider.js";
 import { DragSource } from "./DragSource.js";
@@ -20,22 +20,132 @@ type KanbanProps<T extends KanbanItem> = IDensityProps & {
   label: string;
   columns: readonly KanbanColumn[];
   items: readonly T[];
-  onItemsChange: (items: T[]) => void;
+  /**
+   * Receives the reordered items after a move. Omit it for a read-only board: cards cannot be dragged and show no move
+   * controls, the board is one Tab stop, arrow keys move between cards and Enter activates the card's first link or button.
+   */
+  onItemsChange?: (items: T[]) => void;
   renderItem?: (item: T) => ReactNode;
   canMove?: (item: T, columnId: string) => boolean;
   disabled?: boolean;
+  /** Shown in a column without cards. */
+  emptyLabel?: ReactNode;
 };
-function Kanban<T extends KanbanItem>({
+const boardClassName = "@container overflow-x-auto";
+// Columns stack in narrow containers and sit side by side from 48rem, sharing the width and scrolling sideways only
+// when each would be narrower than 14rem.
+const gridClassName = "grid gap-4 @3xl:auto-cols-[minmax(14rem,1fr)] @3xl:grid-flow-col";
+const columnClassName =
+  "flex min-w-0 flex-col gap-3 @3xl:min-h-48 rounded-sm border border-border bg-muted/30 p-3 data-over:border-primary";
+const cardClassName = "grid gap-3 rounded-sm border border-border bg-card p-3 text-sm";
+const readOnlyCardClassName = `${cardClassName} outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring`;
+function ColumnHeader({ label, count }: { label: string; count: number }): ReactElement {
+  return (
+    <header className="flex items-center justify-between gap-2">
+      <h2 className="text-sm font-semibold">{label}</h2>
+      <Badge variant="secondary" aria-label={`${label} count`}>
+        {count}
+      </Badge>
+    </header>
+  );
+}
+function EmptyColumn({ children }: { children: ReactNode }): ReactElement {
+  return <p className="py-6 text-center text-sm text-muted-foreground">{children}</p>;
+}
+/** The card arrow keys move to from `current`, or undefined when the key moves nowhere. */
+function getNextCard(
+  cards: readonly (readonly KanbanItem[])[],
+  current: KanbanItem,
+  key: string,
+): KanbanItem | undefined {
+  const column = cards.findIndex((list) => list.includes(current));
+  const index = cards[column]!.indexOf(current);
+  if (key === "ArrowDown") return cards[column]![index + 1];
+  if (key === "ArrowUp") return cards[column]![index - 1];
+  if (key === "Home") return cards[column]![0];
+  if (key === "End") return cards[column]!.at(-1);
+  const step = key === "ArrowRight" ? 1 : key === "ArrowLeft" ? -1 : 0;
+  if (!step) return undefined;
+  for (let next = column + step; next >= 0 && next < cards.length; next += step) {
+    const list = cards[next]!;
+    if (list.length) return list[Math.min(index, list.length - 1)];
+  }
+  return undefined;
+}
+function ReadOnlyKanban<T extends KanbanItem>({
   label,
   columns,
   items,
-  onItemsChange,
   renderItem,
-  canMove,
-  disabled,
+  emptyLabel,
   density,
 }: KanbanProps<T>): ReactElement {
+  const cards = columns.map((column) => items.filter((item) => item.columnId === column.id));
+  const [currentId, setCurrentId] = useState<string>();
+  // The board is one Tab stop: the card last focused, or the first card while that one is gone.
+  const tabStopId = items.some((item) => item.id === currentId) ? currentId : cards.flat()[0]?.id;
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>, item: T): void => {
+    if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+      return;
+    if (event.key === "Enter") {
+      event.preventDefault();
+      event.currentTarget.querySelector<HTMLElement>("a[href], button:not(:disabled)")?.click();
+      return;
+    }
+    const next = getNextCard(cards, item, event.key);
+    if (!next) return;
+    event.preventDefault();
+    const board = event.currentTarget.closest("[data-kanban-board]");
+    board?.querySelector<HTMLElement>(`[data-kanban-card="${CSS.escape(next.id)}"]`)?.focus();
+  };
+  return (
+    <div role="region" aria-label={label} data-density={density} data-kanban-board="" className={boardClassName}>
+      <div className={gridClassName}>
+        {columns.map((column, columnIndex) => {
+          const list = cards[columnIndex]!;
+          return (
+            <section key={column.id} aria-label={column.label} data-scroll="none" className={columnClassName}>
+              <ColumnHeader label={column.label} count={list.length} />
+              <ol className="grid gap-2">
+                {list.map((item) => (
+                  <li key={item.id}>
+                    <div
+                      role="group"
+                      aria-label={item.title}
+                      tabIndex={item.id === tabStopId ? 0 : -1}
+                      data-kanban-card={item.id}
+                      data-scroll="none"
+                      className={readOnlyCardClassName}
+                      onFocus={() => setCurrentId(item.id)}
+                      onKeyDown={(event) => onKeyDown(event, item)}
+                    >
+                      {renderItem ? renderItem(item) : <h3 className="font-medium">{item.title}</h3>}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              {!list.length && <EmptyColumn>{emptyLabel}</EmptyColumn>}
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
+  const {
+    label,
+    columns,
+    items,
+    onItemsChange,
+    renderItem,
+    canMove,
+    disabled,
+    emptyLabel = "No items",
+    density,
+  } = props;
   const boardId = useId();
+  if (!onItemsChange) return <ReadOnlyKanban {...props} emptyLabel={emptyLabel} />;
   const type = `application/x-kanban-${boardId.replaceAll(":", "").toLowerCase()}`;
   const canDropInto = (data: unknown, columnId: string): boolean =>
     typeof data === "string" &&
@@ -58,8 +168,8 @@ function Kanban<T extends KanbanItem>({
   };
   return (
     <DragDropProvider>
-      <div role="region" aria-label={label} data-density={density} className="overflow-x-auto">
-        <div className="grid min-w-max auto-cols-[18rem] grid-flow-col gap-4">
+      <div role="region" aria-label={label} data-density={density} className={boardClassName}>
+        <div className={gridClassName}>
           {columns.map((column) => {
             const cards = items.filter((item) => item.columnId === column.id);
             return (
@@ -71,14 +181,9 @@ function Kanban<T extends KanbanItem>({
                   if (typeof item.data === "string") move(item.data, column.id);
                 }}
                 render={<section aria-label={column.label} data-scroll="none" />}
-                className="flex min-h-48 flex-col gap-3 rounded-sm border border-border bg-muted/30 p-3 data-over:border-primary"
+                className={columnClassName}
               >
-                <header className="flex items-center justify-between gap-2">
-                  <h2 className="text-sm font-semibold">{column.label}</h2>
-                  <Badge variant="secondary" aria-label={`${column.label} count`}>
-                    {cards.length}
-                  </Badge>
-                </header>
+                <ColumnHeader label={column.label} count={cards.length} />
                 <ol className="grid gap-2">
                   {cards.map((item, index) => (
                     <li key={item.id}>
@@ -94,7 +199,7 @@ function Kanban<T extends KanbanItem>({
                           data={item.id}
                           labels={[item.title]}
                           disabled={disabled}
-                          className="grid gap-3 rounded-sm border border-border bg-card p-3 text-sm data-dragging:opacity-50"
+                          className={`${cardClassName} data-dragging:opacity-50`}
                           role="group"
                           aria-label={item.title}
                           data-scroll="none"
@@ -139,7 +244,7 @@ function Kanban<T extends KanbanItem>({
                     </li>
                   ))}
                 </ol>
-                {!cards.length && <p className="py-6 text-center text-sm text-muted-foreground">No items</p>}
+                {!cards.length && <EmptyColumn>{emptyLabel}</EmptyColumn>}
               </DropTarget>
             );
           })}

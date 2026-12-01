@@ -65,3 +65,97 @@ export const Restricted: Story = {
     await expect(await body.findByRole("option", { name: "Done" })).toHaveAttribute("aria-disabled", "true");
   },
 };
+const readOnlyItems: KanbanItem[] = [
+  { id: "a", title: "Design", columnId: "todo" },
+  { id: "b", title: "Build", columnId: "todo" },
+  { id: "c", title: "Review", columnId: "doing" },
+];
+function ReadOnlyExample({ width }: { width?: number }) {
+  const [opened, setOpened] = useState("nothing");
+  return (
+    <div style={width ? { width } : undefined}>
+      <Kanban
+        label="Sprint board"
+        columns={columns}
+        items={readOnlyItems}
+        emptyLabel="No cards"
+        renderItem={(item) => (
+          <a
+            href={`#${item.id}`}
+            tabIndex={-1}
+            onClick={(event) => {
+              event.preventDefault();
+              setOpened(item.title);
+            }}
+          >
+            {item.title}
+          </a>
+        )}
+      />
+      <p>Opened: {opened}</p>
+    </div>
+  );
+}
+export const ReadOnly: Story = {
+  render: () => <ReadOnlyExample />,
+  play: async ({ canvasElement, userEvent }) => {
+    const c = within(canvasElement);
+    await expect(c.queryByRole("combobox")).toBeNull();
+    await expect(c.queryByRole("button")).toBeNull();
+    const design = c.getByRole("group", { name: "Design" });
+    await expect(design).not.toHaveAttribute("draggable");
+    await expect(c.getByRole("group", { name: "Build" })).toHaveAttribute("tabindex", "-1");
+    await expect(within(c.getByRole("region", { name: "Done" })).getByText("No cards")).toBeVisible();
+    await userEvent.tab();
+    await expect(design).toHaveFocus();
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(c.getByRole("group", { name: "Build" })).toHaveFocus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(c.getByRole("group", { name: "Review" })).toHaveFocus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(c.getByRole("group", { name: "Review" })).toHaveFocus();
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(design).toHaveFocus();
+    await userEvent.keyboard("{End}");
+    await expect(c.getByRole("group", { name: "Build" })).toHaveFocus();
+    await userEvent.keyboard("{Home}");
+    await expect(design).toHaveFocus();
+    await userEvent.keyboard("{ArrowUp}");
+    await expect(design).toHaveFocus();
+    await userEvent.keyboard("{ArrowRight}");
+    await userEvent.keyboard("{Shift>}{ArrowLeft}{/Shift}");
+    await expect(c.getByRole("group", { name: "Review" })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(c.getByText("Opened: Review")).toBeVisible();
+    await expect(c.getByRole("group", { name: "Review" })).toHaveAttribute("tabindex", "0");
+    await expect(design).toHaveAttribute("tabindex", "-1");
+  },
+};
+export const ReadOnlyNarrow: Story = {
+  render: () => <ReadOnlyExample width={320} />,
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const first = c.getByRole("region", { name: "To do" }).getBoundingClientRect();
+    const second = c.getByRole("region", { name: "In progress" }).getBoundingClientRect();
+    await expect(second.top).toBeGreaterThanOrEqual(first.bottom);
+    await expect(second.left).toBe(first.left);
+    const board = c.getByRole("region", { name: "Sprint board" });
+    await expect(board.scrollWidth).toBeLessThanOrEqual(board.clientWidth);
+  },
+};
+export const Wide: Story = {
+  render: () => (
+    <div style={{ width: 1000 }}>
+      <Example />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const first = c.getByRole("region", { name: "To do" }).getBoundingClientRect();
+    const last = c.getByRole("region", { name: "Done" }).getBoundingClientRect();
+    await expect(last.top).toBe(first.top);
+    await expect(first.width).toBeGreaterThan(18 * 16);
+    const board = c.getByRole("region", { name: "Sprint board" });
+    await expect(board.scrollWidth).toBeLessThanOrEqual(board.clientWidth);
+  },
+};
