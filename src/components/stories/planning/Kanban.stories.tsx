@@ -248,8 +248,16 @@ const manyItems: KanbanItem[] = [
   { id: "r", title: "Review", columnId: "doing" },
 ];
 /** A board in a fixed-height frame, as an app gives it the space under its heading. */
-function FillExample({ width, isEditable = false }: { width: number; isEditable?: boolean }) {
-  const [items, setItems] = useState<KanbanItem[]>(manyItems);
+function FillExample({
+  width,
+  isEditable = false,
+  items: initialItems = manyItems,
+}: {
+  width: number;
+  isEditable?: boolean;
+  items?: KanbanItem[];
+}) {
+  const [items, setItems] = useState<KanbanItem[]>(initialItems);
   return (
     // The page around the board scrolls too and is positioned, as an app shell is, so content escaping the board would
     // make it scroll.
@@ -286,6 +294,21 @@ async function expectStickyHeading(canvasElement: HTMLElement, column: string): 
   const page = c.getByTestId("page");
   await expect(page.scrollHeight).toBeLessThanOrEqual(page.clientHeight);
 }
+/**
+ * Checks that side-by-side columns reach the board's end, scrolled to the bottom: every column, the short ones too,
+ * keeps its heading at the board's top edge and its panel down to the end of the board's content.
+ */
+async function expectColumnsReachEnd(canvasElement: HTMLElement): Promise<void> {
+  const c = within(canvasElement);
+  for (const column of ["To do", "In progress", "Done"]) await expectStickyHeading(canvasElement, column);
+  const board = c.getByRole("region", { name: "Sprint board" });
+  const end = board.getBoundingClientRect().top + board.clientTop + board.clientHeight;
+  for (const column of ["To do", "In progress", "Done"]) {
+    await expect(Math.abs(c.getByRole("region", { name: column }).getBoundingClientRect().bottom - end)).toBeLessThan(
+      1,
+    );
+  }
+}
 export const ReadOnlyFill: Story = {
   render: () => <FillExample width={1000} />,
   play: async ({ canvasElement }) => {
@@ -293,19 +316,46 @@ export const ReadOnlyFill: Story = {
     const board = c.getByRole("region", { name: "Sprint board" });
     // The board stays inside its frame and scrolls there, instead of growing with its cards.
     await expect(board.getBoundingClientRect().height).toBeLessThanOrEqual(321);
-    await expectStickyHeading(canvasElement, "To do");
+    await expectColumnsReachEnd(canvasElement);
     await expect(within(c.getByRole("region", { name: "To do" })).getByLabelText("To do count")).toHaveTextContent(
       "12",
     );
   },
 };
+/** With fewer cards than the board holds, it does not scroll, and every column's panel still reaches its bottom. */
+async function expectShortColumnsReachEnd(canvasElement: HTMLElement): Promise<void> {
+  const c = within(canvasElement);
+  const board = c.getByRole("region", { name: "Sprint board" });
+  await expect(board.scrollHeight).toBeLessThanOrEqual(board.clientHeight);
+  const end = board.getBoundingClientRect().top + board.clientTop + board.clientHeight;
+  for (const column of ["To do", "In progress", "Done"]) {
+    await expect(Math.abs(c.getByRole("region", { name: column }).getBoundingClientRect().bottom - end)).toBeLessThan(
+      1,
+    );
+  }
+}
+export const ReadOnlyFillShort: Story = {
+  render: () => <FillExample width={1000} items={readOnlyItems} />,
+  play: async ({ canvasElement }) => expectShortColumnsReachEnd(canvasElement),
+};
+export const FillShort: Story = {
+  render: () => <FillExample width={1000} items={readOnlyItems} isEditable />,
+  play: async ({ canvasElement }) => expectShortColumnsReachEnd(canvasElement),
+};
 export const ReadOnlyFillNarrow: Story = {
   render: () => <FillExample width={320} />,
-  play: async ({ canvasElement }) => expectStickyHeading(canvasElement, "To do"),
+  play: async ({ canvasElement }) => {
+    await expectStickyHeading(canvasElement, "To do");
+    // Stacked, a column still ends after its last card: the board does not stretch its columns apart.
+    const c = within(canvasElement);
+    const todo = c.getByRole("region", { name: "To do" }).getBoundingClientRect();
+    const doing = c.getByRole("region", { name: "In progress" }).getBoundingClientRect();
+    await expect(doing.top - todo.bottom).toBeLessThan(25);
+  },
 };
 export const Fill: Story = {
   render: () => <FillExample width={1000} isEditable />,
-  play: async ({ canvasElement }) => expectStickyHeading(canvasElement, "To do"),
+  play: async ({ canvasElement }) => expectColumnsReachEnd(canvasElement),
 };
 const longTitle =
   "Rewrite the onboarding emails so the first three messages explain the decision queue, the board and how to hand work back";

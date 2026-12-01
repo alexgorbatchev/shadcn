@@ -35,7 +35,8 @@ type KanbanProps<T extends KanbanItem> = IDensityProps & {
   /**
    * Receives the reordered items after a move. Omit it for a read-only board: cards cannot be dragged and show no move
    * controls, the board is one Tab stop, arrow keys move between cards and Enter activates the card's first link or button.
-   * Its columns end after their last card, and stacked columns show their heading over their cards without a panel.
+   * Its columns end after their last card, except with `fill`, and stacked columns show their heading over their cards
+   * without a panel.
    */
   onItemsChange?: (items: T[]) => void;
   renderItem?: (item: T) => ReactNode;
@@ -50,8 +51,9 @@ type KanbanProps<T extends KanbanItem> = IDensityProps & {
   describeItem?: (item: T) => ReactNode;
   /**
    * Fill the container's height and scroll inside it, both ways, keeping each column's heading and count in view while
-   * its cards scroll under it. The container must bound the board's height, for example as a flex child with
-   * `min-h-0`. Without it the board grows with its cards and the page scrolls.
+   * its cards scroll under it. Side by side, every column reaches the board's end, so a short column keeps its heading
+   * in view too. The container must bound the board's height, for example as a flex child with `min-h-0`. Without it
+   * the board grows with its cards and the page scrolls.
    */
   fill?: boolean;
   /**
@@ -87,7 +89,11 @@ const columnClassName =
 // the cards take the board's full width.
 const readOnlyGridClassName = "grid gap-6 @3xl:auto-cols-[minmax(14rem,1fr)] @3xl:grid-flow-col @3xl:gap-4";
 const readOnlyColumnClassName =
-  "flex min-w-0 flex-col gap-3 @3xl:self-start @3xl:rounded-sm @3xl:border @3xl:border-border @3xl:bg-muted/30 @3xl:p-3";
+  "flex min-w-0 flex-col gap-3 @3xl:rounded-sm @3xl:border @3xl:border-border @3xl:bg-muted/30 @3xl:p-3";
+const readOnlyEndClassName = "@3xl:self-start";
+// A sticky heading stays in view only within its column, so in a filling board side-by-side columns reach the board's
+// end, however far it scrolls: the row of columns is at least the board's height and every column stretches along it.
+const fillGridClassName = "@3xl:min-h-full";
 // A card is a control, focusable or draggable, so its outline takes the control boundary colour, which keeps 3:1
 // against the column's fill in both themes.
 const cardClassName = "grid gap-3 rounded-sm border border-input bg-card p-3 text-sm";
@@ -260,11 +266,16 @@ function ReadOnlyKanban<T extends KanbanItem>({
       data-fill={fill ? "" : undefined}
       className={cn(boardClassName, fill && fillClassName)}
     >
-      <div className={readOnlyGridClassName}>
+      <div className={cn(readOnlyGridClassName, fill && fillGridClassName)}>
         {columns.map((column, columnIndex) => {
           const list = cards[columnIndex]!;
           return (
-            <section key={column.id} aria-label={column.label} data-scroll="none" className={readOnlyColumnClassName}>
+            <section
+              key={column.id}
+              aria-label={column.label}
+              data-scroll="none"
+              className={cn(readOnlyColumnClassName, !fill && readOnlyEndClassName)}
+            >
               <ColumnHeader
                 label={column.label}
                 count={list.length}
@@ -362,7 +373,7 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
         data-fill={fill ? "" : undefined}
         className={cn(boardClassName, fill && fillClassName)}
       >
-        <div className={gridClassName}>
+        <div className={cn(gridClassName, fill && fillGridClassName)}>
           {columns.map((column, columnIndex) => {
             const cards = items.filter((item) => item.columnId === column.id);
             return (
