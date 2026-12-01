@@ -2,6 +2,15 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, within } from "storybook/test";
 import { PageHeader } from "../../PageHeader";
 import { Button } from "../../Button";
+import {
+  Breadcrumb,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbList,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from "../../Breadcrumb";
+import { Heading } from "../../Heading";
 const action = fn();
 const meta: Meta<typeof PageHeader> = {
   title: "@alexgorbatchev/shadcn/components/layout/PageHeader",
@@ -93,5 +102,35 @@ export const FocusableDisplayTitle: Story = {
     title.focus();
     await expect(title).toHaveFocus();
     await expect(Number.parseFloat(getComputedStyle(title).fontSize)).toBeGreaterThan(24);
+  },
+};
+
+export const InlineBreadcrumbTitle: Story = {
+  args: {
+    title: undefined,
+    breadcrumbs: (
+      <Breadcrumb aria-label="Breadcrumb">
+        <BreadcrumbList size="xl">
+          <BreadcrumbItem>
+            <BreadcrumbLink href="#projects">Projects</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage render={<Heading level={1} size="xl" />}>workflows</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+    ),
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const heading = canvas.getByRole("heading", { name: "workflows", level: 1 });
+    const projects = canvas.getByRole("link", { name: "Projects" });
+    const button = canvas.getByRole("button", { name: "New project" });
+    await expect(heading).toHaveAttribute("aria-current", "page");
+    await expect(projects.getBoundingClientRect().top).toBe(heading.getBoundingClientRect().top);
+    await expect(button.getBoundingClientRect().top).toBeLessThan(heading.getBoundingClientRect().bottom);
+    await userEvent.click(button);
+    await expect(action).toHaveBeenCalledOnce();
   },
 };

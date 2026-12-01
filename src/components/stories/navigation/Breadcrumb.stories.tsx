@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { DotIcon } from "lucide-react";
 import { Button } from "../../Button";
+import { Heading } from "../../Heading";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -45,10 +46,40 @@ export const Default: Story = {
     await expect(navigation.getByRole("link", { name: "Home" })).toHaveAttribute("href", "#home");
     const homeLink = navigation.getByRole("link", { name: "Home" });
     await expect(homeLink.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
-    await expect(getComputedStyle(homeLink).borderBottomStyle).toBe("solid");
-    await expect(Number.parseFloat(getComputedStyle(homeLink).borderBottomWidth)).toBeGreaterThan(0);
+    // Links stay un-underlined (no bottom border or text decoration) so breadcrumbs read cleanly.
+    await expect(Number.parseFloat(getComputedStyle(homeLink).borderBottomWidth)).toBe(0);
+    await expect(getComputedStyle(homeLink).textDecorationLine).toBe("none");
     await expect(navigation.getByRole("link", { name: "Components" })).toHaveAttribute("aria-current", "page");
     await expect(navigation.getByRole("link", { name: "Components" })).toHaveAttribute("aria-disabled", "true");
+  },
+};
+
+export const InlineHeading: Story = {
+  render: (args) => (
+    <Breadcrumb {...args}>
+      <BreadcrumbList size="xl">
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#projects">Projects</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#workflows">workflows</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage render={<Heading level={1} size="xl" />}>commander</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  ),
+  play: async ({ canvasElement }) => {
+    const navigation = within(within(canvasElement).getByRole("navigation", { name: "breadcrumb" }));
+    const projects = navigation.getByRole("link", { name: "Projects" });
+    const heading = navigation.getByRole("heading", { level: 1, name: "commander" });
+    await expect(heading).toHaveAttribute("aria-current", "page");
+    await expect(heading).not.toHaveAttribute("aria-disabled");
+    await expect(getComputedStyle(projects).fontSize).toBe(getComputedStyle(heading).fontSize);
+    await expect(Number.parseFloat(getComputedStyle(projects).borderBottomWidth)).toBe(0);
   },
 };
 export const Collapsed: Story = {

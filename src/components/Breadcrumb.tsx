@@ -6,6 +6,7 @@ import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cn } from "../utils/cn.js";
+import type { HeadingSize } from "./Heading.js";
 
 type BreadcrumbProps = ComponentProps<"nav"> & IDensityProps;
 
@@ -15,8 +16,19 @@ function Breadcrumb({ density, className, ...props }: BreadcrumbProps): ReactEle
   );
 }
 
+const LIST_SIZE_CLASSES: Record<HeadingSize, string> = {
+  sm: "text-sm leading-6",
+  base: "text-base leading-6",
+  lg: "text-lg leading-7",
+  xl: "text-xl leading-7",
+  "2xl": "text-2xl leading-8 tracking-tight",
+  "3xl": "text-3xl leading-9 tracking-tight",
+};
+
 type BreadcrumbListProps = ComponentProps<"ol"> &
   IDensityProps & {
+    /** Text size of the trail. Defaults to `sm`; set to match `Heading` when the final step is an inline page title. */
+    size?: HeadingSize;
     /**
      * `wrap` (the default) lets a long path break onto more lines. `truncate` keeps the path on one line: every item
      * shrinks and ends in an ellipsis, longer items giving up more width, while separators keep their size. Give each
@@ -25,14 +37,21 @@ type BreadcrumbListProps = ComponentProps<"ol"> &
     overflow?: "wrap" | "truncate";
   };
 
-function BreadcrumbList({ density, overflow = "wrap", className, ...props }: BreadcrumbListProps): ReactElement {
+function BreadcrumbList({
+  density,
+  size = "sm",
+  overflow = "wrap",
+  className,
+  ...props
+}: BreadcrumbListProps): ReactElement {
   return (
     <ol
       data-density={density}
       data-slot="breadcrumb-list"
       data-overflow={overflow}
       className={cn(
-        "flex items-center gap-control-gap text-sm text-muted-foreground",
+        "flex items-center gap-control-gap text-muted-foreground",
+        LIST_SIZE_CLASSES[size],
         overflow === "wrap"
           ? "flex-wrap wrap-break-word"
           : "min-w-0 flex-nowrap overflow-hidden whitespace-nowrap [&>li]:min-w-0 [&>li>*]:min-w-0 [&>li>*]:truncate [&>li[data-slot=breadcrumb-separator]]:shrink-0",
@@ -65,7 +84,7 @@ function BreadcrumbLink({ analytics, density, className, render, ...props }: Bre
     props: mergeProps<"a">(
       {
         className: cn(
-          "inline-block cursor-pointer rounded-xs border-b border-input px-0.5 -mx-0.5 leading-6 transition-colors outline-none hover:border-foreground hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+          "inline-block cursor-pointer rounded-xs px-0.5 -mx-0.5 text-muted-foreground no-underline visited:text-muted-foreground active:text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
           className,
         ),
       },
@@ -79,20 +98,26 @@ function BreadcrumbLink({ analytics, density, className, render, ...props }: Bre
   });
 }
 
-type BreadcrumbPageProps = ComponentProps<"span"> & IDensityProps;
+type BreadcrumbPageProps = useRender.ComponentProps<"span"> & IDensityProps;
 
-function BreadcrumbPage({ density, className, ...props }: BreadcrumbPageProps): ReactElement {
-  return (
-    <span
-      data-density={density}
-      data-slot="breadcrumb-page"
-      role="link"
-      aria-disabled="true"
-      aria-current="page"
-      className={cn("inline-block border-b border-transparent leading-6 font-normal text-foreground", className)}
-      {...props}
-    />
-  );
+function BreadcrumbPage({ density, className, render, ...props }: BreadcrumbPageProps): ReactElement {
+  const isCustomRender = render !== undefined;
+  return useRender({
+    defaultTagName: "span",
+    props: mergeProps<"span">(
+      {
+        ...(isCustomRender ? {} : { role: "link", "aria-disabled": "true" }),
+        "aria-current": "page",
+        className: cn(isCustomRender ? "inline-block" : "inline-block font-normal text-foreground", className),
+      },
+      props,
+    ),
+    render,
+    state: {
+      density,
+      slot: "breadcrumb-page",
+    },
+  });
 }
 
 type BreadcrumbSeparatorProps = ComponentProps<"li"> & IDensityProps;
@@ -104,7 +129,7 @@ function BreadcrumbSeparator({ density, children, className, ...props }: Breadcr
       data-slot="breadcrumb-separator"
       role="presentation"
       aria-hidden="true"
-      className={cn("[&>svg]:size-3.5", className)}
+      className={cn("[&>svg]:size-[0.95em]", className)}
       {...props}
     >
       {children ?? <ChevronRightIcon className="rtl:rotate-180" />}
