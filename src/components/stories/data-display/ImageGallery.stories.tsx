@@ -110,7 +110,8 @@ export const StepAndChoose: Story = {
     const shell = await body.findByRole("dialog", { name: "Quiet · 1 of 3" });
     const dialog = within(shell);
     await findShown(dialog, "Quiet");
-    await expect(dialog.getByText("1 of 3")).toBeVisible();
+    // The dialog fades in from transparent; under load the first check can land on its first frame.
+    await waitFor(() => expect(dialog.getByText("1 of 3")).toBeVisible());
     await expect(dialog.getByRole("button", { name: "Previous option" })).toHaveAttribute("aria-disabled", "true");
 
     await userEvent.click(dialog.getByRole("button", { name: "Next option" }));
