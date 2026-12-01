@@ -353,6 +353,56 @@ export const RightToLeft: Story = {
   },
 };
 
+/**
+ * `wrap` moves the action under the title when the title would get less than 14rem beside it, so a narrow card keeps a
+ * long title and a wide action inside its edges; a wide card keeps them on one row, with the description under both.
+ */
+export const WrappedAction: Story = {
+  render: (args) => (
+    <div className="flex flex-col items-start gap-4">
+      {[
+        { label: "Narrow card", className: "w-72" },
+        { label: "Wide card", className: "w-[40rem] max-w-full" },
+      ].map(({ label, className }) => (
+        <Card {...args} key={label} role="region" aria-label={label} className={className}>
+          <CardHeader wrap>
+            <CardTitle size="lg">Should we keep the retro palette for the launch?</CardTitle>
+            <CardDescription>Asked by your agent</CardDescription>
+            <CardAction>
+              <Button variant="outline" size="sm">
+                Show decision
+              </Button>
+            </CardAction>
+          </CardHeader>
+          <CardContent>Answered: No</CardContent>
+        </Card>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    for (const name of ["Narrow card", "Wide card"]) {
+      const card = canvas.getByRole("region", { name });
+      const title = within(card)
+        .getByText(/^Should we keep/)
+        .getBoundingClientRect();
+      const description = within(card).getByText("Asked by your agent").getBoundingClientRect();
+      const action = within(card).getByRole("button", { name: "Show decision" }).getBoundingClientRect();
+      const bounds = card.getBoundingClientRect();
+      // The action stays inside the card, at its end, and the description follows the title and the action.
+      await expect(action.right).toBeLessThanOrEqual(bounds.right);
+      await expect(action.left).toBeGreaterThan(title.left);
+      await expect(description.top).toBeGreaterThanOrEqual(Math.max(title.bottom, action.bottom));
+      await expect(description.left).toBe(title.left);
+      if (name === "Narrow card") await expect(action.top).toBeGreaterThanOrEqual(title.bottom);
+      else {
+        await expect(action.top).toBeLessThan(title.bottom);
+        await expect(action.left).toBeGreaterThanOrEqual(title.right);
+      }
+    }
+  },
+};
+
 export const LoginForm: Story = {
   render: function Render(args) {
     const id = useId();

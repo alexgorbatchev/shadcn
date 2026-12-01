@@ -42,16 +42,27 @@ function Card({ density, className, size = "default", variant = "default", ...pr
   );
 }
 
-type CardHeaderProps = ComponentProps<"div"> & IDensityProps;
+type CardHeaderProps = ComponentProps<"div"> &
+  IDensityProps & {
+    /**
+     * Moves the action onto its own row under the title when the title would get less than 14rem beside it, instead of
+     * letting a long title and a wide action overflow a narrow card. The description then follows them on a row of its
+     * own.
+     */
+    wrap?: boolean;
+  };
 
-function CardHeader({ density, className, ...props }: CardHeaderProps): ReactElement {
+function CardHeader({ density, wrap = false, className, ...props }: CardHeaderProps): ReactElement {
   return (
     <div
       data-density={density}
       data-slot="card-header"
       data-scroll="none"
       className={cn(
-        "group/card-header @container/card-header grid auto-rows-min items-start gap-1 rounded-t-md px-(--card-spacing) has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto] [.border-b]:pb-(--card-spacing)",
+        "group/card-header @container/card-header items-start gap-1 rounded-t-md px-(--card-spacing) [.border-b]:pb-(--card-spacing)",
+        wrap
+          ? "flex flex-wrap *:data-[slot=card-action]:ml-auto *:data-[slot=card-description]:order-last *:data-[slot=card-description]:basis-full *:data-[slot=card-title]:flex-[1_1_14rem]"
+          : "grid auto-rows-min has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto]",
         className,
       )}
       {...props}
