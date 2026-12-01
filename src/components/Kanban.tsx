@@ -31,6 +31,11 @@ type KanbanProps<T extends KanbanItem> = IDensityProps & {
   disabled?: boolean;
   /** Shown in a column without cards. */
   emptyLabel?: ReactNode;
+  /**
+   * Extra words for a card's accessible description, such as the exact times behind the ages it shows. Return nothing
+   * for a card that needs none.
+   */
+  describeItem?: (item: T) => ReactNode;
 };
 const boardClassName = "@container overflow-x-auto";
 // Columns stack in narrow containers and sit side by side from 48rem, sharing the width and scrolling sideways only
@@ -44,7 +49,31 @@ const columnClassName =
 const readOnlyGridClassName = "grid gap-6 @3xl:auto-cols-[minmax(14rem,1fr)] @3xl:grid-flow-col @3xl:gap-4";
 const readOnlyColumnClassName =
   "flex min-w-0 flex-col gap-3 @3xl:self-start @3xl:rounded-sm @3xl:border @3xl:border-border @3xl:bg-muted/30 @3xl:p-3";
-const cardClassName = "grid gap-3 rounded-sm border border-border bg-card p-3 text-sm";
+// A card is a control, focusable or draggable, so its outline takes the control boundary colour, which keeps 3:1
+// against the column's fill in both themes.
+const cardClassName = "grid gap-3 rounded-sm border border-input bg-card p-3 text-sm";
+/**
+ * A card's description from `describeItem`: the id its card names in `aria-describedby`, or undefined without one, and
+ * the visually hidden element holding it, a sibling of the card so it is not read again as the card's content.
+ */
+function useCardDescriptions<T extends KanbanItem>(
+  describeItem: ((item: T) => ReactNode) | undefined,
+): (item: T, key: string) => { describedBy?: string; element?: ReactElement } {
+  const prefix = useId();
+  return (item, key) => {
+    const description = describeItem?.(item);
+    if (description === undefined || description === null || description === false || description === "") return {};
+    const id = `${prefix}-${key}`;
+    return {
+      describedBy: id,
+      element: (
+        <span id={id} className="sr-only">
+          {description}
+        </span>
+      ),
+    };
+  };
+}
 const readOnlyCardClassName = `${cardClassName} outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring`;
 function ColumnHeader({ label, count }: { label: string; count: number }): ReactElement {
   return (
@@ -86,8 +115,10 @@ function ReadOnlyKanban<T extends KanbanItem>({
   renderItem,
   emptyLabel,
   density,
+  describeItem,
 }: KanbanProps<T>): ReactElement {
   const cards = columns.map((column) => items.filter((item) => item.columnId === column.id));
+  const getDescription = useCardDescriptions(describeItem);
   const [currentId, setCurrentId] = useState<string>();
   // The board is one Tab stop: the card last focused, or the first card while that one is gone.
   const tabStopId = items.some((item) => item.id === currentId) ? currentId : cards.flat()[0]?.id;
@@ -114,22 +145,27 @@ function ReadOnlyKanban<T extends KanbanItem>({
             <section key={column.id} aria-label={column.label} data-scroll="none" className={readOnlyColumnClassName}>
               <ColumnHeader label={column.label} count={list.length} />
               <ol className="grid gap-2">
-                {list.map((item) => (
-                  <li key={item.id}>
-                    <div
-                      role="group"
-                      aria-label={item.title}
-                      tabIndex={item.id === tabStopId ? 0 : -1}
-                      data-kanban-card={item.id}
-                      data-scroll="none"
-                      className={readOnlyCardClassName}
-                      onFocus={() => setCurrentId(item.id)}
-                      onKeyDown={(event) => onKeyDown(event, item)}
-                    >
-                      {renderItem ? renderItem(item) : <h3 className="font-medium">{item.title}</h3>}
-                    </div>
-                  </li>
-                ))}
+                {list.map((item, index) => {
+                  const description = getDescription(item, `${columnIndex}-${index}`);
+                  return (
+                    <li key={item.id}>
+                      <div
+                        role="group"
+                        aria-label={item.title}
+                        aria-describedby={description.describedBy}
+                        tabIndex={item.id === tabStopId ? 0 : -1}
+                        data-kanban-card={item.id}
+                        data-scroll="none"
+                        className={readOnlyCardClassName}
+                        onFocus={() => setCurrentId(item.id)}
+                        onKeyDown={(event) => onKeyDown(event, item)}
+                      >
+                        {renderItem ? renderItem(item) : <h3 className="font-medium">{item.title}</h3>}
+                      </div>
+                      {description.element}
+                    </li>
+                  );
+                })}
               </ol>
               {!list.length && <EmptyColumn>{emptyLabel}</EmptyColumn>}
             </section>
@@ -150,8 +186,10 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
     disabled,
     emptyLabel = "No items",
     density,
+    describeItem,
   } = props;
   const boardId = useId();
+  const getDescription = useCardDescriptions(describeItem);
   if (!onItemsChange) return <ReadOnlyKanban {...props} emptyLabel={emptyLabel} />;
   const type = `application/x-kanban-${boardId.replaceAll(":", "").toLowerCase()}`;
   const canDropInto = (data: unknown, columnId: string): boolean =>
@@ -177,7 +215,7 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
     <DragDropProvider>
       <div role="region" aria-label={label} data-density={density} className={boardClassName}>
         <div className={gridClassName}>
-          {columns.map((column) => {
+          {columns.map((column, columnIndex) => {
             const cards = items.filter((item) => item.columnId === column.id);
             return (
               <DropTarget
@@ -192,64 +230,69 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
               >
                 <ColumnHeader label={column.label} count={cards.length} />
                 <ol className="grid gap-2">
-                  {cards.map((item, index) => (
-                    <li key={item.id}>
-                      <DropTarget
-                        accept={[type]}
-                        canDrop={(drag) => canDropInto(drag.data, column.id)}
-                        onDrop={(drag) => {
-                          if (typeof drag.data === "string") move(drag.data, column.id, item.id);
-                        }}
-                      >
-                        <DragSource
-                          type={type}
-                          data={item.id}
-                          labels={[item.title]}
-                          disabled={disabled}
-                          className={`${cardClassName} data-dragging:opacity-50`}
-                          role="group"
-                          aria-label={item.title}
-                          data-scroll="none"
+                  {cards.map((item, index) => {
+                    const description = getDescription(item, `${columnIndex}-${index}`);
+                    return (
+                      <li key={item.id}>
+                        <DropTarget
+                          accept={[type]}
+                          canDrop={(drag) => canDropInto(drag.data, column.id)}
+                          onDrop={(drag) => {
+                            if (typeof drag.data === "string") move(drag.data, column.id, item.id);
+                          }}
                         >
-                          <div>{renderItem ? renderItem(item) : <h3 className="font-medium">{item.title}</h3>}</div>
-                          <div className="flex items-center gap-1">
-                            <OptionSelect
-                              aria-label={`Move ${item.title} to`}
-                              size="sm"
-                              value={column.id}
-                              disabled={disabled}
-                              onValueChange={(next) => move(item.id, next)}
-                              options={columns.map((target) => ({
-                                value: target.id,
-                                label: target.label,
-                                disabled: Boolean(canMove && !canMove(item, target.id)),
-                              }))}
-                            />
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon-sm"
-                              aria-label={`Move ${item.title} up`}
-                              disabled={disabled || index === 0}
-                              onClick={() => move(item.id, column.id, cards[index - 1]?.id)}
-                            >
-                              <ArrowUpIcon />
-                            </Button>
-                            <Button
-                              type="button"
-                              variant="ghost"
-                              size="icon-sm"
-                              aria-label={`Move ${item.title} down`}
-                              disabled={disabled || index === cards.length - 1}
-                              onClick={() => move(cards[index + 1]!.id, column.id, item.id)}
-                            >
-                              <ArrowDownIcon />
-                            </Button>
-                          </div>
-                        </DragSource>
-                      </DropTarget>
-                    </li>
-                  ))}
+                          <DragSource
+                            type={type}
+                            data={item.id}
+                            labels={[item.title]}
+                            disabled={disabled}
+                            className={`${cardClassName} data-dragging:opacity-50`}
+                            role="group"
+                            aria-label={item.title}
+                            aria-describedby={description.describedBy}
+                            data-scroll="none"
+                          >
+                            <div>{renderItem ? renderItem(item) : <h3 className="font-medium">{item.title}</h3>}</div>
+                            <div className="flex items-center gap-1">
+                              <OptionSelect
+                                aria-label={`Move ${item.title} to`}
+                                size="sm"
+                                value={column.id}
+                                disabled={disabled}
+                                onValueChange={(next) => move(item.id, next)}
+                                options={columns.map((target) => ({
+                                  value: target.id,
+                                  label: target.label,
+                                  disabled: Boolean(canMove && !canMove(item, target.id)),
+                                }))}
+                              />
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon-sm"
+                                aria-label={`Move ${item.title} up`}
+                                disabled={disabled || index === 0}
+                                onClick={() => move(item.id, column.id, cards[index - 1]?.id)}
+                              >
+                                <ArrowUpIcon />
+                              </Button>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon-sm"
+                                aria-label={`Move ${item.title} down`}
+                                disabled={disabled || index === cards.length - 1}
+                                onClick={() => move(cards[index + 1]!.id, column.id, item.id)}
+                              >
+                                <ArrowDownIcon />
+                              </Button>
+                            </div>
+                          </DragSource>
+                        </DropTarget>
+                        {description.element}
+                      </li>
+                    );
+                  })}
                 </ol>
                 {!cards.length && <EmptyColumn>{emptyLabel}</EmptyColumn>}
               </DropTarget>

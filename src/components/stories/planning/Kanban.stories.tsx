@@ -9,7 +9,15 @@ const columns = [
   { id: "doing", label: "In progress" },
   { id: "done", label: "Done" },
 ];
-function Example({ disabled = false, restricted = false }: { disabled?: boolean; restricted?: boolean }) {
+function Example({
+  disabled = false,
+  restricted = false,
+  isDescribed = false,
+}: {
+  disabled?: boolean;
+  restricted?: boolean;
+  isDescribed?: boolean;
+}) {
   const [items, setItems] = useState<KanbanItem[]>([
     { id: "a", title: "Design", columnId: "todo" },
     { id: "b", title: "Build", columnId: "todo" },
@@ -23,6 +31,7 @@ function Example({ disabled = false, restricted = false }: { disabled?: boolean;
       onItemsChange={setItems}
       disabled={disabled}
       canMove={restricted ? (_, column) => column !== "done" : undefined}
+      describeItem={isDescribed ? (item) => (item.id === "c" ? null : `${item.title} is in the sprint`) : undefined}
     />
   );
 }
@@ -57,6 +66,17 @@ export const Disabled: Story = {
     await expect(c.getByRole("group", { name: "Design" })).toHaveAttribute("draggable", "false");
   },
 };
+export const Described: Story = {
+  render: () => <Example isDescribed />,
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await expect(c.getByRole("group", { name: "Build" })).toHaveAccessibleDescription("Build is in the sprint");
+    await expect(c.getByRole("group", { name: "Review" })).not.toHaveAttribute("aria-describedby");
+    // Editable cards are controls too: their outline keeps 3:1 against the column's fill.
+    const column = c.getByRole("region", { name: "To do" });
+    await expect(getCardBoundaryContrast(c.getByRole("group", { name: "Build" }), column)).toBeGreaterThanOrEqual(3);
+  },
+};
 export const Restricted: Story = {
   render: () => <Example restricted />,
   play: async ({ canvasElement, userEvent }) => {
@@ -70,7 +90,33 @@ const readOnlyItems: KanbanItem[] = [
   { id: "b", title: "Build", columnId: "todo" },
   { id: "c", title: "Review", columnId: "doing" },
 ];
-function ReadOnlyExample({ width }: { width?: number }) {
+/** Resolves a CSS colour, painted over `under`, to its sRGB channels through a canvas. */
+function paint(color: string, under: string): [number, number, number] {
+  const context = document.createElement("canvas").getContext("2d", { willReadFrequently: true })!;
+  context.fillStyle = under;
+  context.fillRect(0, 0, 1, 1);
+  context.fillStyle = color;
+  context.fillRect(0, 0, 1, 1);
+  const [r, g, b] = context.getImageData(0, 0, 1, 1).data;
+  return [r!, g!, b!];
+}
+function luminance([r, g, b]: [number, number, number]): number {
+  const linear = (channel: number) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+}
+/** The WCAG contrast ratio between a card's outline and the fill of the column around it. */
+function getCardBoundaryContrast(card: HTMLElement, column: HTMLElement): number {
+  const page = getComputedStyle(card.ownerDocument.body).backgroundColor;
+  const fill = paint(getComputedStyle(column).backgroundColor, page);
+  const fillColor = `rgb(${fill.join(" ")})`;
+  const outline = luminance(paint(getComputedStyle(card).borderTopColor, fillColor));
+  const around = luminance(fill);
+  return (Math.max(outline, around) + 0.05) / (Math.min(outline, around) + 0.05);
+}
+function ReadOnlyExample({ width, isDescribed = false }: { width?: number; isDescribed?: boolean }) {
   const [opened, setOpened] = useState("nothing");
   return (
     <div style={width ? { width } : undefined}>
@@ -79,6 +125,9 @@ function ReadOnlyExample({ width }: { width?: number }) {
         columns={columns}
         items={readOnlyItems}
         emptyLabel="No cards"
+        describeItem={
+          isDescribed ? (item) => (item.id === "c" ? undefined : `${item.title} since Nov 16, 10:42`) : undefined
+        }
         renderItem={(item) => (
           <a
             href={`#${item.id}`}
@@ -161,6 +210,20 @@ export const ReadOnlyWide: Story = {
     const card = c.getByRole("group", { name: "Review" }).getBoundingClientRect();
     await expect(doing.bottom - card.bottom).toBeLessThan(16);
     await expect(done.bottom).toBeLessThan(todo.bottom);
+    // A card is a control: its outline keeps 3:1 against the column's fill, so it reads as a target.
+    const column = c.getByRole("region", { name: "To do" });
+    await expect(getCardBoundaryContrast(c.getByRole("group", { name: "Design" }), column)).toBeGreaterThanOrEqual(3);
+  },
+};
+export const ReadOnlyDescribed: Story = {
+  render: () => <ReadOnlyExample isDescribed />,
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const design = c.getByRole("group", { name: "Design" });
+    await expect(design).toHaveAccessibleDescription("Design since Nov 16, 10:42");
+    // The description is not part of the card's own content, so it is not read twice.
+    await expect(design).not.toHaveTextContent("since");
+    await expect(c.getByRole("group", { name: "Review" })).not.toHaveAttribute("aria-describedby");
   },
 };
 export const Wide: Story = {
