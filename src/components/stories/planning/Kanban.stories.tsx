@@ -141,6 +141,26 @@ export const ReadOnlyNarrow: Story = {
     await expect(second.left).toBe(first.left);
     const board = c.getByRole("region", { name: "Sprint board" });
     await expect(board.scrollWidth).toBeLessThanOrEqual(board.clientWidth);
+    // Stacked, a column is its heading over its cards: no panel insets the cards from the board's edges.
+    const card = c.getByRole("group", { name: "Design" }).getBoundingClientRect();
+    const edges = board.getBoundingClientRect();
+    await expect(card.left).toBe(edges.left);
+    await expect(card.right).toBe(edges.right);
+  },
+};
+export const ReadOnlyWide: Story = {
+  render: () => <ReadOnlyExample width={1000} />,
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const todo = c.getByRole("region", { name: "To do" }).getBoundingClientRect();
+    const doing = c.getByRole("region", { name: "In progress" }).getBoundingClientRect();
+    const done = c.getByRole("region", { name: "Done" }).getBoundingClientRect();
+    await expect(doing.top).toBe(todo.top);
+    // Each column ends after its last card instead of stretching to the tallest column.
+    await expect(doing.bottom).toBeLessThan(todo.bottom);
+    const card = c.getByRole("group", { name: "Review" }).getBoundingClientRect();
+    await expect(doing.bottom - card.bottom).toBeLessThan(16);
+    await expect(done.bottom).toBeLessThan(todo.bottom);
   },
 };
 export const Wide: Story = {

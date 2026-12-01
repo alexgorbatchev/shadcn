@@ -23,6 +23,7 @@ type KanbanProps<T extends KanbanItem> = IDensityProps & {
   /**
    * Receives the reordered items after a move. Omit it for a read-only board: cards cannot be dragged and show no move
    * controls, the board is one Tab stop, arrow keys move between cards and Enter activates the card's first link or button.
+   * Its columns end after their last card, and stacked columns show their heading over their cards without a panel.
    */
   onItemsChange?: (items: T[]) => void;
   renderItem?: (item: T) => ReactNode;
@@ -37,6 +38,12 @@ const boardClassName = "@container overflow-x-auto";
 const gridClassName = "grid gap-4 @3xl:auto-cols-[minmax(14rem,1fr)] @3xl:grid-flow-col";
 const columnClassName =
   "flex min-w-0 flex-col gap-3 @3xl:min-h-48 rounded-sm border border-border bg-muted/30 p-3 data-over:border-primary";
+// A read-only column is no drop target, so it outlines only what it holds: side by side, each panel ends after its last
+// card instead of stretching to the tallest column; stacked, a column is its heading over its cards, without a panel, so
+// the cards take the board's full width.
+const readOnlyGridClassName = "grid gap-6 @3xl:auto-cols-[minmax(14rem,1fr)] @3xl:grid-flow-col @3xl:gap-4";
+const readOnlyColumnClassName =
+  "flex min-w-0 flex-col gap-3 @3xl:self-start @3xl:rounded-sm @3xl:border @3xl:border-border @3xl:bg-muted/30 @3xl:p-3";
 const cardClassName = "grid gap-3 rounded-sm border border-border bg-card p-3 text-sm";
 const readOnlyCardClassName = `${cardClassName} outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring`;
 function ColumnHeader({ label, count }: { label: string; count: number }): ReactElement {
@@ -100,11 +107,11 @@ function ReadOnlyKanban<T extends KanbanItem>({
   };
   return (
     <div role="region" aria-label={label} data-density={density} data-kanban-board="" className={boardClassName}>
-      <div className={gridClassName}>
+      <div className={readOnlyGridClassName}>
         {columns.map((column, columnIndex) => {
           const list = cards[columnIndex]!;
           return (
-            <section key={column.id} aria-label={column.label} data-scroll="none" className={columnClassName}>
+            <section key={column.id} aria-label={column.label} data-scroll="none" className={readOnlyColumnClassName}>
               <ColumnHeader label={column.label} count={list.length} />
               <ol className="grid gap-2">
                 {list.map((item) => (
