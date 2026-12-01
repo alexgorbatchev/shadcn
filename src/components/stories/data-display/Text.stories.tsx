@@ -10,7 +10,7 @@ const meta: Meta<typeof Text> = {
     docs: {
       description: {
         component:
-          "Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg), `tone` (default, muted, faint, primary, success, warning, destructive), `weight`, and `align`. `truncate` keeps one line with an ellipsis; otherwise long words wrap. `tabular` aligns digits. Use `render={<span />}` for inline text, or another element such as `<li />` or `<time />`.",
+          "Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg), `tone` (default, muted, faint, primary, success, warning, destructive), `weight`, and `align`. `truncate` keeps one line with an ellipsis, and `lines` (2 to 6) keeps at most that many lines with one; otherwise long words wrap. Either marks the text with `data-clamp`, which a Kanban card checks before offering its whole text in a tooltip. `tabular` aligns digits. Use `render={<span />}` for inline text, or another element such as `<li />` or `<time />`.",
       },
     },
   },
@@ -20,6 +20,7 @@ const meta: Meta<typeof Text> = {
     tone: { control: "select", options: ["default", "muted", "faint", "primary", "success", "warning", "destructive"] },
     weight: { control: "select", options: ["normal", "medium", "semibold"] },
     align: { control: "select", options: ["start", "center", "end"] },
+    lines: { control: "select", options: [undefined, 2, 3, 4, 5, 6] },
   },
 };
 export default meta;
@@ -28,6 +29,7 @@ type Story = StoryObj<typeof Text>;
 export const Paragraph: Story = {
   play: async ({ canvasElement }) => {
     const text = within(canvasElement).getByText("Members can continue any shared plan.");
+    await expect(text).not.toHaveAttribute("data-clamp");
     await expect(text.localName).toBe("p");
   },
 };
@@ -70,6 +72,40 @@ export const Truncated: Story = {
     const text = within(canvasElement).getByText(/A remarkably long venue/);
     await expect(text.scrollWidth).toBeGreaterThan(text.clientWidth);
     await expect(text.getBoundingClientRect().height).toBeLessThan(30);
+  },
+};
+
+export const Clamped: Story = {
+  args: {
+    lines: 2,
+    children:
+      "Rewrite the onboarding emails so the first three messages explain the decision queue, the board and how to hand work back",
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-40">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const text = within(canvasElement).getByText(/Rewrite the onboarding/);
+    // Two lines show and the rest is cut, while the whole text stays in the document.
+    const lineHeight = Number.parseFloat(getComputedStyle(text).lineHeight);
+    await expect(text.clientHeight).toBeLessThanOrEqual(lineHeight * 2 + 1);
+    await expect(text.scrollHeight).toBeGreaterThan(text.clientHeight);
+    await expect(text).toHaveTextContent(/hand work back$/);
+    await expect(text).toHaveAttribute("data-clamp", "");
+  },
+};
+
+export const ClampedShortText: Story = {
+  args: { lines: 3, children: "Tidy the deploy logs" },
+  play: async ({ canvasElement }) => {
+    const text = within(canvasElement).getByText("Tidy the deploy logs");
+    // Text that fits shows whole, though it can still cut itself short when it grows.
+    await expect(text.scrollHeight).toBeLessThanOrEqual(text.clientHeight);
+    await expect(text).toHaveAttribute("data-clamp", "");
   },
 };
 

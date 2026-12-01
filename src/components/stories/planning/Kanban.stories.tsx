@@ -1,8 +1,9 @@
 import type { Meta, ReactRenderer } from "@storybook/react-vite";
 import type { StoryAnnotations } from "storybook/internal/types";
-import { expect, within } from "storybook/test";
+import { expect, fireEvent, waitFor, within } from "storybook/test";
 import { useState } from "react";
 import { Kanban, type KanbanItem } from "../../Kanban";
+import { Text } from "../../Text";
 import { chooseOption } from "../helpers";
 const columns = [
   { id: "todo", label: "To do" },
@@ -240,5 +241,148 @@ export const Wide: Story = {
     await expect(first.width).toBeGreaterThan(18 * 16);
     const board = c.getByRole("region", { name: "Sprint board" });
     await expect(board.scrollWidth).toBeLessThanOrEqual(board.clientWidth);
+  },
+};
+const manyItems: KanbanItem[] = [
+  ...Array.from({ length: 12 }, (_, index) => ({ id: `t${index}`, title: `Task ${index + 1}`, columnId: "todo" })),
+  { id: "r", title: "Review", columnId: "doing" },
+];
+/** A board in a fixed-height frame, as an app gives it the space under its heading. */
+function FillExample({ width, isEditable = false }: { width: number; isEditable?: boolean }) {
+  const [items, setItems] = useState<KanbanItem[]>(manyItems);
+  return (
+    <div style={{ width, height: 320 }} className="flex flex-col">
+      <div className="flex min-h-0 flex-1 flex-col">
+        <Kanban
+          label="Sprint board"
+          columns={columns}
+          items={items}
+          fill
+          onItemsChange={isEditable ? setItems : undefined}
+        />
+      </div>
+    </div>
+  );
+}
+/** Scrolls the board down and checks that the column's heading stayed at the board's top edge, covering the cards. */
+async function expectStickyHeading(canvasElement: HTMLElement, column: string): Promise<void> {
+  const c = within(canvasElement);
+  const board = c.getByRole("region", { name: "Sprint board" });
+  await expect(board.scrollHeight).toBeGreaterThan(board.clientHeight);
+  const heading = within(c.getByRole("region", { name: column })).getByRole("heading", { name: column });
+  board.scrollTop = board.scrollHeight;
+  await waitFor(() => expect(board.scrollTop).toBeGreaterThan(200));
+  const header = heading.closest("header")!;
+  const top = board.getBoundingClientRect().top;
+  await expect(Math.abs(header.getBoundingClientRect().top - top)).toBeLessThan(1);
+  await expect(heading.getBoundingClientRect().bottom).toBeGreaterThan(top);
+  // The heading paints an opaque fill, so the cards scrolling under it never show through its words.
+  await expect(getComputedStyle(header).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+}
+export const ReadOnlyFill: Story = {
+  render: () => <FillExample width={1000} />,
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const board = c.getByRole("region", { name: "Sprint board" });
+    // The board stays inside its frame and scrolls there, instead of growing with its cards.
+    await expect(board.getBoundingClientRect().height).toBeLessThanOrEqual(321);
+    await expectStickyHeading(canvasElement, "To do");
+    await expect(within(c.getByRole("region", { name: "To do" })).getByLabelText("To do count")).toHaveTextContent(
+      "12",
+    );
+  },
+};
+export const ReadOnlyFillNarrow: Story = {
+  render: () => <FillExample width={320} />,
+  play: async ({ canvasElement }) => expectStickyHeading(canvasElement, "To do"),
+};
+export const Fill: Story = {
+  render: () => <FillExample width={1000} isEditable />,
+  play: async ({ canvasElement }) => expectStickyHeading(canvasElement, "To do"),
+};
+const longTitle =
+  "Rewrite the onboarding emails so the first three messages explain the decision queue, the board and how to hand work back";
+const tooltipItems: KanbanItem[] = [
+  { id: "long", title: longTitle, columnId: "todo" },
+  { id: "short", title: "Tidy the logs", columnId: "todo" },
+];
+function TooltipExample() {
+  const [opened, setOpened] = useState("nothing");
+  return (
+    <div style={{ width: 320 }}>
+      <Kanban
+        label="Sprint board"
+        columns={columns}
+        items={tooltipItems}
+        emptyLabel="No cards"
+        itemTooltip={(item) => item.title}
+        renderItem={(item) => (
+          <a
+            href={`#${item.id}`}
+            tabIndex={-1}
+            onClick={(event) => {
+              event.preventDefault();
+              setOpened(item.title);
+            }}
+          >
+            <Text render={<span />} size="sm" lines={2}>
+              {item.title}
+            </Text>
+          </a>
+        )}
+      />
+      <p>Opened: {opened}</p>
+    </div>
+  );
+}
+const tooltip = () => document.querySelector<HTMLElement>('[data-slot="tooltip-content"]');
+/** A touch held on an element for `duration` milliseconds, then lifted, as a finger presses and releases. */
+async function touch(card: HTMLElement, duration: number, move = 0): Promise<void> {
+  // The finger lands on the card's link, which covers the card, as it does in a browser.
+  const element = card.querySelector<HTMLElement>("a") ?? card;
+  const box = element.getBoundingClientRect();
+  const at = { clientX: box.left + 10, clientY: box.top + 10, pointerType: "touch", bubbles: true, isPrimary: true };
+  fireEvent.pointerDown(element, at);
+  if (move) fireEvent.pointerMove(element, { ...at, clientX: at.clientX + move });
+  await new Promise((resolve) => setTimeout(resolve, duration));
+  fireEvent.pointerUp(element, at);
+  fireEvent.click(element);
+}
+export const ItemTooltip: Story = {
+  render: () => <TooltipExample />,
+  play: async ({ canvasElement, userEvent }) => {
+    const c = within(canvasElement);
+    const long = c.getByRole("group", { name: longTitle });
+    const short = c.getByRole("group", { name: "Tidy the logs" });
+    // Keyboard focus on a card that cuts its text shows the whole text.
+    await userEvent.tab();
+    await expect(long).toHaveFocus();
+    await waitFor(() => expect(tooltip()).toHaveTextContent(longTitle));
+    // A card whose text fits offers no tooltip.
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(short).toHaveFocus();
+    await waitFor(() => expect(tooltip()).toBeNull());
+    short.blur();
+
+    // A touch long-press shows it too, and the click that ends the press does not open the card.
+    await touch(long, 650);
+    await waitFor(() => expect(tooltip()).toHaveTextContent(longTitle));
+    await expect(c.getByText("Opened: nothing")).toBeVisible();
+    // A quick tap still opens the card.
+    await touch(long, 0);
+    await expect(c.getByText(`Opened: ${longTitle}`)).toBeVisible();
+  },
+};
+export const ItemTooltipTouchMoves: Story = {
+  render: () => <TooltipExample />,
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    // A touch that moves is a scroll, and a long-press on text that fits offers nothing: both still open the card.
+    await touch(c.getByRole("group", { name: longTitle }), 650, 30);
+    await expect(tooltip()).toBeNull();
+    await expect(c.getByText(`Opened: ${longTitle}`)).toBeVisible();
+    await touch(c.getByRole("group", { name: "Tidy the logs" }), 650);
+    await expect(tooltip()).toBeNull();
+    await expect(c.getByText("Opened: Tidy the logs")).toBeVisible();
   },
 };

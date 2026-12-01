@@ -490,7 +490,7 @@ export type {
   StackJustify,
 } from "./layout/types.js";
 export { Text } from "./components/Text.js";
-export type { TextProps, TextSize, TextTone, TextWeight } from "./components/Text.js";
+export type { TextLines, TextProps, TextSize, TextTone, TextWeight } from "./components/Text.js";
 export type { TextAlign } from "./typography/types.js";
 export { Heading } from "./components/Heading.js";
 export { Quote, quoteVariants } from "./components/Quote.js";

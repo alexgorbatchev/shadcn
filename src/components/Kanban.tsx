@@ -1,11 +1,23 @@
-import { useId, useState, type KeyboardEvent, type ReactElement, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import type { IDensityProps } from "../density/types.js";
+import { cn } from "../utils/cn.js";
 import { DragDropProvider } from "./DragDropProvider.js";
 import { DragSource } from "./DragSource.js";
 import { DropTarget } from "./DropTarget.js";
 import { Button } from "./Button.js";
 import { Badge } from "./Badge.js";
 import { OptionSelect } from "./OptionSelect.js";
+import { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip.js";
 import { ArrowDownIcon, ArrowUpIcon } from "lucide-react";
 type KanbanColumn = {
   id: string;
@@ -36,8 +48,33 @@ type KanbanProps<T extends KanbanItem> = IDensityProps & {
    * for a card that needs none.
    */
   describeItem?: (item: T) => ReactNode;
+  /**
+   * Fill the container's height and scroll inside it, both ways, keeping each column's heading and count in view while
+   * its cards scroll under it. The container must bound the board's height, for example as a flex child with
+   * `min-h-0`. Without it the board grows with its cards and the page scrolls.
+   */
+  fill?: boolean;
+  /**
+   * A read-only card's whole text, shown in a tooltip while the card cuts any of its text short (a `Text` with `lines` or
+   * `truncate`). It opens on pointer hover, on keyboard focus, and on a touch long-press, which then does not activate
+   * the card. Repeat the same text in the card's accessible name or `describeItem`: a tooltip is not announced.
+   */
+  itemTooltip?: (item: T) => ReactNode;
 };
 const boardClassName = "@container overflow-x-auto";
+// A filling board is the scroller itself, so its sticky column headings stay in view as its cards scroll.
+const fillClassName = "h-full min-h-0 overflow-y-auto";
+/** How long a touch holds still on a card before its tooltip opens. */
+const LONG_PRESS_MS = 500;
+/** How far a touch may move, in CSS pixels, before it counts as a scroll rather than a long-press. */
+const LONG_PRESS_SLOP = 10;
+// A sticky heading covers the cards scrolling under it with the column's own fill: the page background under the
+// panel's translucent muted layer, reaching over the panel's padding and the gap below it. A stacked read-only column
+// has no panel, so its heading covers them with the page background alone.
+const stickyPanelHeaderClassName =
+  "sticky top-0 z-10 -mx-3 -mt-3 -mb-3 rounded-t-sm bg-background bg-linear-to-b from-muted/30 to-muted/30 px-3 pt-3 pb-3";
+const stickyReadOnlyHeaderClassName =
+  "sticky top-0 z-10 -mb-3 bg-background pb-3 @3xl:-mx-3 @3xl:-mt-3 @3xl:rounded-t-sm @3xl:bg-linear-to-b @3xl:from-muted/30 @3xl:to-muted/30 @3xl:px-3 @3xl:pt-3";
 // Columns stack in narrow containers and sit side by side from 48rem, sharing the width and scrolling sideways only
 // when each would be narrower than 14rem.
 const gridClassName = "grid gap-4 @3xl:auto-cols-[minmax(14rem,1fr)] @3xl:grid-flow-col";
@@ -75,9 +112,9 @@ function useCardDescriptions<T extends KanbanItem>(
   };
 }
 const readOnlyCardClassName = `${cardClassName} outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring`;
-function ColumnHeader({ label, count }: { label: string; count: number }): ReactElement {
+function ColumnHeader({ label, count, className }: { label: string; count: number; className?: string }): ReactElement {
   return (
-    <header className="flex items-center justify-between gap-2">
+    <header className={cn("flex items-center justify-between gap-2", className)}>
       <h2 className="text-sm font-semibold">{label}</h2>
       <Badge variant="secondary" aria-label={`${label} count`}>
         {count}
@@ -108,6 +145,78 @@ function getNextCard(
   }
   return undefined;
 }
+/** Whether a card cuts any of its text short: a `Text` with `lines` or `truncate` whose content overflows it. */
+function isCardTextCut(card: Element | null | undefined): boolean {
+  if (!card) return false;
+  return [...card.querySelectorAll<HTMLElement>('[data-slot="text"][data-clamp]')].some(
+    (text) => text.scrollHeight > text.clientHeight + 1 || text.scrollWidth > text.clientWidth + 1,
+  );
+}
+/** A touch held on a card: where it started and the timer that opens the card's tooltip. */
+interface ICardPress {
+  x: number;
+  y: number;
+  timer: ReturnType<typeof setTimeout>;
+}
+/**
+ * The open card tooltip on a read-only board, at most one at a time. Hover and keyboard focus open it through the
+ * tooltip itself; a touch long-press opens it here and swallows the click that ends the press, so the card does not
+ * activate. A card whose text all fits never opens one.
+ */
+function useCardTooltips() {
+  const boardRef = useRef<HTMLDivElement>(null);
+  const [openId, setOpenId] = useState<string>();
+  const press = useRef<ICardPress | null>(null);
+  const isPressOpened = useRef(false);
+  const cancelPress = (): void => {
+    if (press.current) clearTimeout(press.current.timer);
+    press.current = null;
+  };
+  useEffect(() => cancelPress, []);
+  const isCut = (id: string): boolean =>
+    isCardTextCut(boardRef.current?.querySelector(`[data-kanban-card="${CSS.escape(id)}"]`));
+  return {
+    boardRef,
+    openId,
+    onOpenChange: (id: string, open: boolean): void => {
+      if (open) {
+        if (isCut(id)) setOpenId(id);
+        return;
+      }
+      setOpenId((current) => (current === id ? undefined : current));
+    },
+    getPressProps: (id: string) => ({
+      onPointerDown: (event: PointerEvent<HTMLDivElement>): void => {
+        cancelPress();
+        isPressOpened.current = false;
+        if (event.pointerType !== "touch") return;
+        const timer = setTimeout(() => {
+          press.current = null;
+          if (!isCut(id)) return;
+          isPressOpened.current = true;
+          setOpenId(id);
+        }, LONG_PRESS_MS);
+        press.current = { x: event.clientX, y: event.clientY, timer };
+      },
+      onPointerMove: (event: PointerEvent<HTMLDivElement>): void => {
+        const start = press.current;
+        if (start && Math.hypot(event.clientX - start.x, event.clientY - start.y) > LONG_PRESS_SLOP) cancelPress();
+      },
+      onPointerUp: cancelPress,
+      onPointerCancel: cancelPress,
+      onClickCapture: (event: MouseEvent<HTMLDivElement>): void => {
+        if (!isPressOpened.current) return;
+        isPressOpened.current = false;
+        event.preventDefault();
+        event.stopPropagation();
+      },
+      // The browser's own long-press menu, such as a link's, would cover the tooltip.
+      onContextMenu: (event: MouseEvent<HTMLDivElement>): void => {
+        if (press.current || isPressOpened.current) event.preventDefault();
+      },
+    }),
+  };
+}
 function ReadOnlyKanban<T extends KanbanItem>({
   label,
   columns,
@@ -116,9 +225,12 @@ function ReadOnlyKanban<T extends KanbanItem>({
   emptyLabel,
   density,
   describeItem,
+  fill = false,
+  itemTooltip,
 }: KanbanProps<T>): ReactElement {
   const cards = columns.map((column) => items.filter((item) => item.columnId === column.id));
   const getDescription = useCardDescriptions(describeItem);
+  const tooltips = useCardTooltips();
   const [currentId, setCurrentId] = useState<string>();
   // The board is one Tab stop: the card last focused, or the first card while that one is gone.
   const tabStopId = items.some((item) => item.id === currentId) ? currentId : cards.flat()[0]?.id;
@@ -137,31 +249,58 @@ function ReadOnlyKanban<T extends KanbanItem>({
     board?.querySelector<HTMLElement>(`[data-kanban-card="${CSS.escape(next.id)}"]`)?.focus();
   };
   return (
-    <div role="region" aria-label={label} data-density={density} data-kanban-board="" className={boardClassName}>
+    <div
+      ref={tooltips.boardRef}
+      role="region"
+      aria-label={label}
+      data-density={density}
+      data-kanban-board=""
+      data-fill={fill ? "" : undefined}
+      className={cn(boardClassName, fill && fillClassName)}
+    >
       <div className={readOnlyGridClassName}>
         {columns.map((column, columnIndex) => {
           const list = cards[columnIndex]!;
           return (
             <section key={column.id} aria-label={column.label} data-scroll="none" className={readOnlyColumnClassName}>
-              <ColumnHeader label={column.label} count={list.length} />
+              <ColumnHeader
+                label={column.label}
+                count={list.length}
+                className={fill ? stickyReadOnlyHeaderClassName : undefined}
+              />
               <ol className="grid gap-2">
                 {list.map((item, index) => {
                   const description = getDescription(item, `${columnIndex}-${index}`);
+                  const content = renderItem ? renderItem(item) : <h3 className="font-medium">{item.title}</h3>;
+                  const cardProps = {
+                    role: "group",
+                    "aria-label": item.title,
+                    "aria-describedby": description.describedBy,
+                    tabIndex: item.id === tabStopId ? 0 : -1,
+                    "data-kanban-card": item.id,
+                    "data-scroll": "none",
+                    // A long-press shows the tooltip, so touch devices keep the browser's callout and selection off it.
+                    className: cn(
+                      readOnlyCardClassName,
+                      itemTooltip && "[-webkit-touch-callout:none] pointer-coarse:select-none",
+                    ),
+                    onFocus: () => setCurrentId(item.id),
+                    onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => onKeyDown(event, item),
+                    ...(itemTooltip ? tooltips.getPressProps(item.id) : {}),
+                  };
                   return (
                     <li key={item.id}>
-                      <div
-                        role="group"
-                        aria-label={item.title}
-                        aria-describedby={description.describedBy}
-                        tabIndex={item.id === tabStopId ? 0 : -1}
-                        data-kanban-card={item.id}
-                        data-scroll="none"
-                        className={readOnlyCardClassName}
-                        onFocus={() => setCurrentId(item.id)}
-                        onKeyDown={(event) => onKeyDown(event, item)}
-                      >
-                        {renderItem ? renderItem(item) : <h3 className="font-medium">{item.title}</h3>}
-                      </div>
+                      {itemTooltip ? (
+                        <Tooltip
+                          open={tooltips.openId === item.id}
+                          onOpenChange={(open) => tooltips.onOpenChange(item.id, open)}
+                        >
+                          <TooltipTrigger render={<div {...cardProps} />}>{content}</TooltipTrigger>
+                          <TooltipContent>{itemTooltip(item)}</TooltipContent>
+                        </Tooltip>
+                      ) : (
+                        <div {...cardProps}>{content}</div>
+                      )}
                       {description.element}
                     </li>
                   );
@@ -187,6 +326,7 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
     emptyLabel = "No items",
     density,
     describeItem,
+    fill = false,
   } = props;
   const boardId = useId();
   const getDescription = useCardDescriptions(describeItem);
@@ -213,7 +353,13 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
   };
   return (
     <DragDropProvider>
-      <div role="region" aria-label={label} data-density={density} className={boardClassName}>
+      <div
+        role="region"
+        aria-label={label}
+        data-density={density}
+        data-fill={fill ? "" : undefined}
+        className={cn(boardClassName, fill && fillClassName)}
+      >
         <div className={gridClassName}>
           {columns.map((column, columnIndex) => {
             const cards = items.filter((item) => item.columnId === column.id);
@@ -228,7 +374,11 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
                 render={<section aria-label={column.label} data-scroll="none" />}
                 className={columnClassName}
               >
-                <ColumnHeader label={column.label} count={cards.length} />
+                <ColumnHeader
+                  label={column.label}
+                  count={cards.length}
+                  className={fill ? stickyPanelHeaderClassName : undefined}
+                />
                 <ol className="grid gap-2">
                   {cards.map((item, index) => {
                     const description = getDescription(item, `${columnIndex}-${index}`);

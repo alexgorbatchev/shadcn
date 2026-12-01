@@ -88,6 +88,27 @@ export const Default: Story = {
 
 export const Outline: Story = { ...Default, args: { variant: "outline" } };
 
+export const CurrentPage: Story = {
+  render: (args) => (
+    <nav aria-label="Views" className="flex gap-2">
+      <ButtonLink {...args} variant="outline" href="#home" aria-current="page">
+        Home
+      </ButtonLink>
+      <ButtonLink {...args} variant="outline" href="#board">
+        Board
+      </ButtonLink>
+    </nav>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const current = canvas.getByRole("link", { name: "Home" });
+    const other = canvas.getByRole("link", { name: "Board" });
+    // The current page's link reads as selected, with the primary outline and tint a pressed Toggle has.
+    await expect(getComputedStyle(current).borderTopColor).not.toBe(getComputedStyle(other).borderTopColor);
+    await expect(getComputedStyle(current).backgroundColor).not.toBe(getComputedStyle(other).backgroundColor);
+  },
+};
+
 export const Variants: Story = {
   render: (args) => (
     <div className="grid grid-cols-2 gap-4">

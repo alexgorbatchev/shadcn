@@ -8,6 +8,7 @@ import { cn } from "../utils/cn.js";
 type TextSize = "xs" | "sm" | "base" | "lg";
 type TextTone = "default" | "muted" | "faint" | "primary" | "success" | "warning" | "destructive";
 type TextWeight = "normal" | "medium" | "semibold";
+type TextLines = 2 | 3 | 4 | 5 | 6;
 
 const SIZE_CLASSES: Record<TextSize, string> = {
   xs: "text-xs",
@@ -34,8 +35,16 @@ const ALIGN_CLASSES: Record<TextAlign, string> = {
   center: "text-center",
   end: "text-end",
 };
+const LINES_CLASSES: Record<TextLines, string> = {
+  2: "line-clamp-2",
+  3: "line-clamp-3",
+  4: "line-clamp-4",
+  5: "line-clamp-5",
+  6: "line-clamp-6",
+};
 
-type TextState = { slot: "text"; density?: Density };
+/** `clamp` marks text that can cut itself short (`data-clamp`), which a Kanban card checks before offering the whole text. */
+type TextState = { slot: "text"; density?: Density; clamp: boolean };
 type TextProps = useRender.ComponentProps<"p", TextState> &
   IDensityProps & {
     size?: TextSize;
@@ -44,6 +53,11 @@ type TextProps = useRender.ComponentProps<"p", TextState> &
     align?: TextAlign;
     /** Keep one line and end overflowing text with an ellipsis; otherwise long words wrap. */
     truncate?: boolean;
+    /**
+     * Show at most this many lines and end overflowing text with an ellipsis; the whole text stays in the document for
+     * assistive technology and copying. Ignored with `truncate`.
+     */
+    lines?: TextLines;
     /** Use equal-width digits for aligned numbers. */
     tabular?: boolean;
   };
@@ -55,6 +69,7 @@ function Text({
   weight = "normal",
   align = "start",
   truncate = false,
+  lines,
   tabular = false,
   density,
   className,
@@ -72,6 +87,7 @@ function Text({
           WEIGHT_CLASSES[weight],
           ALIGN_CLASSES[align],
           truncate ? "truncate" : "break-words",
+          !truncate && lines !== undefined && LINES_CLASSES[lines],
           tabular && "tabular-nums",
           className,
         ),
@@ -79,9 +95,9 @@ function Text({
       props,
     ),
     render,
-    state: { slot: "text", density },
+    state: { slot: "text", density, clamp: truncate || lines !== undefined },
   });
 }
 
 export { Text };
-export type { TextProps, TextSize, TextTone, TextWeight };
+export type { TextLines, TextProps, TextSize, TextTone, TextWeight };
