@@ -61,7 +61,9 @@ type KanbanProps<T extends KanbanItem> = IDensityProps & {
    */
   itemTooltip?: (item: T) => ReactNode;
 };
-const boardClassName = "@container overflow-x-auto";
+// The board contains the absolutely positioned content inside it, such as the visually hidden card descriptions, so
+// that content scrolls and clips with the board instead of overflowing the page around it.
+const boardClassName = "@container relative overflow-x-auto";
 // A filling board is the scroller itself, so its sticky column headings stay in view as its cards scroll.
 const fillClassName = "h-full min-h-0 overflow-y-auto";
 /** How long a touch holds still on a card before its tooltip opens. */

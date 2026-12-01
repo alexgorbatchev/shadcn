@@ -251,7 +251,9 @@ const manyItems: KanbanItem[] = [
 function FillExample({ width, isEditable = false }: { width: number; isEditable?: boolean }) {
   const [items, setItems] = useState<KanbanItem[]>(manyItems);
   return (
-    <div style={{ width, height: 320 }} className="flex flex-col">
+    // The page around the board scrolls too and is positioned, as an app shell is, so content escaping the board would
+    // make it scroll.
+    <div style={{ width, height: 320 }} className="relative flex flex-col overflow-y-auto" data-testid="page">
       <div className="flex min-h-0 flex-1 flex-col">
         <Kanban
           label="Sprint board"
@@ -259,6 +261,7 @@ function FillExample({ width, isEditable = false }: { width: number; isEditable?
           items={items}
           fill
           onItemsChange={isEditable ? setItems : undefined}
+          describeItem={(item) => `${item.title} since Nov 16, 10:42`}
         />
       </div>
     </div>
@@ -278,6 +281,10 @@ async function expectStickyHeading(canvasElement: HTMLElement, column: string): 
   await expect(heading.getBoundingClientRect().bottom).toBeGreaterThan(top);
   // The heading paints an opaque fill, so the cards scrolling under it never show through its words.
   await expect(getComputedStyle(header).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+  // Everything in the board, its visually hidden card descriptions included, scrolls inside it: the page around it
+  // never grows a scroll of its own.
+  const page = c.getByTestId("page");
+  await expect(page.scrollHeight).toBeLessThanOrEqual(page.clientHeight);
 }
 export const ReadOnlyFill: Story = {
   render: () => <FillExample width={1000} />,
