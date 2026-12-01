@@ -1,8 +1,13 @@
 import {
+  useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
+  type DragEvent,
+  type FocusEvent,
+  type HTMLAttributes,
   type KeyboardEvent,
   type MouseEvent,
   type PointerEvent,
@@ -14,6 +19,10 @@ import { cn } from "../utils/cn.js";
 import { DragDropProvider } from "./DragDropProvider.js";
 import { DragSource } from "./DragSource.js";
 import { DropTarget } from "./DropTarget.js";
+import { mergeProps } from "@base-ui/react/merge-props";
+import { DragDropContext } from "../drag-drop/DragDropContext.js";
+import { useDragSource } from "../hooks/useDragSource.js";
+import { useDropTarget } from "../hooks/useDropTarget.js";
 import { Button } from "./Button.js";
 import { Badge } from "./Badge.js";
 import { OptionSelect } from "./OptionSelect.js";
@@ -28,19 +37,47 @@ type KanbanItem = {
   columnId: string;
   title: string;
 };
+/** Where a card goes: a column, and the card it goes before there, or the column's end without one. */
+type KanbanMoveTarget = {
+  columnId: string;
+  beforeId?: string;
+};
+/** One move a person made: the card as it was, and where it went. */
+type KanbanMove<T extends KanbanItem> = KanbanMoveTarget & {
+  item: T;
+};
 type KanbanProps<T extends KanbanItem> = IDensityProps & {
   label: string;
   columns: readonly KanbanColumn[];
   items: readonly T[];
   /**
-   * Receives the reordered items after a move. Omit it for a read-only board: cards cannot be dragged and show no move
-   * controls, the board is one Tab stop, arrow keys move between cards and Enter activates the card's first link or button.
-   * Its columns end after their last card, except with `fill`, and stacked columns show their heading over their cards
-   * without a panel.
+   * Receives the reordered items after a move, and the move itself. Omit it for a read-only board: cards cannot be
+   * dragged and show no move controls, the board is one Tab stop, arrow keys move between cards and Enter activates the
+   * card's first link or button. Its columns end after their last card, except with `fill`, and stacked columns show
+   * their heading over their cards without a panel.
    */
-  onItemsChange?: (items: T[]) => void;
+  onItemsChange?: (items: T[], move: KanbanMove<T>) => void;
   renderItem?: (item: T) => ReactNode;
   canMove?: (item: T, columnId: string) => boolean;
+  /**
+   * With `onItemsChange`, false leaves out each card's Move to select and up and down buttons. The board then keeps the
+   * read-only board's layout, Tab stop, arrow keys, Enter, `describeItem` and `itemTooltip`, and cards move by dragging
+   * and by keys on the focused card: Mod+Shift+Left and Right to the neighbouring column, Alt+Up and Down within its
+   * column. Focus stays on the moved card. The board speaks nothing: announce each move and refusal yourself. Give
+   * people a pointer way to move that is not dragging, such as Move to… in a card menu.
+   */
+  moveControls?: boolean;
+  /**
+   * Why a card cannot go to a place, in words for the person, or nothing when it can. A drag over a refused place shows
+   * the reason under that column's heading and drops nothing there; a refused key move shows it the same way. Applies
+   * together with `canMove`. Only without `moveControls`.
+   */
+  getMoveRefusal?: (item: T, target: KanbanMoveTarget) => string | undefined;
+  /**
+   * Called with the reason when a key move is refused, or a drag ends over a refused place, so the consumer can
+   * announce it once. The board shows the reason but does not speak it. Only without `moveControls`.
+   */
+  onMoveRefused?: (item: T, reason: string) => void;
   disabled?: boolean;
   /** Shown in a column without cards. */
   emptyLabel?: ReactNode;
@@ -120,13 +157,35 @@ function useCardDescriptions<T extends KanbanItem>(
   };
 }
 const readOnlyCardClassName = `${cardClassName} outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring`;
-function ColumnHeader({ label, count, className }: { label: string; count: number; className?: string }): ReactElement {
-  return (
-    <header className={cn("flex items-center justify-between gap-2", className)}>
+function ColumnHeader({
+  label,
+  count,
+  className,
+  refusal,
+}: {
+  label: string;
+  count: number;
+  className?: string;
+  /** Why the card being moved cannot go into this column, shown under the heading while it applies. */
+  refusal?: string;
+}): ReactElement {
+  const heading = (
+    <>
       <h2 className="text-sm font-semibold">{label}</h2>
       <Badge variant="secondary" aria-label={`${label} count`}>
         {count}
       </Badge>
+    </>
+  );
+  if (refusal === undefined)
+    return <header className={cn("flex items-center justify-between gap-2", className)}>{heading}</header>;
+  // Under the heading, so it stays in view with the sticky heading of a filling board while the column scrolls.
+  return (
+    <header className={cn("grid gap-1", className)}>
+      <div className="flex items-center justify-between gap-2">{heading}</div>
+      <p data-kanban-refusal="" className="text-xs text-muted-foreground">
+        {refusal}
+      </p>
     </header>
   );
 }
@@ -225,26 +284,273 @@ function useCardTooltips() {
     }),
   };
 }
-function ReadOnlyKanban<T extends KanbanItem>({
+/** A refused place for the card being moved: the column that shows why, and whether a drag or a key found it. */
+interface IRefusal {
+  itemId: string;
+  columnId: string;
+  reason: string;
+  source: "drag" | "key";
+}
+/** The keys that move a focused card, for `aria-keyshortcuts` on a board whose cards move by keys. */
+const MOVE_SHORTCUTS = [
+  "Control+Shift+ArrowLeft",
+  "Control+Shift+ArrowRight",
+  "Meta+Shift+ArrowLeft",
+  "Meta+Shift+ArrowRight",
+  "Alt+ArrowUp",
+  "Alt+ArrowDown",
+].join(" ");
+// Where a dragged card would land: a line in the gap above the card it would go before, or after a column's last card.
+const dropBeforeClassName =
+  "relative data-drop-before:before:absolute data-drop-before:before:inset-x-0 data-drop-before:before:-top-[5px] data-drop-before:before:h-0.5 data-drop-before:before:bg-primary";
+const dropEndClassName = "h-0.5 bg-primary";
+/** Whether moving `item` to `target` would leave it where it already is. */
+function isSamePlace<T extends KanbanItem>(cards: readonly T[], item: T, target: KanbanMoveTarget): boolean {
+  if (item.columnId !== target.columnId) return false;
+  if (target.beforeId === item.id) return true;
+  const index = cards.indexOf(item);
+  return target.beforeId === undefined ? index === cards.length - 1 : cards[index + 1]?.id === target.beforeId;
+}
+interface IBoardDropProps {
+  /** Whether a dragged card may land here, and why not when it may not. */
+  getRefusal: (data: unknown) => { item?: KanbanItem; reason?: string };
+  accept: string;
+  onRefused: (itemId: string, reason: string) => void;
+  onAccepted: () => void;
+  onDrop: (itemId: string) => void;
+}
+/** The drag-and-drop props of a place on a board whose cards move: a column's end, or the spot before a card. */
+function useBoardDrop({ getRefusal, accept, onRefused, onAccepted, onDrop }: IBoardDropProps) {
+  const drag = useContext(DragDropContext);
+  const target = useDropTarget({
+    accept: [accept],
+    canDrop: (dragged) => {
+      const { item, reason } = getRefusal(dragged.data);
+      return item !== undefined && reason === undefined;
+    },
+    onDrop: (dragged) => {
+      if (typeof dragged.data === "string") onDrop(dragged.data);
+    },
+  });
+  return {
+    isOver: target.isOver,
+    props: mergeProps<"div">(target.props, {
+      // The drop target refuses a place silently; the board says why under the column's heading instead.
+      onDragOver: (event: DragEvent<HTMLDivElement>) => {
+        if (!drag?.active || drag.active.type !== accept || !event.dataTransfer.types.includes(accept)) return;
+        const { item, reason } = getRefusal(drag.active.data);
+        if (!item) return;
+        if (reason === undefined) onAccepted();
+        else onRefused(item.id, reason);
+      },
+    }),
+  };
+}
+interface ICardShellProps {
+  cardProps: HTMLAttributes<HTMLDivElement> & Record<`data-${string}`, string | undefined>;
+  content: ReactNode;
+  tooltip?: ReactNode;
+  isTooltipOpen: boolean;
+  onTooltipOpenChange: (open: boolean) => void;
+}
+/** A card's own element, inside the board's tooltip when the board has one. */
+function CardShell({ cardProps, content, tooltip, isTooltipOpen, onTooltipOpenChange }: ICardShellProps): ReactElement {
+  if (tooltip === undefined) return <div {...cardProps}>{content}</div>;
+  return (
+    <Tooltip open={isTooltipOpen} onOpenChange={onTooltipOpenChange}>
+      <TooltipTrigger render={<div {...cardProps} />}>{content}</TooltipTrigger>
+      <TooltipContent>{tooltip}</TooltipContent>
+    </Tooltip>
+  );
+}
+type ICardFrameProps = Omit<ICardShellProps, "cardProps"> & {
+  cardProps: ICardShellProps["cardProps"];
+  description?: ReactElement;
+};
+/** A card that is dragged, and that a dragged card may land before. */
+function MovableCard({
+  item,
+  disabled,
+  drop,
+  ...frame
+}: ICardFrameProps & { item: KanbanItem; disabled?: boolean; drop: IBoardDropProps }): ReactElement {
+  const source = useDragSource({ type: drop.accept, data: item.id, labels: [item.title], disabled });
+  const target = useBoardDrop(drop);
+  return (
+    <li className={dropBeforeClassName} data-drop-before={target.isOver ? "" : undefined}>
+      <CardShell
+        {...frame}
+        cardProps={{
+          ...mergeProps<"div">(frame.cardProps, source.props, target.props),
+          "data-dragging": source.isDragging ? "" : undefined,
+        }}
+      />
+      {frame.description}
+    </li>
+  );
+}
+type IColumnProps = {
+  label: string;
+  className: string;
+  children: ReactNode;
+};
+/** A column a dragged card may land in, at its end. */
+function MovableColumn({ label, className, children, drop }: IColumnProps & { drop: IBoardDropProps }): ReactElement {
+  const target = useBoardDrop(drop);
+  return (
+    <section
+      {...target.props}
+      aria-label={label}
+      data-scroll="none"
+      data-over={target.isOver ? "" : undefined}
+      className={className}
+    >
+      {children}
+      {target.isOver && <div aria-hidden="true" data-kanban-drop-end="" className={dropEndClassName} />}
+    </section>
+  );
+}
+/**
+ * The board read-only and, with `onItemsChange` and `moveControls={false}`, with cards that move by dragging and by
+ * keys. Both are one Tab stop with arrow keys between cards. A card that leaves the page while it has focus, because a
+ * move or new data put it in another column, takes focus back in its new place, without scrolling unless the person
+ * moved it.
+ */
+function Board<T extends KanbanItem>({
   label,
   columns,
   items,
+  onItemsChange,
   renderItem,
+  canMove,
+  getMoveRefusal,
+  onMoveRefused,
+  disabled,
   emptyLabel,
   density,
   describeItem,
   fill = false,
   itemTooltip,
 }: KanbanProps<T>): ReactElement {
+  const isMovable = onItemsChange !== undefined;
   const cards = columns.map((column) => items.filter((item) => item.columnId === column.id));
   const getDescription = useCardDescriptions(describeItem);
   const tooltips = useCardTooltips();
+  const drag = useContext(DragDropContext);
+  const boardId = useId();
+  const type = `application/x-kanban-${boardId.replaceAll(":", "").toLowerCase()}`;
   const [currentId, setCurrentId] = useState<string>();
+  const [refusal, setRefusal] = useState<IRefusal>();
+  // The card that has focus, kept while the card is out of the page so it can take focus back in its new place.
+  const focusedId = useRef<string | undefined>(undefined);
+  // The card a key just moved, which takes focus in its new place and may scroll there.
+  const movedId = useRef<string | undefined>(undefined);
   // The board is one Tab stop: the card last focused, or the first card while that one is gone.
   const tabStopId = items.some((item) => item.id === currentId) ? currentId : cards.flat()[0]?.id;
-  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>, item: T): void => {
-    if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey)
+  const findCard = (id: string) =>
+    tooltips.boardRef.current?.querySelector<HTMLElement>(`[data-kanban-card="${CSS.escape(id)}"]`);
+  useLayoutEffect(() => {
+    const moved = movedId.current;
+    movedId.current = undefined;
+    const id = moved ?? focusedId.current;
+    if (!id) return;
+    const card = findCard(id);
+    // Only when nothing else has focus: a card never takes focus from another control.
+    if (!card || card === document.activeElement) return;
+    if (document.activeElement && document.activeElement !== document.body) return;
+    card.focus({ preventScroll: moved === undefined });
+  });
+  const dragging = drag?.active;
+  // What the end of a drag reads: the refusal it ended over, the cards and the callback as they are then.
+  const latest = useRef({ refusal, items, onMoveRefused });
+  latest.current = { refusal, items, onMoveRefused };
+  // A drag that ends over a refused place drops nothing; the consumer hears why once.
+  useEffect(() => {
+    if (dragging) return;
+    const { refusal: ended, items: current, onMoveRefused: report } = latest.current;
+    if (ended?.source !== "drag") return;
+    setRefusal(undefined);
+    const item = current.find((candidate) => candidate.id === ended.itemId);
+    if (item) report?.(item, ended.reason);
+  }, [dragging]);
+  const getRefusal = (item: T, target: KanbanMoveTarget): string | undefined => {
+    const reason = getMoveRefusal?.(item, target);
+    if (reason !== undefined) return reason;
+    if (canMove && !canMove(item, target.columnId)) {
+      const column = columns.find((candidate) => candidate.id === target.columnId);
+      return `${item.title} can't move to ${column?.label ?? target.columnId}`;
+    }
+    return undefined;
+  };
+  const apply = (item: T, target: KanbanMoveTarget): void => {
+    if (!onItemsChange || disabled) return;
+    const remaining = items.filter((candidate) => candidate.id !== item.id);
+    const index = target.beforeId
+      ? remaining.findIndex((candidate) => candidate.id === target.beforeId)
+      : remaining.length;
+    remaining.splice(index < 0 ? remaining.length : index, 0, { ...item, columnId: target.columnId });
+    onItemsChange(remaining, { item, ...target });
+  };
+  const moveByKey = (item: T, target: KanbanMoveTarget): void => {
+    const reason = getRefusal(item, target);
+    if (reason !== undefined) {
+      setRefusal({ itemId: item.id, columnId: target.columnId, reason, source: "key" });
+      onMoveRefused?.(item, reason);
       return;
+    }
+    setRefusal(undefined);
+    if (disabled) return;
+    movedId.current = item.id;
+    apply(item, target);
+  };
+  const getDrop = (target: KanbanMoveTarget): IBoardDropProps => ({
+    accept: type,
+    getRefusal: (data) => {
+      const item = items.find((candidate) => candidate.id === data);
+      if (!item || disabled) return {};
+      // Landing where it already is is no move, and no refusal either.
+      if (isSamePlace(cards[columns.findIndex((column) => column.id === item.columnId)] ?? [], item, target))
+        return { item };
+      return { item, reason: getRefusal(item, target) };
+    },
+    onRefused: (itemId, reason) =>
+      setRefusal((current) =>
+        current?.source === "drag" && current.itemId === itemId && current.columnId === target.columnId
+          ? current
+          : { itemId, columnId: target.columnId, reason, source: "drag" },
+      ),
+    onAccepted: () => setRefusal((current) => (current?.source === "drag" ? undefined : current)),
+    onDrop: (itemId) => {
+      setRefusal(undefined);
+      const item = items.find((candidate) => candidate.id === itemId);
+      if (!item) return;
+      const columnCards = cards[columns.findIndex((column) => column.id === item.columnId)] ?? [];
+      if (!isSamePlace(columnCards, item, target)) apply(item, target);
+    },
+  });
+  const onKeyDown = (event: KeyboardEvent<HTMLDivElement>, item: T, columnIndex: number): void => {
+    if (event.target !== event.currentTarget) return;
+    const list = cards[columnIndex]!;
+    if (isMovable) {
+      const isMod = event.metaKey || event.ctrlKey;
+      if (isMod && event.shiftKey && !event.altKey && (event.key === "ArrowLeft" || event.key === "ArrowRight")) {
+        event.preventDefault();
+        const column = columns[columnIndex + (event.key === "ArrowRight" ? 1 : -1)];
+        if (column) moveByKey(item, { columnId: column.id });
+        return;
+      }
+      if (event.altKey && !isMod && !event.shiftKey && (event.key === "ArrowUp" || event.key === "ArrowDown")) {
+        event.preventDefault();
+        const index = list.indexOf(item);
+        const columnId = columns[columnIndex]!.id;
+        if (event.key === "ArrowUp" && index > 0) moveByKey(item, { columnId, beforeId: list[index - 1]!.id });
+        if (event.key === "ArrowDown" && index < list.length - 1)
+          moveByKey(item, { columnId, beforeId: list[index + 2]?.id });
+        return;
+      }
+    }
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (refusal?.source === "key") setRefusal(undefined);
     if (event.key === "Enter") {
       event.preventDefault();
       event.currentTarget.querySelector<HTMLElement>("a[href], button:not(:disabled)")?.click();
@@ -253,9 +559,9 @@ function ReadOnlyKanban<T extends KanbanItem>({
     const next = getNextCard(cards, item, event.key);
     if (!next) return;
     event.preventDefault();
-    const board = event.currentTarget.closest("[data-kanban-board]");
-    board?.querySelector<HTMLElement>(`[data-kanban-card="${CSS.escape(next.id)}"]`)?.focus();
+    findCard(next.id)?.focus();
   };
+  const shownRefusal = refusal && (refusal.source === "key" || dragging) ? refusal : undefined;
   return (
     <div
       ref={tooltips.boardRef}
@@ -265,22 +571,30 @@ function ReadOnlyKanban<T extends KanbanItem>({
       data-kanban-board=""
       data-fill={fill ? "" : undefined}
       className={cn(boardClassName, fill && fillClassName)}
+      onDragLeave={(event) => {
+        // A drag that leaves the board is over no refused place any more.
+        if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget))
+          setRefusal((current) => (current?.source === "drag" ? undefined : current));
+      }}
+      onBlur={(event) => {
+        if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget))
+          setRefusal((current) => (current?.source === "key" ? undefined : current));
+      }}
     >
       <div className={cn(readOnlyGridClassName, fill && fillGridClassName)}>
         {columns.map((column, columnIndex) => {
           const list = cards[columnIndex]!;
-          return (
-            <section
-              key={column.id}
-              aria-label={column.label}
-              data-scroll="none"
-              className={cn(readOnlyColumnClassName, !fill && readOnlyEndClassName)}
-            >
-              <ColumnHeader
-                label={column.label}
-                count={list.length}
-                className={fill ? stickyReadOnlyHeaderClassName : undefined}
-              />
+          const header = (
+            <ColumnHeader
+              label={column.label}
+              count={list.length}
+              className={fill ? stickyReadOnlyHeaderClassName : undefined}
+              refusal={shownRefusal?.columnId === column.id ? shownRefusal.reason : undefined}
+            />
+          );
+          const body = (
+            <>
+              {header}
               <ol className="grid gap-2">
                 {list.map((item, index) => {
                   const description = getDescription(item, `${columnIndex}-${index}`);
@@ -289,37 +603,79 @@ function ReadOnlyKanban<T extends KanbanItem>({
                     role: "group",
                     "aria-label": item.title,
                     "aria-describedby": description.describedBy,
+                    "aria-keyshortcuts": isMovable && !disabled ? MOVE_SHORTCUTS : undefined,
                     tabIndex: item.id === tabStopId ? 0 : -1,
                     "data-kanban-card": item.id,
                     "data-scroll": "none",
                     // A long-press shows the tooltip, so touch devices keep the browser's callout and selection off it.
                     className: cn(
                       readOnlyCardClassName,
+                      isMovable && "data-dragging:opacity-50",
                       itemTooltip && "[-webkit-touch-callout:none] pointer-coarse:select-none",
                     ),
-                    onFocus: () => setCurrentId(item.id),
-                    onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => onKeyDown(event, item),
+                    onFocus: () => {
+                      focusedId.current = item.id;
+                      setCurrentId(item.id);
+                    },
+                    onBlur: (event: FocusEvent<HTMLDivElement>) => {
+                      const card = event.currentTarget;
+                      // A card removed from the page while focused keeps its claim until it returns in its new place.
+                      queueMicrotask(() => {
+                        if (card.isConnected && focusedId.current === item.id) focusedId.current = undefined;
+                      });
+                    },
+                    onKeyDown: (event: KeyboardEvent<HTMLDivElement>) => onKeyDown(event, item, columnIndex),
                     ...(itemTooltip ? tooltips.getPressProps(item.id) : {}),
                   };
+                  const frame = {
+                    cardProps,
+                    content,
+                    tooltip: itemTooltip?.(item),
+                    isTooltipOpen: tooltips.openId === item.id && !dragging,
+                    onTooltipOpenChange: (open: boolean) => tooltips.onOpenChange(item.id, open),
+                    description: description.element,
+                  };
+                  if (isMovable)
+                    return (
+                      <MovableCard
+                        key={item.id}
+                        item={item}
+                        disabled={disabled}
+                        drop={getDrop({ columnId: column.id, beforeId: item.id })}
+                        {...frame}
+                      />
+                    );
                   return (
                     <li key={item.id}>
-                      {itemTooltip ? (
-                        <Tooltip
-                          open={tooltips.openId === item.id}
-                          onOpenChange={(open) => tooltips.onOpenChange(item.id, open)}
-                        >
-                          <TooltipTrigger render={<div {...cardProps} />}>{content}</TooltipTrigger>
-                          <TooltipContent>{itemTooltip(item)}</TooltipContent>
-                        </Tooltip>
-                      ) : (
-                        <div {...cardProps}>{content}</div>
-                      )}
+                      <CardShell {...frame} />
                       {description.element}
                     </li>
                   );
                 })}
               </ol>
               {!list.length && <EmptyColumn>{emptyLabel}</EmptyColumn>}
+            </>
+          );
+          // A column cards land in reaches the end of the row of columns, so a short column takes drops below its cards.
+          if (isMovable)
+            return (
+              <MovableColumn
+                key={column.id}
+                label={column.label}
+                className={readOnlyColumnClassName}
+                drop={getDrop({ columnId: column.id })}
+              >
+                {body}
+              </MovableColumn>
+            );
+          return (
+            <section
+              key={column.id}
+              aria-label={column.label}
+              data-scroll="none"
+              className={cn(readOnlyColumnClassName, !fill && readOnlyEndClassName)}
+            >
+              {body}
             </section>
           );
         })}
@@ -340,10 +696,18 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
     density,
     describeItem,
     fill = false,
+    moveControls = true,
   } = props;
   const boardId = useId();
   const getDescription = useCardDescriptions(describeItem);
-  if (!onItemsChange) return <ReadOnlyKanban {...props} emptyLabel={emptyLabel} />;
+  if (!onItemsChange) return <Board {...props} emptyLabel={emptyLabel} />;
+  // The consumer announces moves and refusals, so the provider's own drag status stays silent.
+  if (!moveControls)
+    return (
+      <DragDropProvider announce={false}>
+        <Board {...props} emptyLabel={emptyLabel} />
+      </DragDropProvider>
+    );
   const type = `application/x-kanban-${boardId.replaceAll(":", "").toLowerCase()}`;
   const canDropInto = (data: unknown, columnId: string): boolean =>
     typeof data === "string" &&
@@ -362,7 +726,7 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
     const remaining = items.filter((candidate) => candidate.id !== id);
     const index = beforeId ? remaining.findIndex((candidate) => candidate.id === beforeId) : remaining.length;
     remaining.splice(index < 0 ? remaining.length : index, 0, { ...item, columnId });
-    onItemsChange(remaining);
+    onItemsChange(remaining, { item, columnId, beforeId });
   };
   return (
     <DragDropProvider>
@@ -467,4 +831,4 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
   );
 }
 export { Kanban };
-export type { KanbanProps, KanbanColumn, KanbanItem };
+export type { KanbanProps, KanbanColumn, KanbanItem, KanbanMove, KanbanMoveTarget };

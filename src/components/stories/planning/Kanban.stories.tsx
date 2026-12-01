@@ -1,7 +1,7 @@
 import type { Meta, ReactRenderer } from "@storybook/react-vite";
 import type { StoryAnnotations } from "storybook/internal/types";
 import { expect, fireEvent, waitFor, within } from "storybook/test";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Kanban, type KanbanItem } from "../../Kanban";
 import { Text } from "../../Text";
 import { chooseOption } from "../helpers";
@@ -441,5 +441,191 @@ export const ItemTooltipTouchMoves: Story = {
     await touch(c.getByRole("group", { name: "Tidy the logs" }), 650);
     await expect(tooltip()).toBeNull();
     await expect(c.getByText("Opened: Tidy the logs")).toBeVisible();
+  },
+};
+// A board whose cards move by dragging and by keys (`moveControls={false}`): Done takes only reviewed work, and In
+// progress keeps its own order, so both refuse some moves with a reason.
+function MovableExample({ width, disabled = false }: { width?: number; disabled?: boolean }) {
+  const [items, setItems] = useState<KanbanItem[]>([
+    { id: "a", title: "Design", columnId: "todo" },
+    { id: "b", title: "Build", columnId: "todo" },
+    { id: "c", title: "Review", columnId: "doing" },
+    { id: "d", title: "Ship", columnId: "doing" },
+  ]);
+  const [moves, setMoves] = useState<string[]>([]);
+  const [refused, setRefused] = useState("");
+  return (
+    <div style={width ? { width } : undefined} className="grid gap-4">
+      <Kanban
+        label="Sprint board"
+        columns={columns}
+        items={items}
+        moveControls={false}
+        disabled={disabled}
+        onItemsChange={(next, move) => {
+          setItems(next);
+          setMoves((current) => [...current, `${move.item.title} → ${move.columnId} before ${move.beforeId ?? "end"}`]);
+        }}
+        getMoveRefusal={(item, target) => {
+          if (target.columnId === "done" && item.id !== "c") return "Only reviewed work goes to Done";
+          if (target.columnId === "doing" && item.columnId === "doing") return "In progress keeps its own order";
+          return undefined;
+        }}
+        onMoveRefused={(item, reason) => setRefused(`${item.title}: ${reason}`)}
+        renderItem={(item) => <h3 className="font-medium">{item.title}</h3>}
+      />
+      <output aria-label="Moves">{moves.join("; ")}</output>
+      <output aria-label="Refused">{refused}</output>
+    </div>
+  );
+}
+const getColumnTitles = (canvas: ReturnType<typeof within>, name: string): string[] =>
+  within(canvas.getByRole("region", { name }))
+    .queryAllByRole("group")
+    .map((card) => card.getAttribute("aria-label") ?? "");
+export const Movable: Story = {
+  render: () => <MovableExample width={1000} />,
+  play: async ({ canvasElement, userEvent }) => {
+    const c = within(canvasElement);
+    // No inline move controls: the read-only board's layout, with cards that drag.
+    await expect(c.queryByRole("combobox")).toBeNull();
+    await expect(c.queryByRole("button")).toBeNull();
+    const build = c.getByRole("group", { name: "Build" });
+    await expect(build).toHaveAttribute("draggable", "true");
+    await expect(build).toHaveAttribute("aria-keyshortcuts", expect.stringContaining("Alt+ArrowUp"));
+    // The consumer speaks moves, so the drag provider's own status is left out.
+    await expect(within(document.body).queryByRole("status", { name: "Drag status" })).toBeNull();
+    await userEvent.tab();
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(build).toHaveFocus();
+    // Alt+Up reorders within the column, and focus stays on the moved card.
+    await userEvent.keyboard("{Alt>}{ArrowUp}{/Alt}");
+    await expect(getColumnTitles(c, "To do")).toEqual(["Build", "Design"]);
+    await expect(c.getByRole("group", { name: "Build" })).toHaveFocus();
+    await expect(c.getByRole("status", { name: "Moves" })).toHaveTextContent("Build → todo before a");
+    // Alt+Up on the first card moves nowhere.
+    await userEvent.keyboard("{Alt>}{ArrowUp}{/Alt}");
+    await expect(getColumnTitles(c, "To do")).toEqual(["Build", "Design"]);
+    await userEvent.keyboard("{Alt>}{ArrowDown}{/Alt}");
+    await expect(getColumnTitles(c, "To do")).toEqual(["Design", "Build"]);
+    // Mod+Shift+Right moves to the next column's end, and the card keeps focus there.
+    await userEvent.keyboard("{Control>}{Shift>}{ArrowRight}{/Shift}{/Control}");
+    await expect(getColumnTitles(c, "In progress")).toEqual(["Review", "Ship", "Build"]);
+    await expect(c.getByRole("group", { name: "Build" })).toHaveFocus();
+    await expect(c.getByLabelText("In progress count")).toHaveTextContent("3");
+    // A refused move stays put and says why under the column's heading, and tells the consumer once.
+    await userEvent.keyboard("{Meta>}{Shift>}{ArrowRight}{/Shift}{/Meta}");
+    const done = c.getByRole("region", { name: "Done" });
+    await expect(within(done).getByText("Only reviewed work goes to Done")).toBeVisible();
+    await expect(getColumnTitles(c, "Done")).toEqual([]);
+    await expect(c.getByRole("status", { name: "Refused" })).toHaveTextContent(
+      "Build: Only reviewed work goes to Done",
+    );
+    await expect(c.getByRole("group", { name: "Build" })).toHaveFocus();
+    // The next key clears it.
+    await userEvent.keyboard("{ArrowUp}");
+    await expect(within(done).queryByText("Only reviewed work goes to Done")).toBeNull();
+    await expect(c.getByRole("group", { name: "Ship" })).toHaveFocus();
+    await userEvent.keyboard("{Alt>}{ArrowUp}{/Alt}");
+    await expect(
+      within(c.getByRole("region", { name: "In progress" })).getByText("In progress keeps its own order"),
+    ).toBeVisible();
+    await expect(getColumnTitles(c, "In progress")).toEqual(["Review", "Ship", "Build"]);
+    // A move clears it; Mod+Shift+Left past the first column moves nowhere.
+    await userEvent.keyboard("{Control>}{Shift>}{ArrowLeft}{/Shift}{/Control}");
+    await expect(getColumnTitles(c, "To do")).toEqual(["Design", "Ship"]);
+    await userEvent.keyboard("{Control>}{Shift>}{ArrowLeft}{/Shift}{/Control}");
+    await expect(getColumnTitles(c, "To do")).toEqual(["Design", "Ship"]);
+    await expect(c.getByRole("group", { name: "Ship" })).toHaveFocus();
+  },
+};
+export const MovableRefusalClearsOnLeave: Story = {
+  render: () => (
+    <>
+      <MovableExample width={1000} />
+      <button type="button">After the board</button>
+    </>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    const c = within(canvasElement);
+    await userEvent.tab();
+    await userEvent.keyboard("{Control>}{Shift>}{ArrowRight}{/Shift}{/Control}");
+    await userEvent.keyboard("{Control>}{Shift>}{ArrowRight}{/Shift}{/Control}");
+    await expect(c.getByText("Only reviewed work goes to Done")).toBeVisible();
+    await userEvent.tab();
+    await expect(c.getByRole("button", { name: "After the board" })).toHaveFocus();
+    await expect(c.queryByText("Only reviewed work goes to Done")).toBeNull();
+  },
+};
+export const MovableDisabled: Story = {
+  render: () => <MovableExample width={1000} disabled />,
+  play: async ({ canvasElement, userEvent }) => {
+    const c = within(canvasElement);
+    const design = c.getByRole("group", { name: "Design" });
+    await expect(design).toHaveAttribute("draggable", "false");
+    await expect(design).not.toHaveAttribute("aria-keyshortcuts");
+    await userEvent.tab();
+    await userEvent.keyboard("{Control>}{Shift>}{ArrowRight}{/Shift}{/Control}");
+    await expect(getColumnTitles(c, "To do")).toEqual(["Design", "Build"]);
+    await expect(c.getByRole("status", { name: "Moves" })).toHaveTextContent("");
+  },
+};
+export const MovableNarrow: Story = {
+  render: () => <MovableExample width={320} />,
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const board = c.getByRole("region", { name: "Sprint board" });
+    await expect(board.scrollWidth).toBeLessThanOrEqual(board.clientWidth);
+    const first = c.getByRole("region", { name: "To do" }).getBoundingClientRect();
+    const second = c.getByRole("region", { name: "In progress" }).getBoundingClientRect();
+    await expect(second.top).toBeGreaterThanOrEqual(first.bottom);
+  },
+};
+export const MovableWide: Story = {
+  render: () => <MovableExample width={1000} />,
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    // Every column reaches the row's end, so a short column takes a drop below its last card.
+    const todo = c.getByRole("region", { name: "To do" }).getBoundingClientRect();
+    const done = c.getByRole("region", { name: "Done" }).getBoundingClientRect();
+    await expect(done.bottom).toBe(todo.bottom);
+  },
+};
+// New data that moves the focused card, as a refresh from elsewhere would: "x" anywhere moves Design to In progress.
+function ArrivalExample() {
+  const [items, setItems] = useState<KanbanItem[]>([
+    { id: "a", title: "Design", columnId: "todo" },
+    { id: "b", title: "Build", columnId: "todo" },
+    { id: "c", title: "Review", columnId: "doing" },
+  ]);
+  useEffect(() => {
+    const arrive = (event: globalThis.KeyboardEvent) => {
+      if (event.key !== "x") return;
+      setItems((current) => [
+        ...current.filter((item) => item.id !== "a"),
+        { id: "a", title: "Design", columnId: "doing" },
+      ]);
+    };
+    window.addEventListener("keydown", arrive);
+    return () => window.removeEventListener("keydown", arrive);
+  }, []);
+  return (
+    <div style={{ width: 1000 }}>
+      <Kanban label="Sprint board" columns={columns} items={items} />
+    </div>
+  );
+}
+export const ReadOnlyArrival: Story = {
+  render: () => <ArrivalExample />,
+  play: async ({ canvasElement, userEvent }) => {
+    const c = within(canvasElement);
+    await userEvent.tab();
+    await expect(c.getByRole("group", { name: "Design" })).toHaveFocus();
+    await userEvent.keyboard("x");
+    await expect(
+      within(c.getByRole("region", { name: "In progress" })).getByRole("group", { name: "Design" }),
+    ).toBeVisible();
+    // The card that had focus keeps it in its new place, instead of focus falling to the page.
+    await waitFor(() => expect(c.getByRole("group", { name: "Design" })).toHaveFocus());
   },
 };

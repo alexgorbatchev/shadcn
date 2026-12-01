@@ -25,6 +25,7 @@ import {
 } from "../tree";
 import { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuItem } from "../ContextMenu";
 import { Tooltip, TooltipTrigger, TooltipContent } from "../Tooltip";
+import { Kanban, type KanbanItem } from "../Kanban";
 
 interface ITreeExampleProps {
   isDisabled?: boolean;
@@ -363,4 +364,75 @@ test("accepts native drags that started outside the provider and preserves non-J
   const screen = await render(<ExternalExample />);
   await page.getByRole("button", { name: "External source" }).dropTo(page.getByRole("button", { name: "Target" }));
   await expect.element(screen.getByRole("status", { name: "Result" })).toHaveTextContent('"External text"');
+});
+
+const kanbanColumns = [
+  { id: "todo", label: "To do" },
+  { id: "doing", label: "In progress" },
+  { id: "done", label: "Done" },
+];
+// Within the test viewport: the harness cannot drag across a page wider than its frame.
+function MovableBoard(): ReactElement {
+  const [items, setItems] = useState<KanbanItem[]>([
+    { id: "a", title: "Design", columnId: "todo" },
+    { id: "b", title: "Build", columnId: "todo" },
+    { id: "c", title: "Review", columnId: "doing" },
+  ]);
+  const [moves, setMoves] = useState<string[]>([]);
+  const [refused, setRefused] = useState("");
+  return (
+    <div className="grid gap-4 p-4">
+      <Kanban
+        label="Sprint board"
+        columns={kanbanColumns}
+        items={items}
+        moveControls={false}
+        onItemsChange={(next, move) => {
+          setItems(next);
+          setMoves((current) => [...current, `${move.item.title} → ${move.columnId} before ${move.beforeId ?? "end"}`]);
+        }}
+        getMoveRefusal={(item, target) =>
+          target.columnId === "done" && item.id !== "c" ? "Only reviewed work goes to Done" : undefined
+        }
+        onMoveRefused={(item, reason) => setRefused(`${item.title}: ${reason}`)}
+      />
+      <output aria-label="Moves">{moves.join("; ")}</output>
+      <output aria-label="Refused">{refused}</output>
+    </div>
+  );
+}
+
+test("a movable board drops a card before the card it lands on, or at a column's end", async () => {
+  const screen = await render(<MovableBoard />);
+  await page.getByRole("group", { name: "Build" }).dropTo(page.getByRole("group", { name: "Review" }));
+  await expect.element(screen.getByRole("status", { name: "Moves" })).toHaveTextContent("Build → doing before c");
+  await expect
+    .element(screen.getByRole("region", { name: "In progress" }).getByRole("group").first())
+    .toHaveAccessibleName("Build");
+  await page
+    .getByRole("group", { name: "Design" })
+    .dropTo(page.getByRole("region", { name: "In progress" }).getByRole("heading", { name: "In progress" }));
+  await expect
+    .element(screen.getByRole("status", { name: "Moves" }))
+    .toHaveTextContent("Build → doing before c; Design → doing before end");
+  await expect.element(screen.getByLabelText("To do count")).toHaveTextContent("0");
+});
+
+test("a movable board drops nothing on a refused place and reports why once the drag ends", async () => {
+  const screen = await render(<MovableBoard />);
+  await page
+    .getByRole("group", { name: "Design" })
+    .dropTo(page.getByRole("region", { name: "Done" }).getByRole("heading", { name: "Done" }));
+  await expect
+    .element(screen.getByRole("status", { name: "Refused" }))
+    .toHaveTextContent("Design: Only reviewed work goes to Done");
+  await expect.element(screen.getByRole("status", { name: "Moves" })).toHaveTextContent("");
+  await expect.element(screen.getByLabelText("Done count")).toHaveTextContent("0");
+  // The reason shows only while a drag is over the column.
+  await expect
+    .element(screen.getByRole("region", { name: "Done" }).getByText("Only reviewed work goes to Done"))
+    .not.toBeInTheDocument();
+  // A card dropped where it already is makes no move, and no refusal either.
+  await page.getByRole("group", { name: "Review" }).dropTo(page.getByRole("heading", { name: "In progress" }));
+  await expect.element(screen.getByRole("status", { name: "Moves" })).toHaveTextContent("");
 });

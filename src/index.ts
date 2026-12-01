@@ -535,7 +535,7 @@ export type { FilterChipProps } from "./components/FilterChip.js";
 export { FilterBar } from "./components/FilterBar.js";
 export type { FilterBarProps, FilterDefinition } from "./components/FilterBar.js";
 export { Kanban } from "./components/Kanban.js";
-export type { KanbanProps, KanbanColumn, KanbanItem } from "./components/Kanban.js";
+export type { KanbanProps, KanbanColumn, KanbanItem, KanbanMove, KanbanMoveTarget } from "./components/Kanban.js";
 export { BarList } from "./components/BarList.js";
 export type { BarListProps, BarListItem } from "./components/BarList.js";
 export { StatusTracker } from "./components/StatusTracker.js";

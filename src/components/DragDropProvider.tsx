@@ -6,9 +6,18 @@ import { DragDropPreview } from "./DragDropPreview.js";
 
 interface IDragDropProviderProps extends PropsWithChildren {
   maxPreviewItems?: number;
+  /**
+   * Whether the provider's own status says how many items are being dragged. Turn it off where the app speaks through
+   * its own live regions only, and announce the drag's outcome there instead.
+   */
+  announce?: boolean;
 }
 
-export function DragDropProvider({ children, maxPreviewItems = 5 }: IDragDropProviderProps): ReactElement {
+export function DragDropProvider({
+  children,
+  maxPreviewItems = 5,
+  announce = true,
+}: IDragDropProviderProps): ReactElement {
   const [active, setActive] = useState<IActiveDrag | null>(null);
   const [over, setOver] = useState<IDragOver | null>(null);
   const preview = useRef<HTMLDivElement>(null);
@@ -51,9 +60,11 @@ export function DragDropProvider({ children, maxPreviewItems = 5 }: IDragDropPro
       <div ref={preview} aria-hidden="true" className="pointer-events-none fixed -left-[10000px] top-0 w-max">
         <DragDropPreview labels={active?.labels ?? []} maxItems={maxPreviewItems} />
       </div>
-      <span role="status" aria-label="Drag status" className="sr-only">
-        {active && `${active.labels.length} ${active.labels.length === 1 ? "item" : "items"} being dragged`}
-      </span>
+      {announce && (
+        <span role="status" aria-label="Drag status" className="sr-only">
+          {active && `${active.labels.length} ${active.labels.length === 1 ? "item" : "items"} being dragged`}
+        </span>
+      )}
     </DragDropContext>
   );
 }
