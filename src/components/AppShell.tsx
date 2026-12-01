@@ -15,6 +15,7 @@ import {
   SidebarMenuButton,
 } from "./Sidebar.js";
 import { ScrollArea } from "./ScrollArea.js";
+import { cn } from "../utils/cn.js";
 type AppShellNavigationItem = {
   id: string;
   label: string;
@@ -44,6 +45,12 @@ type AppShellProps = IDensityProps & {
   defaultSidebarOpen?: boolean;
   label?: string;
   content?: AppShellContent;
+  /**
+   * Show the top bar with the sidebar toggle and `header` on every screen size (the default). With `false`, wide
+   * screens drop the top bar and show the sidebar toggle at the end of the sidebar footer, after `sidebarFooter`;
+   * narrow screens keep the top bar, because its toggle is the only way to open the navigation sheet there.
+   */
+  topBar?: boolean;
 };
 function AppShell({
   navigation,
@@ -56,6 +63,7 @@ function AppShell({
   defaultSidebarOpen = true,
   label = "Application",
   content = "scroll",
+  topBar = true,
   density,
 }: AppShellProps): ReactElement {
   return (
@@ -96,12 +104,28 @@ function AppShell({
             </SidebarGroup>
           </nav>
         </SidebarContent>
-        {sidebarFooter && <SidebarFooter>{sidebarFooter}</SidebarFooter>}
+        {topBar ? (
+          sidebarFooter && <SidebarFooter>{sidebarFooter}</SidebarFooter>
+        ) : (
+          <SidebarFooter>
+            {/* A row on wide screens; stacked with the toggle last when the sidebar collapses to icons. */}
+            <div
+              data-slot="app-shell-sidebar-footer"
+              className="flex min-w-0 items-center gap-control-gap group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch"
+            >
+              {sidebarFooter && <div className="min-w-0">{sidebarFooter}</div>}
+              <SidebarTrigger className="ms-auto group-data-[collapsible=icon]:ms-0 max-md:hidden" />
+            </div>
+          </SidebarFooter>
+        )}
       </Sidebar>
       <SidebarInset aria-label={label} className="min-h-0 min-w-0" data-scroll="none">
         <header
           data-scroll="none"
-          className="flex shrink-0 items-center gap-control-gap border-b border-border p-panel"
+          className={cn(
+            "flex shrink-0 items-center gap-control-gap border-b border-border p-panel",
+            !topBar && "md:hidden",
+          )}
         >
           <SidebarTrigger />
           {header}
