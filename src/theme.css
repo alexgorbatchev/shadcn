@@ -642,6 +642,25 @@
   }
 }
 
+@theme inline {
+  @keyframes kanban-flash {
+    from {
+      border-color: var(--primary);
+      background-color: color-mix(in oklch, var(--primary) 18%, var(--card));
+    }
+  }
+}
+
+/* One highlight on a card that just arrived (`Kanban` `flashItemIds`): the primary tint fades back to the card's own
+   fill. Under reduced motion the tint holds for the same time, then clears at once, without a fade. */
+@utility kanban-flash {
+  animation: kanban-flash 1.6s ease-out 1;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-timing-function: steps(1, end);
+  }
+}
+
 @utility shimmer-once {
   animation-iteration-count: 1;
 }

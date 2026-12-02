@@ -99,6 +99,14 @@ type KanbanProps<T extends KanbanItem> = IDensityProps & {
    * the card. Repeat the same text in the card's accessible name or `describeItem`: a tooltip is not announced.
    */
   itemTooltip?: (item: T) => ReactNode;
+  /**
+   * Cards that just arrived, such as one the person added or one that another person moved: each plays one highlight,
+   * a fade from the primary tint back to the card's own fill, when its id enters the list, and plays again only after
+   * leaving the list and entering it anew. Under reduced motion the tint holds, then clears at once. The highlight is
+   * visual only: announce the arrival yourself. Every card element carries its item's id as `data-kanban-card`, so a
+   * card the person just added can be found and focused, which also makes it the board's Tab stop.
+   */
+  flashItemIds?: readonly string[];
 };
 // The board contains the absolutely positioned content inside it, such as the visually hidden card descriptions, so
 // that content scrolls and clips with the board instead of overflowing the page around it.
@@ -134,6 +142,8 @@ const fillGridClassName = "@3xl:min-h-full";
 // A card is a control, focusable or draggable, so its outline takes the control boundary colour, which keeps 3:1
 // against the column's fill in both themes.
 const cardClassName = "grid gap-3 rounded-sm border border-input bg-card p-3 text-sm";
+// A card that just arrived plays the `kanban-flash` highlight once (`flashItemIds`).
+const flashClassName = "data-flash:kanban-flash";
 /**
  * A card's description from `describeItem`: the id its card names in `aria-describedby`, or undefined without one, and
  * the visually hidden element holding it, a sibling of the card so it is not read again as the card's content.
@@ -431,6 +441,7 @@ function Board<T extends KanbanItem>({
   describeItem,
   fill = false,
   itemTooltip,
+  flashItemIds,
 }: KanbanProps<T>): ReactElement {
   const isMovable = onItemsChange !== undefined;
   const cards = columns.map((column) => items.filter((item) => item.columnId === column.id));
@@ -606,10 +617,12 @@ function Board<T extends KanbanItem>({
                     "aria-keyshortcuts": isMovable && !disabled ? MOVE_SHORTCUTS : undefined,
                     tabIndex: item.id === tabStopId ? 0 : -1,
                     "data-kanban-card": item.id,
+                    "data-flash": flashItemIds?.includes(item.id) ? "" : undefined,
                     "data-scroll": "none",
                     // A long-press shows the tooltip, so touch devices keep the browser's callout and selection off it.
                     className: cn(
                       readOnlyCardClassName,
+                      flashClassName,
                       isMovable && "data-dragging:opacity-50",
                       itemTooltip && "[-webkit-touch-callout:none] pointer-coarse:select-none",
                     ),
@@ -773,10 +786,12 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
                             data={item.id}
                             labels={[item.title]}
                             disabled={disabled}
-                            className={`${cardClassName} data-dragging:opacity-50`}
+                            className={cn(cardClassName, flashClassName, "data-dragging:opacity-50")}
                             role="group"
                             aria-label={item.title}
                             aria-describedby={description.describedBy}
+                            data-kanban-card={item.id}
+                            data-flash={props.flashItemIds?.includes(item.id) ? "" : undefined}
                             data-scroll="none"
                           >
                             <div>{renderItem ? renderItem(item) : <h3 className="font-medium">{item.title}</h3>}</div>

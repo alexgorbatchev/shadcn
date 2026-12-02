@@ -1,7 +1,8 @@
 import type { Meta, ReactRenderer } from "@storybook/react-vite";
 import type { StoryAnnotations } from "storybook/internal/types";
 import { expect, fireEvent, waitFor, within } from "storybook/test";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Button } from "../../Button";
 import { Kanban, type KanbanItem } from "../../Kanban";
 import { Text } from "../../Text";
 import { chooseOption } from "../helpers";
@@ -628,4 +629,76 @@ export const ReadOnlyArrival: Story = {
     // The card that had focus keeps it in its new place, instead of focus falling to the page.
     await waitFor(() => expect(c.getByRole("group", { name: "Design" })).toHaveFocus());
   },
+};
+// A board that adds a card the way a person's "New task" would: the new card flashes once and takes focus, found by its
+// `data-kanban-card`. The classic board, with its inline move controls, flashes the same way.
+function FlashExample({ moveControls }: { moveControls?: boolean }) {
+  const [items, setItems] = useState<KanbanItem[]>(readOnlyItems);
+  const [flashed, setFlashed] = useState<string[]>([]);
+  const board = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const id = flashed.at(-1);
+    if (id) board.current?.querySelector<HTMLElement>(`[data-kanban-card="${CSS.escape(id)}"]`)?.focus();
+  }, [flashed]);
+  return (
+    <div ref={board} style={{ width: 1000 }} className="grid gap-4">
+      <div className="flex gap-2">
+        <Button
+          onClick={() => {
+            const id = `new-${items.length}`;
+            setItems((current) => [...current, { id, title: `Card ${current.length + 1}`, columnId: "todo" }]);
+            setFlashed([id]);
+          }}
+        >
+          Add a card
+        </Button>
+        <Button variant="outline" onClick={() => setFlashed([])}>
+          Clear highlights
+        </Button>
+      </div>
+      <Kanban
+        label="Sprint board"
+        columns={columns}
+        items={items}
+        flashItemIds={flashed}
+        {...(moveControls === undefined ? {} : { onItemsChange: setItems, moveControls })}
+      />
+    </div>
+  );
+}
+async function expectFlashOnce(canvasElement: HTMLElement, userEvent: { click: (element: Element) => Promise<void> }) {
+  const c = within(canvasElement);
+  await expect(canvasElement.querySelector("[data-flash]")).toBeNull();
+  await userEvent.click(c.getByRole("button", { name: "Add a card" }));
+  const added = c.getByRole("group", { name: "Card 4" });
+  await expect(added).toHaveAttribute("data-flash", "");
+  await expect(added).toHaveAttribute("data-kanban-card", "new-3");
+  // One highlight, a fade from the primary tint, played once.
+  const style = getComputedStyle(added);
+  await expect(style.animationName).toBe("kanban-flash");
+  await expect(style.animationIterationCount).toBe("1");
+  await expect(c.getByRole("group", { name: "Design" })).not.toHaveAttribute("data-flash");
+  await userEvent.click(c.getByRole("button", { name: "Clear highlights" }));
+  await expect(added).not.toHaveAttribute("data-flash");
+  await expect(getComputedStyle(added).animationName).toBe("none");
+}
+export const Flash: Story = {
+  render: () => <FlashExample />,
+  play: async ({ canvasElement, userEvent }) => {
+    await expectFlashOnce(canvasElement, userEvent);
+    // The added card took focus through its `data-kanban-card`, and with it the board's one Tab stop.
+    const added = within(canvasElement).getByRole("group", { name: "Card 4" });
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Add a card" }));
+    await waitFor(() => expect(within(canvasElement).getByRole("group", { name: "Card 5" })).toHaveFocus());
+    await expect(within(canvasElement).getByRole("group", { name: "Card 5" })).toHaveAttribute("tabindex", "0");
+    await expect(added).toHaveAttribute("tabindex", "-1");
+  },
+};
+export const FlashMovable: Story = {
+  render: () => <FlashExample moveControls={false} />,
+  play: async ({ canvasElement, userEvent }) => expectFlashOnce(canvasElement, userEvent),
+};
+export const FlashMoveControls: Story = {
+  render: () => <FlashExample moveControls />,
+  play: async ({ canvasElement, userEvent }) => expectFlashOnce(canvasElement, userEvent),
 };
