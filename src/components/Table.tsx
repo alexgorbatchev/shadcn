@@ -134,11 +134,23 @@ const columnVisibilityClasses: Record<TableVisibility, string> = {
   "container-md": "hidden @min-[480px]/table:table-column",
   "container-lg": "hidden @min-[640px]/table:table-column",
 };
+/** Where a cell puts its content when its row is taller than it. */
+type TableVerticalAlign = "top" | "middle" | "baseline";
+const verticalAlignmentClasses: Record<TableVerticalAlign, string> = {
+  top: "align-top",
+  middle: "align-middle",
+  baseline: "align-baseline",
+};
 interface ITableCellOptions {
   truncate?: boolean;
   /** Lets the text wrap between words, so a long label narrows its column instead of widening the table. */
   wrap?: boolean;
   textAlign?: TableTextAlign;
+  /**
+   * Where the content sits in a row taller than it; defaults to `middle`. Give every cell in a row `baseline` to line
+   * their first lines of text up, such as a status beside a name that wraps onto a second line.
+   */
+  verticalAlign?: TableVerticalAlign;
   visibleFrom?: TableVisibility;
 }
 
@@ -150,6 +162,7 @@ function TableHead({
   truncate = false,
   wrap = false,
   textAlign = "start",
+  verticalAlign = "middle",
   visibleFrom,
   ...props
 }: TableHeadProps): ReactElement {
@@ -158,8 +171,9 @@ function TableHead({
       data-density={density}
       data-slot="table-head"
       className={cn(
-        "h-control-lg px-control-x align-middle leading-(--ag-cell-leading) font-semibold whitespace-nowrap text-foreground [&:has([role=checkbox])]:pe-0 [&_[data-slot=button]]:font-[weight:inherit]",
+        "h-control-lg px-control-x leading-(--ag-cell-leading) font-semibold whitespace-nowrap text-foreground [&:has([role=checkbox])]:pe-0 [&_[data-slot=button]]:font-[weight:inherit]",
         alignmentClasses[textAlign],
+        verticalAlignmentClasses[verticalAlign],
         truncate && "truncate",
         wrap && "whitespace-normal",
         visibleFrom && visibilityClasses[visibleFrom],
@@ -178,6 +192,7 @@ function TableCell({
   truncate = false,
   wrap = false,
   textAlign,
+  verticalAlign = "middle",
   visibleFrom,
   ...props
 }: TableCellProps): ReactElement {
@@ -186,8 +201,9 @@ function TableCell({
       data-density={density}
       data-slot="table-cell"
       className={cn(
-        "px-control-x py-control-gap align-middle leading-(--ag-cell-leading) whitespace-nowrap [&:has([role=checkbox])]:pe-0",
+        "px-control-x py-control-gap leading-(--ag-cell-leading) whitespace-nowrap [&:has([role=checkbox])]:pe-0",
         textAlign && alignmentClasses[textAlign],
+        verticalAlignmentClasses[verticalAlign],
         truncate && "truncate",
         wrap && "whitespace-normal",
         visibleFrom && visibilityClasses[visibleFrom],
@@ -247,4 +263,4 @@ export {
   TableColumnGroup,
   TableColumn,
 };
-export type { TableTextAlign, TableVisibility };
+export type { TableTextAlign, TableVerticalAlign, TableVisibility };

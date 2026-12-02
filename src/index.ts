@@ -242,7 +242,7 @@ export {
   TableColumnGroup,
   TableColumn,
 } from "./components/Table.js";
-export type { TableTextAlign, TableVisibility } from "./components/Table.js";
+export type { TableTextAlign, TableVerticalAlign, TableVisibility } from "./components/Table.js";
 
 export { OptionSelect } from "./components/OptionSelect.js";
 export type { OptionSelectOption, OptionSelectProps } from "./components/OptionSelect.js";

@@ -796,3 +796,53 @@ export const WrappedColumn: Story = {
     await expect(change.getBoundingClientRect().right).toBeLessThanOrEqual(narrow.getBoundingClientRect().right);
   },
 };
+
+/** Baseline cells line their first lines up, so a short value stays level with the first line of a neighbour that wraps. */
+export const BaselineAlignedRow: Story = {
+  render: () => (
+    <div className="w-[360px]">
+      <Table aria-label="Uploads">
+        <TableHeader>
+          <TableRow>
+            <TableHead verticalAlign="baseline">Size</TableHead>
+            <TableHead verticalAlign="baseline">File</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow>
+            <TableCell verticalAlign="baseline">2.3 MB</TableCell>
+            <TableCell verticalAlign="baseline" wrap>
+              <div>invoice.pdf</div>
+              <div>The server was unreachable, so the file was kept for a retry.</div>
+            </TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>1.1 MB</TableCell>
+            <TableCell wrap>
+              <div>receipt.pdf</div>
+              <div>The server was unreachable, so the file was kept for a retry.</div>
+            </TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </div>
+  ),
+  async play({ canvasElement }) {
+    const canvas = within(canvasElement);
+    const firstLineTop = (element: HTMLElement): number => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return Math.min(...Array.from(range.getClientRects(), (rect) => rect.top));
+    };
+    const alignedSize = canvas.getByRole("cell", { name: "2.3 MB" });
+    const alignedName = canvas.getByText("invoice.pdf");
+    const centredSize = canvas.getByRole("cell", { name: "1.1 MB" });
+    const centredName = canvas.getByText("receipt.pdf");
+    await expect(getComputedStyle(alignedSize).verticalAlign).toBe("baseline");
+    await expect(getComputedStyle(canvas.getByRole("columnheader", { name: "Size" })).verticalAlign).toBe("baseline");
+    await expect(getComputedStyle(centredSize).verticalAlign).toBe("middle");
+    await expect(Math.abs(firstLineTop(alignedSize) - firstLineTop(alignedName))).toBeLessThanOrEqual(1);
+    // The default centres the size against the whole wrapped cell, below its first line.
+    await expect(firstLineTop(centredSize) - firstLineTop(centredName)).toBeGreaterThan(4);
+  },
+};
