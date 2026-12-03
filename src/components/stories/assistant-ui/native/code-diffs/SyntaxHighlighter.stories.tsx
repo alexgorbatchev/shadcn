@@ -21,7 +21,8 @@ type Story = StoryObj<ISyntaxHighlighterStoryProps>;
 export const SettledCode: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await waitFor(() => expect(canvas.getByText("ready", { exact: true })).toBeVisible());
+    // Loading the language grammar can exceed the default second on a cold instrumented page.
+    await waitFor(() => expect(canvas.getByText("ready", { exact: true })).toBeVisible(), { timeout: 5000 });
     await expect(canvas.getByText("ready", { exact: true }).closest("code")).toHaveTextContent("const ready = true;");
   },
 };

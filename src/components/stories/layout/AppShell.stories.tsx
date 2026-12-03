@@ -9,6 +9,7 @@ import { PageHeader } from "../../PageHeader";
 import { Stack } from "../../Stack";
 import { StatCard } from "../../StatCard";
 import { Text } from "../../Text";
+import { WorkspaceSwitcher } from "../../WorkspaceSwitcher";
 
 const navigate = fn();
 const trackNavigation = fn();
@@ -47,6 +48,32 @@ export const Default: Story = {
     );
     await expect(canvas.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
     const toggle = canvas.getByRole("button", { name: "Toggle Sidebar" });
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(toggle);
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  },
+};
+export const WorkspaceHeader: Story = {
+  args: {
+    header: (
+      <WorkspaceSwitcher
+        label="Switch workspace"
+        workspaces={[
+          { value: "personal", label: "Personal" },
+          { value: "team", label: "Team" },
+        ]}
+      />
+    ),
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const toggle = canvas.getByRole("button", { name: "Toggle Sidebar" });
+    const switcher = canvas.getByRole("combobox", { name: "Switch workspace" });
+    await expect(toggle.getBoundingClientRect().height).toBe(switcher.getBoundingClientRect().height);
+    await userEvent.click(switcher);
+    await userEvent.click(await within(canvasElement.ownerDocument.body).findByRole("option", { name: "Team" }));
+    await expect(switcher).toHaveTextContent("Team");
     await userEvent.click(toggle);
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await userEvent.click(toggle);

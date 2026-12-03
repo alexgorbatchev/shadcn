@@ -127,7 +127,7 @@ function AppShell({
             !topBar && "md:hidden",
           )}
         >
-          <SidebarTrigger />
+          <SidebarTrigger size="icon" />
           {header}
         </header>
         {content === "fill" ? (
