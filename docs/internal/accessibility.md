@@ -1,6 +1,6 @@
 ---
 created_on: 2026-10-09 11:00
-last_modified: 2026-11-06 03:25
+last_modified: 2026-12-02 15:32
 status: current
 ---
 
@@ -14,20 +14,20 @@ For contributors checking the component catalog, Storybook runs axe-core's `colo
 just test-contrast
 ```
 
-The command uses headless Chromium through the existing Storybook Vitest addon, with native reduced-motion preference to measure settled content. It runs all stories tagged `test` in light and dark themes, each at comfortable and compact density. Story-specific globals and component density overrides still apply. No running preview server is required. Each configuration runs its stories across parallel browser pages, then runs InputGroup and Table alone in a `-clipboard` project because they use Chromium's shared native clipboard. A single page retains renderer memory from every story file it runs, so routing the whole catalog through one page crashes it near Chromium's per-renderer limit. Each project has its own dependency cache. The regular and reduced-motion interaction suites retain their existing browser preferences.
+The command uses headless Chromium through `@alexgorbatchev/storybook-test-runner-bun`, with native reduced-motion preference to measure settled content. It runs all stories tagged `test` in light and dark themes, each at comfortable and compact density. Story-specific globals and component density overrides still apply. The command starts and stops its own Storybook server with a separate dependency cache. Each configuration uses four workers with a fresh browser context per component, then runs InputGroup and Table serially because they use Chromium's shared native clipboard. The regular and reduced-motion interaction suites retain their existing browser preferences. Axe runs after each play and fails the command on contrast violations; the Accessibility panel retains its own audit.
 
 For a focused run:
 
 ```sh
 just test-contrast src/components/stories/actions/Button.stories.tsx
-just test-contrast --project contrast-light-compact src/components/stories/overlays/Drawer.stories.tsx
+just test-contrast src/components/stories/overlays/Drawer.stories.tsx --testNamePattern Open
 ```
 
 The regular `just test-stories` suite, included in `just test`, also checks contrast using the preview's default globals. `just check` checks types, formatting, package rendering, and the static Storybook build; run `just test-contrast` separately for the complete contrast matrix.
 
 ## Inspect results in Storybook
 
-Open a story and select the Accessibility panel. Use the Theme and Density toolbars to inspect a specific palette and density. In the testing widget, enable Accessibility alongside component tests. The preview sets `a11y.test` to `error`, so detected violations fail instead of producing advisory warnings. See [Storybook's accessibility testing guide](https://storybook.js.org/docs/writing-tests/accessibility-testing).
+Open a story and select the Accessibility panel. Use the Theme and Density toolbars to inspect a specific palette and density. The preview sets `a11y.test` to `error`; the automated runner also checks axe results directly because the panel's report alone does not fail an external runner. See [Storybook's accessibility testing guide](https://storybook.js.org/docs/writing-tests/accessibility-testing).
 
 The scan includes the story document's body, including portal content. It runs after the story's `play` function. An overlay closed by `play` is absent from that scan; stories that finish with visible popup content cover the open state. Drawer and Sheet include dedicated `Open` stories for this purpose.
 

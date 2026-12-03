@@ -1,0 +1,170 @@
+import { dirname, basename, join } from "node:path";
+import { createRequire } from "node:module";
+import { expect, test } from "@playwright/test";
+import { getStoryContext, runStories } from "@alexgorbatchev/storybook-test-runner-bun";
+import type axe from "axe-core";
+import { z } from "zod";
+import { selectStoryFiles } from "../scripts/planStorybookTests";
+import { reportBrowserCoverage } from "./reportBrowserCoverage";
+import { createCoverageMap, type CoverageMapData } from "istanbul-lib-coverage";
+
+declare global {
+  interface Window {
+    axe: typeof axe;
+    __coverage__?: CoverageMapData;
+  }
+}
+
+const require = createRequire(import.meta.url);
+const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const plan = z
+  .object({ files: z.array(z.string()), namePattern: z.string().optional(), update: z.boolean() })
+  .parse(JSON.parse(process.env.STORYBOOK_TEST_PLAN ?? '{"files":[],"update":false}'));
+const suite = process.env.STORYBOOK_SUITE ?? "stories";
+const matrix =
+  suite === "contrast" || suite === "visual"
+    ? ["light", "dark"].flatMap((theme) => ["comfortable", "compact"].map((density) => ({ theme, density })))
+    : [{ theme: "dark", density: "comfortable" }];
+
+for (const { theme, density } of matrix) {
+  test(`${suite}: ${theme} ${density}`, async ({ baseURL, request }) => {
+    if (!baseURL) throw new Error("Storybook URL is missing");
+    const configuredPages = new WeakSet();
+    const index = z
+      .object({
+        entries: z.record(
+          z.string(),
+          z.object({
+            id: z.string(),
+            type: z.string(),
+            importPath: z.string(),
+            title: z.string(),
+            name: z.string(),
+            tags: z.array(z.string()),
+          }),
+        ),
+      })
+      .parse(await (await request.get(`${baseURL}/index.json`)).json());
+    const ids = new Set(selectStoryFiles(Object.values(index.entries), plan.files));
+    const name = plan.namePattern ? new RegExp(plan.namePattern, "i") : undefined;
+    const entries = Object.values(index.entries).filter(
+      (entry) =>
+        ids.has(entry.id) &&
+        entry.tags.includes(suite === "visual" ? "visual" : "test") &&
+        !entry.tags.includes("!test") &&
+        (!name || name.test(`${entry.title} ${entry.name}`)),
+    );
+    expect(entries.length, "matching Storybook tests").toBeGreaterThan(0);
+    // Chromium clipboard contents are shared across contexts. These two components run serially after the catalog.
+    const isClipboard = (entry: (typeof entries)[number]) =>
+      /\/(InputGroup|Table)\.stories\.tsx$/.test(entry.importPath);
+    const groups = [entries.filter((entry) => !isClipboard(entry)), entries.filter(isClipboard)].filter(
+      (group) => group.length,
+    );
+    const coverage = suite === "coverage";
+    const playsCoverage = createCoverageMap({});
+    for (const group of groups) {
+      const files = new Map(group.map((entry) => [entry.id, entry.importPath]));
+      const results = await runStories({
+        url: baseURL,
+        isolation: "component",
+        workers: suite === "visual" || group.some(isClipboard) ? 1 : 4,
+        includeTags: [suite === "visual" ? "visual" : "test"],
+        excludeTags: ["!test"],
+        titlePattern: `^(?:${[...new Set(group.map((entry) => entry.title))].map(escapeRegex).join("|")})$`,
+        testNamePattern: plan.namePattern,
+        timeout: 30_000,
+        async prepare({ page, browserContext }) {
+          await browserContext.grantPermissions(["clipboard-read", "clipboard-write"]);
+          await page.emulateMedia({ reducedMotion: suite === "stories" || coverage ? "no-preference" : "reduce" });
+          await page.goto(new URL("/iframe.html", baseURL).href);
+        },
+        async preVisit(page, story) {
+          if (!files.has(story.id)) throw new Error(`Unexpected story selection: ${story.id}`);
+          if (!configuredPages.has(page))
+            await page.evaluate(
+              ({ theme, density }) =>
+                new Promise<void>((resolve) => {
+                  const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
+                  if (!channel) throw new Error("Storybook channel is missing");
+                  const updated = () => {
+                    channel.off("globalsUpdated", updated);
+                    resolve();
+                  };
+                  channel.on("globalsUpdated", updated);
+                  channel.emit("updateGlobals", { globals: { theme, density } });
+                }),
+              { theme, density },
+            );
+          configuredPages.add(page);
+          const context = await getStoryContext(page, story);
+          const viewport = z
+            .object({
+              viewport: z
+                .object({
+                  defaultViewport: z.string().optional(),
+                  options: z
+                    .record(z.string(), z.object({ styles: z.object({ width: z.string(), height: z.string() }) }))
+                    .optional(),
+                })
+                .optional(),
+            })
+            .parse(context.parameters).viewport;
+          const size = viewport?.defaultViewport ? viewport.options?.[viewport.defaultViewport]?.styles : undefined;
+          await page.setViewportSize(
+            size
+              ? { width: Number.parseInt(size.width), height: Number.parseInt(size.height) }
+              : { width: 1280, height: suite === "visual" ? 900 : 720 },
+          );
+          console.log(`Story: ${story.title}: ${story.name}`);
+        },
+        async postVisit(page, story) {
+          if (coverage) playsCoverage.merge(await page.evaluate(() => window.__coverage__ ?? {}));
+          if (!(await page.evaluate(() => Boolean(window.axe)))) {
+            await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+          }
+          const violations = await page.evaluate(
+            async () =>
+              (
+                await window.axe.run(document.body, {
+                  runOnly: { type: "rule", values: ["color-contrast"] },
+                })
+              ).violations,
+          );
+          expect(violations, `${story.title}: ${story.name}: color contrast`).toEqual([]);
+          if (suite === "visual") {
+            await page.evaluate(() => document.fonts.ready);
+            const source = files.get(story.id);
+            if (!source) throw new Error(`Missing story source for ${story.id}`);
+            for (const width of [1280, 390]) {
+              await page.setViewportSize({ width, height: 900 });
+              const filename =
+                `visual-${theme}-${density}-chromium-${story.name}-${width}-chromium-${process.platform}.png`.replace(
+                  /\s/g,
+                  "-",
+                );
+              const baseline = join(dirname(source), "__screenshots__", basename(source), filename);
+              if (!plan.update)
+                expect(await Bun.file(baseline).exists(), `existing visual baseline: ${baseline}`).toBe(true);
+              await expect(page).toHaveScreenshot(baseline.split("/"), {
+                animations: "disabled",
+                caret: "hide",
+                maxDiffPixels: 0,
+                threshold: 0.1,
+              });
+            }
+          }
+          console.log(`Passed: ${story.title}: ${story.name}`);
+        },
+        launchOptions: { ignoreDefaultArgs: suite === "visual" ? ["--hide-scrollbars"] : [] },
+      });
+      expect(results.length).toBeGreaterThan(0);
+      for (const result of results)
+        expect.soft(result.error, `${result.story.title}: ${result.story.name}`).toBeUndefined();
+    }
+    if (coverage) {
+      await Bun.write(".tmp/coverage/plays-instrumented.json", JSON.stringify(playsCoverage.toJSON()));
+      await reportBrowserCoverage(playsCoverage.toJSON());
+    }
+  });
+}

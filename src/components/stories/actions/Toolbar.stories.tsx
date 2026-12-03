@@ -71,7 +71,7 @@ export const VerticalTools: Story = {
     await expect(new Set(boxes.map((box) => box.width))).toEqual(new Set([toolbar.width]));
     // Each label starts at its button's leading padding, not centred in the row.
     const label = canvas.getByRole("button", { name: "Show archived" });
-    await expect(getComputedStyle(label).justifyContent).toBe("flex-start");
+    await expect(getComputedStyle(label).justifyContent).toBe("flow-start");
   },
 };
 const toolbarClasses = fn((_state: unknown) => "font-medium");

@@ -1,23 +1,17 @@
-import { configDefaults, defineConfig } from "vitest/config";
-import storybookConfig from "./vitest.config.js";
+import { defineConfig } from "vitest/config";
+import nativeConfig from "./vitest.native.config.ts";
 
 export default defineConfig({
-  ...storybookConfig,
+  ...nativeConfig,
   test: {
-    ...storybookConfig.test,
-    coverage: { ...storybookConfig.test?.coverage, provider: "istanbul", reportOnFailure: true },
-    projects: [
-      ...(storybookConfig.test?.projects ?? []),
-      {
-        extends: ".storybook/vitest.native.config.ts",
-        root: ".",
-        test: {
-          name: "native-browser-coverage",
-          // DragDrop already runs in drag-drop-native.
-          exclude: [...configDefaults.exclude, "src/components/__tests__/DragDrop.test.tsx"],
-          sequence: { groupOrder: 2 },
-        },
-      },
-    ],
+    ...nativeConfig.test,
+    coverage: {
+      provider: "istanbul",
+      include: ["src/**/*.{ts,tsx}"],
+      exclude: ["src/**/stories/**", "src/**/__tests__/**", "src/**/types.ts", "scripts/**"],
+      reportsDirectory: ".tmp/coverage/native",
+      reporter: ["json"],
+      reportOnFailure: true,
+    },
   },
 });

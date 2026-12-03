@@ -12,12 +12,28 @@ import { nativeTouch } from "./nativeTouch.ts";
 import { beginResourceRequests, endResourceRequests } from "./nativeResourceRequests.js";
 import { treeDropGeometry } from "./treeDropGeometry.ts";
 import { prototypeSourceAliases } from "./prototypeSourceAliases.ts";
+import { browserDependencies } from "./browserDependencies.ts";
 
 export default defineConfig({
   cacheDir: ".cache/storybook/native-tests",
   resolve: { alias: prototypeSourceAliases },
   optimizeDeps: {
     include: [
+      ...browserDependencies,
+      "@assistant-ui/generative-ui/react",
+      "@daypicker/persian",
+      "@json-render/react",
+      "cssesc",
+      "es-toolkit/compat/sortBy",
+      "react-shiki/core",
+      "react-syntax-highlighter/dist/esm/languages/prism/python",
+      "react-syntax-highlighter/dist/esm/languages/prism/tsx",
+      "shiki/core",
+      "shiki/engine/javascript",
+      "shiki/engine/oniguruma",
+      "shiki/langs",
+      "shiki/themes",
+      "shiki/wasm",
       "cmdk",
       "react-image-crop",
       "@base-ui/react/switch",

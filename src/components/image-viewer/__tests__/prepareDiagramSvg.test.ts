@@ -10,6 +10,19 @@ const sampleSvg = [
 ].join("");
 
 describe("getDiagramSvgSize", () => {
+  test.each([
+    'viewBox="0 0 20"',
+    'viewBox="0 0 NaN 20"',
+    'viewBox="0 0 20 Infinity"',
+    'viewBox="0 0 0 20"',
+    'viewBox="0 0 20 -1"',
+    'width="invalid" height="20"',
+    'width="0" height="20"',
+    'width="20"',
+  ])("rejects unusable natural dimensions: %s", (attributes) => {
+    expect(getDiagramSvgSize(`<svg xmlns="http://www.w3.org/2000/svg" ${attributes}/>`)).toBeUndefined();
+  });
+
   test("reads natural dimensions from viewBox and falls back to explicit attributes", () => {
     expect(getDiagramSvgSize(sampleSvg)).toEqual({ width: 640, height: 360 });
     expect(getDiagramSvgSize('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="220"></svg>')).toEqual({
@@ -24,6 +37,23 @@ describe("getDiagramSvgSize", () => {
 });
 
 describe("prepareDiagramSvg", () => {
+  test("keeps external references and responsive sizing when dimensions are absent", () => {
+    const svg = prepareDiagramSvg(
+      '<svg xmlns="http://www.w3.org/2000/svg" id="diagram"><style/><g aria-labelledby="external"><use href="#missing"/><use href="other.svg#shape"/></g></svg>',
+      document,
+      { idPrefix: "copy", label: "External diagram" },
+    );
+    expect(svg.getAttribute("id")).toBe("copy-diagram");
+    expect(svg.querySelector("g")?.getAttribute("aria-labelledby")).toBe("external");
+    expect(Array.from(svg.querySelectorAll("use"), (element) => element.getAttribute("href"))).toEqual([
+      "#missing",
+      "other.svg#shape",
+    ]);
+    expect(svg.hasAttribute("viewBox")).toBe(false);
+    expect(svg.style.maxWidth).toBe("100%");
+    expect(svg.style.height).toBe("auto");
+  });
+
   test("strips @import rules, prefixes internal IDs and references, and sets accessible naming", () => {
     const svg = prepareDiagramSvg(sampleSvg, document, {
       idPrefix: "copy-a",

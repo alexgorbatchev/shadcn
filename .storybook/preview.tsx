@@ -1,9 +1,16 @@
 import type { Preview } from "@storybook/react-vite";
 import { PreviewFrame } from "./PreviewFrame";
 import { ThemedDocsContainer } from "./components/ThemedDocsContainer";
+import { expect } from "storybook/test";
+import { findBorderlessTextButtons } from "./controlBoundary";
+import { findMismatchedSiblingHeights } from "./controlHeights";
 import "./preview.css";
 
 const preview: Preview = {
+  afterEach: () => {
+    expect(findBorderlessTextButtons(document.body), "text buttons without a visible affordance").toEqual([]);
+    expect(findMismatchedSiblingHeights(document.body), "sibling controls of different heights").toEqual([]);
+  },
   tags: ["autodocs", "!test"],
   initialGlobals: { theme: "dark", density: "comfortable", preset: "devhost" },
   globalTypes: {

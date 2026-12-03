@@ -43,15 +43,15 @@ unused:
     bun run ts-unused check tsconfig.json
 
 # Run the ordinary browser, native, prototype, package, and preview suites
-# PrototypeWorkbench runs in test-prototype; DragDrop runs in test-stories
-test: llm-docs test-prototype test-stories (test-native "--exclude" ".storybook/__tests__/PrototypeWorkbench.test.tsx" "--exclude" "src/components/__tests__/DragDrop.test.tsx") test-package build-storybook test-preview
+# PrototypeWorkbench runs in test-prototype; native drag/drop stays in test-native.
+test: llm-docs test-prototype test-stories (test-native "--exclude" ".storybook/__tests__/PrototypeWorkbench.test.tsx") test-package build-storybook test-preview
 
 test-prototype:
     just prototype test
     bun scripts/runValidation.ts bun run vitest run --config .storybook/vitest.prototype.config.ts --coverage
 
 test-stories *args: llm-docs
-    bun scripts/runValidation.ts bun run vitest run --config .storybook/vitest.config.ts "$@"
+    bun scripts/runValidation.ts bun scripts/runStorybookTests.ts stories "$@"
 
 test-native *args:
     bun scripts/runValidation.ts bun run vitest run --config .storybook/vitest.native.config.ts "$@"
@@ -66,16 +66,17 @@ test-preview:
     bun scripts/runValidation.ts bun test scripts/storybookPreview.test.ts
 
 test-coverage *args: llm-docs
-    bun scripts/runValidation.ts bun run vitest run --config .storybook/vitest.coverage.config.ts --coverage "$@"
+    bun scripts/runValidation.ts bun run vitest run --config .storybook/vitest.coverage.config.ts --coverage
+    bun scripts/runValidation.ts bun scripts/runStorybookTests.ts coverage "$@"
 
 test-contrast *args: llm-docs
-    bun scripts/runValidation.ts bun run vitest run --config .storybook/vitest.contrast.config.ts "$@"
+    bun scripts/runValidation.ts bun scripts/runStorybookTests.ts contrast "$@"
 
 test-reduced-motion *args: llm-docs
-    bun scripts/runValidation.ts bun run vitest run --config .storybook/vitest.reduced-motion.config.ts "$@"
+    bun scripts/runValidation.ts bun scripts/runStorybookTests.ts reduced-motion "$@"
 
 test-visual *args: llm-docs
-    bun scripts/runValidation.ts bun run vitest run --config .storybook/vitest.visual.config.ts Button.stories.tsx Badge.stories.tsx Card.stories.tsx Input.stories.tsx ScrollArea.stories.tsx "$@"
+    bun scripts/runValidation.ts bun scripts/runStorybookTests.ts visual Button.stories.tsx Badge.stories.tsx Card.stories.tsx Input.stories.tsx ScrollArea.stories.tsx "$@"
 
 test-visual-update:
     just test-visual --update

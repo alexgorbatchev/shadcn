@@ -127,8 +127,11 @@ export const StepAndChoose: Story = {
     await expect(chosen).toHaveAccessibleDescription("Bold is your answer");
 
     // At Fit, Left and Right on the stage step options.
+    await userEvent.click(dialog.getByRole("button", { name: "Fit" }));
     const stage = dialog.getByRole("region", { name: /^Bold, \d+%$/ });
     stage.focus();
+    await waitFor(() => expect(stage).toHaveFocus());
+    await waitFor(() => expect(stage.closest("[data-slot=image-viewer]")).toHaveAttribute("data-zoom", "fit"));
     await userEvent.keyboard("{ArrowRight}");
     await findShown(dialog, "Playful");
     await expect(dialog.getByText("3 of 3")).toBeVisible();
@@ -141,8 +144,14 @@ export const StepAndChoose: Story = {
     await findShown(dialog, "Bold");
 
     // Zoomed in, arrows pan instead, and stepping keeps the zoom.
+    await waitFor(() => expect(dialog.getByRole("img", { name: "Bold" })).toHaveProperty("complete", true));
+    await waitFor(() =>
+      expect(dialog.getByRole("button", { name: "Zoom in" })).not.toHaveAttribute("aria-disabled", "true"),
+    );
+    await waitFor(() => expect(dialog.getByLabelText("Zoom level")).not.toHaveTextContent("–"));
     await userEvent.click(dialog.getByRole("button", { name: "Zoom in" }));
-    const zoomed = await dialog.findByRole("region", { name: /^Bold, (?!100%)\d+%$/ });
+    const zoomed = dialog.getByRole("region", { name: /^Bold, \d+%$/ });
+    await waitFor(() => expect(zoomed.closest("[data-slot=image-viewer]")).not.toHaveAttribute("data-zoom", "fit"));
     const percent = zoomed.getAttribute("aria-label")?.split(", ")[1];
     zoomed.focus();
     await userEvent.keyboard("{ArrowLeft}");

@@ -53,7 +53,7 @@ export const OneRowWithoutWrapping: Story = {
   play: async ({ canvasElement }) => {
     const row = canvasElement.querySelector<HTMLElement>('[data-slot="action-bar-row"]')!;
     await expect(getComputedStyle(row).flexWrap).toBe("nowrap");
-    await expect(getComputedStyle(row).alignItems).toBe("flex-end");
+    await expect(getComputedStyle(row).alignItems).toBe("flow-end");
     await expect(getComputedStyle(row).justifyContent).toBe("space-between");
   },
 };
