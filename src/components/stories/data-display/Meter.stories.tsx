@@ -71,3 +71,30 @@ export const NativeStateCallbacks: Story = {
     await expect(c.getByText("30%")).toBeVisible();
   },
 };
+
+export const Destructive: Story = {
+  args: { value: 100, tone: "destructive" },
+  render: (args) => (
+    <Meter {...args}>
+      <MeterLabel>Destination has insufficient space</MeterLabel>
+      <MeterValue />
+      <MeterTrack>
+        <MeterIndicator />
+      </MeterTrack>
+    </Meter>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const meter = canvas.getByRole("meter", { name: "Destination has insufficient space" });
+    const indicator = meter.querySelector("[data-slot='meter-indicator']");
+    const swatch = document.createElement("span");
+    swatch.style.backgroundColor = "var(--color-destructive)";
+    meter.appendChild(swatch);
+    try {
+      await expect(meter).toHaveAttribute("data-tone", "destructive");
+      await expect(indicator).toHaveStyle({ backgroundColor: getComputedStyle(swatch).backgroundColor });
+    } finally {
+      swatch.remove();
+    }
+  },
+};

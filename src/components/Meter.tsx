@@ -3,14 +3,19 @@ import type { IDensityProps } from "../density/types.js";
 import { Meter as MeterPrimitive } from "@base-ui/react/meter";
 import { cn } from "../utils/cn.js";
 
-function Meter({ density, className, ...props }: MeterPrimitive.Root.Props & IDensityProps): ReactElement {
+interface IMeterProps extends MeterPrimitive.Root.Props, IDensityProps {
+  tone?: "default" | "destructive";
+}
+
+function Meter({ density, className, tone = "default", ...props }: IMeterProps): ReactElement {
   return (
     <MeterPrimitive.Root
       data-density={density}
       data-slot="meter"
+      data-tone={tone === "default" ? undefined : tone}
       className={(state) =>
         cn(
-          "flex min-w-0 flex-wrap items-center gap-field-gap",
+          "group/meter flex min-w-0 flex-wrap items-center gap-field-gap",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -73,7 +78,7 @@ function MeterIndicator({
       data-slot="meter-indicator"
       className={(state) =>
         cn(
-          "h-full bg-primary transition-[width] motion-reduce:transition-none",
+          "h-full bg-primary transition-[width] motion-reduce:transition-none group-data-[tone=destructive]/meter:bg-destructive",
           typeof className === "function" ? className(state) : className,
         )
       }
