@@ -1,6 +1,7 @@
+import type { BaseUIEvent } from "@base-ui/react/types";
 import { Subscribe, type RowData } from "@tanstack/react-table";
 import { ListFilterIcon } from "lucide-react";
-import { useId, type ReactElement } from "react";
+import { useId, type KeyboardEvent, type ReactElement } from "react";
 import type { ILabelValue } from "../../options/types.js";
 import { useComboboxAnchor } from "../../hooks/useComboboxAnchor.js";
 import { Badge } from "../Badge.js";
@@ -107,6 +108,12 @@ function DataGridOptionsFilterControl<T extends RowData>({
   );
   const update = (next: readonly ILabelValue[]): void =>
     column.setFilterValue(next.length ? next.map((option) => option.value) : undefined);
+  const handleEscape = (event: BaseUIEvent<KeyboardEvent<HTMLInputElement>>): void => {
+    // Let Escape reach the enclosing filter panel when the options are already closed.
+    if (event.key === "Escape" && event.currentTarget.getAttribute("aria-expanded") === "false") {
+      event.preventBaseUIHandler();
+    }
+  };
   const content = (
     <>
       <ComboboxEmpty>No matches.</ComboboxEmpty>
@@ -133,7 +140,13 @@ function DataGridOptionsFilterControl<T extends RowData>({
           itemToStringLabel={(option: ILabelValue) => option.label}
           isItemEqualToValue={(option: ILabelValue, value: ILabelValue) => option.value === value.value}
         >
-          <ComboboxInput aria-labelledby={labelId} placeholder="Any" showClear clearLabel={`Clear ${label}`} />
+          <ComboboxInput
+            aria-labelledby={labelId}
+            placeholder="Any"
+            showClear
+            clearLabel={`Clear ${label}`}
+            onKeyDown={handleEscape}
+          />
           <ComboboxContent>{content}</ComboboxContent>
         </Combobox>
       ) : (
@@ -154,7 +167,11 @@ function DataGridOptionsFilterControl<T extends RowData>({
                       {option.label}
                     </ComboboxChip>
                   ))}
-                  <ComboboxChipsInput aria-labelledby={labelId} placeholder={chosen.length ? undefined : "Any"} />
+                  <ComboboxChipsInput
+                    aria-labelledby={labelId}
+                    placeholder={chosen.length ? undefined : "Any"}
+                    onKeyDown={handleEscape}
+                  />
                 </>
               )}
             </ComboboxValue>

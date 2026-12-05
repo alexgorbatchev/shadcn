@@ -100,6 +100,7 @@ export function FilteredDataGridExample({
           <div className="flex gap-2">
             <Input
               aria-label="Search recordings"
+              placeholder="Search recordings"
               value={typeof table.state.globalFilter === "string" ? table.state.globalFilter : ""}
               onChange={(event) => table.setGlobalFilter(event.target.value)}
             />
