@@ -22,11 +22,11 @@ export function useDataGridColumnFit<T extends RowData>(
       if (width <= 0) return;
       onWidthChange?.(width);
       const hiddenColumnIds = getDataGridColumnFit(table, width);
-      setFit((previous) =>
-        previous?.width === width && previous.hiddenColumnIds.join("\0") === hiddenColumnIds.join("\0")
-          ? previous
-          : { width, hiddenColumnIds },
-      );
+      setFit((previous) => {
+        const unchanged = previous && previous.hiddenColumnIds.join("\0") === hiddenColumnIds.join("\0");
+        if (unchanged && previous.width === width) return previous;
+        return { width, hiddenColumnIds: unchanged ? previous.hiddenColumnIds : hiddenColumnIds };
+      });
     };
     update();
     const observer = new ResizeObserver(update);

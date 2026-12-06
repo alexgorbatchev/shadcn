@@ -30,6 +30,7 @@ import {
   type Row,
   type RowData,
   type Table as CoreTable,
+  type SortDirection,
   type TableState,
 } from "@tanstack/react-table";
 import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon } from "lucide-react";
@@ -159,13 +160,23 @@ function getDataGridColumnLabel<T extends RowData>(column: DataGridColumn<T>): s
   return column.columnDef.meta?.label ?? (typeof header === "string" ? header : column.id);
 }
 
-function getAriaSort<T extends RowData>(column: DataGridColumn<T>): AriaAttributes["aria-sort"] {
-  const sortable = [column.id, ...(column.columnDef.meta?.sortColumnIds ?? [])]
+function sortDirection(direction: SortDirection | false | undefined) {
+  return direction === "asc" ? "ascending" : direction === "desc" ? "descending" : "none";
+}
+
+function getSortAccessibility<T extends RowData>(column: DataGridColumn<T>): AriaAttributes {
+  const extraSortIds = column.columnDef.meta?.sortColumnIds ?? [];
+  const sortable = [column.id, ...extraSortIds]
     .map((id) => column.table.getColumn(id))
     .filter((candidate) => candidate?.getCanSort());
-  if (sortable.length === 0) return undefined;
-  const sorted = sortable.map((candidate) => candidate?.getIsSorted()).find(Boolean);
-  return sorted === "asc" ? "ascending" : sorted === "desc" ? "descending" : "none";
+  if (sortable.length === 0) return {};
+  const primary = sortable.find((candidate) => candidate?.getSortIndex() === 0);
+  const direction = sortDirection(primary?.getIsSorted());
+  return {
+    "aria-sort": direction,
+    "aria-description":
+      extraSortIds.length > 0 && primary ? `Sorted by ${getDataGridColumnLabel(primary)}, ${direction}` : undefined,
+  };
 }
 
 interface IDataGridHeaderCellProps<T extends RowData> {
@@ -188,7 +199,7 @@ function DataGridHeaderCell<T extends RowData>({
     <TableHead
       scope="col"
       colSpan={colSpan}
-      aria-sort={getAriaSort(header.column)}
+      {...getSortAccessibility(header.column)}
       // The resize handle's own label would otherwise become part of the column's name.
       aria-labelledby={hasResizer ? contentId : undefined}
       textAlign={meta?.textAlign}
@@ -354,11 +365,19 @@ function DataGrid<T extends RowData>({
 function DataGridColumnHeader<T extends RowData, V extends CellData>({
   column,
   children,
+  compact = false,
 }: {
   column: Column<DataGridFeatures, T, V>;
   children: ReactNode;
+  /** Reduces the sort indicator and lets the children supply the unsorted mark. */
+  compact?: boolean;
 }): ReactElement {
   const sorted = column.getIsSorted();
+  const sortCount = column.table.atoms.sorting.get().length;
+  const priority = sorted && sortCount > 1 ? column.getSortIndex() + 1 : undefined;
+  const description = sorted
+    ? `Sorted ${sortDirection(sorted)}${priority ? `, priority ${priority} of ${sortCount}` : ""}`
+    : "Not sorted";
   return column.getCanSort() ? (
     // A sortable header keeps the header's colour and weight, so it matches the headers that do not sort; its sort
     // icon identifies it as a control, as an icon does for a borderless icon button, instead of the link colour.
@@ -366,16 +385,30 @@ function DataGridColumnHeader<T extends RowData, V extends CellData>({
       type="button"
       variant="plain"
       size="inline"
-      className="underline-offset-4 hover:underline"
+      className={
+        compact
+          ? "-mx-1 gap-0.5 underline decoration-muted-foreground underline-offset-2 hover:decoration-current [&>svg]:size-3"
+          : "underline-offset-4 hover:underline"
+      }
       onClick={column.getToggleSortingHandler()}
+      aria-description={description}
+      title={column.getCanMultiSort() ? "Shift-click to add or change a sort key" : undefined}
     >
       {children}
+      {priority && (
+        <span
+          aria-hidden="true"
+          className="inline-flex h-3.5 min-w-3.5 items-center justify-center rounded-sm bg-muted px-0.5 text-[10px] leading-none text-foreground"
+        >
+          {priority}
+        </span>
+      )}
       {sorted === "asc" ? (
         <ArrowUpIcon aria-hidden="true" />
       ) : sorted === "desc" ? (
         <ArrowDownIcon aria-hidden="true" />
       ) : (
-        <ChevronsUpDownIcon aria-hidden="true" />
+        !compact && <ChevronsUpDownIcon aria-hidden="true" />
       )}
     </Button>
   ) : (

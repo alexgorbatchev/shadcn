@@ -5,7 +5,7 @@ import {
   type ColumnSizingState,
 } from "@tanstack/react-table";
 import { useCreateAtom } from "@tanstack/react-store";
-import { useMemo, useRef, type ReactElement, type ReactNode } from "react";
+import { useMemo, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { Checkbox } from "../../Checkbox";
 import {
   DataGridColumnHeader,
@@ -85,6 +85,7 @@ interface IVirtualDataGridExampleProps {
   /** Fixed grid width in pixels, for responsive column checks. */
   width?: number;
   fitColumns?: boolean;
+  showFittedColumnsInPicker?: boolean;
   height?: "auto" | "fill";
   grouped?: boolean;
   requiredKind?: boolean;
@@ -100,6 +101,7 @@ export function VirtualDataGridExample({
   files,
   width,
   fitColumns = false,
+  showFittedColumnsInPicker = false,
   height = "auto",
   grouped = false,
   requiredKind = false,
@@ -110,6 +112,7 @@ export function VirtualDataGridExample({
   cursor,
 }: IVirtualDataGridExampleProps): ReactElement {
   const hasCursor = cursor !== undefined;
+  const [hiddenIds, setHiddenIds] = useState<readonly string[]>([]);
   const fitWidth = useRef(0);
   const preferredSizing = useRef<ColumnSizingState>({});
   const columnSizing = useCreateAtom<ColumnSizingState>({});
@@ -173,7 +176,10 @@ export function VirtualDataGridExample({
   return (
     <div className={height === "fill" ? "flex h-full min-h-0 flex-col gap-3" : "grid gap-3"} style={{ width }}>
       <div className="flex shrink-0 justify-end">
-        <DataGridColumnOptions table={table} />
+        <DataGridColumnOptions
+          table={table}
+          hiddenLabels={hiddenIds.map((id) => table.getColumn(id)?.columnDef.meta?.label ?? id)}
+        />
       </div>
       {cursor && (
         <p role="status" aria-label="Cursor">
@@ -183,6 +189,7 @@ export function VirtualDataGridExample({
       <VirtualDataGrid
         table={table}
         fitColumns={fitColumns}
+        onHiddenColumnsChange={showFittedColumnsInPicker ? setHiddenIds : undefined}
         onFitWidthChange={(value) => {
           fitWidth.current = value;
           columnSizing.set(fitDataGridColumnSizing(table, preferredSizing.current, value));

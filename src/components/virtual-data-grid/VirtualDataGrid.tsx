@@ -55,6 +55,8 @@ interface IVirtualDataGridProps<T extends RowData, TSelected> {
   fitColumns?: boolean;
   /** Reports usable width; derive the sizing atom with `fitDataGridColumnSizing`, keeping preferences unchanged. */
   onFitWidthChange?: (width: number) => void;
+  /** Receives the IDs of columns temporarily hidden by fitting, in place of the inline notice. */
+  onHiddenColumnsChange?: (ids: readonly string[]) => void;
   /** Row IDs that stay rendered while scrolled out of view, such as rows with an open editor. */
   retainedRowIds?: readonly string[];
   /**
@@ -74,6 +76,8 @@ interface IRevealRequest {
   rowId: string;
   focus: boolean;
 }
+
+const NO_HIDDEN_COLUMNS: readonly string[] = [];
 
 const MOVES: Readonly<Record<string, DataGridCursorMove>> = {
   ArrowDown: "next",
@@ -169,6 +173,7 @@ export function VirtualDataGrid<T extends RowData, TSelected>({
   overscan,
   fitColumns = false,
   onFitWidthChange,
+  onHiddenColumnsChange,
   retainedRowIds,
   rowCursor,
   renderRow = renderDefaultRow,
@@ -176,10 +181,16 @@ export function VirtualDataGrid<T extends RowData, TSelected>({
   const scope = useRef<HTMLDivElement>(null);
   useDataGridColumnSizes(table, scope);
   const fit = useDataGridColumnFit(table, scope, fitColumns, onFitWidthChange);
-  const hiddenLabels = table
-    .getVisibleLeafColumns()
-    .filter((column) => fit?.hiddenColumnIds.includes(column.id))
-    .map(getDataGridColumnLabel);
+  const hiddenIds = fit?.hiddenColumnIds ?? NO_HIDDEN_COLUMNS;
+  useEffect(() => {
+    onHiddenColumnsChange?.(hiddenIds);
+  }, [hiddenIds, onHiddenColumnsChange]);
+  const hiddenLabels = onHiddenColumnsChange
+    ? NO_HIDDEN_COLUMNS
+    : table
+        .getVisibleLeafColumns()
+        .filter((column) => hiddenIds.includes(column.id))
+        .map(getDataGridColumnLabel);
   const rows = table.getPrePaginatedRowModel().rows;
   const cursorRowId = rowCursor?.cursorRowId;
   // The cursor row stays rendered while scrolled away, so focus and its tab stop never vanish with virtualization.

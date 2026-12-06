@@ -4,9 +4,21 @@ import type { ReactElement } from "react";
 import { Button } from "../Button.js";
 import { Checkbox } from "../Checkbox.js";
 import { Label } from "../Label.js";
-import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from "../Popover.js";
+import {
+  Popover,
+  PopoverContent,
+  PopoverDescription,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverTrigger,
+} from "../Popover.js";
 import { getDataGridColumnLabel, type IDataGridControlProps } from "./DataGrid.js";
 import { moveDataGridColumn } from "./moveDataGridColumn.js";
+
+interface IDataGridColumnOptionsProps<T extends RowData> extends IDataGridControlProps<T> {
+  /** Names of enabled columns temporarily hidden by the fitted grid. */
+  hiddenLabels?: readonly string[];
+}
 
 /**
  * Shows, hides, and reorders the columns that allow hiding. Columns with `enableHiding: false` keep their positions.
@@ -15,16 +27,32 @@ import { moveDataGridColumn } from "./moveDataGridColumn.js";
 export function DataGridColumnOptions<T extends RowData>({
   table,
   label = "Columns",
-}: IDataGridControlProps<T>): ReactElement {
+  hiddenLabels = [],
+}: IDataGridColumnOptionsProps<T>): ReactElement {
+  const hiddenCount = hiddenLabels.length;
   return (
     <Popover>
-      <PopoverTrigger render={<Button variant="outline" />}>
-        <Columns3Icon data-icon="inline-start" aria-hidden="true" />
+      <PopoverTrigger
+        render={<Button variant="outline" />}
+        aria-description={hiddenCount ? `${hiddenCount} hidden to fit` : undefined}
+        title={hiddenCount ? `${hiddenCount} ${hiddenCount === 1 ? "column" : "columns"} hidden to fit` : undefined}
+      >
+        {hiddenCount === 0 && <Columns3Icon data-icon="inline-start" aria-hidden="true" />}
         {label}
+        {hiddenCount > 0 && (
+          <span aria-hidden="true" className="rounded-sm bg-muted px-1 text-xs text-muted-foreground tabular-nums">
+            {hiddenCount} hidden
+          </span>
+        )}
       </PopoverTrigger>
       <PopoverContent align="end">
         <PopoverHeader>
           <PopoverTitle>{label}</PopoverTitle>
+          {hiddenCount > 0 && (
+            <PopoverDescription>
+              Hidden to fit: {hiddenLabels.join(", ")}. Widen the table or move a column earlier in this list.
+            </PopoverDescription>
+          )}
         </PopoverHeader>
         <Subscribe source={table.atoms.columnOrder}>
           {() => (

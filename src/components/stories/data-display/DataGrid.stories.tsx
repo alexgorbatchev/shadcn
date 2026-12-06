@@ -74,14 +74,20 @@ const combinedColumns = helper.columns([
       const email = table.getColumn("email");
       return (
         <>
-          <DataGridColumnHeader column={column}>Name</DataGridColumnHeader>
+          <DataGridColumnHeader compact column={column}>
+            Name
+          </DataGridColumnHeader>
           {" / "}
-          {email && <DataGridColumnHeader column={email}>Email</DataGridColumnHeader>}
+          {email && (
+            <DataGridColumnHeader compact column={email}>
+              Email
+            </DataGridColumnHeader>
+          )}
         </>
       );
     },
     sortFn: "alphanumeric",
-    meta: { sortColumnIds: ["email"] },
+    meta: { label: "Name", sortColumnIds: ["email"] },
   }),
   helper.accessor("email", { header: "Email", sortFn: "alphanumeric" }),
 ]);
@@ -212,13 +218,26 @@ export const CombinedSortHeader: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const c = within(canvasElement);
     const header = c.getByRole("columnheader", { name: "Name / Email" });
+    const name = within(header).getByRole("button", { name: "Name" });
+    const email = within(header).getByRole("button", { name: "Email" });
     await expect(header).toHaveAttribute("aria-sort", "none");
-    // Sorting the hidden Email column through this header is announced on the header.
-    await userEvent.click(within(header).getByRole("button", { name: "Email" }));
+    await expect(name).toHaveAccessibleDescription("Not sorted");
+    await expect(name.querySelector("svg")).toBeNull();
+    await expect(email).toHaveAccessibleDescription("Not sorted");
+    await expect(email.querySelector("svg")).toBeNull();
+    await userEvent.click(email);
     await expect(header).toHaveAttribute("aria-sort", "ascending");
-    await userEvent.click(within(header).getByRole("button", { name: "Email" }));
+    await expect(header).toHaveAccessibleDescription("Sorted by Email, ascending");
+    await userEvent.click(email);
     await expect(header).toHaveAttribute("aria-sort", "descending");
-    await userEvent.click(within(header).getByRole("button", { name: "Name" }));
-    await expect(header).toHaveAttribute("aria-sort", "ascending");
+    await userEvent.keyboard("{Shift>}");
+    await userEvent.click(name);
+    await userEvent.keyboard("{/Shift}");
+    await expect(header).toHaveAccessibleDescription("Sorted by Email, descending");
+    await expect(email).toHaveAccessibleDescription("Sorted descending, priority 1 of 2");
+    await expect(name).toHaveAccessibleDescription("Sorted ascending, priority 2 of 2");
+    await expect(name.querySelector("svg")).toBeVisible();
+    await userEvent.click(name);
+    await expect(header).toHaveAccessibleDescription("Sorted by Name, descending");
   },
 };

@@ -90,8 +90,8 @@ export function VirtualTable<T>({
       tabIndex={isRowGrid ? -1 : 0}
       className={
         height === "fill"
-          ? "h-full min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain"
-          : "min-w-0 overflow-auto overscroll-contain"
+          ? "isolate h-full min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain"
+          : "isolate min-w-0 overflow-auto overscroll-contain"
       }
       style={height === "fill" ? undefined : { maxHeight }}
       onFocusCapture={(event) => {
