@@ -1,6 +1,8 @@
 import type { ReactElement } from "react";
 import { Badge } from "./Badge.js";
 
+const overflowCount = new Intl.NumberFormat();
+
 interface IDragDropPreviewProps {
   labels: readonly string[];
   maxItems?: number;
@@ -17,7 +19,7 @@ export function DragDropPreview({ labels, maxItems = 5 }: IDragDropPreviewProps)
       ))}
       {labels.length > limit && (
         <Badge variant="secondary" density="compact">
-          +{labels.length - limit} more…
+          +{overflowCount.format(labels.length - limit)} more…
         </Badge>
       )}
     </div>

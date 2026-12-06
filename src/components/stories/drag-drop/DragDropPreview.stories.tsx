@@ -19,12 +19,12 @@ export const Single: Story = {
   },
 };
 export const Overflow: Story = {
-  args: { labels: Array.from({ length: 15 }, (_, index) => `Track ${index + 1}`) },
+  args: { labels: Array.from({ length: 5_000 }, (_, index) => `Track ${index + 1}`) },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Track 5")).toBeVisible();
     await expect(canvas.queryByText("Track 6")).not.toBeInTheDocument();
-    await expect(canvas.getByText("+10 more…")).toBeVisible();
+    await expect(canvas.getByText(`+${new Intl.NumberFormat().format(4_995)} more…`)).toBeVisible();
     await expect(canvasElement.querySelectorAll("[data-slot=badge]")).toHaveLength(6);
   },
 };
