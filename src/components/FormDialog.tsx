@@ -62,7 +62,12 @@ export function FormDialog({
   const body = (
     <>
       <ScrollArea density={density} grow={isFullscreen}>
-        <div className={cn("flex flex-col gap-panel", isFullscreen && "min-h-full")}>
+        <div
+          className={cn(
+            "flex flex-col gap-panel group-data-has-overflow-y/scroll-area:pe-3.5",
+            isFullscreen && "min-h-full",
+          )}
+        >
           {children}
           {error && (
             <Alert variant="destructive" density={density}>

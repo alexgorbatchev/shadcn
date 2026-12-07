@@ -105,7 +105,14 @@ export const DoneOnly: Story = {
 };
 export const LongContent: Story = {
   args: {
-    children: Array.from({ length: 60 }, (_, index) => <p key={index}>Project detail {index + 1}</p>),
+    children: (
+      <>
+        {Array.from({ length: 60 }, (_, index) => (
+          <p key={index}>Project detail {index + 1}</p>
+        ))}
+        <Input aria-label="Project reference" defaultValue="Example" />
+      </>
+    ),
     error: "Save failed. Retry after checking the project.",
   },
   play: async ({ canvasElement, userEvent }) => {
@@ -125,6 +132,14 @@ export const LongContent: Story = {
     await expect(save.getBoundingClientRect().top).toBe(footerTop);
     const alert = within(viewport).getByRole("alert");
     await expect(alert).toBeVisible();
+    const input = within(viewport).getByRole("textbox", { name: "Project reference" });
+    await userEvent.click(input);
+    await expect(input).toHaveFocus();
+    const scrollbar = dialog.querySelector('[data-slot="scroll-area-scrollbar"][data-orientation="vertical"]')!;
+    await expect(scrollbar).toBeInTheDocument();
+    const scrollbarLeft = scrollbar.getBoundingClientRect().left;
+    await expect(input.getBoundingClientRect().right + 3).toBeLessThanOrEqual(scrollbarLeft);
+    await expect(alert.getBoundingClientRect().right).toBeLessThanOrEqual(scrollbarLeft);
     await expect(alert.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     await expect(dialog.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
     await expect(dialog.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight);
