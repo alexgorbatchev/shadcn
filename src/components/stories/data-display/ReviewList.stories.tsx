@@ -1,12 +1,15 @@
 import { useState, type ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 import { ReviewList, type IReviewListRow } from "../../ReviewList";
 import { Button } from "../../Button";
 
 const TITLES = ["Undertow Signal", "Signal Path", "Harbour Lights", "Night Groove", "Glass Steps"];
 
-function ReviewListExample(): ReactElement {
+const HELD_REASON = "Wait for the current request to finish";
+
+function ReviewListExample({ canHold = false }: { canHold?: boolean }): ReactElement {
+  const [isHeld, setHeld] = useState(false);
   const [included, setIncluded] = useState<ReadonlySet<string>>(() => new Set(TITLES));
   const rows: IReviewListRow[] = TITLES.map((title) => ({
     id: title,
@@ -21,9 +24,11 @@ function ReviewListExample(): ReactElement {
   }));
   return (
     <div className="flex w-[480px] flex-col gap-2">
+      {canHold && <Button onClick={() => setHeld(!isHeld)}>{isHeld ? "End the request" : "Start the request"}</Button>}
       <p data-testid="included">{TITLES.filter((title) => included.has(title)).join(", ") || "none"}</p>
       <ReviewList
         label="Tracks"
+        {...(isHeld && { disabledReason: HELD_REASON })}
         rows={rows}
         onIncludedChange={(ids, isIncluded) =>
           setIncluded((current) => {
@@ -107,6 +112,45 @@ export const KeyboardGestures: Story = {
     // Space is left to the page, such as a player.
     await userEvent.keyboard(" ");
     await expect(canvas.getByRole("checkbox", { name: "Include Glass Steps" })).toBeChecked();
+  },
+};
+
+export const HeldTicks: Story = {
+  render: () => <ReviewListExample canHold />,
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const first = canvas.getByRole("checkbox", { name: "Include Undertow Signal" });
+    const second = canvas.getByRole("checkbox", { name: "Include Signal Path" });
+    await userEvent.click(first);
+    await expect(first).not.toBeChecked();
+    await expect(first).toHaveFocus();
+
+    // The request starts externally and leaves the focused checkbox in place.
+    canvas.getByRole("button", { name: "Start the request" }).click();
+    await canvas.findByText(HELD_REASON);
+    await expect(first).toHaveFocus();
+    await expect(first).toHaveAttribute("aria-disabled", "true");
+    await expect(first).toHaveAccessibleDescription(HELD_REASON);
+    await expect(second).toHaveAccessibleDescription(HELD_REASON);
+
+    await userEvent.keyboard("x{Shift>} {/Shift}{Control>}a{/Control}");
+    await userEvent.keyboard("{Shift>}{ArrowDown}{/Shift}");
+    await expect(second.closest("[role='gridcell']")).toHaveFocus();
+    await userEvent.click(second);
+    await userEvent.keyboard("{Control>}");
+    await userEvent.click(canvas.getByText("Harbour Lights · Minimal → Tech House"));
+    await userEvent.keyboard("{/Control}{Shift>}");
+    await userEvent.click(canvas.getByText("Night Groove · Minimal → Tech House"));
+    await userEvent.keyboard("{/Shift}");
+    await expect(includedTitles(canvasElement)).toBe(TITLES.slice(1).join(", "));
+
+    await expect(cellOf(canvasElement, "Night Groove")).toHaveFocus();
+    canvas.getByRole("button", { name: "End the request" }).click();
+    await waitFor(() => expect(first).not.toHaveAttribute("aria-disabled"));
+    await expect(first).not.toHaveAccessibleDescription();
+    await expect(cellOf(canvasElement, "Night Groove")).toHaveFocus();
+    await userEvent.keyboard("x");
+    await expect(canvas.getByRole("checkbox", { name: "Include Night Groove" })).not.toBeChecked();
   },
 };
 

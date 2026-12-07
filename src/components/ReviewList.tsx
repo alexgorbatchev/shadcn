@@ -1,6 +1,7 @@
-import { useRef, useState, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactElement, type ReactNode } from "react";
 import { ChevronRightIcon } from "lucide-react";
 import { Checkbox } from "./Checkbox.js";
+import { FieldDescription } from "./Field.js";
 import { cn } from "../utils/cn.js";
 
 export interface IReviewListRow {
@@ -24,6 +25,8 @@ export interface IReviewListRow {
 interface IReviewListProps {
   label: string;
   rows: readonly IReviewListRow[];
+  /** Holds inclusion changes and describes why, while keeping the list navigable. */
+  disabledReason?: string;
   /** Sets the inclusion of these rows; a range or Mod+A changes several at once. */
   onIncludedChange: (ids: readonly string[], isIncluded: boolean) => void;
   /** Shows or hides a row's children: Enter on the row or its disclosure. The consumer drops hidden rows. */
@@ -57,7 +60,15 @@ function isTextEntry(target: EventTarget): boolean {
  * Enter or the disclosure shows or hides a row's children, and a row whose children are partly included shows a mixed
  * checkbox.
  */
-export function ReviewList({ label, rows, onIncludedChange, onExpandedChange }: IReviewListProps): ReactElement {
+export function ReviewList({
+  label,
+  rows,
+  disabledReason,
+  onIncludedChange,
+  onExpandedChange,
+}: IReviewListProps): ReactElement {
+  const reasonId = useId();
+  const isHeld = disabledReason !== undefined;
   const [cursor, setCursor] = useState<ICursor>({ row: 0, cell: 0 });
   const [anchorId, setAnchorId] = useState<string>();
   const cellsRef = useRef(new Map<string, HTMLElement>());
@@ -73,10 +84,12 @@ export function ReviewList({ label, rows, onIncludedChange, onExpandedChange }: 
     (column > 1 && control ? control : element)?.focus();
   };
   const toggle = (row: IReviewListRow): void => {
+    if (isHeld) return;
     setAnchorId(row.id);
     onIncludedChange([row.id], !row.isIncluded);
   };
   const setRange = (row: number, fallbackAnchor = 0): void => {
+    if (isHeld) return;
     const found = rows.findIndex((candidate) => candidate.id === anchorId);
     const anchorIndex = found >= 0 ? found : fallbackAnchor;
     const anchor = rows[anchorIndex];
@@ -94,7 +107,7 @@ export function ReviewList({ label, rows, onIncludedChange, onExpandedChange }: 
     let handled = true;
     if ((event.key === "ArrowDown" || event.key === "ArrowUp") && event.shiftKey && !isMod(event)) {
       const next = event.key === "ArrowDown" ? Math.min(rows.length - 1, rowIndex + 1) : Math.max(0, rowIndex - 1);
-      if (anchorId === undefined) setAnchorId(current.id);
+      if (!isHeld && anchorId === undefined) setAnchorId(current.id);
       focusCell(next, cursor.cell);
       setRange(next, rowIndex);
     } else if (event.key === "ArrowDown") focusCell(Math.min(rows.length - 1, rowIndex + 1), cursor.cell);
@@ -106,22 +119,23 @@ export function ReviewList({ label, rows, onIncludedChange, onExpandedChange }: 
     else if ((TOGGLE_KEYS.has(event.key) && !isMod(event)) || (event.key === " " && event.shiftKey)) toggle(current);
     else if (event.key === "Enter" && current.isExpanded !== undefined && onExpandedChange && !isMod(event))
       onExpandedChange(current.id, !current.isExpanded);
-    else if (event.key.toLowerCase() === "a" && isMod(event))
-      onIncludedChange(
-        rows.map((row) => row.id),
-        true,
-      );
-    else handled = false;
+    else if (event.key.toLowerCase() === "a" && isMod(event)) {
+      if (!isHeld)
+        onIncludedChange(
+          rows.map((row) => row.id),
+          true,
+        );
+    } else handled = false;
     if (handled) event.preventDefault();
   };
   const onRowClick = (event: MouseEvent, row: IReviewListRow, index: number, cell: number): void => {
     if (event.shiftKey) setRange(index);
     else if (isMod(event)) toggle(row);
-    else setAnchorId(row.id);
+    else if (!isHeld) setAnchorId(row.id);
     setCursor({ row: index, cell });
   };
   const isTree = rows.some((row) => row.level !== undefined);
-  return (
+  const grid = (
     <div
       data-slot="review-list"
       role={isTree ? "treegrid" : "grid"}
@@ -160,6 +174,8 @@ export function ReviewList({ label, rows, onIncludedChange, onExpandedChange }: 
             >
               <Checkbox
                 aria-label={row.checkboxLabel}
+                aria-describedby={isHeld ? reasonId : undefined}
+                disabled={isHeld}
                 checked={row.isIncluded}
                 indeterminate={row.isIndeterminate}
                 tabIndex={-1}
@@ -218,5 +234,15 @@ export function ReviewList({ label, rows, onIncludedChange, onExpandedChange }: 
         );
       })}
     </div>
+  );
+  return (
+    <>
+      {grid}
+      {isHeld && (
+        <FieldDescription id={reasonId} className="pt-1">
+          {disabledReason}
+        </FieldDescription>
+      )}
+    </>
   );
 }
