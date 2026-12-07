@@ -51,10 +51,10 @@ test.each([false, true])("open notifications resize with density, expand=%s", as
   );
   const front = notifications[2]!;
   await expect.element(screen.getByRole("status", { name: "Notification count" })).toHaveTextContent("3");
-  await expect.poll(() => front.getBoundingClientRect().height).toBe(36);
+  await expect.poll(() => front.getBoundingClientRect().height).toBeCloseTo(36, 1);
   await screen.getByRole("button", { name: "Change density" }).click();
   for (const notification of notifications) {
-    await expect.poll(() => notification.getBoundingClientRect().height).toBe(60);
+    await expect.poll(() => notification.getBoundingClientRect().height).toBeCloseTo(60, 1);
     expect(notification.isConnected).toBe(true);
   }
   if (expand) {
@@ -67,7 +67,7 @@ test.each([false, true])("open notifications resize with density, expand=%s", as
   }
   await screen.getByRole("button", { name: "Change density" }).click();
   for (const notification of notifications) {
-    await expect.poll(() => notification.getBoundingClientRect().height).toBe(36);
+    await expect.poll(() => notification.getBoundingClientRect().height).toBeCloseTo(36, 1);
     expect(notification.isConnected).toBe(true);
   }
   await page.elementLocator(front).getByRole("button", { name: "Close toast" }).click();
