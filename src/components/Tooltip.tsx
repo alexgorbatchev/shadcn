@@ -74,7 +74,18 @@ function TooltipContent({
             {...props}
           >
             {children}
-            <TooltipPrimitive.Arrow className="size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] border-0 border-frame-edge bg-popover fill-popover data-[side=bottom]:top-1 data-[side=bottom]:border-t data-[side=bottom]:border-l data-[side=inline-end]:top-1/2! data-[side=inline-end]:-start-1 data-[side=inline-end]:-translate-y-1/2 ltr:data-[side=inline-end]:border-b ltr:data-[side=inline-end]:border-l rtl:data-[side=inline-end]:border-t rtl:data-[side=inline-end]:border-r data-[side=inline-start]:top-1/2! data-[side=inline-start]:-end-1 data-[side=inline-start]:-translate-y-1/2 ltr:data-[side=inline-start]:border-t ltr:data-[side=inline-start]:border-r rtl:data-[side=inline-start]:border-b rtl:data-[side=inline-start]:border-l data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=left]:border-t data-[side=left]:border-r data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=right]:border-b data-[side=right]:border-l data-[side=top]:-bottom-2.5 data-[side=top]:border-r data-[side=top]:border-b" />
+            <TooltipPrimitive.Arrow
+              className={cn(
+                "size-1.5 rotate-45 rounded-[1px] border-0 border-frame-edge bg-popover",
+                "data-[side=top]:-bottom-[2.5px] data-[side=top]:border-r data-[side=top]:border-b",
+                "data-[side=bottom]:-top-[2.5px] data-[side=bottom]:border-t data-[side=bottom]:border-l",
+                "data-[side=left]:-right-[2.5px] data-[side=left]:border-t data-[side=left]:border-r",
+                "data-[side=right]:-left-[2.5px] data-[side=right]:border-b data-[side=right]:border-l",
+                "data-[side=inline-end]:-start-[2.5px] data-[side=inline-start]:-end-[2.5px]",
+                "ltr:data-[side=inline-end]:border-b ltr:data-[side=inline-end]:border-l rtl:data-[side=inline-end]:border-t rtl:data-[side=inline-end]:border-r",
+                "ltr:data-[side=inline-start]:border-t ltr:data-[side=inline-start]:border-r rtl:data-[side=inline-start]:border-b rtl:data-[side=inline-start]:border-l",
+              )}
+            />
           </TooltipPrimitive.Popup>
         </TooltipPrimitive.Positioner>
       </PortalProvider>

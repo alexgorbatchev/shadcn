@@ -137,7 +137,7 @@ export function ToolFallbackTrigger({ toolName, status, responseDeliveryStatus, 
       render={
         <AnalyticsButton
           component="ToolFallbackTrigger"
-          className="aui-tool-fallback-trigger group/trigger text-muted-foreground hover:text-foreground flex w-fit max-w-full origin-left items-center gap-2 py-1.5 text-sm transition-colors "
+          className="aui-tool-fallback-trigger group/trigger flex w-fit max-w-full cursor-pointer origin-left items-center gap-2 rounded-sm px-1 py-1.5 text-sm text-muted-foreground transition-colors [&:hover]:bg-accent hover:text-foreground"
         />
       }
     >

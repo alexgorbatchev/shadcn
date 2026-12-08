@@ -3,6 +3,8 @@ import { createRequire } from "node:module";
 import { expect, test } from "@playwright/test";
 import { getStoryContext, runStories } from "@alexgorbatchev/storybook-test-runner-bun";
 import type axe from "axe-core";
+import type { PreviewWeb } from "storybook/preview-api";
+import type { Renderer } from "storybook/internal/types";
 import { z } from "zod";
 import { selectStoryFiles } from "../scripts/planStorybookTests";
 import { reportBrowserCoverage } from "./reportBrowserCoverage";
@@ -12,6 +14,7 @@ declare global {
   interface Window {
     axe: typeof axe;
     __coverage__?: CoverageMapData;
+    __STORYBOOK_PREVIEW__?: PreviewWeb<Renderer>;
   }
 }
 
@@ -29,7 +32,6 @@ const matrix =
 for (const { theme, density } of matrix) {
   test(`${suite}: ${theme} ${density}`, async ({ baseURL, request }) => {
     if (!baseURL) throw new Error("Storybook URL is missing");
-    const configuredPages = new WeakSet();
     const index = z
       .object({
         entries: z.record(
@@ -78,25 +80,19 @@ for (const { theme, density } of matrix) {
           await browserContext.grantPermissions(["clipboard-read", "clipboard-write"]);
           await page.emulateMedia({ reducedMotion: suite === "stories" || coverage ? "no-preference" : "reduce" });
           await page.goto(new URL("/iframe.html", baseURL).href);
+          await page.waitForFunction(() => Boolean(window.__STORYBOOK_PREVIEW__));
+          await page.evaluate(
+            async (globals) => {
+              const preview = window.__STORYBOOK_PREVIEW__;
+              if (!preview) throw new Error("Storybook preview is missing");
+              await preview.ready();
+              await preview.onUpdateGlobals({ globals });
+            },
+            { theme, density },
+          );
         },
         async preVisit(page, story) {
           if (!files.has(story.id)) throw new Error(`Unexpected story selection: ${story.id}`);
-          if (!configuredPages.has(page))
-            await page.evaluate(
-              ({ theme, density }) =>
-                new Promise<void>((resolve) => {
-                  const channel = window.__STORYBOOK_ADDONS_CHANNEL__;
-                  if (!channel) throw new Error("Storybook channel is missing");
-                  const updated = () => {
-                    channel.off("globalsUpdated", updated);
-                    resolve();
-                  };
-                  channel.on("globalsUpdated", updated);
-                  channel.emit("updateGlobals", { globals: { theme, density } });
-                }),
-              { theme, density },
-            );
-          configuredPages.add(page);
           const context = await getStoryContext(page, story);
           const viewport = z
             .object({

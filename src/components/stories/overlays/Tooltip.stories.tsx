@@ -206,13 +206,19 @@ async function exercisePlacement(
     expect(arrowBorders[side]).toEqual(["1px", "1px"]);
     const centerX = (arrow.left + arrow.right) / 2,
       centerY = (arrow.top + arrow.bottom) / 2;
-    const arrowEdges: Record<PhysicalSide, number> = {
-      top: centerY - rect.bottom,
-      bottom: centerY - rect.top,
-      left: centerX - rect.right,
-      right: centerX - rect.left,
+    const vertical = side === "top" || side === "bottom";
+    const crossAxisOffset = vertical
+      ? centerX - (anchor.left + anchor.right) / 2
+      : centerY - (anchor.top + anchor.bottom) / 2;
+    const arrowGaps: Record<PhysicalSide, number> = {
+      top: anchor.top - arrow.bottom,
+      bottom: arrow.top - anchor.bottom,
+      left: anchor.left - arrow.right,
+      right: arrow.left - anchor.right,
     };
-    expect(Math.abs(arrowEdges[side])).toBeLessThanOrEqual(8);
+    expect(Math.abs(crossAxisOffset)).toBeLessThanOrEqual(1);
+    expect(arrowGaps[side]).toBeGreaterThan(0);
+    expect(arrowGaps[side]).toBeLessThan(gaps[side]);
   });
   trigger.blur();
   await waitFor(() => expect(popup).not.toBeInTheDocument());

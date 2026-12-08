@@ -231,7 +231,13 @@ export const CancelGeneration: Story = {
     }
     await userEvent.click(canvas.getByRole("button", { name: "Send Message" }));
     await waitFor(() => expect(canvas.getByText("Working on the request.")).toBeVisible());
-    await userEvent.click(await canvas.findByRole("button", { name: "Stop Generating" }));
+    const stop = await canvas.findByRole("button", { name: "Stop Generating" });
+    await userEvent.hover(stop);
+    const tooltip = await within(canvasElement.ownerDocument.body).findByText("Stop Generating");
+    await waitFor(() => expect(tooltip).toBeVisible());
+    const { width, height } = stop.getBoundingClientRect();
+    await expect(Math.abs(width - height)).toBeLessThanOrEqual(1);
+    await userEvent.click(stop);
     await waitFor(() => expect(canvas.queryByRole("button", { name: "Stop Generating" })).not.toBeInTheDocument());
     await expect(canvas.getByRole("button", { name: "Send Message" })).toBeDisabled();
     await expect(canvas.getByText("Working on the request.")).toBeVisible();

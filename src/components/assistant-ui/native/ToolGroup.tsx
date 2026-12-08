@@ -80,8 +80,8 @@ export function ToolGroupTrigger({ count, active = false, ...props }: ToolGroupT
         <AnalyticsButton
           component="ToolGroupTrigger"
           className={cn(
-            "aui-tool-group-trigger group/trigger flex origin-left items-center gap-2 text-sm transition-colors ",
-            "group-data-[variant=ghost]/tool-group-root:text-muted-foreground group-data-[variant=ghost]/tool-group-root:hover:text-foreground group-data-[variant=ghost]/tool-group-root:py-1.5",
+            "aui-tool-group-trigger group/trigger flex cursor-pointer origin-left items-center gap-2 rounded-sm text-sm transition-colors [&:hover]:bg-accent",
+            "group-data-[variant=ghost]/tool-group-root:px-1 group-data-[variant=ghost]/tool-group-root:py-1.5 group-data-[variant=ghost]/tool-group-root:text-muted-foreground group-data-[variant=ghost]/tool-group-root:hover:text-foreground",
             "group-data-[variant=outline]/tool-group-root:w-full group-data-[variant=outline]/tool-group-root:px-4",
             "group-data-[variant=muted]/tool-group-root:w-full group-data-[variant=muted]/tool-group-root:px-4",
           )}

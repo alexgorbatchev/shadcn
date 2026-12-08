@@ -16,7 +16,7 @@ export function ReasoningTrigger({ active, duration, className, ...props }: Reas
       {...props}
       className={(state) =>
         cn(
-          "aui-reasoning-trigger group/trigger text-muted-foreground hover:text-foreground flex max-w-[75%] items-center gap-2 py-1.5 text-sm transition-colors motion-reduce:transition-none",
+          "aui-reasoning-trigger group/trigger flex max-w-[75%] cursor-pointer items-center gap-2 rounded-sm px-1 py-1.5 text-sm text-muted-foreground transition-colors [&:hover]:bg-accent hover:text-foreground motion-reduce:transition-none",
           typeof className === "function" ? className(state) : className,
         )
       }

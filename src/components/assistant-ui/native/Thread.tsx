@@ -578,9 +578,14 @@ const ComposerAction: FC = () => {
           }
         >
           <ComposerPrimitive.Cancel asChild>
-            <Button type="button" variant="default" aria-label={isSending ? "Cancel Sending" : "Stop Generating"}>
-              <SquareIcon aria-hidden="true" className="size-3.5 shrink-0" />
-            </Button>
+            <TooltipIconButton
+              type="button"
+              variant="default"
+              side="top"
+              tooltip={isSending ? "Cancel Sending" : "Stop Generating"}
+            >
+              <SquareIcon aria-hidden="true" className="size-3 shrink-0 fill-current" />
+            </TooltipIconButton>
           </ComposerPrimitive.Cancel>
         </AuiIf>
       </div>
