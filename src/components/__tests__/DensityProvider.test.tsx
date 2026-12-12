@@ -5,6 +5,9 @@ import { Button } from "../Button";
 import { DensityProvider } from "../DensityProvider";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../DropdownMenu";
 import { Input } from "../Input";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../InputGroup";
+import { Tabs, TabsList, TabsTrigger } from "../Tabs";
+import { Toggle } from "../Toggle";
 import "../../../.storybook/preview.css";
 
 test("touch density enlarges controls and follows the provider through a portal", async () => {
@@ -32,6 +35,60 @@ test("touch density enlarges controls and follows the provider through a portal"
   const item = page.getByRole("menuitem", { name: "Edit item" });
   await expect.element(item).toBeVisible();
   expect(item.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+});
+
+test("touch density keeps small controls and controls inside frames at the 44px touch minimum", async () => {
+  await page.viewport(390, 844);
+  const screen = await render(
+    <DensityProvider density="touch">
+      <Button size="sm">Small</Button>
+      <Button size="xs">Extra small</Button>
+      <Button size="icon-xs" aria-label="Extra small icon" />
+      <Toggle size="sm">Small toggle</Toggle>
+      <Tabs defaultValue="one">
+        <TabsList>
+          <TabsTrigger value="one">One</TabsTrigger>
+          <TabsTrigger value="two">Two</TabsTrigger>
+        </TabsList>
+      </Tabs>
+      <InputGroup>
+        <InputGroupInput aria-label="Query" />
+        <InputGroupAddon align="inline-end">
+          <InputGroupButton size="icon-xs" aria-label="Search" />
+        </InputGroupAddon>
+      </InputGroup>
+      <DensityProvider density="compact">
+        <Button size="sm">Nested compact</Button>
+      </DensityProvider>
+    </DensityProvider>,
+  );
+  const heightOf = (name: string, role: "button" | "tab" = "button"): number =>
+    screen.getByRole(role, { name, exact: true }).element().getBoundingClientRect().height;
+
+  expect(heightOf("Small")).toBe(44);
+  expect(heightOf("Extra small")).toBe(44);
+  expect(screen.getByRole("button", { name: "Extra small icon" }).element().getBoundingClientRect().width).toBe(44);
+  expect(heightOf("Small toggle")).toBe(44);
+  expect(heightOf("One", "tab")).toBe(44);
+  expect(heightOf("Search")).toBe(44);
+  expect(screen.getByRole("textbox", { name: "Query" }).element().getBoundingClientRect().height).toBe(44);
+  expect(heightOf("Nested compact")).toBe(18);
+});
+
+test("densities other than touch keep their smaller sizes below the standard control", async () => {
+  await page.viewport(1280, 800);
+  const screen = await render(
+    <DensityProvider density="comfortable">
+      <Button size="sm">Small</Button>
+      <Tabs defaultValue="one">
+        <TabsList>
+          <TabsTrigger value="one">One</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    </DensityProvider>,
+  );
+  expect(screen.getByRole("button", { name: "Small", exact: true }).element().getBoundingClientRect().height).toBe(26);
+  expect(screen.getByRole("tab", { name: "One" }).element().getBoundingClientRect().height).toBe(26);
 });
 
 test("mobile opt-in updates density on resize without remounting inputs", async () => {

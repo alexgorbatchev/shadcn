@@ -58,8 +58,12 @@
   --radius-lg: var(--radius);
   --radius-xl: var(--ag-radius-xl);
   --spacing-control: var(--ag-control-h);
-  --spacing-control-xs: calc(var(--ag-control-h) - 4px);
-  --spacing-control-sm: calc(var(--ag-control-h) - 2px);
+  /* Smaller sizes never go below the density's touch target minimum (zero outside touch density). */
+  --spacing-control-xs: max(var(--ag-target-min), calc(var(--ag-control-h) - 4px));
+  --spacing-control-sm: max(var(--ag-target-min), calc(var(--ag-control-h) - 2px));
+  /* A bordered frame that holds full-height controls, such as a tab list or an input group, grows so the controls
+     inside it still meet the touch target minimum. */
+  --spacing-control-frame: max(var(--ag-control-h), calc(var(--ag-target-min) + 2px));
   --spacing-control-lg: calc(var(--ag-control-h) + 4px);
   --spacing-control-x: var(--ag-control-x);
   --spacing-control-gap: var(--ag-control-gap);
@@ -88,6 +92,7 @@
     --ag-heading: 18px;
     --ag-leading: 1.65;
     --ag-cell-leading: calc(1.25 / 0.875);
+    --ag-target-min: 0px;
     --ag-control-h: 28px;
     --ag-control-x: 10px;
     --ag-control-gap: 6px;
@@ -370,6 +375,7 @@
     --ag-heading: 18px;
     --ag-leading: 1.65;
     --ag-cell-leading: calc(1.25 / 0.875);
+    --ag-target-min: 0px;
     --ag-control-h: 28px;
     --ag-control-x: 10px;
     --ag-control-gap: 6px;
@@ -389,6 +395,7 @@
     --ag-heading: 13px;
     --ag-leading: 1.35;
     --ag-cell-leading: calc(16 / 12);
+    --ag-target-min: 0px;
     --ag-control-h: 20px;
     --ag-control-x: 6px;
     --ag-control-gap: 4px;
@@ -408,6 +415,7 @@
     --ag-heading: 20px;
     --ag-leading: 1.45;
     --ag-cell-leading: 1.4;
+    --ag-target-min: 0px;
     --ag-control-h: 34px;
     --ag-control-x: 12px;
     --ag-control-gap: 6px;
@@ -427,6 +435,7 @@
     --ag-heading: 20px;
     --ag-leading: 1.5;
     --ag-cell-leading: 1.5;
+    --ag-target-min: 44px;
     --ag-control-h: 44px;
     --ag-control-x: 12px;
     --ag-control-gap: 8px;

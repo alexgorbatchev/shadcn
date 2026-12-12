@@ -205,7 +205,7 @@ An independent production Vite consumer installed from the archive verifies RTL 
 | `DensityProvider.touchOnMobile` | `boolean`                                            | `false`                         | Selects touch density below 48rem or when the primary pointer is coarse. |
 | Component `density`             | `"compact" \| "comfortable" \| "desktop" \| "touch"` | inherited                       | Local override on styled components that expose the prop.                |
 
-Use `<DensityProvider touchOnMobile>` to select touch density on phones while using comfortable density on wider screens with a fine pointer. Touch uses 16px input text and a 44px minimum height for menu and select rows.
+Use `<DensityProvider touchOnMobile>` to select touch density on phones while using comfortable density on wider screens with a fine pointer. Touch uses 16px input text and 44px controls; smaller sizes (`sm`, `xs` and their icon sizes) and menu and select rows never go below 44px, and bordered frames that hold full-height controls, such as tab lists and input groups, grow to 46px so the controls inside them keep 44px.
 
 Use `<DensityProvider density="desktop" touchOnMobile>` for 17px base text, 15px control labels, and 34px standard controls on wider screens with a fine pointer.
 
