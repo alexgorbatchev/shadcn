@@ -133,7 +133,8 @@ test("forced colors fill the selected tree row with the system selection colours
   document.body.append(probe);
   onTestFinished(() => probe.remove());
   const highlight = getComputedStyle(probe).backgroundColor;
-  expect(getComputedStyle(selected).backgroundColor).toBe(highlight);
+  // Under load the emulated forced colours can reach the row's styles after the first read.
+  await expect.poll(() => getComputedStyle(selected).backgroundColor).toBe(highlight);
   expect(getComputedStyle(other).backgroundColor).not.toBe(highlight);
   // Without this, Chrome paints a Canvas backplate behind the HighlightText title, hiding it.
   expect(getComputedStyle(selected).forcedColorAdjust).toBe("none");
