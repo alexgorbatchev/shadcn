@@ -1,5 +1,6 @@
 import { AnalyticsLink } from "./analytics/AnalyticsLink.js";
-import type { CSSProperties, ReactElement, ReactNode } from "react";
+import { useState, type CSSProperties, type ReactElement, type ReactNode } from "react";
+import { ChevronRightIcon, EllipsisIcon, XIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import {
   SidebarProvider,
@@ -10,17 +11,28 @@ import {
   SidebarInset,
   SidebarTrigger,
   SidebarGroup,
+  SidebarGroupLabel,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarMenuBadge,
 } from "./Sidebar.js";
+import { Badge } from "./Badge.js";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "./Item.js";
 import { ScrollArea } from "./ScrollArea.js";
+import { Button } from "./Button.js";
+import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./Sheet.js";
+import { useSidebar } from "../hooks/useSidebar.js";
 import { cn } from "../utils/cn.js";
 type AppShellNavigationItem = {
   id: string;
   label: string;
   icon?: ReactNode;
   active?: boolean;
+  /** A count shown beside the label, such as items that need attention; nothing is shown for 0. */
+  badge?: number;
+  /** A second line for the destination in the phone's More sheet, such as what it holds. */
+  description?: string;
 } & (
   | { href: string; render?: never }
   | {
@@ -29,13 +41,21 @@ type AppShellNavigationItem = {
       render: ReactElement;
     }
 );
+/** Destinations shown together in the sidebar under a heading. */
+type AppShellNavigationGroup = {
+  id: string;
+  label: string;
+  items: readonly AppShellNavigationItem[];
+};
+/** One list of destinations, or groups of them. */
+type AppShellNavigation = readonly AppShellNavigationItem[] | readonly AppShellNavigationGroup[];
 /**
  * - `scroll`: children scroll in a padded column.
  * - `fill`: children fill the remaining area without padding or scrolling and own their overflow.
  */
 type AppShellContent = "scroll" | "fill";
 type AppShellProps = IDensityProps & {
-  navigation: readonly AppShellNavigationItem[];
+  navigation: AppShellNavigation;
   brand: ReactNode;
   children: ReactNode;
   header?: ReactNode;
@@ -48,10 +68,169 @@ type AppShellProps = IDensityProps & {
   /**
    * Show the top bar with the sidebar toggle and `header` on every screen size (the default). With `false`, wide
    * screens drop the top bar and show the sidebar toggle at the end of the sidebar footer, after `sidebarFooter`;
-   * narrow screens keep the top bar, because its toggle is the only way to open the navigation sheet there.
+   * narrow screens keep the top bar, because its toggle is the only way to open the navigation sheet there, unless
+   * `tabs` replaces the sheet.
    */
   topBar?: boolean;
+  /**
+   * The ids of the destinations that narrow screens show as a tab bar at the bottom, in this order. Every other
+   * destination moves under a last tab, `moreLabel`, which opens a sheet listing them with their descriptions, then
+   * `moreContent`; it carries the sum of their badges. Narrow screens then have no sidebar toggle, and show the top bar
+   * only for a `header`.
+   */
+  tabs?: readonly string[];
+  /** The last tab's name and the title of its sheet. */
+  moreLabel?: string;
+  /** Shown at the end of the More sheet, after its destinations, such as appearance settings. */
+  moreContent?: ReactNode;
 };
+
+function isGroup(entry: AppShellNavigationItem | AppShellNavigationGroup): entry is AppShellNavigationGroup {
+  return "items" in entry;
+}
+
+// Lists the navigation as groups; a plain list is one group without a heading.
+function groupsOf(navigation: AppShellNavigation): AppShellNavigationGroup[] {
+  const groups: AppShellNavigationGroup[] = [];
+  const loose: AppShellNavigationItem[] = [];
+  for (const entry of navigation) {
+    if (isGroup(entry)) groups.push(entry);
+    else loose.push(entry);
+  }
+  return loose.length > 0 ? [{ id: "", label: "", items: loose }, ...groups] : groups;
+}
+
+// The link props a navigation item hands to `AnalyticsLink`.
+function linkPropsOf(item: AppShellNavigationItem): {
+  render?: ReactElement;
+  href?: string;
+  "aria-current"?: "page";
+} {
+  return {
+    render: item.render,
+    // Omit unset keys: a router link computes its own href and active state.
+    ...(item.href === undefined ? {} : { href: item.href }),
+    ...(item.active ? { "aria-current": "page" } : {}),
+  };
+}
+
+function hasBadge(count: number | undefined): count is number {
+  return count !== undefined && count > 0;
+}
+
+const TAB_CLASS_NAME =
+  "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-1 py-1.5 text-xs text-muted-foreground outline-hidden transition-colors ring-inset ring-ring hover:text-foreground focus-visible:ring-1 data-active:font-medium data-active:text-primary [&_svg]:size-5 [&_svg]:shrink-0";
+
+function TabBadge({ count }: { count: number }): ReactElement {
+  return (
+    <Badge data-slot="app-shell-tab-badge" className="absolute top-1 start-[calc(50%+0.5rem)] min-w-5 px-1">
+      {count}
+    </Badge>
+  );
+}
+
+type PhoneTabsProps = {
+  items: readonly AppShellNavigationItem[];
+  tabs: readonly string[];
+  moreLabel: string;
+  moreContent: ReactNode;
+};
+
+// The tab bar of narrow screens: the chosen destinations, then More with every other destination in a sheet.
+function PhoneTabs({ items, tabs, moreLabel, moreContent }: PhoneTabsProps): ReactElement {
+  const [isMoreOpen, setMoreOpen] = useState(false);
+  const { isMobile } = useSidebar();
+  // Wide screens show every destination in the sidebar, so the sheet closes when the screen widens.
+  if (isMoreOpen && !isMobile) {
+    setMoreOpen(false);
+  }
+  const tabItems = tabs.flatMap((id) => items.filter((item) => item.id === id));
+  const moreItems = items.filter((item) => !tabs.includes(item.id));
+  const moreBadge = moreItems.reduce((sum, item) => sum + (hasBadge(item.badge) ? item.badge : 0), 0);
+  const isMoreActive = isMoreOpen || moreItems.some((item) => item.active);
+  return (
+    <nav
+      aria-label="Primary navigation"
+      data-slot="app-shell-tabs"
+      data-scroll="none"
+      className="grid shrink-0 auto-cols-[minmax(0,1fr)] grid-flow-col border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
+    >
+      {tabItems.map((item) => (
+        <AnalyticsLink
+          key={item.id}
+          component="AppShell"
+          {...linkPropsOf(item)}
+          data-active={item.active ? "" : undefined}
+          className={TAB_CLASS_NAME}
+        >
+          {item.icon}
+          <span className="max-w-full truncate">{item.label}</span>
+          {hasBadge(item.badge) && <TabBadge count={item.badge} />}
+        </AnalyticsLink>
+      ))}
+      <Sheet open={isMoreOpen} onOpenChange={setMoreOpen}>
+        <SheetTrigger
+          render={<button type="button" />}
+          data-active={isMoreActive ? "" : undefined}
+          className={TAB_CLASS_NAME}
+        >
+          <EllipsisIcon aria-hidden="true" />
+          <span className="max-w-full truncate">{moreLabel}</span>
+          {moreBadge > 0 && <TabBadge count={moreBadge} />}
+        </SheetTrigger>
+        {/* A phone-only surface: touch density gives its controls 44px targets. */}
+        <SheetContent side="bottom" density="touch" showCloseButton={false} className="max-h-[85dvh] gap-0">
+          <SheetHeader className="flex-row items-center justify-between gap-control-gap py-panel-sm">
+            <SheetTitle>{moreLabel}</SheetTitle>
+            <SheetClose render={<Button variant="ghost" size="icon" />}>
+              <XIcon />
+              <span className="sr-only">Close</span>
+            </SheetClose>
+          </SheetHeader>
+          <ScrollArea className="min-h-0 flex-1">
+            <div className="flex flex-col gap-panel px-panel pb-[max(var(--spacing-panel),env(safe-area-inset-bottom))]">
+              <nav aria-label={moreLabel}>
+                <ul className="flex flex-col">
+                  {moreItems.map((item) => (
+                    <li key={item.id}>
+                      <Item
+                        size="xs"
+                        className="min-h-12"
+                        render={
+                          <AnalyticsLink
+                            component="AppShell"
+                            {...linkPropsOf(item)}
+                            onClick={(event) => {
+                              if (!event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
+                                setMoreOpen(false);
+                              }
+                            }}
+                          />
+                        }
+                      >
+                        {item.icon !== undefined && <ItemMedia variant="icon">{item.icon}</ItemMedia>}
+                        <ItemContent>
+                          <ItemTitle>{item.label}</ItemTitle>
+                          {item.description !== undefined && <ItemDescription>{item.description}</ItemDescription>}
+                        </ItemContent>
+                        <ItemActions>
+                          {hasBadge(item.badge) && <Badge>{item.badge}</Badge>}
+                          <ChevronRightIcon aria-hidden="true" className="size-4 text-muted-foreground" />
+                        </ItemActions>
+                      </Item>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+              {moreContent}
+            </div>
+          </ScrollArea>
+        </SheetContent>
+      </Sheet>
+    </nav>
+  );
+}
+
 function AppShell({
   navigation,
   brand,
@@ -64,8 +243,13 @@ function AppShell({
   label = "Application",
   content = "scroll",
   topBar = true,
+  tabs,
+  moreLabel = "More",
+  moreContent,
   density,
 }: AppShellProps): ReactElement {
+  const groups = groupsOf(navigation);
+  const hasTabs = tabs !== undefined;
   return (
     <SidebarProvider
       density={density}
@@ -78,30 +262,30 @@ function AppShell({
         <SidebarHeader>{brand}</SidebarHeader>
         <SidebarContent>
           <nav aria-label="Primary navigation">
-            <SidebarGroup>
-              <SidebarMenu>
-                {navigation.map((item) => (
-                  <SidebarMenuItem key={item.id}>
-                    <SidebarMenuButton
-                      render={
-                        <AnalyticsLink
-                          component="AppShell"
-                          render={item.render}
-                          // Omit unset keys: a router link computes its own href and active state.
-                          {...(item.href === undefined ? {} : { href: item.href })}
-                          {...(item.active ? { "aria-current": "page" } : {})}
-                        />
-                      }
-                      isActive={item.active}
-                      tooltip={item.label}
-                    >
-                      {item.icon}
-                      <span>{item.label}</span>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroup>
+            {groups.map((group) => (
+              <SidebarGroup key={group.id}>
+                {group.label !== "" && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
+                <SidebarMenu>
+                  {group.items.map((item) => (
+                    <SidebarMenuItem key={item.id}>
+                      <SidebarMenuButton
+                        render={<AnalyticsLink component="AppShell" {...linkPropsOf(item)} />}
+                        isActive={item.active}
+                        tooltip={item.label}
+                      >
+                        {item.icon}
+                        <span>{item.label}</span>
+                      </SidebarMenuButton>
+                      {hasBadge(item.badge) && (
+                        <SidebarMenuBadge>
+                          <Badge>{item.badge}</Badge>
+                        </SidebarMenuBadge>
+                      )}
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroup>
+            ))}
           </nav>
         </SidebarContent>
         {topBar ? (
@@ -125,9 +309,10 @@ function AppShell({
           className={cn(
             "flex shrink-0 items-center gap-control-gap border-b border-border p-panel",
             !topBar && "md:hidden",
+            hasTabs && header === undefined && "max-md:hidden",
           )}
         >
-          <SidebarTrigger size="icon" />
+          <SidebarTrigger size="icon" className={cn(hasTabs && "max-md:hidden")} />
           {header}
         </header>
         {content === "fill" ? (
@@ -144,9 +329,17 @@ function AppShell({
             {footer}
           </footer>
         )}
+        {hasTabs && (
+          <PhoneTabs
+            items={groups.flatMap((group) => group.items)}
+            tabs={tabs}
+            moreLabel={moreLabel}
+            moreContent={moreContent}
+          />
+        )}
       </SidebarInset>
     </SidebarProvider>
   );
 }
 export { AppShell };
-export type { AppShellContent, AppShellNavigationItem, AppShellProps };
+export type { AppShellContent, AppShellNavigation, AppShellNavigationGroup, AppShellNavigationItem, AppShellProps };

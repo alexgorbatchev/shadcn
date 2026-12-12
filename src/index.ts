@@ -468,7 +468,13 @@ export { ToolbarToggleChip } from "./components/ToolbarToggleChip.js";
 export type { IToolbarToggleChipProps, ToggleChipPressed } from "./components/ToolbarToggleChip.js";
 export { Stepper, StepperList, StepperTrigger, StepperIndicator, StepperContent } from "./components/Stepper.js";
 export { AppShell } from "./components/AppShell.js";
-export type { AppShellContent, AppShellProps, AppShellNavigationItem } from "./components/AppShell.js";
+export type {
+  AppShellContent,
+  AppShellNavigation,
+  AppShellNavigationGroup,
+  AppShellNavigationItem,
+  AppShellProps,
+} from "./components/AppShell.js";
 export { Stack } from "./components/Stack.js";
 export type { StackProps } from "./components/Stack.js";
 export { Grid, GridItem } from "./components/Grid.js";

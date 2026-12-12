@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { UserIcon } from "lucide-react";
+import { HomeIcon, SearchIcon, SettingsIcon, ActivityIcon, UserIcon } from "lucide-react";
 import { expect, fn, within, waitFor } from "storybook/test";
 import { AnalyticsProvider } from "../../analytics/index.js";
 import { ClientRouterLink } from "../helpers";
@@ -218,5 +218,156 @@ export const WithoutTopBarOnPhone: Story = {
     await expect(within(dialog).queryByRole("button", { name: "Toggle Sidebar" })).toBeNull();
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(toggle).toHaveFocus());
+  },
+};
+
+const navigateGrouped = fn();
+
+const groupedNavigation = [
+  {
+    id: "library",
+    label: "Library",
+    items: [
+      {
+        id: "home",
+        label: "Home",
+        icon: <HomeIcon />,
+        render: <ClientRouterLink to="/home" onNavigate={navigateGrouped} />,
+        active: true,
+      },
+      {
+        id: "search",
+        label: "Search",
+        icon: <SearchIcon />,
+        render: <ClientRouterLink to="/search" onNavigate={navigateGrouped} />,
+      },
+    ],
+  },
+  {
+    id: "system",
+    label: "System",
+    items: [
+      {
+        id: "status",
+        label: "Status",
+        icon: <ActivityIcon />,
+        render: <ClientRouterLink to="/status" onNavigate={navigateGrouped} />,
+        badge: 2,
+        description: "2 need attention",
+      },
+      {
+        id: "settings",
+        label: "Settings",
+        icon: <SettingsIcon />,
+        render: <ClientRouterLink to="/settings" onNavigate={navigateGrouped} />,
+        badge: 0,
+        description: "Languages and calendars",
+      },
+    ],
+  },
+];
+
+const phoneViewport = {
+  viewport: {
+    defaultViewport: "phone",
+    options: { phone: { name: "Phone", type: "mobile", styles: { width: "390px", height: "844px" } } },
+  },
+};
+
+// Destinations under headings, with a count beside one that needs attention.
+export const GroupedNavigation: Story = {
+  args: { navigation: groupedNavigation, topBar: false, header: undefined, tabs: ["home", "search"] },
+  play: async ({ canvasElement }) => {
+    const sidebar = within(within(canvasElement).getByRole("complementary"));
+    await expect(sidebar.getByText("Library")).toBeVisible();
+    await expect(sidebar.getByText("System")).toBeVisible();
+    await expect(sidebar.getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+    const status = sidebar.getByRole("link", { name: "Status" });
+    const badge = within(status.closest("li")!).getByText("2");
+    await expect(badge).toBeVisible();
+    // A count of 0 shows nothing.
+    await expect(within(sidebar.getByRole("link", { name: "Settings" }).closest("li")!).queryByText("0")).toBeNull();
+    // Wide screens have no tab bar.
+    await expect(within(canvasElement).queryByRole("button", { name: /^More/ })).toBeNull();
+  },
+};
+
+// Narrow screens show the chosen destinations as tabs and the rest under More, with their counts added up.
+export const PhoneTabs: Story = {
+  args: {
+    navigation: groupedNavigation,
+    topBar: false,
+    header: undefined,
+    footer: undefined,
+    tabs: ["home", "search"],
+    moreContent: <Text>Appearance</Text>,
+  },
+  parameters: phoneViewport,
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    const main = canvas.getByRole("main", { name: "Application" });
+    await expect(main.querySelector("header")).not.toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "Toggle Sidebar" })).toBeNull();
+    const tabs = within(within(main).getByRole("navigation", { name: "Primary navigation" }));
+    const home = tabs.getByRole("link", { name: "Home" });
+    await expect(home).toHaveAttribute("aria-current", "page");
+    await expect(home.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    await expect(tabs.queryByRole("link", { name: "Status" })).toBeNull();
+    const more = tabs.getByRole("button", { name: "More 2" });
+    await expect(more).not.toHaveAttribute("data-active");
+    await expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
+    await userEvent.click(more);
+    const sheet = await body.findByRole("dialog", { name: "More" });
+    await waitFor(() => expect(within(sheet).getByRole("link", { name: /^Status/ })).toBeVisible());
+    await expect(more).toHaveAttribute("data-active");
+    await expect(within(sheet).getByText("2 need attention")).toBeVisible();
+    await expect(within(sheet).getByText("Languages and calendars")).toBeVisible();
+    await expect(within(sheet).getByText("Appearance")).toBeVisible();
+    // The sheet is phone-only, so its rows and close button are full touch targets.
+    for (const target of [
+      within(sheet).getByRole("button", { name: "Close" }),
+      ...within(sheet).getAllByRole("link"),
+    ]) {
+      await expect(target.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+      await expect(target.getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
+    }
+    await expect(within(sheet).queryByRole("link", { name: /^Home/ })).toBeNull();
+    await userEvent.click(within(sheet).getByRole("link", { name: /^Settings/ }));
+    await expect(navigateGrouped).toHaveBeenCalledWith("/settings");
+    await waitFor(() => expect(body.queryByRole("dialog", { name: "More" })).toBeNull());
+    await userEvent.click(tabs.getByRole("link", { name: "Search" }));
+    await expect(navigateGrouped).toHaveBeenCalledWith("/search");
+  },
+};
+
+// A destination under More that is open marks the More tab.
+export const PhoneTabsOnHiddenDestination: Story = {
+  args: {
+    navigation: [
+      { id: "home", label: "Home", href: "#home" },
+      { id: "settings", label: "Settings", href: "#settings", active: true },
+    ],
+    topBar: false,
+    header: "Settings",
+    tabs: ["home"],
+  },
+  parameters: phoneViewport,
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const main = canvas.getByRole("main", { name: "Application" });
+    // A header keeps the top bar on narrow screens, without the sidebar toggle.
+    await expect(main.querySelector("header")).toBeVisible();
+    await expect(within(main.querySelector("header")!).getByText("Settings")).toBeVisible();
+    await expect(canvas.queryByRole("button", { name: "Toggle Sidebar" })).toBeNull();
+    const more = canvas.getByRole("button", { name: "More" });
+    await expect(more).toHaveAttribute("data-active");
+    await userEvent.click(more);
+    const sheet = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "More" });
+    await waitFor(() =>
+      expect(within(sheet).getByRole("link", { name: "Settings" })).toHaveAttribute("aria-current", "page"),
+    );
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(more).toHaveFocus());
   },
 };
