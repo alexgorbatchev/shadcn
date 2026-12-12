@@ -344,6 +344,8 @@ export const IconCollapse: Story = {
     const trigger = canvas.getByRole("button", { name: "Toggle Sidebar" });
     const panel = canvas.getByRole("complementary", { name: "Project navigation" });
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
+    // An open sidebar leaves its icon trigger unfilled at rest.
+    await expect(getComputedStyle(trigger).backgroundColor).toBe("rgba(0, 0, 0, 0)");
     const expandedWidth = panel.getBoundingClientRect().width;
     await userEvent.click(trigger);
     await expect(trigger).toHaveAttribute("aria-expanded", "false");

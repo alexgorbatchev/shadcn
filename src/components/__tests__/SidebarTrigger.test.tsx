@@ -1,0 +1,35 @@
+import { expect, test } from "vitest";
+import { render } from "vitest-browser-react";
+import { page } from "vitest/browser";
+import { Sidebar, SidebarContent, SidebarInset, SidebarProvider, SidebarTrigger } from "../Sidebar";
+import { ThemeProvider } from "../ThemeProvider";
+import "../../../.storybook/preview.css";
+
+const transparent = "rgba(0, 0, 0, 0)";
+
+test("an open sidebar's trigger has no fill at rest and fills under the pointer", async () => {
+  await page.viewport(1280, 800);
+  const screen = await render(
+    <ThemeProvider forcedTheme="light">
+      <SidebarProvider>
+        <Sidebar aria-label="Project navigation">
+          <SidebarContent>Navigation</SidebarContent>
+        </Sidebar>
+        <SidebarInset>
+          <SidebarTrigger />
+          <p>Page content</p>
+        </SidebarInset>
+      </SidebarProvider>
+    </ThemeProvider>,
+  );
+  const trigger = screen.getByRole("button", { name: "Toggle Sidebar" });
+
+  await expect.element(trigger).toHaveAttribute("aria-expanded", "true");
+  await expect.poll(() => getComputedStyle(trigger.element()).backgroundColor).toBe(transparent);
+
+  await trigger.hover();
+  await expect.poll(() => getComputedStyle(trigger.element()).backgroundColor).not.toBe(transparent);
+
+  await screen.getByText("Page content").hover();
+  await expect.poll(() => getComputedStyle(trigger.element()).backgroundColor).toBe(transparent);
+});

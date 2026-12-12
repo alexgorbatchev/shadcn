@@ -250,7 +250,14 @@ function SidebarTrigger({
       size="icon-sm"
       density={density}
       aria-expanded={isMobile ? openMobile : open}
-      className={className}
+      // The sidebar itself shows whether it is open, often for the whole session, so the ghost variant's expanded fill
+      // would leave a faint box around the icon at rest. The icon identifies the control; hover and focus still mark it.
+      className={(state) =>
+        cn(
+          "aria-expanded:bg-transparent aria-expanded:hover:bg-muted",
+          typeof className === "function" ? className(state) : className,
+        )
+      }
       onClick={(event) => {
         onClick?.(event);
         if (!event.defaultPrevented) toggleSidebar();
