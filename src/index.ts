@@ -499,6 +499,8 @@ export { Text } from "./components/Text.js";
 export type { TextLines, TextProps, TextSize, TextTone, TextWeight } from "./components/Text.js";
 export type { TextAlign } from "./typography/types.js";
 export { Heading } from "./components/Heading.js";
+export { HighlightedText } from "./components/HighlightedText.js";
+export type { HighlightedTextProps, HighlightTerm } from "./components/HighlightedText.js";
 export { Quote, quoteVariants } from "./components/Quote.js";
 export { ReadMore } from "./components/ReadMore.js";
 export type { ReadMoreProps } from "./components/ReadMore.js";
