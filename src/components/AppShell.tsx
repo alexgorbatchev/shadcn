@@ -297,7 +297,7 @@ function AppShell({
               data-slot="app-shell-sidebar-footer"
               className="flex min-w-0 items-center gap-control-gap group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch"
             >
-              {sidebarFooter && <div className="min-w-0">{sidebarFooter}</div>}
+              {sidebarFooter && <div className="flex min-w-0 items-center">{sidebarFooter}</div>}
               <SidebarTrigger className="ms-auto group-data-[collapsible=icon]:ms-0 max-md:hidden" />
             </div>
           </SidebarFooter>

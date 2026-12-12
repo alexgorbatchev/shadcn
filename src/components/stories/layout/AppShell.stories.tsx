@@ -178,14 +178,14 @@ export const WithoutTopBar: Story = {
     const sidebar = canvas.getByRole("complementary");
     // Wide screens draw no top bar: the content starts at the top of the main area.
     await expect(main.querySelector("header")).not.toBeVisible();
-    // The only sidebar toggle sits in the sidebar footer, after the footer control, on the same row; collapsed to icons,
+    // The only sidebar toggle sits in the sidebar footer, after the footer control, centred on the same row; collapsed to icons,
     // the two stack.
     const toggle = canvas.getByRole("button", { name: "Toggle Sidebar" });
     await expect(sidebar).toContainElement(toggle);
     const account = within(sidebar).getByRole("button", { name: "Account" }).getBoundingClientRect();
     const toggleBox = toggle.getBoundingClientRect();
     await expect(toggleBox.left).toBeGreaterThan(account.right);
-    await expect(Math.abs(toggleBox.top + toggleBox.height / 2 - (account.top + account.height / 2))).toBeLessThan(4);
+    await expect(Math.abs(toggleBox.top + toggleBox.height / 2 - (account.top + account.height / 2))).toBeLessThan(1);
     await userEvent.click(toggle);
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await waitFor(() => expect(sidebar.getBoundingClientRect().width).toBe(48));
