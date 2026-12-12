@@ -15,7 +15,16 @@ beforeAll(async () => {
   await server.listen();
   origin = server.resolvedUrls?.local[0] ?? "";
   browser = await chromium.launch({ headless: true });
-});
+  // A cold cache makes Vite bundle the gallery's dependencies on the first request, which can take most of a test's
+  // budget on a loaded machine. Load the gallery once here so each test measures only its own work.
+  const page = await browser.newPage();
+  try {
+    await page.goto(origin);
+    await page.getByRole("heading", { name: "src/components/Badge.tsx", exact: true }).waitFor({ timeout: 90_000 });
+  } finally {
+    await page.close();
+  }
+}, 120_000);
 
 afterAll(async () => {
   await browser?.close();
