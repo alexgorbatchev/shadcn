@@ -11,6 +11,33 @@ const navigation = [
   { id: "settings", label: "Settings", href: "#settings", description: "Languages", badge: 1 },
 ];
 
+test("five phone tabs keep an eight-letter label whole on a 320px screen in touch density", async () => {
+  await page.viewport(320, 640);
+  const destinations = ["Today", "Calendar", "Search", "People", "Status", "Settings"].map((label, index) => ({
+    id: label.toLowerCase(),
+    label,
+    href: `#${label.toLowerCase()}`,
+    active: index === 0,
+  }));
+  await render(
+    <ThemeProvider forcedTheme="light">
+      <DensityProvider touchOnMobile>
+        <AppShell
+          brand="Acme"
+          navigation={destinations}
+          topBar={false}
+          tabs={["today", "calendar", "search", "people"]}
+        >
+          Content
+        </AppShell>
+      </DensityProvider>
+    </ThemeProvider>,
+  );
+  const label = page.getByRole("link", { name: "Calendar" }).element().querySelector("span");
+  expect(label).not.toBeNull();
+  expect(label?.scrollWidth).toBeLessThanOrEqual(label?.clientWidth ?? 0);
+});
+
 test("the More sheet closes when the viewport widens past the phone breakpoint", async () => {
   await page.viewport(390, 844);
   await render(

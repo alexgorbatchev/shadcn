@@ -92,6 +92,27 @@ test("touch density keeps small controls and controls inside frames at the 44px 
   expect(widthOf("a")).toBeLessThan(44);
 });
 
+test("touch tabs of unequal labels keep every label whole", async () => {
+  await page.viewport(390, 844);
+  const screen = await render(
+    <DensityProvider density="touch">
+      <Tabs defaultValue="versions">
+        <TabsList>
+          <TabsTrigger value="versions">Versions</TabsTrigger>
+          <TabsTrigger value="edit">Edit</TabsTrigger>
+          <TabsTrigger value="run">Run</TabsTrigger>
+          <TabsTrigger value="usage">Usage and quota</TabsTrigger>
+        </TabsList>
+      </Tabs>
+    </DensityProvider>,
+  );
+  for (const name of ["Versions", "Edit", "Run", "Usage and quota"]) {
+    const tab = screen.getByRole("tab", { name }).element();
+    expect(tab.scrollWidth).toBeLessThanOrEqual(tab.clientWidth);
+    expect(tab.getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
+  }
+});
+
 test("densities other than touch keep their smaller sizes below the standard control", async () => {
   await page.viewport(1280, 800);
   const screen = await render(
@@ -100,10 +121,13 @@ test("densities other than touch keep their smaller sizes below the standard con
       <Tabs defaultValue="one">
         <TabsList>
           <TabsTrigger value="one">One</TabsTrigger>
+          <TabsTrigger value="usage">Usage and quota</TabsTrigger>
         </TabsList>
       </Tabs>
     </DensityProvider>,
   );
+  const usage = screen.getByRole("tab", { name: "Usage and quota" }).element();
+  expect(usage.scrollWidth).toBeLessThanOrEqual(usage.clientWidth);
   expect(screen.getByRole("button", { name: "Small", exact: true }).element().getBoundingClientRect().height).toBe(26);
   expect(screen.getByRole("tab", { name: "One" }).element().getBoundingClientRect().height).toBe(26);
 });
