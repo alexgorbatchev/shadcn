@@ -11,7 +11,7 @@ import { ButtonSizeContext } from "./ButtonSizeContext.js";
 // A keyboard hint child (Kbd or KbdGroup) sits at the trailing edge, so the label and icon keep the leading edge and the
 // hint never reads as part of the label.
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center [&>[data-slot=kbd-group]]:ms-auto [&>[data-slot=kbd-group]]:shrink-0 [&>[data-slot=kbd]]:ms-auto [&>[data-slot=kbd]]:shrink-0 rounded-sm border border-transparent text-sm font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:bg-transparent data-disabled:text-muted-foreground data-disabled:font-normal aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex min-w-(--ag-target-min) shrink-0 items-center [&>[data-slot=kbd-group]]:ms-auto [&>[data-slot=kbd-group]]:shrink-0 [&>[data-slot=kbd]]:ms-auto [&>[data-slot=kbd]]:shrink-0 rounded-sm border border-transparent text-sm font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:bg-transparent data-disabled:text-muted-foreground data-disabled:font-normal aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       truncate: { true: "max-w-full min-w-0" },
@@ -40,7 +40,8 @@ const buttonVariants = cva(
       },
       size: {
         content: "min-h-control h-auto gap-control-gap px-control-x py-2 whitespace-normal",
-        inline: "h-auto gap-1 border-0 p-0 leading-[inherit]",
+        // Inline buttons sit in running text, which sets their size; the touch floor applies to standalone controls.
+        inline: "h-auto min-w-0 gap-1 border-0 p-0 leading-[inherit]",
         default:
           "h-control gap-control-gap px-control-x has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2",
         xs: "h-control-xs gap-1 rounded-sm px-2 text-xs in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3",

@@ -49,14 +49,24 @@ test("touch density keeps small controls and controls inside frames at the 44px 
         <TabsList>
           <TabsTrigger value="one">One</TabsTrigger>
           <TabsTrigger value="two">Two</TabsTrigger>
+          <TabsTrigger value="three">I</TabsTrigger>
         </TabsList>
       </Tabs>
       <InputGroup>
         <InputGroupInput aria-label="Query" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton size="icon-xs" aria-label="Search" />
+          <InputGroupButton aria-label="Go">
+            <span aria-hidden="true">›</span>
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
+      <p>
+        Read the{" "}
+        <Button variant="link" size="inline">
+          a
+        </Button>
+      </p>
       <DensityProvider density="compact">
         <Button size="sm">Nested compact</Button>
       </DensityProvider>
@@ -73,6 +83,13 @@ test("touch density keeps small controls and controls inside frames at the 44px 
   expect(heightOf("Search")).toBe(44);
   expect(screen.getByRole("textbox", { name: "Query" }).element().getBoundingClientRect().height).toBe(44);
   expect(heightOf("Nested compact")).toBe(18);
+
+  const widthOf = (name: string, role: "button" | "tab" = "button"): number =>
+    screen.getByRole(role, { name, exact: true }).element().getBoundingClientRect().width;
+  expect(widthOf("I", "tab")).toBeGreaterThanOrEqual(44);
+  expect(heightOf("Go")).toBe(44);
+  expect(widthOf("Go")).toBeGreaterThanOrEqual(44);
+  expect(widthOf("a")).toBeLessThan(44);
 });
 
 test("densities other than touch keep their smaller sizes below the standard control", async () => {
