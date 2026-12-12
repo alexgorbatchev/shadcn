@@ -125,7 +125,9 @@ function ItemContent({ density, className, ...props }: ItemContentProps): ReactE
       data-density={density}
       data-slot="item-content"
       className={cn(
-        "flex min-w-0 flex-1 flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none",
+        // The content takes the free space but starts from 10rem, so on a narrow row the actions wrap below it
+        // instead of squeezing it to a sliver.
+        "flex min-w-0 flex-[1_1_10rem] flex-col gap-1 group-data-[size=xs]/item:gap-0 [&+[data-slot=item-content]]:flex-none",
         className,
       )}
       {...props}
