@@ -659,3 +659,43 @@ export const ActionsInNestedAlerts: Story = {
     await expect(Math.abs(getCentre(icon) - getCentre(text))).toBeLessThanOrEqual(1.5);
   },
 };
+
+/** How wide the widest rendered line of an element's text is. */
+function getWidestLineWidth(element: HTMLElement): number {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  const widths = Array.from(range.getClientRects(), (rect) => rect.width);
+  if (widths.length === 0) throw new Error("The element renders no text");
+  return Math.max(...widths);
+}
+
+/** On a phone, every paragraph of a description fills the same text width instead of balancing its lines shorter. */
+export const ParagraphsShareTextWidthOnPhone: Story = {
+  parameters: {
+    viewport: {
+      defaultViewport: "phone",
+      options: { phone: { name: "Phone", type: "mobile", styles: { width: "390px", height: "844px" } } },
+    },
+  },
+  render: () => (
+    <Alert variant="warning">
+      <TriangleAlertIcon aria-hidden="true" />
+      <AlertTitle>Recognition is not set up</AlertTitle>
+      <AlertDescription>
+        <p>{wrappingDescription}</p>
+        <p>Set the provider and its credentials on the server.</p>
+      </AlertDescription>
+    </Alert>
+  ),
+  play: async ({ canvasElement }) => {
+    const description = getSlot(within(canvasElement).getByRole("alert"), "alert-description");
+    const width = description.getBoundingClientRect().width;
+    const paragraphs = Array.from(description.querySelectorAll<HTMLElement>("p"));
+    await expect(paragraphs).toHaveLength(2);
+    for (const paragraph of paragraphs) {
+      const lineHeight = Number.parseFloat(getComputedStyle(paragraph).lineHeight);
+      await expect(paragraph.getBoundingClientRect().height / lineHeight).toBeGreaterThan(1.5);
+      await expect(getWidestLineWidth(paragraph)).toBeGreaterThan(width * 0.75);
+    }
+  },
+};
