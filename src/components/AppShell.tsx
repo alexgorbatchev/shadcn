@@ -1,5 +1,5 @@
 import { AnalyticsLink } from "./analytics/AnalyticsLink.js";
-import { useState, type CSSProperties, type ReactElement, type ReactNode } from "react";
+import { useState, type ComponentProps, type CSSProperties, type ReactElement, type ReactNode } from "react";
 import { ChevronRightIcon, EllipsisIcon, XIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import {
@@ -231,6 +231,26 @@ function PhoneTabs({ items, tabs, moreLabel, moreContent }: PhoneTabsProps): Rea
   );
 }
 
+type AppShellDockProps = Omit<ComponentProps<"section">, "className" | "style">;
+
+/**
+ * A bar the page docks on the bottom edge of the scrolling content area, such as a media player: it rests there when the
+ * page is shorter than the area and stays there while a longer page scrolls under it. Render it last in the page; every
+ * flex column between it and the shell must grow (`Stack grow`) so a short page can push it down.
+ */
+function AppShellDock({ children, ...props }: AppShellDockProps): ReactElement {
+  return (
+    <section
+      data-slot="app-shell-dock"
+      data-scroll="none"
+      className="sticky bottom-0 z-20 mt-auto shrink-0 border-t border-border bg-background py-2"
+      {...props}
+    >
+      {children}
+    </section>
+  );
+}
+
 function AppShell({
   navigation,
   brand,
@@ -321,7 +341,11 @@ function AppShell({
           </div>
         ) : (
           <ScrollArea className="min-h-0 flex-1">
-            <div className="flex min-w-0 flex-col gap-panel p-panel">{children}</div>
+            {/* At least as tall as the area, so a short page can push a dock to its bottom edge; under a dock the column
+                drops its bottom padding, which would otherwise show as a band below the dock at the end of the page. */}
+            <div className="flex min-h-full min-w-0 flex-col gap-panel p-panel has-[[data-slot=app-shell-dock]]:pb-0">
+              {children}
+            </div>
           </ScrollArea>
         )}
         {footer && (
@@ -341,5 +365,12 @@ function AppShell({
     </SidebarProvider>
   );
 }
-export { AppShell };
-export type { AppShellContent, AppShellNavigation, AppShellNavigationGroup, AppShellNavigationItem, AppShellProps };
+export { AppShell, AppShellDock };
+export type {
+  AppShellContent,
+  AppShellDockProps,
+  AppShellNavigation,
+  AppShellNavigationGroup,
+  AppShellNavigationItem,
+  AppShellProps,
+};

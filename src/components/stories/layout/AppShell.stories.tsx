@@ -3,7 +3,7 @@ import { HomeIcon, SearchIcon, SettingsIcon, ActivityIcon, UserIcon } from "luci
 import { expect, fn, within, waitFor } from "storybook/test";
 import { AnalyticsProvider } from "../../analytics/index.js";
 import { ClientRouterLink } from "../helpers";
-import { AppShell } from "../../AppShell";
+import { AppShell, AppShellDock } from "../../AppShell";
 import { Button } from "../../Button";
 import { PageHeader } from "../../PageHeader";
 import { Stack } from "../../Stack";
@@ -159,6 +159,33 @@ export const FillContent: Story = {
     await expect(bounds.top).toBeCloseTo(header.bottom, 0);
     await expect(bounds.bottom).toBeCloseTo(main.getBoundingClientRect().bottom, 0);
     await expect(bounds.left).toBeCloseTo(main.getBoundingClientRect().left, 0);
+  },
+};
+
+// A short page pushes its dock, here a player, to the bottom edge of the content area.
+export const Dock: Story = {
+  args: {
+    footer: undefined,
+    children: (
+      <Stack grow gap="section">
+        <PageHeader title="Saturday" description="One ten-minute recording." />
+        <Text>08:12 Conversation</Text>
+        <AppShellDock aria-label="Player">
+          <Stack direction="horizontal" align="center" gap="control">
+            <Button size="sm">Play</Button>
+            <Text tabular>08:12:00</Text>
+          </Stack>
+        </AppShellDock>
+      </Stack>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const viewport = canvas
+      .getByRole("main", { name: "Application" })
+      .querySelector("[data-slot=scroll-area-viewport]")!;
+    const dock = canvas.getByRole("region", { name: "Player" });
+    await expect(dock.getBoundingClientRect().bottom).toBeCloseTo(viewport.getBoundingClientRect().bottom, 0);
   },
 };
 
