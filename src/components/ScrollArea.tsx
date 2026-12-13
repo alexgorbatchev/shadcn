@@ -32,11 +32,13 @@ function ScrollArea({
       }
       {...props}
     >
+      {/* The viewport is positioned so absolutely positioned content, such as a visually hidden label, is laid out and
+          clipped inside it; otherwise it would take the root as its containing block and stretch the page past it. */}
       {/* A horizontal scrollbar overlays the bottom edge, so while one shows the viewport keeps that strip clear and the
           last line of content never sits under the track. */}
       <ScrollAreaPrimitive.Viewport
         data-slot="scroll-area-viewport"
-        className="size-full min-h-0 flex-1 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1 group-data-has-overflow-x/scroll-area:group-has-[>[data-slot=scroll-area-scrollbar][data-orientation=horizontal]]/scroll-area:pb-2.5"
+        className="relative size-full min-h-0 flex-1 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1 group-data-has-overflow-x/scroll-area:group-has-[>[data-slot=scroll-area-scrollbar][data-orientation=horizontal]]/scroll-area:pb-2.5"
       >
         {children}
       </ScrollAreaPrimitive.Viewport>
