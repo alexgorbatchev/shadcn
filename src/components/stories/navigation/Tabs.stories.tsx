@@ -143,6 +143,51 @@ export const Line: Story = {
     await expect(canvas.getByRole("tab", { name: "Overview" })).toHaveFocus();
   },
 };
+const channelsOf = (color: string): number[] => (color.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+const luminanceOf = (color: string): number => {
+  const [r = 0, g = 0, b = 0] = channelsOf(color).map((channel) => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const contrastOf = (a: string, b: string): number => {
+  const [light, dark] = [luminanceOf(a), luminanceOf(b)].sort((x, y) => y - x);
+  return ((light ?? 0) + 0.05) / ((dark ?? 0) + 0.05);
+};
+const unselectedLineTabsDrawARule: Story["play"] = async ({ canvasElement, userEvent, globals }) => {
+  const canvas = within(canvasElement);
+  await waitFor(() => expect(document.documentElement.dataset.theme).toBe(globals.theme));
+  const overview = canvas.getByRole("tab", { name: "Overview" });
+  const settings = canvas.getByRole("tab", { name: "Settings" });
+  const page = getComputedStyle(document.body).backgroundColor;
+  const rule = (tab: Element): { width: number; color: string } => {
+    const style = getComputedStyle(tab);
+    return { width: parseFloat(style.borderBottomWidth), color: style.borderBottomColor };
+  };
+  await Promise.all(document.getAnimations().map((animation) => animation.finished));
+  // The unselected tab's rule meets 3:1 against the page (WCAG 1.4.11), so it reads as a control.
+  await expect(rule(settings).width).toBeGreaterThan(0);
+  await expect(contrastOf(rule(settings).color, page)).toBeGreaterThanOrEqual(3);
+  // Its rule continues the selected tab's bottom border.
+  await expect(rule(settings).color).toBe(rule(overview).color);
+  await expect(getComputedStyle(settings).borderTopColor).toBe("rgba(0, 0, 0, 0)");
+  await userEvent.click(settings);
+  await waitFor(() => expect(getComputedStyle(overview).borderTopColor).toBe("rgba(0, 0, 0, 0)"));
+  await expect(contrastOf(rule(overview).color, page)).toBeGreaterThanOrEqual(3);
+};
+/** In light theme every unselected line tab draws a rule that meets 3:1 against the page. */
+export const LineUnselectedRuleLight: Story = {
+  render: Line.render,
+  globals: { theme: "light" },
+  play: unselectedLineTabsDrawARule,
+};
+/** In dark theme every unselected line tab draws a rule that meets 3:1 against the page. */
+export const LineUnselectedRuleDark: Story = {
+  render: Line.render,
+  globals: { theme: "dark" },
+  play: unselectedLineTabsDrawARule,
+};
 /** A consumer can still clear the line variant's selected border. */
 export const LineBorderOverride: Story = {
   render: (args) => (
