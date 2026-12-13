@@ -188,6 +188,77 @@ export const LineUnselectedRuleDark: Story = {
   globals: { theme: "dark" },
   play: unselectedLineTabsDrawARule,
 };
+/** Segmented tabs where every segment draws its own outline and the selected one is outlined in the text colour. */
+export const Outlined: Story = {
+  render: (args) => (
+    <Tabs {...args}>
+      <TabsList variant="outlined" aria-label="Project sections">
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+        <TabsTrigger value="disabled" disabled>
+          Unavailable
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">Project overview.</TabsContent>
+      <TabsContent value="settings">Project settings.</TabsContent>
+    </Tabs>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("tablist")).toHaveAttribute("data-variant", "outlined");
+    await userEvent.click(canvas.getByRole("tab", { name: "Settings" }));
+    await expect(canvas.getByRole("tabpanel", { name: "Settings" })).toHaveTextContent("Project settings.");
+    await userEvent.keyboard("{ArrowLeft}{Enter}");
+    await expect(canvas.getByRole("tabpanel", { name: "Overview" })).toHaveTextContent("Project overview.");
+  },
+};
+const outlinedSegmentsMeetThreeToOne: Story["play"] = async ({ canvasElement, userEvent, globals }) => {
+  const canvas = within(canvasElement);
+  await waitFor(() => expect(document.documentElement.dataset.theme).toBe(globals.theme));
+  const overview = canvas.getByRole("tab", { name: "Overview" });
+  const settings = canvas.getByRole("tab", { name: "Settings" });
+  const list = canvas.getByRole("tablist");
+  const page = getComputedStyle(document.body).backgroundColor;
+  const transparent = "rgba(0, 0, 0, 0)";
+  const outline = (tab: Element): string[] => {
+    const style = getComputedStyle(tab);
+    return [style.borderTopColor, style.borderRightColor, style.borderBottomColor, style.borderLeftColor];
+  };
+  const fill = (element: Element): string => getComputedStyle(element).backgroundColor;
+  const outlineMeetsThreeToOne = async (tab: Element): Promise<void> => {
+    for (const color of outline(tab)) {
+      await expect(color).not.toBe(transparent);
+      await expect(contrastOf(color, page)).toBeGreaterThanOrEqual(3);
+    }
+  };
+  await Promise.all(document.getAnimations().map((animation) => animation.finished));
+  // The track is the page itself, so each segment's outline is measured against the page (WCAG 1.4.11).
+  await expect(fill(list)).toBe(transparent);
+  await outlineMeetsThreeToOne(settings);
+  await outlineMeetsThreeToOne(overview);
+  // The selected segment differs from its neighbours in outline and fill.
+  await expect(outline(overview)[0]).not.toBe(outline(settings)[0]);
+  await expect(fill(overview)).not.toBe(transparent);
+  await expect(fill(settings)).toBe(transparent);
+  await userEvent.click(settings);
+  await waitFor(() => expect(fill(overview)).toBe(transparent));
+  await Promise.all(document.getAnimations().map((animation) => animation.finished));
+  await outlineMeetsThreeToOne(overview);
+  await outlineMeetsThreeToOne(settings);
+  await expect(fill(settings)).not.toBe(transparent);
+};
+/** In light theme every outlined segment, selected or not, draws an outline that meets 3:1 against the track. */
+export const OutlinedBoundaryLight: Story = {
+  render: Outlined.render,
+  globals: { theme: "light" },
+  play: outlinedSegmentsMeetThreeToOne,
+};
+/** In dark theme every outlined segment, selected or not, draws an outline that meets 3:1 against the track. */
+export const OutlinedBoundaryDark: Story = {
+  render: Outlined.render,
+  globals: { theme: "dark" },
+  play: outlinedSegmentsMeetThreeToOne,
+};
 /** A consumer can still clear the line variant's selected border. */
 export const LineBorderOverride: Story = {
   render: (args) => (

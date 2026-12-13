@@ -40,6 +40,7 @@ const tabsListVariants = cva(
       variant: {
         default: "bg-muted",
         line: "gap-1 bg-transparent",
+        outlined: "gap-1 bg-transparent",
       },
     },
     defaultVariants: {
@@ -78,6 +79,8 @@ function TabsTrigger({ density, className, ...props }: TabsTriggerProps): ReactE
           // An unselected line tab draws the rule its selected neighbour's border continues, so every tab reads as a control.
           "group-data-[variant=line]/tabs-list:group-data-[orientation=horizontal]/tabs:not-data-active:border-b-input group-data-[variant=line]/tabs-list:group-data-[orientation=vertical]/tabs:not-data-active:border-e-input",
           "data-active:border-input data-active:bg-background data-active:text-foreground group-data-[variant=default]/tabs-list:data-active:border-transparent",
+          // Every outlined segment draws its own boundary; the selected one is outlined in the text colour and filled.
+          "group-data-[variant=outlined]/tabs-list:not-data-active:border-input group-data-[variant=outlined]/tabs-list:data-active:border-foreground group-data-[variant=outlined]/tabs-list:data-active:bg-muted",
           "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:bottom-[-5px] group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-end-1 group-data-[orientation=vertical]/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
           typeof className === "function" ? className(state) : className,
         )
