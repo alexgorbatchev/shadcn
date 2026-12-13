@@ -1,4 +1,4 @@
-import type { IDensityProps } from "../density/types.js";
+import type { Density, IDensityProps } from "../density/types.js";
 import type { ComponentProps, ReactElement } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
@@ -37,7 +37,9 @@ function ItemSeparator({ density, className, ...props }: ComponentProps<typeof S
 }
 
 const itemVariants = cva(
-  "group/item flex w-full flex-wrap items-center rounded-sm border text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring [&:is(a,button)]:cursor-pointer [&:is(a,button)]:text-start [&:is(a,button)]:transition-colors [&:is(a,button)]:hover:bg-muted aria-[current=true]:border-primary aria-[current=true]:bg-muted/60",
+  // An item holding an ItemLink is the link's positioning frame, so the link's hit area covers the whole row, and it
+  // takes a link row's hover and focus treatment from the link.
+  "has-data-[slot=item-link]:relative has-[[data-slot=item-link]:hover]:bg-muted has-[[data-slot=item-link]:focus-visible]:border-ring has-[[data-slot=item-link]:focus-visible]:ring-1 has-[[data-slot=item-link]:focus-visible]:ring-ring group/item flex w-full flex-wrap items-center rounded-sm border text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring [&:is(a,button)]:cursor-pointer [&:is(a,button)]:text-start [&:is(a,button)]:transition-colors [&:is(a,button)]:hover:bg-muted aria-[current=true]:border-primary aria-[current=true]:bg-muted/60",
   {
     variants: {
       variant: {
@@ -111,7 +113,13 @@ function ItemMedia({ density, className, variant = "default", ...props }: ItemMe
       data-density={density}
       data-slot="item-media"
       data-variant={variant}
-      className={cn(itemMediaVariants({ variant, className }))}
+      className={cn(
+        itemMediaVariants({ variant }),
+        // A control in the media, such as a selection checkbox, stays above an ItemLink's hit area as its own target;
+        // an icon or image stays part of the link's target.
+        "group-has-data-[slot=item-link]/item:has-[a,button,input,[role=checkbox]]:relative group-has-data-[slot=item-link]/item:has-[a,button,input,[role=checkbox]]:z-10",
+        className,
+      )}
       {...props}
     />
   );
@@ -192,10 +200,39 @@ function ItemActions({ density, className, ...props }: ItemActionsProps): ReactE
     <div
       data-density={density}
       data-slot="item-actions"
-      className={cn("flex items-center gap-2", className)}
+      className={cn(
+        // Above an ItemLink's hit area, so the actions stay their own targets.
+        "flex items-center gap-2 group-has-data-[slot=item-link]/item:relative group-has-data-[slot=item-link]/item:z-10",
+        className,
+      )}
       {...props}
     />
   );
+}
+
+type ItemLinkState = { slot: "item-link"; density?: Density };
+type ItemLinkProps = useRender.ComponentProps<"a", ItemLinkState> & IDensityProps;
+
+/**
+ * The link an item leads to, placed in its `ItemTitle`. Its hit area stretches over the whole item, so the row is the
+ * target, while `ItemActions` and a control in `ItemMedia` stay above it as their own targets. Pass a router's link through
+ * `render` to navigate without a page load.
+ */
+function ItemLink({ density, className, render, ...props }: ItemLinkProps): ReactElement {
+  return useRender({
+    defaultTagName: "a",
+    props: mergeProps<"a">(
+      {
+        className: cn(
+          "rounded-xs underline-offset-4 outline-none after:absolute after:inset-0 after:rounded-sm after:content-[''] hover:underline focus-visible:underline",
+          className,
+        ),
+      },
+      props,
+    ),
+    render,
+    state: { slot: "item-link", density },
+  });
 }
 
 type ItemHeaderProps = ComponentProps<"div"> & IDensityProps;
@@ -235,4 +272,5 @@ export {
   ItemDescription,
   ItemHeader,
   ItemFooter,
+  ItemLink,
 };

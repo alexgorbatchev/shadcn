@@ -272,6 +272,7 @@ export {
   ItemDescription,
   ItemHeader,
   ItemFooter,
+  ItemLink,
 } from "./components/Item.js";
 
 export {

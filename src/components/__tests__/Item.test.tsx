@@ -3,9 +3,56 @@ import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { page } from "vitest/browser";
 import { Button } from "../Button";
+import { Checkbox } from "../Checkbox";
 import { DensityProvider } from "../DensityProvider";
-import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from "../Item";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemLink, ItemMedia, ItemTitle } from "../Item";
 import "../../../.storybook/preview.css";
+
+function LinkedRow(): ReactElement {
+  return (
+    <Item variant="outline">
+      <ItemMedia>
+        <Checkbox aria-label="Select Voice 1" />
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle>
+          <ItemLink href="#voice-1">Voice 1</ItemLink>
+        </ItemTitle>
+        <ItemDescription>11 h 42 min of speech</ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <Button variant="outline">Name…</Button>
+      </ItemActions>
+    </Item>
+  );
+}
+
+// The element a tap at the centre of a box lands on.
+function tapTarget(box: DOMRect): Element | null {
+  return document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+}
+
+test("an item link makes the whole row its target on a phone while the row's controls keep theirs", async () => {
+  await page.viewport(390, 844);
+  const screen = await render(
+    <DensityProvider density="touch">
+      <LinkedRow />
+    </DensityProvider>,
+  );
+  const link = screen.getByRole("link", { name: "Voice 1" }).element();
+  const row = link.closest("[data-slot=item]");
+  const rowBox = row?.getBoundingClientRect();
+  const hitArea = getComputedStyle(link, "::after");
+  expect(hitArea.position).toBe("absolute");
+  expect(rowBox?.height).toBeGreaterThanOrEqual(44);
+
+  const description = screen.getByText("11 h 42 min of speech").element();
+  expect(tapTarget(description.getBoundingClientRect())).toBe(link);
+  const button = screen.getByRole("button", { name: "Name…" }).element();
+  expect(tapTarget(button.getBoundingClientRect())).toBe(button);
+  const checkbox = screen.getByRole("checkbox", { name: "Select Voice 1" }).element();
+  expect(checkbox.contains(tapTarget(checkbox.getBoundingClientRect()))).toBe(true);
+});
 
 function Row(): ReactElement {
   return (

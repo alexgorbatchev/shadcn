@@ -21,6 +21,7 @@ import {
   ItemFooter,
   ItemGroup,
   ItemHeader,
+  ItemLink,
   ItemMedia,
   ItemSeparator,
   ItemTitle,
@@ -515,6 +516,56 @@ export const NativeLink: Story = {
     await expect(args.onClick).toHaveBeenCalledOnce();
     await expect(renderedLinkClick).toHaveBeenCalledOnce();
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
+  },
+};
+
+const stretchedLinkClick = fn((event: MouseEvent<HTMLAnchorElement>) => event.preventDefault());
+const stretchedLinkPlay = fn();
+export const StretchedLink: Story = {
+  render: (args) => (
+    <Item {...args} variant="outline">
+      <ItemMedia variant="icon">
+        <FileIcon aria-hidden="true" />
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle>
+          <ItemLink href="#voice-1" onClick={stretchedLinkClick}>
+            Voice 1
+          </ItemLink>
+        </ItemTitle>
+        <ItemDescription>11 h 42 min of speech</ItemDescription>
+      </ItemContent>
+      <ItemActions>
+        <Button variant="outline" onClick={stretchedLinkPlay}>
+          Play sample
+        </Button>
+      </ItemActions>
+    </Item>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const link = canvas.getByRole("link", { name: "Voice 1" });
+    await expect(link).toHaveAttribute("href", "#voice-1");
+
+    // A tap anywhere on the row's text lands on the link; the row's button stays its own target.
+    const centreOf = (element: Element): Element | null => {
+      const box = element.getBoundingClientRect();
+      return document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    };
+    await expect(centreOf(canvas.getByText("11 h 42 min of speech"))).toBe(link);
+    const button = canvas.getByRole("button", { name: "Play sample" });
+    await expect(centreOf(button)).toBe(button);
+
+    stretchedLinkClick.mockClear();
+    stretchedLinkPlay.mockClear();
+    await userEvent.click(button);
+    await expect(stretchedLinkPlay).toHaveBeenCalledOnce();
+    await expect(stretchedLinkClick).not.toHaveBeenCalled();
+
+    await userEvent.tab({ shift: true });
+    await expect(link).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(stretchedLinkClick).toHaveBeenCalledOnce();
   },
 };
 
