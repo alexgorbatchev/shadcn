@@ -29,6 +29,8 @@ type OptionSelectProps = IDensityProps &
     "aria-label"?: string;
     /** IDs of elements describing the select trigger. */
     "aria-describedby"?: string;
+    /** Marks the selection invalid, as a form field with an error does. */
+    "aria-invalid"?: boolean;
   };
 
 /** A styled single-value `Select` for the common case of a flat list of options. */
@@ -48,6 +50,7 @@ function OptionSelect({
   analytics,
   "aria-label": ariaLabel,
   "aria-describedby": ariaDescribedBy,
+  "aria-invalid": ariaInvalid,
 }: OptionSelectProps): ReactElement {
   return (
     <Select<string>
@@ -66,6 +69,7 @@ function OptionSelect({
         id={id}
         aria-label={ariaLabel}
         aria-describedby={ariaDescribedBy}
+        aria-invalid={ariaInvalid}
         density={density}
         size={size}
         className={cn(width === "full" && "w-full")}

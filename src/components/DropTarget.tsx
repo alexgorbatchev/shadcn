@@ -12,11 +12,12 @@ export function DropTarget({
   accept,
   canDrop,
   getDropEffect,
+  getAnnouncement,
   onDrop,
   render,
   ...props
 }: DropTargetProps): ReactElement {
-  const target = useDropTarget({ analytics, accept, canDrop, getDropEffect, onDrop });
+  const target = useDropTarget({ analytics, accept, canDrop, getDropEffect, getAnnouncement, onDrop });
   return useRender({
     defaultTagName: "div",
     render,

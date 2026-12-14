@@ -1,7 +1,7 @@
 import type { BaseUIEvent } from "@base-ui/react/types";
 import { Subscribe, type RowData } from "@tanstack/react-table";
 import { ListFilterIcon } from "lucide-react";
-import { useId, type KeyboardEvent, type ReactElement } from "react";
+import { useId, useMemo, type KeyboardEvent, type ReactElement } from "react";
 import type { ILabelValue } from "../../options/types.js";
 import { useComboboxAnchor } from "../../hooks/useComboboxAnchor.js";
 import { Badge } from "../Badge.js";
@@ -16,6 +16,7 @@ import {
   ComboboxInput,
   ComboboxItem,
   ComboboxList,
+  ComboboxTrigger,
   ComboboxValue,
 } from "../Combobox.js";
 import { NumberField, NumberFieldGroup, NumberFieldInput } from "../NumberField.js";
@@ -36,17 +37,22 @@ interface IDataGridRangeFilterControlProps<T extends RowData> {
   column: DataGridColumn<T>;
   filter: IDataGridRangeFilter;
   label: string;
+  disabledReason?: string;
 }
 
 function DataGridRangeFilterControl<T extends RowData>({
   column,
   filter,
   label,
+  disabledReason,
 }: IDataGridRangeFilterControlProps<T>): ReactElement {
   const labelId = useId();
+  const reasonId = useId();
   const [min, max] = readDataGridRange(column.getFilterValue());
   const available = column.getFacetedMinMaxValues();
-  const formatter = new Intl.NumberFormat(undefined, filter.format);
+  const formatter = useMemo(() => new Intl.NumberFormat(undefined, filter.format), [filter.format]);
+  const isDisabled = disabledReason !== undefined;
+  const describedBy = isDisabled ? reasonId : undefined;
   const update = (next: DataGridRange): void =>
     column.setFilterValue(next[0] === null && next[1] === null ? undefined : next);
   return (
@@ -54,9 +60,31 @@ function DataGridRangeFilterControl<T extends RowData>({
       <span id={labelId} className="text-xs font-medium text-muted-foreground">
         {label}
       </span>
+      {filter.presets && (
+        <div className="flex flex-wrap gap-1">
+          {filter.presets.map((preset) => {
+            const isActive = min === preset.bounds[0] && max === preset.bounds[1];
+            return (
+              <Button
+                key={preset.label}
+                type="button"
+                size="sm"
+                variant={isActive ? "secondary" : "outline"}
+                disabled={isDisabled}
+                aria-pressed={isActive}
+                aria-describedby={describedBy}
+                onClick={() => update(preset.bounds)}
+              >
+                {preset.label}
+              </Button>
+            );
+          })}
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-2">
         <NumberField
           value={min}
+          disabled={isDisabled}
           step={filter.step}
           format={filter.format}
           onValueChange={(value) => update([value, max])}
@@ -64,12 +92,14 @@ function DataGridRangeFilterControl<T extends RowData>({
           <NumberFieldGroup>
             <NumberFieldInput
               aria-label={`Minimum ${label}`}
+              aria-describedby={describedBy}
               placeholder={available ? formatter.format(available[0]) : "Min"}
             />
           </NumberFieldGroup>
         </NumberField>
         <NumberField
           value={max}
+          disabled={isDisabled}
           step={filter.step}
           format={filter.format}
           onValueChange={(value) => update([min, value])}
@@ -77,11 +107,17 @@ function DataGridRangeFilterControl<T extends RowData>({
           <NumberFieldGroup>
             <NumberFieldInput
               aria-label={`Maximum ${label}`}
+              aria-describedby={describedBy}
               placeholder={available ? formatter.format(available[1]) : "Max"}
             />
           </NumberFieldGroup>
         </NumberField>
       </div>
+      {isDisabled && (
+        <p id={reasonId} className="text-xs text-muted-foreground">
+          {disabledReason}
+        </p>
+      )}
     </div>
   );
 }
@@ -91,6 +127,7 @@ interface IDataGridOptionsFilterControlProps<T extends RowData> {
   filter: IDataGridOptionsFilter;
   options: readonly ILabelValue[];
   label: string;
+  disabledReason?: string;
 }
 
 function DataGridOptionsFilterControl<T extends RowData>({
@@ -98,8 +135,12 @@ function DataGridOptionsFilterControl<T extends RowData>({
   filter,
   options,
   label,
+  disabledReason,
 }: IDataGridOptionsFilterControlProps<T>): ReactElement {
   const labelId = useId();
+  const reasonId = useId();
+  const isDisabled = disabledReason !== undefined;
+  const describedBy = isDisabled ? reasonId : undefined;
   const anchor = useComboboxAnchor();
   const counts = column.getFacetedUniqueValues();
   // A saved value whose option no longer exists stays visible, so it can still be removed.
@@ -108,7 +149,7 @@ function DataGridOptionsFilterControl<T extends RowData>({
   );
   const update = (next: readonly ILabelValue[]): void =>
     column.setFilterValue(next.length ? next.map((option) => option.value) : undefined);
-  const handleEscape = (event: BaseUIEvent<KeyboardEvent<HTMLInputElement>>): void => {
+  const handleEscape = (event: BaseUIEvent<KeyboardEvent<HTMLElement>>): void => {
     // Let Escape reach the enclosing filter panel when the options are already closed.
     if (event.key === "Escape" && event.currentTarget.getAttribute("aria-expanded") === "false") {
       event.preventBaseUIHandler();
@@ -135,6 +176,7 @@ function DataGridOptionsFilterControl<T extends RowData>({
       {filter.multiple === false ? (
         <Combobox
           items={options}
+          disabled={isDisabled}
           value={selected[0] ?? null}
           onValueChange={(option: ILabelValue | null) => update(option ? [option] : [])}
           itemToStringLabel={(option: ILabelValue) => option.label}
@@ -142,6 +184,7 @@ function DataGridOptionsFilterControl<T extends RowData>({
         >
           <ComboboxInput
             aria-labelledby={labelId}
+            aria-describedby={describedBy}
             placeholder="Any"
             showClear
             clearLabel={`Clear ${label}`}
@@ -152,6 +195,7 @@ function DataGridOptionsFilterControl<T extends RowData>({
       ) : (
         <Combobox
           items={options}
+          disabled={isDisabled}
           multiple
           value={selected}
           onValueChange={(chosen: ILabelValue[]) => update(chosen)}
@@ -169,7 +213,15 @@ function DataGridOptionsFilterControl<T extends RowData>({
                   ))}
                   <ComboboxChipsInput
                     aria-labelledby={labelId}
+                    aria-describedby={describedBy}
                     placeholder={chosen.length ? undefined : "Any"}
+                    onKeyDown={handleEscape}
+                  />
+                  {/* Opens every choice without typing, for long lists such as a library's genres. */}
+                  <ComboboxTrigger
+                    aria-label={`Show ${label} choices`}
+                    aria-describedby={describedBy}
+                    className="ms-auto shrink-0 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     onKeyDown={handleEscape}
                   />
                 </>
@@ -179,6 +231,11 @@ function DataGridOptionsFilterControl<T extends RowData>({
           <ComboboxContent anchor={anchor}>{content}</ComboboxContent>
         </Combobox>
       )}
+      {isDisabled && (
+        <p id={reasonId} className="text-xs text-muted-foreground">
+          {disabledReason}
+        </p>
+      )}
     </div>
   );
 }
@@ -187,15 +244,18 @@ function DataGridOptionsFilterControl<T extends RowData>({
  * Edits the filters of every column whose `meta.filter` describes one, hidden columns included. Filters combine with
  * each other and with the global filter; each control suggests only values the other filters leave. The trigger counts
  * the active column filters, and Clear filters removes them all. `label` titles the trigger and popover; `options`
- * supplies options-filter choices that depend on runtime data.
+ * supplies options-filter choices that depend on runtime data, and `disabledReasons` disables the filters it names
+ * with the reason beside each.
  */
 export function DataGridFilters<T extends RowData>({
   table,
   label = "Filters",
   options,
+  disabledReasons,
+  onOpenChange,
 }: IDataGridFilterControlProps<T>): ReactElement {
   return (
-    <Popover>
+    <Popover onOpenChange={onOpenChange}>
       <Subscribe source={table.atoms.columnFilters}>
         {(filters) => (
           <PopoverTrigger render={<Button variant="outline" />}>
@@ -224,7 +284,13 @@ export function DataGridFilters<T extends RowData>({
                     if (!filter) return null;
                     const name = getDataGridFilterLabel(column);
                     return filter.variant === "range" ? (
-                      <DataGridRangeFilterControl key={column.id} column={column} filter={filter} label={name} />
+                      <DataGridRangeFilterControl
+                        key={column.id}
+                        column={column}
+                        filter={filter}
+                        label={name}
+                        disabledReason={disabledReasons?.[column.id]}
+                      />
                     ) : (
                       <DataGridOptionsFilterControl
                         key={column.id}
@@ -232,6 +298,7 @@ export function DataGridFilters<T extends RowData>({
                         filter={filter}
                         options={getDataGridFilterOptions(column, options)}
                         label={name}
+                        disabledReason={disabledReasons?.[column.id]}
                       />
                     );
                   })}

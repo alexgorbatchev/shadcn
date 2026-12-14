@@ -61,6 +61,13 @@ export const Placeholder: Story = {
   },
 };
 
+export const Invalid: Story = {
+  args: { "aria-invalid": true },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole("combobox", { name: "Runtime" })).toBeInvalid();
+  },
+};
+
 export const Disabled: Story = {
   args: { disabled: true },
   play: async ({ canvasElement }) => {

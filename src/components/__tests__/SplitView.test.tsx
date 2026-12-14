@@ -140,6 +140,44 @@ test.each([
   await expect.element(focused).toHaveFocus();
 });
 
+test("focus inside a nested split view stays when both cross the wide breakpoint", async () => {
+  const storageKey = "native-nested-breakpoint-focus";
+  onTestFinished(() => {
+    localStorage.removeItem(`react-resizable-panels:${storageKey}`);
+    localStorage.removeItem(`react-resizable-panels:${storageKey}:inner`);
+  });
+  await page.viewport(1280, 844);
+  await render(
+    <SplitView
+      storageKey={storageKey}
+      sidebarLabel="Navigation"
+      contentLabel="Content"
+      resizeLabel="Resize navigation"
+      sidebar={<StatefulPanel name="Navigation" />}
+    >
+      <SplitView
+        storageKey={`${storageKey}:inner`}
+        sidebarLabel="Inspector"
+        contentLabel="Workspace"
+        resizeLabel="Resize inspector"
+        sidebarPosition="end"
+        sidebar={<StatefulPanel name="Inspector" />}
+      >
+        <StatefulPanel name="Workspace" />
+      </SplitView>
+    </SplitView>,
+  );
+  const focused = page.getByRole("textbox", { name: "Workspace draft" });
+  focused.element().focus();
+  await expect.element(focused).toHaveFocus();
+  await page.viewport(390, 844);
+  await expect.element(page.getByRole("separator", { name: "Resize inspector" })).not.toBeInTheDocument();
+  await expect.element(focused).toHaveFocus();
+  await page.viewport(1280, 844);
+  await expect.element(page.getByRole("separator", { name: "Resize inspector" })).toBeInTheDocument();
+  await expect.element(focused).toHaveFocus();
+});
+
 test("server-rendered split views hydrate in place and keep panel state across the wide breakpoint", async () => {
   await page.viewport(1280, 844);
   const view = (

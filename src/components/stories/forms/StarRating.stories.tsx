@@ -87,7 +87,9 @@ export const ConfirmOnCommit: Story = {
     await userEvent.keyboard("{ArrowLeft}{ArrowRight}{ArrowRight}{ArrowRight}");
     await expect(canvas.getByRole("radio", { name: "4 stars" })).toBeChecked();
     await expect(args.onValueChange).not.toHaveBeenCalled();
-    // Enter reports the draft once, and the stars keep focus.
+    // A modified Enter belongs to other shortcuts; Enter alone reports the draft once, and the stars keep focus.
+    await userEvent.keyboard("{Shift>}{Enter}{/Shift}");
+    await expect(args.onValueChange).not.toHaveBeenCalled();
     await userEvent.keyboard("{Enter}");
     await expect(args.onValueChange).toHaveBeenCalledTimes(1);
     await expect(args.onValueChange).toHaveBeenLastCalledWith(4);
@@ -130,5 +132,43 @@ export const ConfirmOnLeave: Story = {
     await expect(args.onValueChange).toHaveBeenCalledTimes(1);
     await expect(args.onValueChange).toHaveBeenLastCalledWith(1);
     await expect(canvas.getByRole("radio", { name: "1 star" })).toBeChecked();
+  },
+};
+export const ConfirmInRow: Story = {
+  args: { commit: "confirm", focusable: false, onReselect: fn() },
+  play: async ({ canvasElement, userEvent, args }) => {
+    const canvas = within(canvasElement);
+    for (const radio of canvas.getAllByRole("radio")) await expect(radio).toHaveAttribute("tabindex", "-1");
+    // A click confirms at once.
+    await userEvent.click(canvas.getByRole("radio", { name: "4 stars" }));
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(4);
+    await expect(canvas.getByRole("radio", { name: "4 stars" })).toBeChecked();
+    await userEvent.click(canvas.getByRole("radio", { name: "4 stars" }));
+    await expect(args.onReselect).toHaveBeenCalledWith(4);
+    // Arrows move a draft and focus with it, wrapping past Unrated.
+    await userEvent.keyboard("{ArrowRight}{ArrowRight}{ArrowRight}");
+    await expect(canvas.getByRole("radio", { name: "1 star" })).toHaveFocus();
+    await expect(canvas.getByRole("radio", { name: "1 star" })).toBeChecked();
+    await userEvent.keyboard("{ArrowLeft}");
+    await expect(canvas.getByRole("radio", { name: "Unrated" })).toHaveFocus();
+    // Modified arrows and Enter belong to the row.
+    await userEvent.keyboard("{Shift>}{ArrowLeft}{Enter}{/Shift}");
+    await expect(canvas.getByRole("radio", { name: "Unrated" })).toHaveFocus();
+    await expect(args.onValueChange).toHaveBeenCalledTimes(1);
+    await userEvent.keyboard("{ArrowUp}{Enter}");
+    await expect(args.onValueChange).toHaveBeenLastCalledWith(5);
+    await expect(canvas.getByRole("radio", { name: "5 stars" })).toBeChecked();
+    // Other keys pass to the row.
+    await userEvent.keyboard("x");
+    await expect(args.onValueChange).toHaveBeenCalledTimes(2);
+  },
+};
+export const ConfirmInRowDisabled: Story = {
+  args: { commit: "confirm", focusable: false, disabled: true },
+  play: async ({ canvasElement, userEvent, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("radiogroup", { name: "Track rating" })).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(canvas.getByRole("radio", { name: "4 stars" }));
+    await expect(args.onValueChange).not.toHaveBeenCalled();
   },
 };

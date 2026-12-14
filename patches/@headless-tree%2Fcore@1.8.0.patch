@@ -25,10 +25,18 @@ index 4e48e196d41e710b8e619ea690511b51c794f1b4..93fd4fb3f0200b483f67fe6bde43ef87
      };
      treeInstance: {};
 diff --git a/dist/index.js b/dist/index.js
-index 7b5870b65d8b434c4fdc92c0d8d866539d750a11..65b661a0fa2b440150e96096bcb70ac3c9531b67 100644
+index 7b5870b65d8b434c4fdc92c0d8d866539d750a11..7484e8efb907dc46eec32841dbb643eb20bc0133 100644
 --- a/dist/index.js
 +++ b/dist/index.js
-@@ -1078,6 +1078,7 @@ var hotkeysCoreController = {
+@@ -220,6 +220,7 @@ var treeFeature = {
+         const focusedItem = tree.getFocusedItem();
+         (_b = (_a = tree.getConfig()).scrollToItem) == null ? void 0 : _b.call(_a, focusedItem);
+         yield poll(() => focusedItem.getElement() !== null, 20, 500);
++        if (tree.getFocusedItem().getId() !== focusedItem.getId()) return;
+         const focusedElement = focusedItem.getElement();
+         if (!focusedElement) {
+           (_c = tree.getItems()[0]) == null ? void 0 : _c.setFocused();
+@@ -1078,6 +1079,7 @@ var hotkeysCoreController = {
      dataRef.current.pressedKeys = /* @__PURE__ */ new Set();
    },
    dispatchKeyDown: (tree, dataRef, eventLike, options = {}) => {
@@ -36,7 +44,7 @@ index 7b5870b65d8b434c4fdc92c0d8d866539d750a11..65b661a0fa2b440150e96096bcb70ac3
      var _a, _b, _c, _d, _e;
      const { isInputFocused = false, releaseAfterDispatch = false } = options;
      const { ignoreHotkeysOnInputs, onTreeHotkey, hotkeys } = tree.getConfig();
-@@ -1090,6 +1091,24 @@ var hotkeysCoreController = {
+@@ -1090,6 +1092,24 @@ var hotkeysCoreController = {
      });
      (_d = (_c = dataRef.current).pressedKeys) != null ? _d : _c.pressedKeys = /* @__PURE__ */ new Set();
      const isNewKey = !dataRef.current.pressedKeys.has(resolvedCode);
@@ -61,7 +69,7 @@ index 7b5870b65d8b434c4fdc92c0d8d866539d750a11..65b661a0fa2b440150e96096bcb70ac3
      if (resolvedCode) {
        dataRef.current.pressedKeys.add(resolvedCode);
      }
-@@ -1148,7 +1167,30 @@ var hotkeysCoreFeature = {
+@@ -1148,7 +1168,30 @@ var hotkeysCoreFeature = {
    onTreeMount: (tree, element) => {
      const data = tree.getDataRef();
      const keydown = (e) => {
@@ -93,11 +101,91 @@ index 7b5870b65d8b434c4fdc92c0d8d866539d750a11..65b661a0fa2b440150e96096bcb70ac3
        hotkeysCoreController.dispatchKeyDown(tree, data, e, {
          isInputFocused,
          releaseAfterDispatch: isInputFocused
+@@ -1562,17 +1605,33 @@ var getDragTarget = (e, item, tree, hasDataTransferPayload, canReorder = tree.ge
+ };
+ 
+ // src/features/drag-and-drop/feature.ts
++var collapseSpringOpenedFolders = (dataRef, tree, keepItem) => {
++  var _a, _b, _c;
++  const opened = dataRef.current.springOpenedFolders;
++  if (!opened || opened.size === 0) return;
++  const keep = /* @__PURE__ */ new Set();
++  for (let current = keepItem; current; current = (_c = current.getParent) == null ? void 0 : _c.call(current)) keep.add(current.getId());
++  for (const id of opened) {
++    if (keep.has(id)) continue;
++    const folder = tree.getItemInstance(id);
++    if ((_b = (_a = folder == null ? void 0 : folder.isExpanded) == null ? void 0 : _a.call(folder)) != null ? _b : false) folder.collapse();
++  }
++  opened.clear();
++};
+ var handleAutoOpenFolder = (dataRef, tree, item, placement) => {
+   const { openOnDropDelay } = tree.getConfig();
+   const dragCode = dataRef.current.lastDragCode;
++  clearTimeout(dataRef.current.autoExpandTimeout);
+   if (!openOnDropDelay || !item.isFolder() || item.isExpanded() || placement.type !== 2 /* MakeChild */) {
+     return;
+   }
+-  clearTimeout(dataRef.current.autoExpandTimeout);
+   dataRef.current.autoExpandTimeout = setTimeout(() => {
++    var _a;
+     if (dragCode !== dataRef.current.lastDragCode || !dataRef.current.lastAllowDrop)
+       return;
+     item.expand();
++    (_a = dataRef.current).springOpenedFolders != null ? _a.springOpenedFolders : _a.springOpenedFolders = /* @__PURE__ */ new Set();
++    dataRef.current.springOpenedFolders.add(item.getId());
+   }, openOnDropDelay);
+ };
+ var defaultCanDropForeignDragObject = () => false;
+@@ -1592,6 +1651,9 @@ var dragAndDropFeature = {
+   },
+   onTreeMount: (tree) => {
+     const listener = () => {
++      const dataRef = tree.getDataRef();
++      clearTimeout(dataRef.current.autoExpandTimeout);
++      collapseSpringOpenedFolders(dataRef, tree, null);
+       tree.applySubStateUpdate("dnd", null);
+     };
+     tree.getDataRef().current.windowDragEndListener = listener;
+@@ -1657,6 +1719,8 @@ var dragAndDropFeature = {
+         onDrop: (e) => __async(null, null, function* () {
+           var _a, _b, _c;
+           const dataRef = tree.getDataRef();
++          clearTimeout(dataRef.current.autoExpandTimeout);
++          collapseSpringOpenedFolders(dataRef, tree, null);
+           const target = { item: tree.getRootItem() };
+           if (!canDrop(e.dataTransfer, target, tree)) {
+             return;
+@@ -1712,6 +1776,7 @@ var dragAndDropFeature = {
+         e.preventDefault();
+       },
+       onDragLeave: () => {
++        clearTimeout(tree.getDataRef().current.autoExpandTimeout);
+         setTimeout(() => {
+           var _a;
+           const dataRef = tree.getDataRef();
+@@ -1727,7 +1792,9 @@ var dragAndDropFeature = {
+         var _a, _b, _c;
+         e.stopPropagation();
+         const dataRef = tree.getDataRef();
++        clearTimeout(dataRef.current.autoExpandTimeout);
+         const target = getDragTarget(e, item, tree, true);
++        collapseSpringOpenedFolders(dataRef, tree, target.item);
+         const draggedItems = (_a = tree.getState().dnd) == null ? void 0 : _a.draggedItems;
+         const isValidDrop = canDrop(e.dataTransfer, target, tree);
+         tree.applySubStateUpdate("dnd", {
 diff --git a/dist/index.mjs b/dist/index.mjs
-index f76eabb1c4959514cd160a3415ecd04f37277a1c..f47ad750410a5e1b9e475d3689bbab51aaae84ce 100644
+index f76eabb1c4959514cd160a3415ecd04f37277a1c..1aa2f59eb04e9878412de566aa1f80451f8b90b4 100644
 --- a/dist/index.mjs
 +++ b/dist/index.mjs
-@@ -1033,6 +1033,7 @@ var hotkeysCoreController = {
+@@ -175,6 +175,7 @@ var treeFeature = {
+         const focusedItem = tree.getFocusedItem();
+         (_b = (_a = tree.getConfig()).scrollToItem) == null ? void 0 : _b.call(_a, focusedItem);
+         yield poll(() => focusedItem.getElement() !== null, 20, 500);
++        if (tree.getFocusedItem().getId() !== focusedItem.getId()) return;
+         const focusedElement = focusedItem.getElement();
+         if (!focusedElement) {
+           (_c = tree.getItems()[0]) == null ? void 0 : _c.setFocused();
+@@ -1033,6 +1034,7 @@ var hotkeysCoreController = {
      dataRef.current.pressedKeys = /* @__PURE__ */ new Set();
    },
    dispatchKeyDown: (tree, dataRef, eventLike, options = {}) => {
@@ -105,7 +193,7 @@ index f76eabb1c4959514cd160a3415ecd04f37277a1c..f47ad750410a5e1b9e475d3689bbab51
      var _a, _b, _c, _d, _e;
      const { isInputFocused = false, releaseAfterDispatch = false } = options;
      const { ignoreHotkeysOnInputs, onTreeHotkey, hotkeys } = tree.getConfig();
-@@ -1045,6 +1046,24 @@ var hotkeysCoreController = {
+@@ -1045,6 +1047,24 @@ var hotkeysCoreController = {
      });
      (_d = (_c = dataRef.current).pressedKeys) != null ? _d : _c.pressedKeys = /* @__PURE__ */ new Set();
      const isNewKey = !dataRef.current.pressedKeys.has(resolvedCode);
@@ -130,7 +218,7 @@ index f76eabb1c4959514cd160a3415ecd04f37277a1c..f47ad750410a5e1b9e475d3689bbab51
      if (resolvedCode) {
        dataRef.current.pressedKeys.add(resolvedCode);
      }
-@@ -1103,7 +1122,30 @@ var hotkeysCoreFeature = {
+@@ -1103,7 +1123,30 @@ var hotkeysCoreFeature = {
    onTreeMount: (tree, element) => {
      const data = tree.getDataRef();
      const keydown = (e) => {
@@ -162,6 +250,78 @@ index f76eabb1c4959514cd160a3415ecd04f37277a1c..f47ad750410a5e1b9e475d3689bbab51
        hotkeysCoreController.dispatchKeyDown(tree, data, e, {
          isInputFocused,
          releaseAfterDispatch: isInputFocused
+@@ -1517,17 +1560,33 @@ var getDragTarget = (e, item, tree, hasDataTransferPayload, canReorder = tree.ge
+ };
+ 
+ // src/features/drag-and-drop/feature.ts
++var collapseSpringOpenedFolders = (dataRef, tree, keepItem) => {
++  var _a, _b, _c;
++  const opened = dataRef.current.springOpenedFolders;
++  if (!opened || opened.size === 0) return;
++  const keep = /* @__PURE__ */ new Set();
++  for (let current = keepItem; current; current = (_c = current.getParent) == null ? void 0 : _c.call(current)) keep.add(current.getId());
++  for (const id of opened) {
++    if (keep.has(id)) continue;
++    const folder = tree.getItemInstance(id);
++    if ((_b = (_a = folder == null ? void 0 : folder.isExpanded) == null ? void 0 : _a.call(folder)) != null ? _b : false) folder.collapse();
++  }
++  opened.clear();
++};
+ var handleAutoOpenFolder = (dataRef, tree, item, placement) => {
+   const { openOnDropDelay } = tree.getConfig();
+   const dragCode = dataRef.current.lastDragCode;
++  clearTimeout(dataRef.current.autoExpandTimeout);
+   if (!openOnDropDelay || !item.isFolder() || item.isExpanded() || placement.type !== 2 /* MakeChild */) {
+     return;
+   }
+-  clearTimeout(dataRef.current.autoExpandTimeout);
+   dataRef.current.autoExpandTimeout = setTimeout(() => {
++    var _a;
+     if (dragCode !== dataRef.current.lastDragCode || !dataRef.current.lastAllowDrop)
+       return;
+     item.expand();
++    (_a = dataRef.current).springOpenedFolders != null ? _a.springOpenedFolders : _a.springOpenedFolders = /* @__PURE__ */ new Set();
++    dataRef.current.springOpenedFolders.add(item.getId());
+   }, openOnDropDelay);
+ };
+ var defaultCanDropForeignDragObject = () => false;
+@@ -1547,6 +1606,9 @@ var dragAndDropFeature = {
+   },
+   onTreeMount: (tree) => {
+     const listener = () => {
++      const dataRef = tree.getDataRef();
++      clearTimeout(dataRef.current.autoExpandTimeout);
++      collapseSpringOpenedFolders(dataRef, tree, null);
+       tree.applySubStateUpdate("dnd", null);
+     };
+     tree.getDataRef().current.windowDragEndListener = listener;
+@@ -1612,6 +1674,8 @@ var dragAndDropFeature = {
+         onDrop: (e) => __async(null, null, function* () {
+           var _a, _b, _c;
+           const dataRef = tree.getDataRef();
++          clearTimeout(dataRef.current.autoExpandTimeout);
++          collapseSpringOpenedFolders(dataRef, tree, null);
+           const target = { item: tree.getRootItem() };
+           if (!canDrop(e.dataTransfer, target, tree)) {
+             return;
+@@ -1667,6 +1731,7 @@ var dragAndDropFeature = {
+         e.preventDefault();
+       },
+       onDragLeave: () => {
++        clearTimeout(tree.getDataRef().current.autoExpandTimeout);
+         setTimeout(() => {
+           var _a;
+           const dataRef = tree.getDataRef();
+@@ -1682,7 +1747,9 @@ var dragAndDropFeature = {
+         var _a, _b, _c;
+         e.stopPropagation();
+         const dataRef = tree.getDataRef();
++        clearTimeout(dataRef.current.autoExpandTimeout);
+         const target = getDragTarget(e, item, tree, true);
++        collapseSpringOpenedFolders(dataRef, tree, target.item);
+         const draggedItems = (_a = tree.getState().dnd) == null ? void 0 : _a.draggedItems;
+         const isValidDrop = canDrop(e.dataTransfer, target, tree);
+         tree.applySubStateUpdate("dnd", {
 diff --git a/src/features/hotkeys-core/feature.ts b/src/features/hotkeys-core/feature.ts
 index 69678740dd4168099a19778f0a3b5dd7111cb0b6..e4eb7a3c084af4874edfad918d1001b353a51ccc 100644
 --- a/src/features/hotkeys-core/feature.ts

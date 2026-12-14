@@ -20,7 +20,7 @@ import type { ComponentProps, FocusEvent, KeyboardEvent, MouseEvent, ReactElemen
 import type { IDensityProps } from "../../density/types.js";
 import { cn } from "../../utils/cn.js";
 import { Button } from "../Button.js";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../Tooltip.js";
+import { Tooltip, TooltipContent } from "../Tooltip.js";
 import { use, useId } from "react";
 import { TreeTabStopContext } from "./TreeTabStopContext.js";
 
@@ -76,7 +76,10 @@ type TreeItemProps<T> = useRender.ComponentProps<"div", TreeItemState> &
     marker?: ReactNode;
     /** The registered native link owns row focus; disclosure and actions remain siblings. */
     linkProps?: useRender.ComponentProps<"a", TreeItemState>;
-    /** Domain-controlled drag feedback; omitted rows have no tooltip wrapper. */
+    /**
+     * Domain-controlled drag feedback: while `open`, a tooltip anchored to the row shows `content` and describes the
+     * row. A closed hint mounts nothing, so a long tree pays for one tooltip at a time.
+     */
     dropHint?: { content: ReactNode; open: boolean; side?: "top" | "right" | "bottom" | "left" };
     /**
      * Secondary text at the row's end, such as a count. It is the item's accessible description, never part of its
@@ -215,7 +218,9 @@ export function TreeItem<T>({
 }: TreeItemProps<T>): ReactElement {
   const tabStop = use(TreeTabStopContext);
   const descriptionId = useId();
+  const hintId = useId();
   const hasDescription = (description !== undefined && description !== null) || Boolean(descriptionLabel);
+  const describedBy = [hasDescription && descriptionId, dropHint?.open && hintId].filter(Boolean).join(" ");
   const registered = item.getProps();
   const nativeProps: typeof registered = {
     ...registered,
@@ -224,9 +229,8 @@ export function TreeItem<T>({
     // The name is the visible label (Label in Name): icons, the disclosure, the description and actions are hidden
     // from it. An endEnhancer's text and an editor sit inside the row, so those rows keep the item name as a label.
     "aria-label": endEnhancer || isEditing ? registered["aria-label"] : undefined,
-    "aria-describedby": hasDescription ? descriptionId : undefined,
+    "aria-describedby": describedBy || undefined,
   };
-  const hintId = useId();
   const activate = useAnalyticsCallback<[MouseEvent<HTMLElement>]>(
     "TreeItem",
     analytics,
@@ -481,13 +485,22 @@ export function TreeItem<T>({
     ),
     state,
   });
-  return dropHint ? (
-    <Tooltip open={dropHint.open} triggerId={hintId}>
-      <TooltipTrigger id={hintId} render={element} />
-      <TooltipContent side={dropHint.side}>{dropHint.content}</TooltipContent>
-    </Tooltip>
-  ) : (
-    element
+  return (
+    <>
+      {element}
+      {dropHint?.open && (
+        <Tooltip open>
+          <TooltipContent
+            id={hintId}
+            anchor={() => item.getElement() ?? null}
+            side={dropHint.side}
+            className="pointer-events-none max-w-44"
+          >
+            {dropHint.content}
+          </TooltipContent>
+        </Tooltip>
+      )}
+    </>
   );
 }
 export type { TreeItemProps };

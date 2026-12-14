@@ -1,5 +1,5 @@
 import { createColumnHelper, useTable, type ColumnFiltersState } from "@tanstack/react-table";
-import type { ReactElement } from "react";
+import { useState, type ReactElement } from "react";
 import { Input } from "../../Input";
 import {
   DataGrid,
@@ -19,7 +19,18 @@ const columns = helper.columns([
     header: "Tempo",
     enableGlobalFilter: false,
     filterFn: "inNumberRange",
-    meta: { label: "Tempo", filter: { variant: "range", step: 0.1, format: { maximumFractionDigits: 1 } } },
+    meta: {
+      label: "Tempo",
+      filter: {
+        variant: "range",
+        step: 0.1,
+        format: { maximumFractionDigits: 1 },
+        presets: [
+          { label: "Up to 125", bounds: [null, 125] },
+          { label: "130 and up", bounds: [130, null] },
+        ],
+      },
+    },
   }),
   helper.accessor("genre", {
     header: "Genre",
@@ -70,13 +81,16 @@ interface IFilteredDataGridExampleProps {
   initialFilters?: ColumnFiltersState;
   /** Choices added to the tags found in the recordings, or replacing them under the same column ID. */
   options?: DataGridFilterOptions;
+  disabledReasons?: Readonly<Partial<Record<string, string>>>;
 }
 
 export function FilteredDataGridExample({
   recordings,
   initialFilters = [],
   options,
+  disabledReasons,
 }: IFilteredDataGridExampleProps): ReactElement {
+  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const tags = [...new Set(recordings.flatMap((recording) => recording.tags))].sort();
   const filterOptions: DataGridFilterOptions = {
     tags: tags.map((tag) => ({ label: tag, value: tag })),
@@ -104,9 +118,17 @@ export function FilteredDataGridExample({
               value={typeof table.state.globalFilter === "string" ? table.state.globalFilter : ""}
               onChange={(event) => table.setGlobalFilter(event.target.value)}
             />
-            <DataGridFilters table={table} options={filterOptions} />
+            <DataGridFilters
+              table={table}
+              options={filterOptions}
+              disabledReasons={disabledReasons}
+              onOpenChange={setIsFiltersOpen}
+            />
           </div>
           <DataGridFilterSummary table={table} options={filterOptions} />
+          <p data-testid="FiltersPanelState" className="sr-only">
+            {isFiltersOpen ? "open" : "closed"}
+          </p>
         </div>
       }
     />

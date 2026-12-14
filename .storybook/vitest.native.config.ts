@@ -11,6 +11,7 @@ import { nativeWheel } from "./nativeWheel.ts";
 import { nativeTouch } from "./nativeTouch.ts";
 import { beginResourceRequests, endResourceRequests } from "./nativeResourceRequests.js";
 import { treeDropGeometry } from "./treeDropGeometry.ts";
+import { treeHoverDrag } from "./treeHoverDrag.ts";
 import { prototypeSourceAliases } from "./prototypeSourceAliases.ts";
 import { browserDependencies } from "./browserDependencies.ts";
 
@@ -102,6 +103,7 @@ export default defineConfig({
       screenshotDirectory: ".tmp/native-browser-screenshots",
       commands: {
         treeDropGeometry,
+        treeHoverDrag,
         emulateForcedColors,
         emulateContrast,
         emulateColorScheme,

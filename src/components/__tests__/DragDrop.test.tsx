@@ -10,6 +10,7 @@ import type { IDragDropItem } from "../../drag-drop/types";
 import { renderToString } from "react-dom/server";
 import { useDragDrop } from "../../hooks/useDragDrop";
 import { useDropTarget } from "../../hooks/useDropTarget";
+import { useDragSource } from "../../hooks/useDragSource";
 import "../../../.storybook/preview.css";
 import {
   Tree,
@@ -190,6 +191,76 @@ test("composed tree rows preserve native before/after drop geometry through menu
   await expect.element(second).toHaveFocus();
 });
 
+const springItems: Record<string, ITreeData> = {
+  root: { name: "Root", children: ["crates", "inbox", "loose"] },
+  crates: { name: "Crates", children: ["house"] },
+  house: { name: "House" },
+  inbox: { name: "Inbox", children: ["new"] },
+  new: { name: "New" },
+  loose: { name: "Loose" },
+};
+
+function SpringTree(): ReactElement {
+  const [result, setResult] = useState("Waiting");
+  const tree = useTree<ITreeData>({
+    rootItemId: "root",
+    getItemName: (item) => item.getItemData().name,
+    isItemFolder: (item) => Boolean(item.getItemData().children),
+    dataLoader: {
+      getItem: (id) => springItems[id]!,
+      getChildren: (id) => springItems[id]?.children ?? [],
+    },
+    openOnDropDelay: 300,
+    indent: 20,
+    onDrop: (items, target) => setResult(`${items.map((item) => item.getId()).join()} into ${target.item.getId()}`),
+    features: [syncDataLoaderFeature, hotkeysCoreFeature, selectionFeature, dragAndDropFeature],
+  });
+  return (
+    <>
+      <Tree
+        tree={tree}
+        label="Crates"
+        showDropIndicator={false}
+        renderItem={(item) => (
+          <TreeItem
+            item={item}
+            dropHint={{ content: `Drop into ${item.getItemName()}`, open: item.isUnorderedDragTarget() }}
+          />
+        )}
+      />
+      <output aria-label="Spring drop">{result}</output>
+    </>
+  );
+}
+
+test("a hovered folder springs open, describes the drop, and closes again when the drop lands elsewhere", async () => {
+  const screen = await render(<SpringTree />);
+  const state = await commands.treeHoverDrag("Loose", "Crates", 700, "Inbox");
+  expect(state.expanded).toBe("true");
+  expect(state.description).toBe("Drop into Crates");
+  expect(state.hasIndicator).toBe(false);
+  await expect.element(screen.getByRole("status", { name: "Spring drop" })).toHaveTextContent("loose into inbox");
+  await expect.element(page.getByRole("treeitem", { name: "Crates" })).toHaveAttribute("aria-expanded", "false");
+  await expect.element(page.getByText("Drop into Crates", { exact: true })).not.toBeInTheDocument();
+});
+
+test("a folder the drop lands in stays open, and an abandoned drag closes what it opened", async () => {
+  const screen = await render(<SpringTree />);
+  await commands.treeHoverDrag("Loose", "Crates", 700, "Crates");
+  await expect.element(screen.getByRole("status", { name: "Spring drop" })).toHaveTextContent("loose into crates");
+  await expect.element(page.getByRole("treeitem", { name: "Crates" })).toHaveAttribute("aria-expanded", "true");
+  const state = await commands.treeHoverDrag("Loose", "Inbox", 700, null);
+  expect(state.expanded).toBe("true");
+  await expect.element(page.getByRole("treeitem", { name: "Inbox" })).toHaveAttribute("aria-expanded", "false");
+});
+
+test("a short hover leaves a folder closed", async () => {
+  await render(<SpringTree />);
+  const state = await commands.treeHoverDrag("Loose", "Crates", 100, "Inbox");
+  expect(state.expanded).toBe("false");
+  await expect.element(page.getByRole("treeitem", { name: "Crates" })).toHaveAttribute("aria-expanded", "false");
+});
+
 test("nested outdenting places the insertion line after the complete subtree", async () => {
   const screen = await render(<TreeExample />);
   await page.getByRole("treeitem", { name: "Folder" }).click();
@@ -224,11 +295,17 @@ test("requires a provider for drag and drop hooks", () => {
     return <p>{context.active?.type}</p>;
   }
   expect(() => renderToString(<Probe />)).toThrow("Drag and drop requires DragDropProvider.");
+  function SourceProbe(): ReactElement {
+    const source = useDragSource({ type: "application/x-test", data: null, labels: ["Probe"] });
+    return <p>{String(source.isDragging)}</p>;
+  }
+  expect(() => renderToString(<SourceProbe />)).toThrow("Drag and drop requires DragDropProvider.");
 });
 
 interface IExampleProps {
   type?: string;
-  labels?: readonly string[];
+  labels?: readonly string[] | (() => readonly string[]);
+  getAnnouncement?: (item: IDragDropItem) => string | undefined;
   disabled?: boolean;
   canDrop?: (item: IDragDropItem) => boolean;
 }
@@ -238,6 +315,7 @@ function Example({
   labels = ["First light"],
   disabled,
   canDrop,
+  getAnnouncement,
 }: IExampleProps): ReactElement {
   const [result, setResult] = useState("Waiting");
   return (
@@ -249,6 +327,7 @@ function Example({
         <DropTarget
           accept={["application/x-test"]}
           canDrop={canDrop}
+          getAnnouncement={getAnnouncement}
           getDropEffect={(_item, event) => (event.altKey ? "copy" : "move")}
           onDrop={(item, event) =>
             setResult(
@@ -272,6 +351,35 @@ test("native dragging transfers the payload and labels and cleans up its preview
     .element(screen.getByRole("status", { name: "Result" }))
     .toHaveTextContent('{"data":{"title":"First light"},"alt":false,"text":"First light"}');
   await expect.element(screen.getByRole("status", { name: "Drag status" })).toHaveTextContent("");
+});
+
+test("a source derives its labels when the drag starts", async () => {
+  let reads = 0;
+  const labels = (): readonly string[] => {
+    reads += 1;
+    return ["First light", "Low orbit"];
+  };
+  const screen = await render(<Example labels={labels} />);
+  expect(reads).toBe(0);
+  await page.getByRole("button", { name: "Source" }).dropTo(page.getByRole("button", { name: "Target" }));
+  await expect
+    .element(screen.getByRole("status", { name: "Result" }))
+    .toHaveTextContent(String.raw`{"data":{"title":"First light"},"alt":false,"text":"First light\nLow orbit"}`);
+  expect(reads).toBe(1);
+});
+
+test("the drag status announces the hovered target's effect", async () => {
+  const screen = await render(<Example getAnnouncement={(item) => `Move ${item.labels.length} item to Target`} />);
+  const status = screen.getByRole("status", { name: "Drag status" }).element();
+  await expect.element(status).toHaveAttribute("aria-atomic", "true");
+  const announced: string[] = [];
+  const observer = new MutationObserver(() => announced.push(status.textContent ?? ""));
+  observer.observe(status, { childList: true, characterData: true, subtree: true });
+  await page.getByRole("button", { name: "Source" }).dropTo(page.getByRole("button", { name: "Target" }));
+  observer.disconnect();
+  expect(announced).toContain("1 item being dragged");
+  expect(announced).toContain("Move 1 item to Target");
+  await expect.element(status).toHaveTextContent("");
 });
 
 test("Alt is preserved for native copy operations", async () => {
@@ -327,14 +435,17 @@ test("retains accepted feedback after leaving a target so exit hints keep their 
     .toHaveTextContent('{"type":"application/x-test","isAlt":false,"effect":"move"}');
 });
 
-test.each([{ type: "application/x-unrelated" }, { canDrop: () => false }, { disabled: true }, { labels: [] }])(
-  "rejects unavailable or unrelated drag operations %#",
-  async (options) => {
-    const screen = await render(<Example {...options} />);
-    await page.getByRole("button", { name: "Source" }).dropTo(page.getByRole("button", { name: "Target" }));
-    await expect.element(screen.getByRole("status", { name: "Result" })).toHaveTextContent("Waiting");
-  },
-);
+test.each([
+  { type: "application/x-unrelated" },
+  { canDrop: () => false },
+  { disabled: true },
+  { labels: [] },
+  { labels: () => [] },
+])("rejects unavailable or unrelated drag operations %#", async (options) => {
+  const screen = await render(<Example {...options} />);
+  await page.getByRole("button", { name: "Source" }).dropTo(page.getByRole("button", { name: "Target" }));
+  await expect.element(screen.getByRole("status", { name: "Result" })).toHaveTextContent("Waiting");
+});
 
 test("accepts native drags that started outside the provider and preserves non-JSON text", async () => {
   function ExternalExample(): ReactElement {

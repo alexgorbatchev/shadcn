@@ -382,6 +382,46 @@ export const NarrowStrip: Story = {
   },
 };
 
+/** Expand raises a narrow strip to `maxStripSize`; turning it off restores the height it had. */
+export const NarrowStripExpand: Story = {
+  render: function Example(args) {
+    const key = useId();
+    const [expanded, setExpanded] = useState(false);
+    return (
+      <div className="flex h-96 w-[600px] flex-col gap-2">
+        <Button onClick={() => setExpanded(!expanded)}>{expanded ? "Restore height" : "Expand"}</Button>
+        <SplitView
+          {...args}
+          storageKey={key}
+          sidebarLabel="Tags"
+          resizeLabel="Resize tags"
+          sidebarPosition="end"
+          sidebarExpanded={expanded}
+          wideQuery="(min-width: 100000px)"
+          narrowLayout="strip"
+          maxStripSize="60%"
+          layout="fill"
+          sidebar={<button type="button">Dark</button>}
+        >
+          <input aria-label="Draft answer" defaultValue="" />
+        </SplitView>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const strip = canvas.getByRole("complementary", { name: "Tags" });
+    const handle = canvas.getByRole("separator", { name: "Resize tags" });
+    await waitFor(() => expect(handle).toHaveAttribute("aria-valuenow", "40"));
+    await userEvent.click(canvas.getByRole("button", { name: "Expand" }));
+    await waitFor(() => expect(handle).toHaveAttribute("aria-valuenow", "60"));
+    await expect(handle).toHaveAttribute("aria-valuemax", "60");
+    await userEvent.click(canvas.getByRole("button", { name: "Restore height" }));
+    await waitFor(() => expect(handle).toHaveAttribute("aria-valuenow", "40"));
+    await expect(strip).toBeVisible();
+  },
+};
+
 /** A dock closed while its workspace was still narrow opens at its default width once there is room. */
 export const DockOpensAtDefaultWidth: Story = {
   render: function Example(args) {

@@ -22,19 +22,22 @@ export function DataGridSelectHeader<T extends RowData>({
       })}
     >
       {() => {
-        const rows = table
-          .getFilteredRowModel()
-          .flatRows.filter(
-            (row) => row.getCanSelect() && row.getParentRows().every((parent) => parent.getCanSelectSubRows()),
-          );
-        const selected = rows.filter((row) => row.getIsSelected()).length;
+        // One pass over every filtered row; top-level rows have no parents to ask about sub-row selection.
+        let total = 0;
+        let selected = 0;
+        for (const row of table.getFilteredRowModel().flatRows) {
+          if (!row.getCanSelect()) continue;
+          if (row.depth > 0 && !row.getParentRows().every((parent) => parent.getCanSelectSubRows())) continue;
+          total += 1;
+          if (row.getIsSelected()) selected += 1;
+        }
         return (
           <Checkbox
             aria-label={label}
             density={density}
-            disabled={rows.length === 0}
-            checked={rows.length > 0 && selected === rows.length}
-            indeterminate={selected > 0 && selected < rows.length}
+            disabled={total === 0}
+            checked={total > 0 && selected === total}
+            indeterminate={selected > 0 && selected < total}
             onCheckedChange={(checked) => table.toggleAllRowsSelected(checked)}
           />
         );

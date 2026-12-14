@@ -95,6 +95,7 @@ interface IVirtualDataGridExampleProps {
   renderRow?: (row: DataGridRow<GridFile>, props: IVirtualDataGridRowProps) => ReactNode;
   /** Gives the grid a row cursor with these options. */
   cursor?: IDataGridRowCursorOptions;
+  columnOptionsPresentation?: "popover" | "sheet";
 }
 
 export function VirtualDataGridExample({
@@ -110,6 +111,7 @@ export function VirtualDataGridExample({
   retainedRowIds,
   renderRow,
   cursor,
+  columnOptionsPresentation,
 }: IVirtualDataGridExampleProps): ReactElement {
   const hasCursor = cursor !== undefined;
   const [hiddenIds, setHiddenIds] = useState<readonly string[]>([]);
@@ -178,6 +180,7 @@ export function VirtualDataGridExample({
       <div className="flex shrink-0 justify-end">
         <DataGridColumnOptions
           table={table}
+          presentation={columnOptionsPresentation}
           hiddenLabels={hiddenIds.map((id) => table.getColumn(id)?.columnDef.meta?.label ?? id)}
         />
       </div>

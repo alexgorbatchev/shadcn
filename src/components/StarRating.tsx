@@ -1,5 +1,5 @@
 import { AnalyticsButton } from "./analytics/AnalyticsButton.js";
-import { useState, type FocusEvent, type ReactElement } from "react";
+import { useState, type FocusEvent, type KeyboardEvent, type ReactElement } from "react";
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "./RadioGroup.js";
 import { StarIcon, CircleOffIcon } from "lucide-react";
@@ -35,6 +35,12 @@ interface IStarRatingProps extends IDensityProps, IAnalyticsProps {
 const ITEM_SIZES = { comfortable: "size-5", compact: "size-4", desktop: "size-6", touch: "size-control" } as const;
 const STAR_SIZES = { comfortable: "size-3.5", compact: "size-3", desktop: "size-4", touch: "size-5" } as const;
 const CLEAR_SIZES = { comfortable: "size-3", compact: "size-2.5", desktop: "size-3.5", touch: "size-4" } as const;
+const ARROW_STEPS: Readonly<Record<string, number>> = { ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1 };
+
+// A held or modified Enter belongs to the surrounding shortcuts, never to the rating.
+function isForeignEnter(event: KeyboardEvent): boolean {
+  return event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
+}
 
 /** Five stars and Unrated as one radio group; compact density draws it to fit a single-line row. */
 export function StarRating({
@@ -67,6 +73,70 @@ export function StarRating({
     if (draft !== null && draft !== value) onValueChange(draft);
     setDraft(null);
   };
+  const stars = clearable ? [1, 2, 3, 4, 5, 0] : [1, 2, 3, 4, 5];
+  const starProps = (star: number) => ({
+    "aria-label": star === 0 ? "Unrated" : `${star} ${star === 1 ? "star" : "stars"}`,
+    title: star === 0 ? "Clear rating" : `${star} stars`,
+    className: cn(
+      "inline-flex shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-primary focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+      ITEM_SIZES[density],
+    ),
+    children:
+      star === 0 ? (
+        <CircleOffIcon aria-hidden="true" className={CLEAR_SIZES[density]} />
+      ) : (
+        <StarIcon
+          aria-hidden="true"
+          className={star <= shown ? cn(STAR_SIZES[density], "fill-primary text-primary") : STAR_SIZES[density]}
+        />
+      ),
+  });
+  // Outside the tab order a confirming rating is a pointer affordance of a row that owns the keys, mounted once per
+  // visible row. Native radio buttons keep click-to-rate and the focused draft keys without registering and measuring a
+  // Base UI composite for every row.
+  if (!focusable && isConfirm) {
+    return (
+      <div
+        role="radiogroup"
+        aria-label={label}
+        aria-busy={busy || undefined}
+        aria-disabled={disabled || undefined}
+        data-density={densityProp}
+        className="inline-flex w-fit shrink-0 items-center gap-0.5"
+        onBlur={onBlur}
+      >
+        {stars.map((star, index) => (
+          <AnalyticsButton
+            key={star}
+            {...starProps(star)}
+            component="StarRating"
+            analytics={analytics}
+            type="button"
+            role="radio"
+            tabIndex={-1}
+            disabled={disabled}
+            aria-checked={star === shown}
+            onClick={() => confirm(star)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter") {
+                event.preventDefault();
+                if (!isForeignEnter(event)) confirm(star);
+                return;
+              }
+              const step = ARROW_STEPS[event.key];
+              if (step === undefined || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+              event.preventDefault();
+              event.stopPropagation();
+              const next = (index + step + stars.length) % stars.length;
+              setDraft(stars[next]!);
+              const sibling = event.currentTarget.parentElement?.children[next];
+              if (sibling instanceof HTMLElement) sibling.focus({ preventScroll: true });
+            }}
+          />
+        ))}
+      </div>
+    );
+  }
   return (
     <RadioGroup
       analytics={analytics}
@@ -79,36 +149,26 @@ export function StarRating({
       onValueChange={isConfirm ? (next: number) => setDraft(next) : onValueChange}
       onBlur={onBlur}
     >
-      {[1, 2, 3, 4, 5, ...(clearable ? [0] : [])].map((star) => (
+      {stars.map((star) => (
         <Radio.Root
           key={star}
           value={star}
           nativeButton
           {...(focusable ? {} : { tabIndex: -1 })}
           {...(isConfirm && {
-            // A click or Space confirms the star; Enter, which a radio ignores, confirms the focused draft.
-            onClick: () => confirm(star),
+            // A click or Space confirms the star; Enter, which a radio ignores, confirms the focused draft. The click
+            // skips Base UI's own selection, which would report the star as a draft after it was confirmed.
+            onClick: (event) => {
+              event.preventBaseUIHandler();
+              confirm(star);
+            },
             onKeyDown: (event) => {
-              if (event.key === "Enter") confirm(star);
+              if (event.key === "Enter" && !isForeignEnter(event)) confirm(star);
             },
           })}
           render={<AnalyticsButton component="StarRating" type="button" />}
-          aria-label={star === 0 ? "Unrated" : `${star} ${star === 1 ? "star" : "stars"}`}
-          title={star === 0 ? "Clear rating" : `${star} stars`}
-          className={cn(
-            "inline-flex shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-primary focus-visible:ring-1 focus-visible:ring-ring data-disabled:cursor-not-allowed data-disabled:opacity-50",
-            ITEM_SIZES[density],
-          )}
-        >
-          {star === 0 ? (
-            <CircleOffIcon aria-hidden="true" className={CLEAR_SIZES[density]} />
-          ) : (
-            <StarIcon
-              aria-hidden="true"
-              className={star <= shown ? cn(STAR_SIZES[density], "fill-primary text-primary") : STAR_SIZES[density]}
-            />
-          )}
-        </Radio.Root>
+          {...starProps(star)}
+        />
       ))}
     </RadioGroup>
   );

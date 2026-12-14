@@ -93,3 +93,24 @@ export const FittedColumns: Story = {
     await expect(size).toBeChecked();
   },
 };
+
+export const SheetPresentation: Story = {
+  render: () => <VirtualDataGridExample files={fixture_gridFiles} columnOptionsPresentation="sheet" />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = within(canvasElement.ownerDocument.body);
+    await expect(await canvas.findByText("File 0")).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Columns" }));
+    const sheet = await page.findByRole("dialog", { name: "Columns" });
+    await expect(sheet).toHaveAttribute("data-slot", "sheet-content");
+    const list = within(sheet).getByRole("list", { name: "Columns" });
+    await userEvent.click(within(list).getByRole("checkbox", { name: "Kind" }));
+    // The modal sheet hides the page from the accessibility tree, so the headers are read from the DOM.
+    const headers = (): string[] => [...canvasElement.querySelectorAll("th")].map((header) => header.textContent ?? "");
+    await waitFor(() => expect(headers()).toEqual(["", "Name", "Size"]));
+    await userEvent.click(within(sheet).getByRole("button", { name: "Reset columns" }));
+    await waitFor(() => expect(headers()).toEqual(["", "Name", "Kind", "Size"]));
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(page.queryByRole("dialog", { name: "Columns" })).not.toBeInTheDocument());
+  },
+};

@@ -19,6 +19,7 @@ export type {
   IDataGridFilterControlProps,
   IDataGridOptionsFilter,
   IDataGridRangeFilter,
+  IDataGridRangePreset,
 } from "./DataGrid.js";
 export { DataGridColumnOptions } from "./DataGridColumnOptions.js";
 export { constrainDataGridColumnSizing } from "./constrainDataGridColumnSizing.js";

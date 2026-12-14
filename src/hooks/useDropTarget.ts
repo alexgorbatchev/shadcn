@@ -3,7 +3,14 @@ import { useId, useState } from "react";
 import { useDragDrop } from "./useDragDrop.js";
 import type { IDragDropItem, IDropTarget, IDropTargetOptions } from "../drag-drop/types.js";
 
-export function useDropTarget({ analytics, accept, canDrop, getDropEffect, onDrop }: IDropTargetOptions): IDropTarget {
+export function useDropTarget({
+  analytics,
+  accept,
+  canDrop,
+  getDropEffect,
+  getAnnouncement,
+  onDrop,
+}: IDropTargetOptions): IDropTarget {
   const track = useAnalytics("DropTarget", analytics);
   const { active, over, enter, leave, end } = useDragDrop();
   const id = useId();
@@ -32,7 +39,13 @@ export function useDropTarget({ analytics, accept, canDrop, getDropEffect, onDro
             ? current
             : { type, isAlt: event.altKey, effect },
         );
-        enter({ id, type, isAlt: event.altKey, effect });
+        enter({
+          id,
+          type,
+          isAlt: event.altKey,
+          effect,
+          announcement: item ? getAnnouncement?.(item, event) : undefined,
+        });
       },
       onDragLeave: (event) => {
         if (!(event.relatedTarget instanceof Node) || !event.currentTarget.contains(event.relatedTarget)) leave(id);

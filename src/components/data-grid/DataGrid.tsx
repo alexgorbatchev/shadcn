@@ -60,11 +60,17 @@ import { getDataGridColumnSizeVariables } from "./getDataGridColumnSizeVariables
  * A numeric range. The filter value is `[min, max]`, with `null` for an open end; pair it with
  * `filterFn: "inNumberRange"`. The inputs suggest the range of the rows other filters leave.
  */
+interface IDataGridRangePreset {
+  label: string;
+  bounds: readonly [number | null, number | null];
+}
 interface IDataGridRangeFilter {
   variant: "range";
   /** Names the filter; defaults to the column label. */
   label?: string;
   step?: number;
+  /** Named shortcuts beside the bounds, such as rating presets; each sets both bounds and reads pressed while they match. */
+  presets?: readonly IDataGridRangePreset[];
   /** Formats the bounds in the inputs and the active-filter summary, such as `{ useGrouping: false }` for years. */
   format?: Intl.NumberFormatOptions;
 }
@@ -151,6 +157,10 @@ type DataGridFilterOptions = Readonly<Record<string, readonly ILabelValue[]>>;
 interface IDataGridFilterControlProps<T extends RowData> extends IDataGridControlProps<T> {
   /** Replaces the choices of the options filters it names; other filters keep their column's `meta.filter.options`. */
   options?: DataGridFilterOptions;
+  /** Disables the filters of the columns it names, showing each reason beside its controls. */
+  disabledReasons?: Readonly<Partial<Record<string, string>>>;
+  /** Reports the popover opening and closing, so callers can compute costly choices only while it is open. */
+  onOpenChange?: (open: boolean) => void;
 }
 type DataGridRow<T extends RowData> = Row<DataGridFeatures, T>;
 type DataGridColumn<T extends RowData> = Column<DataGridFeatures, T, CellData>;
@@ -500,4 +510,5 @@ export type {
   IDataGridFilterControlProps,
   IDataGridOptionsFilter,
   IDataGridRangeFilter,
+  IDataGridRangePreset,
 };

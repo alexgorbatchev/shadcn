@@ -1,6 +1,6 @@
 export { Tree } from "./Tree.js";
 export { TreeItem, TreeItemAction, TreeItemDot, TreeItemStatusIcon } from "./TreeItem.js";
-export type { TreeProps } from "./Tree.js";
+export type { ITreeRowWindow, TreeProps } from "./Tree.js";
 export type { TreeItemProps, TreeItemStatus } from "./TreeItem.js";
 export { useTree, AssistiveTreeDescription } from "@headless-tree/react";
 export {

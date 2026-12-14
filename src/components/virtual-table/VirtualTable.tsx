@@ -1,5 +1,6 @@
 import {
   Fragment,
+  memo,
   useCallback,
   useMemo,
   useRef,
@@ -9,7 +10,13 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
-import { defaultRangeExtractor, useVirtualizer, type Range } from "@tanstack/react-virtual";
+import {
+  defaultRangeExtractor,
+  measureElement as measureRowElement,
+  useVirtualizer,
+  type Range,
+  type Virtualizer,
+} from "@tanstack/react-virtual";
 import { Table, TableBody, TableHeader } from "../Table.js";
 
 export interface IVirtualTableRowProps {
@@ -30,6 +37,8 @@ interface IVirtualTableProps<T> {
   height?: "auto" | "fill";
   estimateRowHeight?: number;
   overscan?: number;
+  /** Whether a scroll offset change synchronously refreshes the visible row range. Defaults to true. */
+  useFlushSync?: boolean;
   retainedKeys?: readonly Key[];
   layout?: ComponentProps<typeof Table>["layout"];
   /**
@@ -37,6 +46,36 @@ interface IVirtualTableProps<T> {
    * becomes a `grid` and the scroll region leaves the tab order, so the grid is one tab stop.
    */
   isRowGrid?: boolean;
+}
+
+interface IVirtualTableRowComponentProps<T> {
+  item: T;
+  index: number;
+  renderRow: (item: T, props: IVirtualTableRowProps) => ReactNode;
+  measureElement: (element: HTMLTableRowElement | null) => void;
+}
+
+// Mounted rows keep their elements when the range changes; only the spacers and the rows entering or leaving render.
+const VirtualTableRow = memo(function VirtualTableRow<T>({
+  item,
+  index,
+  renderRow,
+  measureElement,
+}: IVirtualTableRowComponentProps<T>): ReactNode {
+  return renderRow(item, { ref: measureElement, "data-index": index, "aria-rowindex": index + 2 });
+}) as <T>(props: IVirtualTableRowComponentProps<T>) => ReactNode;
+
+// A hidden row has no layout box and measures 0. Its last size stays until the table shows again, so hiding the table
+// neither collapses the rows nor moves the scroll position.
+function measureVisibleRow(
+  element: HTMLTableRowElement,
+  entry: ResizeObserverEntry | undefined,
+  instance: Virtualizer<HTMLDivElement, HTMLTableRowElement>,
+): number {
+  const height = measureRowElement(element, entry, instance);
+  if (height > 0) return height;
+  const index = instance.indexFromElement(element);
+  return instance.measurementsCache[index]?.size ?? instance.options.estimateSize(index);
 }
 
 export function VirtualTable<T>({
@@ -50,6 +89,7 @@ export function VirtualTable<T>({
   height = "auto",
   estimateRowHeight = 80,
   overscan = 5,
+  useFlushSync = true,
   retainedKeys,
   layout = "fixed",
   isRowGrid = false,
@@ -71,10 +111,12 @@ export function VirtualTable<T>({
   const virtualizer = useVirtualizer({
     count: items.length,
     getScrollElement: () => viewport.current,
+    measureElement: measureVisibleRow,
     getItemKey: itemKey,
     estimateSize: () => estimateRowHeight,
     overscan,
     rangeExtractor,
+    useFlushSync,
     // Measuring inside the ResizeObserver callback resizes rows it observes, which the browser reports as an
     // undelivered-notification loop; measuring on the next frame keeps each callback free of layout changes.
     useAnimationFrameWithResizeObserver: true,
@@ -114,15 +156,18 @@ export function VirtualTable<T>({
           {rows.map((row, index) => (
             <Fragment key={row.key}>
               {row.start > (rows[index - 1]?.end ?? 0) && (
-                <tr aria-hidden="true">
+                // The spacer carries a row border, so the row after it collapses the same half border onto its top
+                // as rows after other rows do and measures the same height.
+                <tr aria-hidden="true" className="border-b border-transparent">
                   <td style={{ height: row.start - (rows[index - 1]?.end ?? 0), padding: 0, border: 0 }} />
                 </tr>
               )}
-              {renderRow(items[row.index]!, {
-                ref: virtualizer.measureElement,
-                "data-index": row.index,
-                "aria-rowindex": row.index + 2,
-              })}
+              <VirtualTableRow
+                item={items[row.index]!}
+                index={row.index}
+                renderRow={renderRow}
+                measureElement={virtualizer.measureElement}
+              />
             </Fragment>
           ))}
           {last && virtualizer.getTotalSize() > last.end && (

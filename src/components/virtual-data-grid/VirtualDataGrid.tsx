@@ -1,5 +1,6 @@
 import type { RowData } from "@tanstack/react-table";
 import {
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -44,6 +45,8 @@ interface IVirtualDataGridProps<T extends RowData, TSelected> {
   height?: "auto" | "fill";
   estimateRowHeight?: number;
   overscan?: number;
+  /** Whether a scroll offset change synchronously refreshes the visible row range. Defaults to true. */
+  useFlushSync?: boolean;
   /**
    * Reserve one fill column's native current size and hide optional columns that do not fit, in their chosen order.
    * The fill column may shrink toward `minSize` when only required columns remain. Replaces
@@ -78,6 +81,10 @@ interface IRevealRequest {
 }
 
 const NO_HIDDEN_COLUMNS: readonly string[] = [];
+
+function getRowKey<T extends RowData>(row: DataGridRow<T>): string {
+  return row.id;
+}
 
 const MOVES: Readonly<Record<string, DataGridCursorMove>> = {
   ArrowDown: "next",
@@ -171,6 +178,7 @@ export function VirtualDataGrid<T extends RowData, TSelected>({
   height = "auto",
   estimateRowHeight,
   overscan,
+  useFlushSync,
   fitColumns = false,
   onFitWidthChange,
   onHiddenColumnsChange,
@@ -191,14 +199,15 @@ export function VirtualDataGrid<T extends RowData, TSelected>({
         .getVisibleLeafColumns()
         .filter((column) => hiddenIds.includes(column.id))
         .map(getDataGridColumnLabel);
-  const rows = table.getPrePaginatedRowModel().rows;
+  const rowModel = table.getPrePaginatedRowModel();
+  const rows = rowModel.rows;
   const cursorRowId = rowCursor?.cursorRowId;
   // The cursor row stays rendered while scrolled away, so focus and its tab stop never vanish with virtualization.
   const retained = useMemo(
     () => (cursorRowId === undefined ? retainedRowIds : [...(retainedRowIds ?? []), cursorRowId]),
     [retainedRowIds, cursorRowId],
   );
-  const tabStop = rows.some((row) => row.id === cursorRowId) ? cursorRowId : rows[0]?.id;
+  const tabStop = cursorRowId !== undefined && rowModel.rowsById[cursorRowId] ? cursorRowId : rows[0]?.id;
   const [reveal, setReveal] = useState<IRevealRequest>();
   const latestRows = useRef(rows);
   useEffect(() => {
@@ -225,23 +234,30 @@ export function VirtualDataGrid<T extends RowData, TSelected>({
     if (!viewport || !row) return;
     return revealRow(viewport, row, reveal.focus);
   }, [reveal]);
-  const cursorProps = (row: DataGridRow<T>): Partial<IVirtualDataGridRowProps> =>
-    rowCursor
-      ? {
+  // Mounted rows render again only when the renderer changes: with the cursor, the selection or the caller's renderer.
+  // Row objects keep their identity across selection changes, so the selection this render read is a dependency.
+  const rowSelection = table.atoms.rowSelection.get();
+  const renderVirtualRow = useCallback(
+    (row: DataGridRow<T>, props: IVirtualTableRowProps): ReactNode =>
+      renderRow(row, {
+        ...props,
+        ...(rowCursor && {
           tabIndex: row.id === tabStop ? 0 : -1,
           "aria-selected": row.getIsSelected(),
           "data-cursor": row.id === cursorRowId ? "" : undefined,
           "data-row-id": row.id,
           onFocus: () => rowCursor.setCursor(row.id),
-          onClick: (event) => {
+          onClick: (event: MouseEvent<HTMLTableRowElement>) => {
             if (event.target instanceof Element && event.target.closest(ROW_CONTROLS)) return;
             rowCursor.pointer(row.id, { shift: event.shiftKey, mod: event.metaKey || event.ctrlKey });
           },
-          onKeyDown: (event) => {
+          onKeyDown: (event: KeyboardEvent<HTMLTableRowElement>) => {
             if (rowCursor.keyboard) handleRowKeys(rowCursor, event);
           },
-        }
-      : {};
+        }),
+      }),
+    [renderRow, rowCursor, tabStop, cursorRowId, rowSelection],
+  );
   return (
     <div
       ref={scope}
@@ -257,17 +273,18 @@ export function VirtualDataGrid<T extends RowData, TSelected>({
         )}
         <VirtualTable
           items={rows}
-          getItemKey={(row) => row.id}
+          getItemKey={getRowKey}
           label={label}
           maxHeight={maxHeight}
           height={height}
           estimateRowHeight={estimateRowHeight}
           overscan={overscan}
+          useFlushSync={useFlushSync}
           retainedKeys={retained}
           isRowGrid={rowCursor !== undefined}
           columns={<DataGridColumns table={table} />}
           header={<DataGridHeaderRows table={table} isResizable />}
-          renderRow={(row, props) => renderRow(row, { ...props, ...cursorProps(row) })}
+          renderRow={renderVirtualRow}
         />
       </DataGridColumnFitContext>
     </div>

@@ -53,10 +53,13 @@ interface ISplitViewProps {
    */
   narrowLayout?: "stack" | "takeover" | "strip" | "sheet" | "drawer";
   /**
-   * Widens the sidebar to `maxSidebarSize`; turning it off restores the width it had before. With the "drawer" narrow
-   * layout it raises the drawer to the full viewport height.
+   * Widens the sidebar to `maxSidebarSize`, or with the "strip" narrow layout raises the strip to `maxStripSize`;
+   * turning it off restores the size it had before. With the "drawer" narrow layout it raises the drawer to the full
+   * viewport height.
    */
   sidebarExpanded?: boolean;
+  /** The largest height of the "strip" narrow layout's strip, as a percentage such as "70%" (the default). */
+  maxStripSize?: string;
   /**
    * Height of the "drawer" narrow layout until `sidebarExpanded` raises it to full height: "tall" (the default) is 85%
    * of the viewport, as a phone's comments; "half" is 50%, so content the drawer refers to, such as a region on an
@@ -170,9 +173,17 @@ function SlotHost({ slot }: ISlotHostProps): ReactElement {
       host.append(slot);
       const focused = focusBeforeMove.get(slot);
       focusBeforeMove.delete(slot);
-      const active = slot.ownerDocument.activeElement;
-      if (focused?.isConnected && slot.contains(focused) && (active === null || active === slot.ownerDocument.body))
-        focused.focus({ preventScroll: true });
+      if (focused) {
+        const restore = (): void => {
+          const active = slot.ownerDocument.activeElement;
+          if (focused.isConnected && slot.contains(focused) && (active === null || active === slot.ownerDocument.body))
+            focused.focus({ preventScroll: true });
+        };
+        // A split nested in this slot can attach in the same commit while this slot's host is still detached; the
+        // focus returns once the commit has connected it.
+        if (focused.isConnected) restore();
+        else queueMicrotask(restore);
+      }
       return () => {
         const current = slot.ownerDocument.activeElement;
         if (current instanceof HTMLElement && slot.contains(current)) focusBeforeMove.set(slot, current);
@@ -206,6 +217,7 @@ export function SplitView({
   maxSidebarSize = "50%",
   wideQuery = "(min-width: 1024px)",
   narrowLayout = "stack",
+  maxStripSize = "70%",
   sidebarExpanded = false,
   drawerHeight = "tall",
   drawerTopInset,
@@ -250,11 +262,22 @@ export function SplitView({
     }
     panel.collapse();
   }, [isWide, sidebarOpen, sidebarRef]);
-  // The width before Expand, which turning it off restores.
+  // The width beside the content, or the strip's height, before Expand, which turning it off restores.
   const unexpandedSize = useRef<number | null>(null);
+  const unexpandedStripSize = useRef<string | null>(null);
   useEffect(() => {
     const panel = sidebarRef.current;
-    if (!isWide || !sidebarOpen || !panel) return;
+    if ((!isWide && !isStrip) || !sidebarOpen || !panel) return;
+    if (isStrip) {
+      if (sidebarExpanded) {
+        unexpandedStripSize.current ??= `${panel.getSize().asPercentage}%`;
+        panel.resize(maxStripSize);
+      } else if (unexpandedStripSize.current !== null) {
+        panel.resize(unexpandedStripSize.current);
+        unexpandedStripSize.current = null;
+      }
+      return;
+    }
     if (sidebarExpanded) {
       unexpandedSize.current ??= panel.getSize().inPixels;
       panel.resize(maxSidebarSize);
@@ -262,7 +285,7 @@ export function SplitView({
       panel.resize(unexpandedSize.current);
       unexpandedSize.current = null;
     }
-  }, [isWide, sidebarOpen, sidebarExpanded, maxSidebarSize, sidebarRef]);
+  }, [isWide, isStrip, sidebarOpen, sidebarExpanded, maxSidebarSize, maxStripSize, sidebarRef]);
   const sidebarContent = (
     <aside
       // An overlay keeps its sidebar visible while it animates closed.
@@ -370,7 +393,7 @@ export function SplitView({
       defaultLayout={stripLayout.defaultLayout}
       onLayoutChanged={stripLayout.onLayoutChanged}
     >
-      <ResizablePanel id="strip" defaultSize="40%" minSize="15%" maxSize="70%">
+      <ResizablePanel id="strip" panelRef={sidebarRef} defaultSize="40%" minSize="15%" maxSize={maxStripSize}>
         {sidebarSlot}
       </ResizablePanel>
       <ResizableHandle withHandle thickness="strong" aria-label={resizeLabel} />

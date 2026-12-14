@@ -153,3 +153,40 @@ export const RuntimeOptions: Story = {
     ).toHaveTextContent("Genre: Deep house");
   },
 };
+
+export const PresetsAndDisabledFilters: Story = {
+  render: () => (
+    <FilteredDataGridExample
+      recordings={fixture_gridRecordings}
+      disabledReasons={{ genre: "Genres load after the library is read." }}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const page = within(canvasElement.ownerDocument.body);
+    await expect(canvas.getByTestId("FiltersPanelState")).toHaveTextContent("closed");
+    await userEvent.click(canvas.getByRole("button", { name: "Filters" }));
+    const panel = within(await page.findByRole("dialog", { name: "Filters" }));
+    await expect(canvas.getByTestId("FiltersPanelState")).toHaveTextContent("open");
+    // A preset sets both bounds and reads pressed while the bounds match it.
+    await userEvent.click(panel.getByRole("button", { name: "Up to 125" }));
+    await waitFor(() => expect(rowNames(canvasElement)).toEqual(["Tide"]));
+    await expect(panel.getByRole("button", { name: "Up to 125" })).toHaveAttribute("aria-pressed", "true");
+    await expect(panel.getByRole("textbox", { name: "Maximum Tempo" })).toHaveValue("125");
+    await userEvent.click(panel.getByRole("button", { name: "130 and up" }));
+    await waitFor(() => expect(rowNames(canvasElement)).toEqual(["Signal"]));
+    await expect(panel.getByRole("button", { name: "Up to 125" })).toHaveAttribute("aria-pressed", "false");
+    // A disabled filter says why beside its controls.
+    const genre = panel.getByRole("combobox", { name: "Genre" });
+    await expect(genre).toBeDisabled();
+    await expect(genre).toHaveAccessibleDescription("Genres load after the library is read.");
+    await expect(panel.getByRole("button", { name: "Show Genre choices" })).toBeDisabled();
+    // The choices button opens every option of an enabled multiple filter without typing.
+    await userEvent.click(panel.getByRole("button", { name: "Show Tags choices" }));
+    await expect((await page.findAllByRole("option")).length).toBeGreaterThan(0);
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(page.queryByRole("option")).not.toBeInTheDocument());
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(canvas.getByTestId("FiltersPanelState")).toHaveTextContent("closed"));
+  },
+};

@@ -33,7 +33,7 @@ function TooltipTrigger<Payload>({ ...props }: TooltipPrimitive.Trigger.Props<Pa
 }
 
 type TooltipContentProps = TooltipPrimitive.Popup.Props &
-  Pick<TooltipPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> &
+  Pick<TooltipPrimitive.Positioner.Props, "align" | "alignOffset" | "anchor" | "side" | "sideOffset"> &
   IDensityProps;
 
 function TooltipContent({
@@ -43,6 +43,7 @@ function TooltipContent({
   sideOffset = 4,
   align = "center",
   alignOffset = 0,
+  anchor,
   children,
   ...props
 }: TooltipContentProps): ReactElement {
@@ -56,6 +57,7 @@ function TooltipContent({
       <PortalProvider container={portal.node}>
         <TooltipPrimitive.Positioner
           dir={direction}
+          anchor={anchor}
           align={align}
           alignOffset={alignOffset}
           side={side}

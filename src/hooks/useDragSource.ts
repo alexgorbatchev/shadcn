@@ -1,5 +1,5 @@
-import { useId } from "react";
-import { useDragDrop } from "./useDragDrop.js";
+import { useContext, useId } from "react";
+import { DragDropSourceContext } from "../drag-drop/DragDropContext.js";
 import type { IDragSource, IDragSourceOptions } from "../drag-drop/types.js";
 
 export function useDragSource({
@@ -9,7 +9,9 @@ export function useDragSource({
   effectAllowed = "copyMove",
   disabled = false,
 }: IDragSourceOptions): IDragSource {
-  const { active, start, end } = useDragDrop();
+  const context = useContext(DragDropSourceContext);
+  if (!context) throw new Error("Drag and drop requires DragDropProvider.");
+  const { active, start, end } = context;
   const sourceId = useId();
   return {
     isDragging: active?.sourceId === sourceId,
@@ -18,11 +20,12 @@ export function useDragSource({
       onDragStart: (event) => {
         if (event.defaultPrevented) return;
         event.stopPropagation();
-        if (disabled || labels.length === 0) {
+        const dragged = disabled ? [] : typeof labels === "function" ? labels() : labels;
+        if (dragged.length === 0) {
           event.preventDefault();
           return;
         }
-        start(event, { sourceId, type, data, labels }, effectAllowed);
+        start(event, { sourceId, type, data, labels: dragged }, effectAllowed);
       },
       onDragEnd: end,
     },

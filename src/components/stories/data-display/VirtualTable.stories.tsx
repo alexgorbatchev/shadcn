@@ -111,6 +111,64 @@ export const ResponsiveColumns: Story = {
   },
 };
 
+export const SmoothScrollToStart: Story = {
+  args: {
+    estimateRowHeight: 25,
+    renderRow: (item, props) => (
+      <TableRow {...props}>
+        <TableCell className="py-0">
+          <div className="flex h-6 items-center">{item}</div>
+        </TableCell>
+      </TableRow>
+    ),
+  },
+  async play({ canvasElement }) {
+    const canvas = within(canvasElement);
+    const errors = recordWindowErrors();
+    const viewport = canvas.getByRole("region", { name: "Items" });
+    await canvas.findByRole("cell", { name: "Item 0" });
+    viewport.scrollTo({ top: viewport.scrollHeight / 2 });
+    await waitFor(() => expect(canvas.queryByRole("cell", { name: "Item 0" })).not.toBeInTheDocument());
+    // Every row after a spacer row measures the same as the rows after other rows, so scrolling never corrects the
+    // offset for a row that changed size.
+    const heights = new Set(
+      [...viewport.querySelectorAll("tr[data-index]")].map((row) => row.getBoundingClientRect().height),
+    );
+    await expect([...heights]).toEqual([25]);
+    // A correction would cancel the smooth scroll partway.
+    viewport.scrollTo({ top: 0, behavior: "smooth" });
+    await waitFor(() => expect(viewport.scrollTop).toBe(0), { timeout: 5000 });
+    await expect(await canvas.findByRole("cell", { name: "Item 0" })).toBeVisible();
+    await expectNoWindowErrors(errors);
+  },
+};
+
+export const HiddenKeepsRowSizes: Story = {
+  args: SmoothScrollToStart.args,
+  render: (args) => (
+    <div data-testid="HiddenKeepsRowSizes">
+      <VirtualTable {...args} />
+    </div>
+  ),
+  async play({ canvasElement }) {
+    const canvas = within(canvasElement);
+    const errors = recordWindowErrors();
+    await canvas.findByRole("cell", { name: "Item 0" });
+    const viewport = canvas.getByRole("region", { name: "Items" });
+    const height = viewport.scrollHeight;
+    // A hidden table's rows measure 0. They keep their sizes, so the table neither collapses nor mounts every row.
+    const container = canvas.getByTestId("HiddenKeepsRowSizes");
+    container.hidden = true;
+    await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await expect(container.querySelectorAll("tr").length).toBeLessThan(30);
+    container.hidden = false;
+    await expect(await canvas.findByRole("cell", { name: "Item 0" })).toBeVisible();
+    await expect(viewport.scrollHeight).toBe(height);
+    await expect(canvas.getAllByRole("row").length).toBeLessThan(30);
+    await expectNoWindowErrors(errors);
+  },
+};
+
 export const Fill: Story = {
   args: { height: "fill", maxHeight: 100 },
   render: (args) => (
