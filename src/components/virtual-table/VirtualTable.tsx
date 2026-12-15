@@ -135,7 +135,9 @@ export function VirtualTable<T>({
           ? "isolate h-full min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain"
           : "isolate min-w-0 overflow-auto overscroll-contain"
       }
-      style={height === "fill" ? undefined : { maxHeight }}
+      // The virtualizer corrects the scroll position for rows that mount above the viewport at another height than
+      // estimated; scroll anchoring would correct it a second time and stop keyboard scrolls short of their target.
+      style={height === "fill" ? { overflowAnchor: "none" } : { maxHeight, overflowAnchor: "none" }}
       onFocusCapture={(event) => {
         const row = event.target.closest<HTMLTableRowElement>("tr[data-index]");
         const item = items[Number(row?.dataset.index)];
