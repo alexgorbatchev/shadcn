@@ -19,12 +19,16 @@ function BubbleGroup({ density, className, ...props }: BubbleGroupProps): ReactE
 }
 
 const bubbleVariants = cva(
-  "group/bubble relative flex w-fit min-w-0 flex-col gap-1 group-data-[align=end]/message:self-end data-[align=end]:self-end data-[variant=ghost]:max-w-full",
+  "group/bubble relative flex min-w-0 flex-col gap-1 group-data-[align=end]/message:self-end data-[align=end]:self-end data-[variant=ghost]:max-w-full",
   {
     variants: {
       maxWidth: {
         default: "max-w-[80%]",
         full: "max-w-full",
+      },
+      fullWidth: {
+        false: "w-fit",
+        true: "w-full max-w-full *:data-[slot=bubble-content]:w-full",
       },
       variant: {
         default:
@@ -43,7 +47,7 @@ const bubbleVariants = cva(
           "*:data-[slot=bubble-content]:bg-destructive/10 *:data-[slot=bubble-content]:text-destructive [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20",
       },
     },
-    defaultVariants: { variant: "default", maxWidth: "default" },
+    defaultVariants: { variant: "default", maxWidth: "default", fullWidth: false },
   },
 );
 
@@ -55,6 +59,7 @@ function Bubble({
   density,
   variant = "default",
   maxWidth = "default",
+  fullWidth = false,
   align = "start",
   className,
   ...props
@@ -65,7 +70,7 @@ function Bubble({
       data-slot="bubble"
       data-variant={variant}
       data-align={align}
-      className={cn(bubbleVariants({ variant, maxWidth }), className)}
+      className={cn(bubbleVariants({ variant, maxWidth, fullWidth }), className)}
       {...props}
     />
   );

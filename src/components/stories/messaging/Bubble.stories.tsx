@@ -20,6 +20,7 @@ const meta: Meta<typeof Bubble> = {
       options: ["default", "secondary", "muted", "tinted", "outline", "ghost", "destructive"],
     },
     align: { control: "select", options: ["start", "end"] },
+    fullWidth: { control: "boolean" },
   },
   render: (args) => (
     <div className="flex w-80 flex-col">
@@ -128,6 +129,23 @@ export const Outline: Story = {
 export const Destructive: Story = {
   args: { variant: "destructive" },
   play: async ({ canvasElement }) => assertFramedReply(canvasElement),
+};
+export const FullWidth: Story = {
+  args: { variant: "muted", fullWidth: true },
+  render: (args) => (
+    <div className="flex w-80 flex-col">
+      <Bubble {...args}>
+        <BubbleContent>Short reply</BubbleContent>
+      </Bubble>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const reply = within(canvasElement).getByRole("article", { name: "Conversation reply" });
+    const content = within(reply).getByText("Short reply");
+    const container = reply.parentElement!.getBoundingClientRect();
+    await expect(reply.getBoundingClientRect().width).toBeCloseTo(container.width, 0);
+    await expect(content.getBoundingClientRect().width).toBeCloseTo(container.width, 0);
+  },
 };
 export const Ghost: Story = {
   args: { variant: "ghost" },
