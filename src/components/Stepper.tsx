@@ -3,6 +3,7 @@ import type { IDensityProps } from "../density/types.js";
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { CheckIcon } from "lucide-react";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 function Stepper({ density, className, ...props }: TabsPrimitive.Root.Props & IDensityProps): ReactElement {
   return (
@@ -40,19 +41,26 @@ function StepperList({
     />
   );
 }
-function StepperTrigger({ density, className, ...props }: TabsPrimitive.Tab.Props & IDensityProps): ReactElement {
+function StepperTrigger({
+  density,
+  className,
+  children,
+  ...props
+}: TabsPrimitive.Tab.Props & IDensityProps): ReactElement {
   return (
     <TabsPrimitive.Tab
       data-density={density}
       data-slot="stepper-trigger"
       className={(state) =>
         cn(
-          "group/step flex min-h-control items-center gap-control-gap rounded-sm text-sm text-muted-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring data-active:text-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50",
+          "group/step flex min-h-control items-center gap-control-gap rounded-sm text-sm text-muted-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring data-active:text-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
       {...props}
-    />
+    >
+      {wrapControlText(children)}
+    </TabsPrimitive.Tab>
   );
 }
 type StepperIndicatorProps = ComponentProps<"span"> & { completed?: boolean };

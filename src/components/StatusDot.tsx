@@ -47,7 +47,11 @@ function StatusDot({ tone, placement, count, className, ...props }: StatusDotPro
       >
         <circle cx="4" cy="4" r="4" fill="currentColor" />
       </svg>
-      {count !== undefined && <span data-slot="status-dot-count">{count}</span>}
+      {count !== undefined && (
+        <span data-slot="status-dot-count" className="text-trim-cap">
+          {count}
+        </span>
+      )}
     </span>
   );
 }

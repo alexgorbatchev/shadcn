@@ -53,7 +53,7 @@ function MarkerContent({ density, className, ...props }: MarkerContentProps): Re
       data-density={density}
       data-slot="marker-content"
       className={cn(
-        "min-w-0 wrap-break-word group-data-[variant=separator]/marker:text-center [&>a]:underline [&>a]:underline-offset-3 [&>a:hover]:text-foreground",
+        "min-w-0 wrap-break-word text-trim-cap group-data-[variant=separator]/marker:text-center [&>a]:underline [&>a]:underline-offset-3 [&>a:hover]:text-foreground",
         className,
       )}
       {...props}

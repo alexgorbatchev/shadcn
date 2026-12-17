@@ -4,6 +4,7 @@ import type { IDensityProps } from "../density/types.js";
 import type { ComponentProps, ReactElement } from "react";
 import { ChevronLeftIcon, ChevronRightIcon, MoreHorizontalIcon } from "lucide-react";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 import { buttonVariants } from "./Button.js";
 import type { VariantProps } from "class-variance-authority";
@@ -51,6 +52,7 @@ function PaginationLink({
   className,
   isActive,
   size = "icon",
+  children,
   ...props
 }: PaginationLinkProps & IDensityProps & IAnalyticsProps): ReactElement {
   return (
@@ -63,7 +65,9 @@ function PaginationLink({
       data-slot="pagination-link"
       data-active={isActive}
       {...props}
-    />
+    >
+      {wrapControlText(children)}
+    </AnalyticsLink>
   );
 }
 

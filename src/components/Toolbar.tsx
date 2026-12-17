@@ -5,6 +5,7 @@ import type { ReactElement } from "react";
 import type { IDensityProps } from "../density/types.js";
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 import { buttonVariants } from "./Button.js";
 
 type ToolbarProps = ToolbarPrimitive.Root.Props &
@@ -54,6 +55,7 @@ function ToolbarButton({
   density,
   className,
   variant = "outline",
+  children,
   ...props
 }: ToolbarPrimitive.Button.Props & IDensityProps & IAnalyticsProps & IToolbarItemVariantProps): ReactElement {
   const trackedOnClick = useAnalyticsCallback("ToolbarButton", analytics, { name: "ui.activate" }, props.onClick);
@@ -74,7 +76,9 @@ function ToolbarButton({
       }
       {...props}
       onClick={trackedOnClick}
-    />
+    >
+      {wrapControlText(children)}
+    </ToolbarPrimitive.Button>
   );
 }
 
@@ -83,6 +87,7 @@ function ToolbarLink({
   density,
   className,
   variant = "outline",
+  children,
   ...props
 }: ToolbarPrimitive.Link.Props & IDensityProps & IAnalyticsProps & IToolbarItemVariantProps): ReactElement {
   const trackedOnClick = useAnalyticsCallback("ToolbarLink", analytics, { name: "ui.activate" }, props.onClick);
@@ -97,7 +102,9 @@ function ToolbarLink({
       }
       {...props}
       onClick={trackedOnClick}
-    />
+    >
+      {wrapControlText(children)}
+    </ToolbarPrimitive.Link>
   );
 }
 

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { CalendarIcon, ChevronRightIcon, InfoIcon } from "lucide-react";
 import { expect, within } from "storybook/test";
 import { Text } from "../../Text";
 
@@ -121,5 +122,53 @@ export const WrappingLongWords: Story = {
   play: async ({ canvasElement }) => {
     const text = within(canvasElement).getByText(/example\.com/);
     await expect(text.scrollWidth).toBeLessThanOrEqual(text.clientWidth);
+  },
+};
+
+export const WithLeadingIcon: Story = {
+  args: {
+    size: "sm",
+    tone: "muted",
+    startEnhancer: <InfoIcon aria-hidden="true" />,
+    children: "Wrapped paragraph text with a leading icon that stays aligned to the first line's cap-height.",
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const content = within(canvasElement).getByText(/Wrapped paragraph text/);
+    const root = content.closest<HTMLElement>("[data-slot=text]")!;
+    const icon = root.querySelector<HTMLElement>("[data-slot=icon-text-icon]")!;
+    await expect(getComputedStyle(content).textBoxTrim).toBe("trim-both");
+    await expect(Math.abs(icon.getBoundingClientRect().top - content.getBoundingClientRect().top)).toBeLessThanOrEqual(
+      1,
+    );
+  },
+};
+
+export const WithLeadingAndTrailingIcons: Story = {
+  args: {
+    size: "xs",
+    tabular: true,
+    iconAlign: "center",
+    startEnhancer: <CalendarIcon aria-hidden="true" />,
+    endEnhancer: <ChevronRightIcon aria-hidden="true" />,
+    children: "18 events",
+  },
+  play: async ({ canvasElement }) => {
+    const content = within(canvasElement).getByText("18 events");
+    const root = content.closest<HTMLElement>("[data-slot=text]")!;
+    const icons = root.querySelectorAll<HTMLElement>("[data-slot=icon-text-icon]");
+    await expect(icons).toHaveLength(2);
+    const contentRect = content.getBoundingClientRect();
+    const contentCenter = (contentRect.top + contentRect.bottom) / 2;
+    for (const icon of icons) {
+      const rect = icon.getBoundingClientRect();
+      await expect(Math.abs((rect.top + rect.bottom) / 2 - contentCenter)).toBeLessThanOrEqual(1);
+    }
   },
 };

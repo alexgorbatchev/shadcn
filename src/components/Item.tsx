@@ -4,6 +4,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 import { Separator } from "./Separator.js";
 
@@ -151,7 +152,14 @@ type ItemTitleProps = ComponentProps<"div"> &
     truncate?: boolean;
   };
 
-function ItemTitle({ density, className, wrap = false, truncate = false, ...props }: ItemTitleProps): ReactElement {
+function ItemTitle({
+  density,
+  className,
+  wrap = false,
+  truncate = false,
+  children,
+  ...props
+}: ItemTitleProps): ReactElement {
   return (
     <div
       data-density={density}
@@ -161,14 +169,16 @@ function ItemTitle({ density, className, wrap = false, truncate = false, ...prop
         truncate
           ? "block min-w-0 max-w-full truncate text-start text-sm leading-snug font-medium underline-offset-4"
           : [
-              !wrap && "line-clamp-1",
+              !wrap && "line-clamp-1 control-text-trim",
               "flex w-fit items-center gap-2 text-sm leading-snug font-medium underline-offset-4",
               wrap && "min-w-0 max-w-full wrap-anywhere",
             ],
         className,
       )}
       {...props}
-    />
+    >
+      {truncate || wrap ? children : wrapControlText(children)}
+    </div>
   );
 }
 

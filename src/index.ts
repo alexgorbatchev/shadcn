@@ -499,6 +499,8 @@ export type {
 } from "./layout/types.js";
 export { Text } from "./components/Text.js";
 export type { TextLines, TextProps, TextSize, TextTone, TextWeight } from "./components/Text.js";
+export { IconText } from "./components/IconText.js";
+export type { IconTextAlign, IconTextGap, IconTextProps } from "./components/IconText.js";
 export type { TextAlign } from "./typography/types.js";
 export { Heading } from "./components/Heading.js";
 export { HighlightedText } from "./components/HighlightedText.js";

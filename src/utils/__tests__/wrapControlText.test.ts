@@ -36,3 +36,30 @@ test("wraps and coalesces bare text runs when mixed with elements such as icons"
     }
   }
 });
+
+test("wraps standalone text runs when hasSiblingElement is set", () => {
+  const single = wrapControlText("  Share  ", { hasSiblingElement: true });
+  expect(isValidElement(single)).toBe(true);
+  if (isValidElement<{ "data-slot": string; children: unknown }>(single)) {
+    expect(single.props["data-slot"]).toBe("control-label");
+    expect(single.props.children).toBe("Share");
+  }
+
+  const num = wrapControlText(7, { hasSiblingElement: true });
+  expect(isValidElement(num)).toBe(true);
+  if (isValidElement<{ "data-slot": string; children: unknown }>(num)) {
+    expect(num.props.children).toBe("7");
+  }
+
+  expect(wrapControlText("   ", { hasSiblingElement: true })).toBe("   ");
+
+  const el = createElement("span", null, "Already wrapped");
+  expect(wrapControlText(el, { hasSiblingElement: true })).toBe(el);
+
+  const textArray = wrapControlText(["Count ", 4], { hasSiblingElement: true });
+  expect(Array.isArray(textArray)).toBe(true);
+  if (Array.isArray(textArray)) {
+    expect(textArray).toHaveLength(1);
+    expect(isValidElement(textArray[0])).toBe(true);
+  }
+});

@@ -17,6 +17,7 @@ import type { IDensityProps } from "../../density/types.js";
 import { Command as CommandPrimitive } from "cmdk";
 import { CheckIcon, SearchIcon } from "lucide-react";
 import { cn } from "../../utils/cn.js";
+import { wrapControlText } from "../../utils/wrapControlText.js";
 import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "../Dialog.js";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../InputGroup.js";
@@ -274,7 +275,7 @@ function CommandItem({
       data-slot="command-item"
       data-disabled-reason={disabledReason ? "" : undefined}
       className={cn(
-        "group/command-item relative flex min-h-control cursor-default items-center gap-control-gap rounded-sm px-control-x text-sm outline-none select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-muted data-[selected=true]:text-foreground data-disabled-reason:py-1 data-disabled-reason:data-[disabled=true]:pointer-events-auto data-disabled-reason:data-[disabled=true]:opacity-100 data-disabled-reason:data-[disabled=true]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4",
+        "group/command-item relative flex min-h-control cursor-default items-center gap-control-gap rounded-sm px-control-x text-sm outline-none select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-muted data-[selected=true]:text-foreground data-disabled-reason:py-1 data-disabled-reason:data-[disabled=true]:pointer-events-auto data-disabled-reason:data-[disabled=true]:opacity-100 data-disabled-reason:data-[disabled=true]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4 control-text-trim",
         touchTarget && "pointer-coarse:min-h-11",
         className,
       )}
@@ -289,13 +290,15 @@ function CommandItem({
     >
       {disabledReason ? (
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="flex min-w-0 items-center gap-control-gap">{contentChildren}</span>
+          <span className="flex min-w-0 items-center gap-control-gap control-text-trim">
+            {wrapControlText(contentChildren)}
+          </span>
           <span id={reasonId} data-slot="command-item-reason" className="text-xs text-muted-foreground">
             {disabledReason}
           </span>
         </span>
       ) : (
-        children
+        wrapControlText(children)
       )}
       {disabledReason && shortcutChildren}
       <CheckIcon

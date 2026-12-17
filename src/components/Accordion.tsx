@@ -4,6 +4,7 @@ import type { IDensityProps } from "../density/types.js";
 import type { ReactElement } from "react";
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 
 type AccordionProps = IAnalyticsProps & AccordionPrimitive.Root.Props & IDensityProps;
@@ -66,24 +67,30 @@ function AccordionTrigger({
         data-chevron-placement={chevronPlacement}
         className={(state) =>
           cn(
-            "group/accordion-trigger relative flex min-w-0 flex-1 items-start rounded-sm border border-transparent py-2.5 text-start text-sm font-medium wrap-break-word transition-colors outline-none hover:underline focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:after:border-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
-            chevronPlacement === "end"
-              ? "justify-between **:data-[slot=accordion-trigger-icon]:ms-auto"
-              : "justify-start gap-2 **:data-[slot=accordion-trigger-icon]:mt-0.5",
+            "group/accordion-trigger relative flex min-w-0 flex-1 items-start rounded-sm border border-transparent py-2.5 text-start text-sm font-medium wrap-break-word transition-colors outline-none hover:underline focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:after:border-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 control-text-trim **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
+            chevronPlacement === "end" ? "justify-between" : "justify-start gap-2",
             typeof className === "function" ? className(state) : className,
           )
         }
         {...props}
       >
-        {children}
-        <ChevronDownIcon
-          data-slot="accordion-trigger-icon"
-          className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
-        />
-        <ChevronUpIcon
-          data-slot="accordion-trigger-icon"
-          className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
-        />
+        {wrapControlText(children, { hasSiblingElement: true })}
+        <span
+          data-slot="accordion-trigger-icon-wrap"
+          className={cn(
+            "pointer-events-none inline-flex h-[1cap] shrink-0 items-center",
+            chevronPlacement === "end" && "ms-auto",
+          )}
+        >
+          <ChevronDownIcon
+            data-slot="accordion-trigger-icon"
+            className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
+          />
+          <ChevronUpIcon
+            data-slot="accordion-trigger-icon"
+            className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
+          />
+        </span>
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

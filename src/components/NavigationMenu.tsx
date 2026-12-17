@@ -11,6 +11,7 @@ import { ChevronDownIcon } from "lucide-react";
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu";
 import { cva } from "class-variance-authority";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 type NavigationMenuProps<Value> = NavigationMenuPrimitive.Root.Props<Value> &
   Pick<NavigationMenuPrimitive.Positioner.Props, "align"> &
@@ -83,7 +84,7 @@ function NavigationMenuItem({ density, className, ...props }: NavigationMenuItem
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger inline-flex h-control-lg w-max items-center justify-center rounded-sm px-control-x py-1.5 text-sm font-medium transition-colors outline-none hover:bg-muted focus:bg-muted focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted",
+  "group/navigation-menu-trigger inline-flex h-control-lg w-max items-center justify-center rounded-sm px-control-x py-1.5 text-sm font-medium transition-colors outline-none hover:bg-muted focus:bg-muted focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted control-text-trim",
 );
 
 type NavigationMenuTriggerProps = NavigationMenuPrimitive.Trigger.Props & IDensityProps;
@@ -98,7 +99,7 @@ function NavigationMenuTrigger({ density, className, children, ...props }: Navig
       }
       {...props}
     >
-      {children} <NavigationMenuIndicator />
+      {wrapControlText(children, { hasSiblingElement: true })} <NavigationMenuIndicator />
     </NavigationMenuPrimitive.Trigger>
   );
 }
@@ -168,7 +169,13 @@ function NavigationMenuPositioner({
 
 type NavigationMenuLinkProps = IAnalyticsProps & NavigationMenuPrimitive.Link.Props & IDensityProps;
 
-function NavigationMenuLink({ analytics, density, className, ...props }: NavigationMenuLinkProps): ReactElement {
+function NavigationMenuLink({
+  analytics,
+  density,
+  className,
+  children,
+  ...props
+}: NavigationMenuLinkProps): ReactElement {
   const trackedOnClick = useAnalyticsCallback("NavigationMenuLink", analytics, { name: "ui.activate" }, props.onClick);
 
   return (
@@ -177,13 +184,15 @@ function NavigationMenuLink({ analytics, density, className, ...props }: Navigat
       data-slot="navigation-menu-link"
       className={(state) =>
         cn(
-          "flex items-center gap-2 rounded-sm p-2 text-sm transition-colors outline-none hover:bg-muted focus:bg-muted focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-md data-active:bg-muted/50 data-active:hover:bg-muted data-active:focus:bg-muted [&_svg:not([class*='size-'])]:size-4",
+          "flex items-center gap-2 rounded-sm p-2 text-sm transition-colors outline-none hover:bg-muted focus:bg-muted focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1 in-data-[slot=navigation-menu-content]:rounded-md data-active:bg-muted/50 data-active:hover:bg-muted data-active:focus:bg-muted [&_svg:not([class*='size-'])]:size-4 control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
       {...props}
       onClick={trackedOnClick}
-    />
+    >
+      {wrapControlText(children)}
+    </NavigationMenuPrimitive.Link>
   );
 }
 

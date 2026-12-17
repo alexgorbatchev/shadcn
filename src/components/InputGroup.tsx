@@ -3,6 +3,7 @@ import type { ComponentProps, ReactElement } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 import { Button } from "./Button.js";
 import { Input } from "./Input.js";
@@ -26,7 +27,7 @@ function InputGroup({ density, className, ...props }: InputGroupProps): ReactEle
 }
 
 const inputGroupAddonVariants = cva(
-  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none [&>kbd]:rounded-sm [&>svg:not([class*='size-'])]:size-4",
+  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none [&>kbd]:rounded-sm [&>svg:not([class*='size-'])]:size-4 control-text-trim",
   {
     variants: {
       align: {
@@ -46,7 +47,13 @@ const inputGroupAddonVariants = cva(
 
 type InputGroupAddonProps = ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants> & IDensityProps;
 
-function InputGroupAddon({ density, className, align = "inline-start", ...props }: InputGroupAddonProps): ReactElement {
+function InputGroupAddon({
+  density,
+  className,
+  align = "inline-start",
+  children,
+  ...props
+}: InputGroupAddonProps): ReactElement {
   return (
     <div
       role="group"
@@ -74,7 +81,9 @@ function InputGroupAddon({ density, className, align = "inline-start", ...props 
         },
         props,
       )}
-    />
+    >
+      {wrapControlText(children)}
+    </div>
   );
 }
 
@@ -121,16 +130,18 @@ function InputGroupButton({
 
 type InputGroupTextProps = ComponentProps<"span"> & IDensityProps;
 
-function InputGroupText({ density, className, ...props }: InputGroupTextProps): ReactElement {
+function InputGroupText({ density, className, children, ...props }: InputGroupTextProps): ReactElement {
   return (
     <span
       data-density={density}
       className={cn(
-        "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+        "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 control-text-trim",
         className,
       )}
       {...props}
-    />
+    >
+      {wrapControlText(children)}
+    </span>
   );
 }
 

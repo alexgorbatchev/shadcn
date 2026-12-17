@@ -5,6 +5,7 @@ import type { ComponentProps, ReactElement } from "react";
 import { useMemo } from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 import { Label } from "./Label.js";
 import { Separator } from "./Separator.js";
@@ -144,17 +145,19 @@ function FieldLabel({ density, className, selectable = false, onClick, ...props 
 
 type FieldTitleProps = ComponentProps<"div"> & IDensityProps;
 
-function FieldTitle({ density, className, ...props }: FieldTitleProps): ReactElement {
+function FieldTitle({ density, className, children, ...props }: FieldTitleProps): ReactElement {
   return (
     <div
       data-density={density}
       data-slot="field-label"
       className={cn(
-        "flex w-fit items-center gap-2 text-sm font-medium group-data-[disabled=true]/field:opacity-50",
+        "flex w-fit items-center gap-2 text-sm font-medium group-data-[disabled=true]/field:opacity-50 control-text-trim",
         className,
       )}
       {...props}
-    />
+    >
+      {wrapControlText(children)}
+    </div>
   );
 }
 

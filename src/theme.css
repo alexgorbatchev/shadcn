@@ -791,10 +791,44 @@
   }
 }
 
-/* Trim half-leading and descender space from button, toggle, and badge labels so leading/trailing icons align
-   optically with the cap-height-to-baseline ink box rather than hanging below the baseline. */
+/* Trim half-leading and descender space so icons align optically with the cap-height-to-baseline ink box. */
+@utility text-trim-cap {
+  text-box: trim-both cap alphabetic;
+}
+
+/* Trim half-leading and descender space from control labels so leading/trailing icons align optically with the
+   cap-height-to-baseline ink box rather than hanging below the baseline. */
 @utility control-text-trim {
-  & > :not(svg, [data-slot="kbd"], [data-slot="kbd-group"], [data-slot="spinner"]) {
+  &
+    > :not(
+      svg,
+      button,
+      input,
+      [data-slot="icon-text"],
+      [data-slot="icon-text-icon"],
+      [data-slot="kbd"],
+      [data-slot="kbd-group"],
+      [data-slot="spinner"],
+      [data-slot="badge"],
+      [data-slot="status-dot"],
+      [data-slot="avatar"],
+      [data-slot="checkbox"],
+      [data-slot="radio-group-item"],
+      [data-slot="switch"],
+      [data-slot="menu-shortcut"],
+      [data-slot="command-shortcut"],
+      [data-slot="menu-item-description"],
+      [data-slot="menu-item-reason"],
+      [data-slot="menu-checkbox-item-indicator"],
+      [data-slot="menu-radio-item-indicator"],
+      [data-slot="select-item-indicator"],
+      [data-slot="stepper-indicator"],
+      [data-slot="navigation-menu-indicator"],
+      [data-slot="sidebar-menu-button-trailing"],
+      [data-slot="combobox-chip-remove"],
+      [data-slot="accordion-trigger-icon"],
+      [data-slot="accordion-trigger-icon-wrap"]
+    ) {
     text-box: trim-both cap alphabetic;
   }
 }

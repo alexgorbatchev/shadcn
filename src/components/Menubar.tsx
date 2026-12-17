@@ -15,6 +15,7 @@ import { CheckIcon } from "lucide-react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 import {
   DropdownMenu,
@@ -74,19 +75,26 @@ function MenubarPortal({ ...props }: ComponentProps<typeof DropdownMenuPortal>):
 
 type MenubarTriggerProps<Payload> = MenuPrimitive.Trigger.Props<Payload> & IDensityProps;
 
-function MenubarTrigger<Payload>({ density, className, ...props }: MenubarTriggerProps<Payload>): ReactElement {
+function MenubarTrigger<Payload>({
+  density,
+  className,
+  children,
+  ...props
+}: MenubarTriggerProps<Payload>): ReactElement {
   return (
     <DropdownMenuTrigger
       data-density={density}
       data-slot="menubar-trigger"
       className={(state) =>
         cn(
-          "flex h-full items-center rounded-sm px-control-x text-sm leading-none font-medium outline-hidden select-none hover:bg-muted aria-expanded:bg-muted",
+          "flex h-full items-center gap-control-gap rounded-sm px-control-x text-sm leading-none font-medium outline-hidden select-none hover:bg-muted aria-expanded:bg-muted control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
       {...props}
-    />
+    >
+      {wrapControlText(children)}
+    </DropdownMenuTrigger>
   );
 }
 
@@ -167,7 +175,7 @@ function MenubarCheckboxItem({
       data-inset={inset}
       className={(state) =>
         cn(
-          "relative flex min-h-(--ag-item-min-h) cursor-default items-center gap-control-gap rounded-md py-1 pe-1.5 ps-7 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+          "relative flex min-h-(--ag-item-min-h) cursor-default items-center gap-control-gap rounded-md py-1 pe-1.5 ps-7 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -175,12 +183,15 @@ function MenubarCheckboxItem({
       {...props}
       onCheckedChange={trackedOnCheckedChange}
     >
-      <span className="pointer-events-none absolute start-1.5 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4">
+      <span
+        data-slot="menu-checkbox-item-indicator"
+        className="pointer-events-none absolute start-1.5 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4"
+      >
         <MenuPrimitive.CheckboxItemIndicator>
           <CheckIcon />
         </MenuPrimitive.CheckboxItemIndicator>
       </span>
-      {children}
+      {wrapControlText(children)}
     </MenuPrimitive.CheckboxItem>
   );
 }
@@ -197,18 +208,21 @@ function MenubarRadioItem({ density, className, children, inset, ...props }: Men
       data-inset={inset}
       className={(state) =>
         cn(
-          "relative flex min-h-(--ag-item-min-h) cursor-default items-center gap-control-gap rounded-md py-1 pe-1.5 ps-7 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          "relative flex min-h-(--ag-item-min-h) cursor-default items-center gap-control-gap rounded-md py-1 pe-1.5 ps-7 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
       {...props}
     >
-      <span className="pointer-events-none absolute start-1.5 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4">
+      <span
+        data-slot="menu-radio-item-indicator"
+        className="pointer-events-none absolute start-1.5 flex size-4 items-center justify-center [&_svg:not([class*='size-'])]:size-4"
+      >
         <MenuPrimitive.RadioItemIndicator>
           <CheckIcon />
         </MenuPrimitive.RadioItemIndicator>
       </span>
-      {children}
+      {wrapControlText(children)}
     </MenuPrimitive.RadioItem>
   );
 }

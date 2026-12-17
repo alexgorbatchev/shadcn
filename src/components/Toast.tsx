@@ -79,7 +79,9 @@ function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props): ReactE
   return (
     <ToastPrimitive.Title
       data-slot="toast-title"
-      className={(state) => cn("text-sm font-medium", typeof className === "function" ? className(state) : className)}
+      className={(state) =>
+        cn("text-sm font-medium text-trim-cap", typeof className === "function" ? className(state) : className)
+      }
       {...props}
     />
   );

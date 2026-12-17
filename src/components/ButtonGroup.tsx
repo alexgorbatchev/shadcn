@@ -6,6 +6,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 import { Separator } from "./Separator.js";
 
@@ -60,15 +61,16 @@ function ButtonGroup({
 
 type ButtonGroupTextProps = useRender.ComponentProps<"div"> & IDensityProps;
 
-function ButtonGroupText({ density, className, render, ...props }: ButtonGroupTextProps): ReactElement {
+function ButtonGroupText({ density, className, render, children, ...props }: ButtonGroupTextProps): ReactElement {
   return useRender({
     defaultTagName: "div",
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex items-center gap-2 rounded-sm border bg-muted px-control-x text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4",
+          "flex items-center gap-2 rounded-sm border bg-muted px-control-x text-sm font-medium [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 control-text-trim",
           className,
         ),
+        children: wrapControlText(children),
       },
       props,
     ),

@@ -5,6 +5,7 @@ import type { ReactElement } from "react";
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 type TabsProps = IAnalyticsProps & TabsPrimitive.Root.Props & IDensityProps;
 
@@ -67,14 +68,14 @@ function TabsList({ density, className, variant = "default", ...props }: TabsLis
 
 type TabsTriggerProps = TabsPrimitive.Tab.Props & IDensityProps;
 
-function TabsTrigger({ density, className, ...props }: TabsTriggerProps): ReactElement {
+function TabsTrigger({ density, className, children, ...props }: TabsTriggerProps): ReactElement {
   return (
     <TabsPrimitive.Tab
       data-density={density}
       data-slot="tabs-trigger"
       className={(state) =>
         cn(
-          "relative inline-flex h-full min-w-(--ag-target-min-width) flex-[1_1_var(--ag-target-basis)] items-center justify-center gap-control-gap rounded-sm border border-transparent px-2 py-0.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pe-1 has-data-[icon=inline-start]:ps-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          "relative inline-flex h-full min-w-(--ag-target-min-width) flex-[1_1_var(--ag-target-basis)] items-center justify-center gap-control-gap rounded-sm border border-transparent px-2 py-0.5 text-sm font-medium whitespace-nowrap text-muted-foreground transition-colors group-data-[orientation=vertical]/tabs:w-full group-data-[orientation=vertical]/tabs:justify-start hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 has-data-[icon=inline-end]:pe-1 has-data-[icon=inline-start]:ps-1 aria-disabled:pointer-events-none aria-disabled:opacity-50 group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim",
           "group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-active:bg-transparent",
           // An unselected line tab draws the rule its selected neighbour's border continues, so every tab reads as a control.
           "group-data-[variant=line]/tabs-list:group-data-[orientation=horizontal]/tabs:not-data-active:border-b-input group-data-[variant=line]/tabs-list:group-data-[orientation=vertical]/tabs:not-data-active:border-e-input",
@@ -86,7 +87,9 @@ function TabsTrigger({ density, className, ...props }: TabsTriggerProps): ReactE
         )
       }
       {...props}
-    />
+    >
+      {wrapControlText(children)}
+    </TabsPrimitive.Tab>
   );
 }
 

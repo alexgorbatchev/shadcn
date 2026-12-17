@@ -11,6 +11,7 @@ import type { ComponentProps, ReactElement } from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import { useDirection } from "@base-ui/react/direction-provider";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 import { ChevronDownIcon, CheckIcon, ChevronUpIcon } from "lucide-react";
 
 function Select<Value, Multiple extends boolean | undefined = false>({
@@ -42,16 +43,18 @@ function SelectGroup({ density, className, ...props }: SelectGroupProps): ReactE
 
 type SelectValueProps = SelectPrimitive.Value.Props & IDensityProps;
 
-function SelectValue({ density, className, ...props }: SelectValueProps): ReactElement {
+function SelectValue({ density, className, children, ...props }: SelectValueProps): ReactElement {
   return (
     <SelectPrimitive.Value
       data-density={density}
       data-slot="select-value"
       className={(state) =>
-        cn("flex flex-1 text-start", typeof className === "function" ? className(state) : className)
+        cn("flex flex-1 text-start control-text-trim", typeof className === "function" ? className(state) : className)
       }
       {...props}
-    />
+    >
+      {typeof children === "function" ? children : wrapControlText(children)}
+    </SelectPrimitive.Value>
   );
 }
 
@@ -163,10 +166,11 @@ function SelectItem({ density, className, children, ...props }: SelectItemProps)
       }
       {...props}
     >
-      <SelectPrimitive.ItemText className="flex min-w-0 flex-1 gap-2 wrap-break-word">
-        {children}
+      <SelectPrimitive.ItemText className="flex min-w-0 flex-1 items-center gap-2 wrap-break-word control-text-trim">
+        {wrapControlText(children)}
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
+        data-slot="select-item-indicator"
         render={<span className="pointer-events-none absolute end-2 flex size-4 items-center justify-center" />}
       >
         <CheckIcon className="pointer-events-none" />

@@ -1,15 +1,31 @@
 import type { ReactNode } from "react";
 
+interface IWrapControlTextOptions {
+  /**
+   * Set when the enclosing component renders its own sibling icon or indicator alongside `children`, so even a bare
+   * string or number child is wrapped for `control-text-trim`.
+   */
+  hasSiblingElement?: boolean;
+}
+
 // Flex containers cannot apply `text-box-trim` to anonymous text nodes. When a control mixes elements (such as a
 // leading or trailing icon) with bare string/number children, wrap each contiguous text run in a span so
 // `control-text-trim` optically centers the label alongside the icon without altering text-only controls.
-export function wrapControlText(children: ReactNode): ReactNode {
+export function wrapControlText(children: ReactNode, options?: IWrapControlTextOptions): ReactNode {
+  const hasSiblingElement = options?.hasSiblingElement ?? false;
+
   if (!Array.isArray(children)) {
+    if (hasSiblingElement && (typeof children === "string" || typeof children === "number")) {
+      const trimmed = String(children).trim();
+      if (trimmed !== "") {
+        return <span data-slot="control-label">{trimmed}</span>;
+      }
+    }
     return children;
   }
 
   let hasText = false;
-  let hasElement = false;
+  let hasElement = hasSiblingElement;
   for (const child of children) {
     if (typeof child === "string" || typeof child === "number") {
       if (String(child).trim() !== "") {
