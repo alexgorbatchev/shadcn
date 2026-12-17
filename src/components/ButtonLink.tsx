@@ -7,6 +7,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { buttonVariants } from "./Button.js";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 type ButtonLinkState = { slot: "button-link"; density?: Density };
 type ButtonLinkProps = IAnalyticsProps &
@@ -33,7 +34,13 @@ function ButtonLink({
     props: mergeProps<"a">(
       {
         className: cn(buttonVariants({ variant, size, align, truncate, fullWidth }), className),
-        children: truncate ? <span className="min-w-0 truncate">{children}</span> : children,
+        children: truncate ? (
+          <span className="min-w-0 truncate">{children}</span>
+        ) : size === "inline" ? (
+          children
+        ) : (
+          wrapControlText(children)
+        ),
       },
       { ...props, onClick },
     ),

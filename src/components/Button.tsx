@@ -5,6 +5,7 @@ import { use, useId, type ReactElement } from "react";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 import { Tooltip, TooltipTrigger, TooltipContent } from "./Tooltip.js";
 import { ButtonSizeContext } from "./ButtonSizeContext.js";
 
@@ -39,14 +40,14 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        content: "min-h-control h-auto gap-control-gap px-control-x py-2 whitespace-normal",
+        content: "min-h-control h-auto gap-control-gap px-control-x py-2 whitespace-normal control-text-trim",
         // Inline buttons sit in running text, which sets their size; the touch floor applies to standalone controls.
         inline: "h-auto min-w-0 gap-1 border-0 p-0 leading-[inherit]",
         default:
-          "h-control gap-control-gap px-control-x has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2",
-        xs: "h-control-xs gap-1 rounded-sm px-2 text-xs in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3",
-        sm: "h-control-sm gap-1 rounded-sm px-control-x text-sm in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5",
-        lg: "h-control-lg gap-control-gap px-control-x has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2",
+          "h-control gap-control-gap px-control-x has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 control-text-trim",
+        xs: "h-control-xs gap-1 rounded-sm px-2 text-xs in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3 control-text-trim",
+        sm: "h-control-sm gap-1 rounded-sm px-control-x text-sm in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5 control-text-trim",
+        lg: "h-control-lg gap-control-gap px-control-x has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 control-text-trim",
         icon: "size-control",
         "icon-xs":
           "size-control-xs rounded-sm in-data-[slot=button-group]:rounded-sm [&_svg:not([class*='size-'])]:size-3",
@@ -119,7 +120,13 @@ function Button({
       }
       onClick={trackedOnClick}
     >
-      {truncate ? <span className="min-w-0 truncate">{children}</span> : children}
+      {truncate ? (
+        <span className="min-w-0 truncate">{children}</span>
+      ) : size === "inline" ? (
+        children
+      ) : (
+        wrapControlText(children)
+      )}
     </ButtonPrimitive>
   );
 

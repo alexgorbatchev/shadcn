@@ -8,6 +8,7 @@ import type { IDensityProps } from "../density/types.js";
 import { ToggleGroupContext } from "../toggle-group/ToggleGroupContext.js";
 import { toggleVariants, type ToggleProps } from "./Toggle.js";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 export type ToggleGroupProps = IAnalyticsProps &
   Omit<ToggleGroupPrimitive.Props, "multiple" | "value" | "defaultValue"> &
@@ -92,6 +93,7 @@ export function ToggleGroupItem({
   className,
   variant = "default",
   size = "default",
+  children,
   ...props
 }: ToggleProps): ReactElement {
   const context = useContext(ToggleGroupContext);
@@ -111,6 +113,8 @@ export function ToggleGroupItem({
         )
       }
       {...props}
-    />
+    >
+      {wrapControlText(children)}
+    </TogglePrimitive>
   );
 }

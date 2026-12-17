@@ -791,6 +791,14 @@
   }
 }
 
+/* Trim half-leading and descender space from button, toggle, and badge labels so leading/trailing icons align
+   optically with the cap-height-to-baseline ink box rather than hanging below the baseline. */
+@utility control-text-trim {
+  & > :not(svg, [data-slot="kbd"], [data-slot="kbd-group"], [data-slot="spinner"]) {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
 /* Marks the target a jump went to: a light 2px line against the element, then a dark 2px line outside it. Against any
    colour one of the two keeps at least 3:1. Forced colours drop the shadow, so both lines become one Highlight
    outline. */
