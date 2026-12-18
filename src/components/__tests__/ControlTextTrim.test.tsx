@@ -1,6 +1,16 @@
 import { render } from "vitest-browser-react";
 import { expect, test } from "vitest";
-import { ChevronRightIcon, GitBranchIcon, HomeIcon, InfoIcon, PlusIcon, StarIcon, TagIcon } from "lucide-react";
+import {
+  CalendarIcon,
+  ChevronRightIcon,
+  FolderIcon,
+  GitBranchIcon,
+  HomeIcon,
+  InfoIcon,
+  PlusIcon,
+  StarIcon,
+  TagIcon,
+} from "lucide-react";
 import "../../../.storybook/preview.css";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "../Accordion.js";
 import { Badge } from "../Badge.js";
@@ -22,6 +32,16 @@ import {
   NavigationMenuTrigger,
 } from "../NavigationMenu.js";
 import { Pagination, PaginationContent, PaginationItem, PaginationLink } from "../Pagination.js";
+import { Select, SelectTrigger, SelectValue } from "../Select.js";
+import {
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  SidebarProvider,
+} from "../Sidebar.js";
 import { StatusDot } from "../StatusDot.js";
 import { Stepper, StepperIndicator, StepperList, StepperTrigger } from "../Stepper.js";
 import { Tabs, TabsList, TabsTrigger } from "../Tabs.js";
@@ -255,5 +275,203 @@ test("IconText and Text keep icons optically centered on line 1 for both single-
     expect((icon.top + icon.bottom) / 2, `${id} icon stays on line 1, not paragraph center`).toBeLessThan(
       (textRect.top + textRect.bottom) / 2 - lineHeight * 0.5,
     );
+  }
+});
+
+test("truncated and clamped trimmed labels keep descenders unclipped while preserving optical icon alignment", async () => {
+  const screen = await render(
+    <div
+      data-testid="descender-showcase"
+      className="flex w-72 flex-col gap-3 bg-background p-4 text-foreground"
+      data-theme="light"
+    >
+      <SidebarProvider className="min-h-0">
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton data-testid="sidebar-today">
+              <CalendarIcon />
+              <span>Today</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton data-testid="sidebar-library" trailing="12">
+              <FolderIcon />
+              <span data-testid="sidebar-library-label">Library gjpqy</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuSub>
+              <SidebarMenuSubItem>
+                <SidebarMenuSubButton data-testid="sidebar-sub" href="#x">
+                  <FolderIcon />
+                  <span>Today Library gjpqy</span>
+                </SidebarMenuSubButton>
+              </SidebarMenuSubItem>
+            </SidebarMenuSub>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarProvider>
+
+      <IconText data-testid="icontext-truncate" truncate startEnhancer={<InfoIcon aria-hidden="true" />}>
+        Today Library gjpqy
+      </IconText>
+
+      <div className="w-32">
+        <IconText data-testid="icontext-ellipsis" truncate startEnhancer={<InfoIcon aria-hidden="true" />}>
+          Today Library gjpqy overflow ellipsis
+        </IconText>
+      </div>
+
+      <Text data-testid="text-truncate" size="sm" truncate startEnhancer={<InfoIcon aria-hidden="true" />}>
+        Today Library gjpqy
+      </Text>
+
+      <div className="w-40">
+        <Text data-testid="text-lines" size="sm" lines={2} startEnhancer={<InfoIcon aria-hidden="true" />}>
+          First line normal text gjpqy Today Library extra overflow words
+        </Text>
+      </div>
+
+      <Button data-testid="button-truncate" truncate variant="outline">
+        <PlusIcon data-icon="inline-start" />
+        Today Library gjpqy
+      </Button>
+
+      <ButtonLink data-testid="buttonlink-truncate" truncate variant="outline" href="#x">
+        <PlusIcon data-icon="inline-start" />
+        Today Library gjpqy
+      </ButtonLink>
+
+      <Badge data-testid="badge-desc" variant="secondary">
+        <PlusIcon data-icon="inline-start" />
+        Today gjpqy
+      </Badge>
+
+      <Item>
+        <ItemContent>
+          <ItemTitle data-testid="item-title">
+            <StarIcon className="size-4" />
+            Today Library gjpqy
+          </ItemTitle>
+          <ItemTitle data-testid="item-title-plain">
+            <span>Today Library gjpqy</span>
+          </ItemTitle>
+        </ItemContent>
+      </Item>
+
+      <Select defaultValue="today">
+        <SelectTrigger data-testid="select-trigger" className="w-48">
+          <SelectValue>
+            <FolderIcon className="size-4" />
+            <span>Today Library gjpqy</span>
+          </SelectValue>
+        </SelectTrigger>
+      </Select>
+    </div>,
+  );
+
+  const showcase = screen.getByTestId("descender-showcase");
+  const root = showcase.element() as HTMLElement;
+  const shot = await showcase.screenshot({ base64: true });
+  const b64 = typeof shot === "string" ? shot : shot.base64;
+  const img = new Image();
+  await new Promise<void>((resolve, reject) => {
+    img.onload = () => resolve();
+    img.onerror = (err) => reject(err);
+    img.src = `data:image/png;base64,${b64}`;
+  });
+  const canvas = document.createElement("canvas");
+  canvas.width = img.width;
+  canvas.height = img.height;
+  const ctx = canvas.getContext("2d")!;
+  ctx.drawImage(img, 0, 0);
+  const rootRect = root.getBoundingClientRect();
+  const scaleX = img.width / rootRect.width;
+  const scaleY = img.height / rootRect.height;
+  const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
+  const bgR = pixels[0]!;
+  const bgG = pixels[1]!;
+  const bgB = pixels[2]!;
+
+  const countInkBelowBaseline = (label: HTMLElement): number => {
+    const rect = label.getBoundingClientRect();
+    const x0 = Math.max(0, Math.floor((rect.left - rootRect.left) * scaleX));
+    const x1 = Math.min(img.width, Math.ceil((rect.right - rootRect.left) * scaleX));
+    const y0 = Math.max(0, Math.round((rect.bottom - rootRect.top) * scaleY));
+    const y1 = Math.min(img.height, Math.ceil((rect.bottom - rootRect.top + 4) * scaleY));
+    let ink = 0;
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const idx = (y * img.width + x) * 4;
+        const diff = Math.abs(pixels[idx]! - bgR) + Math.abs(pixels[idx + 1]! - bgG) + Math.abs(pixels[idx + 2]! - bgB);
+        if (diff > 40) {
+          ink++;
+        }
+      }
+    }
+    return ink;
+  };
+
+  // Every single-line truncated / trimmed label must paint descender ink below its alphabetic baseline.
+  const truncatedIds = [
+    "sidebar-today",
+    "sidebar-library-label",
+    "sidebar-sub",
+    "icontext-truncate",
+    "icontext-ellipsis",
+    "text-truncate",
+    "button-truncate",
+    "buttonlink-truncate",
+  ];
+  for (const id of truncatedIds) {
+    const el = screen.getByTestId(id).element() as HTMLElement;
+    const label =
+      el.querySelector<HTMLElement>(
+        "[data-slot=icon-text-content], [data-slot=control-label], span:not([data-slot])",
+      ) ?? el;
+    const style = getComputedStyle(label);
+    expect(style.textBoxTrim, `${id} textBoxTrim`).toBe("trim-both");
+    expect(style.textBoxEdge, `${id} textBoxEdge`).toBe("cap alphabetic");
+    expect(style.overflowX, `${id} overflowX`).toBe("clip");
+    expect(style.overflowY, `${id} overflowY`).toBe("visible");
+    expect(countInkBelowBaseline(label), `${id} descender ink below baseline`).toBeGreaterThan(0);
+  }
+
+  // Ellipsized IconText actually overflows horizontally while staying on a single line.
+  const ellipsizedLabel = screen
+    .getByTestId("icontext-ellipsis")
+    .element()
+    .querySelector<HTMLElement>("[data-slot=icon-text-content]")!;
+  expect(ellipsizedLabel.scrollWidth).toBeGreaterThan(ellipsizedLabel.clientWidth);
+
+  // Badge, ItemTitle (with and without icon), and SelectTrigger keep descenders unclipped.
+  // Badge, ItemTitle (with and without icon), and SelectTrigger keep descenders unclipped.
+  for (const id of ["badge-desc", "item-title", "item-title-plain", "select-trigger"]) {
+    const el = screen.getByTestId(id).element() as HTMLElement;
+    const label = el.querySelector<HTMLElement>("[data-slot=control-label], span:not([data-slot])")!;
+    expect(countInkBelowBaseline(label), `${id} descender ink below baseline`).toBeGreaterThan(0);
+  }
+
+  // Multi-line clamped Text uses cap-to-text trimming so line 1 aligns to cap-height and line 2 descenders stay inside.
+  const clampedRoot = screen.getByTestId("text-lines").element();
+  const clampedIcon = clampedRoot.querySelector<HTMLElement>("[data-slot=icon-text-icon]")!.getBoundingClientRect();
+  const clampedContent = clampedRoot.querySelector<HTMLElement>("[data-slot=icon-text-content]")!;
+  const clampedStyle = getComputedStyle(clampedContent);
+  expect(clampedStyle.textBoxTrim).toBe("trim-both");
+  expect(clampedStyle.textBoxEdge).toBe("cap text");
+  expect(Math.abs(clampedIcon.top - clampedContent.getBoundingClientRect().top)).toBeLessThanOrEqual(1);
+
+  // Button truncate with icon keeps icon beside text and optically centered.
+  for (const id of ["button-truncate", "buttonlink-truncate", "sidebar-today"]) {
+    const rootEl = screen.getByTestId(id).element();
+    const iconRect = rootEl.querySelector("svg")!.getBoundingClientRect();
+    const labelRect = rootEl
+      .querySelector<HTMLElement>("[data-slot=control-label], span:not([data-slot])")!
+      .getBoundingClientRect();
+    expect(iconRect.right, `${id} icon sits left of label`).toBeLessThanOrEqual(labelRect.left);
+    expect(
+      Math.abs((iconRect.top + iconRect.bottom) / 2 - (labelRect.top + labelRect.bottom) / 2),
+      `${id} icon optically centered with label`,
+    ).toBeLessThanOrEqual(1.5);
   }
 });

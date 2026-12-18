@@ -791,9 +791,22 @@
   }
 }
 
-/* Trim half-leading and descender space so icons align optically with the cap-height-to-baseline ink box. */
+/* Trim half-leading and descender space so icons align optically with the cap-height-to-baseline ink box.
+   When paired with single-line truncation, clip horizontally while keeping vertical overflow visible so descenders
+   (g, j, p, q, y) and tall ascenders are not sliced off at the trimmed box edges.
+   When paired with multi-line clamping (which requires overflow: hidden), keep the bottom edge at text so the final
+   clamped line's descenders stay inside the box while line 1 still aligns to cap-height. */
 @utility text-trim-cap {
   text-box: trim-both cap alphabetic;
+
+  &.truncate {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  &[class*="line-clamp-"] {
+    text-box: trim-both cap text;
+  }
 }
 
 /* Trim half-leading and descender space from control labels so leading/trailing icons align optically with the
@@ -830,6 +843,15 @@
       [data-slot="accordion-trigger-icon-wrap"]
     ) {
     text-box: trim-both cap alphabetic;
+
+    &.truncate {
+      overflow-x: clip;
+      overflow-y: visible;
+    }
+
+    &[class*="line-clamp-"] {
+      text-box: trim-both cap text;
+    }
   }
 }
 

@@ -169,7 +169,7 @@ function ItemTitle({
         truncate
           ? "block min-w-0 max-w-full truncate text-start text-sm leading-snug font-medium underline-offset-4"
           : [
-              !wrap && "line-clamp-1 control-text-trim",
+              !wrap && "overflow-x-clip overflow-y-visible control-text-trim",
               "flex w-fit items-center gap-2 text-sm leading-snug font-medium underline-offset-4",
               wrap && "min-w-0 max-w-full wrap-anywhere",
             ],

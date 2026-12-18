@@ -120,13 +120,11 @@ function Button({
       }
       onClick={trackedOnClick}
     >
-      {truncate ? (
-        <span className="min-w-0 truncate">{children}</span>
-      ) : size === "inline" ? (
-        children
-      ) : (
-        wrapControlText(children)
-      )}
+      {truncate
+        ? wrapControlText(children, { truncate: true })
+        : size === "inline"
+          ? children
+          : wrapControlText(children)}
     </ButtonPrimitive>
   );
 

@@ -63,3 +63,44 @@ test("wraps standalone text runs when hasSiblingElement is set", () => {
     expect(isValidElement(textArray[0])).toBe(true);
   }
 });
+
+test("wraps text runs with truncate while preserving sibling icons when truncate is set", () => {
+  const single = wrapControlText("  Long label  ", { truncate: true });
+  expect(isValidElement(single)).toBe(true);
+  if (isValidElement<{ "data-slot": string; className: string; children: unknown }>(single)) {
+    expect(single.props["data-slot"]).toBe("control-label");
+    expect(single.props.className).toBe("min-w-0 truncate");
+    expect(single.props.children).toBe("Long label");
+  }
+
+  const icon = createElement("svg", { key: "icon" });
+  const mixed = wrapControlText([icon, " Today Library "], { truncate: true });
+  expect(Array.isArray(mixed)).toBe(true);
+  if (Array.isArray(mixed)) {
+    expect(mixed).toHaveLength(2);
+    expect(mixed[0]).toBe(icon);
+    const label = mixed[1];
+    expect(isValidElement(label)).toBe(true);
+    if (isValidElement<{ "data-slot": string; className: string; children: unknown }>(label)) {
+      expect(label.props["data-slot"]).toBe("control-label");
+      expect(label.props.className).toBe("min-w-0 truncate");
+      expect(label.props.children).toBe("Today Library");
+    }
+  }
+
+  const customEl = createElement("span", null, "Custom");
+  const wrappedEl = wrapControlText(customEl, { truncate: true });
+  expect(isValidElement(wrappedEl)).toBe(true);
+  if (isValidElement<{ className: string; children: unknown }>(wrappedEl)) {
+    expect(wrappedEl.props.className).toBe("min-w-0 truncate");
+    expect(wrappedEl.props.children).toBe(customEl);
+  }
+
+  const iconOnly = [icon];
+  const wrappedIconOnly = wrapControlText(iconOnly, { truncate: true });
+  expect(isValidElement(wrappedIconOnly)).toBe(true);
+  if (isValidElement<{ className: string; children: unknown }>(wrappedIconOnly)) {
+    expect(wrappedIconOnly.props.className).toBe("min-w-0 truncate");
+    expect(wrappedIconOnly.props.children).toBe(iconOnly);
+  }
+});

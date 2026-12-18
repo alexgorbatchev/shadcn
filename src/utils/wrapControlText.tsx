@@ -6,6 +6,8 @@ interface IWrapControlTextOptions {
    * string or number child is wrapped for `control-text-trim`.
    */
   hasSiblingElement?: boolean;
+  /** Keep wrapped text runs on one line with an ellipsis without collapsing sibling icons into a block span. */
+  truncate?: boolean;
 }
 
 // Flex containers cannot apply `text-box-trim` to anonymous text nodes. When a control mixes elements (such as a
@@ -13,15 +15,24 @@ interface IWrapControlTextOptions {
 // `control-text-trim` optically centers the label alongside the icon without altering text-only controls.
 export function wrapControlText(children: ReactNode, options?: IWrapControlTextOptions): ReactNode {
   const hasSiblingElement = options?.hasSiblingElement ?? false;
+  const truncate = options?.truncate ?? false;
+  const labelClassName = truncate ? "min-w-0 truncate" : undefined;
 
   if (!Array.isArray(children)) {
-    if (hasSiblingElement && (typeof children === "string" || typeof children === "number")) {
-      const trimmed = String(children).trim();
-      if (trimmed !== "") {
-        return <span data-slot="control-label">{trimmed}</span>;
+    if (typeof children === "string" || typeof children === "number") {
+      if (hasSiblingElement || truncate) {
+        const trimmed = String(children).trim();
+        if (trimmed !== "") {
+          return (
+            <span data-slot="control-label" className={labelClassName}>
+              {trimmed}
+            </span>
+          );
+        }
       }
+      return children;
     }
-    return children;
+    return truncate ? <span className="min-w-0 truncate">{children}</span> : children;
   }
 
   let hasText = false;
@@ -35,7 +46,10 @@ export function wrapControlText(children: ReactNode, options?: IWrapControlTextO
       hasElement = true;
     }
   }
-  if (!hasText || !hasElement) {
+  if (!hasText) {
+    return truncate ? <span className="min-w-0 truncate">{children}</span> : children;
+  }
+  if (!hasElement && !truncate) {
     return children;
   }
 
@@ -51,7 +65,7 @@ export function wrapControlText(children: ReactNode, options?: IWrapControlTextO
       return;
     }
     result.push(
-      <span key={`control-label-${result.length}`} data-slot="control-label">
+      <span key={`control-label-${result.length}`} data-slot="control-label" className={labelClassName}>
         {trimmed}
       </span>,
     );

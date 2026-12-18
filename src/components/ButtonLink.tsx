@@ -34,13 +34,11 @@ function ButtonLink({
     props: mergeProps<"a">(
       {
         className: cn(buttonVariants({ variant, size, align, truncate, fullWidth }), className),
-        children: truncate ? (
-          <span className="min-w-0 truncate">{children}</span>
-        ) : size === "inline" ? (
-          children
-        ) : (
-          wrapControlText(children)
-        ),
+        children: truncate
+          ? wrapControlText(children, { truncate: true })
+          : size === "inline"
+            ? children
+            : wrapControlText(children),
       },
       { ...props, onClick },
     ),
