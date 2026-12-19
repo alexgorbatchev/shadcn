@@ -74,7 +74,7 @@ function AccordionTrigger({
         }
         {...props}
       >
-        {wrapControlText(children, { hasSiblingElement: true })}
+        {wrapControlText(children)}
         <span
           data-slot="accordion-trigger-icon-wrap"
           className={cn(

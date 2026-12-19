@@ -82,7 +82,7 @@ export const IconTriggerContentWidth: Story = {
       name: "Remove from collection…",
     });
     const text = canvasElement.ownerDocument.createRange();
-    text.selectNodeContents(item);
+    text.selectNodeContents(item.querySelector("[data-slot=control-label]") ?? item);
     await expect(text.getClientRects()).toHaveLength(1);
     await expect(item.scrollWidth).toBeLessThanOrEqual(item.clientWidth);
     await userEvent.keyboard("{Escape}");

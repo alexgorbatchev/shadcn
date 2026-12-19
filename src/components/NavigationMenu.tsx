@@ -99,7 +99,7 @@ function NavigationMenuTrigger({ density, className, children, ...props }: Navig
       }
       {...props}
     >
-      {wrapControlText(children, { hasSiblingElement: true })} <NavigationMenuIndicator />
+      {wrapControlText(children)} <NavigationMenuIndicator />
     </NavigationMenuPrimitive.Trigger>
   );
 }

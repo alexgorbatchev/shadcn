@@ -150,7 +150,11 @@ export const Multiple: Story = {
       ["Bun", "React", "TypeScript"],
       expect.objectContaining({ reason: "item-press" }),
     );
-    await userEvent.click(within(canvas.getByText("Bun")).getByRole("button", { name: "Remove item" }));
+    await userEvent.click(
+      within(canvas.getByText("Bun").closest<HTMLElement>("[data-slot=combobox-chip]")!).getByRole("button", {
+        name: "Remove item",
+      }),
+    );
     await expect(args.onValueChange).toHaveBeenLastCalledWith(
       ["React", "TypeScript"],
       expect.objectContaining({ reason: "chip-remove-press" }),
@@ -555,7 +559,11 @@ export const MultipleStateCallbacks: Story = {
     await expect(Number.parseFloat(getComputedStyle(input).minWidth)).toBeGreaterThan(64);
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(input).toHaveAttribute("aria-expanded", "false"));
-    await userEvent.click(within(canvas.getByText("React")).getByRole("button", { name: "Remove item" }));
+    await userEvent.click(
+      within(canvas.getByText("React").closest<HTMLElement>("[data-slot=combobox-chip]")!).getByRole("button", {
+        name: "Remove item",
+      }),
+    );
     await expect(args.onValueChange).toHaveBeenLastCalledWith(
       ["Bun"],
       expect.objectContaining({ reason: "chip-remove-press" }),
@@ -729,8 +737,8 @@ export const RightToLeftMultiple: Story = {
     await Multiple.play?.(context);
     const canvas = within(context.canvasElement);
     const input = canvas.getByRole("combobox", { name: "Technologies" });
-    const react = canvas.getByText("React");
-    const typescript = canvas.getByText("TypeScript");
+    const react = canvas.getByText("React").closest<HTMLElement>("[data-slot=combobox-chip]")!;
+    const typescript = canvas.getByText("TypeScript").closest<HTMLElement>("[data-slot=combobox-chip]")!;
     await expect(react.getBoundingClientRect().left).toBeGreaterThan(typescript.getBoundingClientRect().left);
     await waitFor(() => expect(input).toHaveAttribute("aria-expanded", "false"));
     await userEvent.keyboard("{ArrowRight}");

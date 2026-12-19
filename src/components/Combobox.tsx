@@ -198,7 +198,7 @@ function ComboboxItem({ density, className, children, ...props }: ComboboxItemPr
       }
       {...props}
     >
-      {wrapControlText(children, { hasSiblingElement: true })}
+      {wrapControlText(children)}
       <ComboboxPrimitive.ItemIndicator
         data-slot="select-item-indicator"
         render={<span className="pointer-events-none absolute end-2 flex size-4 items-center justify-center" />}

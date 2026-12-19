@@ -156,7 +156,7 @@ function FieldTitle({ density, className, children, ...props }: FieldTitleProps)
       )}
       {...props}
     >
-      {wrapControlText(children)}
+      {wrapControlText(children, { onlyWithSiblingElement: true })}
     </div>
   );
 }

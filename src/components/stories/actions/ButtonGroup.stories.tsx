@@ -189,7 +189,7 @@ export const LabeledInput: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByRole("textbox", { name: "Search" });
-    await userEvent.click(canvas.getByText("Search", { selector: "label" }));
+    await userEvent.click(canvas.getByText("Search").closest("label")!);
     await expect(input).toHaveFocus();
     await expect(input.getBoundingClientRect().width).toBeGreaterThan(100);
     await userEvent.type(input, "storybook{Enter}");

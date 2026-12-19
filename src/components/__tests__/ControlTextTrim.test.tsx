@@ -475,3 +475,133 @@ test("truncated and clamped trimmed labels keep descenders unclipped while prese
     ).toBeLessThanOrEqual(1.5);
   }
 });
+
+test("trims bare text-only controls so plain text centers identically to span-wrapped labels without clipping descenders", async () => {
+  const screen = await render(
+    <div
+      data-testid="plain-text-showcase"
+      className="flex w-72 flex-col items-start gap-3 bg-background p-4 text-foreground"
+      data-theme="light"
+    >
+      <div className="flex items-center gap-2">
+        <Button data-testid="btn-plain">All 15</Button>
+        <Button data-testid="btn-plain-expr">All {15}</Button>
+        <Button data-testid="btn-span-ref">
+          <span>All</span>
+          <span>15</span>
+        </Button>
+      </div>
+      <Button data-testid="btn-content-plain" size="content" variant="outline">
+        Plain content gjpqy
+      </Button>
+      <Button data-testid="btn-inline-plain" size="inline" variant="link">
+        Inline plain
+      </Button>
+      <ButtonLink data-testid="link-plain" href="#x">
+        All 15
+      </ButtonLink>
+      <Toggle data-testid="toggle-plain">All 15</Toggle>
+      <ToggleGroup defaultValue={["a"]}>
+        <ToggleGroupItem data-testid="group-plain" value="a">
+          All 15
+        </ToggleGroupItem>
+      </ToggleGroup>
+      <Badge data-testid="badge-plain" variant="secondary">
+        Today gjpqy
+      </Badge>
+      <Badge data-testid="badge-wrap-plain" variant="secondary" wrap className="w-32">
+        Today wrapping badge gjpqy
+      </Badge>
+      <Tabs defaultValue="a">
+        <TabsList>
+          <TabsTrigger data-testid="tab-plain" value="a">
+            Overview
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
+    </div>,
+  );
+
+  for (const id of [
+    "btn-plain",
+    "btn-plain-expr",
+    "btn-content-plain",
+    "link-plain",
+    "toggle-plain",
+    "group-plain",
+    "badge-plain",
+    "badge-wrap-plain",
+    "tab-plain",
+  ]) {
+    const el = screen.getByTestId(id).element();
+    const label = el.querySelector<HTMLElement>("[data-slot=control-label]");
+    expect(label, `${id} should wrap bare text in a control-label span`).not.toBeNull();
+    const style = getComputedStyle(label!);
+    expect(style.textBoxTrim, `${id} textBoxTrim`).toBe("trim-both");
+    expect(style.textBoxEdge, `${id} textBoxEdge`).toBe("cap alphabetic");
+  }
+
+  // Plain-text buttons align vertically at the same optical center as span-wrapped sibling buttons.
+  const refBtn = screen.getByTestId("btn-span-ref").element();
+  const refBtnRect = refBtn.getBoundingClientRect();
+  const refSpanRect = refBtn.querySelector<HTMLElement>("span")!.getBoundingClientRect();
+  const refCenterOffset = (refSpanRect.top + refSpanRect.bottom) / 2 - (refBtnRect.top + refBtnRect.bottom) / 2;
+
+  for (const id of ["btn-plain", "btn-plain-expr"]) {
+    const btn = screen.getByTestId(id).element();
+    const btnRect = btn.getBoundingClientRect();
+    const labelRect = btn.querySelector<HTMLElement>("[data-slot=control-label]")!.getBoundingClientRect();
+    const centerOffset = (labelRect.top + labelRect.bottom) / 2 - (btnRect.top + btnRect.bottom) / 2;
+    expect(Math.abs(centerOffset), `${id} label optically centered in button`).toBeLessThanOrEqual(1);
+    expect(Math.abs(centerOffset - refCenterOffset), `${id} matches span-wrapped button`).toBeLessThanOrEqual(0.5);
+  }
+
+  // Inline plain-text buttons stay untrimmed so they preserve surrounding text baseline.
+  const inlinePlain = screen.getByTestId("btn-inline-plain").element();
+  expect(inlinePlain.querySelector("[data-slot=control-label]")).toBeNull();
+  expect(getComputedStyle(inlinePlain).textBoxTrim).toBe("none");
+
+  // Bare-text Badge keeps descenders (g, j, p, q, y) unclipped below its trimmed alphabetic baseline.
+  const showcase = screen.getByTestId("plain-text-showcase");
+  const root = showcase.element() as HTMLElement;
+  const shot = await showcase.screenshot({ base64: true });
+  const b64 = typeof shot === "string" ? shot : shot.base64;
+  const img = new Image();
+  await new Promise<void>((resolve, reject) => {
+    img.onload = () => resolve();
+    img.onerror = (err) => reject(err);
+    img.src = `data:image/png;base64,${b64}`;
+  });
+  const canvas = document.createElement("canvas");
+  canvas.width = img.width;
+  canvas.height = img.height;
+  const ctx = canvas.getContext("2d")!;
+  ctx.drawImage(img, 0, 0);
+  const rootRect = root.getBoundingClientRect();
+  const scaleX = img.width / rootRect.width;
+  const scaleY = img.height / rootRect.height;
+  const pixels = ctx.getImageData(0, 0, img.width, img.height).data;
+  const bgR = pixels[0]!;
+  const bgG = pixels[1]!;
+  const bgB = pixels[2]!;
+
+  for (const id of ["badge-plain", "badge-wrap-plain"]) {
+    const label = screen.getByTestId(id).element().querySelector<HTMLElement>("[data-slot=control-label]")!;
+    const rect = label.getBoundingClientRect();
+    const x0 = Math.max(0, Math.floor((rect.left - rootRect.left) * scaleX));
+    const x1 = Math.min(img.width, Math.ceil((rect.right - rootRect.left) * scaleX));
+    const y0 = Math.max(0, Math.round((rect.bottom - rootRect.top) * scaleY));
+    const y1 = Math.min(img.height, Math.ceil((rect.bottom - rootRect.top + 4) * scaleY));
+    let ink = 0;
+    for (let y = y0; y < y1; y++) {
+      for (let x = x0; x < x1; x++) {
+        const idx = (y * img.width + x) * 4;
+        const diff = Math.abs(pixels[idx]! - bgR) + Math.abs(pixels[idx + 1]! - bgG) + Math.abs(pixels[idx + 2]! - bgB);
+        if (diff > 40) {
+          ink++;
+        }
+      }
+    }
+    expect(ink, `${id} descender ink below baseline`).toBeGreaterThan(0);
+  }
+});

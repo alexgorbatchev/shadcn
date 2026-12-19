@@ -2,33 +2,33 @@ import type { ReactNode } from "react";
 
 interface IWrapControlTextOptions {
   /**
-   * Set when the enclosing component renders its own sibling icon or indicator alongside `children`, so even a bare
-   * string or number child is wrapped for `control-text-trim`.
+   * Only wrap bare text runs when mixed with a sibling element (such as an icon). Use for unframed flow labels
+   * (`Label`, `FieldTitle`, `ItemTitle`) whose standalone line-height should not collapse when no icon is present.
    */
-  hasSiblingElement?: boolean;
+  onlyWithSiblingElement?: boolean;
   /** Keep wrapped text runs on one line with an ellipsis without collapsing sibling icons into a block span. */
   truncate?: boolean;
 }
 
-// Flex containers cannot apply `text-box-trim` to anonymous text nodes. When a control mixes elements (such as a
-// leading or trailing icon) with bare string/number children, wrap each contiguous text run in a span so
-// `control-text-trim` optically centers the label alongside the icon without altering text-only controls.
+// Flex containers cannot apply `text-box-trim` to anonymous text nodes. Wrap every contiguous non-whitespace
+// string/number run in a span so `control-text-trim` optically centers both icon+label and plain-text controls.
 export function wrapControlText(children: ReactNode, options?: IWrapControlTextOptions): ReactNode {
-  const hasSiblingElement = options?.hasSiblingElement ?? false;
+  const onlyWithSiblingElement = options?.onlyWithSiblingElement ?? false;
   const truncate = options?.truncate ?? false;
   const labelClassName = truncate ? "min-w-0 truncate" : undefined;
 
   if (!Array.isArray(children)) {
     if (typeof children === "string" || typeof children === "number") {
-      if (hasSiblingElement || truncate) {
-        const trimmed = String(children).trim();
-        if (trimmed !== "") {
-          return (
-            <span data-slot="control-label" className={labelClassName}>
-              {trimmed}
-            </span>
-          );
-        }
+      if (onlyWithSiblingElement && !truncate) {
+        return children;
+      }
+      const trimmed = String(children).trim();
+      if (trimmed !== "") {
+        return (
+          <span data-slot="control-label" className={labelClassName}>
+            {trimmed}
+          </span>
+        );
       }
       return children;
     }
@@ -36,7 +36,7 @@ export function wrapControlText(children: ReactNode, options?: IWrapControlTextO
   }
 
   let hasText = false;
-  let hasElement = hasSiblingElement;
+  let hasElement = false;
   for (const child of children) {
     if (typeof child === "string" || typeof child === "number") {
       if (String(child).trim() !== "") {
@@ -49,7 +49,7 @@ export function wrapControlText(children: ReactNode, options?: IWrapControlTextO
   if (!hasText) {
     return truncate ? <span className="min-w-0 truncate">{children}</span> : children;
   }
-  if (!hasElement && !truncate) {
+  if (onlyWithSiblingElement && !hasElement && !truncate) {
     return children;
   }
 

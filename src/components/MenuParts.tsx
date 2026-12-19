@@ -173,7 +173,7 @@ function MenuSubTrigger({ density, className, inset, children, ...props }: MenuS
       }
       {...props}
     >
-      {wrapControlText(children, { hasSiblingElement: true })}
+      {wrapControlText(children)}
       <ChevronRightIcon className="ms-auto rtl:rotate-180" />
     </MenuPrimitive.SubmenuTrigger>
   );

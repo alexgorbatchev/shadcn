@@ -2,14 +2,10 @@ import { createElement, isValidElement } from "react";
 import { expect, test } from "vitest";
 import { wrapControlText } from "../wrapControlText.js";
 
-test("leaves text-only, null, single-element, and element-only children unchanged", () => {
-  expect(wrapControlText("Save")).toBe("Save");
-  expect(wrapControlText(42)).toBe(42);
+test("leaves null, undefined, whitespace-only, single-element, and element-only children unchanged", () => {
   expect(wrapControlText(null)).toBeNull();
   expect(wrapControlText(undefined)).toBeUndefined();
-
-  const textArray = ["Tasks ", 3];
-  expect(wrapControlText(textArray)).toBe(textArray);
+  expect(wrapControlText("   ")).toBe("   ");
 
   const el = createElement("span", null, "Label");
   expect(wrapControlText(el)).toBe(el);
@@ -19,6 +15,50 @@ test("leaves text-only, null, single-element, and element-only children unchange
 
   const iconWithSpaces = [createElement("svg", { key: "icon" }), "   "];
   expect(wrapControlText(iconWithSpaces)).toBe(iconWithSpaces);
+});
+
+test("wraps standalone string, number, and text-only array runs", () => {
+  const single = wrapControlText("  Save  ");
+  expect(isValidElement(single)).toBe(true);
+  if (isValidElement<{ "data-slot": string; children: unknown }>(single)) {
+    expect(single.props["data-slot"]).toBe("control-label");
+    expect(single.props.children).toBe("Save");
+  }
+
+  const num = wrapControlText(42);
+  expect(isValidElement(num)).toBe(true);
+  if (isValidElement<{ "data-slot": string; children: unknown }>(num)) {
+    expect(num.props["data-slot"]).toBe("control-label");
+    expect(num.props.children).toBe("42");
+  }
+
+  const textArray = wrapControlText(["All ", 15]);
+  expect(Array.isArray(textArray)).toBe(true);
+  if (Array.isArray(textArray)) {
+    expect(textArray).toHaveLength(1);
+    const label = textArray[0];
+    expect(isValidElement(label)).toBe(true);
+    if (isValidElement<{ "data-slot": string; children: unknown }>(label)) {
+      expect(label.props["data-slot"]).toBe("control-label");
+      expect(label.props.children).toBe("All 15");
+    }
+  }
+});
+
+test("leaves standalone text runs unwrapped when onlyWithSiblingElement is set", () => {
+  expect(wrapControlText("Email", { onlyWithSiblingElement: true })).toBe("Email");
+  expect(wrapControlText(42, { onlyWithSiblingElement: true })).toBe(42);
+  const textArray = ["Count ", 4];
+  expect(wrapControlText(textArray, { onlyWithSiblingElement: true })).toBe(textArray);
+
+  const icon = createElement("svg", { key: "icon" });
+  const mixed = wrapControlText([icon, " Category"], { onlyWithSiblingElement: true });
+  expect(Array.isArray(mixed)).toBe(true);
+  if (Array.isArray(mixed)) {
+    expect(mixed).toHaveLength(2);
+    expect(mixed[0]).toBe(icon);
+    expect(isValidElement(mixed[1])).toBe(true);
+  }
 });
 
 test("wraps and coalesces bare text runs when mixed with elements such as icons", () => {
@@ -34,33 +74,6 @@ test("wraps and coalesces bare text runs when mixed with elements such as icons"
       expect(label.props["data-slot"]).toBe("control-label");
       expect(label.props.children).toBe("Tasks 3");
     }
-  }
-});
-
-test("wraps standalone text runs when hasSiblingElement is set", () => {
-  const single = wrapControlText("  Share  ", { hasSiblingElement: true });
-  expect(isValidElement(single)).toBe(true);
-  if (isValidElement<{ "data-slot": string; children: unknown }>(single)) {
-    expect(single.props["data-slot"]).toBe("control-label");
-    expect(single.props.children).toBe("Share");
-  }
-
-  const num = wrapControlText(7, { hasSiblingElement: true });
-  expect(isValidElement(num)).toBe(true);
-  if (isValidElement<{ "data-slot": string; children: unknown }>(num)) {
-    expect(num.props.children).toBe("7");
-  }
-
-  expect(wrapControlText("   ", { hasSiblingElement: true })).toBe("   ");
-
-  const el = createElement("span", null, "Already wrapped");
-  expect(wrapControlText(el, { hasSiblingElement: true })).toBe(el);
-
-  const textArray = wrapControlText(["Count ", 4], { hasSiblingElement: true });
-  expect(Array.isArray(textArray)).toBe(true);
-  if (Array.isArray(textArray)) {
-    expect(textArray).toHaveLength(1);
-    expect(isValidElement(textArray[0])).toBe(true);
   }
 });
 

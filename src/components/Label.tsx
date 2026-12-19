@@ -18,7 +18,7 @@ function Label({ density, className, children, ...props }: LabelProps): ReactEle
       )}
       {...props}
     >
-      {wrapControlText(children)}
+      {wrapControlText(children, { onlyWithSiblingElement: true })}
     </label>
   );
 }

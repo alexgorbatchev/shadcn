@@ -58,7 +58,7 @@ export const InBadge: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const spinner = canvas.getByRole("status", { name: "Syncing" });
-    const badge = canvas.getByText("Syncing");
+    const badge = canvas.getByText("Syncing").closest<HTMLElement>("[data-slot=badge]")!;
     await expect(spinner).toBeVisible();
     await expect(spinner.getBoundingClientRect().height).toBeLessThan(badge.getBoundingClientRect().height);
   },

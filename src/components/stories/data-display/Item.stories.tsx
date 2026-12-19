@@ -554,7 +554,7 @@ export const StretchedLink: Story = {
     };
     await expect(centreOf(canvas.getByText("11 h 42 min of speech"))).toBe(link);
     const button = canvas.getByRole("button", { name: "Play sample" });
-    await expect(centreOf(button)).toBe(button);
+    await expect(centreOf(button)?.closest("button")).toBe(button);
 
     stretchedLinkClick.mockClear();
     stretchedLinkPlay.mockClear();

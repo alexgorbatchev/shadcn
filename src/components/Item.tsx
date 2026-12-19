@@ -177,7 +177,7 @@ function ItemTitle({
       )}
       {...props}
     >
-      {truncate || wrap ? children : wrapControlText(children)}
+      {truncate || wrap ? children : wrapControlText(children, { onlyWithSiblingElement: true })}
     </div>
   );
 }

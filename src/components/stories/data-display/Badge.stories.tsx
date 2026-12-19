@@ -49,7 +49,9 @@ export const OutlineBesideOutlineButton: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const badge = getComputedStyle(canvas.getByText("Required"));
+    const badgeEl = canvas.getByText("Required").closest<HTMLElement>("[data-slot=badge]");
+    await expect(badgeEl).not.toBeNull();
+    const badge = getComputedStyle(badgeEl!);
     const button = canvas.getByRole("button", { name: "Later" });
     const buttonStyle = getComputedStyle(button);
     await expect(badge.borderTopLeftRadius).not.toBe(buttonStyle.borderTopLeftRadius);
@@ -266,9 +268,9 @@ export const Wrap: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const container = canvas.getByTestId("Badge--wrap-container");
-    const singleLine = canvas.getByText("Short");
-    const outlineWrap = canvas.getByText(/picked up 10:36/);
-    const warningWrap = canvas.getByText(/not picked up yet/);
+    const singleLine = canvas.getByText("Short").closest<HTMLElement>("[data-slot=badge]")!;
+    const outlineWrap = canvas.getByText(/picked up 10:36/).closest<HTMLElement>("[data-slot=badge]")!;
+    const warningWrap = canvas.getByText(/not picked up yet/).closest<HTMLElement>("[data-slot=badge]")!;
     const containerRect = container.getBoundingClientRect();
     await expect(outlineWrap).toHaveAttribute("data-wrap");
     await expect(outlineWrap).not.toHaveAttribute("data-tone");
