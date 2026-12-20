@@ -12,6 +12,8 @@ type Story = StoryObj<typeof AuthForm>;
 export const SignIn: Story = {
   play: async ({ canvasElement, userEvent, args }) => {
     const canvas = within(canvasElement);
+    await expect(canvas.getByRole("textbox", { name: "Email" })).toHaveAttribute("autocomplete", "username");
+    await expect(canvas.getByLabelText("Password")).toHaveAttribute("autocomplete", "current-password");
     await userEvent.click(canvas.getByRole("button", { name: "Sign in" }));
     await expect(args.onSubmit).not.toHaveBeenCalled();
     await userEvent.type(canvas.getByRole("textbox", { name: "Email" }), "alex@example.com");
@@ -28,6 +30,10 @@ export const SignUp: Story = {
   args: { mode: "sign-up" },
   play: async ({ canvasElement, userEvent, args }) => {
     const canvas = within(canvasElement);
+    await expect(canvas.getByRole("textbox", { name: "Email" })).toHaveAttribute("autocomplete", "username");
+    await expect(canvas.getByLabelText("Password")).toHaveAttribute("autocomplete", "new-password");
+    await expect(canvas.getByLabelText("Password")).toHaveAttribute("minlength", "8");
+    await expect(canvas.getByText("Use at least 8 characters.")).toBeVisible();
     await userEvent.type(canvas.getByRole("textbox", { name: "Name" }), "Alex");
     await userEvent.type(canvas.getByRole("textbox", { name: "Email" }), "alex@example.com");
     await userEvent.type(canvas.getByLabelText("Password"), "secret-password");
@@ -39,11 +45,20 @@ export const SignUp: Story = {
     });
   },
 };
+export const SignUpPasswordMinLength: Story = {
+  args: { mode: "sign-up", passwordMinLength: 12 },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByLabelText("Password")).toHaveAttribute("minlength", "12");
+    await expect(canvas.getByText("Use at least 12 characters.")).toBeVisible();
+  },
+};
 export const ResetPassword: Story = {
   args: { mode: "reset-password" },
   play: async ({ canvasElement, userEvent, args }) => {
     const canvas = within(canvasElement);
     await expect(canvas.queryByLabelText("Password")).not.toBeInTheDocument();
+    await expect(canvas.getByRole("textbox", { name: "Email" })).toHaveAttribute("autocomplete", "username");
     await userEvent.type(canvas.getByRole("textbox", { name: "Email" }), "alex@example.com");
     await userEvent.click(canvas.getByRole("button", { name: "Send reset link" }));
     await expect(args.onSubmit).toHaveBeenCalledWith({ email: "alex@example.com", password: "", name: "" });

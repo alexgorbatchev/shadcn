@@ -18,6 +18,8 @@ type AuthFormProps = IDensityProps & {
   footer?: ReactNode;
   alternativeActions?: ReactNode;
   disabled?: boolean;
+  /** Shortest password accepted on sign-up; the browser enforces it and password generators follow it. */
+  passwordMinLength?: number;
 };
 function AuthForm({
   mode = "sign-in",
@@ -25,6 +27,7 @@ function AuthForm({
   footer,
   alternativeActions,
   disabled = false,
+  passwordMinLength = 8,
   density,
 }: AuthFormProps): ReactElement {
   const id = useId();
@@ -74,7 +77,7 @@ function AuthForm({
                 id={id + "-email"}
                 name="email"
                 type="email"
-                autoComplete="email"
+                autoComplete="username"
                 required
                 disabled={disabled || pending}
               />
@@ -87,11 +90,13 @@ function AuthForm({
                   name="password"
                   type="password"
                   autoComplete={mode === "sign-up" ? "new-password" : "current-password"}
-                  minLength={mode === "sign-up" ? 8 : undefined}
+                  minLength={mode === "sign-up" ? passwordMinLength : undefined}
                   required
                   disabled={disabled || pending}
                 />
-                {mode === "sign-up" && <FieldDescription>Use at least eight characters.</FieldDescription>}
+                {mode === "sign-up" && (
+                  <FieldDescription>Use at least {passwordMinLength} characters.</FieldDescription>
+                )}
               </Field>
             )}
             {error && (
