@@ -95,6 +95,10 @@ export const ReadOnly: Story = {
     await expect(input).toHaveValue("Read only value");
     await expect(input).toHaveFocus();
     await expect(args.onChange).not.toHaveBeenCalled();
+    const muted = canvasElement.appendChild(document.createElement("div"));
+    muted.className = "bg-muted";
+    await expect(getComputedStyle(input).backgroundColor).toBe(getComputedStyle(muted).backgroundColor);
+    muted.remove();
   },
 };
 export const Password: Story = {
