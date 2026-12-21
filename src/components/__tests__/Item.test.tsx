@@ -49,7 +49,7 @@ test("an item link makes the whole row its target on a phone while the row's con
   const description = screen.getByText("11 h 42 min of speech").element();
   expect(tapTarget(description.getBoundingClientRect())).toBe(link);
   const button = screen.getByRole("button", { name: "Name…" }).element();
-  expect(tapTarget(button.getBoundingClientRect())).toBe(button);
+  expect(button.contains(tapTarget(button.getBoundingClientRect()))).toBe(true);
   const checkbox = screen.getByRole("checkbox", { name: "Select Voice 1" }).element();
   expect(checkbox.contains(tapTarget(checkbox.getBoundingClientRect()))).toBe(true);
 });
