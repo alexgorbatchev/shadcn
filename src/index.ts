@@ -537,6 +537,8 @@ export { StatCard } from "./components/StatCard.js";
 export type { StatCardProps } from "./components/StatCard.js";
 export { AuthForm } from "./components/AuthForm.js";
 export type { AuthFormProps, AuthFormMode, AuthFormValues } from "./components/AuthForm.js";
+export { NewPasswordForm } from "./components/NewPasswordForm.js";
+export type { NewPasswordFormProps, NewPasswordFormValues } from "./components/NewPasswordForm.js";
 export { SettingsSection } from "./components/SettingsSection.js";
 export type { SettingsSectionProps } from "./components/SettingsSection.js";
 export { TagInput } from "./components/TagInput.js";

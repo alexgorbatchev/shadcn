@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent, type ReactElement, type ReactNode } from "react";
+import { useState, type FormEvent, type ReactElement, type ReactNode } from "react";
 import type { IDensityProps } from "../density/types.js";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./Card.js";
 import { Field, FieldGroup, FieldLabel, FieldDescription } from "./Field.js";
@@ -6,6 +6,7 @@ import { Input } from "./Input.js";
 import { Button } from "./Button.js";
 import { Alert, AlertTitle, AlertDescription } from "./Alert.js";
 import { Spinner } from "./Spinner.js";
+import { passwordRules } from "../utils/passwordRules.js";
 type AuthFormMode = "sign-in" | "sign-up" | "reset-password";
 type AuthFormValues = {
   email: string;
@@ -20,6 +21,10 @@ type AuthFormProps = IDensityProps & {
   disabled?: boolean;
   /** Shortest password accepted on sign-up; the browser enforces it and password generators follow it. */
   passwordMinLength?: number;
+  /** Longest password accepted on sign-up; the browser enforces it and password generators follow it. */
+  passwordMaxLength?: number;
+  /** Stable prefix for the form's and fields' ids and names; each mode adds its own segment. */
+  idPrefix?: string;
 };
 function AuthForm({
   mode = "sign-in",
@@ -28,9 +33,13 @@ function AuthForm({
   alternativeActions,
   disabled = false,
   passwordMinLength = 8,
+  passwordMaxLength,
+  idPrefix = "auth-form",
   density,
 }: AuthFormProps): ReactElement {
-  const id = useId();
+  const id = `${idPrefix}-${mode}`;
+  const names = { name: `${id}-name`, email: `${id}-email`, password: `${id}-password` };
+  const isSignUp = mode === "sign-up";
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const title =
@@ -42,9 +51,9 @@ function AuthForm({
     setPending(true);
     try {
       await onSubmit({
-        email: String(data.get("email") ?? ""),
-        password: String(data.get("password") ?? ""),
-        name: String(data.get("name") ?? ""),
+        email: String(data.get(names.email) ?? ""),
+        password: String(data.get(names.password) ?? ""),
+        name: String(data.get(names.name) ?? ""),
       });
     } catch (error) {
       setError(error instanceof Error ? error.message : "Unable to submit. Please try again.");
@@ -63,19 +72,19 @@ function AuthForm({
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <form onSubmit={submit} aria-label={title} aria-busy={pending}>
+        <form id={id} name={id} method="post" onSubmit={submit} aria-label={title} aria-busy={pending}>
           <FieldGroup>
-            {mode === "sign-up" && (
+            {isSignUp && (
               <Field>
-                <FieldLabel htmlFor={id + "-name"}>Name</FieldLabel>
-                <Input id={id + "-name"} name="name" autoComplete="name" required disabled={disabled || pending} />
+                <FieldLabel htmlFor={names.name}>Name</FieldLabel>
+                <Input id={names.name} name={names.name} autoComplete="name" required disabled={disabled || pending} />
               </Field>
             )}
             <Field>
-              <FieldLabel htmlFor={id + "-email"}>Email</FieldLabel>
+              <FieldLabel htmlFor={names.email}>Email</FieldLabel>
               <Input
-                id={id + "-email"}
-                name="email"
+                id={names.email}
+                name={names.email}
                 type="email"
                 autoComplete="username"
                 required
@@ -84,19 +93,19 @@ function AuthForm({
             </Field>
             {mode !== "reset-password" && (
               <Field>
-                <FieldLabel htmlFor={id + "-password"}>Password</FieldLabel>
+                <FieldLabel htmlFor={names.password}>Password</FieldLabel>
                 <Input
-                  id={id + "-password"}
-                  name="password"
+                  id={names.password}
+                  name={names.password}
                   type="password"
-                  autoComplete={mode === "sign-up" ? "new-password" : "current-password"}
-                  minLength={mode === "sign-up" ? passwordMinLength : undefined}
+                  autoComplete={isSignUp ? "new-password" : "current-password"}
+                  minLength={isSignUp ? passwordMinLength : undefined}
+                  maxLength={isSignUp ? passwordMaxLength : undefined}
                   required
                   disabled={disabled || pending}
+                  {...(isSignUp ? passwordRules(passwordMinLength, passwordMaxLength) : {})}
                 />
-                {mode === "sign-up" && (
-                  <FieldDescription>Use at least {passwordMinLength} characters.</FieldDescription>
-                )}
+                {isSignUp && <FieldDescription>Use at least {passwordMinLength} characters.</FieldDescription>}
               </Field>
             )}
             {error && (

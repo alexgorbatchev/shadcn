@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type FormEvent, type ReactElement, type ReactNode } from "react";
+import { useRef, useState, type FormEvent, type ReactElement, type ReactNode } from "react";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
 import type { IDensityProps } from "../../density/types.js";
 import { Alert, AlertDescription, AlertTitle } from "../Alert.js";
@@ -24,6 +24,8 @@ type EmailCodeAuthFormProps = IDensityProps & {
   /** Other sign-in methods below the email step, such as an OAuth provider link. */
   alternativeActions?: ReactNode;
   disabled?: boolean;
+  /** Stable prefix for the forms' and fields' ids and names. Use a distinct prefix for each form on a page. */
+  idPrefix?: string;
 };
 
 type PendingAction = "request" | "resend" | "verify";
@@ -43,9 +45,9 @@ function EmailCodeAuthForm({
   footer,
   alternativeActions,
   disabled = false,
+  idPrefix = "email-code-auth-form",
   density,
 }: EmailCodeAuthFormProps): ReactElement {
-  const id = useId();
   // Completing the code and submitting the form can both request verification in the same task.
   const isVerifyingRef = useRef(false);
   const [step, setStep] = useState<EmailCodeAuthFormStep>("email");
@@ -123,15 +125,22 @@ function EmailCodeAuthForm({
       </CardHeader>
       <CardContent>
         {step === "email" ? (
-          <form onSubmit={requestCode} aria-label={title} aria-busy={pending !== null}>
+          <form
+            id={`${idPrefix}-request`}
+            name={`${idPrefix}-request`}
+            method="post"
+            onSubmit={requestCode}
+            aria-label={title}
+            aria-busy={pending !== null}
+          >
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor={id + "-email"}>Email</FieldLabel>
+                <FieldLabel htmlFor={`${idPrefix}-email`}>Email</FieldLabel>
                 <Input
-                  id={id + "-email"}
-                  name="email"
+                  id={`${idPrefix}-email`}
+                  name={`${idPrefix}-email`}
                   type="email"
-                  autoComplete="email"
+                  autoComplete="username"
                   required
                   value={email}
                   onChange={(event) => setEmail(event.target.value)}
@@ -148,6 +157,9 @@ function EmailCodeAuthForm({
           </form>
         ) : (
           <form
+            id={`${idPrefix}-verify`}
+            name={`${idPrefix}-verify`}
+            method="post"
             onSubmit={(event) => {
               event.preventDefault();
               void verifyCode(code);
@@ -157,10 +169,10 @@ function EmailCodeAuthForm({
           >
             <FieldGroup>
               <Field>
-                <FieldLabel htmlFor={id + "-code"}>Verification code</FieldLabel>
+                <FieldLabel htmlFor={`${idPrefix}-code`}>Verification code</FieldLabel>
                 <InputOTP
-                  id={id + "-code"}
-                  name="code"
+                  id={`${idPrefix}-code`}
+                  name={`${idPrefix}-code`}
                   maxLength={codeLength}
                   pattern={REGEXP_ONLY_DIGITS}
                   inputMode="numeric"

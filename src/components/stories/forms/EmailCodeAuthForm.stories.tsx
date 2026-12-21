@@ -26,7 +26,7 @@ const meta: Meta<typeof EmailCodeAuthForm> = {
     docs: {
       description: {
         component:
-          "EmailCodeAuthForm is passwordless sign-in in two steps. Import it from `@alexgorbatchev/shadcn/input-otp`. The email step calls `onRequestCode(email)`; when it resolves, the code step shows an InputOTP for a numeric code of `codeLength` digits (default 6) with one-time-code autofill. Completing the code or pressing Verify calls `onVerifyCode(email, code)` once. Resend code calls `onRequestCode` again and announces the new code; Use a different email returns to the first step. Rejected promises show their message and keep the current step; buttons show pending state while a handler runs. The consumer owns sending, verifying, rate limits, and navigation after success.",
+          'EmailCodeAuthForm is passwordless sign-in in two steps. Import it from `@alexgorbatchev/shadcn/input-otp`. The email step calls `onRequestCode(email)`; when it resolves, the code step shows an InputOTP for a numeric code of `codeLength` digits (default 6) with one-time-code autofill. Completing the code or pressing Verify calls `onVerifyCode(email, code)` once. Resend code calls `onRequestCode` again and announces the new code; Use a different email returns to the first step. Rejected promises show their message and keep the current step; buttons show pending state while a handler runs. Both steps are `method="post"` forms whose ids and names stay stable across loads, built from `idPrefix` (default `email-code-auth-form`), and the email field uses `autocomplete="username"`. The consumer owns sending, verifying, rate limits, and navigation after success.',
       },
     },
   },
@@ -38,12 +38,22 @@ type Story = StoryObj<typeof EmailCodeAuthForm>;
 export const RequestAndVerify: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
+    const requestForm = canvas.getByRole("form", { name: "Sign in" });
+    await expect(requestForm).toHaveAttribute("method", "post");
+    await expect(requestForm).toHaveAttribute("id", "email-code-auth-form-request");
+    const email = canvas.getByRole("textbox", { name: "Email" });
+    await expect(email).toHaveAttribute("id", "email-code-auth-form-email");
+    await expect(email).toHaveAttribute("name", "email-code-auth-form-email");
+    await expect(email).toHaveAttribute("autocomplete", "username");
     await userEvent.click(canvas.getByRole("button", { name: "Send code" }));
     await expect(args.onRequestCode).not.toHaveBeenCalled();
     await requestCode(canvasElement, "  member@example.com ");
     await expect(args.onRequestCode).toHaveBeenCalledWith("member@example.com");
     const code = await canvas.findByRole("textbox", { name: "Verification code" });
     await expect(code).toHaveFocus();
+    await expect(code).toHaveAttribute("id", "email-code-auth-form-code");
+    await expect(code).toHaveAttribute("autocomplete", "one-time-code");
+    await expect(canvas.getByRole("form", { name: "Verify code" })).toHaveAttribute("method", "post");
     await expect(canvas.getByText("We sent a code to member@example.com.")).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Verify" })).toBeDisabled();
     await userEvent.type(code, "12a3456");
