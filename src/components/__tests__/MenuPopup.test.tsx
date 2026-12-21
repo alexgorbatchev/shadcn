@@ -1,6 +1,8 @@
 import { expect, onTestFinished, test, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
+import { PlusIcon } from "lucide-react";
+import { DensityProvider } from "../DensityProvider";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "../DropdownMenu";
 import { MenuEmpty, MenuFilterProvider, MenuInput, MenuItem, MenuList } from "../MenuParts";
 import { observeScrollGuards } from "../../utils/observeScrollGuards";
@@ -134,3 +136,32 @@ test("a trigger's menu with room on neither side shifts until it fits instead of
   await new Promise((resolve) => requestAnimationFrame(resolve));
   expect(report).not.toHaveBeenCalled();
 });
+
+test.each(["comfortable", "compact"] as const)(
+  "a text-only menu row in %s density is as tall as a row with an icon",
+  async (density) => {
+    await page.viewport(900, 600);
+    await render(
+      <DensityProvider density={density}>
+        <DropdownMenu open>
+          <DropdownMenuTrigger>Rows</DropdownMenuTrigger>
+          <DropdownMenuContent aria-label="Row menu">
+            <MenuItem>Rename</MenuItem>
+            <MenuItem>
+              <PlusIcon />
+              Add
+            </MenuItem>
+            <MenuItem>
+              <span>Archive</span>
+            </MenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </DensityProvider>,
+    );
+    const height = (name: string): number =>
+      page.getByRole("menuitem", { name }).element().getBoundingClientRect().height;
+    await expect.element(page.getByRole("menuitem", { name: "Add" })).toBeVisible();
+    expect(height("Rename")).toBe(height("Add"));
+    expect(height("Archive")).toBe(height("Add"));
+  },
+);
