@@ -1,7 +1,7 @@
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { page, userEvent } from "vitest/browser";
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { AppShell, AppShellDock } from "../AppShell";
 import { ThemeProvider } from "../ThemeProvider";
 import { DensityProvider } from "../DensityProvider";
@@ -146,4 +146,131 @@ test("the More sheet closes when the viewport widens past the phone breakpoint",
   await page.viewport(390, 844);
   await expect.element(page.getByRole("button", { name: "More 1" })).toBeVisible();
   await expect.element(page.getByRole("dialog", { name: "More" })).not.toBeInTheDocument();
+});
+
+function RoutedContent({ asyncDelayMs = 0 }: { asyncDelayMs?: number }) {
+  const [path, setPath] = useState(() => window.location.pathname);
+  const [loaded, setLoaded] = useState(true);
+
+  useEffect(() => {
+    const onPop = () => {
+      setPath(window.location.pathname);
+      if (asyncDelayMs > 0) {
+        setLoaded(false);
+        setTimeout(() => setLoaded(true), asyncDelayMs);
+      }
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, [asyncDelayMs]);
+
+  const navigate = (next: string) => {
+    window.history.pushState(null, "", next);
+    setPath(next);
+    setLoaded(true);
+  };
+
+  return (
+    <div>
+      <div style={{ position: "sticky", top: 0, zIndex: 1, background: "var(--background)" }}>
+        <button type="button" onClick={() => navigate("/detail")}>
+          Open detail
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            window.history.replaceState(null, "", `${path}?filter=1`);
+          }}
+        >
+          Replace filter
+        </button>
+      </div>
+      {loaded ? (
+        Array.from({ length: 120 }, (_, index) => (
+          <p key={`${path}-${index}`} style={{ height: 32, margin: 0 }}>
+            {path} row {index + 1}
+          </p>
+        ))
+      ) : (
+        <p>Loading…</p>
+      )}
+    </div>
+  );
+}
+
+test("resets scroll on forward navigation and restores scroll on browser back and forward", async () => {
+  await page.viewport(1280, 720);
+  const initialUrl = `${window.location.pathname}${window.location.search}`;
+  window.history.replaceState(null, "", "/list");
+
+  try {
+    await renderShell(<RoutedContent asyncDelayMs={80} />);
+    await expect.element(page.getByText("/list row 120")).toBeInTheDocument();
+    const viewport = scrollViewport();
+
+    // Scroll down on /list
+    viewport.scrollTop = 900;
+    viewport.dispatchEvent(new Event("scroll"));
+    await expect.poll(() => viewport.scrollTop).toBeGreaterThanOrEqual(898);
+
+    // Replace state preserves scroll position
+    await userEvent.click(page.getByRole("button", { name: "Replace filter" }));
+    expect(viewport.scrollTop).toBeGreaterThanOrEqual(898);
+
+    // Update scroll after replace so the new key has a saved position
+    viewport.scrollTop = 760;
+    viewport.dispatchEvent(new Event("scroll"));
+    await expect.poll(() => viewport.scrollTop).toBeGreaterThanOrEqual(758);
+
+    // Forward push resets scroll to top
+    await userEvent.click(page.getByRole("button", { name: "Open detail" }));
+    await expect.element(page.getByText("/detail row 120", { exact: true })).toBeInTheDocument();
+    expect(viewport.scrollTop).toBe(0);
+
+    // Scroll down on /detail
+    viewport.scrollTop = 420;
+    viewport.dispatchEvent(new Event("scroll"));
+    await expect.poll(() => viewport.scrollTop).toBeGreaterThanOrEqual(418);
+
+    // Browser Back restores /list?filter=1 scroll position even after async content load
+    window.history.back();
+    await expect.poll(() => Math.abs(viewport.scrollTop - 760)).toBeLessThanOrEqual(4);
+
+    // Browser Forward restores /detail scroll position
+    window.history.forward();
+    await expect.poll(() => Math.abs(viewport.scrollTop - 420)).toBeLessThanOrEqual(4);
+  } finally {
+    window.history.replaceState(null, "", initialUrl);
+  }
+});
+
+test("restoreScroll={false} leaves scroll position untouched across navigations", async () => {
+  await page.viewport(1280, 720);
+  const initialUrl = `${window.location.pathname}${window.location.search}`;
+  window.history.replaceState(null, "", "/no-restore");
+
+  try {
+    await render(
+      <ThemeProvider forcedTheme="light">
+        <DensityProvider density="comfortable">
+          <AppShell
+            brand="Acme"
+            navigation={[{ id: "home", label: "Home", href: "#home", active: true }]}
+            restoreScroll={false}
+          >
+            <RoutedContent />
+          </AppShell>
+        </DensityProvider>
+      </ThemeProvider>,
+    );
+    await expect.element(page.getByText("/no-restore row 120")).toBeInTheDocument();
+    const viewport = scrollViewport();
+
+    viewport.scrollTop = 500;
+    viewport.dispatchEvent(new Event("scroll"));
+    await userEvent.click(page.getByRole("button", { name: "Open detail" }));
+    expect(viewport.scrollTop).toBeGreaterThanOrEqual(498);
+  } finally {
+    window.history.replaceState(null, "", initialUrl);
+  }
 });

@@ -1,5 +1,5 @@
 import { AnalyticsLink } from "./analytics/AnalyticsLink.js";
-import { useState, type ComponentProps, type CSSProperties, type ReactElement, type ReactNode } from "react";
+import { useRef, useState, type ComponentProps, type CSSProperties, type ReactElement, type ReactNode } from "react";
 import { ChevronRightIcon, EllipsisIcon, XIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import {
@@ -22,6 +22,7 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle }
 import { ScrollArea } from "./ScrollArea.js";
 import { Button } from "./Button.js";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./Sheet.js";
+import { useScrollRestoration } from "../hooks/useScrollRestoration.js";
 import { useSidebar } from "../hooks/useSidebar.js";
 import { cn } from "../utils/cn.js";
 type AppShellNavigationItem = {
@@ -83,6 +84,11 @@ type AppShellProps = IDensityProps & {
   moreLabel?: string;
   /** Shown at the end of the More sheet, after its destinations, such as appearance settings. */
   moreContent?: ReactNode;
+  /**
+   * Preserve and restore scroll position inside the shell's scroll viewport across browser Back/Forward navigations,
+   * and reset to the top on forward navigations. Defaults to `true` when `content` is `"scroll"`.
+   */
+  restoreScroll?: boolean;
 };
 
 function isGroup(entry: AppShellNavigationItem | AppShellNavigationGroup): entry is AppShellNavigationGroup {
@@ -266,10 +272,13 @@ function AppShell({
   tabs,
   moreLabel = "More",
   moreContent,
+  restoreScroll = true,
   density,
 }: AppShellProps): ReactElement {
   const groups = groupsOf(navigation);
   const hasTabs = tabs !== undefined;
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  useScrollRestoration(scrollAreaRef, content === "scroll" && restoreScroll);
   return (
     <SidebarProvider
       density={density}
@@ -340,7 +349,7 @@ function AppShell({
             {children}
           </div>
         ) : (
-          <ScrollArea className="min-h-0 flex-1">
+          <ScrollArea ref={scrollAreaRef} className="min-h-0 flex-1">
             {/* At least as tall as the area, so a short page can push a dock to its bottom edge; under a dock the column
                 drops its bottom padding, which would otherwise show as a band below the dock at the end of the page. */}
             <div className="flex min-h-full min-w-0 flex-col gap-panel p-panel has-[[data-slot=app-shell-dock]]:pb-0">

@@ -469,6 +469,7 @@ export { ToolbarToggleChip } from "./components/ToolbarToggleChip.js";
 export type { IToolbarToggleChipProps, ToggleChipPressed } from "./components/ToolbarToggleChip.js";
 export { Stepper, StepperList, StepperTrigger, StepperIndicator, StepperContent } from "./components/Stepper.js";
 export { AppShell, AppShellDock } from "./components/AppShell.js";
+export { useScrollRestoration } from "./hooks/useScrollRestoration.js";
 export type {
   AppShellContent,
   AppShellDockProps,
