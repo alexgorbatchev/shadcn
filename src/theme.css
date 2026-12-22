@@ -58,12 +58,9 @@
   --radius-lg: var(--radius);
   --radius-xl: var(--ag-radius-xl);
   --spacing-control: var(--ag-control-h);
-  /* Smaller sizes never go below the density's touch target minimum (zero outside touch density). */
-  --spacing-control-xs: max(var(--ag-target-min), calc(var(--ag-control-h) - 4px));
-  --spacing-control-sm: max(var(--ag-target-min), calc(var(--ag-control-h) - 2px));
-  /* A bordered frame that holds full-height controls, such as a tab list or an input group, grows so the controls
-     inside it still meet the touch target minimum. */
-  --spacing-control-frame: max(var(--ag-control-h), calc(var(--ag-target-min) + 2px));
+  --spacing-control-xs: calc(var(--ag-control-h) - 4px);
+  --spacing-control-sm: calc(var(--ag-control-h) - 2px);
+  --spacing-control-frame: var(--ag-control-h);
   --spacing-control-lg: calc(var(--ag-control-h) + 4px);
   --spacing-control-x: var(--ag-control-x);
   --spacing-control-gap: var(--ag-control-gap);
@@ -452,8 +449,8 @@
     --ag-target-min: 44px;
     --ag-target-min-width: var(--ag-target-min);
     --ag-target-basis: auto;
-    --ag-control-h: 44px;
-    --ag-control-x: 12px;
+    --ag-control-h: 34px;
+    --ag-control-x: 16px;
     --ag-control-gap: 8px;
     --ag-tag-h: 22px;
     --ag-tag-x: 6px;
@@ -461,7 +458,7 @@
     --ag-panel-padding-sm: 12px;
     --ag-field-gap: 20px;
     --ag-section-gap: 32px;
-    --ag-item-min-h: var(--ag-control-h);
+    --ag-item-min-h: var(--ag-target-min);
   }
 
   * {
@@ -858,6 +855,19 @@
     &[class*="line-clamp-"] {
       text-box: trim-both cap text;
     }
+  }
+}
+
+/* Expands a control's interactive hit area to the active density's touch-target floor without inflating its painted
+   border box. Outside touch density (--ag-target-min: 0px) the hit box matches the painted control exactly. */
+@utility touch-target {
+  &::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    top: 50%;
+    min-height: max(100%, var(--ag-target-min));
+    transform: translateY(-50%);
   }
 }
 

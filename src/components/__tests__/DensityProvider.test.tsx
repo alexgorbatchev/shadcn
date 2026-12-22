@@ -27,7 +27,10 @@ test("touch density enlarges controls and follows the provider through a portal"
       </DropdownMenu>
     </DensityProvider>,
   );
-  expect(screen.getByRole("button", { name: "Save" }).element().getBoundingClientRect().height).toBe(44);
+  const save = screen.getByRole("button", { name: "Save" }).element();
+  expect(save.getBoundingClientRect().height).toBe(34);
+  expect(getComputedStyle(save).paddingLeft).toBe("16px");
+  expect(Number.parseFloat(getComputedStyle(save, "::before").height)).toBeGreaterThanOrEqual(44);
   expect(getComputedStyle(screen.getByRole("textbox", { name: "Search" }).element()).fontSize).toBe("16px");
   expect(screen.getByRole("button", { name: "Compact action" }).element().getBoundingClientRect().height).toBe(20);
 
@@ -37,59 +40,74 @@ test("touch density enlarges controls and follows the provider through a portal"
   expect(item.element().getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
 });
 
-test("touch density keeps small controls and controls inside frames at the 44px touch minimum", async () => {
+test("touch density keeps painted controls proportional while expanding hit areas to 44px", async () => {
   await page.viewport(390, 844);
   const screen = await render(
-    <DensityProvider density="touch">
-      <Button size="sm">Small</Button>
-      <Button size="xs">Extra small</Button>
-      <Button size="icon-xs" aria-label="Extra small icon" />
-      <Toggle size="sm">Small toggle</Toggle>
-      <Tabs defaultValue="one">
-        <TabsList>
-          <TabsTrigger value="one">One</TabsTrigger>
-          <TabsTrigger value="two">Two</TabsTrigger>
-          <TabsTrigger value="three">I</TabsTrigger>
-        </TabsList>
-      </Tabs>
-      <InputGroup>
-        <InputGroupInput aria-label="Query" />
-        <InputGroupAddon align="inline-end">
-          <InputGroupButton size="icon-xs" aria-label="Search" />
-          <InputGroupButton aria-label="Go">
-            <span aria-hidden="true">›</span>
-          </InputGroupButton>
-        </InputGroupAddon>
-      </InputGroup>
-      <p>
-        Read the{" "}
-        <Button variant="link" size="inline">
-          a
-        </Button>
-      </p>
-      <DensityProvider density="compact">
-        <Button size="sm">Nested compact</Button>
+    <div style={{ padding: 24 }}>
+      <DensityProvider density="touch">
+        <Button size="sm">Small</Button>
+        <Button size="xs">Extra small</Button>
+        <Button size="icon-xs" aria-label="Extra small icon" />
+        <Toggle size="sm">Small toggle</Toggle>
+        <Tabs defaultValue="one">
+          <TabsList>
+            <TabsTrigger value="one">One</TabsTrigger>
+            <TabsTrigger value="two">Two</TabsTrigger>
+            <TabsTrigger value="three">I</TabsTrigger>
+          </TabsList>
+        </Tabs>
+        <InputGroup>
+          <InputGroupInput aria-label="Query" />
+          <InputGroupAddon align="inline-end">
+            <InputGroupButton size="icon-xs" aria-label="Search" />
+            <InputGroupButton aria-label="Go">
+              <span aria-hidden="true">›</span>
+            </InputGroupButton>
+          </InputGroupAddon>
+        </InputGroup>
+        <p>
+          Read the{" "}
+          <Button variant="link" size="inline">
+            a
+          </Button>
+        </p>
+        <DensityProvider density="compact">
+          <Button size="sm">Nested compact</Button>
+        </DensityProvider>
       </DensityProvider>
-    </DensityProvider>,
+    </div>,
   );
+  const elementOf = (name: string, role: "button" | "tab" = "button"): Element =>
+    screen.getByRole(role, { name, exact: true }).element();
   const heightOf = (name: string, role: "button" | "tab" = "button"): number =>
-    screen.getByRole(role, { name, exact: true }).element().getBoundingClientRect().height;
+    elementOf(name, role).getBoundingClientRect().height;
+  const hitHeightOf = (name: string, role: "button" | "tab" = "button"): number =>
+    Number.parseFloat(getComputedStyle(elementOf(name, role), "::before").height);
+  const hitWidthOf = (name: string, role: "button" | "tab" = "button"): number =>
+    elementOf(name, role).getBoundingClientRect().width;
 
-  expect(heightOf("Small")).toBe(44);
-  expect(heightOf("Extra small")).toBe(44);
-  expect(screen.getByRole("button", { name: "Extra small icon" }).element().getBoundingClientRect().width).toBe(44);
-  expect(heightOf("Small toggle")).toBe(44);
-  expect(heightOf("One", "tab")).toBe(44);
-  expect(heightOf("Search")).toBe(44);
-  expect(screen.getByRole("textbox", { name: "Query" }).element().getBoundingClientRect().height).toBe(44);
+  expect(heightOf("Small")).toBe(32);
+  expect(heightOf("Extra small")).toBe(30);
+  expect(heightOf("Small toggle")).toBe(32);
   expect(heightOf("Nested compact")).toBe(18);
+  expect(screen.getByRole("textbox", { name: "Query" }).element().getBoundingClientRect().height).toBe(34);
 
-  const widthOf = (name: string, role: "button" | "tab" = "button"): number =>
-    screen.getByRole(role, { name, exact: true }).element().getBoundingClientRect().width;
-  expect(widthOf("I", "tab")).toBeGreaterThanOrEqual(44);
-  expect(heightOf("Go")).toBe(44);
-  expect(widthOf("Go")).toBeGreaterThanOrEqual(44);
-  expect(widthOf("a")).toBeLessThan(44);
+  expect(hitHeightOf("Small")).toBeGreaterThanOrEqual(44);
+  expect(hitHeightOf("Extra small")).toBeGreaterThanOrEqual(44);
+  expect(hitWidthOf("Extra small icon")).toBeGreaterThanOrEqual(44);
+  expect(hitHeightOf("Extra small icon")).toBeGreaterThanOrEqual(44);
+  expect(hitHeightOf("Small toggle")).toBeGreaterThanOrEqual(44);
+  expect(hitHeightOf("One", "tab")).toBeGreaterThanOrEqual(44);
+  expect(hitWidthOf("I", "tab")).toBeGreaterThanOrEqual(44);
+  expect(hitHeightOf("Search")).toBeGreaterThanOrEqual(44);
+  expect(hitHeightOf("Go")).toBeGreaterThanOrEqual(44);
+  expect(hitWidthOf("Go")).toBeGreaterThanOrEqual(44);
+
+  const smallRect = elementOf("Small").getBoundingClientRect();
+  expect(document.elementFromPoint(smallRect.left + smallRect.width / 2, smallRect.top - 4)).toBe(elementOf("Small"));
+
+  expect(elementOf("a").getBoundingClientRect().width).toBeLessThan(44);
+  expect(getComputedStyle(elementOf("a"), "::before").content).toBe("none");
 });
 
 test("touch tabs of unequal labels keep every label whole", async () => {
@@ -143,7 +161,7 @@ test("mobile opt-in updates density on resize without remounting inputs", async 
   expect(input.element().getBoundingClientRect().height).toBe(28);
   await input.fill("Edited");
   await page.viewport(390, 844);
-  await expect.poll(() => input.element().getBoundingClientRect().height).toBe(44);
+  await expect.poll(() => input.element().getBoundingClientRect().height).toBe(34);
   await expect.element(input).toHaveValue("Edited");
   await page.viewport(1280, 800);
   await expect.poll(() => input.element().getBoundingClientRect().height).toBe(28);
@@ -180,7 +198,8 @@ test("desktop density pairs larger type with shorter controls and retains respon
   await item.click();
 
   await page.viewport(390, 844);
-  await expect.poll(() => save.element().getBoundingClientRect().height).toBe(44);
-  expect(input.element().getBoundingClientRect().height).toBe(44);
+  await expect.poll(() => Number.parseFloat(getComputedStyle(save.element(), "::before").height)).toBe(44);
+  expect(save.element().getBoundingClientRect().height).toBe(34);
+  expect(input.element().getBoundingClientRect().height).toBe(34);
   expect(getComputedStyle(content.element()).fontSize).toBe("16px");
 });

@@ -40,19 +40,20 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
-        content: "min-h-control h-auto gap-control-gap px-control-x py-2 whitespace-normal control-text-trim",
+        content:
+          "relative touch-target min-h-control h-auto gap-control-gap px-control-x py-2 whitespace-normal control-text-trim",
         // Inline buttons sit in running text, which sets their size; the touch floor applies to standalone controls.
         inline: "h-auto min-w-0 gap-1 border-0 p-0 leading-[inherit]",
         default:
-          "h-control gap-control-gap px-control-x has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 control-text-trim",
-        xs: "h-control-xs gap-1 rounded-sm px-2 text-xs in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3 control-text-trim",
-        sm: "h-control-sm gap-1 rounded-sm px-control-x text-sm in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5 control-text-trim",
-        lg: "h-control-lg gap-control-gap px-control-x has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 control-text-trim",
-        icon: "size-control",
+          "relative touch-target h-control gap-control-gap px-control-x has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 control-text-trim",
+        xs: "relative touch-target h-control-xs gap-1 rounded-sm px-2 text-xs in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3 control-text-trim",
+        sm: "relative touch-target h-control-sm gap-1 rounded-sm px-control-x text-sm in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5 control-text-trim",
+        lg: "relative touch-target h-control-lg gap-control-gap px-control-x has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 control-text-trim",
+        icon: "relative touch-target size-control",
         "icon-xs":
-          "size-control-xs rounded-sm in-data-[slot=button-group]:rounded-sm [&_svg:not([class*='size-'])]:size-3",
-        "icon-sm": "size-control-sm rounded-sm in-data-[slot=button-group]:rounded-sm",
-        "icon-lg": "size-control-lg",
+          "relative touch-target size-control-xs rounded-sm in-data-[slot=button-group]:rounded-sm [&_svg:not([class*='size-'])]:size-3",
+        "icon-sm": "relative touch-target size-control-sm rounded-sm in-data-[slot=button-group]:rounded-sm",
+        "icon-lg": "relative touch-target size-control-lg",
       },
     },
     compoundVariants: [
