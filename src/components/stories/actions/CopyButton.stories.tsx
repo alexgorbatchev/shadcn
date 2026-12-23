@@ -66,7 +66,10 @@ export const IconOnly: Story = {
     const button = canvas.getByRole("button", { name: "Copy command" });
     await userEvent.hover(button);
     const page = within(canvasElement.ownerDocument.body);
-    await expect(await page.findByText("Copy command")).toBeVisible();
+    // The tooltip fades in, so it is in the page before it is visible.
+    await waitFor(async () => {
+      await expect(page.getByText("Copy command")).toBeVisible();
+    });
     await userEvent.click(button);
     // The tooltip stays open to show the outcome, and the button keeps its name.
     await waitFor(async () => {
