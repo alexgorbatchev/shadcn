@@ -43,7 +43,7 @@ function ErrorAlert({
             onClick={onRetry}
           >
             {isRetrying ? (
-              <Spinner aria-hidden="true" data-icon="inline-start" />
+              <Spinner aria-hidden="true" data-icon="inline-start" className="size-3.5" />
             ) : (
               <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
             )}

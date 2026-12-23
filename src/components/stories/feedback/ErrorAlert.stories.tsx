@@ -36,6 +36,24 @@ export const Retrying: Story = {
   },
 };
 
+/** Starting the retry swaps the icon without moving the label or resizing the button. */
+export const RetryKeepsItsSize: Story = {
+  args: { onRetry: fn() },
+  render: (args) => (
+    <div className="flex flex-col gap-4">
+      <ErrorAlert {...args} />
+      <ErrorAlert {...args} isRetrying />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const widths = within(canvasElement)
+      .getAllByRole("button", { name: "Try again" })
+      .map((button) => button.getBoundingClientRect().width);
+    await expect(widths).toHaveLength(2);
+    await expect(widths[1]).toBe(widths[0]);
+  },
+};
+
 /** Without a retry, for a failure the reader has to fix elsewhere. */
 export const MessageOnly: Story = {
   args: { title: "This link has expired", children: undefined },
