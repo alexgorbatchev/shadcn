@@ -4,7 +4,7 @@ import { Button } from "./Button.js";
 import { CopyButton } from "./CopyButton.js";
 import { FieldDescription, FieldGroup } from "./Field.js";
 import { FormDialog } from "./FormDialog.js";
-import { Input } from "./Input.js";
+import { Textarea } from "./Textarea.js";
 
 export interface ILinkDialogProps extends IDensityProps {
   open: boolean;
@@ -43,7 +43,7 @@ export function LinkDialog({
   density,
 }: ILinkDialogProps): ReactElement {
   const [problem, setProblem] = useState<LinkProblem | null>(null);
-  const field = useRef<HTMLInputElement>(null);
+  const field = useRef<HTMLTextAreaElement>(null);
 
   const share = async (): Promise<void> => {
     setProblem(null);
@@ -79,6 +79,7 @@ export function LinkDialog({
             density={density}
             value={url}
             label="Copy link"
+            failedLabel="Try copying again"
             onCopy={(isCopied) => {
               setProblem(isCopied ? null : "copy");
               if (!isCopied) field.current?.focus();
@@ -88,8 +89,10 @@ export function LinkDialog({
       }
     >
       <FieldGroup density={density}>
-        <Input
+        {/* Wraps, so the whole link shows and can be checked or typed out. */}
+        <Textarea
           ref={field}
+          startHeight="line"
           aria-label="Link"
           readOnly
           density={density}

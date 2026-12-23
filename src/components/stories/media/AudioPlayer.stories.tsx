@@ -12,7 +12,7 @@ const meta: Meta<typeof AudioPlayer> = {
     docs: {
       description: {
         component:
-          "AudioPlayer plays an audio file with a seek bar and its position. Import it from the package root; `@alexgorbatchev/shadcn/assistant-ui/audio-player` exports the same component. Starting one pauses any other AudioPlayer or AudioClipButton on the page. A file that cannot be played and playback the browser blocked each say so. Pass `captions`, a WebVTT URL, when there is a transcript. For a short clip in a row or a list, use AudioClipButton.",
+          "AudioPlayer plays an audio file with a seek bar and its position. Import it from the package root; `@alexgorbatchev/shadcn/assistant-ui/audio-player` exports the same component. Starting one pauses any other AudioPlayer or AudioClipButton on the page. A file that fails to load and playback the browser blocked each say so, and pressing play tries again. Pass `captions`, a WebVTT URL, when there is a transcript. For a short clip in a row or a list, use AudioClipButton.",
       },
     },
   },
@@ -32,11 +32,19 @@ export const Playback: Story = {
 };
 export const LoadFailure: Story = {
   args: { src: "data:audio/mpeg;base64,broken" },
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByRole("alert")).toHaveTextContent("Can't play this audio");
-    await expect(canvas.getByRole("button", { name: "Play Narration" })).toBeDisabled();
+    await expect(await canvas.findByRole("alert")).toHaveTextContent(
+      "Couldn't load the audio. Press play to try again.",
+    );
     await expect(canvas.getByRole("slider")).toBeDisabled();
+    // Pressing play loads the file again, and says so again when it still fails.
+    const load = spyOn(HTMLMediaElement.prototype, "load");
+    const message = canvas.getByRole("alert");
+    await userEvent.click(canvas.getByRole("button", { name: "Play Narration" }));
+    await expect(load).toHaveBeenCalledOnce();
+    load.mockRestore();
+    await waitFor(() => expect(canvas.getByRole("alert")).not.toBe(message));
   },
 };
 export const PlaybackBlocked: Story = {
@@ -57,7 +65,7 @@ export const SourceRecovery: Story = {
   render: () => <AudioSourceFixture />,
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByRole("alert")).toHaveTextContent("Can't play this audio");
+    await expect(await canvas.findByRole("alert")).toHaveTextContent("Couldn't load the audio.");
     await userEvent.click(canvas.getByRole("button", { name: "Load valid audio" }));
     await waitFor(() => expect(canvas.queryByRole("alert")).not.toBeInTheDocument());
     await expect(canvas.getByText("Audio")).toBeVisible();

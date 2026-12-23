@@ -91,9 +91,10 @@ export const CopyRefused: Story = {
     await userEvent.click(within(dialog).getByRole("button", { name: "Copy link" }));
 
     await expect(await within(dialog).findByRole("alert")).toHaveTextContent("The browser refused to copy the link.");
-    const field = within(dialog).getByRole<HTMLInputElement>("textbox", { name: "Link" });
+    const field = within(dialog).getByRole<HTMLTextAreaElement>("textbox", { name: "Link" });
     await expect(field).toHaveFocus();
-    await expect(field.value.slice(field.selectionStart ?? 0, field.selectionEnd ?? 0)).toBe(url);
+    await expect(field.value.slice(field.selectionStart, field.selectionEnd)).toBe(url);
+    await expect(within(dialog).getByRole("button", { name: "Try copying again" })).toBeEnabled();
   },
 };
 

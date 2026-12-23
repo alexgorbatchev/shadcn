@@ -27,7 +27,7 @@ test("plays, pauses and seeks audio through trusted browser input", async () => 
 
 test("recovers audio after a source error and pauses when its source changes", async () => {
   const view = render(<AudioSourceFixture />);
-  expect(await view.findByRole("alert")).toHaveTextContent("Can't play this audio");
+  expect(await view.findByRole("alert")).toHaveTextContent("Couldn't load the audio. Press play to try again.");
   await userEvent.click(view.getByRole("button", { name: "Load valid audio" }));
   await waitFor(() => expect(view.queryByRole("alert")).not.toBeInTheDocument());
   expect(view.getByText("Audio")).toBeVisible();

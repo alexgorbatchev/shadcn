@@ -29,7 +29,7 @@ interface IPlayback {
 
 const PROBLEM_MESSAGES: Record<PlaybackProblem, string> = {
   blocked: "The browser blocked playback. Press play again.",
-  failed: "Can't play this audio",
+  failed: "Couldn't load the audio. Press play to try again.",
 };
 
 /**
@@ -55,11 +55,17 @@ export function AudioPlayer({ src, title, artwork, durationMs, captions, ...prop
   }, [src]);
   const togglePlayback = () => {
     const audio = audioRef.current;
-    if (!audio || hasFailed) return;
+    if (!audio) return;
     if (playing) {
       audio.pause();
       update({ playing: false });
       return;
+    }
+    if (hasFailed) {
+      // A failed element stays failed until it loads again, which would also lose the position.
+      audio.load();
+      audio.currentTime = currentTime;
+      update({ problem: null });
     }
     void audio.play().then(
       () => update({ playing: true, problem: null }),
@@ -81,7 +87,6 @@ export function AudioPlayer({ src, title, artwork, durationMs, captions, ...prop
         variant="default"
         type="button"
         aria-label={`${playing ? "Pause" : "Play"}${playbackLabel}`}
-        disabled={hasFailed}
         onClick={togglePlayback}
         size="icon"
       >
