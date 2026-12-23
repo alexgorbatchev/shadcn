@@ -357,7 +357,7 @@ Use the composed parts exported from the package root, such as `DialogTrigger`, 
 </LoadState>
 ```
 
-`RelativeTime` renders a `<time>` such as "5 min ago" or "in 2 days", updates it when the words change, and keeps the exact time as its tooltip. `formatRelativeTime(value)` returns the same words as a string. `formatDuration(milliseconds)` returns the two largest units, "1 hr 5 min", or "1h 5m" with `style: "narrow"` and "1:05:03" with `style: "clock"`. `formatBytes(bytes)` returns "1.5 MB", or "1.4 MiB" with `system: "binary"`. The formatters round time down and return an empty string for a value they cannot read.
+`RelativeTime` renders a `<time>` such as "5m ago" or "in 2d", updates it when the words change, and keeps the exact time as its tooltip; `smallestUnit="second"` counts the first minute too ("12s ago") and updates every second until then. `formatRelativeTime(value)` returns the same words as a string and takes the same `smallestUnit` option. `formatDuration(milliseconds)` returns the two largest units, "1 hr 5 min", or "1h 5m" with `style: "narrow"` and "1:05:03" with `style: "clock"`. `formatBytes(bytes)` returns "1.5 MB", or "1.4 MiB" with `system: "binary"`. The formatters round time down and return an empty string for a value they cannot read.
 
 `DescriptionList` stacks each term above its details by default. `orientation="aligned"` puts the terms in one column and the details in the next, for facts about one thing, and stacks them where the list is narrow. `orientation="horizontal"` places short details at the end of each row.
 

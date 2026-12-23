@@ -420,7 +420,7 @@ export const CollapsedThread: Story = {
           </MessageContent>
         </Message>
         <MessageThread open={isOpen} onOpenChange={setOpen}>
-          <MessageThreadSummary>3 replies · last: your agent, 2 min ago</MessageThreadSummary>
+          <MessageThreadSummary>3 replies · last: your agent, 2m ago</MessageThreadSummary>
           <MessageThreadReplies>
             <Message role="article" aria-label="Agent reply">
               <MessageContent>
@@ -436,7 +436,7 @@ export const CollapsedThread: Story = {
   },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const summary = canvas.getByRole("button", { name: "3 replies · last: your agent, 2 min ago" });
+    const summary = canvas.getByRole("button", { name: "3 replies · last: your agent, 2m ago" });
     await expect(summary).toHaveAttribute("aria-expanded", "false");
     await expect(canvas.queryByRole("article", { name: "Agent reply" })).toBeNull();
     await userEvent.click(summary);
