@@ -1,0 +1,97 @@
+# LinkDialog
+
+Story: @alexgorbatchev/shadcn/components/overlays/LinkDialog
+Source: src/components/stories/overlays/LinkDialog.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/LinkDialog.stories.tsx)
+
+## Public imports
+
+```tsx
+import { Button, LinkDialog } from "@alexgorbatchev/shadcn";
+```
+
+## Supporting imports
+
+```tsx
+import { useState, type ReactElement } from "react";
+```
+
+## Default component
+
+```tsx
+LinkDialog
+```
+
+## Default args
+
+```tsx
+{
+    open: false,
+    onOpenChange: fn(),
+    title: "Invitation link",
+    description: "Send this link to the person you are inviting.",
+    url,
+    note: "Works once and expires on 30 December. Copy it now: it cannot be shown again.",
+}
+```
+
+## Default render
+
+```tsx
+function Example(args): ReactElement {
+    const [open, setOpen] = useState(false);
+    return (<>
+        <Button onClick={() => setOpen(true)}>Invite</Button>
+        <LinkDialog {...args} open={open} onOpenChange={(next) => {
+            args.onOpenChange(next);
+            setOpen(next);
+        }}/>
+      </>);
+}
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Default
+
+```tsx
+{}
+```
+
+### CopyRefused
+
+```tsx
+{
+    beforeEach: () => {
+        const write = spyOn(navigator.clipboard, "writeText").mockRejectedValue(new DOMException("Write permission denied.", "NotAllowedError"));
+        return () => write.mockRestore();
+    }
+}
+```
+
+### Shareable
+
+```tsx
+{
+    beforeEach: () => withShareSheet(() => Promise.resolve())
+}
+```
+
+### ShareCancelled
+
+```tsx
+{
+    beforeEach: () => withShareSheet(() => Promise.reject(new DOMException("Share canceled", "AbortError")))
+}
+```
+
+### ShareFailed
+
+```tsx
+{
+    beforeEach: () => withShareSheet(() => Promise.reject(new DOMException("Denied", "NotAllowedError")))
+}
+```

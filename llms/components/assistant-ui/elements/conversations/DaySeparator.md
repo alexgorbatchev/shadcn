@@ -1,0 +1,44 @@
+# DaySeparator
+
+Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/DaySeparator
+Source: src/components/stories/assistant-ui/elements/conversations/DaySeparator.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/DaySeparator.stories.tsx)
+
+## Public imports
+
+```tsx
+import { DaySeparator } from "@alexgorbatchev/shadcn/assistant-ui";
+```
+
+## Default component
+
+```tsx
+DaySeparator
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Conversation
+
+```tsx
+{
+    args: {
+        messages: [
+            { id: "request", day: "Today", time: "09:00", role: "user", text: "Review the component" },
+            { id: "reply", day: "Today", time: "09:01", role: "assistant", text: "The component is accessible." },
+            { id: "follow-up", day: "Tomorrow", time: "10:00", role: "user", text: "Add keyboard coverage" },
+        ],
+    }
+}
+```
+
+### Empty
+
+```tsx
+{
+    args: { messages: [] }
+}
+```

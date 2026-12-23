@@ -1,0 +1,11 @@
+import { type ToolCallMessagePart, type ToolCallMessagePartStatus } from "@assistant-ui/react";
+import type { TaskCardState } from "../elements/TaskCard.js";
+export type TaskTiming = NonNullable<ToolCallMessagePart["timing"]>;
+export declare const TASK_PAGE_SIZE = 4;
+export declare const LABEL_KEYS: string[];
+export declare const META_KEYS: string[];
+export declare function firstString(args: unknown, keys: readonly string[]): string | undefined;
+export declare function taskStateOf(status: ToolCallMessagePartStatus, isError?: boolean): TaskCardState;
+export declare function taskLabel(toolName: string, args: unknown): string;
+export declare function taskMeta(args: unknown): string | undefined;
+export declare function formatElapsed(ms: number): string;

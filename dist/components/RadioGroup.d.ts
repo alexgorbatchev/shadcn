@@ -1,0 +1,10 @@
+import type { IAnalyticsProps } from "../analytics/types.js";
+import type { IDensityProps } from "../density/types.js";
+import type { ReactElement } from "react";
+import { Radio as RadioPrimitive } from "@base-ui/react/radio";
+import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
+type RadioGroupProps = IAnalyticsProps & RadioGroupPrimitive.Props & IDensityProps;
+declare function RadioGroup({ analytics, density, className, ...props }: RadioGroupProps): ReactElement;
+type RadioGroupItemProps = RadioPrimitive.Root.Props & IDensityProps;
+declare function RadioGroupItem({ density, className, ...props }: RadioGroupItemProps): ReactElement;
+export { RadioGroup, RadioGroupItem };

@@ -1,0 +1,66 @@
+# CodeRunner
+
+Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/CodeRunner
+Source: src/components/stories/assistant-ui/elements/code-diffs/CodeRunner.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/CodeRunner.stories.tsx)
+
+## Public imports
+
+```tsx
+import { CodeRunner } from "@alexgorbatchev/shadcn/assistant-ui";
+```
+
+## Default component
+
+```tsx
+CodeRunner
+```
+
+## Default args
+
+```tsx
+{ language: "javascript", code: "console.log(2 + 2)", state: "idle", output: [], onRun: fn() }
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Run
+
+```tsx
+{}
+```
+
+### Running
+
+```tsx
+{
+    args: { state: "running", output: ["Starting"] }
+}
+```
+
+### Complete
+
+```tsx
+{
+    args: { state: "ok", output: ["4"], durationMs: 12 }
+}
+```
+
+### Error
+
+```tsx
+{
+    args: { state: "error", output: ["ReferenceError: missing is not defined"] }
+}
+```
+
+### ReadOnly
+
+```tsx
+{
+    args: { onRun: undefined }
+}
+```

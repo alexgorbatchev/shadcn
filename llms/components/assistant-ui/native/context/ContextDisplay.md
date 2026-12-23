@@ -1,0 +1,42 @@
+# ContextDisplay
+
+Story: @alexgorbatchev/shadcn/components/assistant-ui/native/context/ContextDisplay
+Source: src/components/stories/assistant-ui/native/context/ContextDisplay.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/context/ContextDisplay.stories.tsx)
+
+## Public imports
+
+```tsx
+import { ContextDisplay } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { ContextDisplayTrigger, ContextDisplayContent } from "@alexgorbatchev/shadcn/assistant-ui";
+```
+
+## Default component
+
+```tsx
+ContextDisplay
+```
+
+## Default args
+
+```tsx
+{ modelContextWindow: 10000 }
+```
+
+## Default render
+
+```tsx
+(args) => (<NativeRuntimeFixture initialMessages={[
+        { role: "assistant", content: "Complete", metadata: { custom: { usage: { totalTokens: 4500 } } } },
+    ]}>
+      <ContextDisplay {...args}>
+        <ContextDisplayTrigger aria-label="Context usage">Usage</ContextDisplayTrigger>
+        <ContextDisplayContent />
+      </ContextDisplay>
+    </NativeRuntimeFixture>)
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.

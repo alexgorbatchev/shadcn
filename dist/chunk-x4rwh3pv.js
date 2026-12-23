@@ -1,0 +1,108 @@
+import {
+  AnalyticsButton
+} from "./chunk-tcefvfr8.js";
+import {
+  cn2
+} from "./chunk-en44w1pn.js";
+import {
+  Collapsible2,
+  CollapsibleTrigger2,
+  CollapsibleContent2
+} from "./chunk-fw86vanx.js";
+import {
+  collapsePanel
+} from "./chunk-fgmcbtyt.js";
+
+// src/components/assistant-ui/elements/RunActivity.tsx
+import { ChevronRightIcon } from "lucide-react";
+import { jsx, jsxs, Fragment } from "react/jsx-runtime";
+function RunActivity2({
+  status,
+  statusLabel,
+  durationLabel,
+  entries,
+  open,
+  onOpenChange,
+  attention,
+  children
+}) {
+  const latestActivity = status === "running" ? entries.findLast((entry) => entry.label.trim())?.label : undefined;
+  const summary = /* @__PURE__ */ jsxs("span", {
+    className: "text-start tabular-nums",
+    children: [
+      statusLabel,
+      durationLabel !== null && durationLabel !== undefined && /* @__PURE__ */ jsxs(Fragment, {
+        children: [
+          " ",
+          durationLabel
+        ]
+      })
+    ]
+  });
+  return /* @__PURE__ */ jsxs("div", {
+    "data-testid": "RunActivity",
+    "data-slot": "run-activity",
+    "data-status": status,
+    className: cn2("flex min-w-0 flex-col gap-3"),
+    children: [
+      entries.length > 0 ? /* @__PURE__ */ jsxs(Collapsible2, {
+        open,
+        onOpenChange: (next) => onOpenChange(next),
+        children: [
+          /* @__PURE__ */ jsxs(CollapsibleTrigger2, {
+            "aria-busy": status === "running",
+            render: /* @__PURE__ */ jsx(AnalyticsButton, {
+              component: "RunActivity",
+              type: "button",
+              className: "group/trigger text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex max-w-full items-center gap-1.5 rounded-md py-1 text-sm outline-none focus-visible:ring-[3px]"
+            }),
+            children: [
+              /* @__PURE__ */ jsx(ChevronRightIcon, {
+                "aria-hidden": "true",
+                className: cn2("size-4")
+              }),
+              summary
+            ]
+          }),
+          /* @__PURE__ */ jsx(CollapsibleContent2, {
+            render: /* @__PURE__ */ jsx("div", {
+              className: cn2(collapsePanel, "peer")
+            }),
+            children: /* @__PURE__ */ jsx("ol", {
+              className: "border-border ms-1.5 flex min-w-0 flex-col gap-3 border-s ps-3.5 pt-2 text-sm wrap-anywhere",
+              children: entries.map((entry) => /* @__PURE__ */ jsx("li", {
+                "data-activity-kind": entry.kind,
+                children: entry.content
+              }, entry.id))
+            })
+          }),
+          !open && latestActivity && /* @__PURE__ */ jsx("p", {
+            className: "text-muted-foreground ps-5 text-sm wrap-anywhere peer-[:not([hidden])]:hidden",
+            children: latestActivity
+          })
+        ]
+      }) : /* @__PURE__ */ jsx("p", {
+        className: "text-muted-foreground py-1 text-sm",
+        children: summary
+      }),
+      /* @__PURE__ */ jsxs("span", {
+        role: "status",
+        "aria-atomic": "true",
+        className: "sr-only",
+        children: [
+          statusLabel,
+          status !== "running" && durationLabel !== null && durationLabel !== undefined && /* @__PURE__ */ jsxs(Fragment, {
+            children: [
+              " ",
+              durationLabel
+            ]
+          })
+        ]
+      }),
+      attention,
+      children
+    ]
+  });
+}
+
+export { RunActivity2 };

@@ -1,0 +1,220 @@
+# AppShell
+
+Story: @alexgorbatchev/shadcn/components/layout/AppShell
+Source: src/components/stories/layout/AppShell.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/AppShell.stories.tsx)
+
+## Public imports
+
+```tsx
+import { AnalyticsProvider } from "@alexgorbatchev/shadcn/analytics";
+import { AppShell, AppShellDock, AppShellStickyColumn, Button, Grid, PageHeader, Stack, StatCard, Text, WorkspaceSwitcher } from "@alexgorbatchev/shadcn";
+```
+
+## Supporting imports
+
+```tsx
+import { HomeIcon, SearchIcon, SettingsIcon, ActivityIcon, UserIcon } from "lucide-react";
+```
+
+## Default component
+
+```tsx
+AppShell
+```
+
+## Default args
+
+```tsx
+{
+    brand: "Acme",
+    height: 480,
+    header: "Workspace",
+    sidebarFooter: "Your account",
+    footer: "All changes saved",
+    navigation: [
+        { id: "overview", label: "Overview", href: "#overview", active: true },
+        { id: "settings", label: "Settings", href: "#settings" },
+    ],
+    children: (<>
+        <PageHeader title="Overview" description="Your workspace at a glance."/>
+        <StatCard label="Projects" value={24}/>
+        <p>Workspace content.</p>
+      </>),
+}
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Default
+
+```tsx
+{}
+```
+
+### WorkspaceHeader
+
+```tsx
+{
+    args: {
+        header: (<WorkspaceSwitcher label="Switch workspace" workspaces={[
+                { value: "personal", label: "Personal" },
+                { value: "team", label: "Team" },
+            ]}/>),
+    }
+}
+```
+
+### Scrolling
+
+```tsx
+{
+    args: {
+        sidebarFooter: undefined,
+        footer: undefined,
+        children: (<>
+        {Array.from({ length: 30 }, (_, i) => (<p key={i}>Project {i + 1}</p>))}
+      </>),
+    }
+}
+```
+
+### RouterLinks
+
+```tsx
+{
+    args: {
+        navigation: [
+            { id: "plans", label: "Plans", render: <ClientRouterLink to="/plans" onNavigate={navigate}/>, active: true },
+            { id: "settings", label: "Settings", render: <ClientRouterLink to="/settings" onNavigate={navigate}/> },
+            { id: "help", label: "Help", href: "#help" },
+        ],
+    },
+    decorators: [
+        (Story) => (<AnalyticsProvider enabled transport={{ track: trackNavigation }}>
+        <Story />
+      </AnalyticsProvider>),
+    ]
+}
+```
+
+### FillContent
+
+```tsx
+{
+    args: {
+        content: "fill",
+        footer: undefined,
+        children: (<Stack height="full" render={<section aria-label="Workspace canvas"/>}>
+        <Text>Full-height content owns its own scrolling.</Text>
+      </Stack>),
+    }
+}
+```
+
+### Dock
+
+```tsx
+{
+    args: {
+        footer: undefined,
+        children: (<Stack grow gap="section">
+        <PageHeader title="Saturday" description="One ten-minute recording."/>
+        <Text>08:12 Conversation</Text>
+        <AppShellDock aria-label="Player">
+          <Stack direction="horizontal" align="center" gap="control">
+            <Button size="sm">Play</Button>
+            <Text tabular>08:12:00</Text>
+          </Stack>
+        </AppShellDock>
+      </Stack>),
+    }
+}
+```
+
+### StickyColumn
+
+```tsx
+{
+    args: {
+        footer: undefined,
+        children: (<Stack grow gap="section">
+        <Grid columns={2} gap="section" align="start">
+          <AppShellStickyColumn data-testid="AppShell--column">
+            {Array.from({ length: 30 }, (_, index) => (<Text key={index}>Recording {index + 1}</Text>))}
+          </AppShellStickyColumn>
+          <Stack>
+            {Array.from({ length: 60 }, (_, index) => (<Text key={index}>Transcript line {index + 1}</Text>))}
+          </Stack>
+        </Grid>
+        <AppShellDock aria-label="Player">
+          <Button size="sm">Play</Button>
+        </AppShellDock>
+      </Stack>),
+    }
+}
+```
+
+### WithoutTopBar
+
+```tsx
+{
+    args: {
+        topBar: false,
+        header: undefined,
+        sidebarFooter: (<Button variant="ghost" size="icon-sm" aria-label="Account">
+        <UserIcon />
+      </Button>),
+    }
+}
+```
+
+### WithoutTopBarOnPhone
+
+```tsx
+{
+    args: { topBar: false, header: undefined }
+}
+```
+
+### GroupedNavigation
+
+```tsx
+{
+    args: { navigation: groupedNavigation, topBar: false, header: undefined, tabs: ["home", "search"] }
+}
+```
+
+### PhoneTabs
+
+```tsx
+{
+    args: {
+        navigation: groupedNavigation,
+        topBar: false,
+        header: undefined,
+        footer: undefined,
+        tabs: ["home", "search"],
+        moreContent: <Text>Appearance</Text>,
+    }
+}
+```
+
+### PhoneTabsOnHiddenDestination
+
+```tsx
+{
+    args: {
+        navigation: [
+            { id: "home", label: "Home", href: "#home" },
+            { id: "settings", label: "Settings", href: "#settings", active: true },
+        ],
+        topBar: false,
+        header: "Settings",
+        tabs: ["home"],
+    }
+}
+```

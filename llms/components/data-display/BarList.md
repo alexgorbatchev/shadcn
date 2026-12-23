@@ -1,0 +1,58 @@
+# BarList
+
+Story: @alexgorbatchev/shadcn/components/data-display/BarList
+Source: src/components/stories/data-display/BarList.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/BarList.stories.tsx)
+
+## Public imports
+
+```tsx
+import { BarList } from "@alexgorbatchev/shadcn";
+```
+
+## Default component
+
+```tsx
+BarList
+```
+
+## Default args
+
+```tsx
+{ label: "Traffic sources", items, onItemSelect: fn() }
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Default
+
+```tsx
+{}
+```
+
+### ReadOnly
+
+```tsx
+{
+    args: { onItemSelect: undefined, valueFormatter: (value) => `${value} visits` }
+}
+```
+
+### Layout
+
+```tsx
+{
+    args: { onItemSelect: undefined }
+}
+```
+
+### Empty
+
+```tsx
+{
+    args: { items: [] }
+}
+```

@@ -1,0 +1,10 @@
+import { type LucideIcon } from "lucide-react";
+export type FileDataKind = "data-uri" | "url" | "base64" | "id";
+export type FileSourceType = "url" | "id";
+export declare function getMimeTypeIcon(mimeType: string): LucideIcon;
+export declare function getFileDataKind(data: string, sourceType?: FileSourceType): FileDataKind;
+export declare function getFileHref(data: string, mimeType: string, sourceType?: FileSourceType): string | null;
+export declare function getBase64Size(base64: string): number;
+export declare function getDataUrlSize(data: string): number;
+export declare function getFileLabel(mimeType: string): string;
+export declare function formatFileSize(bytes: number): string;

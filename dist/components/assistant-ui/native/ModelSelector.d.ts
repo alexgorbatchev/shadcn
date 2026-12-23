@@ -1,0 +1,30 @@
+import { type ReactElement } from "react";
+import type { IModelSelectorProps } from "../elements/ModelSelector.js";
+import { ModelSelectorRoot } from "../elements/ModelSelectorRoot.js";
+import { ModelSelectorTrigger } from "../elements/ModelSelectorTrigger.js";
+import { ModelSelectorValue } from "../elements/ModelSelectorValue.js";
+import { ModelSelectorContent } from "../elements/ModelSelectorContent.js";
+import { ModelSelectorSearch } from "../elements/ModelSelectorSearch.js";
+import { ModelSelectorFocusAnchor } from "../elements/ModelSelectorFocusAnchor.js";
+import { ModelSelectorList } from "../elements/ModelSelectorList.js";
+import { ModelSelectorEmpty } from "../elements/ModelSelectorEmpty.js";
+import { ModelSelectorGroup } from "../elements/ModelSelectorGroup.js";
+import { ModelSelectorSeparator } from "../elements/ModelSelectorSeparator.js";
+import { ModelSelectorItem } from "../elements/ModelSelectorItem.js";
+import { ModelSelectorEffort } from "../elements/ModelSelectorEffort.js";
+export declare const ModelSelector: import("react").NamedExoticComponent<IModelSelectorProps> & {
+    readonly type: ({ searchable, variant, size, align, ...rootProps }: IModelSelectorProps) => ReactElement;
+} & {
+    Root: typeof ModelSelectorRoot;
+    Trigger: typeof ModelSelectorTrigger;
+    Value: typeof ModelSelectorValue;
+    Content: typeof ModelSelectorContent;
+    Search: typeof ModelSelectorSearch;
+    FocusAnchor: typeof ModelSelectorFocusAnchor;
+    List: typeof ModelSelectorList;
+    Empty: typeof ModelSelectorEmpty;
+    Group: typeof ModelSelectorGroup;
+    Separator: typeof ModelSelectorSeparator;
+    Item: typeof ModelSelectorItem;
+    Effort: typeof ModelSelectorEffort;
+};

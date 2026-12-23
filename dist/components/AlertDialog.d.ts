@@ -1,0 +1,28 @@
+import type { IAnalyticsProps } from "../analytics/types.js";
+import type { IDensityProps } from "../density/types.js";
+import type { ComponentProps, ReactElement } from "react";
+import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
+import { Button } from "./Button.js";
+declare function AlertDialog<Payload>({ analytics, ...props }: AlertDialogPrimitive.Root.Props<Payload> & IAnalyticsProps): ReactElement;
+declare function AlertDialogTrigger<Payload>({ ...props }: AlertDialogPrimitive.Trigger.Props<Payload>): ReactElement;
+declare function AlertDialogPortal({ container, ref, children, ...props }: AlertDialogPrimitive.Portal.Props): ReactElement;
+type AlertDialogOverlayProps = AlertDialogPrimitive.Backdrop.Props & IDensityProps;
+declare function AlertDialogOverlay({ density, className, ...props }: AlertDialogOverlayProps): ReactElement;
+type AlertDialogContentProps = AlertDialogPrimitive.Popup.Props & {
+    size?: "default" | "sm";
+} & IDensityProps;
+declare function AlertDialogContent({ density, className, size, ...props }: AlertDialogContentProps): ReactElement;
+type AlertDialogHeaderProps = ComponentProps<"div"> & IDensityProps;
+declare function AlertDialogHeader({ density, className, ...props }: AlertDialogHeaderProps): ReactElement;
+type AlertDialogFooterProps = ComponentProps<"div"> & IDensityProps;
+declare function AlertDialogFooter({ density, className, ...props }: AlertDialogFooterProps): ReactElement;
+type AlertDialogMediaProps = ComponentProps<"div"> & IDensityProps;
+declare function AlertDialogMedia({ density, className, ...props }: AlertDialogMediaProps): ReactElement;
+type AlertDialogTitleProps = ComponentProps<typeof AlertDialogPrimitive.Title> & IDensityProps;
+declare function AlertDialogTitle({ density, className, ...props }: AlertDialogTitleProps): ReactElement;
+type AlertDialogDescriptionProps = ComponentProps<typeof AlertDialogPrimitive.Description> & IDensityProps;
+declare function AlertDialogDescription({ density, className, ...props }: AlertDialogDescriptionProps): ReactElement;
+declare function AlertDialogAction({ density, className, ...props }: ComponentProps<typeof Button>): ReactElement;
+type AlertDialogCancelProps = AlertDialogPrimitive.Close.Props & Pick<ComponentProps<typeof Button>, "variant" | "size"> & IDensityProps;
+declare function AlertDialogCancel({ density, className, variant, size, ...props }: AlertDialogCancelProps): ReactElement;
+export { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger, };

@@ -1,0 +1,250 @@
+# Badge
+
+Story: @alexgorbatchev/shadcn/components/data-display/Badge
+Source: src/components/stories/data-display/Badge.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Badge.stories.tsx)
+
+## Public imports
+
+```tsx
+import { Badge, Spinner, Button } from "@alexgorbatchev/shadcn";
+```
+
+## Supporting imports
+
+```tsx
+import type { MouseEvent } from "react";
+import { CheckIcon, BookmarkIcon } from "lucide-react";
+```
+
+## Default component
+
+```tsx
+Badge
+```
+
+## Story controls
+
+```tsx
+{
+    variant: {
+        control: "select",
+        options: ["default", "secondary", "outline", "destructive", "ghost", "success", "warning", "link"],
+    },
+    wrap: { control: "boolean" },
+    tone: { control: "select", options: ["default", "warning"] },
+}
+```
+
+## Default args
+
+```tsx
+{ children: "Active" }
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Default
+
+```tsx
+{}
+```
+
+### Secondary
+
+```tsx
+{
+    args: { variant: "secondary" }
+}
+```
+
+### Outline
+
+```tsx
+{
+    args: { variant: "outline" }
+}
+```
+
+### OutlineBesideOutlineButton
+
+```tsx
+{
+    render: () => (<div className="flex items-center gap-2">
+      <Badge variant="outline">Required</Badge>
+      <Button variant="outline">Later</Button>
+    </div>)
+}
+```
+
+### Destructive
+
+```tsx
+{
+    args: { variant: "destructive" }
+}
+```
+
+### Ghost
+
+```tsx
+{
+    args: { variant: "ghost" }
+}
+```
+
+### Success
+
+```tsx
+{
+    args: { variant: "success" }
+}
+```
+
+### Warning
+
+```tsx
+{
+    args: { variant: "warning" }
+}
+```
+
+### Link
+
+```tsx
+{
+    args: { variant: "link" }
+}
+```
+
+### AsLink
+
+```tsx
+{
+    args: {
+        render: <a href="https://base-ui.com/"/>,
+        children: "Base UI",
+        variant: "link",
+        onClick: fn((event: MouseEvent<HTMLSpanElement>) => event.preventDefault()),
+        ref: fn(),
+    }
+}
+```
+
+### NativeAction
+
+```tsx
+{
+    args: { onClick: fn(), ref: fn() },
+    render: (args) => (<Badge {...args} render={<button type="button" ref={renderedRef} onClick={renderedAction}/>}>
+      Review status
+    </Badge>)
+}
+```
+
+### RenderCallback
+
+```tsx
+{
+    args: { variant: "success", density: "compact", onClick: fn() },
+    render: (args) => (<Badge {...args} render={(props, state) => (<button {...props} type="button" aria-label={`Review ${state.density} ${state.variant} ${state.slot}`}/>)}>
+      Verified
+    </Badge>)
+}
+```
+
+### Density
+
+```tsx
+{
+    render: (args) => (<div className="flex items-center gap-4">
+      <Badge {...args} density="compact" aria-label="Compact status">
+        Active
+      </Badge>
+      <Badge {...args} density="comfortable" aria-label="Comfortable status">
+        Active
+      </Badge>
+    </div>)
+}
+```
+
+### LeadingIcon
+
+```tsx
+{
+    render: (args) => (<Badge {...args}>
+      <CheckIcon data-icon="inline-start" data-testid="Badge--icon"/>
+      <span>Verified</span>
+    </Badge>)
+}
+```
+
+### TrailingIcon
+
+```tsx
+{
+    render: (args) => (<Badge {...args}>
+      <span>Bookmark</span>
+      <BookmarkIcon data-icon="inline-end" data-testid="Badge--icon"/>
+    </Badge>)
+}
+```
+
+### WithSpinner
+
+```tsx
+{
+    render: (args) => (<Badge {...args}>
+      <Spinner data-icon="inline-start" aria-label="Generating"/>
+      <span>Generating</span>
+    </Badge>)
+}
+```
+
+### RightToLeft
+
+```tsx
+{
+    render: (args) => (<div className="flex gap-4">
+      <div dir="ltr" className="flex gap-4">
+        <Badge {...args} aria-label="Leading LTR">
+          <CheckIcon data-icon="inline-start" data-testid="Badge--icon"/>
+          <span>Verified</span>
+        </Badge>
+        <Badge {...args} aria-label="Trailing LTR">
+          <span>Bookmark</span>
+          <BookmarkIcon data-icon="inline-end" data-testid="Badge--icon"/>
+        </Badge>
+      </div>
+      <div dir="rtl" className="flex gap-4">
+        <Badge {...args} aria-label="Leading RTL">
+          <CheckIcon data-icon="inline-start" data-testid="Badge--icon"/>
+          <span>Verified</span>
+        </Badge>
+        <Badge {...args} aria-label="Trailing RTL">
+          <span>Bookmark</span>
+          <BookmarkIcon data-icon="inline-end" data-testid="Badge--icon"/>
+        </Badge>
+      </div>
+    </div>)
+}
+```
+
+### Wrap
+
+```tsx
+{
+    render: () => (<div data-testid="Badge--wrap-container" className="flex w-64 flex-col items-start gap-2">
+      <Badge variant="outline">Short</Badge>
+      <Badge variant="outline" wrap>
+        Reviewed · sent to your agent 10:35 · picked up 10:36 · follow-up in progress
+      </Badge>
+      <Badge variant="outline" tone="warning" wrap>
+        Reviewed · sent to your agent 10:06 · not picked up yet · 35 min
+      </Badge>
+    </div>)
+}
+```

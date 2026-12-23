@@ -1,0 +1,1670 @@
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
+import {
+  cn2
+} from "../../chunk-en44w1pn.js";
+import"../../chunk-311evavt.js";
+import"../../chunk-e6hk39ev.js";
+import"../../chunk-x90xmrba.js";
+import"../../chunk-jpvw9xqy.js";
+import {
+  TooltipProvider2,
+  Tooltip2,
+  TooltipTrigger2,
+  TooltipContent2,
+  Button2
+} from "../../chunk-x6tgqrw6.js";
+import {
+  ButtonLink2,
+  Accordion2,
+  AccordionItem2,
+  AccordionTrigger2,
+  AccordionContent2,
+  Spinner2,
+  Pagination2,
+  PaginationContent2,
+  PaginationItem2,
+  PaginationLink2,
+  PaginationPrevious2,
+  PaginationNext2,
+  PaginationEllipsis2
+} from "../../chunk-cn9rzbgq.js";
+import"../../chunk-4ke12e9z.js";
+import {
+  MenuPopup,
+  MenuItem2,
+  MenuRadioGroup2,
+  MenuRadioItem2,
+  DropdownMenu2,
+  DropdownMenuTrigger2
+} from "../../chunk-jnwxm1w3.js";
+import {
+  Alert2,
+  AlertTitle2,
+  AlertDescription2
+} from "../../chunk-g068cvs9.js";
+import {
+  Dialog2,
+  DialogContent2,
+  DialogHeader2,
+  DialogTitle2,
+  DialogDescription2
+} from "../../chunk-7czs6hp3.js";
+import"../../chunk-tekvp5db.js";
+import {
+  Label2
+} from "../../chunk-y56kjb3n.js";
+import {
+  Separator2
+} from "../../chunk-52aadmkc.js";
+import {
+  Field2,
+  FieldLabel2
+} from "../../chunk-snnr6c91.js";
+import"../../chunk-7jpsybag.js";
+import {
+  Textarea2
+} from "../../chunk-vfgp11y4.js";
+import {
+  Popover2,
+  PopoverTrigger2,
+  PopoverContent2
+} from "../../chunk-bf8kbj33.js";
+import {
+  Skeleton2
+} from "../../chunk-fn26g8xg.js";
+import {
+  Input2
+} from "../../chunk-r3fy6t6k.js";
+import {
+  Slider2
+} from "../../chunk-nqvemk3q.js";
+import {
+  Switch2
+} from "../../chunk-gzftvtrb.js";
+import {
+  RadioGroup2,
+  RadioGroupItem2
+} from "../../chunk-afz40kxy.js";
+import {
+  Badge2
+} from "../../chunk-20a3wkm0.js";
+import {
+  Card2,
+  CardHeader2,
+  CardTitle2,
+  CardDescription2,
+  CardContent2
+} from "../../chunk-veybysb9.js";
+import"../../chunk-se9kshjf.js";
+import"../../chunk-7m4pp7ev.js";
+import {
+  Tabs2,
+  TabsList2,
+  TabsTrigger2,
+  TabsContent2
+} from "../../chunk-8knxttja.js";
+import"../../chunk-4e96tpw0.js";
+import {
+  Checkbox2
+} from "../../chunk-85hs5edn.js";
+import {
+  Select2,
+  SelectValue2,
+  SelectTrigger2,
+  SelectContent2,
+  SelectItem2
+} from "../../chunk-5art8jaf.js";
+import {
+  Drawer2,
+  DrawerContent2,
+  DrawerHeader2,
+  DrawerTitle2,
+  DrawerDescription2
+} from "../../chunk-7ex140kx.js";
+import"../../chunk-dpedhp0c.js";
+import"../../chunk-3kb1gkke.js";
+import {
+  Toggle2,
+  ToggleGroup2,
+  ToggleGroupItem2
+} from "../../chunk-wam7v756.js";
+import {
+  Avatar2,
+  AvatarImage2,
+  AvatarFallback2
+} from "../../chunk-0hq6rg7w.js";
+import {
+  Progress2
+} from "../../chunk-bcwbh20z.js";
+import {
+  Collapsible2,
+  CollapsibleTrigger2,
+  CollapsibleContent2
+} from "../../chunk-fw86vanx.js";
+import {
+  Table2,
+  TableHeader2,
+  TableBody2,
+  TableRow2,
+  TableHead2,
+  TableCell2,
+  TableCaption2
+} from "../../chunk-hbjqhn6a.js";
+import"../../chunk-g1zyjeet.js";
+import"../../chunk-m4geb1s5.js";
+import"../../chunk-9ecf92s6.js";
+import"../../chunk-n56h0b1r.js";
+import"../../chunk-tcefvfr8.js";
+import"../../chunk-77jgtrq8.js";
+import"../../chunk-38barrma.js";
+import"../../chunk-n440w68n.js";
+import"../../chunk-paeyt5gz.js";
+import"../../chunk-cc42vynd.js";
+import"../../chunk-zdy6qjbh.js";
+import {
+  Carousel2,
+  CarouselContent2,
+  CarouselItem2,
+  CarouselPrevious2,
+  CarouselNext2
+} from "../../chunk-tjgm5k9f.js";
+import {
+  FramedImage2
+} from "../../chunk-607s04df.js";
+import {
+  componentDefinitions2
+} from "../../chunk-8em5bx1s.js";
+import"../../chunk-5mydsjp3.js";
+
+// src/components/json-render/JsonCard.tsx
+import { jsx, jsxs } from "react/jsx-runtime";
+var JsonCard = ({ props, children }) => {
+  const maxWidthClass = props.maxWidth === "sm" ? "max-w-xs sm:min-w-[280px]" : props.maxWidth === "md" ? "max-w-sm sm:min-w-[320px]" : props.maxWidth === "lg" ? "max-w-md sm:min-w-[360px]" : "w-full";
+  const centeredClass = props.centered ? "mx-auto" : "";
+  return /* @__PURE__ */ jsxs(Card2, {
+    className: cn2(maxWidthClass, centeredClass, props.className),
+    children: [
+      (props.title || props.description) && /* @__PURE__ */ jsxs(CardHeader2, {
+        children: [
+          props.title && /* @__PURE__ */ jsx(CardTitle2, {
+            size: "lg",
+            role: "heading",
+            "aria-level": 2,
+            children: props.title
+          }),
+          props.description && /* @__PURE__ */ jsx(CardDescription2, {
+            children: props.description
+          })
+        ]
+      }),
+      /* @__PURE__ */ jsx(CardContent2, {
+        className: "flex flex-col gap-3",
+        children
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonStack.tsx
+import { jsx as jsx2 } from "react/jsx-runtime";
+var JsonStack = ({ props, children }) => {
+  const isHorizontal = props.direction === "horizontal";
+  const gapMap = {
+    none: "gap-0",
+    sm: "gap-2",
+    md: "gap-3",
+    lg: "gap-4",
+    xl: "gap-6"
+  };
+  const alignMap = {
+    start: "items-start",
+    center: "items-center",
+    end: "items-end",
+    stretch: "items-stretch"
+  };
+  const justifyMap = {
+    start: "",
+    center: "justify-center",
+    end: "justify-end",
+    between: "justify-between",
+    around: "justify-around"
+  };
+  const gapClass = gapMap[props.gap ?? "md"] ?? "gap-3";
+  const alignClass = alignMap[props.align ?? "start"] ?? "items-start";
+  const justifyClass = justifyMap[props.justify ?? ""] ?? "";
+  return /* @__PURE__ */ jsx2("div", {
+    className: cn2("flex w-full min-w-0", isHorizontal ? "flex-row flex-wrap" : "flex-col", gapClass, alignClass, justifyClass, props.className),
+    children
+  });
+};
+
+// src/components/json-render/JsonGrid.tsx
+import { jsx as jsx3 } from "react/jsx-runtime";
+var GAP_STEPS = { sm: 2, md: 3, lg: 4, xl: 6 };
+var MIN_COLUMN_WIDTHS = { xs: "8rem", sm: "12rem", md: "16rem", lg: "22rem" };
+var DEFAULT_MIN_COLUMN_WIDTH = "240px";
+var JsonGrid = ({ props, children }) => {
+  const columns = Math.max(1, Math.min(6, props.columns ?? 1));
+  const minWidth = MIN_COLUMN_WIDTHS[props.minColumnWidth ?? ""] ?? DEFAULT_MIN_COLUMN_WIDTH;
+  const gap = `calc(var(--spacing) * ${GAP_STEPS[props.gap ?? "md"] ?? 3})`;
+  const track = `minmax(min(100%, max(${minWidth}, (100% - ${columns - 1} * ${gap}) / ${columns})), 1fr)`;
+  return /* @__PURE__ */ jsx3("div", {
+    "data-slot": "json-grid",
+    className: cn2("grid w-full min-w-0", props.className),
+    style: { gap, gridTemplateColumns: `repeat(auto-fill, ${track})` },
+    children
+  });
+};
+
+// src/components/json-render/JsonSeparator.tsx
+import { jsx as jsx4 } from "react/jsx-runtime";
+var JsonSeparator = ({ props }) => {
+  return /* @__PURE__ */ jsx4(Separator2, {
+    orientation: props.orientation ?? "horizontal",
+    className: props.orientation === "vertical" ? "h-full mx-2" : "my-3"
+  });
+};
+
+// src/components/json-render/JsonTabs.tsx
+import { useState } from "react";
+import { useBoundProp } from "@json-render/react";
+
+// src/components/json-render/JsonForm.tsx
+import { createContext, use, useCallback, useId, useMemo } from "react";
+import { jsx as jsx5, jsxs as jsxs2, Fragment } from "react/jsx-runtime";
+var JsonFormContext = createContext(undefined);
+var noErrors = {};
+var noDefaults = [];
+var noChanged = [];
+var noHiddenLabels = [];
+function JsonFormProvider({
+  mode = "edit",
+  errors = noErrors,
+  defaults = noDefaults,
+  changed = noChanged,
+  hiddenLabels = noHiddenLabels,
+  children
+}) {
+  const value = useMemo(() => ({ mode, errors, defaults, changed, hiddenLabels }), [mode, errors, defaults, changed, hiddenLabels]);
+  return /* @__PURE__ */ jsx5(JsonFormContext, {
+    value,
+    children
+  });
+}
+function useJsonForm() {
+  return use(JsonFormContext);
+}
+var JsonRevealContext = createContext(() => {});
+function JsonRevealScope({ onReveal, children }) {
+  const parent = use(JsonRevealContext);
+  const reveal = useCallback(() => {
+    parent();
+    onReveal();
+  }, [parent, onReveal]);
+  return /* @__PURE__ */ jsx5(JsonRevealContext, {
+    value: reveal,
+    children
+  });
+}
+function useJsonReveal() {
+  return use(JsonRevealContext);
+}
+function stripRequiredMark(label) {
+  return label.replace(/\s*\*+\s*$/, "");
+}
+function useJsonField({ path, label, checks, ownErrors = [] }) {
+  const form = useJsonForm();
+  const messageId = useId();
+  const isRequired = (checks ?? []).some((check) => check.type === "required");
+  const error = form ? path ? form.errors[path] : undefined : ownErrors[0];
+  return {
+    label: stripRequiredMark(label ?? ""),
+    isRequired,
+    isDefault: !!path && !!form?.defaults.includes(path),
+    isChanged: !!path && !!form?.changed.includes(path),
+    isLabelHidden: !!path && !!form?.hiddenLabels.includes(path),
+    error,
+    mode: form?.mode ?? "edit",
+    messageId,
+    controlProps: {
+      "aria-required": isRequired ? true : undefined,
+      "aria-invalid": error ? true : undefined,
+      "aria-describedby": error ? messageId : undefined
+    }
+  };
+}
+function JsonFieldTags({ field }) {
+  const isRequiredShown = field.isRequired && field.mode !== "values";
+  const isChangedShown = field.isChanged && field.mode !== "values";
+  if (!isRequiredShown && !field.isDefault && !isChangedShown)
+    return null;
+  return /* @__PURE__ */ jsxs2(Fragment, {
+    children: [
+      isRequiredShown && /* @__PURE__ */ jsx5(Badge2, {
+        variant: "outline",
+        children: "Required"
+      }),
+      field.isDefault && /* @__PURE__ */ jsx5(Badge2, {
+        variant: "outline",
+        "data-slot": "json-field-default",
+        children: "Default"
+      }),
+      isChangedShown && /* @__PURE__ */ jsx5(Badge2, {
+        variant: "outline",
+        "data-slot": "json-field-changed",
+        children: "Changed"
+      })
+    ]
+  });
+}
+function hasTags(field) {
+  return field.isRequired && field.mode !== "values" || field.isDefault || field.isChanged && field.mode !== "values";
+}
+function JsonFieldLabel({ field, id, htmlFor }) {
+  const isTagged = hasTags(field);
+  if (!field.label && !isTagged)
+    return null;
+  return /* @__PURE__ */ jsxs2("div", {
+    "data-slot": "json-field-label",
+    className: field.isLabelHidden && !isTagged ? "sr-only" : "flex min-w-0 flex-wrap items-center gap-2",
+    children: [
+      field.label && /* @__PURE__ */ jsx5(Label2, {
+        id,
+        htmlFor,
+        className: cn2(field.isLabelHidden && "sr-only"),
+        children: field.label
+      }),
+      /* @__PURE__ */ jsx5(JsonFieldTags, {
+        field
+      })
+    ]
+  });
+}
+var NOT_SET_TEXT = "Not answered";
+function JsonFieldMessage({ field }) {
+  if (!field.error)
+    return null;
+  return /* @__PURE__ */ jsx5("p", {
+    id: field.messageId,
+    "data-slot": "json-field-message",
+    className: "text-sm text-destructive",
+    children: field.error
+  });
+}
+function JsonFieldValue({
+  field,
+  text,
+  hideLabel: isHideRequested = false
+}) {
+  const labelId = useId();
+  const hideLabel = isHideRequested || field.isLabelHidden;
+  return /* @__PURE__ */ jsxs2("div", {
+    role: "group",
+    "aria-labelledby": !hideLabel && field.label ? labelId : undefined,
+    "aria-label": hideLabel && field.label ? field.label : undefined,
+    "data-slot": "json-field-value",
+    className: "flex w-full min-w-0 flex-col gap-1",
+    children: [
+      hideLabel ? field.isDefault && /* @__PURE__ */ jsx5("div", {
+        "data-slot": "json-field-label",
+        className: "flex min-w-0 flex-wrap items-center gap-2",
+        children: /* @__PURE__ */ jsx5(JsonFieldTags, {
+          field
+        })
+      }) : /* @__PURE__ */ jsx5(JsonFieldLabel, {
+        field,
+        id: labelId
+      }),
+      /* @__PURE__ */ jsx5("p", {
+        className: text ? "text-sm wrap-break-word whitespace-pre-wrap" : "text-sm text-muted-foreground",
+        children: text || "No answer"
+      })
+    ]
+  });
+}
+
+// src/components/json-render/JsonTabs.tsx
+import { jsx as jsx6, jsxs as jsxs3 } from "react/jsx-runtime";
+function toChildList(children) {
+  if (Array.isArray(children))
+    return children;
+  return children === undefined || children === null ? [] : [children];
+}
+var JsonTabs = ({ props, children, bindings, emit }) => {
+  const tabs = props.tabs ?? [];
+  const [boundValue, setBoundValue] = useBoundProp(props.value ?? undefined, bindings?.value);
+  const [localValue, setLocalValue] = useState(props.value ?? props.defaultValue ?? tabs[0]?.value ?? "");
+  const isBound = !!bindings?.value;
+  const value = isBound ? boundValue ?? tabs[0]?.value ?? "" : localValue;
+  const setValue = isBound ? setBoundValue : setLocalValue;
+  const childList = toChildList(children);
+  const hasPanels = childList.length > 0;
+  const extraChildren = childList.slice(tabs.length);
+  return /* @__PURE__ */ jsxs3(Tabs2, {
+    value,
+    onValueChange: (v) => {
+      setValue(v);
+      emit("change");
+    },
+    children: [
+      /* @__PURE__ */ jsx6(TabsList2, {
+        children: tabs.map((tab) => /* @__PURE__ */ jsx6(TabsTrigger2, {
+          value: tab.value,
+          children: tab.label
+        }, tab.value))
+      }),
+      hasPanels && tabs.map((tab, index) => /* @__PURE__ */ jsx6(TabsContent2, {
+        value: tab.value,
+        keepMounted: true,
+        children: /* @__PURE__ */ jsx6(JsonRevealScope, {
+          onReveal: () => setValue(tab.value),
+          children: childList[index]
+        })
+      }, tab.value)),
+      extraChildren
+    ]
+  });
+};
+
+// src/components/json-render/JsonAccordion.tsx
+import { jsx as jsx7, jsxs as jsxs4 } from "react/jsx-runtime";
+var JsonAccordion = ({ props }) => {
+  const items = props.items ?? [];
+  const isMultiple = props.type === "multiple";
+  const itemElements = items.map((item, i) => /* @__PURE__ */ jsxs4(AccordionItem2, {
+    value: `item-${i}`,
+    children: [
+      /* @__PURE__ */ jsx7(AccordionTrigger2, {
+        children: item.title
+      }),
+      /* @__PURE__ */ jsx7(AccordionContent2, {
+        children: item.content
+      })
+    ]
+  }, i));
+  if (isMultiple) {
+    return /* @__PURE__ */ jsx7(Accordion2, {
+      multiple: true,
+      className: "w-full",
+      children: itemElements
+    });
+  }
+  return /* @__PURE__ */ jsx7(Accordion2, {
+    multiple: false,
+    className: "w-full",
+    children: itemElements
+  });
+};
+
+// src/components/json-render/JsonCollapsible.tsx
+import { useCallback as useCallback2, useState as useState2 } from "react";
+import { jsx as jsx8, jsxs as jsxs5 } from "react/jsx-runtime";
+var JsonCollapsible = ({ props, children }) => {
+  const [open, setOpen] = useState2(props.defaultOpen ?? false);
+  const reveal = useCallback2(() => setOpen(true), []);
+  return /* @__PURE__ */ jsxs5(Collapsible2, {
+    open,
+    onOpenChange: setOpen,
+    className: "w-full",
+    children: [
+      /* @__PURE__ */ jsxs5(CollapsibleTrigger2, {
+        render: /* @__PURE__ */ jsx8(Button2, {
+          variant: "outline",
+          fullWidth: true,
+          align: "start"
+        }),
+        children: [
+          props.title,
+          /* @__PURE__ */ jsx8("svg", {
+            className: `h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`,
+            fill: "none",
+            viewBox: "0 0 24 24",
+            stroke: "currentColor",
+            strokeWidth: 2,
+            children: /* @__PURE__ */ jsx8("path", {
+              strokeLinecap: "round",
+              strokeLinejoin: "round",
+              d: "M19 9l-7 7-7-7"
+            })
+          })
+        ]
+      }),
+      /* @__PURE__ */ jsx8(CollapsibleContent2, {
+        className: "pt-2",
+        keepMounted: true,
+        children: /* @__PURE__ */ jsx8(JsonRevealScope, {
+          onReveal: reveal,
+          children
+        })
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonDialog.tsx
+import { useStateBinding } from "@json-render/react";
+import { jsx as jsx9, jsxs as jsxs6 } from "react/jsx-runtime";
+var JsonDialog = ({ props, children }) => {
+  const [open, setOpen] = useStateBinding(props.openPath ?? "");
+  return /* @__PURE__ */ jsx9(Dialog2, {
+    open: open ?? false,
+    onOpenChange: (v) => setOpen(v),
+    children: /* @__PURE__ */ jsxs6(DialogContent2, {
+      children: [
+        /* @__PURE__ */ jsxs6(DialogHeader2, {
+          children: [
+            /* @__PURE__ */ jsx9(DialogTitle2, {
+              children: props.title
+            }),
+            props.description && /* @__PURE__ */ jsx9(DialogDescription2, {
+              children: props.description
+            })
+          ]
+        }),
+        children
+      ]
+    })
+  });
+};
+
+// src/components/json-render/JsonDrawer.tsx
+import { useStateBinding as useStateBinding2 } from "@json-render/react";
+import { jsx as jsx10, jsxs as jsxs7 } from "react/jsx-runtime";
+var JsonDrawer = ({ props, children }) => {
+  const [open, setOpen] = useStateBinding2(props.openPath ?? "");
+  return /* @__PURE__ */ jsx10(Drawer2, {
+    open: open ?? false,
+    onOpenChange: (v) => setOpen(v),
+    children: /* @__PURE__ */ jsxs7(DrawerContent2, {
+      children: [
+        /* @__PURE__ */ jsxs7(DrawerHeader2, {
+          children: [
+            /* @__PURE__ */ jsx10(DrawerTitle2, {
+              children: props.title
+            }),
+            props.description && /* @__PURE__ */ jsx10(DrawerDescription2, {
+              children: props.description
+            })
+          ]
+        }),
+        /* @__PURE__ */ jsx10("div", {
+          className: "p-4",
+          children
+        })
+      ]
+    })
+  });
+};
+
+// src/components/json-render/JsonCarousel.tsx
+import { jsx as jsx11, jsxs as jsxs8 } from "react/jsx-runtime";
+var JsonCarousel = ({ props }) => {
+  const items = props.items ?? [];
+  return /* @__PURE__ */ jsxs8(Carousel2, {
+    className: "w-full",
+    children: [
+      /* @__PURE__ */ jsx11(CarouselContent2, {
+        children: items.map((item, i) => /* @__PURE__ */ jsx11(CarouselItem2, {
+          className: "basis-3/4 md:basis-1/2 lg:basis-1/3",
+          children: /* @__PURE__ */ jsxs8("div", {
+            className: "border border-border rounded-lg p-4 bg-card h-full",
+            children: [
+              item.title && /* @__PURE__ */ jsx11("h4", {
+                className: "font-semibold text-sm mb-1",
+                children: item.title
+              }),
+              item.description && /* @__PURE__ */ jsx11("p", {
+                className: "text-sm text-muted-foreground",
+                children: item.description
+              })
+            ]
+          })
+        }, i))
+      }),
+      /* @__PURE__ */ jsx11(CarouselPrevious2, {}),
+      /* @__PURE__ */ jsx11(CarouselNext2, {})
+    ]
+  });
+};
+
+// src/components/json-render/JsonTable.tsx
+import { jsx as jsx12, jsxs as jsxs9 } from "react/jsx-runtime";
+var JsonTable = ({ props }) => {
+  const columns = props.columns ?? [];
+  const rows = (props.rows ?? []).map((row) => row.map(String));
+  return /* @__PURE__ */ jsx12("div", {
+    className: "w-full min-w-0 rounded-md border border-border overflow-hidden",
+    children: /* @__PURE__ */ jsxs9(Table2, {
+      children: [
+        props.caption && /* @__PURE__ */ jsx12(TableCaption2, {
+          children: props.caption
+        }),
+        /* @__PURE__ */ jsx12(TableHeader2, {
+          children: /* @__PURE__ */ jsx12(TableRow2, {
+            children: columns.map((col) => /* @__PURE__ */ jsx12(TableHead2, {
+              children: col
+            }, col))
+          })
+        }),
+        /* @__PURE__ */ jsx12(TableBody2, {
+          children: rows.map((row, i) => /* @__PURE__ */ jsx12(TableRow2, {
+            children: row.map((cell, j) => /* @__PURE__ */ jsx12(TableCell2, {
+              children: cell
+            }, j))
+          }, i))
+        })
+      ]
+    })
+  });
+};
+
+// src/components/json-render/JsonHeading.tsx
+import { jsx as jsx13 } from "react/jsx-runtime";
+var JsonHeading = ({ props }) => {
+  const level = props.level ?? "h2";
+  const headingClass = level === "h1" ? "text-2xl font-bold" : level === "h3" ? "text-base font-semibold" : level === "h4" ? "text-sm font-semibold" : "text-lg font-semibold";
+  if (level === "h1")
+    return /* @__PURE__ */ jsx13("h1", {
+      className: `${headingClass} text-left`,
+      children: props.text
+    });
+  if (level === "h3")
+    return /* @__PURE__ */ jsx13("h3", {
+      className: `${headingClass} text-left`,
+      children: props.text
+    });
+  if (level === "h4")
+    return /* @__PURE__ */ jsx13("h4", {
+      className: `${headingClass} text-left`,
+      children: props.text
+    });
+  return /* @__PURE__ */ jsx13("h2", {
+    className: `${headingClass} text-left`,
+    children: props.text
+  });
+};
+
+// src/components/json-render/JsonText.tsx
+import { jsx as jsx14 } from "react/jsx-runtime";
+var JsonText = ({ props }) => {
+  const textClass = props.variant === "caption" ? "text-xs" : props.variant === "muted" ? "text-sm leading-(--ag-leading) text-muted-foreground" : props.variant === "lead" ? "text-xl leading-(--ag-leading) text-muted-foreground" : props.variant === "code" ? "font-mono text-sm bg-muted px-1.5 py-0.5 rounded" : "text-sm leading-(--ag-leading)";
+  if (props.variant === "code") {
+    return /* @__PURE__ */ jsx14("code", {
+      className: `${textClass} text-left`,
+      children: props.text
+    });
+  }
+  return /* @__PURE__ */ jsx14("p", {
+    className: `${textClass} text-left`,
+    children: props.text
+  });
+};
+
+// src/components/json-render/JsonImage.tsx
+import { jsx as jsx15 } from "react/jsx-runtime";
+var JsonImage = ({ props }) => {
+  if (props.src) {
+    return /* @__PURE__ */ jsx15(FramedImage2, {
+      src: props.src,
+      alt: props.alt ?? "",
+      width: props.width ?? undefined,
+      height: props.height ?? undefined
+    });
+  }
+  return /* @__PURE__ */ jsx15("div", {
+    className: "bg-muted border border-border rounded flex items-center justify-center text-xs text-muted-foreground",
+    style: { width: props.width ?? 80, height: props.height ?? 60 },
+    children: props.alt || "img"
+  });
+};
+
+// src/components/json-render/JsonAvatar.tsx
+import { jsx as jsx16, jsxs as jsxs10 } from "react/jsx-runtime";
+var JsonAvatar = ({ props }) => {
+  const name = props.name || "?";
+  const initials = name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
+  const sizeClass = props.size === "lg" ? "h-12 w-12" : props.size === "sm" ? "h-8 w-8" : "h-10 w-10";
+  return /* @__PURE__ */ jsxs10(Avatar2, {
+    className: sizeClass,
+    children: [
+      props.src && /* @__PURE__ */ jsx16(AvatarImage2, {
+        src: props.src,
+        alt: name
+      }),
+      /* @__PURE__ */ jsx16(AvatarFallback2, {
+        children: initials
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonBadge.tsx
+import { jsx as jsx17 } from "react/jsx-runtime";
+var JsonBadge = ({ props }) => {
+  return /* @__PURE__ */ jsx17(Badge2, {
+    variant: props.variant ?? "default",
+    wrap: true,
+    children: props.text
+  });
+};
+
+// src/components/json-render/JsonAlert.tsx
+import { jsx as jsx18, jsxs as jsxs11 } from "react/jsx-runtime";
+var JsonAlert = ({ props }) => {
+  return /* @__PURE__ */ jsxs11(Alert2, {
+    variant: props.type === "error" ? "destructive" : props.type ?? "default",
+    children: [
+      /* @__PURE__ */ jsx18(AlertTitle2, {
+        children: props.title
+      }),
+      props.message && /* @__PURE__ */ jsx18(AlertDescription2, {
+        children: props.message
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonProgress.tsx
+import { jsx as jsx19, jsxs as jsxs12 } from "react/jsx-runtime";
+var JsonProgress = ({ props }) => {
+  const value = Math.min(100, Math.max(0, props.value || 0));
+  return /* @__PURE__ */ jsxs12("div", {
+    className: "space-y-2",
+    children: [
+      props.label && /* @__PURE__ */ jsx19(Label2, {
+        className: "text-sm text-muted-foreground",
+        children: props.label
+      }),
+      /* @__PURE__ */ jsx19(Progress2, {
+        value
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonSkeleton.tsx
+import { jsx as jsx20 } from "react/jsx-runtime";
+var JsonSkeleton = ({ props }) => {
+  return /* @__PURE__ */ jsx20(Skeleton2, {
+    className: props.rounded ? "rounded-full" : "rounded-md",
+    style: {
+      width: props.width ?? "100%",
+      height: props.height ?? "1.25rem"
+    }
+  });
+};
+
+// src/components/json-render/JsonSpinner.tsx
+import { jsx as jsx21 } from "react/jsx-runtime";
+var JsonSpinner = ({ props }) => {
+  return /* @__PURE__ */ jsx21(Spinner2, {
+    "aria-label": props.label ?? "Loading",
+    className: props.size === "lg" ? "size-8" : props.size === "sm" ? "size-4" : "size-6"
+  });
+};
+
+// src/components/json-render/JsonTooltip.tsx
+import { jsx as jsx22, jsxs as jsxs13 } from "react/jsx-runtime";
+var JsonTooltip = ({ props }) => {
+  return /* @__PURE__ */ jsx22(TooltipProvider2, {
+    children: /* @__PURE__ */ jsxs13(Tooltip2, {
+      children: [
+        /* @__PURE__ */ jsx22(TooltipTrigger2, {
+          render: /* @__PURE__ */ jsx22(Button2, {
+            variant: "link"
+          }),
+          children: props.text
+        }),
+        /* @__PURE__ */ jsx22(TooltipContent2, {
+          children: /* @__PURE__ */ jsx22("p", {
+            children: props.content
+          })
+        })
+      ]
+    })
+  });
+};
+
+// src/components/json-render/JsonPopover.tsx
+import { jsx as jsx23, jsxs as jsxs14 } from "react/jsx-runtime";
+var JsonPopover = ({ props }) => {
+  return /* @__PURE__ */ jsxs14(Popover2, {
+    children: [
+      /* @__PURE__ */ jsx23(PopoverTrigger2, {
+        render: /* @__PURE__ */ jsx23(Button2, {
+          variant: "outline"
+        }),
+        children: props.trigger
+      }),
+      /* @__PURE__ */ jsx23(PopoverContent2, {
+        className: "w-64",
+        children: /* @__PURE__ */ jsx23("p", {
+          className: "text-sm",
+          children: props.content
+        })
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonInput.tsx
+import { useId as useId2, useState as useState3 } from "react";
+import { useBoundProp as useBoundProp2 } from "@json-render/react";
+import { useFieldValidation } from "@json-render/react";
+import { jsx as jsx24, jsxs as jsxs15 } from "react/jsx-runtime";
+var JsonInput = ({ props, bindings, emit }) => {
+  const id = useId2();
+  const form = useJsonForm();
+  const [boundValue, setBoundValue] = useBoundProp2(props.value ?? undefined, bindings?.value);
+  const [localValue, setLocalValue] = useState3(props.value ?? "");
+  const isBound = !!bindings?.value;
+  const value = isBound ? boundValue ?? "" : localValue;
+  const setValue = isBound ? setBoundValue : setLocalValue;
+  const validateOn = props.validateOn ?? "blur";
+  const hasValidation = !!(bindings?.value && props.checks?.length) && !form;
+  const { errors, validate } = useFieldValidation(bindings?.value ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
+  const field = useJsonField({ path: bindings?.value, label: props.label, checks: props.checks, ownErrors: errors });
+  if (field.mode === "values")
+    return /* @__PURE__ */ jsx24(JsonFieldValue, {
+      field,
+      text: value
+    });
+  return /* @__PURE__ */ jsxs15("div", {
+    className: "w-full space-y-2",
+    children: [
+      /* @__PURE__ */ jsx24(JsonFieldLabel, {
+        field,
+        htmlFor: id
+      }),
+      /* @__PURE__ */ jsx24(Input2, {
+        id,
+        name: props.name ?? undefined,
+        type: props.type ?? "text",
+        placeholder: props.placeholder ?? "",
+        value,
+        disabled: field.mode === "locked",
+        ...field.controlProps,
+        onChange: (e) => {
+          setValue(e.target.value);
+          if (hasValidation && validateOn === "change")
+            validate();
+        },
+        onKeyDown: (e) => {
+          if (e.key === "Enter")
+            emit("submit");
+        },
+        onFocus: () => emit("focus"),
+        onBlur: () => {
+          if (hasValidation && validateOn === "blur")
+            validate();
+          emit("blur");
+        }
+      }),
+      /* @__PURE__ */ jsx24(JsonFieldMessage, {
+        field
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonTextarea.tsx
+import { useId as useId3, useState as useState4 } from "react";
+import { useBoundProp as useBoundProp3 } from "@json-render/react";
+import { useFieldValidation as useFieldValidation2 } from "@json-render/react";
+import { jsx as jsx25, jsxs as jsxs16 } from "react/jsx-runtime";
+var JsonTextarea = ({ props, bindings }) => {
+  const id = useId3();
+  const form = useJsonForm();
+  const [boundValue, setBoundValue] = useBoundProp3(props.value ?? undefined, bindings?.value);
+  const [localValue, setLocalValue] = useState4(props.value ?? "");
+  const isBound = !!bindings?.value;
+  const value = isBound ? boundValue ?? "" : localValue;
+  const setValue = isBound ? setBoundValue : setLocalValue;
+  const validateOn = props.validateOn ?? "blur";
+  const hasValidation = !!(bindings?.value && props.checks?.length) && !form;
+  const { errors, validate } = useFieldValidation2(bindings?.value ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
+  const field = useJsonField({ path: bindings?.value, label: props.label, checks: props.checks, ownErrors: errors });
+  if (field.mode === "values")
+    return /* @__PURE__ */ jsx25(JsonFieldValue, {
+      field,
+      text: value
+    });
+  return /* @__PURE__ */ jsxs16("div", {
+    className: "w-full space-y-2",
+    children: [
+      /* @__PURE__ */ jsx25(JsonFieldLabel, {
+        field,
+        htmlFor: id
+      }),
+      /* @__PURE__ */ jsx25(Textarea2, {
+        id,
+        name: props.name ?? undefined,
+        placeholder: props.placeholder ?? "",
+        rows: props.rows ?? 3,
+        value,
+        disabled: field.mode === "locked",
+        ...field.controlProps,
+        onChange: (e) => {
+          setValue(e.target.value);
+          if (hasValidation && validateOn === "change")
+            validate();
+        },
+        onBlur: () => {
+          if (hasValidation && validateOn === "blur")
+            validate();
+        }
+      }),
+      /* @__PURE__ */ jsx25(JsonFieldMessage, {
+        field
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonSelect.tsx
+import { useId as useId4, useState as useState5 } from "react";
+import { useBoundProp as useBoundProp4 } from "@json-render/react";
+import { useFieldValidation as useFieldValidation3 } from "@json-render/react";
+import { jsx as jsx26, jsxs as jsxs17 } from "react/jsx-runtime";
+var JsonSelect = ({ props, bindings, emit }) => {
+  const id = useId4();
+  const form = useJsonForm();
+  const [boundValue, setBoundValue] = useBoundProp4(props.value ?? undefined, bindings?.value);
+  const [localValue, setLocalValue] = useState5(props.value ?? "");
+  const isBound = !!bindings?.value;
+  const value = isBound ? boundValue ?? "" : localValue;
+  const setValue = isBound ? setBoundValue : setLocalValue;
+  const rawOptions = props.options ?? [];
+  const options = rawOptions.map((opt) => typeof opt === "string" ? opt : String(opt ?? ""));
+  const validateOn = props.validateOn ?? "change";
+  const hasValidation = !!(bindings?.value && props.checks?.length) && !form;
+  const { errors, validate } = useFieldValidation3(bindings?.value ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
+  const field = useJsonField({ path: bindings?.value, label: props.label, checks: props.checks, ownErrors: errors });
+  if (field.mode === "values")
+    return /* @__PURE__ */ jsx26(JsonFieldValue, {
+      field,
+      text: value
+    });
+  return /* @__PURE__ */ jsxs17("div", {
+    className: "space-y-2",
+    children: [
+      /* @__PURE__ */ jsx26(JsonFieldLabel, {
+        field,
+        htmlFor: id
+      }),
+      /* @__PURE__ */ jsxs17(Select2, {
+        value,
+        disabled: field.mode === "locked",
+        onValueChange: (v) => {
+          setValue(v ?? "");
+          if (hasValidation && validateOn === "change")
+            validate();
+          emit("change");
+        },
+        children: [
+          /* @__PURE__ */ jsx26(SelectTrigger2, {
+            id,
+            className: "w-full",
+            ...field.controlProps,
+            children: /* @__PURE__ */ jsx26(SelectValue2, {
+              placeholder: props.placeholder ?? "Select..."
+            })
+          }),
+          /* @__PURE__ */ jsx26(SelectContent2, {
+            children: options.map((opt, idx) => /* @__PURE__ */ jsx26(SelectItem2, {
+              value: opt || `option-${idx}`,
+              children: opt
+            }, `${idx}-${opt}`))
+          })
+        ]
+      }),
+      /* @__PURE__ */ jsx26(JsonFieldMessage, {
+        field
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonCheckbox.tsx
+import { useId as useId5, useState as useState6 } from "react";
+import { useBoundProp as useBoundProp5 } from "@json-render/react";
+import { useFieldValidation as useFieldValidation4 } from "@json-render/react";
+import { jsx as jsx27, jsxs as jsxs18 } from "react/jsx-runtime";
+var JsonCheckbox = ({ props, bindings, emit }) => {
+  const id = useId5();
+  const form = useJsonForm();
+  const [boundChecked, setBoundChecked] = useBoundProp5(props.checked ?? undefined, bindings?.checked);
+  const [localChecked, setLocalChecked] = useState6(!!props.checked);
+  const isBound = !!bindings?.checked;
+  const checked = isBound ? boundChecked ?? false : localChecked;
+  const setChecked = isBound ? setBoundChecked : setLocalChecked;
+  const validateOn = props.validateOn ?? "change";
+  const hasValidation = !!(bindings?.checked && props.checks?.length) && !form;
+  const { errors, validate } = useFieldValidation4(bindings?.checked ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
+  const field = useJsonField({ path: bindings?.checked, label: props.label, checks: props.checks, ownErrors: errors });
+  if (field.mode === "values")
+    return /* @__PURE__ */ jsx27(JsonFieldValue, {
+      field,
+      text: checked ? "Yes" : "No"
+    });
+  return /* @__PURE__ */ jsxs18("div", {
+    className: "space-y-1",
+    children: [
+      /* @__PURE__ */ jsxs18(Field2, {
+        orientation: "horizontal",
+        children: [
+          /* @__PURE__ */ jsx27(Checkbox2, {
+            id,
+            checked,
+            disabled: field.mode === "locked",
+            ...field.controlProps,
+            onCheckedChange: (c) => {
+              setChecked(c === true);
+              if (hasValidation && validateOn === "change")
+                validate();
+              emit("change");
+            }
+          }),
+          /* @__PURE__ */ jsxs18("div", {
+            className: "flex flex-auto flex-wrap items-center gap-2",
+            children: [
+              /* @__PURE__ */ jsx27(FieldLabel2, {
+                htmlFor: id,
+                children: field.label
+              }),
+              /* @__PURE__ */ jsx27(JsonFieldTags, {
+                field
+              })
+            ]
+          })
+        ]
+      }),
+      /* @__PURE__ */ jsx27(JsonFieldMessage, {
+        field
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonRadio.tsx
+import { useId as useId6, useState as useState7 } from "react";
+import { useBoundProp as useBoundProp6 } from "@json-render/react";
+import { useFieldValidation as useFieldValidation5 } from "@json-render/react";
+import { jsx as jsx28, jsxs as jsxs19 } from "react/jsx-runtime";
+var JsonRadio = ({ props, bindings, emit }) => {
+  const id = useId6();
+  const form = useJsonForm();
+  const rawOptions = props.options ?? [];
+  const options = rawOptions.map((opt) => typeof opt === "string" ? opt : String(opt ?? ""));
+  const [boundValue, setBoundValue] = useBoundProp6(props.value ?? undefined, bindings?.value);
+  const [localValue, setLocalValue] = useState7(props.value ?? options[0] ?? "");
+  const isBound = !!bindings?.value;
+  const value = isBound ? boundValue ?? "" : localValue;
+  const setValue = isBound ? setBoundValue : setLocalValue;
+  const validateOn = props.validateOn ?? "change";
+  const hasValidation = !!(bindings?.value && props.checks?.length) && !form;
+  const { errors, validate } = useFieldValidation5(bindings?.value ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
+  const field = useJsonField({ path: bindings?.value, label: props.label, checks: props.checks, ownErrors: errors });
+  if (field.mode === "values")
+    return /* @__PURE__ */ jsx28(JsonFieldValue, {
+      field,
+      text: value
+    });
+  return /* @__PURE__ */ jsxs19("div", {
+    className: "space-y-2",
+    children: [
+      /* @__PURE__ */ jsx28(JsonFieldLabel, {
+        field,
+        id
+      }),
+      /* @__PURE__ */ jsx28(RadioGroup2, {
+        "aria-labelledby": field.label ? id : undefined,
+        tabIndex: -1,
+        value,
+        disabled: field.mode === "locked",
+        ...field.controlProps,
+        onValueChange: (v) => {
+          setValue(v);
+          if (hasValidation && validateOn === "change")
+            validate();
+          emit("change");
+        },
+        children: options.map((opt, idx) => /* @__PURE__ */ jsxs19(Field2, {
+          orientation: "horizontal",
+          children: [
+            /* @__PURE__ */ jsx28(RadioGroupItem2, {
+              value: opt || `option-${idx}`,
+              id: `${id}-${idx}`
+            }),
+            /* @__PURE__ */ jsx28(FieldLabel2, {
+              htmlFor: `${id}-${idx}`,
+              children: opt
+            })
+          ]
+        }, `${idx}-${opt}`))
+      }),
+      /* @__PURE__ */ jsx28(JsonFieldMessage, {
+        field
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonSwitch.tsx
+import { useId as useId7, useState as useState8 } from "react";
+import { useBoundProp as useBoundProp7 } from "@json-render/react";
+import { useFieldValidation as useFieldValidation6 } from "@json-render/react";
+import { jsx as jsx29, jsxs as jsxs20 } from "react/jsx-runtime";
+var JsonSwitch = ({ props, bindings, emit }) => {
+  const id = useId7();
+  const notSetId = useId7();
+  const form = useJsonForm();
+  const [boundChecked, setBoundChecked] = useBoundProp7(props.checked ?? undefined, bindings?.checked);
+  const [localChecked, setLocalChecked] = useState8(!!props.checked);
+  const isBound = !!bindings?.checked;
+  const checked = isBound ? boundChecked ?? false : localChecked;
+  const isNotSet = isBound && (boundChecked === null || boundChecked === undefined);
+  const setChecked = isBound ? setBoundChecked : setLocalChecked;
+  const validateOn = props.validateOn ?? "change";
+  const hasValidation = !!(bindings?.checked && props.checks?.length) && !form;
+  const { errors, validate } = useFieldValidation6(bindings?.checked ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
+  const field = useJsonField({ path: bindings?.checked, label: props.label, checks: props.checks, ownErrors: errors });
+  if (field.mode === "values")
+    return /* @__PURE__ */ jsx29(JsonFieldValue, {
+      field,
+      text: isNotSet ? NOT_SET_TEXT : checked ? "On" : "Off"
+    });
+  const describedBy = [field.controlProps["aria-describedby"], isNotSet ? notSetId : undefined].filter(Boolean).join(" ") || undefined;
+  return /* @__PURE__ */ jsxs20("div", {
+    className: "space-y-1",
+    children: [
+      /* @__PURE__ */ jsxs20(Field2, {
+        orientation: "horizontal",
+        children: [
+          /* @__PURE__ */ jsx29(Switch2, {
+            id,
+            checked,
+            indeterminate: isNotSet,
+            disabled: field.mode === "locked",
+            ...field.controlProps,
+            "aria-describedby": describedBy,
+            onCheckedChange: (c) => {
+              setChecked(c);
+              if (hasValidation && validateOn === "change")
+                validate();
+              emit("change");
+            }
+          }),
+          /* @__PURE__ */ jsxs20("div", {
+            className: "flex flex-auto flex-wrap items-center gap-2",
+            children: [
+              /* @__PURE__ */ jsx29(FieldLabel2, {
+                htmlFor: id,
+                children: field.label
+              }),
+              /* @__PURE__ */ jsx29(JsonFieldTags, {
+                field
+              }),
+              isNotSet && /* @__PURE__ */ jsx29(Badge2, {
+                id: notSetId,
+                variant: "outline",
+                "data-slot": "json-field-not-set",
+                children: NOT_SET_TEXT
+              })
+            ]
+          })
+        ]
+      }),
+      /* @__PURE__ */ jsx29(JsonFieldMessage, {
+        field
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonSlider.tsx
+import { useId as useId8, useState as useState9 } from "react";
+import { useBoundProp as useBoundProp8 } from "@json-render/react";
+import { jsx as jsx30, jsxs as jsxs21 } from "react/jsx-runtime";
+var JsonSlider = ({ props, bindings, emit }) => {
+  const id = useId8();
+  const [boundValue, setBoundValue] = useBoundProp8(props.value ?? undefined, bindings?.value);
+  const [localValue, setLocalValue] = useState9(props.value ?? props.min ?? 0);
+  const isBound = !!bindings?.value;
+  const isNotSet = isBound && (boundValue === null || boundValue === undefined);
+  const value = isBound ? boundValue ?? props.min ?? 0 : localValue;
+  const setValue = isBound ? setBoundValue : setLocalValue;
+  const field = useJsonField({ path: bindings?.value, label: props.label });
+  const valueText = isNotSet ? NOT_SET_TEXT : String(value);
+  if (field.mode === "values")
+    return /* @__PURE__ */ jsx30(JsonFieldValue, {
+      field,
+      text: valueText
+    });
+  return /* @__PURE__ */ jsxs21("div", {
+    className: "w-full max-w-sm space-y-2",
+    children: [
+      (field.label || isNotSet) && /* @__PURE__ */ jsxs21("div", {
+        className: "flex flex-wrap items-center justify-between gap-2",
+        children: [
+          /* @__PURE__ */ jsxs21("div", {
+            className: "flex flex-wrap items-center gap-2",
+            children: [
+              field.label && /* @__PURE__ */ jsx30(Label2, {
+                id,
+                className: "text-sm",
+                children: field.label
+              }),
+              /* @__PURE__ */ jsx30(JsonFieldTags, {
+                field
+              })
+            ]
+          }),
+          /* @__PURE__ */ jsx30("span", {
+            "data-slot": isNotSet ? "json-field-not-set" : undefined,
+            className: "shrink-0 text-sm whitespace-nowrap text-muted-foreground",
+            children: valueText
+          })
+        ]
+      }),
+      /* @__PURE__ */ jsx30(Slider2, {
+        indeterminate: isNotSet,
+        getAriaLabel: () => field.label || "Value",
+        getAriaValueText: isNotSet ? () => NOT_SET_TEXT : undefined,
+        value: [value],
+        min: props.min ?? 0,
+        max: props.max ?? 100,
+        step: props.step ?? 1,
+        disabled: field.mode === "locked",
+        onValueChange: (v) => {
+          setValue(v[0] ?? 0);
+          emit("change");
+        }
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonButton.tsx
+import { jsx as jsx31 } from "react/jsx-runtime";
+var JsonButton = ({ props, emit }) => {
+  const variant = props.variant === "danger" ? "destructive" : props.variant === "secondary" ? "secondary" : "default";
+  return /* @__PURE__ */ jsx31(Button2, {
+    variant,
+    disabled: props.disabled ?? false,
+    onClick: () => emit("press"),
+    children: props.label
+  });
+};
+
+// src/components/json-render/JsonLink.tsx
+import { jsx as jsx32 } from "react/jsx-runtime";
+var JsonLink = ({ props, on }) => {
+  return /* @__PURE__ */ jsx32(ButtonLink2, {
+    variant: "link",
+    size: "inline",
+    href: props.href ?? "#",
+    onClick: (e) => {
+      const press = on("press");
+      if (press.shouldPreventDefault)
+        e.preventDefault();
+      press.emit();
+    },
+    children: props.label
+  });
+};
+
+// src/components/json-render/JsonDropdownMenu.tsx
+import { useId as useId9 } from "react";
+import { useBoundProp as useBoundProp9 } from "@json-render/react";
+import { jsx as jsx33, jsxs as jsxs22 } from "react/jsx-runtime";
+var JsonDropdownMenu = ({ props, bindings, emit }) => {
+  const labelId = useId9();
+  const items = props.items ?? [];
+  const [boundValue, setBoundValue] = useBoundProp9(props.value ?? undefined, bindings?.value);
+  const field = useJsonField({ path: bindings?.value, label: props.label });
+  if (!bindings?.value)
+    return /* @__PURE__ */ jsxs22(DropdownMenu2, {
+      children: [
+        /* @__PURE__ */ jsx33(DropdownMenuTrigger2, {
+          render: /* @__PURE__ */ jsx33(Button2, {
+            variant: "outline"
+          }),
+          children: props.label
+        }),
+        /* @__PURE__ */ jsx33(MenuPopup, {
+          children: items.map((item) => /* @__PURE__ */ jsx33(MenuItem2, {
+            onClick: () => {
+              setBoundValue(item.value);
+              emit("select");
+            },
+            children: item.label
+          }, item.value))
+        })
+      ]
+    });
+  const chosen = items.find((item) => item.value === boundValue);
+  if (field.mode === "values")
+    return /* @__PURE__ */ jsx33(JsonFieldValue, {
+      field,
+      text: chosen?.label ?? ""
+    });
+  return /* @__PURE__ */ jsxs22("div", {
+    className: "space-y-2",
+    children: [
+      /* @__PURE__ */ jsx33(JsonFieldLabel, {
+        field,
+        id: labelId
+      }),
+      /* @__PURE__ */ jsxs22(DropdownMenu2, {
+        children: [
+          /* @__PURE__ */ jsx33(DropdownMenuTrigger2, {
+            render: /* @__PURE__ */ jsx33(Button2, {
+              variant: "outline"
+            }),
+            disabled: field.mode === "locked",
+            "aria-labelledby": field.label ? `${labelId} ${labelId}-value` : undefined,
+            children: /* @__PURE__ */ jsx33("span", {
+              id: `${labelId}-value`,
+              children: chosen?.label ?? "Choose…"
+            })
+          }),
+          /* @__PURE__ */ jsx33(MenuPopup, {
+            children: /* @__PURE__ */ jsx33(MenuRadioGroup2, {
+              value: chosen?.value ?? "",
+              onValueChange: (value) => {
+                setBoundValue(value);
+                emit("select");
+              },
+              children: items.map((item) => /* @__PURE__ */ jsx33(MenuRadioItem2, {
+                value: item.value,
+                closeOnClick: true,
+                children: item.label
+              }, item.value))
+            })
+          })
+        ]
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonToggle.tsx
+import { useState as useState10 } from "react";
+import { useBoundProp as useBoundProp10 } from "@json-render/react";
+import { jsx as jsx34, jsxs as jsxs23 } from "react/jsx-runtime";
+var JsonToggle = ({ props, bindings, emit }) => {
+  const [boundPressed, setBoundPressed] = useBoundProp10(props.pressed ?? undefined, bindings?.pressed);
+  const [localPressed, setLocalPressed] = useState10(props.pressed ?? false);
+  const isBound = !!bindings?.pressed;
+  const pressed = isBound ? boundPressed ?? false : localPressed;
+  const setPressed = isBound ? setBoundPressed : setLocalPressed;
+  const field = useJsonField({ path: bindings?.pressed, label: props.label });
+  const mode = isBound ? field.mode : "edit";
+  if (mode === "values")
+    return /* @__PURE__ */ jsx34(JsonFieldValue, {
+      field,
+      text: pressed ? "On" : "Off"
+    });
+  const toggle = /* @__PURE__ */ jsx34(Toggle2, {
+    variant: props.variant ?? "default",
+    pressed,
+    disabled: mode === "locked",
+    onPressedChange: (v) => {
+      setPressed(v);
+      emit("change");
+    },
+    children: props.label
+  });
+  return isBound && (field.isRequired || field.isDefault) ? /* @__PURE__ */ jsxs23("div", {
+    className: "flex flex-wrap items-center gap-2",
+    children: [
+      toggle,
+      /* @__PURE__ */ jsx34(JsonFieldTags, {
+        field
+      })
+    ]
+  }) : toggle;
+};
+
+// src/components/json-render/JsonToggleGroup.tsx
+import { useId as useId10, useState as useState11 } from "react";
+import { CheckIcon } from "lucide-react";
+import { useBoundProp as useBoundProp11 } from "@json-render/react";
+import { useFieldValidation as useFieldValidation7 } from "@json-render/react";
+import { jsx as jsx35, jsxs as jsxs24 } from "react/jsx-runtime";
+var JsonToggleGroup = ({ props, bindings, emit }) => {
+  const labelId = useId10();
+  const descriptionId = useId10();
+  const form = useJsonForm();
+  const type = props.type ?? "single";
+  const items = props.items ?? [];
+  const [boundValue, setBoundValue] = useBoundProp11(props.value ?? undefined, bindings?.value);
+  const [localValue, setLocalValue] = useState11(props.value ?? items[0]?.value ?? "");
+  const isBound = !!bindings?.value;
+  const value = isBound ? boundValue ?? "" : localValue;
+  const setValue = isBound ? setBoundValue : setLocalValue;
+  const hasValidation = isBound && !!props.checks?.length && !form;
+  const { errors, validate } = useFieldValidation7(bindings?.value ?? "", hasValidation ? { checks: props.checks ?? [], validateOn: "change" } : undefined);
+  const field = useJsonField({ path: bindings?.value, label: props.label, checks: props.checks, ownErrors: errors });
+  const mode = isBound ? field.mode : "edit";
+  const selected = value ? value.split(",") : [];
+  if (mode === "values")
+    return /* @__PURE__ */ jsx35(JsonFieldValue, {
+      field,
+      text: items.filter((item) => selected.includes(item.value)).map((item) => item.label).join(", ")
+    });
+  const describedBy = [props.description ? descriptionId : undefined, field.controlProps["aria-describedby"]].filter(Boolean).join(" ") || undefined;
+  return /* @__PURE__ */ jsxs24("div", {
+    className: "space-y-2",
+    children: [
+      /* @__PURE__ */ jsx35(JsonFieldLabel, {
+        field,
+        id: labelId
+      }),
+      props.description && /* @__PURE__ */ jsx35("p", {
+        id: descriptionId,
+        className: "text-sm text-muted-foreground",
+        children: props.description
+      }),
+      /* @__PURE__ */ jsx35(ToggleGroup2, {
+        variant: "outline",
+        multiple: type === "multiple",
+        disabled: mode === "locked",
+        value: selected,
+        "aria-labelledby": field.label ? labelId : undefined,
+        "aria-required": field.controlProps["aria-required"],
+        "aria-invalid": field.controlProps["aria-invalid"],
+        "aria-describedby": describedBy,
+        onValueChange: (values) => {
+          setValue(values.join(","));
+          if (hasValidation)
+            validate();
+          emit("change");
+        },
+        children: items.map((item) => /* @__PURE__ */ jsxs24(ToggleGroupItem2, {
+          value: item.value,
+          children: [
+            selected.includes(item.value) && /* @__PURE__ */ jsx35(CheckIcon, {
+              "aria-hidden": "true",
+              "data-slot": "toggle-group-item-check"
+            }),
+            item.label
+          ]
+        }, item.value))
+      }),
+      /* @__PURE__ */ jsx35(JsonFieldMessage, {
+        field
+      })
+    ]
+  });
+};
+
+// src/components/json-render/JsonButtonGroup.tsx
+import { useState as useState12 } from "react";
+import { useBoundProp as useBoundProp12 } from "@json-render/react";
+import { jsx as jsx36 } from "react/jsx-runtime";
+var JsonButtonGroup = ({ props, bindings, emit }) => {
+  const buttons = props.buttons ?? [];
+  const [boundSelected, setBoundSelected] = useBoundProp12(props.selected ?? undefined, bindings?.selected);
+  const [localValue, setLocalValue] = useState12(props.selected ?? buttons[0]?.value ?? "");
+  const isBound = !!bindings?.selected;
+  const value = isBound ? boundSelected ?? "" : localValue;
+  const setValue = isBound ? setBoundSelected : setLocalValue;
+  const field = useJsonField({ path: bindings?.selected });
+  const mode = isBound ? field.mode : "edit";
+  if (mode === "values")
+    return /* @__PURE__ */ jsx36(JsonFieldValue, {
+      field,
+      text: buttons.find((button) => button.value === value)?.label ?? ""
+    });
+  return /* @__PURE__ */ jsx36(ToggleGroup2, {
+    variant: "outline",
+    spacing: 0,
+    disabled: mode === "locked",
+    value: value ? [value] : [],
+    onValueChange: (values) => {
+      setValue(values[0] ?? "");
+      emit("change");
+    },
+    children: buttons.map((button) => /* @__PURE__ */ jsx36(ToggleGroupItem2, {
+      value: button.value,
+      children: button.label
+    }, button.value))
+  });
+};
+
+// src/components/json-render/JsonPagination.tsx
+import { useState as useState13 } from "react";
+import { useBoundProp as useBoundProp13 } from "@json-render/react";
+
+// src/components/json-render/getPaginationRange.ts
+function getPaginationRange(current, total) {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  const pages = [];
+  pages.push(1);
+  if (current > 3) {
+    pages.push("ellipsis");
+  }
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  for (let i = start;i <= end; i++) {
+    pages.push(i);
+  }
+  if (current < total - 2) {
+    pages.push("ellipsis");
+  }
+  pages.push(total);
+  return pages;
+}
+
+// src/components/json-render/JsonPagination.tsx
+import { jsx as jsx37, jsxs as jsxs25 } from "react/jsx-runtime";
+var JsonPagination = ({ props, bindings, emit }) => {
+  const [boundPage, setBoundPage] = useBoundProp13(props.page ?? undefined, bindings?.page);
+  const [localPage, setLocalPage] = useState13(props.page ?? 1);
+  const currentPage = bindings?.page ? boundPage ?? 1 : localPage;
+  const setPage = bindings?.page ? setBoundPage : setLocalPage;
+  const totalPages = props.totalPages ?? 1;
+  const pages = getPaginationRange(currentPage, totalPages);
+  return /* @__PURE__ */ jsx37(Pagination2, {
+    children: /* @__PURE__ */ jsxs25(PaginationContent2, {
+      children: [
+        /* @__PURE__ */ jsx37(PaginationItem2, {
+          children: /* @__PURE__ */ jsx37(PaginationPrevious2, {
+            href: "#",
+            onClick: (e) => {
+              e.preventDefault();
+              if (currentPage > 1) {
+                setPage(currentPage - 1);
+                emit("change");
+              }
+            }
+          })
+        }),
+        pages.map((page, idx) => page === "ellipsis" ? /* @__PURE__ */ jsx37(PaginationItem2, {
+          children: /* @__PURE__ */ jsx37(PaginationEllipsis2, {})
+        }, `ellipsis-${idx}`) : /* @__PURE__ */ jsx37(PaginationItem2, {
+          children: /* @__PURE__ */ jsx37(PaginationLink2, {
+            href: "#",
+            isActive: page === currentPage,
+            onClick: (e) => {
+              e.preventDefault();
+              setPage(page);
+              emit("change");
+            },
+            children: page
+          })
+        }, page)),
+        /* @__PURE__ */ jsx37(PaginationItem2, {
+          children: /* @__PURE__ */ jsx37(PaginationNext2, {
+            href: "#",
+            onClick: (e) => {
+              e.preventDefault();
+              if (currentPage < totalPages) {
+                setPage(currentPage + 1);
+                emit("change");
+              }
+            }
+          })
+        })
+      ]
+    })
+  });
+};
+
+// src/components/json-render/index.ts
+var components = {
+  Card: JsonCard,
+  Stack: JsonStack,
+  Grid: JsonGrid,
+  Separator: JsonSeparator,
+  Tabs: JsonTabs,
+  Accordion: JsonAccordion,
+  Collapsible: JsonCollapsible,
+  Dialog: JsonDialog,
+  Drawer: JsonDrawer,
+  Carousel: JsonCarousel,
+  Table: JsonTable,
+  Heading: JsonHeading,
+  Text: JsonText,
+  Image: JsonImage,
+  Avatar: JsonAvatar,
+  Badge: JsonBadge,
+  Alert: JsonAlert,
+  Progress: JsonProgress,
+  Skeleton: JsonSkeleton,
+  Spinner: JsonSpinner,
+  Tooltip: JsonTooltip,
+  Popover: JsonPopover,
+  Input: JsonInput,
+  Textarea: JsonTextarea,
+  Select: JsonSelect,
+  Checkbox: JsonCheckbox,
+  Radio: JsonRadio,
+  Switch: JsonSwitch,
+  Slider: JsonSlider,
+  Button: JsonButton,
+  Link: JsonLink,
+  DropdownMenu: JsonDropdownMenu,
+  Toggle: JsonToggle,
+  ToggleGroup: JsonToggleGroup,
+  ButtonGroup: JsonButtonGroup,
+  Pagination: JsonPagination
+};
+export {
+  JsonFieldLabel,
+  JsonFieldMessage,
+  JsonFieldValue,
+  JsonFormProvider,
+  JsonRevealScope,
+  componentDefinitions2 as componentDefinitions,
+  components,
+  stripRequiredMark,
+  useJsonField,
+  useJsonForm,
+  useJsonReveal
+};

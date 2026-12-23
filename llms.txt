@@ -1,0 +1,524 @@
+# @alexgorbatchev/shadcn
+
+> Sharp, monospace React components with compact, comfortable, and touch densities.
+
+Generated from the public package exports and Storybook sources.
+
+## Guide
+
+- [Setup and usage](./llms/setup.md)
+
+## actions
+
+- [Button](./llms/components/actions/Button.md)
+- [ButtonGroup](./llms/components/actions/ButtonGroup.md)
+- [ButtonLink](./llms/components/actions/ButtonLink.md)
+- [CopyButton](./llms/components/actions/CopyButton.md)
+- [SelectionAction](./llms/components/actions/SelectionAction.md)
+- [Toggle](./llms/components/actions/Toggle.md)
+- [ToggleGroup](./llms/components/actions/ToggleGroup.md)
+- [Toolbar](./llms/components/actions/Toolbar.md)
+- [ToolbarToggleChip](./llms/components/actions/ToolbarToggleChip.md)
+
+## assistant-ui/elements/agents-tasks
+
+- [AgentCard](./llms/components/assistant-ui/elements/agents-tasks/AgentCard.md)
+- [AgentHandoff](./llms/components/assistant-ui/elements/agents-tasks/AgentHandoff.md)
+- [AgentPlan](./llms/components/assistant-ui/elements/agents-tasks/AgentPlan.md)
+- [AgentStatus](./llms/components/assistant-ui/elements/agents-tasks/AgentStatus.md)
+- [JobProgress](./llms/components/assistant-ui/elements/agents-tasks/JobProgress.md)
+- [RunActivity](./llms/components/assistant-ui/elements/agents-tasks/RunActivity.md)
+- [ScheduleCard](./llms/components/assistant-ui/elements/agents-tasks/ScheduleCard.md)
+- [StoppedRun](./llms/components/assistant-ui/elements/agents-tasks/StoppedRun.md)
+- [SubagentList](./llms/components/assistant-ui/elements/agents-tasks/SubagentList.md)
+- [TaskCard](./llms/components/assistant-ui/elements/agents-tasks/TaskCard.md)
+- [TaskStateIcon](./llms/components/assistant-ui/elements/agents-tasks/TaskStateIcon.md)
+- [TodoList](./llms/components/assistant-ui/elements/agents-tasks/TodoList.md)
+
+## assistant-ui/elements/branding
+
+- [ClaudeLogo](./llms/components/assistant-ui/elements/branding/ClaudeLogo.md)
+- [GeminiLogo](./llms/components/assistant-ui/elements/branding/GeminiLogo.md)
+- [GitHubIcon](./llms/components/assistant-ui/elements/branding/GitHubIcon.md)
+- [OpenAILogo](./llms/components/assistant-ui/elements/branding/OpenAILogo.md)
+
+## assistant-ui/elements/code-diffs
+
+- [CodeDiff](./llms/components/assistant-ui/elements/code-diffs/CodeDiff.md)
+- [CodeRunner](./llms/components/assistant-ui/elements/code-diffs/CodeRunner.md)
+- [DiffViewer](./llms/components/assistant-ui/elements/code-diffs/DiffViewer.md)
+- [DiffViewerContent](./llms/components/assistant-ui/elements/code-diffs/DiffViewerContent.md)
+- [DiffViewerFile](./llms/components/assistant-ui/elements/code-diffs/DiffViewerFile.md)
+- [DiffViewerFileBadge](./llms/components/assistant-ui/elements/code-diffs/DiffViewerFileBadge.md)
+- [DiffViewerFileContent](./llms/components/assistant-ui/elements/code-diffs/DiffViewerFileContent.md)
+- [DiffViewerHeader](./llms/components/assistant-ui/elements/code-diffs/DiffViewerHeader.md)
+- [DiffViewerLine](./llms/components/assistant-ui/elements/code-diffs/DiffViewerLine.md)
+- [DiffViewerSplitLine](./llms/components/assistant-ui/elements/code-diffs/DiffViewerSplitLine.md)
+- [DiffViewerStats](./llms/components/assistant-ui/elements/code-diffs/DiffViewerStats.md)
+- [DiffViewerText](./llms/components/assistant-ui/elements/code-diffs/DiffViewerText.md)
+- [ReviewableDiff](./llms/components/assistant-ui/elements/code-diffs/ReviewableDiff.md)
+- [ShikiHighlighter](./llms/components/assistant-ui/elements/code-diffs/ShikiHighlighter.md)
+- [SyntaxHighlighter](./llms/components/assistant-ui/elements/code-diffs/SyntaxHighlighter.md)
+- [TerminalAnsiFragment](./llms/components/assistant-ui/elements/code-diffs/TerminalAnsiFragment.md)
+- [TerminalBlock](./llms/components/assistant-ui/elements/code-diffs/TerminalBlock.md)
+
+## assistant-ui/elements/composer
+
+- [CommandPalette](./llms/components/assistant-ui/elements/composer/CommandPalette.md)
+- [Composer](./llms/components/assistant-ui/elements/composer/Composer.md)
+- [ComposerActions](./llms/components/assistant-ui/elements/composer/ComposerActions.md)
+- [ComposerAttachButton](./llms/components/assistant-ui/elements/composer/ComposerAttachButton.md)
+- [ComposerAttachmentChip](./llms/components/assistant-ui/elements/composer/ComposerAttachmentChip.md)
+- [ComposerAttachments](./llms/components/assistant-ui/elements/composer/ComposerAttachments.md)
+- [ComposerBar](./llms/components/assistant-ui/elements/composer/ComposerBar.md)
+- [ComposerCommandItem](./llms/components/assistant-ui/elements/composer/ComposerCommandItem.md)
+- [ComposerContext](./llms/components/assistant-ui/elements/composer/ComposerContext.md)
+- [ComposerInput](./llms/components/assistant-ui/elements/composer/ComposerInput.md)
+- [ComposerMenu](./llms/components/assistant-ui/elements/composer/ComposerMenu.md)
+- [ComposerMenuItem](./llms/components/assistant-ui/elements/composer/ComposerMenuItem.md)
+- [ComposerModelItem](./llms/components/assistant-ui/elements/composer/ComposerModelItem.md)
+- [ComposerModelTrigger](./llms/components/assistant-ui/elements/composer/ComposerModelTrigger.md)
+- [ComposerPersonItem](./llms/components/assistant-ui/elements/composer/ComposerPersonItem.md)
+- [ComposerSend](./llms/components/assistant-ui/elements/composer/ComposerSend.md)
+- [ComposerToolbar](./llms/components/assistant-ui/elements/composer/ComposerToolbar.md)
+- [ComposerVoice](./llms/components/assistant-ui/elements/composer/ComposerVoice.md)
+- [ComposerVoiceButton](./llms/components/assistant-ui/elements/composer/ComposerVoiceButton.md)
+- [MobileComposer](./llms/components/assistant-ui/elements/composer/MobileComposer.md)
+- [PromptLibrary](./llms/components/assistant-ui/elements/composer/PromptLibrary.md)
+- [Suggestions](./llms/components/assistant-ui/elements/composer/Suggestions.md)
+
+## assistant-ui/elements/context
+
+- [ContextBreakdown](./llms/components/assistant-ui/elements/context/ContextBreakdown.md)
+- [ContextDisplay](./llms/components/assistant-ui/elements/context/ContextDisplay.md)
+- [ContextDisplayBar](./llms/components/assistant-ui/elements/context/ContextDisplayBar.md)
+- [ContextDisplayContent](./llms/components/assistant-ui/elements/context/ContextDisplayContent.md)
+- [ContextDisplayRing](./llms/components/assistant-ui/elements/context/ContextDisplayRing.md)
+- [ContextDisplayRoot](./llms/components/assistant-ui/elements/context/ContextDisplayRoot.md)
+- [ContextDisplayText](./llms/components/assistant-ui/elements/context/ContextDisplayText.md)
+- [ContextDisplayTrigger](./llms/components/assistant-ui/elements/context/ContextDisplayTrigger.md)
+- [ContextDisplayValue](./llms/components/assistant-ui/elements/context/ContextDisplayValue.md)
+- [MemoryChips](./llms/components/assistant-ui/elements/context/MemoryChips.md)
+
+## assistant-ui/elements/conversations
+
+- [BackgroundInbox](./llms/components/assistant-ui/elements/conversations/BackgroundInbox.md)
+- [CanvasSplit](./llms/components/assistant-ui/elements/conversations/CanvasSplit.md)
+- [ChatPanel](./llms/components/assistant-ui/elements/conversations/ChatPanel.md)
+- [CheckpointHistory](./llms/components/assistant-ui/elements/conversations/CheckpointHistory.md)
+- [ConversationMap](./llms/components/assistant-ui/elements/conversations/ConversationMap.md)
+- [ConversationSearch](./llms/components/assistant-ui/elements/conversations/ConversationSearch.md)
+- [DaySeparator](./llms/components/assistant-ui/elements/conversations/DaySeparator.md)
+- [DraftRestore](./llms/components/assistant-ui/elements/conversations/DraftRestore.md)
+- [EditMessage](./llms/components/assistant-ui/elements/conversations/EditMessage.md)
+- [LauncherBubble](./llms/components/assistant-ui/elements/conversations/LauncherBubble.md)
+- [MessageActions](./llms/components/assistant-ui/elements/conversations/MessageActions.md)
+- [MessageAttachments](./llms/components/assistant-ui/elements/conversations/MessageAttachments.md)
+- [MessageBranches](./llms/components/assistant-ui/elements/conversations/MessageBranches.md)
+- [MessagePair](./llms/components/assistant-ui/elements/conversations/MessagePair.md)
+- [MessageQueue](./llms/components/assistant-ui/elements/conversations/MessageQueue.md)
+- [MessageTiming](./llms/components/assistant-ui/elements/conversations/MessageTiming.md)
+- [QuoteReply](./llms/components/assistant-ui/elements/conversations/QuoteReply.md)
+- [RegenerateMenu](./llms/components/assistant-ui/elements/conversations/RegenerateMenu.md)
+- [ScrollAnchor](./llms/components/assistant-ui/elements/conversations/ScrollAnchor.md)
+- [SharedConversation](./llms/components/assistant-ui/elements/conversations/SharedConversation.md)
+- [ThreadList](./llms/components/assistant-ui/elements/conversations/ThreadList.md)
+- [ThreadSearch](./llms/components/assistant-ui/elements/conversations/ThreadSearch.md)
+
+## assistant-ui/elements/data-visualization
+
+- [ActivityGraph](./llms/components/assistant-ui/elements/data-visualization/ActivityGraph.md)
+- [ArtifactCard](./llms/components/assistant-ui/elements/data-visualization/ArtifactCard.md)
+- [Chart](./llms/components/assistant-ui/elements/data-visualization/Chart.md)
+- [ComparisonCard](./llms/components/assistant-ui/elements/data-visualization/ComparisonCard.md)
+- [CostMeter](./llms/components/assistant-ui/elements/data-visualization/CostMeter.md)
+- [DataTable](./llms/components/assistant-ui/elements/data-visualization/DataTable.md)
+- [Diagram](./llms/components/assistant-ui/elements/data-visualization/Diagram.md)
+- [DotMatrix](./llms/components/assistant-ui/elements/data-visualization/DotMatrix.md)
+- [FlowGraph](./llms/components/assistant-ui/elements/data-visualization/FlowGraph.md)
+- [GenerativeUi](./llms/components/assistant-ui/elements/data-visualization/GenerativeUi.md)
+- [GenerativeUiTheme](./llms/components/assistant-ui/elements/data-visualization/GenerativeUiTheme.md)
+- [GeoMap](./llms/components/assistant-ui/elements/data-visualization/GeoMap.md)
+- [HeatGraph](./llms/components/assistant-ui/elements/data-visualization/HeatGraph.md)
+- [MapAnswer](./llms/components/assistant-ui/elements/data-visualization/MapAnswer.md)
+- [MermaidDiagram](./llms/components/assistant-ui/elements/data-visualization/MermaidDiagram.md)
+- [NumberRoll](./llms/components/assistant-ui/elements/data-visualization/NumberRoll.md)
+- [NumberRollDigit](./llms/components/assistant-ui/elements/data-visualization/NumberRollDigit.md)
+- [NumberRollPart](./llms/components/assistant-ui/elements/data-visualization/NumberRollPart.md)
+- [NumberTicker](./llms/components/assistant-ui/elements/data-visualization/NumberTicker.md)
+- [RecommendationCard](./llms/components/assistant-ui/elements/data-visualization/RecommendationCard.md): RecommendationCard presents one suggestion. Each action renders only when its handler is supplied: `onReject` (`rejectLabel`, default "Not this"), `onAlternatives` (`alternativesLabel`, default "Alternatives"), and `onAccept` (`acceptLabel`, default "Accept"). The `accepted` and `rejected` states replace the actions with `acceptedLabel` or `rejectedLabel` and keep keyboard focus on the card. Omit `confidenceLabel` to hide the confidence indicator; `fullWidth` spans the container.
+- [ScoreBreakdown](./llms/components/assistant-ui/elements/data-visualization/ScoreBreakdown.md)
+- [ShareMeter](./llms/components/assistant-ui/elements/data-visualization/ShareMeter.md)
+- [SpecSheet](./llms/components/assistant-ui/elements/data-visualization/SpecSheet.md)
+- [Timeline](./llms/components/assistant-ui/elements/data-visualization/Timeline.md): Timeline renders events as an ordered list. Each event has an `id`, a `title`, and optional `time`, `detail`, `meta` (such as badges), `actions` (such as a menu button), and `connector`, an annotation for the segment to the next visible event, such as travel time. `when` marks past, now (announced as the current step), or future progress; omit it for neutral entries. `visibleCount` reveals only the leading events and defaults to all of them. `fullWidth` spans the container instead of the compact card width. The time column is omitted when no visible event has a time.
+- [TraceWaterfall](./llms/components/assistant-ui/elements/data-visualization/TraceWaterfall.md)
+
+## assistant-ui/elements/media-voice
+
+- [File](./llms/components/assistant-ui/elements/media-voice/File.md)
+- [FileTree](./llms/components/assistant-ui/elements/media-voice/FileTree.md)
+- [Image](./llms/components/assistant-ui/elements/media-voice/Image.md)
+- [ImageGallery](./llms/components/assistant-ui/elements/media-voice/ImageGallery.md)
+- [ImageGeneration](./llms/components/assistant-ui/elements/media-voice/ImageGeneration.md)
+- [ReadAloud](./llms/components/assistant-ui/elements/media-voice/ReadAloud.md)
+- [SpeakerIdentity](./llms/components/assistant-ui/elements/media-voice/SpeakerIdentity.md)
+- [VideoPlayer](./llms/components/assistant-ui/elements/media-voice/VideoPlayer.md)
+- [VoiceConversation](./llms/components/assistant-ui/elements/media-voice/VoiceConversation.md)
+- [VoiceOrb](./llms/components/assistant-ui/elements/media-voice/VoiceOrb.md)
+
+## assistant-ui/elements/models
+
+- [ModelPicker](./llms/components/assistant-ui/elements/models/ModelPicker.md)
+- [ModelSelector](./llms/components/assistant-ui/elements/models/ModelSelector.md)
+- [ModelSelectorContent](./llms/components/assistant-ui/elements/models/ModelSelectorContent.md)
+- [ModelSelectorEffort](./llms/components/assistant-ui/elements/models/ModelSelectorEffort.md)
+- [ModelSelectorEmpty](./llms/components/assistant-ui/elements/models/ModelSelectorEmpty.md)
+- [ModelSelectorFocusAnchor](./llms/components/assistant-ui/elements/models/ModelSelectorFocusAnchor.md)
+- [ModelSelectorGroup](./llms/components/assistant-ui/elements/models/ModelSelectorGroup.md)
+- [ModelSelectorItem](./llms/components/assistant-ui/elements/models/ModelSelectorItem.md)
+- [ModelSelectorList](./llms/components/assistant-ui/elements/models/ModelSelectorList.md)
+- [ModelSelectorRoot](./llms/components/assistant-ui/elements/models/ModelSelectorRoot.md)
+- [ModelSelectorSearch](./llms/components/assistant-ui/elements/models/ModelSelectorSearch.md)
+- [ModelSelectorSeparator](./llms/components/assistant-ui/elements/models/ModelSelectorSeparator.md)
+- [ModelSelectorTrigger](./llms/components/assistant-ui/elements/models/ModelSelectorTrigger.md)
+- [ModelSelectorValue](./llms/components/assistant-ui/elements/models/ModelSelectorValue.md)
+- [ReasoningEffort](./llms/components/assistant-ui/elements/models/ReasoningEffort.md)
+
+## assistant-ui/elements/reasoning
+
+- [GenerationLoader](./llms/components/assistant-ui/elements/reasoning/GenerationLoader.md)
+- [ReasoningContent](./llms/components/assistant-ui/elements/reasoning/ReasoningContent.md)
+- [ReasoningFade](./llms/components/assistant-ui/elements/reasoning/ReasoningFade.md)
+- [ReasoningPanel](./llms/components/assistant-ui/elements/reasoning/ReasoningPanel.md)
+- [ReasoningRoot](./llms/components/assistant-ui/elements/reasoning/ReasoningRoot.md)
+- [ReasoningText](./llms/components/assistant-ui/elements/reasoning/ReasoningText.md)
+- [ReasoningTrigger](./llms/components/assistant-ui/elements/reasoning/ReasoningTrigger.md)
+- [ThinkingIndicator](./llms/components/assistant-ui/elements/reasoning/ThinkingIndicator.md)
+- [TypingIndicator](./llms/components/assistant-ui/elements/reasoning/TypingIndicator.md)
+
+## assistant-ui/elements/sources-research
+
+- [Citation](./llms/components/assistant-ui/elements/sources-research/Citation.md)
+- [ConfidenceMarker](./llms/components/assistant-ui/elements/sources-research/ConfidenceMarker.md)
+- [DocumentReference](./llms/components/assistant-ui/elements/sources-research/DocumentReference.md)
+- [InlineCitation](./llms/components/assistant-ui/elements/sources-research/InlineCitation.md)
+- [LinkPreview](./llms/components/assistant-ui/elements/sources-research/LinkPreview.md)
+- [ResearchReport](./llms/components/assistant-ui/elements/sources-research/ResearchReport.md)
+- [RetrievalChunks](./llms/components/assistant-ui/elements/sources-research/RetrievalChunks.md)
+- [SourceGlyph](./llms/components/assistant-ui/elements/sources-research/SourceGlyph.md)
+- [Sources](./llms/components/assistant-ui/elements/sources-research/Sources.md)
+- [WebPreview](./llms/components/assistant-ui/elements/sources-research/WebPreview.md)
+- [WebSearch](./llms/components/assistant-ui/elements/sources-research/WebSearch.md)
+
+## assistant-ui/elements/states-settings
+
+- [ConnectionState](./llms/components/assistant-ui/elements/states-settings/ConnectionState.md)
+- [ElicitationForm](./llms/components/assistant-ui/elements/states-settings/ElicitationForm.md)
+- [EmptyState](./llms/components/assistant-ui/elements/states-settings/EmptyState.md)
+- [EmptyStateComposer](./llms/components/assistant-ui/elements/states-settings/EmptyStateComposer.md)
+- [EmptyStateGreeting](./llms/components/assistant-ui/elements/states-settings/EmptyStateGreeting.md)
+- [EmptyStateSuggestion](./llms/components/assistant-ui/elements/states-settings/EmptyStateSuggestion.md)
+- [EmptyStateSuggestions](./llms/components/assistant-ui/elements/states-settings/EmptyStateSuggestions.md)
+- [ErrorState](./llms/components/assistant-ui/elements/states-settings/ErrorState.md)
+- [EveAskQuestion](./llms/components/assistant-ui/elements/states-settings/EveAskQuestion.md)
+- [FeedbackDialog](./llms/components/assistant-ui/elements/states-settings/FeedbackDialog.md)
+- [Onboarding](./llms/components/assistant-ui/elements/states-settings/Onboarding.md)
+- [OptionList](./llms/components/assistant-ui/elements/states-settings/OptionList.md)
+- [OptionText](./llms/components/assistant-ui/elements/states-settings/OptionText.md)
+- [QuestionFlow](./llms/components/assistant-ui/elements/states-settings/QuestionFlow.md)
+- [QuotaBanner](./llms/components/assistant-ui/elements/states-settings/QuotaBanner.md)
+- [SettingsPanel](./llms/components/assistant-ui/elements/states-settings/SettingsPanel.md)
+
+## assistant-ui/elements/text-formatting
+
+- [DirectiveText](./llms/components/assistant-ui/elements/text-formatting/DirectiveText.md)
+- [Frac](./llms/components/assistant-ui/elements/text-formatting/Frac.md)
+- [MarkdownText](./llms/components/assistant-ui/elements/text-formatting/MarkdownText.md)
+- [MathBlock](./llms/components/assistant-ui/elements/text-formatting/MathBlock.md)
+- [StreamingText](./llms/components/assistant-ui/elements/text-formatting/StreamingText.md)
+- [Sub](./llms/components/assistant-ui/elements/text-formatting/Sub.md)
+- [Sup](./llms/components/assistant-ui/elements/text-formatting/Sup.md)
+
+## assistant-ui/elements/tools-approvals
+
+- [ApprovalCard](./llms/components/assistant-ui/elements/tools-approvals/ApprovalCard.md)
+- [ComputerUse](./llms/components/assistant-ui/elements/tools-approvals/ComputerUse.md)
+- [GuardrailNotice](./llms/components/assistant-ui/elements/tools-approvals/GuardrailNotice.md)
+- [McpServerPanel](./llms/components/assistant-ui/elements/tools-approvals/McpServerPanel.md)
+- [PermissionGrant](./llms/components/assistant-ui/elements/tools-approvals/PermissionGrant.md)
+- [ToolCall](./llms/components/assistant-ui/elements/tools-approvals/ToolCall.md)
+- [ToolError](./llms/components/assistant-ui/elements/tools-approvals/ToolError.md)
+- [ToolGroup](./llms/components/assistant-ui/elements/tools-approvals/ToolGroup.md)
+- [ToolTimeline](./llms/components/assistant-ui/elements/tools-approvals/ToolTimeline.md)
+
+## assistant-ui/native/agents-tasks
+
+- [AgentStatus](./llms/components/assistant-ui/native/agents-tasks/AgentStatus.md)
+- [TaskCard](./llms/components/assistant-ui/native/agents-tasks/TaskCard.md)
+- [TaskGroup](./llms/components/assistant-ui/native/agents-tasks/TaskGroup.md)
+- [TaskTray](./llms/components/assistant-ui/native/agents-tasks/TaskTray.md)
+
+## assistant-ui/native/code-diffs
+
+- [SyntaxHighlighter](./llms/components/assistant-ui/native/code-diffs/SyntaxHighlighter.md)
+
+## assistant-ui/native/composer
+
+- [AttachmentPreview](./llms/components/assistant-ui/native/composer/AttachmentPreview.md)
+- [ComposerTriggerPopover](./llms/components/assistant-ui/native/composer/ComposerTriggerPopover.md)
+- [FollowupSuggestionsRow](./llms/components/assistant-ui/native/composer/FollowupSuggestionsRow.md)
+
+## assistant-ui/native/context
+
+- [ContextDisplay](./llms/components/assistant-ui/native/context/ContextDisplay.md)
+- [ContextDisplayBar](./llms/components/assistant-ui/native/context/ContextDisplayBar.md)
+- [ContextDisplayRing](./llms/components/assistant-ui/native/context/ContextDisplayRing.md)
+- [ContextDisplayRoot](./llms/components/assistant-ui/native/context/ContextDisplayRoot.md)
+- [ContextDisplayRuntimeRoot](./llms/components/assistant-ui/native/context/ContextDisplayRuntimeRoot.md)
+- [ContextDisplayText](./llms/components/assistant-ui/native/context/ContextDisplayText.md)
+
+## assistant-ui/native/conversations
+
+- [AssistantModal](./llms/components/assistant-ui/native/conversations/AssistantModal.md)
+- [AssistantSidebar](./llms/components/assistant-ui/native/conversations/AssistantSidebar.md)
+- [ConversationMapAui](./llms/components/assistant-ui/native/conversations/ConversationMapAui.md)
+- [MessageTiming](./llms/components/assistant-ui/native/conversations/MessageTiming.md)
+- [QuoteBlock](./llms/components/assistant-ui/native/conversations/QuoteBlock.md)
+- [SelectionToolbar](./llms/components/assistant-ui/native/conversations/SelectionToolbar.md)
+- [Thread](./llms/components/assistant-ui/native/conversations/Thread.md)
+- [ThreadList](./llms/components/assistant-ui/native/conversations/ThreadList.md)
+- [ThreadListSidebar](./llms/components/assistant-ui/native/conversations/ThreadListSidebar.md)
+
+## assistant-ui/native/data-visualization
+
+- [MermaidDiagram](./llms/components/assistant-ui/native/data-visualization/MermaidDiagram.md)
+
+## assistant-ui/native/media-voice
+
+- [VoiceConnectButton](./llms/components/assistant-ui/native/media-voice/VoiceConnectButton.md)
+- [VoiceControl](./llms/components/assistant-ui/native/media-voice/VoiceControl.md)
+- [VoiceConversation](./llms/components/assistant-ui/native/media-voice/VoiceConversation.md)
+- [VoiceDisconnectButton](./llms/components/assistant-ui/native/media-voice/VoiceDisconnectButton.md)
+- [VoiceMuteButton](./llms/components/assistant-ui/native/media-voice/VoiceMuteButton.md)
+- [VoiceOrb](./llms/components/assistant-ui/native/media-voice/VoiceOrb.md)
+- [VoiceStatusDot](./llms/components/assistant-ui/native/media-voice/VoiceStatusDot.md)
+
+## assistant-ui/native/models
+
+- [ModelSelector](./llms/components/assistant-ui/native/models/ModelSelector.md)
+
+## assistant-ui/native/reasoning
+
+- [Reasoning](./llms/components/assistant-ui/native/reasoning/Reasoning.md)
+
+## assistant-ui/native/sources-research
+
+- [Sources](./llms/components/assistant-ui/native/sources-research/Sources.md)
+
+## assistant-ui/native/text-formatting
+
+- [DirectiveText](./llms/components/assistant-ui/native/text-formatting/DirectiveText.md)
+
+## assistant-ui/native/tools-approvals
+
+- [McpConfigDialog](./llms/components/assistant-ui/native/tools-approvals/McpConfigDialog.md)
+- [ToolFallbackApproval](./llms/components/assistant-ui/native/tools-approvals/ToolFallbackApproval.md)
+- [ToolFallbackRoot](./llms/components/assistant-ui/native/tools-approvals/ToolFallbackRoot.md)
+- [ToolGroup](./llms/components/assistant-ui/native/tools-approvals/ToolGroup.md)
+
+## data-display
+
+- [AnalyticsChart](./llms/components/data-display/AnalyticsChart.md)
+- [Avatar](./llms/components/data-display/Avatar.md)
+- [Badge](./llms/components/data-display/Badge.md)
+- [BarList](./llms/components/data-display/BarList.md)
+- [Carousel](./llms/components/data-display/Carousel.md)
+- [Chart](./llms/components/data-display/Chart.md)
+- [ChoiceTable](./llms/components/data-display/ChoiceTable.md)
+- [DataGrid](./llms/components/data-display/DataGrid.md)
+- [DataGridColumnOptions](./llms/components/data-display/DataGridColumnOptions.md)
+- [DataGridFilterSummary](./llms/components/data-display/DataGridFilterSummary.md)
+- [DataGridFilters](./llms/components/data-display/DataGridFilters.md)
+- [DataGridSelectCell](./llms/components/data-display/DataGridSelectCell.md)
+- [DataGridSelectHeader](./llms/components/data-display/DataGridSelectHeader.md)
+- [DataViewer](./llms/components/data-display/DataViewer.md)
+- [DescriptionList](./llms/components/data-display/DescriptionList.md)
+- [DiagramViewer](./llms/components/data-display/DiagramViewer.md): Import from `@alexgorbatchev/shadcn/image-viewer`. `DiagramViewer` renders a live vector `<svg>` diagram inside the shared pan-and-zoom `ImageViewport` with `ImageZoomControl` (Fit, Fit width, zoom out/in up to 400%, keyboard shortcuts, drag/pinch/Mod+wheel, and `openingWidth` floor). Pair with `DiagramSurface` for inline rendering and `getMermaidThemeConfig` / `useMermaidTheme` to map active theme tokens onto Mermaid diagrams.
+- [FramedImage](./llms/components/data-display/FramedImage.md): Import from `@alexgorbatchev/shadcn/image-viewer`. FramedImage shows a screenshot or other supplied image as evidence: a 1px edge in the `media-edge` token, which keeps at least 3:1 against the page in both themes, so a white image in the light theme and a black one in the dark theme still show where they end. `size="intrinsic"` (the default) keeps the image's own size within its column and at most 70% of the viewport height, scaled and never cropped; `size="fill"` fills its container's width, as in a row of thumbnails. It takes every `<img>` attribute.
+- [Heading](./llms/components/data-display/Heading.md): Heading renders `h1`–`h6` from the required `level` so the document outline stays correct, while `size` (sm, base, lg, xl, and the display sizes 2xl and 3xl for a page's own title) sets the visual size independently. Sizes default by level: 1 xl, 2 lg, 3 base, 4–6 sm. `truncate` keeps one line. `tone="destructive"` colours a heading whose section needs attention, such as an unanswered required question after a failed submit; give it an accessible description too, because colour alone carries no meaning.
+- [HighlightedText](./llms/components/data-display/HighlightedText.md): HighlightedText shows `text` with every match of `terms` marked, such as the words a search found in a result's passage. Terms match regardless of case at word boundaries; a string term matches whole words and `{ text, prefix: true }` also matches words that start with it. Each match is a native `<mark>`, which forced colours draw as highlighted text. Place it inside `Text` or an item title to take their size and tone.
+- [IconText](./llms/components/data-display/IconText.md): IconText optically aligns leading (`startEnhancer`) and trailing (`endEnhancer`) icons against the text's cap-to-alphabetic ink box. In the default `first-line` alignment, icons stay centered on line 1's exact cap-height whether the text is a single line or wraps onto multiple lines. Use `align="center"` to center icons against a single-line count/label or a multi-line block.
+- [ImageComparison](./llms/components/data-display/ImageComparison.md): Import from `@alexgorbatchev/shadcn/image-viewer`. ImageComparison fills its container and compares `before` and `after` images (`{ src, alt, crossOrigin? }`) labelled by `beforeLabel` and `afterLabel` (default "Before" and "After"). `toggle` (the default) shows one image, chosen by the "Shown image" control or B and A on the focused stage (`side`, default `after`), and the "Hold to show before" (or "after") button shows the other image while a pointer, Space, or Enter is held; the header announces the shown image. `swipe` stacks both images; the divider is a slider (0–100, arrows ±1, Page Up/Page Down ±10, Home/End) whose handle drags with pointer capture. `side-by-side` shows labelled panes left and right (`horizontal`) or top and bottom (`vertical`, chosen automatically when the stage is taller than wide unless controlled) that scroll in sync when zoomed. Every mode starts fitted and offers original size (zoom `1`) with edge-fade scroll hints when content extends out of view; the focused stage also takes the ImageViewer stage keys, Mod+wheel and pinch, and its name ends with the zoom percent. A differently sized before image is drawn inside the after image box, and the toolbar reports the mismatch. "Highlight differences" compares pixels on first use, caches the result per image pair, outlines changed regions, and offers a "Change n of m" stepper (`N` / `Shift+N` on the stage, centering each change in every shown pane, and jumping to the first change at original size); it is disabled with a reason when pixels cannot be read. `toolbar`, `beforeOverlay`, `afterOverlay`, `stageOverlay`, and `onCommentDifference` let consumers host region comments in every mode. Controls sit in a single horizontal wrapping row above the stage so images use the full width.
+- [ImageGallery](./llms/components/data-display/ImageGallery.md): Import `ImageGallery` and `MediaShell` from `@alexgorbatchev/shadcn/image-viewer`. `MediaShell` is the full-screen shell every image, comparison, gallery and diagram opens in: `title` (one line, truncated) and an optional `description` in the header, an always visible Close, and `children` filling the stage; `onOpenChange` receives Base UI's change details, so Escape can close an inner layer first with `details.cancel()`. `ImageGallery` steps through `items` (`{ key, src, alt, label }`) in one `ImageViewer` at the controlled `index`, keeping the zoom and viewed position between items so the same area of each can be compared. Its toolbar holds the zoom bar, Previous, "n of m" and Next (named by `previousLabel` and `nextLabel`, disabled with a reason at either end), an optional "Compare all" toggle (enabled by `allowCompareAll` or `renderItemFooter`) that shows every item side by side with synchronized scrolling and per-item footers, and then `toolbar`, such as a Choose action; Left and Right step on the focused stage only at Fit, where arrows do not pan, and each step is announced politely as "<label> · n of m". `overlay`, `imageRef`, `stageRef`, `onStageKeyDown` and `stageKeyShortcuts` pass to the viewer. Name the shell after the shown item.
+- [ImageRegionMarker](./llms/components/data-display/ImageRegionMarker.md): Import from `@alexgorbatchev/shadcn/image-viewer`. Outlines a region over an image: a 2px outline 1px outside the region over a 4px halo in the page background, so the outline keeps 3:1 against any screenshot in both themes; forced colours draw it in Highlight. Variants: `comment` (a saved comment's region), `draft` (dashed, a region being drawn) and `difference` (changed pixels, used by ImageComparison's Highlight differences). Position it with `region` (left, top, width, height in pixels or any CSS length) over a positioned image box. `ImageRegionMarkerBadge` pins an interactive control, such as a comment count, beside the marker with the same outline and halo; place it with `position`, and pass `interactive={false}` while another gesture owns the pointer. The theme's `target-emphasis` utility is the matching two-tone mark for a jump target on the page.
+- [ImageViewer](./llms/components/data-display/ImageViewer.md): Import from `@alexgorbatchev/shadcn/image-viewer`. ImageViewer fills the container it is given, such as a `DialogContent size="fullscreen"` body, and shows one framed image in a native scroll viewport. `fit` scales the image down proportionally to fit both dimensions, centered and without scrollbars, and never upscales it; `fit-width` fills the width and scrolls vertically; a number is a scale from the fitted one up to 4 (400%), so `1` shows natural size. Without `zoom` or `defaultZoom` it opens at `fit`, or at `fit-width` for an image much taller than the stage, and never narrower than `openingWidth`. Zooming keeps the viewed center. The stage, named "<alt>, <percent>", owns its gestures: a drag pans, two fingers pinch-zoom and Mod+wheel zooms around the pointer, so a touch never reaches overlay content unless it handles the pointer itself, such as `ImageRegionSelect`; while focused it takes + or = (zoom in), − (zoom out), 0 (fit), 1 (100%) and arrows (pan while larger than the stage), and `onStageKeyDown` runs first to add or replace keys. `showZoomControl` shows the zoom bar (Fit, Fit width, −, percent, +) in a toolbar row, and `toolbar` adds further controls to that row, which wraps onto further rows when its controls do not fit. `overlay` renders content sized and positioned exactly over the rendered image at every zoom, `imageRef` and `overlayRef` expose the rendered image box, and `getNormalizedImagePoint(event, box)` maps pointer coordinates to 0–1 image coordinates. `ImageRegionSelect` is a region tool for the overlay: a drag draws a region, a click places a half-size region centred on it and a second click makes the two clicks opposite corners; it reports each region through `onRegionChange` and draws the placed `region` with its text form (`formatImageRegion`, "Region 60% × 50% at 25%, 25%") as its accessible name. For keyboard placement, `placeImageRegion()` gives the half-size region in the middle and `applyImageRegionKey(region, key, shiftKey)` moves it by 5% with arrows or resizes it with Shift+arrows from `onStageKeyDown`; `ImageRegionFields` shows Left, Top, Width and Height as percent fields that take typed values.
+- [ImageZoomToggle](./llms/components/data-display/ImageZoomToggle.md): Import from `@alexgorbatchev/shadcn/image-viewer`. A two-option toggle for ImageViewer and ImageComparison zoom that consumers place in a header or toolbar. "Fit to screen" and "Original size" are pressed-state toggles with constant names, so assistive technology announces the active zoom through `aria-pressed`. Original size sets zoom `1`; other numeric zooms, such as 150% from the ImageViewer zoom bar, press neither option. `label` names the group (default "Zoom"); `size`, `orientation`, `layout`, `disabled`, and `density` follow ToggleGroup.
+- [Item](./llms/components/data-display/Item.md)
+- [JsonRender](./llms/components/data-display/JsonRender.md)
+- [JsonRenderForm](./llms/components/data-display/JsonRenderForm.md)
+- [JsonViewer](./llms/components/data-display/JsonViewer.md)
+- [Kbd](./llms/components/data-display/Kbd.md)
+- [Meter](./llms/components/data-display/Meter.md)
+- [Quote](./llms/components/data-display/Quote.md): Quote marks text quoted from elsewhere, such as the passage a comment targets or the message a reply answers, with a start rule that follows the reading direction. `size` is `default` for panels and composers and `compact` for message footers, bubbles and rows; `clamp` stops a long quote after two lines.
+- [RelativeTime](./llms/components/data-display/RelativeTime.md)
+- [ReviewList](./llms/components/data-display/ReviewList.md)
+- [Sparkline](./llms/components/data-display/Sparkline.md)
+- [StatCard](./llms/components/data-display/StatCard.md)
+- [StatusDot](./llms/components/data-display/StatusDot.md): StatusDot marks something new or waiting with a small SVG dot in `currentColor`, so forced colors keep it. `tone` is `primary` for new or waiting and `muted` for quieter states; `count` adds a number; `placement="corner"` pins it to the top end corner of a positioned parent such as an icon button. It is hidden from assistive technology, so say what it means in nearby text or the control's name.
+- [StatusTracker](./llms/components/data-display/StatusTracker.md)
+- [Table](./llms/components/data-display/Table.md)
+- [TableResponsive](./llms/components/data-display/TableResponsive.md)
+- [Text](./llms/components/data-display/Text.md): Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg), `tone` (default, muted, faint, primary, success, warning, destructive), `weight`, and `align`. `truncate` keeps one line with an ellipsis, and `lines` (2 to 6) keeps at most that many lines with one; otherwise long words wrap. Either marks the text with `data-clamp`, which a Kanban card checks before offering its whole text in a tooltip. `tabular` aligns digits. Use `render={<span />}` for inline text, or another element such as `<li />` or `<time />`.
+- [TextDiff](./llms/components/data-display/TextDiff.md)
+- [VirtualDataGrid](./llms/components/data-display/VirtualDataGrid.md)
+- [VirtualTable](./llms/components/data-display/VirtualTable.md)
+- [WeatherForecast](./llms/components/data-display/WeatherForecast.md): WeatherForecast renders several WeatherSummary days as a list named by `label`. Each day takes an `id` plus the WeatherSummary day fields; `unit` and `locale` apply to every day. `variant="strip"` (default) shows compact days side by side and wraps them to the available width; `variant="list"` shows one detailed day per row.
+- [WeatherSummary](./llms/components/data-display/WeatherSummary.md): WeatherSummary shows one day's forecast: a `label` such as a date, a `condition` from the closed set clear, partly-cloudy, cloudy, fog, drizzle, rain, snow, and thunderstorm with its icon, `high` and `low` temperatures in `unit` (celsius by default), and an optional `precipitationProbability` from 0 to 100. Numbers are rounded and formatted with Intl for `locale`. `conditionLabel` localizes the condition name. The icon is decorative; screen readers hear the condition, high, low, and precipitation chance. `variant="compact"` hides the condition name visually. Use `render` to choose the element, such as `<li />`.
+
+## dates
+
+- [Calendar](./llms/components/dates/Calendar.md)
+- [DatePicker](./llms/components/dates/DatePicker.md)
+- [PersianCalendar](./llms/components/dates/PersianCalendar.md)
+
+## drag-drop
+
+- [DragDropPreview](./llms/components/drag-drop/DragDropPreview.md)
+- [DragDropProvider](./llms/components/drag-drop/DragDropProvider.md)
+
+## feedback
+
+- [Alert](./llms/components/feedback/Alert.md)
+- [ConnectionStatus](./llms/components/feedback/ConnectionStatus.md): ConnectionStatus says whether live updates are arriving. Pass the `state` that `useReconnectingStream` from `@alexgorbatchev/shadcn/reconnecting-stream` returns, and its `retry` as `onRetry` to offer an immediate attempt while the connection is down. `labels` replaces the wording of any state. Changes are announced politely.
+- [Empty](./llms/components/feedback/Empty.md)
+- [EmptyState](./llms/components/feedback/EmptyState.md)
+- [ErrorAlert](./llms/components/feedback/ErrorAlert.md)
+- [ErrorSummary](./llms/components/feedback/ErrorSummary.md)
+- [LoadState](./llms/components/feedback/LoadState.md)
+- [PageMessage](./llms/components/feedback/PageMessage.md)
+- [Progress](./llms/components/feedback/Progress.md)
+- [Skeleton](./llms/components/feedback/Skeleton.md)
+- [Sonner](./llms/components/feedback/Sonner.md)
+- [Spinner](./llms/components/feedback/Spinner.md)
+- [Toast](./llms/components/feedback/Toast.md)
+
+## forms
+
+- [AuthForm](./llms/components/forms/AuthForm.md): AuthForm is a carded sign-in, sign-up, or reset-password form that calls `onSubmit({ email, password, name })` and shows a rejected promise's message. Its markup follows password manager guidance: a `method="post"` form, `autocomplete="username"` on the email, `current-password` on sign-in and `new-password` on sign-up, and ids and names that stay stable across loads, built from `idPrefix` (default `auth-form`) and the mode, such as `auth-form-sign-up-email`. Give each AuthForm on a page its own `idPrefix`. On sign-up, `passwordMinLength` (default 8) and `passwordMaxLength` set `minlength`, `maxlength`, and `passwordrules` so generated passwords pass; use the limits your server enforces. To set a password for a known account, use NewPasswordForm.
+- [Checkbox](./llms/components/forms/Checkbox.md)
+- [ColorPicker](./llms/components/forms/ColorPicker.md)
+- [Combobox](./llms/components/forms/Combobox.md)
+- [ControlBoundaries](./llms/components/forms/ControlBoundaries.md): Every interactive control's resting boundary, and every pressed toggle's state, measures at least 3:1 against its surface in the current theme. The contrast suite runs it in light and dark.
+- [EmailCodeAuthForm](./llms/components/forms/EmailCodeAuthForm.md): EmailCodeAuthForm is passwordless sign-in in two steps. Import it from `@alexgorbatchev/shadcn/input-otp`. The email step calls `onRequestCode(email)`; when it resolves, the code step shows an InputOTP for a numeric code of `codeLength` digits (default 6) with one-time-code autofill. Completing the code or pressing Verify calls `onVerifyCode(email, code)` once. Resend code calls `onRequestCode` again and announces the new code; Use a different email returns to the first step. Rejected promises show their message and keep the current step; buttons show pending state while a handler runs. Both steps are `method="post"` forms whose ids and names stay stable across loads, built from `idPrefix` (default `email-code-auth-form`), and the email field uses `autocomplete="username"`. The consumer owns sending, verifying, rate limits, and navigation after success.
+- [EventForm](./llms/components/forms/EventForm.md)
+- [Field](./llms/components/forms/Field.md)
+- [FileUpload](./llms/components/forms/FileUpload.md)
+- [FilterBar](./llms/components/forms/FilterBar.md)
+- [FilterChip](./llms/components/forms/FilterChip.md)
+- [ImageCrop](./llms/components/forms/ImageCrop.md)
+- [ImagePicker](./llms/components/forms/ImagePicker.md)
+- [InlineEdit](./llms/components/forms/InlineEdit.md)
+- [Input](./llms/components/forms/Input.md)
+- [InputGroup](./llms/components/forms/InputGroup.md)
+- [InputOTP](./llms/components/forms/InputOTP.md)
+- [Label](./llms/components/forms/Label.md)
+- [NewPasswordForm](./llms/components/forms/NewPasswordForm.md): NewPasswordForm sets or changes the password of an account the app already knows: an invite or set-password link, a reset link, or a profile change-password section. It renders a bare `<form method="post">` for your own layout, such as a Card. The account's `username` shows as a visible read-only Email field with `autocomplete="username"`, so password managers save the new password under the right login. `requireCurrentPassword` adds a Current password field (`current-password`) first. New password and Repeat the password both use `autocomplete="new-password"`, and `minLength` (default 8) and `maxLength` set their `minlength`, `maxlength`, and `passwordrules`, so generated passwords pass; use the limits your server enforces. Ids and names stay stable across loads, built from `idPrefix` (default `new-password-form`); give each form on a page its own prefix. Differing passwords show The passwords do not match without calling `onSubmit({ currentPassword, password })`. While it runs the fields are disabled and the button shows a spinner; a rejected promise shows its message and re-enables the form. After success the form stays as it is: navigate away to finish.
+- [NumberField](./llms/components/forms/NumberField.md)
+- [OptionCardGroup](./llms/components/forms/OptionCardGroup.md)
+- [OptionSelect](./llms/components/forms/OptionSelect.md)
+- [Questionnaire](./llms/components/forms/Questionnaire.md)
+- [RadioGroup](./llms/components/forms/RadioGroup.md)
+- [RichTextEditor](./llms/components/forms/RichTextEditor.md)
+- [Select](./llms/components/forms/Select.md)
+- [SettingsSection](./llms/components/forms/SettingsSection.md)
+- [Slider](./llms/components/forms/Slider.md)
+- [StarRating](./llms/components/forms/StarRating.md)
+- [Stepper](./llms/components/forms/Stepper.md)
+- [Switch](./llms/components/forms/Switch.md)
+- [TagInput](./llms/components/forms/TagInput.md)
+- [Textarea](./llms/components/forms/Textarea.md)
+
+## layout
+
+- [Accordion](./llms/components/layout/Accordion.md)
+- [ActionBar](./llms/components/layout/ActionBar.md)
+- [AppShell](./llms/components/layout/AppShell.md)
+- [AspectRatio](./llms/components/layout/AspectRatio.md)
+- [BillingUsage](./llms/components/layout/BillingUsage.md)
+- [Card](./llms/components/layout/Card.md)
+- [Collapsible](./llms/components/layout/Collapsible.md)
+- [Container](./llms/components/layout/Container.md): Container centers a column with a maximum width: xs 20rem, sm 24rem, md 42rem, lg 64rem (default), xl 80rem, or full. `padding` uses the density-aware spacing tokens. For a centered single-column page such as sign-in, wrap it in a `Stack` with `height="min-viewport"`, `align="center"`, and `justify="center"`, and render the page landmark with `render={<main />}`.
+- [DashboardLayout](./llms/components/layout/DashboardLayout.md)
+- [Grid](./llms/components/layout/Grid.md): Grid lays out equal columns without consumer classes. `columns` is 1–6 or 12, or a viewport breakpoint map such as `{ base: 1, md: 2, xl: 4 }`. `minColumnWidth` (xs 8rem, sm 12rem, md 16rem, lg 22rem) instead fits as many columns as the grid's own width allows, which suits card grids inside panes of any size. `gap` defaults to the density-aware `panel` token. GridItem `span` (1–6 or `full`, optionally per breakpoint) widens a cell; `full` always spans every column. Both accept `render` for semantic elements such as `<ul />` and `<li />`.
+- [PageHeader](./llms/components/layout/PageHeader.md)
+- [PageIntro](./llms/components/layout/PageIntro.md)
+- [PanelHeader](./llms/components/layout/PanelHeader.md)
+- [ReadMore](./llms/components/layout/ReadMore.md): ReadMore folds long content to `maxHeight` with a More button that unfolds it for good: no Less button follows. Content that fits shows in full without a button.
+- [Resizable](./llms/components/layout/Resizable.md)
+- [ScrollArea](./llms/components/layout/ScrollArea.md)
+- [Separator](./llms/components/layout/Separator.md)
+- [SplitView](./llms/components/layout/SplitView.md)
+- [Stack](./llms/components/layout/Stack.md): Stack arranges children along one axis without consumer classes. `gap` and `padding` accept the density-aware tokens none, control, panel-sm, panel, field, and section. `direction` is vertical or horizontal, or a breakpoint map such as `{ base: "vertical", md: "horizontal" }`. `align` and `justify` position children; `wrap` lets a row wrap. `grow` takes the remaining space of a parent Stack and lets content shrink, and `height` is auto, full (the parent's height), viewport, or min-viewport. Pass `render={<section />}`, `<ul />`, `<li />`, `<form />`, or `<main />` for semantic elements; props, handlers, and refs merge.
+
+## media
+
+- [AudioClipButton](./llms/components/media/AudioClipButton.md): AudioClipButton plays a short clip and stops it again, for rows and lists. Nothing is requested before the first press. `src` is a URL, or a function that returns a URL or a `Blob` for audio behind an authenticated API; what it returns is kept, and a failure is retried by pressing again. Starting a clip stops any other AudioClipButton or AudioPlayer on the page. An audio element of your own joins in by calling `claimAudioPlayback(event.currentTarget)` from its `onPlay`. `label` completes the accessible name ("Play clip of Voice 2"); `text` shows a label beside the icon. `startMs` with `durationMs` plays a stretch of a longer file. When audio can no longer be had at all, render text in place of the button.
+- [AudioPlayer](./llms/components/media/AudioPlayer.md): AudioPlayer plays an audio file with a seek bar and its position. Import it from the package root; `@alexgorbatchev/shadcn/assistant-ui/audio-player` exports the same component. Starting one pauses any other AudioPlayer or AudioClipButton on the page. A file that fails to load and playback the browser blocked each say so, and pressing play tries again. Pass `captions`, a WebVTT URL, when there is a transcript. For a short clip in a row or a list, use AudioClipButton.
+
+## messaging
+
+- [Attachment](./llms/components/messaging/Attachment.md)
+- [Bubble](./llms/components/messaging/Bubble.md)
+- [Marker](./llms/components/messaging/Marker.md)
+- [Message](./llms/components/messaging/Message.md)
+- [MessageScroller](./llms/components/messaging/MessageScroller.md)
+
+## navigation
+
+- [AccountMenu](./llms/components/navigation/AccountMenu.md)
+- [ActionsMenu](./llms/components/navigation/ActionsMenu.md)
+- [Breadcrumb](./llms/components/navigation/Breadcrumb.md)
+- [Command](./llms/components/navigation/Command.md)
+- [ContextMenu](./llms/components/navigation/ContextMenu.md)
+- [DropdownMenu](./llms/components/navigation/DropdownMenu.md)
+- [Menubar](./llms/components/navigation/Menubar.md)
+- [NavigationMenu](./llms/components/navigation/NavigationMenu.md)
+- [Outline](./llms/components/navigation/Outline.md)
+- [Pagination](./llms/components/navigation/Pagination.md)
+- [Sidebar](./llms/components/navigation/Sidebar.md)
+- [SkipLink](./llms/components/navigation/SkipLink.md): SkipLink is the first Tab stop: a link to the main content that stays hidden until it has keyboard focus, then shows as an outline button pinned to the top start corner. It jumps to `targetId`; an `onClick` that calls `preventDefault` lets the app move focus itself.
+- [Tabs](./llms/components/navigation/Tabs.md)
+- [Tree](./llms/components/navigation/Tree.md)
+- [TreeSelect](./llms/components/navigation/TreeSelect.md)
+- [WorkspaceSwitcher](./llms/components/navigation/WorkspaceSwitcher.md)
+
+## overlays
+
+- [AlertDialog](./llms/components/overlays/AlertDialog.md)
+- [ConfirmationDialog](./llms/components/overlays/ConfirmationDialog.md)
+- [Dialog](./llms/components/overlays/Dialog.md)
+- [Drawer](./llms/components/overlays/Drawer.md)
+- [FormDialog](./llms/components/overlays/FormDialog.md)
+- [HoverCard](./llms/components/overlays/HoverCard.md)
+- [LinkDialog](./llms/components/overlays/LinkDialog.md)
+- [Popover](./llms/components/overlays/Popover.md)
+- [Sheet](./llms/components/overlays/Sheet.md)
+- [Tooltip](./llms/components/overlays/Tooltip.md)
+
+## planning
+
+- [EventCalendar](./llms/components/planning/EventCalendar.md)
+- [Gantt](./llms/components/planning/Gantt.md)
+- [Kanban](./llms/components/planning/Kanban.md)
+- [Roadmap](./llms/components/planning/Roadmap.md)
+
+## providers
+
+- [AnalyticsProvider](./llms/components/providers/AnalyticsProvider.md)
+- [DensityProvider](./llms/components/providers/DensityProvider.md)
+- [DirectionProvider](./llms/components/providers/DirectionProvider.md)
+- [LayoutGuard](./llms/components/providers/LayoutGuard.md): ThemeProvider installs LayoutGuard in development. Mark a surface with data-layout-boundary="" to check both axes, or "x" / "y" for one axis. collectLayoutViolations(root, tolerance = 1) returns elements, edges, pixel overflow, and diagnostic messages for browser assertions. Checks include text ranges and clipped controls. Native scroll viewports permit displacement on their scrolling axes. Hidden/inert content and screen-reader labels are excluded; ellipsis text is allowed. Use data-layout-exclude="reason" only for intentional escape such as an edge-mounted resize rail. Portals are independent: mark their own surfaces. Finite layout animations settle before development errors; production installs no observer. Check every meaningful interaction state in tests. Axis-aligned DOM geometry does not measure shadows, pseudo-elements, or painted SVG paths.
+- [PortalProvider](./llms/components/providers/PortalProvider.md)
+- [ScrollGuard](./llms/components/providers/ScrollGuard.md): ThemeProvider mounts ScrollGuard automatically in development. Mark any HTML element with data-scroll="none" to reject accidental scrolling on that element. Place intentional scrolling in a nested ScrollArea or native scroll viewport. Errors identify the offending element and axis. Production builds install no observers.
+- [ThemeProvider](./llms/components/providers/ThemeProvider.md): The preview decorator owns one document-wide ThemeProvider. These controls change its persisted preference. The theme toolbar can force a palette on any other story.
+- [ThemeToggle](./llms/components/providers/ThemeToggle.md)

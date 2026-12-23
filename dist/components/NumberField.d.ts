@@ -1,0 +1,12 @@
+import type { IAnalyticsProps } from "../analytics/types.js";
+import type { ReactElement } from "react";
+import type { IDensityProps } from "../density/types.js";
+import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
+declare function NumberField({ analytics, density, className, ...props }: NumberFieldPrimitive.Root.Props & IDensityProps & IAnalyticsProps): ReactElement;
+declare function NumberFieldGroup({ density, className, ...props }: NumberFieldPrimitive.Group.Props & IDensityProps): ReactElement;
+declare function NumberFieldInput({ density, className, ...props }: NumberFieldPrimitive.Input.Props & IDensityProps): ReactElement;
+declare function NumberFieldDecrement({ density, className, children, ...props }: NumberFieldPrimitive.Decrement.Props & IDensityProps): ReactElement;
+declare function NumberFieldIncrement({ density, className, children, ...props }: NumberFieldPrimitive.Increment.Props & IDensityProps): ReactElement;
+declare function NumberFieldScrubArea({ density, className, ...props }: NumberFieldPrimitive.ScrubArea.Props & IDensityProps): ReactElement;
+declare function NumberFieldScrubAreaCursor({ density, className, children, ...props }: NumberFieldPrimitive.ScrubAreaCursor.Props & IDensityProps): ReactElement;
+export { NumberField, NumberFieldGroup, NumberFieldInput, NumberFieldDecrement, NumberFieldIncrement, NumberFieldScrubArea, NumberFieldScrubAreaCursor, };

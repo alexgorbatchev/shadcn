@@ -1,0 +1,85 @@
+# QuestionFlow
+
+Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/QuestionFlow
+Source: src/components/stories/assistant-ui/elements/states-settings/QuestionFlow.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/QuestionFlow.stories.tsx)
+
+## Public imports
+
+```tsx
+import { QuestionFlow } from "@alexgorbatchev/shadcn/assistant-ui";
+```
+
+## Default component
+
+```tsx
+QuestionFlow
+```
+
+## Default args
+
+```tsx
+{
+    steps: [
+        {
+            id: "harness",
+            question: "Choose a harness",
+            options: [
+                { id: "codex", label: "Codex" },
+                { id: "claude", label: "Claude" },
+            ],
+        },
+        {
+            id: "context",
+            question: "Choose context",
+            selectionMode: "multiple",
+            options: [
+                { id: "page", label: "Page" },
+                { id: "selection", label: "Selection" },
+            ],
+        },
+    ],
+    onComplete: fn(),
+}
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Complete
+
+```tsx
+{}
+```
+
+### Back
+
+```tsx
+{}
+```
+
+### FailedSubmission
+
+```tsx
+{
+    args: { onComplete: fn(() => Promise.reject(new Error("Session unavailable"))) }
+}
+```
+
+### ReadOnly
+
+```tsx
+{
+    args: { onComplete: undefined }
+}
+```
+
+### Receipt
+
+```tsx
+{
+    args: { choice: { harness: ["claude"], context: ["page", "selection"] } }
+}
+```

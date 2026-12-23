@@ -1,0 +1,26 @@
+import type { IAnalyticsProps } from "../analytics/types.js";
+import type { IDensityProps } from "../density/types.js";
+import type { ComponentProps, ReactElement } from "react";
+import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
+type DrawerProps<Payload> = DrawerPrimitive.Root.Props<Payload> & {
+    showSwipeHandle?: boolean;
+};
+declare function Drawer<Payload>({ analytics, modal, showSwipeHandle, snapPoints, swipeDirection, ...props }: DrawerProps<Payload> & IAnalyticsProps): ReactElement;
+declare function DrawerTrigger<Payload>({ ...props }: DrawerPrimitive.Trigger.Props<Payload>): ReactElement;
+declare function DrawerPortal({ container, ref, children, ...props }: DrawerPrimitive.Portal.Props): ReactElement;
+declare function DrawerClose({ ...props }: DrawerPrimitive.Close.Props): ReactElement;
+type DrawerOverlayProps = DrawerPrimitive.Backdrop.Props & IDensityProps;
+declare function DrawerOverlay({ density, className, ...props }: DrawerOverlayProps): ReactElement;
+type DrawerSwipeHandleProps = ComponentProps<"div"> & IDensityProps;
+declare function DrawerSwipeHandle({ density, className, ...props }: DrawerSwipeHandleProps): ReactElement;
+type DrawerContentProps = DrawerPrimitive.Popup.Props & IDensityProps;
+declare function DrawerContent({ density, className, children, ...props }: DrawerContentProps): ReactElement;
+type DrawerHeaderProps = ComponentProps<"div"> & IDensityProps;
+declare function DrawerHeader({ density, className, ...props }: DrawerHeaderProps): ReactElement;
+type DrawerFooterProps = ComponentProps<"div"> & IDensityProps;
+declare function DrawerFooter({ density, className, ...props }: DrawerFooterProps): ReactElement;
+type DrawerTitleProps = DrawerPrimitive.Title.Props & IDensityProps;
+declare function DrawerTitle({ density, className, ...props }: DrawerTitleProps): ReactElement;
+type DrawerDescriptionProps = DrawerPrimitive.Description.Props & IDensityProps;
+declare function DrawerDescription({ density, className, ...props }: DrawerDescriptionProps): ReactElement;
+export { Drawer, DrawerPortal, DrawerOverlay, DrawerSwipeHandle, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription, };

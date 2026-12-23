@@ -1,0 +1,365 @@
+# Alert
+
+Story: @alexgorbatchev/shadcn/components/feedback/Alert
+Source: src/components/stories/feedback/Alert.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/Alert.stories.tsx)
+
+## Public imports
+
+```tsx
+import { Alert, AlertAction, AlertActions, AlertDescription, AlertTitle, Button } from "@alexgorbatchev/shadcn";
+```
+
+## Supporting imports
+
+```tsx
+import type { ReactElement } from "react";
+import { CircleAlertIcon, TriangleAlertIcon } from "lucide-react";
+```
+
+## Default component
+
+```tsx
+Alert
+```
+
+## Story controls
+
+```tsx
+{
+    variant: { control: "select", options: ["default", "destructive", "success", "warning", "info"] },
+    appearance: { control: "select", options: ["tint", "outline"] },
+}
+```
+
+## Default render
+
+```tsx
+(args) => (<Alert {...args}>
+      <CircleAlertIcon />
+      <AlertTitle>Changes saved</AlertTitle>
+      <AlertDescription>Your project is up to date.</AlertDescription>
+    </Alert>)
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Default
+
+```tsx
+{}
+```
+
+### Destructive
+
+```tsx
+{
+    args: { variant: "destructive" }
+}
+```
+
+### Success
+
+```tsx
+{
+    args: { variant: "success" }
+}
+```
+
+### Info
+
+```tsx
+{
+    args: { variant: "info" }
+}
+```
+
+### Compact
+
+```tsx
+{
+    args: { density: "compact" }
+}
+```
+
+### WithAction
+
+```tsx
+{
+    render: (args) => (<Alert {...args}>
+      <AlertTitle>Message archived</AlertTitle>
+      <AlertAction>
+        <Button size="xs" onClick={onUndo}>
+          Undo
+        </Button>
+      </AlertAction>
+    </Alert>)
+}
+```
+
+### Warning
+
+```tsx
+{
+    render: (args) => (<Alert {...args} variant="warning">
+      <TriangleAlertIcon aria-hidden="true"/>
+      <AlertTitle>Subscription expires soon</AlertTitle>
+      <AlertDescription>Renew your subscription to keep access.</AlertDescription>
+    </Alert>)
+}
+```
+
+### RightToLeft
+
+```tsx
+{
+    args: { dir: "rtl" }
+}
+```
+
+### RightToLeftAction
+
+```tsx
+{
+    render: (args) => (<Alert {...args}>
+      <AlertTitle>Message archived</AlertTitle>
+      <AlertAction>
+        <Button size="xs" onClick={onUndo}>
+          Undo
+        </Button>
+      </AlertAction>
+    </Alert>),
+    args: { dir: "rtl" }
+}
+```
+
+### Outline
+
+```tsx
+{
+    args: { appearance: "outline", variant: "success" }
+}
+```
+
+### TintAndOutlineScale
+
+```tsx
+{
+    render: () => (<div className="flex w-80 flex-col gap-2">
+      {appearances.map((appearance) => variants.map((variant) => (<Alert key={`${appearance}-${variant}`} variant={variant} appearance={appearance} data-variant={variant}>
+            <CircleAlertIcon />
+            <AlertTitle>Changes saved</AlertTitle>
+            <AlertDescription>Your project is up to date.</AlertDescription>
+          </Alert>)))}
+    </div>)
+}
+```
+
+### IconCentredOnText
+
+```tsx
+{
+    render: () => (<div className="flex w-80 flex-col gap-2">
+      {densities.map((density) => variants.map((variant) => (<div key={`${density}-${variant}`} className="flex flex-col gap-2">
+            <Alert variant={variant} density={density} data-case="title">
+              <CircleAlertIcon />
+              <AlertTitle>Changes saved</AlertTitle>
+            </Alert>
+            <Alert variant={variant} density={density} data-case="description">
+              <CircleAlertIcon />
+              <AlertTitle>Changes saved</AlertTitle>
+              <AlertDescription>Your project is up to date.</AlertDescription>
+            </Alert>
+            <Alert variant={variant} density={density} data-case="wrapping">
+              <CircleAlertIcon />
+              <AlertTitle>Changes saved</AlertTitle>
+              <AlertDescription>{wrappingDescription}</AlertDescription>
+            </Alert>
+          </div>)))}
+    </div>)
+}
+```
+
+### ActionOnTitleBaseline
+
+```tsx
+{
+    render: () => (<div className="flex w-96 flex-col gap-2">
+      {densities.map((density) => [true, false].map((hasAction) => (<div key={`${density}-${String(hasAction)}`} className="flex flex-col gap-2">
+            <Alert density={density} data-case="title" data-action={hasAction}>
+              <AlertTitle>Message archived</AlertTitle>
+              {hasAction && (<AlertAction>
+                  <Button size="xs">Undo</Button>
+                </AlertAction>)}
+            </Alert>
+            <Alert density={density} data-case="description" data-action={hasAction}>
+              <AlertTitle>Message archived</AlertTitle>
+              <AlertDescription>It moved to the archive.</AlertDescription>
+              {hasAction && (<AlertAction>
+                  <Button size="xs">Undo</Button>
+                </AlertAction>)}
+            </Alert>
+            <Alert density={density} data-case="wrapping" data-action={hasAction}>
+              <AlertTitle>Message archived</AlertTitle>
+              <AlertDescription>{wrappingDescription}</AlertDescription>
+              {hasAction && (<AlertAction>
+                  <Button size="xs">Undo</Button>
+                </AlertAction>)}
+            </Alert>
+          </div>)))}
+    </div>)
+}
+```
+
+### WithActions
+
+```tsx
+{
+    args: { variant: "destructive" },
+    render: (args) => (<Alert {...args}>
+      <CircleAlertIcon aria-hidden="true"/>
+      <AlertTitle>Changes not saved</AlertTitle>
+      <AlertDescription>The server did not answer. Check the connection, then save again.</AlertDescription>
+      <AlertActions>
+        <Button size="sm" variant="outline" onClick={onRetry}>
+          Save again
+        </Button>
+        <Button size="sm" variant="ghost">
+          Discard changes
+        </Button>
+      </AlertActions>
+    </Alert>)
+}
+```
+
+### ActionsBelowText
+
+```tsx
+{
+    render: () => (<div className="flex w-80 flex-col gap-2">
+      {directions.flatMap((dir) => densities.flatMap((density) => lineCounts.flatMap((lines) => [true, false].flatMap((hasTitle) => [true, false].map((hasAction) => {
+            const name = `${dir}, ${density}, ${lines} lines, title ${hasTitle}, action ${hasAction}`;
+            return (<Alert key={name} dir={dir} density={density} variant="destructive" data-case={name}>
+                    <CircleAlertIcon aria-hidden="true"/>
+                    {hasTitle && <AlertTitle>Update failed</AlertTitle>}
+                    <AlertDescription data-lines={lines}>{renderLines(lines)}</AlertDescription>
+                    {hasAction && (<AlertAction>
+                        <Button size="xs">Dismiss</Button>
+                      </AlertAction>)}
+                    <AlertActions>
+                      <Button>Retry</Button>
+                    </AlertActions>
+                  </Alert>);
+        })))))}
+    </div>)
+}
+```
+
+### ActionsInEveryVariant
+
+```tsx
+{
+    render: () => (<div className="flex w-80 flex-col gap-2">
+      {appearances.flatMap((appearance) => variants.flatMap((variant) => [true, false].flatMap((hasTitle) => [true, false].map((hasActions) => (<Alert key={`${appearance}-${variant}-${hasTitle}-${hasActions}`} appearance={appearance} variant={variant} data-case={`${appearance}, ${variant}, title ${hasTitle}`} data-actions={hasActions}>
+                <CircleAlertIcon aria-hidden="true"/>
+                {hasTitle && <AlertTitle>Changes saved</AlertTitle>}
+                <AlertDescription>{wrappingDescription}</AlertDescription>
+                {hasActions && (<AlertActions>
+                    <Button variant="outline">Show changes</Button>
+                  </AlertActions>)}
+              </Alert>)))))}
+    </div>)
+}
+```
+
+### ActionsInNarrowAlert
+
+```tsx
+{
+    render: () => (<div className="flex w-60 flex-col gap-2">
+      {directions.flatMap((dir) => [true, false].map((hasTitle) => (<Alert key={`${dir}-${hasTitle}`} dir={dir} variant="destructive" data-case={`${dir}, title ${String(hasTitle)}`}>
+            <CircleAlertIcon aria-hidden="true"/>
+            {hasTitle && <AlertTitle>Update failed</AlertTitle>}
+            <AlertDescription>{wrappingDescription}</AlertDescription>
+            <AlertActions>
+              <Button>Check again</Button>
+              <Button variant="outline">Show all changes</Button>
+            </AlertActions>
+          </Alert>)))}
+    </div>)
+}
+```
+
+### ActionsInNestedAlerts
+
+```tsx
+{
+    render: () => (<div className="flex w-96 flex-col gap-2">
+      <Alert variant="destructive" data-case="outer actions">
+        <CircleAlertIcon aria-hidden="true"/>
+        <AlertDescription>
+          <p>The import stopped.</p>
+          <Alert variant="warning" appearance="outline" data-case="inner text">
+            <TriangleAlertIcon aria-hidden="true"/>
+            <AlertTitle>Two files are missing</AlertTitle>
+            <AlertDescription>They moved after the import started.</AlertDescription>
+            <AlertAction>
+              <Button size="xs">Show</Button>
+            </AlertAction>
+          </Alert>
+        </AlertDescription>
+        <AlertActions>
+          <Button>Import again</Button>
+        </AlertActions>
+      </Alert>
+      <Alert variant="warning" data-case="outer text">
+        <TriangleAlertIcon aria-hidden="true"/>
+        <AlertDescription>
+          <p>The import stopped.</p>
+          <Alert variant="destructive" appearance="outline" data-case="inner actions">
+            <CircleAlertIcon aria-hidden="true"/>
+            <AlertTitle>Two files are missing</AlertTitle>
+            <AlertDescription>They moved after the import started.</AlertDescription>
+            <AlertActions>
+              <Button>Find files</Button>
+            </AlertActions>
+          </Alert>
+        </AlertDescription>
+      </Alert>
+      <Alert variant="destructive" data-case="both actions">
+        <CircleAlertIcon aria-hidden="true"/>
+        <AlertTitle>The import stopped</AlertTitle>
+        <AlertDescription>
+          <Alert variant="warning" appearance="outline" data-case="inner actions without an icon">
+            <AlertTitle>Two files are missing</AlertTitle>
+            <AlertDescription>They moved after the import started.</AlertDescription>
+            <AlertActions>
+              <Button>Find files</Button>
+            </AlertActions>
+          </Alert>
+        </AlertDescription>
+        <AlertActions>
+          <Button>Import again</Button>
+        </AlertActions>
+      </Alert>
+    </div>)
+}
+```
+
+### ParagraphsShareTextWidthOnPhone
+
+```tsx
+{
+    render: () => (<Alert variant="warning">
+      <TriangleAlertIcon aria-hidden="true"/>
+      <AlertTitle>Recognition is not set up</AlertTitle>
+      <AlertDescription>
+        <p>{wrappingDescription}</p>
+        <p>Set the provider and its credentials on the server.</p>
+      </AlertDescription>
+    </Alert>)
+}
+```

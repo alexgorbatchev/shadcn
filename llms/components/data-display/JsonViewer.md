@@ -1,0 +1,38 @@
+# JsonViewer
+
+Story: @alexgorbatchev/shadcn/components/data-display/JsonViewer
+Source: src/components/stories/data-display/JsonViewer.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/JsonViewer.stories.tsx)
+
+## Public imports
+
+```tsx
+import { JsonViewer } from "@alexgorbatchev/shadcn";
+```
+
+## Default component
+
+```tsx
+JsonViewer
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Object
+
+```tsx
+{
+    args: { value: { track: "First light", playlists: ["Warm up"] } }
+}
+```
+
+### Empty
+
+```tsx
+{
+    args: { value: undefined, label: "Result", rows: 3 }
+}
+```

@@ -1,0 +1,90 @@
+# HighlightedText
+
+HighlightedText shows `text` with every match of `terms` marked, such as the words a search found in a result's passage. Terms match regardless of case at word boundaries; a string term matches whole words and `{ text, prefix: true }` also matches words that start with it. Each match is a native `<mark>`, which forced colours draw as highlighted text. Place it inside `Text` or an item title to take their size and tone.
+
+Story: @alexgorbatchev/shadcn/components/data-display/HighlightedText
+Source: src/components/stories/data-display/HighlightedText.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/HighlightedText.stories.tsx)
+
+## Public imports
+
+```tsx
+import { HighlightedText } from "@alexgorbatchev/shadcn";
+```
+
+## Default component
+
+```tsx
+HighlightedText
+```
+
+## Default args
+
+```tsx
+{
+    text: "Tomorrow we can look at it tomorrow morning, before the review.",
+    terms: ["tomorrow"],
+}
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Default
+
+```tsx
+{}
+```
+
+### WholeWords
+
+```tsx
+{
+    args: { text: "To go to Toronto, tomorrow.", terms: ["to"] }
+}
+```
+
+### PrefixTerms
+
+```tsx
+{
+    args: { text: "Plan the planning session; the planet can wait.", terms: [{ text: "plan", prefix: true }] }
+}
+```
+
+### SeveralTerms
+
+```tsx
+{
+    args: {
+        text: "Call the dentist about the dental plan (urgent?).",
+        terms: ["dental plan", "dental", "urgent?", "  "],
+    }
+}
+```
+
+### NoTerms
+
+```tsx
+{
+    args: { text: "Nothing is marked without terms.", terms: [] }
+}
+```
+
+### EmptyText
+
+```tsx
+{
+    args: { text: "", terms: ["anything"], "aria-label": "Empty passage" }
+}
+```
+
+### Unicode
+
+```tsx
+{
+    args: { text: "Café, café au lait and cafés.", terms: ["café"] }
+}
+```

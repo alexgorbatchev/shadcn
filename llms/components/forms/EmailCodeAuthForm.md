@@ -1,0 +1,94 @@
+# EmailCodeAuthForm
+
+EmailCodeAuthForm is passwordless sign-in in two steps. Import it from `@alexgorbatchev/shadcn/input-otp`. The email step calls `onRequestCode(email)`; when it resolves, the code step shows an InputOTP for a numeric code of `codeLength` digits (default 6) with one-time-code autofill. Completing the code or pressing Verify calls `onVerifyCode(email, code)` once. Resend code calls `onRequestCode` again and announces the new code; Use a different email returns to the first step. Rejected promises show their message and keep the current step; buttons show pending state while a handler runs. Both steps are `method="post"` forms whose ids and names stay stable across loads, built from `idPrefix` (default `email-code-auth-form`), and the email field uses `autocomplete="username"`. The consumer owns sending, verifying, rate limits, and navigation after success.
+
+Story: @alexgorbatchev/shadcn/components/forms/EmailCodeAuthForm
+Source: src/components/stories/forms/EmailCodeAuthForm.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/EmailCodeAuthForm.stories.tsx)
+
+## Public imports
+
+```tsx
+import { EmailCodeAuthForm } from "@alexgorbatchev/shadcn/input-otp";
+```
+
+## Default component
+
+```tsx
+EmailCodeAuthForm
+```
+
+## Default args
+
+```tsx
+{ onRequestCode: fn(), onVerifyCode: fn() }
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### RequestAndVerify
+
+```tsx
+{}
+```
+
+### FourDigitCode
+
+```tsx
+{
+    args: { codeLength: 4, defaultEmail: "member@example.com" }
+}
+```
+
+### RequestFailure
+
+```tsx
+{
+    args: { onRequestCode: fn(() => Promise.reject(new Error("This email cannot sign in."))) }
+}
+```
+
+### VerifyFailure
+
+```tsx
+{
+    args: { onVerifyCode: fn(() => Promise.reject("rejected")) }
+}
+```
+
+### Resend
+
+```tsx
+{}
+```
+
+### ChangeEmail
+
+```tsx
+{}
+```
+
+### Pending
+
+```tsx
+{
+    args: { onVerifyCode: fn(() => pendingVerification.promise) }
+}
+```
+
+### Disabled
+
+```tsx
+{
+    args: {
+        disabled: true,
+        title: "Join the workspace",
+        description: "Use the address your invitation was sent to.",
+        footer: <a href="#help">Need help?</a>,
+        alternativeActions: <a href="#provider">Continue with provider</a>,
+    }
+}
+```

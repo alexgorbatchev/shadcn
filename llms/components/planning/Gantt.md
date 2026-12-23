@@ -1,0 +1,66 @@
+# Gantt
+
+Story: @alexgorbatchev/shadcn/components/planning/Gantt
+Source: src/components/stories/planning/Gantt.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/planning/Gantt.stories.tsx)
+
+## Public imports
+
+```tsx
+import { Gantt, type GanttTask } from "@alexgorbatchev/shadcn/gantt";
+```
+
+## Supporting imports
+
+```tsx
+import { useState } from "react";
+```
+
+## Default render
+
+```tsx
+() => <Example />
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Default
+
+```tsx
+{}
+```
+
+### ReadOnly
+
+```tsx
+{
+    render: () => <Example readOnly/>
+}
+```
+
+### Empty
+
+```tsx
+{
+    render: () => (<Gantt label="Empty plan" tasks={[]} startDate={new Date(2026, 9, 20)} days={7} onTaskSelect={select}/>)
+}
+```
+
+### DaylightSaving
+
+```tsx
+{
+    render: () => {
+        const [value, setValue] = useState([
+            { id: "dst", title: "DST task", start: new Date("2026-03-07T17:00:00Z"), end: new Date("2026-03-08T16:00:00Z") },
+        ]);
+        return (<>
+        <Gantt label="DST plan" tasks={value} startDate={new Date("2026-03-06T08:00:00Z")} days={7} timeZone="America/Los_Angeles" onTaskSelect={select} onTaskChange={(task) => setValue([task])}/>
+        <output aria-label="Start instant">{value[0]?.start.toISOString()}</output>
+      </>);
+    }
+}
+```

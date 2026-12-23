@@ -1,0 +1,86 @@
+# ReasoningEffort
+
+Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/models/ReasoningEffort
+Source: src/components/stories/assistant-ui/elements/models/ReasoningEffort.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/models/ReasoningEffort.stories.tsx)
+
+## Public imports
+
+```tsx
+import { ReasoningEffort } from "@alexgorbatchev/shadcn/assistant-ui";
+```
+
+## Default component
+
+```tsx
+ReasoningEffort
+```
+
+## Default render
+
+```tsx
+(args) => <ReasoningEffort {...args}/>
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Default
+
+```tsx
+{
+    args: {
+        levels: [
+            { key: "low", label: "Low", budget: 100 },
+            { key: "high", label: "High", budget: 1000 },
+        ],
+        selectedKey: "low",
+        spent: 25,
+        onSelect: fn(),
+    }
+}
+```
+
+### ReadOnly
+
+```tsx
+{
+    args: { ...Default.args, onSelect: undefined }
+}
+```
+
+### LightTheme
+
+```tsx
+{
+    args: {
+        levels: [
+            { key: "low", label: "Low", budget: 100 },
+            { key: "high", label: "High", budget: 1000 },
+        ],
+        selectedKey: "low",
+        spent: 25,
+        onSelect: fn(),
+    },
+    globals: { theme: "light" }
+}
+```
+
+### DarkTheme
+
+```tsx
+{
+    args: {
+        levels: [
+            { key: "low", label: "Low", budget: 100 },
+            { key: "high", label: "High", budget: 1000 },
+        ],
+        selectedKey: "low",
+        spent: 25,
+        onSelect: fn(),
+    },
+    globals: { theme: "dark" }
+}
+```

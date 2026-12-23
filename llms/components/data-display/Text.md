@@ -1,0 +1,158 @@
+# Text
+
+Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg), `tone` (default, muted, faint, primary, success, warning, destructive), `weight`, and `align`. `truncate` keeps one line with an ellipsis, and `lines` (2 to 6) keeps at most that many lines with one; otherwise long words wrap. Either marks the text with `data-clamp`, which a Kanban card checks before offering its whole text in a tooltip. `tabular` aligns digits. Use `render={<span />}` for inline text, or another element such as `<li />` or `<time />`.
+
+Story: @alexgorbatchev/shadcn/components/data-display/Text
+Source: src/components/stories/data-display/Text.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Text.stories.tsx)
+
+## Public imports
+
+```tsx
+import { Text } from "@alexgorbatchev/shadcn";
+```
+
+## Supporting imports
+
+```tsx
+import { CalendarIcon, ChevronRightIcon, InfoIcon } from "lucide-react";
+```
+
+## Default component
+
+```tsx
+Text
+```
+
+## Story controls
+
+```tsx
+{
+    size: { control: "select", options: ["xs", "sm", "base", "lg"] },
+    tone: { control: "select", options: ["default", "muted", "faint", "primary", "success", "warning", "destructive"] },
+    weight: { control: "select", options: ["normal", "medium", "semibold"] },
+    align: { control: "select", options: ["start", "center", "end"] },
+    lines: { control: "select", options: [undefined, 2, 3, 4, 5, 6] },
+}
+```
+
+## Default args
+
+```tsx
+{ children: "Members can continue any shared plan." }
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Paragraph
+
+```tsx
+{}
+```
+
+### MutedSmall
+
+```tsx
+{
+    args: { tone: "muted", size: "sm" },
+    render: (args) => (<>
+      <Text>Reference</Text>
+      <Text {...args}/>
+    </>)
+}
+```
+
+### InlineSpan
+
+```tsx
+{
+    args: { weight: "semibold", children: "Saved" },
+    render: (args) => <Text {...args} render={<span />}/>
+}
+```
+
+### Truncated
+
+```tsx
+{
+    args: { truncate: true, children: "A remarkably long venue description that cannot fit in the narrow column" },
+    decorators: [
+        (Story) => (<div className="w-40">
+        <Story />
+      </div>),
+    ]
+}
+```
+
+### Clamped
+
+```tsx
+{
+    args: {
+        lines: 2,
+        children: "Rewrite the onboarding emails so the first three messages explain the decision queue, the board and how to hand work back",
+    },
+    decorators: [
+        (Story) => (<div className="w-40">
+        <Story />
+      </div>),
+    ]
+}
+```
+
+### ClampedShortText
+
+```tsx
+{
+    args: { lines: 3, children: "Tidy the deploy logs" }
+}
+```
+
+### WrappingLongWords
+
+```tsx
+{
+    args: { children: "https://example.com/a/very/long/path/that/has/no/spaces/at/all" },
+    decorators: [
+        (Story) => (<div className="w-40">
+        <Story />
+      </div>),
+    ]
+}
+```
+
+### WithLeadingIcon
+
+```tsx
+{
+    args: {
+        size: "sm",
+        tone: "muted",
+        startEnhancer: <InfoIcon aria-hidden="true"/>,
+        children: "Wrapped paragraph text with a leading icon that stays aligned to the first line's cap-height.",
+    },
+    decorators: [
+        (Story) => (<div className="w-60">
+        <Story />
+      </div>),
+    ]
+}
+```
+
+### WithLeadingAndTrailingIcons
+
+```tsx
+{
+    args: {
+        size: "xs",
+        tabular: true,
+        iconAlign: "center",
+        startEnhancer: <CalendarIcon aria-hidden="true"/>,
+        endEnhancer: <ChevronRightIcon aria-hidden="true"/>,
+        children: "18 events",
+    }
+}
+```

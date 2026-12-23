@@ -1,0 +1,57 @@
+# MessagePair
+
+Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/MessagePair
+Source: src/components/stories/assistant-ui/elements/conversations/MessagePair.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/MessagePair.stories.tsx)
+
+## Public imports
+
+```tsx
+import { MessagePair } from "@alexgorbatchev/shadcn/assistant-ui";
+```
+
+## Default component
+
+```tsx
+MessagePair
+```
+
+## Default args
+
+```tsx
+{
+    userMessage: "Explain the change",
+    words: ["First", "second", "final"],
+    visibleWords: 3,
+    streaming: false,
+    onCopy: fn(),
+    onRegenerate: fn(),
+}
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Actions
+
+```tsx
+{}
+```
+
+### Streaming
+
+```tsx
+{
+    args: { visibleWords: 2, streaming: true }
+}
+```
+
+### Empty
+
+```tsx
+{
+    args: { visibleWords: -1, onCopy: undefined, onRegenerate: undefined, variant: "flat" }
+}
+```

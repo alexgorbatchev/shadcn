@@ -1,0 +1,57 @@
+# HeatGraph
+
+Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/HeatGraph
+Source: src/components/stories/assistant-ui/elements/data-visualization/HeatGraph.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/HeatGraph.stories.tsx)
+
+## Public imports
+
+```tsx
+import { HeatGraph } from "@alexgorbatchev/shadcn/assistant-ui";
+```
+
+## Default component
+
+```tsx
+HeatGraph
+```
+
+## Default args
+
+```tsx
+{
+    start: "2026-10-01",
+    end: "2026-10-20",
+    data: [
+        { date: "2026-10-12", count: 4 },
+        { date: "2026-10-13", count: 2 },
+    ],
+}
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Contributions
+
+```tsx
+{}
+```
+
+### Compact
+
+```tsx
+{
+    args: { density: "compact", showMonths: false }
+}
+```
+
+### Empty
+
+```tsx
+{
+    args: { data: [] }
+}
+```

@@ -1,0 +1,163 @@
+# GeoMap
+
+Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/GeoMap
+Source: src/components/stories/assistant-ui/elements/data-visualization/GeoMap.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/GeoMap.stories.tsx)
+
+## Public imports
+
+```tsx
+import { Button } from "@alexgorbatchev/shadcn";
+import { GeoMap } from "@alexgorbatchev/shadcn/assistant-ui";
+```
+
+## Supporting imports
+
+```tsx
+import { useState, type ComponentProps, type ReactElement } from "react";
+```
+
+## Default component
+
+```tsx
+GeoMap
+```
+
+## Default args
+
+```tsx
+{
+    places: [
+        { id: "london", lat: 51.5, lng: -0.12, label: "London", description: "First stop" },
+        { id: "paris", lat: 48.85, lng: 2.35, label: "Paris", description: "Second stop" },
+    ],
+    routes: [
+        {
+            id: "trip",
+            points: [
+                [51.5, -0.12],
+                [48.85, 2.35],
+            ],
+        },
+    ],
+    tileUrl: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Crect width='256' height='256' fill='lightgray'/%3E%3C/svg%3E",
+    attribution: "Deterministic map fixture",
+    onSelect: fn(),
+    onViewportChange: fn(),
+}
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Selection
+
+```tsx
+{}
+```
+
+### RouteLabel
+
+```tsx
+{
+    args: {
+        routes: [
+            {
+                id: "named-trip",
+                label: "London to Paris",
+                points: [
+                    [51.5, -0.12],
+                    [48.85, 2.35],
+                ],
+            },
+        ],
+    }
+}
+```
+
+### InvalidCoordinates
+
+```tsx
+{
+    args: {
+        places: [
+            { id: "bad", lat: 91, lng: 0, label: "Invalid" },
+            { id: "valid", lat: 0, lng: 0, label: "Origin" },
+        ],
+    }
+}
+```
+
+### Empty
+
+```tsx
+{
+    args: { places: [], routes: [] }
+}
+```
+
+### FillHeight
+
+```tsx
+{
+    args: { height: "fill" },
+    decorators: [
+        (Story) => (<div className="h-[480px] w-[520px]" data-scroll="none">
+        <Story />
+      </div>),
+    ]
+}
+```
+
+### FillResizesMap
+
+```tsx
+{
+    args: { height: "fill", showPlaces: false },
+    decorators: [
+        (Story) => (<div className="h-[240px] w-[320px] resize overflow-hidden" data-testid="GeoMapFrame">
+        <Story />
+      </div>),
+    ]
+}
+```
+
+### DynamicAttribution
+
+```tsx
+{
+    render: (args) => <SwitchingAttributionMap {...args}/>
+}
+```
+
+### ControlledSelection
+
+```tsx
+{
+    args: {
+        places: [
+            { id: "london", lat: 51.5, lng: -0.12, label: "London" },
+            { id: "paris", lat: 48.85, lng: 2.35, label: "Paris" },
+            { id: "rome", lat: 41.9, lng: 12.5, label: "Rome" },
+        ],
+        routes: [],
+    },
+    render: (args) => <ControlledSelectionMap {...args}/>
+}
+```
+
+### Radius
+
+```tsx
+{
+    args: {
+        places: [{ id: "origin", lat: 51.5, lng: -0.12, label: "Origin" }],
+        routes: [],
+        showPlaces: false,
+        variant: "embedded",
+    },
+    render: (args) => <ChangingRadiusMap {...args}/>
+}
+```

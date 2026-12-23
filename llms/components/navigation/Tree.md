@@ -1,0 +1,102 @@
+# Tree
+
+Story: @alexgorbatchev/shadcn/components/navigation/Tree
+Source: src/components/stories/navigation/Tree.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/Tree.stories.tsx)
+
+## Public imports
+
+```tsx
+import { Tree, TreeItem, TreeItemAction, TreeItemDot, TreeItemStatusIcon, useTree, syncDataLoaderFeature, hotkeysCoreFeature, selectionFeature, type TreeItemStatus } from "@alexgorbatchev/shadcn/tree";
+import { Button, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuItem, InlineEdit } from "@alexgorbatchev/shadcn";
+```
+
+## Supporting imports
+
+```tsx
+import { EllipsisIcon } from "lucide-react";
+import { useState } from "react";
+```
+
+## Default render
+
+```tsx
+() => <Example />
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### LinkRows
+
+```tsx
+{
+    render: () => <LinkExample />
+}
+```
+
+### ControlledDropHint
+
+```tsx
+{
+    render: () => <LinkExample />
+}
+```
+
+### ConstrainedRows
+
+```tsx
+{
+    render: () => (<div className="w-[260px]">
+      <Example isComposed isConstrained/>
+    </div>)
+}
+```
+
+### Default
+
+```tsx
+{}
+```
+
+### ComposedRows
+
+```tsx
+{
+    render: () => <Example isComposed/>
+}
+```
+
+### EditableRows
+
+```tsx
+{
+    render: () => <EditableExample />
+}
+```
+
+### DimmedRows
+
+```tsx
+{
+    render: () => <DimmedExample />
+}
+```
+
+### NewActivity
+
+```tsx
+{
+    render: () => <NewActivityExample />
+}
+```
+
+### StatusRows
+
+```tsx
+{
+    render: () => <StatusRowsExample />
+}
+```

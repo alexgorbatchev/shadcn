@@ -1,0 +1,14 @@
+import type { ContainerWidth, GridAlign, GridColumns, GridMinColumnWidth, GridSpan, LayoutBreakpoint, LayoutHeight, LayoutSpacing, StackAlign, StackDirection, StackJustify } from "./types.js";
+export declare const GAP_CLASSES: Record<LayoutSpacing, string>;
+export declare const PADDING_CLASSES: Record<LayoutSpacing, string>;
+export declare const HEIGHT_CLASSES: Record<LayoutHeight, string>;
+export declare const GROW_CLASSES = "min-h-0 min-w-0 flex-1";
+export declare const STACK_DIRECTION_CLASSES: Record<LayoutBreakpoint, Record<StackDirection, string>>;
+export declare const STACK_ALIGN_CLASSES: Record<StackAlign, string>;
+export declare const STACK_JUSTIFY_CLASSES: Record<StackJustify, string>;
+export declare const GRID_COLUMN_CLASSES: Record<LayoutBreakpoint, Record<GridColumns, string>>;
+export declare const GRID_MIN_COLUMN_WIDTH_CLASSES: Record<GridMinColumnWidth, string>;
+export declare const GRID_ALIGN_CLASSES: Record<GridAlign, string>;
+export declare const GRID_SPAN_CLASSES: Record<LayoutBreakpoint, Record<GridSpan, string>>;
+export declare const CONTAINER_WIDTH_CLASSES: Record<ContainerWidth, string>;
+export declare const LAYOUT_BREAKPOINTS: readonly LayoutBreakpoint[];

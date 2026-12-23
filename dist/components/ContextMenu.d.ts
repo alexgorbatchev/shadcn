@@ -1,0 +1,12 @@
+import type { IAnalyticsProps } from "../analytics/types.js";
+import type { IDensityProps } from "../density/types.js";
+import type { ReactElement } from "react";
+import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu";
+declare function ContextMenu({ analytics, ...props }: ContextMenuPrimitive.Root.Props & IAnalyticsProps): ReactElement;
+declare function ContextMenuPortal({ container, ref, children, ...props }: ContextMenuPrimitive.Portal.Props): ReactElement;
+type ContextMenuTriggerProps = ContextMenuPrimitive.Trigger.Props & IDensityProps;
+declare function ContextMenuTrigger({ density, className, ...props }: ContextMenuTriggerProps): ReactElement;
+type ContextMenuContentProps = ContextMenuPrimitive.Popup.Props & Pick<ContextMenuPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> & IDensityProps;
+declare function ContextMenuContent({ density, className, align, alignOffset, side, sideOffset, ...props }: ContextMenuContentProps): ReactElement;
+export { MenuGroup as ContextMenuGroup, MenuLabel as ContextMenuLabel, MenuItem as ContextMenuItem, MenuCheckboxItem as ContextMenuCheckboxItem, MenuRadioGroup as ContextMenuRadioGroup, MenuRadioItem as ContextMenuRadioItem, MenuSeparator as ContextMenuSeparator, MenuShortcut as ContextMenuShortcut, MenuSub as ContextMenuSub, MenuSubTrigger as ContextMenuSubTrigger, MenuSubContent as ContextMenuSubContent, } from "./MenuParts.js";
+export { ContextMenu, ContextMenuPortal, ContextMenuTrigger, ContextMenuContent };
