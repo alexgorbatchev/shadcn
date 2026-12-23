@@ -1,0 +1,298 @@
+import {
+  cn2
+} from "./chunk-en44w1pn.js";
+import {
+  Button2
+} from "./chunk-3bh94gze.js";
+import {
+  ScrollArea2
+} from "./chunk-tekvp5db.js";
+import {
+  paper,
+  field,
+  mono
+} from "./chunk-fgmcbtyt.js";
+
+// src/components/assistant-ui/utils/geoMap.ts
+function isCoordinate(lat, lng) {
+  return Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+}
+function markerIcon(leaflet, selected) {
+  const size = selected ? 16 : 10;
+  return leaflet.divIcon({
+    className: "geo-map-marker",
+    html: `<span data-slot="assistant-map-marker" data-selected="${selected}"></span>`,
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2]
+  });
+}
+
+// src/components/assistant-ui/elements/GeoMap.tsx
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { jsx, jsxs } from "react/jsx-runtime";
+var DEFAULT_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
+var DEFAULT_ATTRIBUTION = "© OpenStreetMap contributors";
+function GeoMap2({
+  places,
+  routes,
+  circles,
+  onViewportChange,
+  selectedId,
+  onSelect,
+  theme = "auto",
+  tileUrl,
+  attribution,
+  height = 260,
+  showPlaces = true,
+  variant = "default",
+  ...props
+}) {
+  const viewportCallbackRef = useRef(onViewportChange);
+  viewportCallbackRef.current = onViewportChange;
+  const containerRef = useRef(null);
+  const mapRef = useRef(null);
+  const leafletRef = useRef(null);
+  const markersRef = useRef(new Map);
+  const [mapReady, setMapReady] = useState(false);
+  const mapContent = useMemo(() => {
+    const validPlaces = places.filter((place) => isCoordinate(place.lat, place.lng));
+    const routePoints = [];
+    const validRoutes = routes?.map((route) => {
+      const points = route.points.filter(([lat, lng]) => isCoordinate(lat, lng)).map(([lat, lng]) => [lat, lng]);
+      routePoints.push(...points);
+      return { ...route, points };
+    }).filter((route) => route.points.length > 1) ?? [];
+    return {
+      signature: JSON.stringify([
+        places.map((place) => [place.id, place.lat, place.lng, place.label, place.description]),
+        routes?.map((route) => [route.id, route.points, route.label]) ?? [],
+        circles?.map((circle) => [circle.id, circle.lat, circle.lng, circle.radiusMeters, circle.label]) ?? []
+      ]),
+      validCircles: circles?.filter((circle) => isCoordinate(circle.lat, circle.lng) && Number.isFinite(circle.radiusMeters) && circle.radiusMeters > 0) ?? [],
+      validPlaces,
+      routePoints,
+      validRoutes
+    };
+  }, [places, routes, circles]);
+  const { signature: contentSignature, validPlaces } = mapContent;
+  const mapContentRef = useRef(mapContent);
+  mapContentRef.current = mapContent;
+  const resolvedTileUrl = tileUrl ?? DEFAULT_TILE_URL;
+  const resolvedAttribution = attribution ?? DEFAULT_ATTRIBUTION;
+  const [uncontrolledSelectedId, setUncontrolledSelectedId] = useState(() => validPlaces[0]?.id);
+  const activeId = selectedId ?? (validPlaces.some((place) => place.id === uncontrolledSelectedId) ? uncontrolledSelectedId : validPlaces[0]?.id);
+  const activeIdRef = useRef(activeId);
+  activeIdRef.current = activeId;
+  const selectPlace = useCallback((place) => {
+    if (selectedId === undefined)
+      setUncontrolledSelectedId(place.id);
+    onSelect?.(place.id);
+    mapRef.current?.panTo([place.lat, place.lng]);
+  }, [onSelect, selectedId]);
+  const selectPlaceRef = useRef(selectPlace);
+  selectPlaceRef.current = selectPlace;
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container)
+      return;
+    let cancelled = false;
+    let map = null;
+    let resizeObserver = null;
+    setMapReady(false);
+    (async () => {
+      const leaflet = await import("leaflet");
+      if (cancelled)
+        return;
+      leafletRef.current = leaflet;
+      map = leaflet.map(container, { keyboard: true });
+      mapRef.current = map;
+      const observedMap = map;
+      map.on("moveend", () => {
+        const bounds = observedMap.getBounds();
+        viewportCallbackRef.current?.({
+          zoom: observedMap.getZoom(),
+          north: bounds.getNorth(),
+          south: bounds.getSouth(),
+          east: bounds.getEast(),
+          west: bounds.getWest()
+        });
+      });
+      leaflet.tileLayer(resolvedTileUrl).addTo(map);
+      const resizedMap = map;
+      resizeObserver = new ResizeObserver(() => resizedMap.invalidateSize());
+      resizeObserver.observe(container);
+      setMapReady(true);
+    })();
+    return () => {
+      cancelled = true;
+      resizeObserver?.disconnect();
+      if (mapRef.current === map)
+        mapRef.current = null;
+      map?.remove();
+    };
+  }, [resolvedTileUrl]);
+  useEffect(() => {
+    const control = mapRef.current?.attributionControl;
+    if (!mapReady || !control)
+      return;
+    control.addAttribution(resolvedAttribution);
+    return () => {
+      control.removeAttribution(resolvedAttribution);
+    };
+  }, [mapReady, resolvedAttribution]);
+  const pannedSelectionRef = useRef(selectedId);
+  useEffect(() => {
+    if (!mapReady || selectedId === pannedSelectionRef.current)
+      return;
+    pannedSelectionRef.current = selectedId;
+    const place = mapContentRef.current.validPlaces.find((candidate) => candidate.id === selectedId);
+    if (place)
+      mapRef.current?.panTo([place.lat, place.lng]);
+  }, [mapReady, selectedId]);
+  useEffect(() => {
+    const leaflet = leafletRef.current;
+    const map = mapRef.current;
+    if (!leaflet || !map || !mapReady)
+      return;
+    const { routePoints, validPlaces, validRoutes, validCircles } = mapContentRef.current;
+    const markers = markersRef.current;
+    const layer = leaflet.layerGroup().addTo(map);
+    const points = [
+      ...validPlaces.map((place) => [place.lat, place.lng]),
+      ...routePoints
+    ];
+    const firstCircle = validCircles[0];
+    if (firstCircle)
+      map.setView([firstCircle.lat, firstCircle.lng], 13, { animate: false });
+    for (const circle of validCircles) {
+      const overlay = leaflet.circle([circle.lat, circle.lng], {
+        radius: circle.radiusMeters,
+        color: "var(--primary)",
+        fillColor: "var(--primary)",
+        fillOpacity: 0.12,
+        weight: 2
+      }).addTo(layer);
+      const label = document.createElement("span");
+      label.textContent = circle.label;
+      overlay.bindTooltip(label);
+      const path = overlay.getElement();
+      path?.setAttribute("role", "graphics-symbol");
+      path?.setAttribute("aria-label", circle.label);
+      path?.setAttribute("tabindex", "0");
+      const bounds = overlay.getBounds();
+      points.push([bounds.getSouth(), bounds.getWest()], [bounds.getNorth(), bounds.getEast()]);
+    }
+    const [first] = points;
+    if (points.length === 1 && first) {
+      map.setView(first, 13, { animate: false });
+    } else if (points.length > 1) {
+      map.fitBounds(leaflet.latLngBounds(points), { padding: [24, 24], animate: false });
+    } else {
+      map.setView([0, 0], 2, { animate: false });
+    }
+    for (const route of validRoutes) {
+      const polyline = leaflet.polyline(route.points, {
+        color: "var(--muted-foreground)",
+        weight: 2
+      }).addTo(layer);
+      if (route.label) {
+        const label = document.createElement("span");
+        label.textContent = route.label;
+        polyline.bindTooltip(label);
+        const path = polyline.getElement();
+        path?.setAttribute("role", "graphics-symbol");
+        path?.setAttribute("aria-label", route.label);
+        path?.setAttribute("tabindex", "0");
+      }
+    }
+    for (const place of validPlaces) {
+      const marker = leaflet.marker([place.lat, place.lng], {
+        icon: markerIcon(leaflet, place.id === activeIdRef.current),
+        title: place.label
+      }).addTo(layer).on("click", () => selectPlaceRef.current(place));
+      markers.set(place.id, marker);
+    }
+    return () => {
+      markers.clear();
+      layer.remove();
+    };
+  }, [contentSignature, mapReady]);
+  useEffect(() => {
+    const leaflet = leafletRef.current;
+    if (!leaflet)
+      return;
+    for (const place of mapContentRef.current.validPlaces) {
+      markersRef.current.get(place.id)?.setIcon(markerIcon(leaflet, place.id === activeId));
+    }
+  }, [activeId, contentSignature]);
+  const isFill = height === "fill";
+  const placeList = /* @__PURE__ */ jsx("ol", {
+    className: "mt-2 flex flex-col gap-0.5",
+    children: validPlaces.map((place) => {
+      const selected = place.id === activeId;
+      return /* @__PURE__ */ jsx("li", {
+        children: /* @__PURE__ */ jsxs(Button2, {
+          variant: "ghost",
+          align: "start",
+          type: "button",
+          "aria-current": selected || undefined,
+          onClick: () => selectPlace(place),
+          children: [
+            /* @__PURE__ */ jsxs("span", {
+              className: "min-w-0 flex-1",
+              children: [
+                /* @__PURE__ */ jsx("span", {
+                  className: "text-foreground/90 block text-base leading-5 break-words",
+                  children: place.label
+                }),
+                place.description ? /* @__PURE__ */ jsx("span", {
+                  className: "text-muted-foreground block text-sm leading-4 break-words",
+                  children: place.description
+                }) : null
+              ]
+            }),
+            variant === "default" ? /* @__PURE__ */ jsxs("span", {
+              "data-slot": "geo-map-coordinates",
+              className: cn2(mono, "text-muted-foreground shrink-0 pt-0.5 tabular-nums"),
+              children: [
+                place.lat.toFixed(4),
+                ", ",
+                place.lng.toFixed(4)
+              ]
+            }) : null
+          ]
+        })
+      }, place.id);
+    })
+  });
+  return /* @__PURE__ */ jsxs("div", {
+    "data-testid": "GeoMap",
+    "data-slot": "geo-map",
+    "data-height": isFill ? "fill" : undefined,
+    className: cn2(paper, "flex w-full flex-col overflow-hidden rounded-md p-2", isFill ? "h-full min-h-0" : variant === "default" && "max-w-sm"),
+    ...props,
+    children: [
+      /* @__PURE__ */ jsx("div", {
+        "data-slot": "assistant-map",
+        "data-native-tiles": tileUrl === undefined || undefined,
+        ref: containerRef,
+        role: "region",
+        "aria-label": `Map of ${validPlaces.length} places`,
+        "aria-busy": !mapReady || undefined,
+        style: isFill ? undefined : { height },
+        "data-theme": theme,
+        className: cn2(field, "relative overflow-hidden rounded-md", isFill && "min-h-40 flex-1"),
+        children: !mapReady ? /* @__PURE__ */ jsx("span", {
+          className: "text-muted-foreground absolute inset-0 flex items-center justify-center text-sm",
+          children: "Loading map"
+        }) : null
+      }),
+      showPlaces && (isFill ? /* @__PURE__ */ jsx(ScrollArea2, {
+        className: "max-h-[40%] shrink-0",
+        children: placeList
+      }) : placeList)
+    ]
+  });
+}
+
+export { GeoMap2 };

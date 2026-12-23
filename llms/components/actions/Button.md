@@ -207,6 +207,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <Button loading={isLoading} size="icon-xs" variant="ghost" aria-label="Reconnect">
           <RefreshCwIcon data-testid="Button--only"/>
         </Button>
+        <Button loading={isLoading} size="sm" variant="outline">
+          <RefreshCwIcon data-testid="Button--unmarked"/>
+          Refresh
+        </Button>
+        <Button loading={isLoading} size="sm" variant="outline" aria-label="Sync">
+          <RefreshCwIcon data-testid="Button--sole"/>
+        </Button>
       </div>);
     }
 }

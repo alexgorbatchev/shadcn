@@ -26,7 +26,7 @@ import {
 } from "../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-x6tgqrw6.js";
+} from "../../chunk-3bh94gze.js";
 import"../../chunk-5mydsjp3.js";
 // src/components/resizable/SplitView.tsx
 import {

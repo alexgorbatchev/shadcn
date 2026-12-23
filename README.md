@@ -140,11 +140,13 @@ plugins = ["bun-plugin-tailwind"]
 In `src/styles.css`, import the theme after Tailwind, then one source stylesheet for each entry point your app imports: `sources/core.css` for the package root, and `sources/<entry>.css` for an optional one, such as `sources/data-grid.css` or `sources/assistant-ui/approval-card.css`. A source stylesheet registers the files its entry loads with Tailwind, which excludes `node_modules` from [automatic scanning](https://tailwindcss.com/docs/detecting-classes-in-source-files), so your build contains the utilities of the components you use.
 
 ```css
-@import "tailwindcss";
+@import "tailwindcss" source(".");
 @import "@alexgorbatchev/shadcn/theme.css";
 @import "@alexgorbatchev/shadcn/fonts.css";
 @import "@alexgorbatchev/shadcn/sources/core.css";
 ```
+
+`source(".")` limits automatic scanning to the stylesheet's own directory. Without it, `bun-plugin-tailwind` also scans every package file in the bundle, so the build contains the utilities of components you never use. If your markup lives elsewhere, set the path to its common parent directory, relative to the stylesheet.
 
 To generate the utilities of every entry point instead, replace the source stylesheets with `@source "../node_modules/@alexgorbatchev/shadcn/dist";`, whose path is relative to your stylesheet. The result is about 40% larger than the core alone.
 

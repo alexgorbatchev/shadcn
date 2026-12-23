@@ -1,0 +1,92 @@
+import {
+  ShareMeter2
+} from "./chunk-mammcx1w.js";
+import {
+  cn2
+} from "./chunk-en44w1pn.js";
+import {
+  Button2
+} from "./chunk-3bh94gze.js";
+import {
+  pct,
+  announced
+} from "./chunk-v8ks0cfq.js";
+import {
+  paper,
+  mono
+} from "./chunk-fgmcbtyt.js";
+
+// src/components/assistant-ui/elements/QuotaBanner.tsx
+import { jsx, jsxs } from "react/jsx-runtime";
+function QuotaBanner2({
+  used,
+  limit,
+  unit,
+  resetsIn,
+  upgradeLabel,
+  onUpgrade,
+  className,
+  ...props
+}) {
+  const left = Math.max(0, limit - used);
+  const ratio = limit === 0 ? 0 : used / limit;
+  const exhausted = limit > 0 && left === 0;
+  const tight = !exhausted && ratio >= 0.9;
+  return /* @__PURE__ */ jsxs("div", {
+    "data-testid": "QuotaBanner",
+    "data-slot": "quota-banner",
+    className: cn2(cn2(paper, "flex w-full max-w-sm flex-col gap-2.5 rounded-md p-3.5"), className),
+    ...props,
+    children: [
+      /* @__PURE__ */ jsxs("div", {
+        className: "flex items-baseline gap-2",
+        children: [
+          /* @__PURE__ */ jsxs("span", {
+            className: cn2("text-base font-medium", exhausted && "text-destructive text-destructive", tight && "text-warning text-warning"),
+            children: [
+              left,
+              " ",
+              unit,
+              " left"
+            ]
+          }),
+          /* @__PURE__ */ jsxs("span", {
+            className: cn2(mono, "text-muted-foreground ms-auto tabular-nums"),
+            children: [
+              "resets in ",
+              resetsIn
+            ]
+          })
+        ]
+      }),
+      /* @__PURE__ */ jsx(ShareMeter2, {
+        label: `${unit} used`,
+        percentage: announced(pct(used, limit)),
+        valueText: `${used} of ${limit} ${unit} used`,
+        tone: exhausted ? "destructive" : tight ? "warning" : "muted"
+      }),
+      /* @__PURE__ */ jsxs("div", {
+        className: "flex items-center gap-2",
+        children: [
+          /* @__PURE__ */ jsxs("span", {
+            className: cn2(mono, "text-muted-foreground tabular-nums"),
+            children: [
+              used,
+              " of ",
+              limit,
+              " used"
+            ]
+          }),
+          /* @__PURE__ */ jsx(Button2, {
+            type: "button",
+            onClick: onUpgrade,
+            variant: "default",
+            children: upgradeLabel
+          })
+        ]
+      })
+    ]
+  });
+}
+
+export { QuotaBanner2 };
