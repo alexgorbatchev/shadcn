@@ -1,0 +1,33 @@
+import {
+  ContextDisplayRoot2
+} from "./chunk-spq2k0tj.js";
+import {
+  ContextDisplayTrigger2
+} from "./chunk-ghj1f2s3.js";
+import {
+  ContextDisplayContent2
+} from "./chunk-cs0mpvg5.js";
+import {
+  ContextDisplayValue2
+} from "./chunk-pay89xgb.js";
+
+// src/components/assistant-ui/native/ContextDisplayBar.tsx
+import { jsx, jsxs } from "react/jsx-runtime";
+function ContextDisplayBar3({ side, ...props }) {
+  return /* @__PURE__ */ jsxs(ContextDisplayRoot2, {
+    ...props,
+    children: [
+      /* @__PURE__ */ jsx(ContextDisplayTrigger2, {
+        "aria-label": "Context usage",
+        children: /* @__PURE__ */ jsx(ContextDisplayValue2, {
+          variant: "bar"
+        })
+      }),
+      /* @__PURE__ */ jsx(ContextDisplayContent2, {
+        side
+      })
+    ]
+  });
+}
+
+export { ContextDisplayBar3 };

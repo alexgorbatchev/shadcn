@@ -1,8 +1,8 @@
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import {
   useAnalyticsInput
-} from "../../chunk-gthhk560.js";
+} from "../../chunk-7jpsybag.js";
 import {
   S,
   d,
@@ -13,14 +13,14 @@ import {
 } from "../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   buttonVariants2
-} from "../../chunk-j96rq7kq.js";
+} from "../../chunk-9dt4nref.js";
 import {
   useAnalyticsCallback
-} from "../../chunk-7rgee5rs.js";
+} from "../../chunk-5mydsjp3.js";
 
 // node_modules/@shadcn/react/dist/questionnaire/index.js
 import * as p from "react";
@@ -653,7 +653,7 @@ function QuestionnaireInput({
     children: /* @__PURE__ */ jsx2(zt.Input, {
       "data-density": density,
       "data-slot": "questionnaire-input",
-      className: cn2("h-control w-full min-w-0 rounded-sm border border-input bg-secondary px-control-x py-1 text-base transition-colors outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive motion-reduce:transition-none", "selection:bg-primary selection:text-primary-foreground placeholder:text-faint-foreground", className),
+      className: cn2("h-control w-full min-w-0 rounded-sm border border-input bg-secondary px-control-x py-1 text-base text-ellipsis transition-colors outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive motion-reduce:transition-none", "selection:bg-primary selection:text-primary-foreground placeholder:text-faint-foreground", className),
       ...props,
       ...analyticsInput
     })

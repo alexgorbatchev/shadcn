@@ -1,21 +1,21 @@
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import"../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Tooltip2,
   TooltipTrigger2,
   TooltipContent2,
   Button2
-} from "../../chunk-j96rq7kq.js";
+} from "../../chunk-9dt4nref.js";
 import {
   formatShortcut2,
   foldText,
   rankEntries2
-} from "../../chunk-tx64b4c8.js";
+} from "../../chunk-ne3zr91b.js";
 import {
   SHOW_SHORTCUTS_ID,
   EDIT_SHORTCUTS_ID,
@@ -28,7 +28,7 @@ import {
   useCommand2,
   ShortcutKeys2,
   ShortcutHint2
-} from "../../chunk-71bhfp67.js";
+} from "../../chunk-5r2yxpvm.js";
 import"../../chunk-ev3xzpr4.js";
 import {
   MenuItem2,
@@ -41,7 +41,7 @@ import {
   MenuEmpty2,
   MenuSeparator2,
   MenuShortcut2
-} from "../../chunk-51j8gzhe.js";
+} from "../../chunk-9351z63q.js";
 import {
   Text2
 } from "../../chunk-m51xw4qz.js";
@@ -51,7 +51,7 @@ import {
   DescriptionTerm2,
   DescriptionDetails2,
   ConfirmationDialog2
-} from "../../chunk-vb1838mj.js";
+} from "../../chunk-ydp8t4f1.js";
 import"../../chunk-r98z3ds3.js";
 import {
   ScrollArea2
@@ -64,7 +64,7 @@ import {
   DialogFooter2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-0d4p7et5.js";
+} from "../../chunk-qa1ebng1.js";
 import"../../chunk-0nf6pg52.js";
 import"../../chunk-z4kmra1d.js";
 import {
@@ -73,22 +73,22 @@ import {
   FieldLabel2,
   FieldDescription2
 } from "../../chunk-dz7fes9e.js";
-import"../../chunk-gthhk560.js";
+import"../../chunk-7jpsybag.js";
 import {
   Input2
-} from "../../chunk-782zxbeq.js";
+} from "../../chunk-zhvzcrst.js";
 import {
   OptionSelect2
-} from "../../chunk-nzwb0msz.js";
+} from "../../chunk-jpm8z2yt.js";
 import {
   isCharacterShortcut2,
   isReservedShortcut2,
   recordShortcut2
-} from "../../chunk-jk0tj0xc.js";
+} from "../../chunk-zjwmvskz.js";
 import {
   Switch2
-} from "../../chunk-q2fb44gj.js";
-import"../../chunk-7rgee5rs.js";
+} from "../../chunk-33sq1a50.js";
+import"../../chunk-5mydsjp3.js";
 
 // src/components/shortcuts/CommandButton.tsx
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";

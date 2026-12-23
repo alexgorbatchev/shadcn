@@ -1,0 +1,110 @@
+import {
+  useDensity
+} from "./chunk-e6hk39ev.js";
+import {
+  cn2
+} from "./chunk-hfz4zr92.js";
+import {
+  useAnalyticsCallback
+} from "./chunk-5mydsjp3.js";
+
+// src/components/NumberField.tsx
+import { NumberField as NumberFieldPrimitive } from "@base-ui/react/number-field";
+import { MinusIcon, PlusIcon, MoveHorizontalIcon } from "lucide-react";
+import { jsx } from "react/jsx-runtime";
+function NumberField2({
+  analytics,
+  density,
+  className,
+  ...props
+}) {
+  const trackedOnValueCommitted = useAnalyticsCallback("NumberField", analytics, { name: "ui.commit" }, props.onValueCommitted);
+  return /* @__PURE__ */ jsx(NumberFieldPrimitive.Root, {
+    "data-density": density,
+    "data-slot": "number-field",
+    className: (state) => cn2("flex min-w-0 flex-col gap-field-gap", typeof className === "function" ? className(state) : className),
+    ...props,
+    onValueCommitted: trackedOnValueCommitted
+  });
+}
+function NumberFieldGroup2({
+  density,
+  className,
+  ...props
+}) {
+  return /* @__PURE__ */ jsx(NumberFieldPrimitive.Group, {
+    "data-density": density,
+    "data-slot": "number-field-group",
+    className: (state) => cn2("flex h-control min-w-0 items-stretch rounded-sm border border-input bg-secondary text-foreground transition-colors focus-within:border-ring focus-within:ring-1 focus-within:ring-ring data-disabled:opacity-50 motion-reduce:transition-none", typeof className === "function" ? className(state) : className),
+    ...props
+  });
+}
+function NumberFieldInput2({
+  density,
+  className,
+  ...props
+}) {
+  return /* @__PURE__ */ jsx(NumberFieldPrimitive.Input, {
+    "data-density": density,
+    "data-slot": "number-field-input",
+    className: (state) => cn2("min-w-0 flex-1 bg-transparent px-control-x text-center text-sm text-ellipsis tabular-nums outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed", typeof className === "function" ? className(state) : className),
+    ...props
+  });
+}
+function NumberFieldDecrement2({
+  density,
+  className,
+  children = /* @__PURE__ */ jsx(MinusIcon, {}),
+  ...props
+}) {
+  return /* @__PURE__ */ jsx(NumberFieldPrimitive.Decrement, {
+    "data-density": density,
+    "data-slot": "number-field-decrement",
+    className: (state) => cn2("flex w-control shrink-0 items-center justify-center rounded-s-sm outline-none hover:bg-muted focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5", typeof className === "function" ? className(state) : className),
+    ...props,
+    children
+  });
+}
+function NumberFieldIncrement2({
+  density,
+  className,
+  children = /* @__PURE__ */ jsx(PlusIcon, {}),
+  ...props
+}) {
+  return /* @__PURE__ */ jsx(NumberFieldPrimitive.Increment, {
+    "data-density": density,
+    "data-slot": "number-field-increment",
+    className: (state) => cn2("flex w-control shrink-0 items-center justify-center rounded-e-sm outline-none hover:bg-muted focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5", typeof className === "function" ? className(state) : className),
+    ...props,
+    children
+  });
+}
+function NumberFieldScrubArea2({
+  density,
+  className,
+  ...props
+}) {
+  return /* @__PURE__ */ jsx(NumberFieldPrimitive.ScrubArea, {
+    "data-density": density,
+    "data-slot": "number-field-scrub-area",
+    className: (state) => cn2("flex w-fit cursor-ew-resize items-center gap-control-gap text-sm font-medium", typeof className === "function" ? className(state) : className),
+    ...props
+  });
+}
+function NumberFieldScrubAreaCursor2({
+  density,
+  className,
+  children = /* @__PURE__ */ jsx(MoveHorizontalIcon, {}),
+  ...props
+}) {
+  const resolvedDensity = useDensity(density);
+  return /* @__PURE__ */ jsx(NumberFieldPrimitive.ScrubAreaCursor, {
+    "data-density": resolvedDensity,
+    "data-slot": "number-field-scrub-area-cursor",
+    className: (state) => cn2("z-50 font-sans text-sm text-foreground [&_svg]:size-5", typeof className === "function" ? className(state) : className),
+    ...props,
+    children
+  });
+}
+
+export { NumberField2, NumberFieldGroup2, NumberFieldInput2, NumberFieldDecrement2, NumberFieldIncrement2, NumberFieldScrubArea2, NumberFieldScrubAreaCursor2 };
