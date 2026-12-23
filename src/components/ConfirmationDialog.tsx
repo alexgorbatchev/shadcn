@@ -56,7 +56,7 @@ export function ConfirmationDialog({
         <ScrollArea>
           <AlertDialogDescription>{description}</AlertDialogDescription>
           {error && (
-            <Alert variant="destructive">
+            <Alert variant="destructive" className="mt-panel">
               <CircleAlertIcon aria-hidden="true" />
               <AlertDescription>{error}</AlertDescription>
             </Alert>

@@ -19,3 +19,19 @@ export const Default: Story = {
 };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };
 export const DarkTheme: Story = { ...Default, globals: { theme: "dark" }, play: Default.play };
+/** When the reason and the actions need two lines, the actions stay together on the second. */
+export const NarrowActions: Story = {
+  ...Default,
+  render: (args) => (
+    <div className="w-72">
+      <StoppedRun {...args} />
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const top = (name: string): number => canvas.getByRole("button", { name }).getBoundingClientRect().top;
+    await expect(top("Continue")).toBeGreaterThan(
+      canvas.getByText("Stopped by user").getBoundingClientRect().bottom - 1,
+    );
+    await expect(top("Discard")).toBe(top("Continue"));
+  },
+};

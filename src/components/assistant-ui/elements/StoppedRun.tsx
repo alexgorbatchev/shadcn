@@ -48,14 +48,16 @@ export function StoppedRun({
           <span className="min-w-0 wrap-anywhere">{reason}</span>
         </span>
 
-        <Button type="button" onClick={onContinue} variant="ghost">
-          <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
-          Continue
-        </Button>
-        <Button type="button" onClick={onDiscard} variant="ghost">
-          <XIcon aria-hidden="true" data-icon="inline-start" />
-          Discard
-        </Button>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" onClick={onContinue} variant="ghost">
+            <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
+            Continue
+          </Button>
+          <Button type="button" onClick={onDiscard} variant="ghost">
+            <XIcon aria-hidden="true" data-icon="inline-start" />
+            Discard
+          </Button>
+        </div>
       </div>
     </div>
   );

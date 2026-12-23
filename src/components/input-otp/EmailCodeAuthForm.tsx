@@ -200,7 +200,7 @@ function EmailCodeAuthForm({
                 <CheckIcon data-icon="inline-start" />
                 Verify
               </Button>
-              <div className="flex flex-wrap justify-between gap-control-gap">
+              <div className="flex flex-wrap gap-control-gap *:grow">
                 <Button type="button" variant="ghost" onClick={changeEmail} disabled={isBusy}>
                   <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
                   Use a different email

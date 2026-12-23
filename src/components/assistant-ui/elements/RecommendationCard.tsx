@@ -69,7 +69,7 @@ export function RecommendationCard({
                 <span className={cn(mono, "text-muted-foreground")}>{confidenceLabel}</span>
               </div>
             )}
-            <div className="ms-auto flex flex-wrap items-center gap-2">
+            <div className="ms-auto flex flex-wrap items-center justify-end gap-control-gap">
               {onReject && (
                 <Button type="button" onClick={onReject} variant="ghost">
                   <XIcon aria-hidden="true" data-icon="inline-start" />

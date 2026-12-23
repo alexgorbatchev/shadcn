@@ -51,7 +51,10 @@ function SelectValue({ density, className, children, ...props }: SelectValueProp
       data-density={density}
       data-slot="select-value"
       className={(state) =>
-        cn("flex flex-1 text-start control-text-trim", typeof className === "function" ? className(state) : className)
+        cn(
+          "flex min-w-0 flex-1 text-start control-text-trim *:data-[slot=control-label]:min-w-0 *:data-[slot=control-label]:overflow-x-clip *:data-[slot=control-label]:text-ellipsis",
+          typeof className === "function" ? className(state) : className,
+        )
       }
       render={({ children: label, ...valueProps }) => <span {...valueProps}>{wrapControlText(label)}</span>}
       {...props}
@@ -73,7 +76,7 @@ function SelectTrigger({ density, className, size = "default", children, ...prop
       data-size={size}
       className={(state) =>
         cn(
-          "relative touch-target flex w-fit items-center justify-between gap-control-gap rounded-sm border border-input bg-transparent py-2 pe-2 ps-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive data-placeholder:text-muted-foreground data-[size=default]:h-control data-[size=sm]:h-control-sm data-[size=sm]:rounded-sm *:data-[slot=select-value]:overflow-x-clip *:data-[slot=select-value]:overflow-y-visible *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-control-gap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          "relative touch-target flex w-fit max-w-full items-center justify-between gap-control-gap rounded-sm border border-input bg-transparent py-2 pe-2 ps-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive data-placeholder:text-muted-foreground data-[size=default]:h-control data-[size=sm]:h-control-sm data-[size=sm]:rounded-sm *:data-[slot=select-value]:overflow-x-clip *:data-[slot=select-value]:overflow-y-visible *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-control-gap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
           typeof className === "function" ? className(state) : className,
         )
       }

@@ -127,6 +127,39 @@ test("allows intentional nested scrolling while the marked surface remains stati
   expect(report).not.toHaveBeenCalled();
 });
 
+test("reports content cut off by a surface that must keep it reachable", async () => {
+  surface.style.overflow = "hidden";
+  const report = monitor();
+  await settle();
+  expect(report).not.toHaveBeenCalled();
+  surface.setAttribute("data-clip", "none");
+  await expect.poll(() => report.mock.calls.length).toBe(1);
+  expect(report.mock.calls[0]?.[0].message).toContain('<div id="guarded"> (clipped: 300px > 100px)');
+});
+
+test("allows clipping behind a nested drawer and while the height changes", async () => {
+  const drawer = document.createElement("div");
+  drawer.setAttribute("data-nested-drawer-open", "");
+  drawer.style.cssText = "height:100px;transition:height 200ms";
+  document.body.append(drawer);
+  onTestFinished(() => drawer.remove());
+  drawer.append(surface);
+  surface.setAttribute("data-clip", "none");
+  surface.style.cssText = "width:100px;height:100%;overflow:hidden";
+  const report = monitor();
+  await settle();
+  expect(report).not.toHaveBeenCalled();
+
+  drawer.style.height = "300px";
+  drawer.removeAttribute("data-nested-drawer-open");
+  await Promise.all(drawer.getAnimations().map((animation) => animation.finished));
+  await settle();
+  expect(report).not.toHaveBeenCalled();
+
+  drawer.style.height = "100px";
+  await expect.poll(() => report.mock.calls.length).toBe(1);
+});
+
 test("disconnect cancels pending checks and releases observers and listeners", async () => {
   const report = vi.fn<(error: Error) => void>();
   const disconnect = observeScrollGuards(document, report);

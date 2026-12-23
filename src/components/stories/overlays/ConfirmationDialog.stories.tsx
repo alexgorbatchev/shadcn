@@ -60,7 +60,10 @@ export const Failed: Story = {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Remove" }));
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("alertdialog");
     await userEvent.click(within(dialog).getByRole("button", { name: "Remove image" }));
-    await expect(await within(dialog).findByRole("alert")).toHaveTextContent("The action could not be completed.");
+    const alert = await within(dialog).findByRole("alert");
+    await expect(alert).toHaveTextContent("The action could not be completed.");
+    const description = within(dialog).getByText("The current image will be removed.");
+    await expect(alert.getBoundingClientRect().top - description.getBoundingClientRect().bottom).toBeGreaterThan(7);
     await expect(dialog).not.toHaveTextContent("Private removal diagnostic");
     await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
   },

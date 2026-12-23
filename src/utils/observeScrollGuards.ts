@@ -6,6 +6,18 @@ function throwViolation(error: Error): never {
   throw error;
 }
 
+// A surface marked `data-clip="none"` hides its overflow only to round its corners, so content below its edge is out of
+// reach. While a drawer steps back behind a nested one, or changes height, its content is clipped on purpose; the end of
+// that transition schedules another check.
+function isClippingContent(element: Element, style: CSSStyleDeclaration): boolean {
+  if (element.getAttribute("data-clip") !== "none" || !["hidden", "clip"].includes(style.overflowY)) return false;
+  if (element.scrollHeight <= element.clientHeight + 1) return false;
+  if (element.closest("[data-nested-drawer-open]")) return false;
+  return !element.parentElement
+    ?.getAnimations()
+    .some((animation) => animation instanceof CSSTransition && animation.transitionProperty === "height");
+}
+
 function getViolation(element: Element, view: Window): string | undefined {
   if (!element.getClientRects().length) return undefined;
   const style = view.getComputedStyle(element);
@@ -16,6 +28,9 @@ function getViolation(element: Element, view: Window): string | undefined {
   }
   if (["auto", "scroll"].includes(style.overflowY) && element.scrollHeight > element.clientHeight) {
     axes.push(`vertical: ${element.scrollHeight}px > ${element.clientHeight}px`);
+  }
+  if (isClippingContent(element, style)) {
+    axes.push(`clipped: ${element.scrollHeight}px > ${element.clientHeight}px`);
   }
   if (!axes.length) return undefined;
   const slot = element.getAttribute("data-slot");

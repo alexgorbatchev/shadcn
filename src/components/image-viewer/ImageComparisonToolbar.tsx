@@ -57,7 +57,7 @@ interface IToolbarSectionProps {
 
 function ToolbarSection({ title, titleId, children }: IToolbarSectionProps): ReactElement {
   return (
-    <div data-slot="image-comparison-toolbar-section" className="flex min-w-0 grow items-center @md:grow-0">
+    <div data-slot="image-comparison-toolbar-section" className="flex max-w-full grow items-center @md:grow-0">
       {/* The options name themselves; keeping group titles screen-reader-only lets the bar fit in one row. */}
       <span id={titleId} className="sr-only">
         {title}
@@ -164,7 +164,8 @@ export function ImageComparisonToolbar({
           </ToggleGroup>
         </ToolbarSection>
         {mode === "toggle" && (
-          <div className="flex items-center gap-2">
+          // The button takes a line of its own when it does not fit beside the group, so neither covers the other.
+          <div className="flex flex-wrap items-center gap-2">
             <ToolbarSection title="Shown image" titleId={`${id}-side`}>
               <ToggleGroup
                 aria-labelledby={`${id}-side`}
@@ -186,7 +187,7 @@ export function ImageComparisonToolbar({
               variant="outline"
               size="sm"
               density={density}
-              className="touch-none"
+              className="grow touch-none @md:grow-0"
               aria-label={holdLabel}
               title={holdLabel}
               onPointerDown={(event) => {

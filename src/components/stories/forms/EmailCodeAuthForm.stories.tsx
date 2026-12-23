@@ -128,6 +128,27 @@ export const Resend: Story = {
   },
 };
 
+/** The two secondary actions line up with the submit button on both sides, on one row or two. */
+export const NarrowActions: Story = {
+  decorators: [
+    (Story) => (
+      <div className="w-72">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await requestCode(canvasElement);
+    const verify = canvas.getByRole("button", { name: "Verify" }).getBoundingClientRect();
+    for (const name of ["Use a different email", "Resend code"]) {
+      const action = canvas.getByRole("button", { name }).getBoundingClientRect();
+      await expect(action.left).toBeCloseTo(verify.left, 0);
+      await expect(action.right).toBeCloseTo(verify.right, 0);
+    }
+  },
+};
+
 export const ChangeEmail: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);

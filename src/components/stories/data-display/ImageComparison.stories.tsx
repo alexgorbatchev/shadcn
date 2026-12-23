@@ -236,6 +236,26 @@ export const ShownSide: Story = {
   },
 };
 
+/** On a phone the hold button moves below the image choice instead of covering it. */
+export const PhoneToolbar: Story = {
+  globals: { density: "touch" },
+  decorators: [
+    (Story) => (
+      <div className="h-150 w-85">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const after = await canvas.findByRole("button", { name: "After" });
+    const hold = canvas.getByRole("button", { name: "Hold to show before" });
+    await expect(after.scrollWidth).toBeLessThanOrEqual(after.clientWidth);
+    await expect(after.getBoundingClientRect().bottom).toBeLessThanOrEqual(hold.getBoundingClientRect().top);
+    await expect(after.getBoundingClientRect().right).toBeCloseTo(hold.getBoundingClientRect().right, 0);
+  },
+};
+
 export const Swipe: Story = {
   args: { defaultMode: "swipe" },
   play: async ({ canvasElement, userEvent }) => {

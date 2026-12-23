@@ -154,3 +154,26 @@ export const FullWidth: Story = {
     await expect(trigger.getBoundingClientRect().width).toEqual(384);
   },
 };
+
+const longLabel = "Invite only: new users join through an account invitation";
+/** A value longer than its trigger ends in an ellipsis, and the chevron stays visible. */
+export const LongValue: Story = {
+  args: { width: "full", options: [{ value: "invite", label: longLabel }], defaultValue: "invite" },
+  decorators: [
+    (Story) => (
+      <div className="w-60">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole("combobox", { name: "Runtime" });
+    const frame = trigger.getBoundingClientRect();
+    const text = within(trigger).getByText(longLabel);
+    await expect(text.getBoundingClientRect().right).toBeLessThan(frame.right);
+    await expect(text.scrollWidth).toBeGreaterThan(text.clientWidth);
+    await expect(trigger.querySelector("svg")!.getBoundingClientRect().right).toBeLessThan(frame.right);
+  },
+};
+/** A trigger sized to its value never grows past its container. */
+export const LongValueFit: Story = { ...LongValue, args: { ...LongValue.args, width: "fit" } };

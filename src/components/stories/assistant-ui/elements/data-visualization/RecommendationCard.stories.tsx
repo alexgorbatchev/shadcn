@@ -68,6 +68,24 @@ export const CustomActions: Story = {
     await expect(args.onAccept).toHaveBeenCalledOnce();
   },
 };
+/** Actions that do not fit on one row stay at the end of the card. */
+export const NarrowActions: Story = {
+  args: CustomActions.args,
+  decorators: [
+    (Story) => (
+      <div className="w-76">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const accept = canvas.getByRole("button", { name: "Go" }).getBoundingClientRect();
+    const alternatives = canvas.getByRole("button", { name: "More like this" }).getBoundingClientRect();
+    await expect(accept.top).toBeGreaterThan(alternatives.top);
+    await expect(accept.right).toBeCloseTo(alternatives.right, 0);
+  },
+};
 export const WithoutActions: Story = {
   args: { ...Default.args, onAccept: undefined, onAlternatives: undefined },
   play: async ({ canvasElement }) => {
