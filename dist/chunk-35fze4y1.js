@@ -2376,7 +2376,7 @@ var itemVariants = cva2("has-data-[slot=item-link]:relative has-[[data-slot=item
   variants: {
     variant: {
       default: "border-transparent",
-      outline: "border-border [&:is(button)]:border-input",
+      outline: "border-border has-data-[slot=item-link]:border-input [&:is(a,button)]:border-input",
       muted: "border-transparent bg-muted/50"
     },
     size: {
