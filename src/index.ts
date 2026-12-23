@@ -156,6 +156,13 @@ export type { IActionBarProps, IActionBarRowProps } from "./components/ActionBar
 export { ErrorSummary, ErrorSummaryItem } from "./components/ErrorSummary.js";
 export type { IErrorSummaryProps, IErrorSummaryItemProps } from "./components/ErrorSummary.js";
 export { Outline, OutlineSection, OutlineItem } from "./components/Outline.js";
+export {
+  TreeDiagram,
+  type ITreeDiagramProps,
+  type ITreeDiagramNode,
+  type ITreeDiagramAction,
+  type TreeDiagramState,
+} from "./components/TreeDiagram.js";
 export { DataViewer, formatDataLabel } from "./components/DataViewer.js";
 export type { DataViewerProps } from "./components/DataViewer.js";
 export { JsonViewer } from "./components/JsonViewer.js";
