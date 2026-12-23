@@ -13,7 +13,9 @@ export default defineConfig({
   testMatch: "*.pw.ts",
   workers: 1,
   retries: 0,
-  timeout: 600_000,
+  // One test runs a whole suite. Coverage of the full catalog takes about ten minutes on a busy machine; each story has
+  // its own limit in stories.pw.ts.
+  timeout: 1_800_000,
   reporter: "list",
   outputDir: "../.tmp/storybook-results",
   snapshotPathTemplate: "{testDir}/../{arg}{ext}",
