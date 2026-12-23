@@ -27,9 +27,11 @@ function ControlledSelectionMap(props: GeoMapHarnessProps): ReactElement {
   );
 }
 
+/** The first map on a page also loads the map library, which can take seconds on a busy machine. */
+const MAP_LOAD = { timeout: 10_000 };
 async function waitForMap(canvasElement: HTMLElement, name = "Map of 2 places"): Promise<HTMLElement> {
   const region = within(canvasElement).getByRole("region", { name });
-  await waitFor(() => expect(region).not.toHaveAttribute("aria-busy", "true"));
+  await waitFor(() => expect(region).not.toHaveAttribute("aria-busy", "true"), MAP_LOAD);
   return region;
 }
 const meta: Meta<typeof GeoMap> = {
@@ -63,7 +65,7 @@ export const Selection: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const region = canvas.getByRole("region", { name: "Map of 2 places" });
-    await waitFor(() => expect(region).not.toHaveAttribute("aria-busy", "true"));
+    await waitFor(() => expect(region).not.toHaveAttribute("aria-busy", "true"), MAP_LOAD);
     await userEvent.click(canvas.getByRole("button", { name: /Paris Second stop/ }));
     await expect(args.onSelect).toHaveBeenLastCalledWith("paris");
     await expect(canvas.getByRole("button", { name: /Paris Second stop/ })).toHaveAttribute("aria-current", "true");
@@ -90,9 +92,7 @@ export const RouteLabel: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await waitFor(() =>
-      expect(canvas.getByRole("region", { name: "Map of 2 places" })).not.toHaveAttribute("aria-busy", "true"),
-    );
+    await waitForMap(canvasElement);
     const route = await canvas.findByRole("graphics-symbol", { name: "London to Paris" });
     route.focus();
     await expect(await canvas.findByText("London to Paris")).toBeVisible();
@@ -118,7 +118,7 @@ export const Empty: Story = {
   args: { places: [], routes: [] },
   play: async ({ canvasElement }) => {
     const region = within(canvasElement).getByRole("region", { name: "Map of 0 places" });
-    await waitFor(() => expect(region).not.toHaveAttribute("aria-busy", "true"));
+    await waitFor(() => expect(region).not.toHaveAttribute("aria-busy", "true"), MAP_LOAD);
     await expect(within(region).getByRole("button", { name: "Zoom in" })).toBeVisible();
   },
 };
