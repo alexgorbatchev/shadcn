@@ -1,6 +1,6 @@
 import {
   ScheduleCard2
-} from "../../../chunk-n9pvysys.js";
+} from "../../../chunk-hffmgjry.js";
 import"../../../chunk-e1zc67xj.js";
 import"../../../chunk-q2fb44gj.js";
 import"../../../chunk-7rgee5rs.js";

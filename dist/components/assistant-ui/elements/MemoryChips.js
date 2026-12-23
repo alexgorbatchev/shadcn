@@ -1,6 +1,6 @@
 import {
   MemoryChips2
-} from "../../../chunk-7j2tenjr.js";
+} from "../../../chunk-9rpqqp3f.js";
 import"../../../chunk-e1zc67xj.js";
 import"../../../chunk-j96rq7kq.js";
 import"../../../chunk-311evavt.js";

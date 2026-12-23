@@ -1,6 +1,6 @@
 import {
   MessageAttachments2
-} from "../../../chunk-tjweqmhc.js";
+} from "../../../chunk-1p5z4yh6.js";
 import"../../../chunk-e1zc67xj.js";
 import"../../../chunk-j96rq7kq.js";
 import"../../../chunk-311evavt.js";

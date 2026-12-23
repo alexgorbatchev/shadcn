@@ -1,6 +1,6 @@
 import {
   PermissionGrant2
-} from "../../../chunk-gykqg7qc.js";
+} from "../../../chunk-mafyygqr.js";
 import"../../../chunk-vxvaaptq.js";
 import"../../../chunk-e1zc67xj.js";
 import"../../../chunk-j96rq7kq.js";

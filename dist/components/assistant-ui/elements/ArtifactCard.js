@@ -1,6 +1,6 @@
 import {
   ArtifactCard2
-} from "../../../chunk-9aamst5x.js";
+} from "../../../chunk-8c75td6s.js";
 import"../../../chunk-xkx7f1vk.js";
 import"../../../chunk-e1zc67xj.js";
 import"../../../chunk-j96rq7kq.js";

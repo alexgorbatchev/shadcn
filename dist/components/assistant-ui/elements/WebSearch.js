@@ -1,6 +1,6 @@
 import {
   WebSearch2
-} from "../../../chunk-83stj22e.js";
+} from "../../../chunk-zg9yzzj5.js";
 import"../../../chunk-xkx7f1vk.js";
 import"../../../chunk-e1zc67xj.js";
 import"../../../chunk-hfz4zr92.js";

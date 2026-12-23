@@ -1,6 +1,6 @@
 import {
   ComposerAttachmentChip2
-} from "../../../chunk-vxpw02b7.js";
+} from "../../../chunk-5h91m0ab.js";
 import"../../../chunk-e1zc67xj.js";
 import"../../../chunk-0yvjztrv.js";
 import"../../../chunk-j96rq7kq.js";

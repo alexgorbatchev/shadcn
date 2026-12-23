@@ -326,6 +326,16 @@ Generated from the public package exports and Storybook sources.
 - [ToolFallbackRoot](./llms/components/assistant-ui/native/tools-approvals/ToolFallbackRoot.md)
 - [ToolGroup](./llms/components/assistant-ui/native/tools-approvals/ToolGroup.md)
 
+## commands
+
+- [CommandButton](./llms/components/commands/CommandButton.md)
+- [CommandMenuItems](./llms/components/commands/CommandMenuItems.md)
+- [CommandPalette](./llms/components/commands/CommandPalette.md)
+- [CommandProvider](./llms/components/commands/CommandProvider.md)
+- [ShortcutEditor](./llms/components/commands/ShortcutEditor.md)
+- [ShortcutHint](./llms/components/commands/ShortcutHint.md)
+- [ShortcutList](./llms/components/commands/ShortcutList.md)
+
 ## data-display
 
 - [AnalyticsChart](./llms/components/data-display/AnalyticsChart.md)

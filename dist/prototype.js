@@ -2105,6 +2105,18 @@ var package_default = {
       types: "./dist/components/command/index.d.ts",
       import: "./dist/components/command/index.js"
     },
+    "./command-core": {
+      types: "./dist/components/command-core/index.d.ts",
+      import: "./dist/components/command-core/index.js"
+    },
+    "./command-palette": {
+      types: "./dist/components/command-palette/index.d.ts",
+      import: "./dist/components/command-palette/index.js"
+    },
+    "./shortcuts": {
+      types: "./dist/components/shortcuts/index.d.ts",
+      import: "./dist/components/shortcuts/index.js"
+    },
     "./resizable": {
       types: "./dist/components/resizable/index.d.ts",
       import: "./dist/components/resizable/index.js"
@@ -3144,6 +3156,7 @@ var package_default = {
     "@storybook/addon-docs": "^10.6.1",
     "@storybook/react-vite": "^10.6.1",
     "@tailwindcss/vite": "^4.3.3",
+    "@tanstack/hotkeys": "1.1.0",
     "@tanstack/react-store": "0.11.2",
     "@tanstack/react-table": "9.2.8",
     "@tanstack/react-virtual": "3.14.13",
@@ -3245,6 +3258,7 @@ var package_default = {
     "@json-render/core": "0.21.1",
     "@json-render/react": "0.21.1",
     "@shadcn/react": "0.3.1",
+    "@tanstack/hotkeys": "1.1.0",
     "@tanstack/react-table": "9.2.8",
     "@tanstack/react-virtual": "^3.14.13",
     "@tiptap/core": "^3.32.0",
@@ -3412,6 +3426,9 @@ var package_default = {
       optional: true
     },
     "@date-fns/tz": {
+      optional: true
+    },
+    "@tanstack/hotkeys": {
       optional: true
     },
     "@tanstack/react-table": {

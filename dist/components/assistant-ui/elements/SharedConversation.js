@@ -1,6 +1,6 @@
 import {
   SharedConversation2
-} from "../../../chunk-ftj7wwaw.js";
+} from "../../../chunk-s34arr5b.js";
 import"../../../chunk-e1zc67xj.js";
 import"../../../chunk-j96rq7kq.js";
 import"../../../chunk-311evavt.js";

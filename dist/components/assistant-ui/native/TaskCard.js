@@ -1,8 +1,8 @@
 import {
   TaskCard2
-} from "../../../chunk-wmhzmjeb.js";
+} from "../../../chunk-72ev20gw.js";
 import"../../../chunk-1s7af44v.js";
-import"../../../chunk-snaxpmag.js";
+import"../../../chunk-13rf0ysh.js";
 import"../../../chunk-4qexq9f1.js";
 import"../../../chunk-t6hskaa5.js";
 import"../../../chunk-etshrzwh.js";

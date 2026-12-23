@@ -1,6 +1,6 @@
 import {
   RecommendationCard2
-} from "../../../chunk-x292d8dy.js";
+} from "../../../chunk-y7z9ha8c.js";
 import"../../../chunk-vxvaaptq.js";
 import"../../../chunk-e1zc67xj.js";
 import"../../../chunk-j96rq7kq.js";
