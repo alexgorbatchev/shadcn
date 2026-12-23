@@ -19,7 +19,7 @@ Standalone Bun/TypeScript React component package with a local Storybook preview
 - Ordinary test suites: `just test` (prototype, Storybook interactions, native browser, package rendering, and built-preview checks; specialized coverage, contrast, reduced-motion, and visual suites remain separate)
 - Package verification: `just test-package` (builds and installs the archive in isolated consumers; checks declarations and development/production rendering)
 - Browser interactions: `just test-stories` (Storybook stories tagged `test` in headless Chromium; accepts file filters and --testNamePattern)
-- Text contrast: `just test-contrast` (all tested stories in Chromium across light/dark themes and comfortable/compact density; violations fail)
+- Text contrast: `just test-contrast` (all tested stories in Chromium across light/dark themes and comfortable/compact density, plus the `shadcn` preset at comfortable density; violations fail)
 - Visual regression: `just test-visual` (selected stories across themes, densities, desktop and mobile widths); review intentional baseline updates with `just test-visual-update` on Ubuntu 24.04
 - Native browser checks: `just test-native` (Chromium checks including Carousel with reduced motion; Drawer also runs in Linux WebKit)
 - Reduced-motion interactions: `just test-reduced-motion` (full Storybook catalog with native reduced-motion preference)
@@ -71,6 +71,17 @@ Standalone Bun/TypeScript React component package with a local Storybook preview
 - ThemeProvider owns the document palette and design preset. Keep the default `devhost` preset and opt-in `shadcn` Neutral preset independent of light/dark/system mode and density. DensityProvider supplies both React context and CSS variables; portal content must resolve density through context.
 - A `PortalProvider` container applies to the outermost popup. Every portaled component attaches `usePortalNode` to its Base UI portal and provides that node to its content through `PortalProvider`, so nested popups render inside their parent's portal, where Base UI places them without a container and a modal popup counts them as inside it. Keep `@base-ui/utils` pinned to the version `@base-ui/react` requires.
 - Keep the default `devhost` preset's rectangular corners at 4px or less through the `--radius-*` tokens in `src/theme.css`; the `shadcn` preset uses its upstream radius scale. Reserve `rounded-full` for circular and pill shapes such as avatars, radio indicators, slider thumbs, and scrollbar thumbs. Preserve framed floating surfaces, semantic palette tokens, and reduced-motion behavior. Avoid hardcoded palette classes and scale/bounce transitions.
+- Keep shapes square in the default preset: badges, tags, chips, and labels use the small `--radius-*` corners, never pills.
+- Give every text action button a leading icon that names the action, including Cancel, Save, and confirm buttons in dialogs. Choices, filters, and segmented options can use text alone.
+- Centre a leading icon on the first line of its text, so it stays in place when the text wraps or gains a second line. Use `IconText` or an equivalent first-line slot instead of centring on the whole block.
+- In lists of records, align each kind of value in a column across rows. Draw an item's title brighter than its description and metadata.
+- Keep a header that opens content, such as an accordion trigger, visibly distinct from the content below it.
+- Make an action look like a control at rest. An icon that can be pressed, such as unpin, is a button with an accessible name, not a passive marker.
+- Read-only fields look read-only and cannot be resized.
+- Open a field's popup at the full width of the field by default.
+- When a toolbar does not fit, move its last controls into an overflow menu instead of clipping or scrolling them.
+- Give a control that stands alone, such as a carousel arrow or a Close button, the large hit area (`hitArea="large"` on `Button`). A scroll container clips focus rings and hit areas, so leave room for them inside it.
+- Keep control boundaries at 3:1 contrast or more and text at 4.5:1 in both presets; `just test-contrast` covers text in both.
 - Drive pointer-following effects, such as the Card `hero` spotlight (`useCardSpotlight` with the `card-spotlight` theme utility), by writing CSS variables to the element once per animation frame; never store pointer positions in React state. While the pointer is inside, recompute on scroll, viewport resize, and element resize; browsers send no pointer events when content moves under a stationary pointer. Leave forced colors to the browser, which drops gradient backgrounds and restores the native border; never opt out with `forced-color-adjust`.
 
 ## Storybook and Validation
