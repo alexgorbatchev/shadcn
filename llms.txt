@@ -370,6 +370,7 @@ Generated from the public package exports and Storybook sources.
 - [TableResponsive](./llms/components/data-display/TableResponsive.md)
 - [Text](./llms/components/data-display/Text.md): Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg), `tone` (default, muted, faint, primary, success, warning, destructive), `weight`, and `align`. `truncate` keeps one line with an ellipsis, and `lines` (2 to 6) keeps at most that many lines with one; otherwise long words wrap. Either marks the text with `data-clamp`, which a Kanban card checks before offering its whole text in a tooltip. `tabular` aligns digits. Use `render={<span />}` for inline text, or another element such as `<li />` or `<time />`.
 - [TextDiff](./llms/components/data-display/TextDiff.md)
+- [TreeDiagram](./llms/components/data-display/TreeDiagram.md)
 - [VirtualDataGrid](./llms/components/data-display/VirtualDataGrid.md)
 - [VirtualTable](./llms/components/data-display/VirtualTable.md)
 - [WeatherForecast](./llms/components/data-display/WeatherForecast.md): WeatherForecast renders several WeatherSummary days as a list named by `label`. Each day takes an `id` plus the WeatherSummary day fields; `unit` and `locale` apply to every day. `variant="strip"` (default) shows compact days side by side and wraps them to the available width; `variant="list"` shows one detailed day per row.

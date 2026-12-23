@@ -28,6 +28,7 @@ import {
   Outline2,
   OutlineSection2,
   OutlineItem2,
+  TreeDiagram2,
   formatDataLabel2,
   DataViewer2,
   JsonViewer2,
@@ -209,7 +210,7 @@ import {
   formatDuration2,
   formatBytes2,
   SelectionAction2
-} from "./chunk-6jnfg1t5.js";
+} from "./chunk-g7bqygn7.js";
 import {
   Toolbar2,
   ToolbarButton2,
@@ -965,6 +966,7 @@ export {
   TooltipContent2 as TooltipContent,
   TooltipProvider2 as TooltipProvider,
   TooltipTrigger2 as TooltipTrigger,
+  TreeDiagram2 as TreeDiagram,
   WeatherForecast2 as WeatherForecast,
   WeatherSummary2 as WeatherSummary,
   WorkspaceSwitcher2 as WorkspaceSwitcher,

@@ -28,7 +28,7 @@ import {
   PaginationPrevious2,
   PaginationNext2,
   PaginationEllipsis2
-} from "../../chunk-6jnfg1t5.js";
+} from "../../chunk-g7bqygn7.js";
 import"../../chunk-4ke12e9z.js";
 import {
   MenuPopup,
