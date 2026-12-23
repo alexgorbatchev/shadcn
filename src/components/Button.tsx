@@ -46,10 +46,10 @@ const buttonVariants = cva(
         // Inline buttons sit in running text, which sets their size; the touch floor applies to standalone controls.
         inline: "h-auto min-w-0 gap-1 border-0 p-0 leading-[inherit]",
         default:
-          "relative touch-target h-control gap-control-gap px-control-x has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 control-text-trim",
+          "relative touch-target h-control gap-control-gap px-control-x has-data-[icon=inline-end]:pe-control-icon-x has-data-[icon=inline-start]:ps-control-icon-x control-text-trim",
         xs: "relative touch-target h-control-xs gap-1 rounded-sm px-2 text-xs in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3 control-text-trim",
-        sm: "relative touch-target h-control-sm gap-1 rounded-sm px-control-x text-sm in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3.5 control-text-trim",
-        lg: "relative touch-target h-control-lg gap-control-gap px-control-x has-data-[icon=inline-end]:pe-2 has-data-[icon=inline-start]:ps-2 control-text-trim",
+        sm: "relative touch-target h-control-sm gap-1 rounded-sm px-control-x text-sm in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-control-sm-icon-x has-data-[icon=inline-start]:ps-control-sm-icon-x [&_svg:not([class*='size-'])]:size-3.5 control-text-trim",
+        lg: "relative touch-target h-control-lg gap-control-gap px-control-x has-data-[icon=inline-end]:pe-control-icon-x has-data-[icon=inline-start]:ps-control-icon-x control-text-trim",
         icon: "relative touch-target size-control",
         "icon-xs":
           "relative touch-target size-control-xs rounded-sm in-data-[slot=button-group]:rounded-sm [&_svg:not([class*='size-'])]:size-3",

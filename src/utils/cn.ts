@@ -10,6 +10,8 @@ const mergeClasses = extendTailwindMerge({
         "control-sm",
         "control-lg",
         "control-x",
+        "control-icon-x",
+        "control-sm-icon-x",
         "control-gap",
         "tag",
         "tag-x",

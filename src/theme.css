@@ -63,6 +63,9 @@
   --spacing-control-frame: var(--ag-control-h);
   --spacing-control-lg: calc(var(--ag-control-h) + 4px);
   --spacing-control-x: var(--ag-control-x);
+  /* An icon looks lighter than text, so its side of a control sits slightly closer to the edge in every density. */
+  --spacing-control-icon-x: max(8px, calc(var(--ag-control-x) - 2px));
+  --spacing-control-sm-icon-x: max(6px, calc(var(--ag-control-x) - 4px));
   --spacing-control-gap: var(--ag-control-gap);
   --spacing-tag: var(--ag-tag-h);
   --spacing-tag-x: var(--ag-tag-x);
