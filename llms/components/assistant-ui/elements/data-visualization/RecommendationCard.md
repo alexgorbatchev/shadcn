@@ -68,6 +68,19 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### NarrowActions
+
+```tsx
+{
+    args: CustomActions.args,
+    decorators: [
+        (Story) => (<div className="w-76">
+        <Story />
+      </div>),
+    ]
+}
+```
+
 ### WithoutActions
 
 ```tsx

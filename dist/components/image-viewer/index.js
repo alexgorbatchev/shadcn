@@ -4,20 +4,20 @@ import {
 import {
   useElementSize
 } from "../../chunk-fecmzpgx.js";
-import"../../chunk-7ny0vyek.js";
-import"../../chunk-8ssktt4b.js";
+import"../../chunk-r4m2rwnx.js";
+import"../../chunk-sngtcwn2.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-x90xmrba.js";
+import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-9dt4nref.js";
+} from "../../chunk-j96rq7kq.js";
 import {
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "../../chunk-9pbm58wx.js";
+} from "../../chunk-6e8myk79.js";
 import {
   ThemeContext
 } from "../../chunk-dpedhp0c.js";
@@ -33,7 +33,7 @@ import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-jrjp4ke0.js";
+} from "../../chunk-8hzbv79s.js";
 import {
   FramedImage2
 } from "../../chunk-kvf1exqm.js";
@@ -46,11 +46,11 @@ import {
   DialogHeader2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-qa1ebng1.js";
+} from "../../chunk-0d4p7et5.js";
 import {
   Switch2
-} from "../../chunk-33sq1a50.js";
-import"../../chunk-5mydsjp3.js";
+} from "../../chunk-q2fb44gj.js";
+import"../../chunk-7rgee5rs.js";
 
 // src/components/image-viewer/ImageViewer.tsx
 import { useControlled } from "@base-ui/utils/useControlled";
@@ -1883,7 +1883,7 @@ import { jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
 function ToolbarSection({ title, titleId, children }) {
   return /* @__PURE__ */ jsxs10("div", {
     "data-slot": "image-comparison-toolbar-section",
-    className: "flex min-w-0 grow items-center @md:grow-0",
+    className: "flex max-w-full grow items-center @md:grow-0",
     children: [
       /* @__PURE__ */ jsx12("span", {
         id: titleId,
@@ -1991,7 +1991,7 @@ function ImageComparisonToolbar({
             })
           }),
           mode === "toggle" && /* @__PURE__ */ jsxs10("div", {
-            className: "flex items-center gap-2",
+            className: "flex flex-wrap items-center gap-2",
             children: [
               /* @__PURE__ */ jsx12(ToolbarSection, {
                 title: "Shown image",
@@ -2023,7 +2023,7 @@ function ImageComparisonToolbar({
                 variant: "outline",
                 size: "sm",
                 density,
-                className: "touch-none",
+                className: "grow touch-none @md:grow-0",
                 "aria-label": holdLabel,
                 title: holdLabel,
                 onPointerDown: (event) => {

@@ -52,3 +52,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     globals: { theme: "dark" }
 }
 ```
+
+### NarrowActions
+
+```tsx
+{
+    args: { words: ["Inspecting", "the", "workspace"], reason: "Stopped by user", onContinue: fn(), onDiscard: fn() },
+    render: (args) => (<div className="w-72">
+      <StoppedRun {...args}/>
+    </div>)
+}
+```

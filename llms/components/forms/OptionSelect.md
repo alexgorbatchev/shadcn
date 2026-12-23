@@ -120,3 +120,29 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     ]
 }
 ```
+
+### LongValue
+
+```tsx
+{
+    args: { width: "full", options: [{ value: "invite", label: longLabel }], defaultValue: "invite" },
+    decorators: [
+        (Story) => (<div className="w-60">
+        <Story />
+      </div>),
+    ]
+}
+```
+
+### LongValueFit
+
+```tsx
+{
+    args: { ...LongValue.args, width: "fit" },
+    decorators: [
+        (Story) => (<div className="w-60">
+        <Story />
+      </div>),
+    ]
+}
+```

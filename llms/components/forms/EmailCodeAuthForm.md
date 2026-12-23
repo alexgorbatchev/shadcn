@@ -71,6 +71,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### NarrowActions
+
+```tsx
+{
+    decorators: [
+        (Story) => (<div className="w-72">
+        <Story />
+      </div>),
+    ]
+}
+```
+
 ### ChangeEmail
 
 ```tsx
