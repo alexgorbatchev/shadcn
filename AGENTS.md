@@ -27,6 +27,7 @@ Standalone Bun/TypeScript React component package with a local Storybook preview
 - Build package: `just build`
 - Generate LLM documentation: `just llm-docs` (writes root `llms.txt`, setup instructions, and Storybook reference pages under `llms/`)
 - Inspect a local archive: `just pack` (builds, then npm writes to `.tmp/packs/`)
+- Package commit: `just package-commit` (from a clean revision already on `origin/main`; builds, pushes the files npm would publish to the `package` branch, and prints the SHA that the owner's projects install)
 - Publish: `just publish` (builds, then invokes `npm publish` directly; accepts npm options, including `--dry-run`; use the release workflow for publication)
 
 ## Prototype Runner
@@ -103,7 +104,7 @@ Standalone Bun/TypeScript React component package with a local Storybook preview
 - Validate and commit in the worktree, then fast-forward the target branch from the main checkout (`git merge --ff-only <branch>`). Rebase the work branch first if the target moved. Remove the merged worktree and branch afterward. Commits and merges remain local; publish only through an explicit push or workspace synchronization.
 - Never install automatic post-commit or post-merge push hooks. Keep commits local; global dotfiles Git hooks enforce secret scanning independently of repository hooks.
 - Never amend, rebase, or force-push commits already published upstream; fix mistakes with a follow-up change. Inspect staged changes for private hostnames before committing. A commit or merge does not authorize an automatic push.
-- Use `.github/workflows/npm-release.yml` for npm releases; follow [the release procedure](./docs/internal/npm-releases.md). Consumers use published npm versions rather than vendored archives.
+- Use `.github/workflows/npm-release.yml` for npm releases; follow [the release procedure](./docs/internal/npm-releases.md). The owner's projects install this package by package commit SHA (`github:alexgorbatchev/shadcn#<sha>`), which needs no npm release; outside consumers use published npm versions. Neither uses vendored archives.
 - Always consult applicable skills and verified upstream APIs before implementation.
 - Always run `just fix` and `just check` before claiming completion; report remaining failures and warnings.
 - Always use repository `.tmp/` for transient validation artifacts and stop owned validation servers and browser sessions.

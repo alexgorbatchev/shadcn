@@ -101,7 +101,7 @@
         "strip-ansi": "7.2.0",
         "tailwind-merge": "^3.7.0",
         "tailwindcss": "^4.3.3",
-        "ts-unused": "3.7.1",
+        "ts-unused": "github:alexgorbatchev/ts-unused#b874f33a732e47c840a24f215d569de7fb7428ae",
         "tw-animate-css": "^1.4.0",
         "typescript": "npm:@typescript/typescript6@^6.0.2",
         "usehooks-ts": "^3.1.1",
@@ -1887,7 +1887,7 @@
 
     "ts-morph": ["ts-morph@28.0.0", "", { "dependencies": { "@ts-morph/common": "~0.29.0", "code-block-writer": "^13.0.3" } }, "sha512-Wp3tnZ2bzwxyTZMtgWVzXDfm7lB1Drz+y9DmmYH/L702PQhPyVrp3pkou3yIz4qjS14GY9kcpmLiOOMvl8oG1g=="],
 
-    "ts-unused": ["ts-unused@3.7.1", "", { "dependencies": { "ts-morph": "^28.0.0", "typescript": "6.0.3" }, "bin": { "ts-unused": "dist/cli.js" } }, "sha512-RUU4bTDeAcOycUmLus+Bj37cy0UBeRYHupQW6ALOClZ39SLIOenpWusHeuL15yQH0byWbprUqfHM9IMISB/4+g=="],
+    "ts-unused": ["ts-unused@github:alexgorbatchev/ts-unused#b874f33", { "dependencies": { "ts-morph": "^28.0.0", "typescript": "6.0.3" }, "bin": { "ts-unused": "dist/cli.js" } }, "alexgorbatchev-ts-unused-b874f33", "sha512-nHFWlpsAMyH9AV43Eyw0T16s7rbBUqopXMWTfNGFHDRXPsmSzypmuLfW5O92auD81Qe70KvmtLt3eV/nkOth1A=="],
 
     "tsconfig-paths": ["tsconfig-paths@4.2.0", "", { "dependencies": { "json5": "^2.2.2", "minimist": "^1.2.6", "strip-bom": "^3.0.0" } }, "sha512-NoZ4roiN7LnbKn9QqE1amc9DJfzvZXxF4xDavcOWt1BPkdx+m+0gJuPM+S0vCe7zTJMYUP0R8pO2XMr+Y8oLIg=="],
 

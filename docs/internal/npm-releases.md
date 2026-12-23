@@ -1,12 +1,32 @@
 ---
 created_on: 2026-10-14 06:35
-last_modified: 2026-12-02 18:07
+last_modified: 2026-12-23 10:35
 status: current
 ---
 
 # npm releases
 
 For maintainers, `.github/workflows/npm-release.yml` publishes `@alexgorbatchev/shadcn` when a tagged GitHub Release is published. Manual dispatch can retry an existing published release. Branch pushes, tag pushes alone, and draft releases do not publish.
+
+## Package commits
+
+Projects by the same owner install this package from GitHub by commit, so an upgrade does not wait for an npm release. The source commits contain no build output, so each installable commit is on the separate `package` branch: its tree is exactly the files npm would publish, and its message names the version and the source commit.
+
+1. Push the change to `main`, then create the package commit from that revision:
+
+   ```sh
+   just package-commit
+   ```
+
+   The command prints the full SHA. When the built files match the newest package commit, it prints that commit's SHA and pushes nothing.
+
+2. Install that SHA in the consuming project. Always use the full SHA, not the branch name:
+
+   ```sh
+   bun add "@alexgorbatchev/shadcn@github:alexgorbatchev/shadcn#<sha>"
+   ```
+
+Never rewrite or delete the `package` branch: lockfiles refer to its commits. A package commit made between releases has the version of the last release in its manifest, so a prototype workspace that its runner creates installs that npm release.
 
 ## npm setup
 
