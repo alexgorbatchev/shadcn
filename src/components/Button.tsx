@@ -140,12 +140,8 @@ function Button({
     >
       {loading && (
         // Decorative, unlike `Spinner`: a status inside the button would join its accessible name.
-        <Loader2Icon
-          aria-hidden="true"
-          data-slot="spinner"
-          data-icon={size.startsWith("icon") ? undefined : "inline-start"}
-          className="animate-spin"
-        />
+        // Without `data-icon`, the padding stays what the hidden leading icon, which remains in the DOM, asked for.
+        <Loader2Icon aria-hidden="true" data-slot="spinner" className="animate-spin" />
       )}
       {label}
     </ButtonPrimitive>

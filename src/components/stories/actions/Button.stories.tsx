@@ -181,6 +181,13 @@ export const LoadingWithIcon: Story = {
         <Button loading={isLoading} size="icon-xs" variant="ghost" aria-label="Reconnect">
           <RefreshCwIcon data-testid="Button--only" />
         </Button>
+        <Button loading={isLoading} size="sm" variant="outline">
+          <RefreshCwIcon data-testid="Button--unmarked" />
+          Refresh
+        </Button>
+        <Button loading={isLoading} size="sm" variant="outline" aria-label="Sync">
+          <RefreshCwIcon data-testid="Button--sole" />
+        </Button>
       </div>
     );
   },
@@ -190,6 +197,12 @@ export const LoadingWithIcon: Story = {
     const iconButton = canvas.getByRole("button", { name: "Reconnect" });
     const iconWidth = canvas.getByTestId("Button--only").getBoundingClientRect().width;
     const width = button.getBoundingClientRect().width;
+    const iconOffset = (name: string, selector: string): number => {
+      const host = canvas.getByRole("button", { name });
+      return host.querySelector(selector)!.getBoundingClientRect().left - host.getBoundingClientRect().left;
+    };
+    const buttonNames = ["Reload", "Refresh", "Sync"];
+    const iconOffsets = buttonNames.map((name) => iconOffset(name, "svg"));
     await userEvent.tab();
     await userEvent.keyboard("{Enter}");
     await expect(button).toHaveAttribute("aria-busy", "true");
@@ -203,6 +216,10 @@ export const LoadingWithIcon: Story = {
       iconWidth,
       0,
     );
+    // The spinner sits exactly where the icon was, with or without a `data-icon` on that icon.
+    for (const [index, name] of buttonNames.entries()) {
+      await expect(iconOffset(name, "[data-slot=spinner]")).toBeCloseTo(iconOffsets[index]!, 0);
+    }
     await userEvent.keyboard("{Enter} ");
     await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledOnce();
