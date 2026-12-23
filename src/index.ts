@@ -1,5 +1,9 @@
 export { Button, buttonVariants } from "./components/Button.js";
 export { ButtonLink } from "./components/ButtonLink.js";
+export { CopyButton } from "./components/CopyButton.js";
+export type { CopyButtonProps } from "./components/CopyButton.js";
+export { useCopy } from "./hooks/useCopy.js";
+export type { CopyStatus, ICopy, UseCopyOptions } from "./hooks/useCopy.js";
 export {
   DropdownMenu,
   DropdownMenuPortal,
@@ -204,6 +208,10 @@ export type { IAspectRatioProps } from "./components/AspectRatio.js";
 export { DirectionProvider, useDirection } from "./components/DirectionProvider.js";
 
 export { Alert, AlertTitle, AlertDescription, AlertAction, AlertActions } from "./components/Alert.js";
+export { ErrorAlert } from "./components/ErrorAlert.js";
+export type { ErrorAlertProps } from "./components/ErrorAlert.js";
+export { LoadState } from "./components/LoadState.js";
+export type { ILoadable, ILoadStateProps } from "./components/LoadState.js";
 
 export {
   Avatar,
@@ -259,6 +267,7 @@ export {
   DescriptionDetails,
 } from "./components/DescriptionList.js";
 export type {
+  DescriptionListOrientation,
   DescriptionListProps,
   DescriptionListItemProps,
   DescriptionTermProps,
@@ -572,4 +581,10 @@ export { LayoutGuard } from "./components/LayoutGuard.js";
 export type { ILayoutGuardProps } from "./components/LayoutGuard.js";
 export { collectLayoutViolations } from "./utils/collectLayoutViolations.js";
 export type { ILayoutViolation } from "./utils/collectLayoutViolations.js";
+export { RelativeTime } from "./components/RelativeTime.js";
+export type { RelativeTimeProps } from "./components/RelativeTime.js";
+export { formatRelativeTime } from "./format/formatRelativeTime.js";
+export { formatDuration } from "./format/formatDuration.js";
+export { formatBytes } from "./format/formatBytes.js";
+export type { ByteOptions, DurationOptions, DurationStyle, RelativeTimeOptions, TimeValue } from "./format/types.js";
 export { SelectionAction } from "./components/SelectionAction.js";

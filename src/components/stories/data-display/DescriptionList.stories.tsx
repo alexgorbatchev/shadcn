@@ -117,3 +117,62 @@ export const Horizontal: Story = {
     await expect(getComputedStyle(term).color).toBe(getComputedStyle(details[1]!).color);
   },
 };
+
+const facts = [
+  { name: "Status", value: "Running" },
+  { name: "Started", value: "4 March 2026, 12:00" },
+  { name: "Working directory", value: "/srv/jobs/nightly-backup/releases/2026-03-04T12-00-00Z/current" },
+  { name: "Size", value: "1.5 MB" },
+];
+
+function renderFacts(args: ComponentProps<typeof DescriptionList>): ReactElement {
+  return (
+    <DescriptionList {...args}>
+      {facts.map(({ name, value }) => (
+        <DescriptionListItem key={name}>
+          <DescriptionTerm>{name}</DescriptionTerm>
+          <DescriptionDetails>{value}</DescriptionDetails>
+        </DescriptionListItem>
+      ))}
+    </DescriptionList>
+  );
+}
+
+/** Facts about one thing. The details share a left edge beside the longest term. */
+export const Aligned: Story = {
+  args: { "aria-label": "Job", orientation: "aligned" },
+  render: (args) => <div className="w-96">{renderFacts(args)}</div>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByLabelText("Job").getBoundingClientRect();
+    const terms = canvas.getAllByRole("term").map((term) => term.getBoundingClientRect());
+    const details = canvas.getAllByRole("definition").map((detail) => detail.getBoundingClientRect());
+    await expect(new Set(terms.map((term) => term.left))).toEqual(new Set([list.left]));
+    await expect(new Set(details.map((detail) => detail.left)).size).toBe(1);
+    for (const [index, term] of terms.entries()) {
+      await expect(details[index]!.left).toBeGreaterThan(term.right);
+      await expect(details[index]!.top).toBe(term.top);
+      await expect(details[index]!.right).toBeLessThanOrEqual(list.right);
+    }
+    // The terms' column fits the longest term instead of taking a fixed share.
+    await expect(details[0]!.left - list.left).toBeLessThan(list.width * 0.4);
+  },
+};
+
+/** The same list where it is too narrow for two columns. */
+export const AlignedNarrow: Story = {
+  args: { "aria-label": "Job", orientation: "aligned" },
+  render: (args) => <div className="w-64">{renderFacts(args)}</div>,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByLabelText("Job").getBoundingClientRect();
+    const details = canvas.getAllByRole("definition");
+    for (const [index, term] of canvas.getAllByRole("term").entries()) {
+      const termBox = term.getBoundingClientRect();
+      const detailBox = details[index]!.getBoundingClientRect();
+      await expect(detailBox.left).toBe(termBox.left);
+      await expect(detailBox.top).toBeGreaterThanOrEqual(termBox.bottom);
+      await expect(detailBox.right).toBeLessThanOrEqual(list.right);
+    }
+  },
+};

@@ -4,15 +4,32 @@ import type { ComponentProps, ReactElement } from "react";
 import type { StackDirection } from "../layout/types.js";
 import { cn } from "../utils/cn.js";
 
-const DescriptionListOrientationContext = createContext<StackDirection>("vertical");
+type DescriptionListOrientation = StackDirection | "aligned";
+
+const DescriptionListOrientationContext = createContext<DescriptionListOrientation>("vertical");
+
+const LIST_LAYOUTS: Record<DescriptionListOrientation, string> = {
+  vertical: "flex flex-col gap-panel",
+  horizontal: "flex flex-col gap-2",
+  aligned: "grid grid-cols-1 gap-x-4 gap-y-2 @xs:grid-cols-[fit-content(40%)_minmax(0,1fr)]",
+};
+
+const ITEM_LAYOUTS: Record<DescriptionListOrientation, string> = {
+  vertical: "flex flex-col gap-1",
+  horizontal: "flex flex-wrap items-center justify-between gap-x-4 gap-y-1",
+  // The items share the list's columns, so every detail starts at the same edge.
+  aligned: "col-span-full grid grid-cols-subgrid items-baseline gap-y-0.5",
+};
 
 type DescriptionListProps = ComponentProps<"dl"> &
   IDensityProps & {
     /**
      * `vertical` (the default) stacks each term above its details. `horizontal` puts the term at the start and the
      * details at the end of one row, for short pairs such as a shortcut and its keys; a row too narrow for both wraps.
+     * `aligned` puts the terms in one column and the details in the next, for the facts about one thing; the terms'
+     * column is as wide as the longest term, up to 40%, and the pairs stack where the list is narrow.
      */
-    orientation?: StackDirection;
+    orientation?: DescriptionListOrientation;
   };
 
 /**
@@ -25,19 +42,19 @@ function DescriptionList({
   className,
   ...props
 }: DescriptionListProps): ReactElement {
+  const list = (
+    <dl
+      data-density={density}
+      data-slot="description-list"
+      data-orientation={orientation}
+      className={cn("w-full min-w-0 text-sm", LIST_LAYOUTS[orientation], className)}
+      {...props}
+    />
+  );
   return (
     <DescriptionListOrientationContext.Provider value={orientation}>
-      <dl
-        data-density={density}
-        data-slot="description-list"
-        data-orientation={orientation}
-        className={cn(
-          "flex w-full min-w-0 flex-col text-sm",
-          orientation === "horizontal" ? "gap-2" : "gap-panel",
-          className,
-        )}
-        {...props}
-      />
+      {/* A container query cannot restyle its own container, so the aligned list measures a wrapper. */}
+      {orientation === "aligned" ? <div className="@container w-full min-w-0">{list}</div> : list}
     </DescriptionListOrientationContext.Provider>
   );
 }
@@ -51,11 +68,7 @@ function DescriptionListItem({ density, className, ...props }: DescriptionListIt
     <div
       data-density={density}
       data-slot="description-list-item"
-      className={cn(
-        "flex min-w-0",
-        orientation === "horizontal" ? "flex-wrap items-center justify-between gap-x-4 gap-y-1" : "flex-col gap-1",
-        className,
-      )}
+      className={cn("min-w-0", ITEM_LAYOUTS[orientation], className)}
       {...props}
     />
   );
@@ -97,4 +110,10 @@ function DescriptionDetails({ density, className, ...props }: DescriptionDetails
 }
 
 export { DescriptionList, DescriptionListItem, DescriptionTerm, DescriptionDetails };
-export type { DescriptionListProps, DescriptionListItemProps, DescriptionTermProps, DescriptionDetailsProps };
+export type {
+  DescriptionListOrientation,
+  DescriptionListProps,
+  DescriptionListItemProps,
+  DescriptionTermProps,
+  DescriptionDetailsProps,
+};

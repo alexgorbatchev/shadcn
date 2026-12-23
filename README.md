@@ -274,17 +274,31 @@ The npm package includes the same index at `llms.txt` in its root and its linked
 
 | Area                     | Components                                                                                                                                                                                                                 |
 | :----------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actions and status       | Alert, Badge, Button, ButtonGroup, ButtonLink, Sonner, Toast, Toggle, ToggleGroup                                                                                                                                          |
+| Actions and status       | Alert, Badge, Button, ButtonGroup, ButtonLink, CopyButton, ErrorAlert, Sonner, Toast, Toggle, ToggleGroup                                                                                                                  |
 | Forms and selections     | AuthForm, NewPasswordForm, Calendar, Checkbox, Combobox, Command, EmailCodeAuthForm, Field, Input, InputGroup, InputOTP, Label, OptionCardGroup, OptionSelect, Questionnaire, RadioGroup, Select, Slider, Switch, Textarea |
 | Structure and navigation | Accordion, AspectRatio, Avatar, Breadcrumb, Card, Carousel, Chart, Collapsible, Empty, Item, Kbd, Menubar, NavigationMenu, Pagination, Resizable, ScrollArea, Separator, Sidebar, Table, Tabs                              |
 | Layout and typography    | AppShell, Container, Grid, GridItem, Heading, PageHeader, PageIntro, Stack, Text                                                                                                                                           |
-| Data display             | ImageComparison, ImageViewer, WeatherForecast, WeatherSummary                                                                                                                                                              |
+| Data display             | DescriptionList, ImageComparison, ImageViewer, RelativeTime, WeatherForecast, WeatherSummary                                                                                                                               |
 | Overlays                 | AlertDialog, ContextMenu, Dialog, Drawer, DropdownMenu, HoverCard, Popover, Sheet, Tooltip                                                                                                                                 |
-| Loading                  | Progress, Skeleton, Spinner                                                                                                                                                                                                |
+| Loading                  | LoadState, Progress, Skeleton, Spinner                                                                                                                                                                                     |
 | Conversations            | Attachment, Bubble, Marker, Message, MessageScroller                                                                                                                                                                       |
 | App configuration        | DensityProvider, DirectionProvider, ThemeProvider, ThemeToggle                                                                                                                                                             |
 
 Use the composed parts exported from the package root, such as `DialogTrigger`, `DialogContent`, and `DialogTitle`. Storybook provides working compositions, variants, disabled states, and action callbacks. The local preview starts with `just storybook` and binds to `127.0.0.1:6006`.
+
+`CopyButton` copies `value`, a string or a function that reads one when pressed, and shows the outcome in place. Browsers refuse the clipboard to plain-HTTP pages and when permission is denied, so "Copy failed" stays until the next press; keep the text visible and selectable beside the button. An `icon` size shows the icon alone with the label as its tooltip. `useCopy` supplies the same `status` and `copy(text)` for a control of your own, such as a menu item; `copy` resolves to whether the text was copied and never rejects.
+
+`LoadState` shows a request's loading, failed and loaded states. Pass a TanStack Query result as `state`, or any object with `data`, `error` and optional `isFetching` and `refetch`; `label` completes "Could not load …". Data already loaded stays on screen under the error when a refresh fails. The error's own message is not shown unless `describeError` words it. `ErrorAlert` is the message alone, with "Try again" when `onRetry` is given.
+
+```tsx
+<LoadState state={useQuery(jobsQuery)} label="jobs" loading={<JobsSkeleton />}>
+  {(jobs) => <JobsTable jobs={jobs} />}
+</LoadState>
+```
+
+`RelativeTime` renders a `<time>` such as "5 min ago" or "in 2 days", updates it when the words change, and keeps the exact time as its tooltip. `formatRelativeTime(value)` returns the same words as a string. `formatDuration(milliseconds)` returns the two largest units, "1 hr 5 min", or "1h 5m" with `style: "narrow"` and "1:05:03" with `style: "clock"`. `formatBytes(bytes)` returns "1.5 MB", or "1.4 MiB" with `system: "binary"`. The formatters round time down and return an empty string for a value they cannot read.
+
+`DescriptionList` stacks each term above its details by default. `orientation="aligned"` puts the terms in one column and the details in the next, for facts about one thing, and stacks them where the list is narrow. `orientation="horizontal"` places short details at the end of each row.
 
 Set `wrap` on `ItemTitle` to keep complete titles visible in narrow items, including long names without spaces. The default title presentation remains unchanged.
 
