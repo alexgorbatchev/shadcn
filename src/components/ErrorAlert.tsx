@@ -2,7 +2,6 @@ import type { ComponentProps, ReactElement, ReactNode } from "react";
 import { CircleAlertIcon, RotateCcwIcon } from "lucide-react";
 import { Alert, AlertActions, AlertDescription, AlertTitle } from "./Alert.js";
 import { Button } from "./Button.js";
-import { Spinner } from "./Spinner.js";
 
 type ErrorAlertProps = Omit<ComponentProps<typeof Alert>, "title" | "variant" | "children"> & {
   /** What failed, such as "Could not load jobs". */
@@ -33,20 +32,8 @@ function ErrorAlert({
       {children != null && <AlertDescription>{children}</AlertDescription>}
       {onRetry && (
         <AlertActions>
-          <Button
-            variant="outline"
-            size="sm"
-            density={density}
-            disabled={isRetrying}
-            // Keeps keyboard focus on the button while the retry runs.
-            focusableWhenDisabled
-            onClick={onRetry}
-          >
-            {isRetrying ? (
-              <Spinner aria-hidden="true" data-icon="inline-start" className="size-3.5" />
-            ) : (
-              <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
-            )}
+          <Button variant="outline" size="sm" density={density} loading={isRetrying} onClick={onRetry}>
+            <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
             {retryLabel}
           </Button>
         </AlertActions>
