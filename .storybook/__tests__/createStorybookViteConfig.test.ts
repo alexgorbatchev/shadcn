@@ -144,8 +144,9 @@ test("the development server watches sources but not generated files or linked w
   });
   try {
     await ready;
+    // On a busy machine the watcher reports that it is ready before it has listed the deepest directory.
+    while (!(`${root}/src/nested` in server.watcher.getWatched())) await Bun.sleep(10);
     const watched = Object.keys(server.watcher.getWatched());
-    expect(watched).toContain(`${root}/src/nested`);
     expect(watched.filter((path) => generated.some((directory) => path.startsWith(`${root}/${directory}`)))).toEqual(
       [],
     );
