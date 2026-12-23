@@ -61,10 +61,12 @@ export function FormDialog({
   const hasErrorAction = errorAction != null && typeof errorAction !== "boolean";
   const body = (
     <>
-      <ScrollArea density={density} grow={isFullscreen}>
+      {/* The last control's tap area reaches up to 8px past its painted edge. The body takes that much of the gap above
+          the footer, so a form that fits shows no scrollbar and nothing visible moves. */}
+      <ScrollArea density={density} grow={isFullscreen} className="-mb-2">
         <div
           className={cn(
-            "flex flex-col gap-panel group-data-has-overflow-y/scroll-area:pe-3.5",
+            "flex flex-col gap-panel pb-2 group-data-has-overflow-y/scroll-area:pe-3.5",
             isFullscreen && "min-h-full",
           )}
         >
