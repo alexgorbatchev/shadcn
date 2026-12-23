@@ -228,7 +228,7 @@ function MenuInput({ density, className, ...props }: MenuInputProps): ReactEleme
       data-slot="menu-input"
       className={(state) =>
         cn(
-          "mb-1 h-control-sm w-full min-w-0 rounded-sm border border-input bg-secondary px-1.5 text-sm outline-none placeholder:text-faint-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring",
+          "mb-1 h-control-sm w-full min-w-0 rounded-sm border border-input bg-secondary px-1.5 text-sm text-ellipsis outline-none placeholder:text-faint-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring",
           typeof className === "function" ? className(state) : className,
         )
       }

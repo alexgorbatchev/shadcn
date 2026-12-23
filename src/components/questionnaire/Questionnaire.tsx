@@ -210,7 +210,7 @@ function QuestionnaireInput({
         data-density={density}
         data-slot="questionnaire-input"
         className={cn(
-          "h-control w-full min-w-0 rounded-sm border border-input bg-secondary px-control-x py-1 text-base transition-colors outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive motion-reduce:transition-none",
+          "h-control w-full min-w-0 rounded-sm border border-input bg-secondary px-control-x py-1 text-base text-ellipsis transition-colors outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive motion-reduce:transition-none",
           "selection:bg-primary selection:text-primary-foreground placeholder:text-faint-foreground",
           className,
         )}

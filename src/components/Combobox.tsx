@@ -343,7 +343,7 @@ function ComboboxChipsInput({ density, className, ...props }: ComboboxChipsInput
       data-slot="combobox-chip-input"
       className={(state) =>
         cn(
-          "h-tag min-w-16 flex-1 bg-transparent py-0 text-sm leading-none outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed",
+          "h-tag min-w-16 flex-1 bg-transparent py-0 text-sm leading-none text-ellipsis outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed",
           typeof className === "function" ? className(state) : className,
         )
       }

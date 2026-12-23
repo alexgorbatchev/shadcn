@@ -122,7 +122,7 @@ function ToolbarInput({
       data-slot="toolbar-input"
       className={(state) =>
         cn(
-          "h-control min-w-0 rounded-sm border border-input bg-secondary px-control-x text-sm outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+          "h-control min-w-0 rounded-sm border border-input bg-secondary px-control-x text-sm text-ellipsis outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
           typeof className === "function" ? className(state) : className,
         )
       }
