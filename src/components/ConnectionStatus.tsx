@@ -14,11 +14,11 @@ const DEFAULT_LABELS: ConnectionStatusLabels = {
   ended: "Disconnected",
 };
 const BADGE_VARIANTS: Record<StreamState, ComponentProps<typeof Badge>["variant"]> = {
-  idle: "outline",
+  idle: "secondary",
   connecting: "secondary",
   open: "success",
   reconnecting: "warning",
-  ended: "outline",
+  ended: "secondary",
 };
 
 interface IConnectionStatusProps

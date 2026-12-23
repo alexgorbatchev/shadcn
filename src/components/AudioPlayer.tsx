@@ -2,6 +2,7 @@ import type { JSX } from "react";
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { PauseIcon, PlayIcon } from "lucide-react";
 import { useMediaDuration } from "../hooks/useMediaDuration.js";
+import { cn } from "../utils/cn.js";
 import { claimAudioPlayback } from "../utils/claimAudioPlayback.js";
 import { formatMediaDuration } from "../utils/formatMediaDuration.js";
 import { isPlaybackBlocked } from "../utils/isPlaybackBlocked.js";
@@ -134,7 +135,10 @@ export function AudioPlayer({ src, title, artwork, durationMs, captions, ...prop
         {captions === undefined ? null : <track kind="captions" default src={captions} />}
       </audio>
       {problem ? (
-        <span role="alert" className="basis-full text-sm text-muted-foreground">
+        <span
+          role="alert"
+          className={cn("basis-full text-sm", hasFailed ? "text-destructive" : "text-muted-foreground")}
+        >
           {PROBLEM_MESSAGES[problem]}
         </span>
       ) : null}
