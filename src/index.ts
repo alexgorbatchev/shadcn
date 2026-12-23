@@ -48,6 +48,8 @@ export {
 } from "./components/MenuParts.js";
 export type { MenuPoint, MenuPopupProps } from "./menu/types.js";
 export { FormDialog } from "./components/FormDialog.js";
+export { LinkDialog } from "./components/LinkDialog.js";
+export type { ILinkDialogProps } from "./components/LinkDialog.js";
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "./components/Accordion.js";
 export {
   Popover,
