@@ -213,5 +213,5 @@ export type { RelativeTimeProps } from "./components/RelativeTime.js";
 export { formatRelativeTime } from "./format/formatRelativeTime.js";
 export { formatDuration } from "./format/formatDuration.js";
 export { formatBytes } from "./format/formatBytes.js";
-export type { ByteOptions, DurationOptions, DurationStyle, RelativeTimeOptions, TimeValue } from "./format/types.js";
+export type { ByteOptions, DurationOptions, DurationStyle, RelativeTimeOptions, RelativeTimeUnit, TimeValue, } from "./format/types.js";
 export { SelectionAction } from "./components/SelectionAction.js";

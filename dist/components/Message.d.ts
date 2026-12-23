@@ -17,7 +17,7 @@ type MessageFooterProps = ComponentProps<"div"> & IDensityProps;
 declare function MessageFooter({ density, className, ...props }: MessageFooterProps): ReactElement;
 type MessageThreadProps = ComponentProps<typeof Collapsible> & IDensityProps;
 /**
- * The replies under a message, collapsed to one summary line such as "3 replies · last: your agent, 2 min ago" until
+ * The replies under a message, collapsed to one summary line such as "3 replies · last: your agent, 2m ago" until
  * the reader expands them. Controlled through `open` and `onOpenChange`, or uncontrolled through `defaultOpen`.
  */
 declare function MessageThread({ density, className, ...props }: MessageThreadProps): ReactElement;

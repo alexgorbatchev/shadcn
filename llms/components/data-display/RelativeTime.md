@@ -43,6 +43,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### Seconds
+
+```tsx
+{
+    args: { value: "2026-03-04T11:59:48Z", smallestUnit: "second" }
+}
+```
+
 ### NoTime
 
 ```tsx

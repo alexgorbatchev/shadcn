@@ -6810,26 +6810,34 @@ var SECOND = 1000;
 var MINUTE = 60 * SECOND;
 var HOUR = 60 * MINUTE;
 var DAY = 24 * HOUR;
-var UNITS = [
-  { from: 365 * DAY, size: 365 * DAY, one: "yr", many: "yr" },
-  { from: 60 * DAY, size: 30 * DAY, one: "mo", many: "mo" },
-  { from: 14 * DAY, size: 7 * DAY, one: "wk", many: "wk" },
-  { from: DAY, size: DAY, one: "day", many: "days" },
-  { from: HOUR, size: HOUR, one: "hr", many: "hr" },
-  { from: MINUTE, size: MINUTE, one: "min", many: "min" }
+var MINUTE_UNITS = [
+  { from: 365 * DAY, size: 365 * DAY, label: "y" },
+  { from: 60 * DAY, size: 30 * DAY, label: "mo" },
+  { from: 14 * DAY, size: 7 * DAY, label: "w" },
+  { from: DAY, size: DAY, label: "d" },
+  { from: HOUR, size: HOUR, label: "h" },
+  { from: MINUTE, size: MINUTE, label: "m" }
 ];
-function describeRelativeTime(time, now) {
+var JUST_NOW = { minute: MINUTE, second: 5 * SECOND };
+var UNITS = {
+  minute: MINUTE_UNITS,
+  second: [...MINUTE_UNITS, { from: JUST_NOW.second, size: SECOND, label: "s" }]
+};
+function describeRelativeTime(time, now, smallestUnit = "minute") {
+  const units = UNITS[smallestUnit];
   const elapsed = now - time;
   const distance = Math.abs(elapsed);
   const isPast = elapsed >= 0;
-  const unit = UNITS.find((candidate) => distance >= candidate.from);
-  if (!unit)
-    return { text: "just now", changesIn: isPast ? MINUTE - distance : distance + MINUTE };
+  const unit = units.find((candidate) => distance >= candidate.from);
+  if (!unit) {
+    const shortest = JUST_NOW[smallestUnit];
+    return { text: "just now", changesIn: isPast ? shortest - distance : distance + shortest };
+  }
   const count = Math.floor(distance / unit.size);
-  const label = `${count} ${count === 1 ? unit.one : unit.many}`;
+  const label = `${count}${unit.label}`;
   if (!isPast)
     return { text: `in ${label}`, changesIn: Math.max(1, distance - Math.max(unit.from, count * unit.size) + 1) };
-  const larger = UNITS[UNITS.indexOf(unit) - 1];
+  const larger = units[units.indexOf(unit) - 1];
   const nextCount = (count + 1) * unit.size;
   return { text: `${label} ago`, changesIn: Math.min(nextCount, larger?.from ?? nextCount) - distance };
 }
@@ -6846,9 +6854,9 @@ function parseTime(value) {
 import { jsx as jsx66, Fragment as Fragment14 } from "react/jsx-runtime";
 var LONGEST_TIMER = 2 ** 31 - 1;
 var formatExactTime = (date) => date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
-function useRelativeText({ time, fixedNow }) {
+function useRelativeText({ time, fixedNow, smallestUnit }) {
   const [currentTime, setCurrentTime] = useState13(Date.now);
-  const { text, changesIn } = describeRelativeTime(time, fixedNow ?? currentTime);
+  const { text, changesIn } = describeRelativeTime(time, fixedNow ?? currentTime, smallestUnit);
   useEffect6(() => {
     if (fixedNow !== undefined)
       return;
@@ -6858,18 +6866,19 @@ function useRelativeText({ time, fixedNow }) {
   }, [changesIn, currentTime, fixedNow]);
   return text;
 }
-function RelativeTimeText({ time, fixedNow, ...props }) {
+function RelativeTimeText({ time, fixedNow, smallestUnit, ...props }) {
   return /* @__PURE__ */ jsx66("time", {
     "data-slot": "relative-time",
     ...props,
     dateTime: new Date(time).toISOString(),
-    children: useRelativeText({ time, fixedNow })
+    children: useRelativeText({ time, fixedNow, smallestUnit })
   });
 }
 function RelativeTime2({
   value,
   fallback = "never",
   now,
+  smallestUnit,
   formatTitle = formatExactTime,
   ...props
 }) {
@@ -6882,14 +6891,15 @@ function RelativeTime2({
     ...props,
     time,
     fixedNow: parseTime(now),
+    smallestUnit,
     title: formatTitle(new Date(time))
   }, time);
 }
 // src/format/formatRelativeTime.ts
-function formatRelativeTime2(value, { now = Date.now() } = {}) {
+function formatRelativeTime2(value, { now = Date.now(), smallestUnit } = {}) {
   const time = parseTime(value);
   const reference = parseTime(now);
-  return time === undefined || reference === undefined ? "" : describeRelativeTime(time, reference).text;
+  return time === undefined || reference === undefined ? "" : describeRelativeTime(time, reference, smallestUnit).text;
 }
 // src/format/formatDuration.ts
 var UNIT_LABELS = {
