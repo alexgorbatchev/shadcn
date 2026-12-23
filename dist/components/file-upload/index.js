@@ -2,14 +2,14 @@ import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import {
   cn2
-} from "../../chunk-wz4271k5.js";
+} from "../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
 import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-4je1rgy2.js";
+} from "../../chunk-j96rq7kq.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -17,7 +17,7 @@ import {
 // src/components/file-upload/FileUpload.tsx
 import { useId } from "react";
 import { useDropzone } from "react-dropzone";
-import { UploadIcon } from "lucide-react";
+import { FolderOpenIcon, UploadIcon } from "lucide-react";
 import { jsx, jsxs } from "react/jsx-runtime";
 function FileUpload({
   analytics,
@@ -66,12 +66,18 @@ function FileUpload({
             className: "text-sm text-muted-foreground",
             children: description
           }),
-          /* @__PURE__ */ jsx(Button2, {
+          /* @__PURE__ */ jsxs(Button2, {
             type: "button",
             variant: "outline",
             onClick: open,
             disabled: options.disabled || isProcessing,
-            children: "Choose files"
+            children: [
+              /* @__PURE__ */ jsx(FolderOpenIcon, {
+                "aria-hidden": "true",
+                "data-icon": "inline-start"
+              }),
+              "Choose files"
+            ]
           }),
           isDragActive && /* @__PURE__ */ jsx("p", {
             role: "status",

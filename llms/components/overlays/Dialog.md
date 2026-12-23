@@ -154,6 +154,37 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### TallContentCompact
+
+```tsx
+{
+    render: (args) => (<Dialog {...args}>
+      <DialogTrigger render={<Button />}>Review fields</DialogTrigger>
+      <DialogContent size="wide">
+        <DialogHeader>
+          <DialogTitle>Review fields</DialogTitle>
+          <DialogDescription>More fields than fit in the viewport.</DialogDescription>
+        </DialogHeader>
+        <form className="flex min-h-0 flex-col gap-panel" onSubmit={(event) => event.preventDefault()}>
+          <ScrollArea className="min-h-0">
+            <FieldGroup>
+              {Array.from({ length: 40 }, (_, index) => (<Field key={index}>
+                  <FieldLabel htmlFor={`tall-field-${index}`}>Field {index + 1}</FieldLabel>
+                  <Input id={`tall-field-${index}`}/>
+                </Field>))}
+            </FieldGroup>
+          </ScrollArea>
+          <DialogFooter>
+            <DialogClose render={<Button variant="outline"/>}>Cancel</DialogClose>
+            <Button type="submit">Apply</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>),
+    globals: { density: "compact" }
+}
+```
+
 ### Open
 
 ```tsx

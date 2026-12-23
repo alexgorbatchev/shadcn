@@ -132,7 +132,7 @@ declare const STATES: {
     };
     offline: {
         color: string;
-        base: number;
+        glyph: Set<number>;
     };
 };
 export type DotMatrixState = keyof typeof STATES;

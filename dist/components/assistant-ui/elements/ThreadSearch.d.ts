@@ -18,8 +18,13 @@ type ThreadSearchProps = Omit<ComponentProps<"div">, "children" | "threads" | "q
     threads: readonly ISearchableThread[];
     query: string;
     activeId: string;
+    /**
+     * Called with a thread and the pinned state it should take. Adds a pin button beside every result; without it a pinned
+     * result only carries a marker.
+     */
+    onPinnedChange?: (id: string, pinned: boolean) => void;
     onQueryChange?: (query: string) => void;
     variant?: "default" | "scrollable";
 } & ThreadSearchInteractionProps;
-export declare function ThreadSearch({ threads, query, activeId, onQueryChange, onActiveChange, onSelect, variant, className, ...props }: ThreadSearchProps): JSX.Element;
+export declare function ThreadSearch({ threads, query, activeId, onQueryChange, onPinnedChange, onActiveChange, onSelect, variant, className, ...props }: ThreadSearchProps): JSX.Element;
 export {};

@@ -246,3 +246,24 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { indeterminate: true }
 }
 ```
+
+### CompactSizes
+
+```tsx
+{
+    render: function Render() {
+        const id = useId();
+        return (<FieldGroup className="w-80">
+        <Field orientation="horizontal">
+          <Switch id={id + "-default"}/>
+          <FieldLabel htmlFor={id + "-default"}>Default switch</FieldLabel>
+        </Field>
+        <Field orientation="horizontal">
+          <Switch id={id + "-small"} size="sm"/>
+          <FieldLabel htmlFor={id + "-small"}>Small switch</FieldLabel>
+        </Field>
+      </FieldGroup>);
+    },
+    globals: { density: "compact" }
+}
+```

@@ -16,10 +16,12 @@ export declare const ThreadListNew: import("react").ForwardRefExoticComponent<Om
     fullWidth?: boolean | null | undefined;
     align?: "end" | "start" | "center" | null | undefined;
     variant?: "link" | "default" | "plain" | "pad" | "outline" | "secondary" | "ghost" | "destructive" | "success" | "warning" | null | undefined;
+    hitArea?: "control" | "large" | null | undefined;
     size?: "content" | "default" | "inline" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string> & import("../../../index.js").IDensityProps & {
     disabledReason?: string;
     loading?: boolean;
+    hitArea?: "control" | "large";
 }, "ref"> & {
     labelClassName?: string;
 } & import("react").RefAttributes<HTMLButtonElement>>;

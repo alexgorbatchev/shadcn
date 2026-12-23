@@ -91,6 +91,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### PinResults
+
+```tsx
+{
+    args: { ...KeyboardNavigation.args, activeId: "one", onQueryChange: fn(), onPinnedChange: fn() }
+}
+```
+
 ### SelectActiveWithEnter
 
 ```tsx

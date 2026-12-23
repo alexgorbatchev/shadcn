@@ -1,7 +1,7 @@
 import {
   Composer2
-} from "../../../chunk-gay287a6.js";
-import"../../../chunk-wz4271k5.js";
+} from "../../../chunk-adwshjhs.js";
+import"../../../chunk-hfz4zr92.js";
 export {
   Composer2 as Composer
 };

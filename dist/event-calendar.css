@@ -34,12 +34,18 @@
   text-align: start;
 }
 .ag-event-calendar .rbc-event.rbc-selected {
-  background-color: var(--accent);
-  color: var(--accent-foreground);
+  /* The fill stays that of the other events; a line just inside the edge, which no cell can clip, marks the selection. */
+  box-shadow:
+    inset 0 0 0 2px var(--primary),
+    inset 0 0 0 4px var(--primary-foreground);
+  background-color: var(--primary);
+  font-weight: 600;
 }
 .ag-event-calendar .rbc-event:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+.ag-event-calendar .rbc-event:focus-visible:not(.rbc-selected) {
   box-shadow: none;
 }
 .ag-event-calendar .rbc-off-range {
@@ -48,8 +54,44 @@
 .ag-event-calendar .rbc-off-range-bg {
   background: var(--muted);
 }
+/* Today is outlined and its number coloured. A fill would read as a day outside the month, or as an inactive one. */
 .ag-event-calendar .rbc-today {
-  background: var(--accent);
+  background: transparent;
+}
+.ag-event-calendar .rbc-day-bg.rbc-off-range-bg.rbc-today {
+  background: var(--muted);
+}
+.ag-event-calendar .rbc-month-view .rbc-day-bg.rbc-today {
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+.ag-event-calendar .rbc-time-view .rbc-day-slot.rbc-today {
+  background: color-mix(in oklab, var(--primary) 6%, transparent);
+}
+.ag-event-calendar :is(.rbc-date-cell.rbc-now, .rbc-header.rbc-today) {
+  color: var(--primary);
+}
+/* A week keeps readable days on a phone and scrolls sideways. The calendar already scrolls the header with the days;
+   the hours stay in view. */
+.ag-event-calendar .rbc-time-view:has(.rbc-time-header-cell > :nth-child(5)) {
+  --day-min-width: 5rem;
+}
+.ag-event-calendar .rbc-time-view .rbc-time-header {
+  overflow: hidden;
+}
+.ag-event-calendar .rbc-time-content > .rbc-day-slot {
+  min-width: var(--day-min-width, 0);
+}
+.ag-event-calendar .rbc-time-view:has(.rbc-time-header-cell > :nth-child(5)) .rbc-time-header-content {
+  min-width: calc(5 * var(--day-min-width));
+}
+.ag-event-calendar .rbc-time-view:has(.rbc-time-header-cell > :nth-child(7)) .rbc-time-header-content {
+  min-width: calc(7 * var(--day-min-width));
+}
+.ag-event-calendar .rbc-time-view :is(.rbc-time-gutter, .rbc-time-header-gutter) {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 10;
+  background: var(--card);
 }
 .ag-event-calendar .rbc-current-time-indicator {
   background-color: var(--primary);

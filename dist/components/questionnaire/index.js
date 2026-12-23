@@ -10,14 +10,14 @@ import {
 } from "../../chunk-z1fy613d.js";
 import {
   cn2
-} from "../../chunk-wz4271k5.js";
+} from "../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
 import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   buttonVariants2
-} from "../../chunk-4je1rgy2.js";
+} from "../../chunk-j96rq7kq.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -496,8 +496,8 @@ function Se({ children: e, disabled: t, onClick: i, props: a$1, render: s, short
 var zt = { Root: Ye, Progress: Ze, Item: et, Title: tt, Description: nt, Choices: it, Choice: ot, ChoiceInput: rt, ChoiceLabel: st, ChoiceShortcut: at, Input: ut, Error: ct, Previous: lt, Skip: ft, Next: dt, Submit: mt };
 
 // src/components/questionnaire/Questionnaire.tsx
-import { CheckIcon } from "lucide-react";
-import { jsx as jsx2, jsxs } from "react/jsx-runtime";
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, SkipForwardIcon } from "lucide-react";
+import { jsx as jsx2, jsxs, Fragment } from "react/jsx-runtime";
 function Questionnaire({
   analytics,
   density,
@@ -586,7 +586,7 @@ function QuestionnaireChoice({
   return /* @__PURE__ */ jsxs(zt.Choice, {
     "data-density": density,
     "data-slot": "questionnaire-choice",
-    className: cn2("group/questionnaire-choice relative flex min-h-control cursor-pointer items-start gap-control-gap rounded-sm border border-input bg-transparent px-control-x py-1 text-start text-sm transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-1 has-[>input:focus-visible]:ring-ring data-invalid:border-destructive data-checked:border-primary/40 data-checked:bg-muted motion-reduce:transition-none", "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50", className),
+    className: cn2("group/questionnaire-choice relative flex min-h-control cursor-pointer items-start gap-control-gap rounded-sm border border-input bg-transparent px-control-x py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-1 has-[>input:focus-visible]:ring-ring data-invalid:border-destructive data-checked:border-primary/40 data-checked:bg-muted motion-reduce:transition-none", "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50", className),
     ...props,
     onChange: trackedOnChange,
     children: [
@@ -599,7 +599,7 @@ function QuestionnaireChoice({
         "aria-hidden": "true",
         "data-density": density,
         "data-slot": "questionnaire-choice-indicator",
-        className: "pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-sm border border-input group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground",
+        className: "pointer-events-none relative flex mt-[calc((1.375*var(--ag-control-text)-1rem)/2)] size-4 shrink-0 items-center justify-center rounded-sm border border-input group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground",
         children: [
           /* @__PURE__ */ jsx2("span", {
             "data-density": density,
@@ -616,13 +616,13 @@ function QuestionnaireChoice({
       /* @__PURE__ */ jsx2(zt.ChoiceLabel, {
         "data-density": density,
         "data-slot": "questionnaire-choice-label",
-        className: "flex min-w-0 flex-1 flex-col gap-0.5 leading-snug",
+        className: "flex min-w-0 flex-1 flex-col gap-0.5",
         children
       }),
       /* @__PURE__ */ jsx2(zt.ChoiceShortcut, {
         "data-density": density,
         "data-slot": "questionnaire-choice-shortcut",
-        className: "pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-sm border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
+        className: "pointer-events-none ms-auto hidden my-[calc((1.375*var(--ag-control-text)-1.25rem)/2)] size-5 shrink-0 items-center justify-center rounded-sm border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-data-[shortcut]/questionnaire-choice:inline-flex"
       })
     ]
   });
@@ -679,6 +679,19 @@ function QuestionnaireActions({ density, className, ...props }) {
     ...props
   });
 }
+function renderActionLabel(icon, label) {
+  if (typeof label !== "string")
+    return label;
+  return /* @__PURE__ */ jsxs(Fragment, {
+    children: [
+      icon,
+      /* @__PURE__ */ jsx2("span", {
+        "data-slot": "control-label",
+        children: label
+      })
+    ]
+  });
+}
 function QuestionnairePrevious({
   analytics,
   children,
@@ -697,7 +710,11 @@ function QuestionnairePrevious({
     className: cn2(buttonVariants2({ size, variant }), "col-start-1 row-start-1 motion-reduce:transition-none justify-self-start", className),
     ...props,
     onClick: trackedOnClick,
-    children: children ?? "Previous"
+    children: renderActionLabel(/* @__PURE__ */ jsx2(ArrowLeftIcon, {
+      "aria-hidden": "true",
+      "data-icon": "inline-start",
+      className: "rtl:rotate-180"
+    }), children ?? "Previous")
   });
 }
 function QuestionnaireSkip({
@@ -718,7 +735,11 @@ function QuestionnaireSkip({
     className: cn2(buttonVariants2({ size, variant }), "col-start-2 row-start-1 motion-reduce:transition-none justify-self-end", className),
     ...props,
     onClick: trackedOnClick,
-    children: children ?? "Skip"
+    children: renderActionLabel(/* @__PURE__ */ jsx2(SkipForwardIcon, {
+      "aria-hidden": "true",
+      "data-icon": "inline-start",
+      className: "rtl:rotate-180"
+    }), children ?? "Skip")
   });
 }
 function QuestionnaireNext({
@@ -739,7 +760,11 @@ function QuestionnaireNext({
     className: cn2(buttonVariants2({ size, variant }), "col-start-3 row-start-1 motion-reduce:transition-none justify-self-end", className),
     ...props,
     onClick: trackedOnClick,
-    children: children ?? "Next"
+    children: renderActionLabel(/* @__PURE__ */ jsx2(ArrowRightIcon, {
+      "aria-hidden": "true",
+      "data-icon": "inline-start",
+      className: "rtl:rotate-180"
+    }), children ?? "Next")
   });
 }
 function QuestionnaireSubmit({
@@ -760,7 +785,10 @@ function QuestionnaireSubmit({
     className: cn2(buttonVariants2({ size, variant }), "col-start-3 row-start-1 motion-reduce:transition-none justify-self-end", className),
     ...props,
     onClick: trackedOnClick,
-    children: children ?? "Submit"
+    children: renderActionLabel(/* @__PURE__ */ jsx2(CheckIcon, {
+      "aria-hidden": "true",
+      "data-icon": "inline-start"
+    }), children ?? "Submit")
   });
 }
 export {

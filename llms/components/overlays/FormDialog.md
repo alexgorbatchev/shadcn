@@ -15,7 +15,7 @@ import { Alert, AlertDescription, FormDialog, Input, Button } from "@alexgorbatc
 
 ```tsx
 import { useState, type ComponentProps, type ReactElement } from "react";
-import { CircleAlertIcon } from "lucide-react";
+import { CheckIcon, CircleAlertIcon, PlusIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -87,7 +87,24 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { onSubmit: undefined, submitLabel: undefined, cancelLabel: "Done" }
+    args: {
+        onSubmit: undefined,
+        submitLabel: undefined,
+        cancelLabel: "Done",
+        cancelIcon: <CheckIcon aria-hidden="true" data-icon="inline-start"/>,
+    }
+}
+```
+
+### SubmitIcon
+
+```tsx
+{
+    args: {
+        title: "Add project",
+        submitLabel: "Add project",
+        submitIcon: <PlusIcon aria-hidden="true" data-icon="inline-start"/>,
+    }
 }
 ```
 

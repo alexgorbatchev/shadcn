@@ -66,6 +66,7 @@
   /* An icon looks lighter than text, so its side of a control sits slightly closer to the edge in every density. */
   --spacing-control-icon-x: max(8px, calc(var(--ag-control-x) - 2px));
   --spacing-control-sm-icon-x: max(6px, calc(var(--ag-control-x) - 4px));
+  --spacing-control-y: var(--ag-control-y);
   --spacing-control-gap: var(--ag-control-gap);
   --spacing-tag: var(--ag-tag-h);
   --spacing-tag-x: var(--ag-tag-x);
@@ -98,6 +99,11 @@
     --ag-target-basis: 0%;
     --ag-control-h: 28px;
     --ag-control-x: 10px;
+    --ag-control-y: 6px;
+    --ag-switch-w: 40px;
+    --ag-switch-h: 24px;
+    --ag-switch-sm-w: 28px;
+    --ag-switch-sm-h: 16px;
     --ag-control-gap: 6px;
     --ag-tag-h: 18px;
     --ag-tag-x: 5px;
@@ -283,7 +289,7 @@
     --ag-radius-md: calc(var(--radius) * 0.8);
     --ag-radius-xl: calc(var(--radius) * 1.4);
     --faint-foreground: var(--muted-foreground);
-    --destructive-soft: color-mix(in oklab, var(--destructive) 15%, transparent);
+    --destructive-soft: color-mix(in oklab, var(--destructive) 10%, transparent);
     --frame-edge: var(--border);
     --media-edge: var(--muted-foreground);
     --frame-halo: transparent;
@@ -310,7 +316,7 @@
     --destructive: oklch(0.704 0.191 22.216);
     --destructive-foreground: oklch(0.145 0 0);
     --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
+    --input: oklch(1 0 0 / 40%);
     --ring: oklch(0.556 0 0);
     --chart-1: oklch(0.488 0.243 264.376);
     --chart-2: oklch(0.696 0.17 162.48);
@@ -339,13 +345,17 @@
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
+    /* Upstream's oklch(0.556 0 0) is 4.34:1 on the muted fill, less on a tinted panel, and its red about 4:1 on its own tint; text needs 4.5:1
+       (WCAG 2.2 SC 1.4.3). Both are darkened just enough to clear it. */
+    --muted-foreground: oklch(0.51 0 0);
     --accent: oklch(0.97 0 0);
     --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
+    --destructive: oklch(0.505 0.213 27.325);
     --destructive-foreground: oklch(1 0 0);
     --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
+    /* Upstream draws control outlines at 1.26:1 on white, which leaves an empty checkbox or field barely visible; a
+       control's boundary needs 3:1 (WCAG 2.2 SC 1.4.11). Dividers keep the upstream colour in --border. */
+    --input: oklch(0.64 0 0);
     /* Upstream uses oklch(0.708 0 0), about 2.6:1 on white; a focus indicator needs 3:1 (WCAG 2.2 SC 1.4.11), so this
        takes the darkest upstream neutral step that clears it, about 4.7:1 (README, design presets). */
     --ring: oklch(0.556 0 0);
@@ -386,6 +396,11 @@
     --ag-target-basis: 0%;
     --ag-control-h: 28px;
     --ag-control-x: 10px;
+    --ag-control-y: 6px;
+    --ag-switch-w: 40px;
+    --ag-switch-h: 24px;
+    --ag-switch-sm-w: 28px;
+    --ag-switch-sm-h: 16px;
     --ag-control-gap: 6px;
     --ag-tag-h: 18px;
     --ag-tag-x: 5px;
@@ -411,6 +426,11 @@
     --ag-target-basis: 0%;
     --ag-control-h: 20px;
     --ag-control-x: 6px;
+    --ag-control-y: 4px;
+    --ag-switch-w: 28px;
+    --ag-switch-h: 16px;
+    --ag-switch-sm-w: 22px;
+    --ag-switch-sm-h: 12px;
     --ag-control-gap: 4px;
     --ag-tag-h: 16px;
     --ag-tag-x: 4px;
@@ -436,6 +456,11 @@
     --ag-target-basis: 0%;
     --ag-control-h: 34px;
     --ag-control-x: 12px;
+    --ag-control-y: 8px;
+    --ag-switch-w: 40px;
+    --ag-switch-h: 24px;
+    --ag-switch-sm-w: 28px;
+    --ag-switch-sm-h: 16px;
     --ag-control-gap: 6px;
     --ag-tag-h: 20px;
     --ag-tag-x: 6px;
@@ -457,8 +482,13 @@
     --ag-target-min: 44px;
     --ag-target-min-width: var(--ag-target-min);
     --ag-target-basis: auto;
-    --ag-control-h: 34px;
-    --ag-control-x: 16px;
+    --ag-control-h: 38px;
+    --ag-control-x: 18px;
+    --ag-control-y: 8px;
+    --ag-switch-w: 40px;
+    --ag-switch-h: 24px;
+    --ag-switch-sm-w: 28px;
+    --ag-switch-sm-h: 16px;
     --ag-control-gap: 8px;
     --ag-tag-h: 22px;
     --ag-tag-x: 6px;
@@ -870,16 +900,34 @@
   }
 }
 
-/* Expands a control's interactive hit area to the active density's touch-target floor without inflating its painted
-   border box. Outside touch density (--ag-target-min: 0px) the hit box matches the painted control exactly. */
+/* Expands a control's interactive hit area to the active density's touch-target floor, in both directions, without
+   inflating its painted border box. Outside touch density (--ag-target-min: 0px) the hit box matches the painted control
+   exactly. Controls that touch each other, such as those in a ButtonGroup, set --ag-target-inline to 0px so none takes
+   taps from its neighbour's side. */
 @utility touch-target {
   &::before {
     content: "";
     position: absolute;
-    inset-inline: 0;
     top: 50%;
-    min-height: max(100%, var(--ag-target-min));
-    transform: translateY(-50%);
+    left: 50%;
+    width: max(100%, var(--ag-target-inline, var(--ag-target-min)));
+    height: max(100%, var(--ag-target-min));
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* A 44px hit area at every density, for a control that stands alone over other content, such as a carousel arrow or a
+   dialog's Close button. Placed after touch-target, which it extends. A container that puts the control close to its
+   edge lowers --target-large, so the area ends at that edge. */
+@utility touch-target-large {
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--target-large, 44px));
+    height: max(100%, var(--target-large, 44px));
+    transform: translate(-50%, -50%);
   }
 }
 

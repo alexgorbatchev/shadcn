@@ -15,6 +15,7 @@ import { ConfirmationDialog, Button } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { useState, type ReactElement } from "react";
+import { Trash2Icon } from "lucide-react";
 ```
 
 ## Default component
@@ -30,6 +31,7 @@ ConfirmationDialog
     title: "Remove image?",
     description: "The current image will be removed.",
     confirmLabel: "Remove image",
+    confirmIcon: <Trash2Icon aria-hidden="true" data-icon="inline-start"/>,
     onConfirm: fn(),
     open: false,
     onOpenChange: fn(),

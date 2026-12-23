@@ -1,7 +1,7 @@
 import {
   ComposerMenu2
-} from "../../../chunk-z0acrcxa.js";
-import"../../../chunk-wz4271k5.js";
+} from "../../../chunk-5e7mx9sx.js";
+import"../../../chunk-hfz4zr92.js";
 export {
   ComposerMenu2 as ComposerMenu
 };

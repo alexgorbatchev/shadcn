@@ -2,19 +2,19 @@ import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import {
   cn2
-} from "../../chunk-wz4271k5.js";
+} from "../../chunk-hfz4zr92.js";
 import {
   Alert2,
   AlertTitle2,
   AlertDescription2
-} from "../../chunk-e7by37wy.js";
+} from "../../chunk-r98z3ds3.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
 import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-4je1rgy2.js";
+} from "../../chunk-j96rq7kq.js";
 import {
   Card2,
   CardHeader2,
@@ -22,19 +22,19 @@ import {
   CardDescription2,
   CardContent2,
   CardFooter2
-} from "../../chunk-xx3czwxj.js";
-import"../../chunk-fmvcvp3c.js";
-import"../../chunk-b6qrx2a1.js";
+} from "../../chunk-7r7g1s26.js";
+import"../../chunk-0nf6pg52.js";
+import"../../chunk-z4kmra1d.js";
 import {
   FieldGroup2,
   Field2,
   FieldLabel2,
   FieldDescription2
-} from "../../chunk-xvr1bj9b.js";
+} from "../../chunk-dz7fes9e.js";
 import"../../chunk-gthhk560.js";
 import {
   Input2
-} from "../../chunk-z8hnyjqq.js";
+} from "../../chunk-782zxbeq.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -282,19 +282,31 @@ var Qt = "^\\d+$";
 // src/components/input-otp/InputOTP.tsx
 import { MinusIcon } from "lucide-react";
 import { jsx, jsxs } from "react/jsx-runtime";
-function InputOTP({ analytics, density, className, containerClassName, dir, ...props }) {
+function removeCodeSeparators(pasted) {
+  return pasted.replace(/[\s\p{Pd}]+/gu, "");
+}
+function InputOTP({
+  analytics,
+  density,
+  className,
+  containerClassName,
+  dir,
+  pasteTransformer = removeCodeSeparators,
+  ...props
+}) {
   const onComplete = useAnalyticsCallback("InputOTP", analytics, { name: "ui.commit" }, props.onComplete);
   return /* @__PURE__ */ jsx("div", {
     "data-slot": "input-otp",
     "data-density": density,
     dir,
-    className: "inline-flex [&:has(input:disabled)]:opacity-50 [&:has(input[aria-invalid=true])_[data-slot=input-otp-slot]]:border-destructive [&:has(input[aria-invalid=true])_[data-active=true]]:ring-destructive",
+    className: "inline-flex max-w-full min-w-0 [&:has(input:disabled)]:opacity-50 [&:has(input[readonly])_[data-slot=input-otp-slot]]:bg-muted [&:has(input[aria-invalid=true])_[data-slot=input-otp-slot]]:border-destructive [&:has(input[aria-invalid=true])_[data-active=true]]:ring-destructive",
     children: /* @__PURE__ */ jsx($t, {
       dir,
       "data-slot": "input-otp-control",
-      containerClassName: cn2("flex items-center gap-control-gap", containerClassName),
+      containerClassName: cn2("flex min-w-0 items-center gap-control-gap", containerClassName),
       spellCheck: false,
       className: cn2("disabled:cursor-not-allowed", className),
+      pasteTransformer,
       ...props,
       onComplete
     })
@@ -303,7 +315,7 @@ function InputOTP({ analytics, density, className, containerClassName, dir, ...p
 function InputOTPGroup({ className, ...props }) {
   return /* @__PURE__ */ jsx("div", {
     "data-slot": "input-otp-group",
-    className: cn2("flex items-center", className),
+    className: cn2("flex min-w-0 items-center", className),
     ...props
   });
 }
@@ -313,7 +325,7 @@ function InputOTPSlot({ index, className, ...props }) {
     "data-slot": "input-otp-slot",
     "data-active": isActive,
     "aria-hidden": "true",
-    className: cn2("relative flex size-control items-center justify-center border-y border-e border-input bg-input text-sm first:border-s data-[active=true]:border-ring data-[active=true]:ring-1 data-[active=true]:ring-ring", className),
+    className: cn2("relative flex h-[calc(var(--ag-control-h)+12px)] w-[calc(var(--ag-control-h)+12px)] min-w-0 items-center justify-center border-y border-e border-input bg-background text-[length:calc((var(--ag-control-h)+12px)*0.45)] leading-none first:rounded-s-sm first:border-s last:rounded-e-sm data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-1 data-[active=true]:ring-ring dark:bg-secondary", "data-[active=true]:not-first:shadow-[-1px_0_0_1px_var(--ring)] rtl:data-[active=true]:not-first:shadow-[1px_0_0_1px_var(--ring)]", className),
     ...props,
     children: [
       char ?? /* @__PURE__ */ jsx("span", {
@@ -321,7 +333,7 @@ function InputOTPSlot({ index, className, ...props }) {
         children: placeholderChar
       }),
       hasFakeCaret && /* @__PURE__ */ jsx("div", {
-        className: "pointer-events-none absolute h-3 w-px animate-caret-blink bg-foreground motion-reduce:animate-none"
+        className: "pointer-events-none absolute h-1/2 w-px animate-caret-blink bg-foreground motion-reduce:animate-none"
       })
     ]
   });
@@ -330,13 +342,14 @@ function InputOTPSeparator({ className, children, ...props }) {
   return /* @__PURE__ */ jsx("div", {
     "data-slot": "input-otp-separator",
     "aria-hidden": "true",
-    className: cn2("flex items-center [&_svg]:size-4", className),
+    className: cn2("flex shrink-0 items-center text-muted-foreground [&_svg]:size-4", className),
     ...props,
     children: children ?? /* @__PURE__ */ jsx(MinusIcon, {})
   });
 }
 // src/components/input-otp/EmailCodeAuthForm.tsx
 import { useRef as useRef3, useState as useState3 } from "react";
+import { ArrowLeftIcon, ArrowUpIcon, CheckIcon, RotateCcwIcon } from "lucide-react";
 import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
 function errorMessage(error) {
   return error instanceof Error ? error.message : "Unable to submit. Please try again.";
@@ -459,11 +472,16 @@ function EmailCodeAuthForm({
                 ]
               }),
               errorAlert,
-              /* @__PURE__ */ jsx2(Button2, {
+              /* @__PURE__ */ jsxs2(Button2, {
                 type: "submit",
                 disabled: isBusy,
                 loading: pending === "request",
-                children: "Send code"
+                children: [
+                  /* @__PURE__ */ jsx2(ArrowUpIcon, {
+                    "data-icon": "inline-start"
+                  }),
+                  "Send code"
+                ]
               }),
               alternativeActions
             ]
@@ -520,29 +538,45 @@ function EmailCodeAuthForm({
                 className: "empty:hidden",
                 children: isResent ? "A new code is on its way." : ""
               }),
-              /* @__PURE__ */ jsx2(Button2, {
+              /* @__PURE__ */ jsxs2(Button2, {
                 type: "submit",
                 disabled: isBusy || code.length !== codeLength,
                 loading: pending === "verify",
-                children: "Verify"
+                children: [
+                  /* @__PURE__ */ jsx2(CheckIcon, {
+                    "data-icon": "inline-start"
+                  }),
+                  "Verify"
+                ]
               }),
               /* @__PURE__ */ jsxs2("div", {
                 className: "flex flex-wrap justify-between gap-control-gap",
                 children: [
-                  /* @__PURE__ */ jsx2(Button2, {
+                  /* @__PURE__ */ jsxs2(Button2, {
                     type: "button",
                     variant: "ghost",
                     onClick: changeEmail,
                     disabled: isBusy,
-                    children: "Use a different email"
+                    children: [
+                      /* @__PURE__ */ jsx2(ArrowLeftIcon, {
+                        "data-icon": "inline-start",
+                        className: "rtl:rotate-180"
+                      }),
+                      "Use a different email"
+                    ]
                   }),
-                  /* @__PURE__ */ jsx2(Button2, {
+                  /* @__PURE__ */ jsxs2(Button2, {
                     type: "button",
                     variant: "ghost",
                     onClick: resendCode,
                     disabled: isBusy,
                     loading: pending === "resend",
-                    children: "Resend code"
+                    children: [
+                      /* @__PURE__ */ jsx2(RotateCcwIcon, {
+                        "data-icon": "inline-start"
+                      }),
+                      "Resend code"
+                    ]
                   })
                 ]
               })

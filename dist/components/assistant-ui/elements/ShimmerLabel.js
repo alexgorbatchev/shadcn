@@ -1,7 +1,7 @@
 import {
   ShimmerLabel2
-} from "../../../chunk-2h77j0vd.js";
-import"../../../chunk-wz4271k5.js";
+} from "../../../chunk-xkx7f1vk.js";
+import"../../../chunk-hfz4zr92.js";
 export {
   ShimmerLabel2 as ShimmerLabel
 };

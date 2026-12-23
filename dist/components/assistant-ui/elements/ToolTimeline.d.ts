@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import { type LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 export interface ITimelineStep {
     id?: string;
     verb: string;

@@ -59,6 +59,19 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### NarrowToolbar
+
+```tsx
+{
+    globals: { density: "comfortable" },
+    decorators: [
+        (Story) => (<div data-testid="column" className="w-40">
+        <Story />
+      </div>),
+    ]
+}
+```
+
 ### Loading
 
 ```tsx

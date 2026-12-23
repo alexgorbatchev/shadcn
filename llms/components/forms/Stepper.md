@@ -53,6 +53,19 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### NarrowTouch
+
+```tsx
+{
+    globals: { density: "touch" },
+    decorators: [
+        (Story) => (<div className="w-72">
+        <Story />
+      </div>),
+    ]
+}
+```
+
 ### Vertical
 
 ```tsx

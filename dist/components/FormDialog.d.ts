@@ -11,10 +11,14 @@ interface IFormDialogProps extends IDensityProps {
     isBusy?: boolean;
     onSubmit?: FormEventHandler<HTMLFormElement>;
     submitLabel?: string;
+    /** The icon before `submitLabel`, such as a plus for adding something; a check mark by default. */
+    submitIcon?: ReactElement;
     submitVariant?: ComponentProps<typeof Button>["variant"];
     submitDisabled?: boolean;
     primaryAction?: ReactNode;
     cancelLabel?: string;
+    /** The icon before `cancelLabel`, such as a check mark for "Done"; a cross by default. */
+    cancelIcon?: ReactElement;
     /** The message of an error alert below the body. The alert is a live region, so its message is announced. */
     error?: ReactNode;
     /**
@@ -25,5 +29,5 @@ interface IFormDialogProps extends IDensityProps {
     children: ReactNode;
 }
 /** Controlled dialog layout; the caller owns submission, validation, and pending state. */
-export declare function FormDialog({ open, onOpenChange, title, description, size, density, isBusy, onSubmit, submitLabel, submitVariant, submitDisabled, primaryAction, cancelLabel, error, errorAction, children, }: IFormDialogProps): ReactElement;
+export declare function FormDialog({ open, onOpenChange, title, description, size, density, isBusy, onSubmit, submitLabel, submitIcon, submitVariant, submitDisabled, primaryAction, cancelLabel, cancelIcon, error, errorAction, children, }: IFormDialogProps): ReactElement;
 export {};

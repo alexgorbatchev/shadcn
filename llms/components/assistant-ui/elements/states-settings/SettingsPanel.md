@@ -90,3 +90,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { ...Default.args, onToggle: undefined }
 }
 ```
+
+### ReadOnlyModel
+
+```tsx
+{
+    args: { ...Default.args, onModelChange: undefined, onSystemPromptChange: undefined }
+}
+```

@@ -18,7 +18,7 @@ import { useRef, useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 import type { AlertDialogRootChangeEventDetails } from "@base-ui/react/alert-dialog";
-import { BellIcon } from "lucide-react";
+import { BellIcon, CheckIcon } from "lucide-react";
 ```
 
 ## Default component

@@ -14,6 +14,12 @@ import { Badge, Button } from "@alexgorbatchev/shadcn";
 import { Timeline } from "@alexgorbatchev/shadcn/assistant-ui";
 ```
 
+## Supporting imports
+
+```tsx
+import { Trash2Icon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -68,6 +74,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 detail: "45 min · about $12",
                 meta: <Badge variant="secondary">Locked</Badge>,
                 actions: (<Button variant="ghost" size="sm" onClick={() => removeStop("coffee")}>
+            <Trash2Icon aria-hidden="true" data-icon="inline-start"/>
             Remove
           </Button>),
                 connector: "12 min walk · 0.8 km",

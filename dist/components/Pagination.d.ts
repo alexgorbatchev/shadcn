@@ -7,7 +7,7 @@ type PaginationProps = ComponentProps<"nav"> & IDensityProps;
 declare function Pagination({ density, className, ...props }: PaginationProps): ReactElement;
 type PaginationContentProps = ComponentProps<"ul"> & IDensityProps;
 declare function PaginationContent({ density, className, ...props }: PaginationContentProps): ReactElement;
-declare function PaginationItem({ ...props }: ComponentProps<"li">): ReactElement;
+declare function PaginationItem({ className, ...props }: ComponentProps<"li">): ReactElement;
 type PaginationLinkProps = {
     isActive?: boolean;
 } & Pick<VariantProps<typeof buttonVariants>, "size"> & ComponentProps<"a">;

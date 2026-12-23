@@ -7,14 +7,14 @@ import {
 } from "../../chunk-z1fy613d.js";
 import {
   cn2
-} from "../../chunk-wz4271k5.js";
+} from "../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
 import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-4je1rgy2.js";
+} from "../../chunk-j96rq7kq.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -578,11 +578,12 @@ function MessageScrollerButton({
     "data-size": size,
     direction,
     behavior: isReducedMotion ? "instant" : behavior,
-    className: cn2("absolute left-1/2 -translate-x-1/2 border-border bg-background text-foreground transition-opacity duration-120 motion-reduce:transition-none hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:opacity-0 data-[active=true]:opacity-100 data-[direction=end]:bottom-4 data-[direction=start]:top-4 data-[direction=start]:[&_svg]:rotate-180", className),
+    className: cn2("absolute left-1/2 -translate-x-1/2 border-input bg-background text-foreground transition-opacity duration-120 motion-reduce:transition-none hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:opacity-0 data-[active=true]:opacity-100 data-[direction=end]:bottom-4 data-[direction=start]:top-4 data-[direction=start]:[&_svg]:rotate-180", className),
     render: render ?? /* @__PURE__ */ jsx2(Button2, {
       density,
       variant,
-      size
+      size,
+      hitArea: "large"
     }),
     ...props,
     onClick: trackedOnClick,

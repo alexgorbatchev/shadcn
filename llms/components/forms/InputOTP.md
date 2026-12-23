@@ -94,8 +94,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ### Paste
 
 ```tsx
+{}
+```
+
+### PasteTransformer
+
+```tsx
 {
-    args: { pasteTransformer: (text: string) => text.replaceAll("-", "") }
+    args: { pasteTransformer: (text: string) => /\d{6}/.exec(text)?.[0] ?? "" }
 }
 ```
 
@@ -306,6 +312,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <output aria-label="Verification result">{result}</output>
       </form>);
     }
+}
+```
+
+### NarrowColumn
+
+```tsx
+{
+    render: (args) => (<div className="w-48">
+      <InputOTP {...args} maxLength={8}>
+        <InputOTPGroup>
+          {Array.from({ length: 8 }, (_, index) => (<InputOTPSlot key={index} index={index}/>))}
+        </InputOTPGroup>
+      </InputOTP>
+    </div>)
 }
 ```
 

@@ -2,7 +2,7 @@ import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import {
   cn2
-} from "../../chunk-wz4271k5.js";
+} from "../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
 import"../../chunk-y27kesza.js";
@@ -13,7 +13,7 @@ import {
   TooltipTrigger2,
   TooltipContent2,
   Button2
-} from "../../chunk-4je1rgy2.js";
+} from "../../chunk-j96rq7kq.js";
 import {
   ButtonLink2,
   Accordion2,
@@ -28,7 +28,7 @@ import {
   PaginationPrevious2,
   PaginationNext2,
   PaginationEllipsis2
-} from "../../chunk-35fze4y1.js";
+} from "../../chunk-1tdyqvn7.js";
 import"../../chunk-4ke12e9z.js";
 import {
   MenuPopup,
@@ -37,106 +37,106 @@ import {
   MenuRadioItem2,
   DropdownMenu2,
   DropdownMenuTrigger2
-} from "../../chunk-rv18rx5t.js";
+} from "../../chunk-h8a10dyc.js";
 import {
   Alert2,
   AlertTitle2,
   AlertDescription2
-} from "../../chunk-e7by37wy.js";
+} from "../../chunk-r98z3ds3.js";
 import {
   Dialog2,
   DialogContent2,
   DialogHeader2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-ydy0e3cm.js";
-import"../../chunk-ptar3k11.js";
+} from "../../chunk-0d4p7et5.js";
+import"../../chunk-dgy2ejg8.js";
 import {
   Label2
-} from "../../chunk-fmvcvp3c.js";
+} from "../../chunk-0nf6pg52.js";
 import {
   Separator2
-} from "../../chunk-b6qrx2a1.js";
+} from "../../chunk-z4kmra1d.js";
 import {
   Field2,
   FieldLabel2
-} from "../../chunk-xvr1bj9b.js";
+} from "../../chunk-dz7fes9e.js";
 import"../../chunk-gthhk560.js";
 import {
   Textarea2
-} from "../../chunk-42g8t0v2.js";
+} from "../../chunk-9zxn45y6.js";
 import {
   Popover2,
   PopoverTrigger2,
   PopoverContent2
-} from "../../chunk-w30s75e2.js";
+} from "../../chunk-eb9mcgv6.js";
 import {
   Skeleton2
-} from "../../chunk-xrde13mw.js";
+} from "../../chunk-bvpntrrt.js";
 import {
   Input2
-} from "../../chunk-z8hnyjqq.js";
+} from "../../chunk-782zxbeq.js";
 import {
   Slider2
-} from "../../chunk-1cqhrxzv.js";
+} from "../../chunk-y9gyepgg.js";
 import {
   Switch2
-} from "../../chunk-m059bct7.js";
+} from "../../chunk-q2fb44gj.js";
 import {
   RadioGroup2,
   RadioGroupItem2
-} from "../../chunk-q57p218z.js";
+} from "../../chunk-wnjvxzt1.js";
 import {
   Badge2
-} from "../../chunk-1exqqrbs.js";
+} from "../../chunk-z3sms9kn.js";
 import {
   Card2,
   CardHeader2,
   CardTitle2,
   CardDescription2,
   CardContent2
-} from "../../chunk-xx3czwxj.js";
-import"../../chunk-jp6c8hez.js";
-import"../../chunk-5df6nqe4.js";
+} from "../../chunk-7r7g1s26.js";
+import"../../chunk-fpwjgqny.js";
+import"../../chunk-ynn6sbzb.js";
 import {
   Tabs2,
   TabsList2,
   TabsTrigger2,
   TabsContent2
-} from "../../chunk-nhw2mqrx.js";
-import"../../chunk-rnbgbj5h.js";
+} from "../../chunk-gf0kwts9.js";
+import"../../chunk-stx0tj4g.js";
 import {
   Checkbox2
-} from "../../chunk-srmhe2fs.js";
+} from "../../chunk-vea1v20p.js";
 import {
   Select2,
   SelectValue2,
   SelectTrigger2,
   SelectContent2,
   SelectItem2
-} from "../../chunk-d97th3ce.js";
+} from "../../chunk-nzwb0msz.js";
 import {
   Drawer2,
   DrawerContent2,
   DrawerHeader2,
   DrawerTitle2,
   DrawerDescription2
-} from "../../chunk-5rb80pnf.js";
+} from "../../chunk-6s5bteaq.js";
 import"../../chunk-dpedhp0c.js";
 import"../../chunk-3kb1gkke.js";
 import {
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "../../chunk-empt07at.js";
+} from "../../chunk-6e8myk79.js";
 import {
   Avatar2,
   AvatarImage2,
   AvatarFallback2
-} from "../../chunk-ma6ka2fd.js";
+} from "../../chunk-dfkt5n2x.js";
 import {
   Progress2
-} from "../../chunk-d8a1tb66.js";
+} from "../../chunk-0yvjztrv.js";
 import {
   Collapsible2,
   CollapsibleTrigger2,
@@ -150,31 +150,33 @@ import {
   TableHead2,
   TableCell2,
   TableCaption2
-} from "../../chunk-sxst6z8y.js";
-import"../../chunk-apaqtz1p.js";
+} from "../../chunk-b75vtz64.js";
+import"../../chunk-ev3xzpr4.js";
 import"../../chunk-fx9a02f4.js";
-import"../../chunk-fe8xfbza.js";
-import"../../chunk-mfsbhfjs.js";
+import"../../chunk-5epqdyzm.js";
+import"../../chunk-jsdg9dtw.js";
 import"../../chunk-5fcqm47c.js";
-import"../../chunk-ep2wqn1f.js";
-import"../../chunk-cvd5psqp.js";
-import"../../chunk-vptvzqfp.js";
+import"../../chunk-8g3pjcgc.js";
+import"../../chunk-9azjybj9.js";
+import"../../chunk-0q2mq8h7.js";
+import"../../chunk-jnxwxgys.js";
 import"../../chunk-paeyt5gz.js";
-import"../../chunk-cgbf29gx.js";
-import"../../chunk-rdvj43gs.js";
+import"../../chunk-47fy3hsa.js";
+import"../../chunk-e55es2dm.js";
 import {
   Carousel2,
   CarouselContent2,
   CarouselItem2,
+  CarouselControls2,
   CarouselPrevious2,
   CarouselNext2
-} from "../../chunk-pfqq2r47.js";
+} from "../../chunk-wxpjsb64.js";
 import {
   FramedImage2
-} from "../../chunk-mv1cbhvx.js";
+} from "../../chunk-kvf1exqm.js";
 import {
   componentDefinitions2
-} from "../../chunk-8em5bx1s.js";
+} from "../../chunk-vqamn9rm.js";
 import"../../chunk-7rgee5rs.js";
 
 // src/components/json-render/JsonCard.tsx
@@ -615,15 +617,19 @@ var JsonCarousel = ({ props }) => {
                 children: item.title
               }),
               item.description && /* @__PURE__ */ jsx11("p", {
-                className: "text-sm text-muted-foreground",
+                className: "text-xs text-muted-foreground",
                 children: item.description
               })
             ]
           })
         }, i))
       }),
-      /* @__PURE__ */ jsx11(CarouselPrevious2, {}),
-      /* @__PURE__ */ jsx11(CarouselNext2, {})
+      /* @__PURE__ */ jsxs8(CarouselControls2, {
+        children: [
+          /* @__PURE__ */ jsx11(CarouselPrevious2, {}),
+          /* @__PURE__ */ jsx11(CarouselNext2, {})
+        ]
+      })
     ]
   });
 };
@@ -638,6 +644,7 @@ var JsonTable = ({ props }) => {
     children: /* @__PURE__ */ jsxs9(Table2, {
       children: [
         props.caption && /* @__PURE__ */ jsx12(TableCaption2, {
+          className: "my-panel-sm",
           children: props.caption
         }),
         /* @__PURE__ */ jsx12(TableHeader2, {
@@ -742,10 +749,13 @@ var JsonAvatar = ({ props }) => {
 // src/components/json-render/JsonBadge.tsx
 import { jsx as jsx17 } from "react/jsx-runtime";
 var JsonBadge = ({ props }) => {
-  return /* @__PURE__ */ jsx17(Badge2, {
-    variant: props.variant ?? "default",
-    wrap: true,
-    children: props.text
+  return /* @__PURE__ */ jsx17("div", {
+    className: "flex min-w-0 max-w-full items-start",
+    children: /* @__PURE__ */ jsx17(Badge2, {
+      variant: props.variant ?? "default",
+      wrap: true,
+      children: props.text
+    })
   });
 };
 
@@ -1408,7 +1418,7 @@ var JsonToggle = ({ props, bindings, emit }) => {
       text: pressed ? "On" : "Off"
     });
   const toggle = /* @__PURE__ */ jsx34(Toggle2, {
-    variant: props.variant ?? "default",
+    variant: props.variant ?? "outline",
     pressed,
     disabled: mode === "locked",
     onPressedChange: (v) => {

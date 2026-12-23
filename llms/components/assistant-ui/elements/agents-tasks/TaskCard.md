@@ -72,6 +72,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### NothingToExpand
+
+```tsx
+{
+    args: { label: "Inspect the workspace", state: "done", result: "3 packages found" }
+}
+```
+
 ### LightTheme
 
 ```tsx

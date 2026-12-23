@@ -199,6 +199,25 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### LongTitleTouch
+
+```tsx
+{
+    args: { ...LongTitle.args, density: "touch" },
+    render: (args) => (<Sheet>
+      <SheetTrigger render={<Button variant="outline"/>}>Open commit</SheetTrigger>
+      <SheetContent {...args}>
+        <SheetHeader>
+          <SheetTitle>
+            1 commit to main: feat(sheet): a side sheet takes a width and never grows past the viewport
+          </SheetTitle>
+          <SheetDescription>Pushed to the main branch.</SheetDescription>
+        </SheetHeader>
+      </SheetContent>
+    </Sheet>)
+}
+```
+
 ### Wide
 
 ```tsx

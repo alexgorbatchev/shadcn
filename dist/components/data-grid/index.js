@@ -7,30 +7,30 @@ import {
   DataGridColumnHeader2,
   DataGridFilter2,
   DataGridPagination2
-} from "../../chunk-45zr97dq.js";
+} from "../../chunk-vssp0215.js";
 import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
-import"../../chunk-wz4271k5.js";
+import"../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
 import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-4je1rgy2.js";
-import"../../chunk-sxst6z8y.js";
-import"../../chunk-d97th3ce.js";
+} from "../../chunk-j96rq7kq.js";
+import"../../chunk-b75vtz64.js";
+import"../../chunk-nzwb0msz.js";
 import"../../chunk-gthhk560.js";
-import"../../chunk-z8hnyjqq.js";
+import"../../chunk-782zxbeq.js";
 import {
   Badge2
-} from "../../chunk-1exqqrbs.js";
+} from "../../chunk-z3sms9kn.js";
 import {
   Checkbox2
-} from "../../chunk-srmhe2fs.js";
+} from "../../chunk-vea1v20p.js";
 import {
   Label2
-} from "../../chunk-fmvcvp3c.js";
+} from "../../chunk-0nf6pg52.js";
 import {
   Popover2,
   PopoverTrigger2,
@@ -38,7 +38,7 @@ import {
   PopoverHeader2,
   PopoverTitle2,
   PopoverDescription2
-} from "../../chunk-w30s75e2.js";
+} from "../../chunk-eb9mcgv6.js";
 import {
   Sheet2,
   SheetTrigger2,
@@ -46,7 +46,7 @@ import {
   SheetHeader2,
   SheetTitle2,
   SheetDescription2
-} from "../../chunk-mfsbhfjs.js";
+} from "../../chunk-jsdg9dtw.js";
 import {
   Combobox2,
   ComboboxValue2,
@@ -60,21 +60,21 @@ import {
   ComboboxChip2,
   ComboboxChipsInput2,
   useComboboxAnchor2
-} from "../../chunk-5df6nqe4.js";
-import"../../chunk-42g8t0v2.js";
-import"../../chunk-jp6c8hez.js";
+} from "../../chunk-ynn6sbzb.js";
+import"../../chunk-9zxn45y6.js";
+import"../../chunk-fpwjgqny.js";
 import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-cvd5psqp.js";
+} from "../../chunk-9azjybj9.js";
 import {
   ScrollArea2
-} from "../../chunk-ptar3k11.js";
+} from "../../chunk-dgy2ejg8.js";
 import"../../chunk-7rgee5rs.js";
 // src/components/data-grid/DataGridColumnOptions.tsx
 import { Subscribe } from "@tanstack/react-table";
-import { ArrowDownIcon, ArrowUpIcon, Columns3Icon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, Columns3Icon, Undo2Icon } from "lucide-react";
 
 // src/components/data-grid/moveDataGridColumn.ts
 function moveDataGridColumn(order, movableIds, columnId, offset) {
@@ -178,7 +178,7 @@ function DataGridColumnOptions({
           }
         })
       }),
-      /* @__PURE__ */ jsx(Button2, {
+      /* @__PURE__ */ jsxs(Button2, {
         variant: "outline",
         size: "sm",
         className: isSheet ? "m-panel mt-0 self-start" : undefined,
@@ -187,7 +187,13 @@ function DataGridColumnOptions({
           table.resetColumnOrder();
           table.resetColumnSizing();
         },
-        children: "Reset columns"
+        children: [
+          /* @__PURE__ */ jsx(Undo2Icon, {
+            "aria-hidden": "true",
+            "data-icon": "inline-start"
+          }),
+          "Reset columns"
+        ]
       })
     ]
   });
@@ -200,7 +206,7 @@ function DataGridColumnOptions({
         "aria-description": hiddenCount ? `${hiddenCount} hidden to fit` : undefined,
         title: hiddenCount ? `${hiddenCount} ${hiddenCount === 1 ? "column" : "columns"} hidden to fit` : undefined,
         children: [
-          hiddenCount === 0 && /* @__PURE__ */ jsx(Columns3Icon, {
+          /* @__PURE__ */ jsx(Columns3Icon, {
             "data-icon": "inline-start",
             "aria-hidden": "true"
           }),
@@ -268,7 +274,7 @@ function fitDataGridColumnSizing(table, preferred, width) {
 }
 // src/components/data-grid/DataGridFilters.tsx
 import { Subscribe as Subscribe2 } from "@tanstack/react-table";
-import { ListFilterIcon } from "lucide-react";
+import { ListFilterIcon, XIcon } from "lucide-react";
 import { useId, useMemo } from "react";
 
 // src/components/data-grid/getDataGridFilterLabel.ts
@@ -553,9 +559,9 @@ function DataGridFilters({
             children: (filters) => /* @__PURE__ */ jsxs2(Fragment2, {
               children: [
                 /* @__PURE__ */ jsx2(ScrollArea2, {
-                  className: "flex-1",
+                  className: "-my-1 -ms-1 -me-2.5 flex-1",
                   children: /* @__PURE__ */ jsx2("div", {
-                    className: "grid gap-3 pe-2.5",
+                    className: "grid gap-3 py-1 ps-1 pe-2.5",
                     children: table.getAllLeafColumns().map((column) => {
                       const filter = column.columnDef.meta?.filter;
                       if (!filter)
@@ -576,12 +582,18 @@ function DataGridFilters({
                     })
                   })
                 }),
-                /* @__PURE__ */ jsx2(Button2, {
+                /* @__PURE__ */ jsxs2(Button2, {
                   variant: "outline",
                   size: "sm",
                   disabled: filters.length === 0,
                   onClick: () => table.setColumnFilters([]),
-                  children: "Clear filters"
+                  children: [
+                    /* @__PURE__ */ jsx2(XIcon, {
+                      "aria-hidden": "true",
+                      "data-icon": "inline-start"
+                    }),
+                    "Clear filters"
+                  ]
                 })
               ]
             })
@@ -593,7 +605,7 @@ function DataGridFilters({
 }
 // src/components/data-grid/DataGridFilterSummary.tsx
 import { Subscribe as Subscribe3 } from "@tanstack/react-table";
-import { XIcon } from "lucide-react";
+import { XIcon as XIcon2 } from "lucide-react";
 
 // src/components/data-grid/describeDataGridFilter.ts
 function describeDataGridFilter(filter, value, options) {
@@ -652,7 +664,7 @@ function DataGridFilterSummary({
                       size: "icon-xs",
                       "aria-label": `Remove ${name} filter`,
                       onClick: () => column.setFilterValue(undefined),
-                      children: /* @__PURE__ */ jsx3(XIcon, {
+                      children: /* @__PURE__ */ jsx3(XIcon2, {
                         "aria-hidden": "true"
                       })
                     })
@@ -660,11 +672,17 @@ function DataGridFilterSummary({
                 })
               }, column.id))
             }),
-            /* @__PURE__ */ jsx3(Button2, {
+            /* @__PURE__ */ jsxs3(Button2, {
               variant: "ghost",
               size: "xs",
               onClick: () => table.setColumnFilters([]),
-              children: "Clear filters"
+              children: [
+                /* @__PURE__ */ jsx3(XIcon2, {
+                  "aria-hidden": "true",
+                  "data-icon": "inline-start"
+                }),
+                "Clear filters"
+              ]
             })
           ]
         })

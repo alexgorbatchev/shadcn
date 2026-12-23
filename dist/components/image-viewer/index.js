@@ -1,6 +1,6 @@
 import {
   cn2
-} from "../../chunk-wz4271k5.js";
+} from "../../chunk-hfz4zr92.js";
 import {
   useElementSize
 } from "../../chunk-fecmzpgx.js";
@@ -12,44 +12,44 @@ import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-4je1rgy2.js";
+} from "../../chunk-j96rq7kq.js";
 import {
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "../../chunk-empt07at.js";
+} from "../../chunk-6e8myk79.js";
 import {
   ThemeContext
 } from "../../chunk-dpedhp0c.js";
-import"../../chunk-fmvcvp3c.js";
+import"../../chunk-0nf6pg52.js";
 import {
   Separator2
-} from "../../chunk-b6qrx2a1.js";
+} from "../../chunk-z4kmra1d.js";
 import {
   Field2,
   FieldLabel2
-} from "../../chunk-xvr1bj9b.js";
+} from "../../chunk-dz7fes9e.js";
 import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-cvd5psqp.js";
+} from "../../chunk-9azjybj9.js";
 import {
   FramedImage2
-} from "../../chunk-mv1cbhvx.js";
+} from "../../chunk-kvf1exqm.js";
 import {
   Badge2
-} from "../../chunk-1exqqrbs.js";
+} from "../../chunk-z3sms9kn.js";
 import {
   Dialog2,
   DialogContent2,
   DialogHeader2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-ydy0e3cm.js";
+} from "../../chunk-0d4p7et5.js";
 import {
   Switch2
-} from "../../chunk-m059bct7.js";
+} from "../../chunk-q2fb44gj.js";
 import"../../chunk-7rgee5rs.js";
 
 // src/components/image-viewer/ImageViewer.tsx
@@ -582,7 +582,7 @@ function ImageViewer({
     children: [
       (showZoomControl || toolbar !== undefined) && /* @__PURE__ */ jsxs3("div", {
         "data-slot": "image-viewer-toolbar",
-        className: "flex shrink-0 flex-wrap items-center gap-2 *:shrink-0",
+        className: "flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 *:shrink-0",
         children: [
           showZoomControl && /* @__PURE__ */ jsx3(ImageZoomControl, {
             zoom: shownZoom,
@@ -966,6 +966,7 @@ function DiagramViewer({
             type: "button",
             variant: "outline",
             size: "icon-sm",
+            hitArea: "large",
             density,
             "aria-label": "Scroll toolbar left",
             className: "shrink-0",
@@ -993,6 +994,7 @@ function DiagramViewer({
             type: "button",
             variant: "outline",
             size: "icon-sm",
+            hitArea: "large",
             density,
             "aria-label": "Scroll toolbar right",
             className: "shrink-0",
@@ -1212,6 +1214,7 @@ function ImageZoomToggle({
   orientation = "horizontal",
   layout = "content",
   disabled = false,
+  className,
   density
 }) {
   return /* @__PURE__ */ jsxs6(ToggleGroup2, {
@@ -1228,6 +1231,7 @@ function ImageZoomToggle({
     layout,
     disabled,
     density,
+    className,
     children: [
       /* @__PURE__ */ jsx6(ToggleGroupItem2, {
         value: "fit",
@@ -1770,6 +1774,7 @@ function ImageGallery({
                 /* @__PURE__ */ jsx10(Button2, {
                   variant: "outline",
                   size: "icon-sm",
+                  hitArea: "large",
                   density,
                   "aria-label": previousLabel,
                   disabledReason: index === 0 ? "This is the first image" : undefined,
@@ -1788,6 +1793,7 @@ function ImageGallery({
                 /* @__PURE__ */ jsx10(Button2, {
                   variant: "outline",
                   size: "icon-sm",
+                  hitArea: "large",
                   density,
                   "aria-label": nextLabel,
                   disabledReason: index === count - 1 ? "This is the last image" : undefined,
@@ -1834,10 +1840,9 @@ function MediaShell({
       size: "fullscreen",
       density,
       "data-slot": "media-shell",
-      className: "[@media(max-height:280px)]:gap-1.5 [@media(max-height:280px)]:p-2",
+      className: "[@media(max-height:280px)]:gap-1.5 [@media(max-height:280px)]:[--ag-panel-padding:8px]",
       children: [
         /* @__PURE__ */ jsxs9(DialogHeader2, {
-          className: "[@media(max-height:280px)]:min-h-control-sm [@media(max-height:280px)]:justify-center [@media(max-height:280px)]:pe-8",
           children: [
             /* @__PURE__ */ jsx11(DialogTitle2, {
               className: "truncate",
@@ -1865,13 +1870,20 @@ import { useMergedRefs as useMergedRefs4 } from "@base-ui/utils/useMergedRefs";
 import { useRef as useRef8, useState as useState9 } from "react";
 
 // src/components/image-viewer/ImageComparisonToolbar.tsx
-import { ChevronLeftIcon as ChevronLeftIcon3, ChevronRightIcon as ChevronRightIcon3, Columns2Icon, Rows2Icon } from "lucide-react";
+import {
+  ChevronLeftIcon as ChevronLeftIcon3,
+  ChevronRightIcon as ChevronRightIcon3,
+  Columns2Icon,
+  EyeIcon,
+  MessageSquarePlusIcon,
+  Rows2Icon
+} from "lucide-react";
 import { useId as useId3 } from "react";
 import { jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
 function ToolbarSection({ title, titleId, children }) {
   return /* @__PURE__ */ jsxs10("div", {
     "data-slot": "image-comparison-toolbar-section",
-    className: "flex shrink-0 items-center",
+    className: "flex min-w-0 grow items-center @md:grow-0",
     children: [
       /* @__PURE__ */ jsx12("span", {
         id: titleId,
@@ -1903,6 +1915,7 @@ function describeDifferences(differences, showDifferences) {
 function formatSize(size) {
   return `${size.width} × ${size.height}`;
 }
+var segmentClasses = "w-full *:grow @md:w-fit @md:*:grow-0";
 function ImageComparisonToolbar({
   mode,
   onModeChange,
@@ -1936,243 +1949,297 @@ function ImageComparisonToolbar({
   const releasePeek = () => onPeekChange(false);
   const statusText = describeDifferences(differences, showDifferences);
   const sizeMismatch = beforeSize && afterSize && (beforeSize.width !== afterSize.width || beforeSize.height !== afterSize.height) ? `Sizes differ: ${beforeLabel} ${formatSize(beforeSize)}, ${afterLabel} ${formatSize(afterSize)}. ` + `${beforeLabel} is fitted inside the ${afterLabel} image box.` : undefined;
+  const holdLabel = `Hold to show ${side === "before" ? "after" : "before"}`;
   return /* @__PURE__ */ jsxs10("div", {
     role: "group",
     "aria-label": "Comparison controls",
     "data-slot": "image-comparison-toolbar",
     "data-density": density,
-    className: "flex shrink-0 flex-wrap items-center gap-1.5 border-b border-border py-2",
+    className: "flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border p-2",
     children: [
-      /* @__PURE__ */ jsx12(ToolbarSection, {
-        title: "Mode",
-        titleId: `${id}-mode`,
-        children: /* @__PURE__ */ jsxs10(ToggleGroup2, {
-          "aria-labelledby": `${id}-mode`,
-          required: true,
-          value: [mode],
-          onValueChange: (value) => onModeChange(toMode(value[0])),
-          variant: "outline",
-          size: "sm",
-          spacing: 0,
-          density,
-          children: [
-            /* @__PURE__ */ jsx12(ToggleGroupItem2, {
-              value: "toggle",
-              children: "Toggle"
-            }),
-            /* @__PURE__ */ jsx12(ToggleGroupItem2, {
-              value: "swipe",
-              children: "Swipe"
-            }),
-            /* @__PURE__ */ jsx12(ToggleGroupItem2, {
-              value: "side-by-side",
-              children: "Side by side"
-            })
-          ]
-        })
-      }),
-      mode === "toggle" && /* @__PURE__ */ jsx12(ToolbarSection, {
-        title: "Shown image",
-        titleId: `${id}-side`,
-        children: /* @__PURE__ */ jsxs10(ToggleGroup2, {
-          "aria-labelledby": `${id}-side`,
-          "aria-keyshortcuts": "B A",
-          required: true,
-          value: [side],
-          onValueChange: (value) => onSideChange(value[0] === "before" ? "before" : "after"),
-          variant: "outline",
-          size: "sm",
-          spacing: 0,
-          density,
-          children: [
-            /* @__PURE__ */ jsx12(ToggleGroupItem2, {
-              value: "before",
-              children: beforeLabel
-            }),
-            /* @__PURE__ */ jsx12(ToggleGroupItem2, {
-              value: "after",
-              children: afterLabel
-            })
-          ]
-        })
-      }),
-      mode === "side-by-side" && /* @__PURE__ */ jsx12(ToolbarSection, {
-        title: "Orientation",
-        titleId: `${id}-orientation`,
-        children: /* @__PURE__ */ jsxs10(ToggleGroup2, {
-          "aria-labelledby": `${id}-orientation`,
-          required: true,
-          value: [orientation],
-          onValueChange: (value) => onOrientationChange(value[0] === "vertical" ? "vertical" : "horizontal"),
-          variant: "outline",
-          size: "sm",
-          spacing: 0,
-          density,
-          children: [
-            /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
-              value: "horizontal",
-              "aria-label": "Horizontal",
-              children: [
-                /* @__PURE__ */ jsx12(Columns2Icon, {
-                  "data-icon": "inline-start"
-                }),
-                /* @__PURE__ */ jsx12("span", {
-                  className: "hidden @md:inline",
-                  children: "Horizontal"
-                })
-              ]
-            }),
-            /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
-              value: "vertical",
-              "aria-label": "Vertical",
-              children: [
-                /* @__PURE__ */ jsx12(Rows2Icon, {
-                  "data-icon": "inline-start"
-                }),
-                /* @__PURE__ */ jsx12("span", {
-                  className: "hidden @md:inline",
-                  children: "Vertical"
-                })
-              ]
-            })
-          ]
-        })
-      }),
-      /* @__PURE__ */ jsx12(ToolbarSection, {
-        title: "Zoom",
-        titleId: `${id}-zoom`,
-        children: showZoomControl ? /* @__PURE__ */ jsx12(ImageZoomControl, {
-          zoom,
-          scale: zoomScale,
-          scales: zoomScales,
-          onZoomChange,
-          density
-        }) : /* @__PURE__ */ jsx12(ImageZoomToggle, {
-          zoom,
-          onZoomChange,
-          density
-        })
-      }),
-      mode === "toggle" && /* @__PURE__ */ jsx12(Button2, {
-        variant: "outline",
-        size: "sm",
-        density,
-        className: "shrink-0 touch-none",
-        onPointerDown: (event) => {
-          if (event.button === 0)
-            onPeekChange(true);
-        },
-        onPointerUp: releasePeek,
-        onPointerLeave: releasePeek,
-        onPointerCancel: releasePeek,
-        onKeyDown: (event) => {
-          if (isPeekKey(event))
-            onPeekChange(true);
-        },
-        onKeyUp: (event) => {
-          if (isPeekKey(event))
-            releasePeek();
-        },
-        onBlur: releasePeek,
-        onContextMenu: (event) => event.preventDefault(),
-        children: `Hold to show ${side === "before" ? "after" : "before"}`
-      }),
-      toolbar && /* @__PURE__ */ jsx12("div", {
-        "data-slot": "image-comparison-toolbar-extra",
-        className: "contents",
-        children: toolbar
-      }),
       /* @__PURE__ */ jsxs10("div", {
-        className: "flex min-h-control-sm shrink-0 items-center gap-1.5",
+        "data-slot": "image-comparison-toolbar-view",
+        className: "flex min-w-0 basis-full flex-col gap-2 @md:flex-row @md:flex-wrap @md:items-center @md:justify-between @5xl:basis-auto @5xl:justify-start",
         children: [
-          /* @__PURE__ */ jsx12(Switch2, {
-            id: `${id}-differences`,
-            "aria-labelledby": `${id}-differences-label`,
-            "aria-describedby": `${id}-differences-status`,
-            checked: showDifferences && !isUnavailable,
-            disabled: isUnavailable,
-            onCheckedChange: onShowDifferencesChange
+          /* @__PURE__ */ jsx12(ToolbarSection, {
+            title: "Mode",
+            titleId: `${id}-mode`,
+            children: /* @__PURE__ */ jsxs10(ToggleGroup2, {
+              "aria-labelledby": `${id}-mode`,
+              required: true,
+              value: [mode],
+              onValueChange: (value) => onModeChange(toMode(value[0])),
+              variant: "outline",
+              size: "sm",
+              spacing: 0,
+              density,
+              className: segmentClasses,
+              children: [
+                /* @__PURE__ */ jsx12(ToggleGroupItem2, {
+                  value: "toggle",
+                  children: "Toggle"
+                }),
+                /* @__PURE__ */ jsx12(ToggleGroupItem2, {
+                  value: "swipe",
+                  children: "Swipe"
+                }),
+                /* @__PURE__ */ jsx12(ToggleGroupItem2, {
+                  value: "side-by-side",
+                  children: "Side by side"
+                })
+              ]
+            })
           }),
-          /* @__PURE__ */ jsx12("label", {
-            id: `${id}-differences-label`,
-            htmlFor: `${id}-differences`,
-            className: "cursor-pointer text-sm leading-none font-medium whitespace-nowrap select-none",
-            children: "Highlight differences"
-          }),
-          /* @__PURE__ */ jsx12("p", {
-            id: `${id}-differences-status`,
-            role: "status",
-            className: hasStepper || !statusText ? "sr-only" : "text-xs text-muted-foreground",
-            children: statusText
-          })
-        ]
-      }),
-      hasStepper && /* @__PURE__ */ jsxs10("div", {
-        role: "group",
-        "aria-label": "Changed regions",
-        "data-slot": "image-comparison-stepper",
-        className: "flex flex-wrap items-center gap-1.5",
-        children: [
-          /* @__PURE__ */ jsxs10("span", {
-            "data-slot": "image-comparison-legend",
-            className: "flex items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground",
+          mode === "toggle" && /* @__PURE__ */ jsxs10("div", {
+            className: "flex items-center gap-2",
             children: [
-              /* @__PURE__ */ jsx12("span", {
-                "aria-hidden": "true",
-                className: "mx-[3px] size-2.5 shrink-0 rounded-xs bg-warning/10 ring-1 ring-background outline-2 outline-offset-1 outline-warning"
+              /* @__PURE__ */ jsx12(ToolbarSection, {
+                title: "Shown image",
+                titleId: `${id}-side`,
+                children: /* @__PURE__ */ jsxs10(ToggleGroup2, {
+                  "aria-labelledby": `${id}-side`,
+                  "aria-keyshortcuts": "B A",
+                  required: true,
+                  value: [side],
+                  onValueChange: (value) => onSideChange(value[0] === "before" ? "before" : "after"),
+                  variant: "outline",
+                  size: "sm",
+                  spacing: 0,
+                  density,
+                  className: segmentClasses,
+                  children: [
+                    /* @__PURE__ */ jsx12(ToggleGroupItem2, {
+                      value: "before",
+                      children: beforeLabel
+                    }),
+                    /* @__PURE__ */ jsx12(ToggleGroupItem2, {
+                      value: "after",
+                      children: afterLabel
+                    })
+                  ]
+                })
               }),
-              /* @__PURE__ */ jsx12("span", {
-                className: "hidden @md:inline",
-                children: "Changed region"
-              }),
-              /* @__PURE__ */ jsx12("span", {
-                "aria-hidden": "true",
-                className: "hidden @md:inline",
-                children: "·"
+              /* @__PURE__ */ jsxs10(Button2, {
+                variant: "outline",
+                size: "sm",
+                density,
+                className: "touch-none",
+                "aria-label": holdLabel,
+                title: holdLabel,
+                onPointerDown: (event) => {
+                  if (event.button === 0)
+                    onPeekChange(true);
+                },
+                onPointerUp: releasePeek,
+                onPointerLeave: releasePeek,
+                onPointerCancel: releasePeek,
+                onKeyDown: (event) => {
+                  if (isPeekKey(event))
+                    onPeekChange(true);
+                },
+                onKeyUp: (event) => {
+                  if (isPeekKey(event))
+                    releasePeek();
+                },
+                onBlur: releasePeek,
+                onContextMenu: (event) => event.preventDefault(),
+                children: [
+                  /* @__PURE__ */ jsx12(EyeIcon, {
+                    "data-icon": "inline-start"
+                  }),
+                  /* @__PURE__ */ jsxs10("span", {
+                    children: [
+                      "Hold",
+                      /* @__PURE__ */ jsx12("span", {
+                        className: "@md:@max-2xl:hidden",
+                        children: holdLabel.slice("Hold".length)
+                      })
+                    ]
+                  })
+                ]
               })
             ]
           }),
-          /* @__PURE__ */ jsxs10("span", {
-            "data-slot": "image-comparison-change-count",
-            className: "text-xs whitespace-nowrap text-muted-foreground tabular-nums",
+          mode === "side-by-side" && /* @__PURE__ */ jsx12(ToolbarSection, {
+            title: "Orientation",
+            titleId: `${id}-orientation`,
+            children: /* @__PURE__ */ jsxs10(ToggleGroup2, {
+              "aria-labelledby": `${id}-orientation`,
+              required: true,
+              value: [orientation],
+              onValueChange: (value) => onOrientationChange(value[0] === "vertical" ? "vertical" : "horizontal"),
+              variant: "outline",
+              size: "sm",
+              spacing: 0,
+              density,
+              className: segmentClasses,
+              children: [
+                /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
+                  value: "horizontal",
+                  children: [
+                    /* @__PURE__ */ jsx12(Columns2Icon, {
+                      "data-icon": "inline-start"
+                    }),
+                    "Horizontal"
+                  ]
+                }),
+                /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
+                  value: "vertical",
+                  children: [
+                    /* @__PURE__ */ jsx12(Rows2Icon, {
+                      "data-icon": "inline-start"
+                    }),
+                    "Vertical"
+                  ]
+                })
+              ]
+            })
+          }),
+          toolbar && /* @__PURE__ */ jsx12("div", {
+            "data-slot": "image-comparison-toolbar-extra",
+            className: "flex min-w-0 flex-wrap items-center gap-2",
+            children: toolbar
+          })
+        ]
+      }),
+      /* @__PURE__ */ jsxs10("div", {
+        "data-slot": "image-comparison-toolbar-display",
+        className: "flex min-w-0 grow basis-full flex-col gap-x-4 gap-y-2 @md:flex-row @md:flex-wrap @md:items-center @md:justify-between @5xl:basis-auto",
+        children: [
+          /* @__PURE__ */ jsx12(ToolbarSection, {
+            title: "Zoom",
+            titleId: `${id}-zoom`,
+            children: showZoomControl ? /* @__PURE__ */ jsx12(ImageZoomControl, {
+              zoom,
+              scale: zoomScale,
+              scales: zoomScales,
+              onZoomChange,
+              density
+            }) : /* @__PURE__ */ jsx12(ImageZoomToggle, {
+              zoom,
+              onZoomChange,
+              density,
+              className: segmentClasses
+            })
+          }),
+          /* @__PURE__ */ jsxs10("div", {
+            className: "flex min-w-0 flex-col gap-x-4 gap-y-2 @md:flex-row @md:flex-wrap @md:items-center",
             children: [
-              "Change ",
-              activeRegionIndex + 1,
-              " of ",
-              regionCount
+              /* @__PURE__ */ jsxs10("div", {
+                className: "flex min-w-0 items-start gap-2",
+                children: [
+                  /* @__PURE__ */ jsx12(Switch2, {
+                    id: `${id}-differences`,
+                    "aria-labelledby": `${id}-differences-label`,
+                    "aria-describedby": `${id}-differences-status`,
+                    checked: showDifferences && !isUnavailable,
+                    disabled: isUnavailable,
+                    onCheckedChange: onShowDifferencesChange
+                  }),
+                  /* @__PURE__ */ jsxs10("div", {
+                    className: "flex min-w-0 flex-wrap items-center gap-x-2",
+                    children: [
+                      /* @__PURE__ */ jsx12("label", {
+                        id: `${id}-differences-label`,
+                        htmlFor: `${id}-differences`,
+                        className: "flex h-(--ag-switch-h) cursor-pointer items-center text-sm font-medium whitespace-nowrap select-none",
+                        children: "Highlight differences"
+                      }),
+                      /* @__PURE__ */ jsx12("p", {
+                        id: `${id}-differences-status`,
+                        role: "status",
+                        className: hasStepper || !statusText ? "sr-only" : "min-w-0 text-xs text-muted-foreground",
+                        children: statusText
+                      })
+                    ]
+                  })
+                ]
+              }),
+              hasStepper && /* @__PURE__ */ jsxs10("div", {
+                role: "group",
+                "aria-label": "Changed regions",
+                "data-slot": "image-comparison-stepper",
+                className: "flex min-w-0 flex-wrap items-center gap-2",
+                children: [
+                  /* @__PURE__ */ jsxs10("span", {
+                    "data-slot": "image-comparison-legend",
+                    className: "flex items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground",
+                    children: [
+                      /* @__PURE__ */ jsx12("span", {
+                        "aria-hidden": "true",
+                        className: "mx-[3px] size-2.5 shrink-0 rounded-xs bg-warning/10 ring-1 ring-background outline-2 outline-offset-1 outline-warning"
+                      }),
+                      /* @__PURE__ */ jsx12("span", {
+                        className: "hidden @md:inline",
+                        children: "Changed region"
+                      }),
+                      /* @__PURE__ */ jsx12("span", {
+                        "aria-hidden": "true",
+                        className: "hidden @md:inline",
+                        children: "·"
+                      })
+                    ]
+                  }),
+                  /* @__PURE__ */ jsxs10("span", {
+                    "data-slot": "image-comparison-change-count",
+                    className: "me-auto text-xs whitespace-nowrap text-muted-foreground tabular-nums",
+                    children: [
+                      "Change ",
+                      activeRegionIndex + 1,
+                      " of ",
+                      regionCount
+                    ]
+                  }),
+                  /* @__PURE__ */ jsxs10("div", {
+                    className: "flex items-center gap-2",
+                    children: [
+                      /* @__PURE__ */ jsx12(Button2, {
+                        variant: "outline",
+                        size: "icon-sm",
+                        density,
+                        "aria-label": "Previous change",
+                        "aria-keyshortcuts": "Shift+N",
+                        onClick: () => onStepChange(-1),
+                        children: /* @__PURE__ */ jsx12(ChevronLeftIcon3, {
+                          className: "rtl:rotate-180"
+                        })
+                      }),
+                      /* @__PURE__ */ jsx12(Button2, {
+                        variant: "outline",
+                        size: "icon-sm",
+                        density,
+                        "aria-label": "Next change",
+                        "aria-keyshortcuts": "N",
+                        onClick: () => onStepChange(1),
+                        children: /* @__PURE__ */ jsx12(ChevronRightIcon3, {
+                          className: "rtl:rotate-180"
+                        })
+                      })
+                    ]
+                  }),
+                  onCommentActiveDifference && /* @__PURE__ */ jsxs10(Button2, {
+                    variant: "outline",
+                    className: "grow @md:grow-0",
+                    size: "sm",
+                    density,
+                    "aria-label": `Comment on change ${activeRegionIndex + 1} of ${regionCount}`,
+                    onClick: onCommentActiveDifference,
+                    children: [
+                      /* @__PURE__ */ jsx12(MessageSquarePlusIcon, {
+                        "data-icon": "inline-start"
+                      }),
+                      "Comment on change"
+                    ]
+                  })
+                ]
+              })
             ]
-          }),
-          /* @__PURE__ */ jsx12(Button2, {
-            variant: "outline",
-            size: "icon-sm",
-            density,
-            "aria-label": "Previous change",
-            "aria-keyshortcuts": "Shift+N",
-            onClick: () => onStepChange(-1),
-            children: /* @__PURE__ */ jsx12(ChevronLeftIcon3, {})
-          }),
-          /* @__PURE__ */ jsx12(Button2, {
-            variant: "outline",
-            size: "icon-sm",
-            density,
-            "aria-label": "Next change",
-            "aria-keyshortcuts": "N",
-            onClick: () => onStepChange(1),
-            children: /* @__PURE__ */ jsx12(ChevronRightIcon3, {})
-          }),
-          onCommentActiveDifference && /* @__PURE__ */ jsx12(Button2, {
-            variant: "outline",
-            size: "sm",
-            density,
-            "aria-label": `Comment on change ${activeRegionIndex + 1} of ${regionCount}`,
-            onClick: onCommentActiveDifference,
-            children: "Comment on change"
           })
         ]
       }),
       sizeMismatch && /* @__PURE__ */ jsx12("p", {
         "data-slot": "image-comparison-size-mismatch",
-        className: "w-full text-xs text-muted-foreground",
+        className: "basis-full text-xs text-muted-foreground",
         children: sizeMismatch
       })
     ]
@@ -2527,7 +2594,7 @@ function ComparisonPane({ header, children }) {
     children: [
       /* @__PURE__ */ jsx15("div", {
         "data-slot": "image-comparison-pane-header",
-        className: "flex h-control shrink-0 items-center justify-between gap-2 text-xs font-medium text-muted-foreground",
+        className: "flex h-control shrink-0 items-center justify-between gap-2 px-2 text-xs font-medium text-muted-foreground",
         children: header
       }),
       children

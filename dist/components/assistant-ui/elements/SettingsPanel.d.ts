@@ -10,7 +10,7 @@ type SettingsPanelProps = Omit<ComponentProps<"div">, "children" | "model" | "mo
     onTemperatureChange?: (temperature: number) => void;
     onToggle?: (key: string) => void;
 };
-import type { ComponentProps } from "react";
+import { type ComponentProps } from "react";
 export interface ISettingToggle {
     key: string;
     label: string;

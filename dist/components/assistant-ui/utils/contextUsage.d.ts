@@ -8,6 +8,7 @@ export type TokenUsage = {
 export declare const getUsagePercent: (totalTokens: number | undefined, modelContextWindow: number) => number;
 export declare const getStrokeColor: (percent: number) => string;
 export declare const getPercentColor: (percent: number) => string;
+export declare const getMeterTone: (percent: number) => "primary" | "warning" | "destructive";
 type ContextSegment = {
     label: string;
     tokens: number;

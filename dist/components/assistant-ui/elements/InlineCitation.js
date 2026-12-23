@@ -1,7 +1,7 @@
 import {
   InlineCitation2
-} from "../../../chunk-yac9htgc.js";
-import"../../../chunk-wz4271k5.js";
+} from "../../../chunk-t5m4nfjt.js";
+import"../../../chunk-hfz4zr92.js";
 export {
   InlineCitation2 as InlineCitation
 };

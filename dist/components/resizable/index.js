@@ -2,22 +2,22 @@ import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import {
   cn2
-} from "../../chunk-wz4271k5.js";
+} from "../../chunk-hfz4zr92.js";
 import {
   Resizable2,
   ResizablePanel2,
   ResizableHandle2
-} from "../../chunk-ann98v7j.js";
+} from "../../chunk-gqq6vt3n.js";
 import {
   Separator2
-} from "../../chunk-b6qrx2a1.js";
+} from "../../chunk-z4kmra1d.js";
 import {
   useMediaQuery2,
   Drawer2,
   DrawerClose2,
   DrawerContent2,
   DrawerTitle2
-} from "../../chunk-5rb80pnf.js";
+} from "../../chunk-6s5bteaq.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
 import"../../chunk-y27kesza.js";
@@ -26,7 +26,7 @@ import {
 } from "../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-4je1rgy2.js";
+} from "../../chunk-j96rq7kq.js";
 import"../../chunk-7rgee5rs.js";
 // src/components/resizable/SplitView.tsx
 import {
@@ -337,6 +337,7 @@ function SplitView({
                   }),
                   children: [
                     /* @__PURE__ */ jsx(XIcon, {
+                      "data-icon": "inline-start",
                       "aria-hidden": "true"
                     }),
                     "Close"

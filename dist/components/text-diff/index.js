@@ -1,6 +1,6 @@
 import {
   cn2
-} from "../../chunk-wz4271k5.js";
+} from "../../chunk-hfz4zr92.js";
 import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import"../../chunk-311evavt.js";
@@ -9,26 +9,27 @@ import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-4je1rgy2.js";
+} from "../../chunk-j96rq7kq.js";
 import {
   computeDiff2,
   pairLinesForSplit
 } from "../../chunk-8dst8ang.js";
 import {
   diffViewerVariants2
-} from "../../chunk-z1rm86zy.js";
+} from "../../chunk-5fszd18z.js";
 import {
   DiffViewerLine2
-} from "../../chunk-z6j3tvjp.js";
+} from "../../chunk-eft4dryq.js";
 import {
   DiffViewerSplitLine2
-} from "../../chunk-4gsmxzgd.js";
+} from "../../chunk-smdd72t7.js";
 import {
   useElementSize
 } from "../../chunk-fecmzpgx.js";
 import"../../chunk-7rgee5rs.js";
 
 // src/components/text-diff/TextDiff.tsx
+import { FoldVerticalIcon, UnfoldVerticalIcon } from "lucide-react";
 import { Fragment, useId, useMemo, useRef, useState } from "react";
 
 // src/components/text-diff/groupDiffLines.ts
@@ -153,14 +154,23 @@ function TextDiff({
               /* @__PURE__ */ jsx("div", {
                 "data-slot": "text-diff-fold",
                 className: "my-1 flex items-center border-y border-frame-edge bg-muted/40 px-control-x py-1 font-sans",
-                children: /* @__PURE__ */ jsx(Button2, {
+                children: /* @__PURE__ */ jsxs(Button2, {
                   type: "button",
                   variant: "outline",
                   size: "xs",
                   "aria-expanded": isExpanded,
                   "aria-controls": regionId,
                   onClick: () => toggle(segment.start),
-                  children: isExpanded ? `Hide ${formatUnchanged(segment.lines.length)}` : `Show ${formatUnchanged(segment.lines.length)}`
+                  children: [
+                    isExpanded ? /* @__PURE__ */ jsx(FoldVerticalIcon, {
+                      "aria-hidden": "true",
+                      "data-icon": "inline-start"
+                    }) : /* @__PURE__ */ jsx(UnfoldVerticalIcon, {
+                      "aria-hidden": "true",
+                      "data-icon": "inline-start"
+                    }),
+                    isExpanded ? `Hide ${formatUnchanged(segment.lines.length)}` : `Show ${formatUnchanged(segment.lines.length)}`
+                  ]
                 })
               }),
               /* @__PURE__ */ jsx("div", {

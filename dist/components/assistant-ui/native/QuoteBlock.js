@@ -3,7 +3,9 @@ import {
   QuoteBlockIcon2,
   QuoteBlockText2,
   QuoteBlock2
-} from "../../../chunk-mfx3kkk3.js";
+} from "../../../chunk-caftprha.js";
+import"../../../chunk-e1zc67xj.js";
+import"../../../chunk-hfz4zr92.js";
 export {
   QuoteBlock2 as QuoteBlock,
   QuoteBlockIcon2 as QuoteBlockIcon,

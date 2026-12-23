@@ -24,5 +24,5 @@ type AlertDialogDescriptionProps = ComponentProps<typeof AlertDialogPrimitive.De
 declare function AlertDialogDescription({ density, className, ...props }: AlertDialogDescriptionProps): ReactElement;
 declare function AlertDialogAction({ density, className, ...props }: ComponentProps<typeof Button>): ReactElement;
 type AlertDialogCancelProps = AlertDialogPrimitive.Close.Props & Pick<ComponentProps<typeof Button>, "variant" | "size"> & IDensityProps;
-declare function AlertDialogCancel({ density, className, variant, size, ...props }: AlertDialogCancelProps): ReactElement;
+declare function AlertDialogCancel({ density, className, variant, size, children, ...props }: AlertDialogCancelProps): ReactElement;
 export { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger, };

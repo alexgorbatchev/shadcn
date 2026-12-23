@@ -87,7 +87,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { collapsible: "none" },
-    globals: { theme: "dark" },
+    globals: { theme: "dark", preset: "devhost" },
     render: (args) => (<div data-theme="light" data-testid="Sidebar--nested-theme" className="bg-background text-foreground">
       <SidebarProvider>
         <Layout {...args}/>
@@ -182,6 +182,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    globals: { preset: "devhost" },
     render: (args) => (<SidebarProvider density="compact">
       <Layout {...args}/>
     </SidebarProvider>)
@@ -192,6 +193,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    globals: { preset: "devhost" },
     render: (args) => (<SidebarProvider density="compact">
       <Layout {...args}/>
     </SidebarProvider>),
@@ -203,6 +205,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    globals: { preset: "devhost" },
     render: (args) => (<DirectionProvider direction="rtl">
       <SidebarProvider>
         <Layout {...args}/>

@@ -1,7 +1,7 @@
 import {
   ComparisonCard2
-} from "../../../chunk-494ctpww.js";
-import"../../../chunk-wz4271k5.js";
+} from "../../../chunk-93mnyrb1.js";
+import"../../../chunk-hfz4zr92.js";
 export {
   ComparisonCard2 as ComparisonCard
 };

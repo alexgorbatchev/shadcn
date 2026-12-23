@@ -2,18 +2,18 @@ import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import {
   cn2
-} from "../../chunk-wz4271k5.js";
+} from "../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
 import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
-import"../../chunk-4je1rgy2.js";
+import"../../chunk-j96rq7kq.js";
 import {
   getCalendarClassNames,
   CalendarDayButton2,
   CalendarDropdown
-} from "../../chunk-rcfr3d28.js";
-import"../../chunk-d97th3ce.js";
+} from "../../chunk-88h5bas6.js";
+import"../../chunk-nzwb0msz.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -39,7 +39,7 @@ function PersianCalendar({
     "data-slot": "calendar",
     showOutsideDays,
     captionLayout,
-    className: cn2("group/calendar bg-background p-panel [--cell-size:var(--ag-control-h)]", className),
+    className: cn2("group/calendar bg-background p-panel [--cell-size:max(var(--ag-control-h),var(--ag-target-min))]", className),
     classNames: getCalendarClassNames({ buttonVariant, classNames }),
     components: { DayButton: CalendarDayButton2, Dropdown: CalendarDropdown, ...components },
     ...props,

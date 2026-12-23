@@ -65,3 +65,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     }
 }
 ```
+
+### CustomMessagesPhone
+
+```tsx
+{
+    args: CustomMessages.args,
+    globals: { density: "touch" },
+    decorators: [
+        (Story) => (<div className="w-85">
+        <Story />
+      </div>),
+    ]
+}
+```

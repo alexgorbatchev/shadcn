@@ -26,6 +26,6 @@ interface IImageComparisonToolbarProps extends IDensityProps {
     afterSize?: IImageSize;
     toolbar?: ReactNode;
 }
-/** Comparison controls in a single horizontal wrapping toolbar row above the stage so images get the full width. */
+/** Comparison controls above the stage, so images get the full width: one line when wide, two below that. */
 export declare function ImageComparisonToolbar({ mode, onModeChange, side, onSideChange, orientation, onOrientationChange, zoom, onZoomChange, showZoomControl, zoomScale, zoomScales, showDifferences, onShowDifferencesChange, differences, activeRegionIndex, onStepChange, onCommentActiveDifference, onPeekChange, beforeLabel, afterLabel, beforeSize, afterSize, toolbar, density, }: IImageComparisonToolbarProps): ReactElement;
 export {};

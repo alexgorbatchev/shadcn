@@ -3,10 +3,10 @@ import {
 } from "../../chunk-r4m2rwnx.js";
 import {
   cn2
-} from "../../chunk-wz4271k5.js";
+} from "../../chunk-hfz4zr92.js";
 import {
   StatusDot2
-} from "../../chunk-rdvj43gs.js";
+} from "../../chunk-e55es2dm.js";
 import"../../chunk-sngtcwn2.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
@@ -16,11 +16,11 @@ import {
   Tooltip2,
   TooltipContent2,
   Button2
-} from "../../chunk-4je1rgy2.js";
+} from "../../chunk-j96rq7kq.js";
 import"../../chunk-gthhk560.js";
 import {
   Input2
-} from "../../chunk-z8hnyjqq.js";
+} from "../../chunk-782zxbeq.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -48,6 +48,8 @@ var TreeTabStopContext = createContext(undefined);
 
 // src/components/tree/TreeItem.tsx
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
+var DEFAULT_INDENT = 12;
+var SLOT_CLASS_NAME = "flex h-4 w-5 shrink-0 items-center justify-center";
 function TreeItemAction({ variant = "ghost", size = "icon-xs", ...props }) {
   return /* @__PURE__ */ jsx(Button2, {
     variant,
@@ -251,14 +253,16 @@ function TreeItem({
         onKeyDown: undefined,
         onDragStart: undefined
       } : {},
-      style: { paddingInlineStart: `${item.getItemMeta().level * (item.getTree().getConfig().indent ?? 20) + 8}px` },
+      style: {
+        paddingInlineStart: `${item.getItemMeta().level * (item.getTree().getConfig().indent ?? DEFAULT_INDENT) + 8}px`
+      },
       className: cn2("relative flex min-h-control min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11", isAriaDisabled ? "cursor-not-allowed focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid" : "hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", (isSelected || isDropTarget || isInsideTarget) && (selectionStyle === "accent" && isSelected ? "border-primary bg-muted/60 font-medium text-foreground" : "bg-accent text-accent-foreground"), isSelected && "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none forced-colors:[&_*]:text-[HighlightText]", tone === "warning" && "before:pointer-events-none before:absolute before:inset-y-1 before:start-0 before:w-0.5 before:rounded-full before:bg-warning", isDimmed && "group/tree-item"),
       children: /* @__PURE__ */ jsxs(Fragment, {
         children: [
           item.isFolder() && expandOn === "disclosure" ? /* @__PURE__ */ jsx(Button2, {
             variant: "plain",
             size: "icon-xs",
-            className: cn2(faded),
+            className: cn2("-my-1 h-auto w-5 self-stretch [--ag-target-inline:max(2rem,var(--ag-target-min))]", faded),
             tabIndex: -1,
             "aria-hidden": "true",
             "aria-label": `${isExpanded ? "Collapse" : "Expand"} ${item.getItemName()}`,
@@ -270,20 +274,20 @@ function TreeItem({
             onDoubleClick: (event) => event.stopPropagation(),
             onKeyDown: (event) => event.stopPropagation(),
             children: /* @__PURE__ */ jsx(ChevronRightIcon, {
-              className: cn2(isExpanded && "rotate-90")
+              className: cn2("size-3.5", isExpanded && "rotate-90")
             })
           }) : item.isFolder() ? /* @__PURE__ */ jsx("span", {
             "aria-hidden": "true",
-            className: cn2("inline-flex size-4 shrink-0 items-center justify-center", faded),
+            className: cn2(SLOT_CLASS_NAME, faded),
             children: /* @__PURE__ */ jsx(ChevronRightIcon, {
               className: cn2("size-3.5", isExpanded && "rotate-90")
             })
           }) : leading === undefined ? /* @__PURE__ */ jsx("span", {
-            className: cn2("shrink-0", expandOn === "disclosure" ? "size-control-xs" : "size-4")
+            className: SLOT_CLASS_NAME
           }) : null,
           leading !== undefined && /* @__PURE__ */ jsx("div", {
             "data-slot": "tree-item-leading",
-            className: cn2("flex shrink-0 items-center justify-center", expandOn === "disclosure" ? "size-control-xs" : "size-4 has-[>button]:size-control-xs", faded),
+            className: cn2(SLOT_CLASS_NAME, faded),
             onClick: (event) => event.stopPropagation(),
             onDoubleClick: (event) => event.stopPropagation(),
             onKeyDown: (event) => event.stopPropagation(),
@@ -2809,13 +2813,13 @@ function TreeSelect({
             item,
             expandOn: "disclosure",
             hasIcon: false,
-            selectionStyle: "accent",
+            selectionStyle: isDisabled ? "subtle" : "accent",
             description,
             marker: isChoice ? /* @__PURE__ */ jsx3(CheckIcon, {
               "aria-hidden": "true",
-              className: "size-3.5 text-primary"
+              className: cn2("size-3.5", isDisabled ? "text-muted-foreground" : "text-primary")
             }) : undefined,
-            isDimmed: Boolean(node.disabledReason) || isCurrent,
+            isDimmed: Boolean(node.disabledReason) || isCurrent || isDisabled,
             "aria-disabled": node.disabledReason || isDisabled ? true : undefined,
             "data-current": isCurrent ? "" : undefined,
             onKeyDown: (event) => {

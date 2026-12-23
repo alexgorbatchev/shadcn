@@ -178,7 +178,6 @@ import {
   GridItem2,
   Container2,
   Text2,
-  IconText2,
   Heading2,
   HighlightedText2,
   quoteVariants2,
@@ -190,7 +189,7 @@ import {
   WeatherSummary2,
   WeatherForecast2,
   PageHeader2,
-  PanelHeader2,
+  PanelHeader3,
   PageIntro2,
   WorkspaceSwitcher2,
   AccountMenu2,
@@ -210,7 +209,7 @@ import {
   formatDuration2,
   formatBytes2,
   SelectionAction2
-} from "./chunk-35fze4y1.js";
+} from "./chunk-1tdyqvn7.js";
 import {
   Toolbar2,
   ToolbarButton2,
@@ -218,11 +217,11 @@ import {
   ToolbarInput2,
   ToolbarGroup2,
   ToolbarSeparator2
-} from "./chunk-vptvzqfp.js";
+} from "./chunk-0q2mq8h7.js";
 import {
   statusDotVariants2,
   StatusDot2
-} from "./chunk-rdvj43gs.js";
+} from "./chunk-e55es2dm.js";
 import {
   Combobox2,
   ComboboxValue2,
@@ -240,7 +239,7 @@ import {
   ComboboxChip2,
   ComboboxChipsInput2,
   useComboboxAnchor2
-} from "./chunk-5df6nqe4.js";
+} from "./chunk-ynn6sbzb.js";
 import {
   Tabs2,
   tabsListVariants2,
@@ -255,7 +254,7 @@ import {
   useDropTarget2,
   DropTarget2,
   Kanban2
-} from "./chunk-nhw2mqrx.js";
+} from "./chunk-gf0kwts9.js";
 import {
   NumberField2,
   NumberFieldGroup2,
@@ -264,10 +263,10 @@ import {
   NumberFieldIncrement2,
   NumberFieldScrubArea2,
   NumberFieldScrubAreaCursor2
-} from "./chunk-cvd5psqp.js";
+} from "./chunk-9azjybj9.js";
 import {
   Slider2
-} from "./chunk-1cqhrxzv.js";
+} from "./chunk-y9gyepgg.js";
 import {
   Empty2,
   EmptyHeader2,
@@ -275,7 +274,7 @@ import {
   EmptyTitle2,
   EmptyDescription2,
   EmptyContent2
-} from "./chunk-rnbgbj5h.js";
+} from "./chunk-stx0tj4g.js";
 import {
   MenuPortal,
   MenuPopup,
@@ -297,7 +296,7 @@ import {
   MenuShortcut2,
   DropdownMenu2,
   DropdownMenuTrigger2
-} from "./chunk-rv18rx5t.js";
+} from "./chunk-h8a10dyc.js";
 import {
   Table2,
   TableHeader2,
@@ -309,45 +308,48 @@ import {
   TableColumnGroup2,
   TableColumn2,
   TableCaption2
-} from "./chunk-sxst6z8y.js";
+} from "./chunk-b75vtz64.js";
 import {
   toggleVariants2,
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "./chunk-empt07at.js";
+} from "./chunk-6e8myk79.js";
 import {
   ScrollArea2,
   ScrollBar2
-} from "./chunk-ptar3k11.js";
+} from "./chunk-dgy2ejg8.js";
 import {
   RadioGroup2,
   RadioGroupItem2
-} from "./chunk-q57p218z.js";
+} from "./chunk-wnjvxzt1.js";
+import {
+  IconText2
+} from "./chunk-jnxwxgys.js";
 import {
   Checkbox2
-} from "./chunk-srmhe2fs.js";
+} from "./chunk-vea1v20p.js";
 import {
   Kbd2,
   KbdGroup2
-} from "./chunk-apaqtz1p.js";
+} from "./chunk-ev3xzpr4.js";
 import {
   Switch2
-} from "./chunk-m059bct7.js";
+} from "./chunk-q2fb44gj.js";
 import {
   Progress2,
   ProgressTrack2,
   ProgressIndicator2,
   ProgressLabel2,
   ProgressValue2
-} from "./chunk-d8a1tb66.js";
+} from "./chunk-0yvjztrv.js";
 import {
   Alert2,
   AlertTitle2,
   AlertDescription2,
   AlertAction2,
   AlertActions2
-} from "./chunk-e7by37wy.js";
+} from "./chunk-r98z3ds3.js";
 import {
   FieldSet2,
   FieldLegend2,
@@ -359,7 +361,7 @@ import {
   FieldDescription2,
   FieldSeparator2,
   FieldError2
-} from "./chunk-xvr1bj9b.js";
+} from "./chunk-dz7fes9e.js";
 import {
   Card2,
   CardHeader2,
@@ -368,7 +370,7 @@ import {
   CardAction2,
   CardContent2,
   CardFooter2
-} from "./chunk-xx3czwxj.js";
+} from "./chunk-7r7g1s26.js";
 import {
   useSidebar2,
   SidebarProvider2,
@@ -394,7 +396,7 @@ import {
   SidebarMenuSub2,
   SidebarMenuSubItem2,
   SidebarMenuSubButton2
-} from "./chunk-ep2wqn1f.js";
+} from "./chunk-8g3pjcgc.js";
 import {
   Sheet2,
   SheetTrigger2,
@@ -404,7 +406,7 @@ import {
   SheetFooter2,
   SheetTitle2,
   SheetDescription2
-} from "./chunk-mfsbhfjs.js";
+} from "./chunk-jsdg9dtw.js";
 import {
   Avatar2,
   AvatarImage2,
@@ -412,7 +414,7 @@ import {
   AvatarBadge2,
   AvatarGroup2,
   AvatarGroupCount2
-} from "./chunk-ma6ka2fd.js";
+} from "./chunk-dfkt5n2x.js";
 import {
   useCopy2
 } from "./chunk-4ke12e9z.js";
@@ -420,19 +422,19 @@ import {
   HoverCard2,
   HoverCardTrigger2,
   HoverCardContent2
-} from "./chunk-fe8xfbza.js";
+} from "./chunk-5epqdyzm.js";
 import {
   Skeleton2
-} from "./chunk-xrde13mw.js";
+} from "./chunk-bvpntrrt.js";
 import {
   claimAudioPlayback2,
   AudioPlayer2
-} from "./chunk-cgbf29gx.js";
+} from "./chunk-47fy3hsa.js";
 import"./chunk-fx9a02f4.js";
 import {
   badgeVariants2,
   Badge2
-} from "./chunk-1exqqrbs.js";
+} from "./chunk-z3sms9kn.js";
 import"./chunk-paeyt5gz.js";
 import {
   Collapsible2,
@@ -445,7 +447,7 @@ import {
 import"./chunk-dpedhp0c.js";
 import {
   Label2
-} from "./chunk-fmvcvp3c.js";
+} from "./chunk-0nf6pg52.js";
 import"./chunk-5fcqm47c.js";
 import {
   Popover2,
@@ -454,7 +456,7 @@ import {
   PopoverHeader2,
   PopoverTitle2,
   PopoverDescription2
-} from "./chunk-w30s75e2.js";
+} from "./chunk-eb9mcgv6.js";
 import {
   Select2,
   SelectGroup2,
@@ -467,7 +469,7 @@ import {
   SelectScrollUpButton2,
   SelectScrollDownButton2,
   OptionSelect2
-} from "./chunk-d97th3ce.js";
+} from "./chunk-nzwb0msz.js";
 import {
   Dialog2,
   DialogTrigger2,
@@ -479,7 +481,7 @@ import {
   DialogFooter2,
   DialogTitle2,
   DialogDescription2
-} from "./chunk-ydy0e3cm.js";
+} from "./chunk-0d4p7et5.js";
 import {
   InputGroup2,
   InputGroupAddon2,
@@ -487,13 +489,13 @@ import {
   InputGroupText2,
   InputGroupInput2,
   InputGroupTextarea2
-} from "./chunk-jp6c8hez.js";
+} from "./chunk-fpwjgqny.js";
 import {
   Textarea2
-} from "./chunk-42g8t0v2.js";
+} from "./chunk-9zxn45y6.js";
 import {
   Input2
-} from "./chunk-z8hnyjqq.js";
+} from "./chunk-782zxbeq.js";
 import"./chunk-gthhk560.js";
 import {
   useMediaQuery2,
@@ -508,10 +510,10 @@ import {
   DrawerFooter2,
   DrawerTitle2,
   DrawerDescription2
-} from "./chunk-5rb80pnf.js";
+} from "./chunk-6s5bteaq.js";
 import {
   Separator2
-} from "./chunk-b6qrx2a1.js";
+} from "./chunk-z4kmra1d.js";
 import {
   TooltipProvider2,
   Tooltip2,
@@ -519,7 +521,7 @@ import {
   TooltipContent2,
   buttonVariants2,
   Button2
-} from "./chunk-4je1rgy2.js";
+} from "./chunk-j96rq7kq.js";
 import"./chunk-311evavt.js";
 import {
   usePortalContainer2,
@@ -535,7 +537,7 @@ import"./chunk-sngtcwn2.js";
 import"./chunk-r4m2rwnx.js";
 import {
   cn2
-} from "./chunk-wz4271k5.js";
+} from "./chunk-hfz4zr92.js";
 export {
   Accordion2 as Accordion,
   AccordionContent2 as AccordionContent,
@@ -842,7 +844,7 @@ export {
   PaginationLink2 as PaginationLink,
   PaginationNext2 as PaginationNext,
   PaginationPrevious2 as PaginationPrevious,
-  PanelHeader2 as PanelHeader,
+  PanelHeader3 as PanelHeader,
   Popover2 as Popover,
   PopoverContent2 as PopoverContent,
   PopoverDescription2 as PopoverDescription,

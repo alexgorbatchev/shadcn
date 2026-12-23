@@ -44,6 +44,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### LongTitle
+
+```tsx
+{
+    args: {
+        ...Default.args,
+        threads: [{ id: "long", title: "Investigate the intermittent deployment failure", time: "Today" }],
+    }
+}
+```
+
 ### LightTheme
 
 ```tsx

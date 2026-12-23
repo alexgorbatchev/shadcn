@@ -2,28 +2,28 @@ import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import {
   cn2
-} from "../../chunk-wz4271k5.js";
+} from "../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
 import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-4je1rgy2.js";
-import"../../chunk-fmvcvp3c.js";
-import"../../chunk-b6qrx2a1.js";
+} from "../../chunk-j96rq7kq.js";
+import"../../chunk-0nf6pg52.js";
+import"../../chunk-z4kmra1d.js";
 import {
   FieldGroup2,
   Field2,
   FieldLabel2
-} from "../../chunk-xvr1bj9b.js";
+} from "../../chunk-dz7fes9e.js";
 import"../../chunk-gthhk560.js";
 import {
   Input2
-} from "../../chunk-z8hnyjqq.js";
+} from "../../chunk-782zxbeq.js";
 import {
   Checkbox2
-} from "../../chunk-srmhe2fs.js";
+} from "../../chunk-vea1v20p.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -5246,7 +5246,7 @@ function ownerWindow(node) {
 }
 
 // node_modules/dom-helpers/esm/getComputedStyle.js
-function getComputedStyle(node, psuedoElement) {
+function getComputedStyle2(node, psuedoElement) {
   return ownerWindow(node).getComputedStyle(node, psuedoElement);
 }
 
@@ -5273,7 +5273,7 @@ function style(node, property) {
   let css = "";
   let transforms = "";
   if (typeof property === "string") {
-    return node.style.getPropertyValue(hyphenateStyleName(property)) || getComputedStyle(node).getPropertyValue(hyphenateStyleName(property));
+    return node.style.getPropertyValue(hyphenateStyleName(property)) || getComputedStyle2(node).getPropertyValue(hyphenateStyleName(property));
   }
   Object.keys(property).forEach((key) => {
     const value = property[key];
@@ -5622,7 +5622,7 @@ function getNodeName(element) {
 }
 
 // node_modules/@popperjs/core/lib/dom-utils/getComputedStyle.js
-function getComputedStyle2(element) {
+function getComputedStyle3(element) {
   return getWindow(element).getComputedStyle(element);
 }
 
@@ -5646,7 +5646,7 @@ function getParentNode(element) {
 
 // node_modules/@popperjs/core/lib/dom-utils/getOffsetParent.js
 function getTrueOffsetParent(element) {
-  if (!isHTMLElement2(element) || getComputedStyle2(element).position === "fixed") {
+  if (!isHTMLElement2(element) || getComputedStyle3(element).position === "fixed") {
     return null;
   }
   return element.offsetParent;
@@ -5655,7 +5655,7 @@ function getContainingBlock(element) {
   var isFirefox = /firefox/i.test(getUAString());
   var isIE = /Trident/i.test(getUAString());
   if (isIE && isHTMLElement2(element)) {
-    var elementCss = getComputedStyle2(element);
+    var elementCss = getComputedStyle3(element);
     if (elementCss.position === "fixed") {
       return null;
     }
@@ -5665,7 +5665,7 @@ function getContainingBlock(element) {
     currentNode = currentNode.host;
   }
   while (isHTMLElement2(currentNode) && ["html", "body"].indexOf(getNodeName(currentNode)) < 0) {
-    var css = getComputedStyle2(currentNode);
+    var css = getComputedStyle3(currentNode);
     if (css.transform !== "none" || css.perspective !== "none" || css.contain === "paint" || ["transform", "perspective"].indexOf(css.willChange) !== -1 || isFirefox && css.willChange === "filter" || isFirefox && css.filter && css.filter !== "none") {
       return currentNode;
     } else {
@@ -5677,10 +5677,10 @@ function getContainingBlock(element) {
 function getOffsetParent(element) {
   var window2 = getWindow(element);
   var offsetParent = getTrueOffsetParent(element);
-  while (offsetParent && isTableElement(offsetParent) && getComputedStyle2(offsetParent).position === "static") {
+  while (offsetParent && isTableElement(offsetParent) && getComputedStyle3(offsetParent).position === "static") {
     offsetParent = getTrueOffsetParent(offsetParent);
   }
-  if (offsetParent && (getNodeName(offsetParent) === "html" || getNodeName(offsetParent) === "body" && getComputedStyle2(offsetParent).position === "static")) {
+  if (offsetParent && (getNodeName(offsetParent) === "html" || getNodeName(offsetParent) === "body" && getComputedStyle3(offsetParent).position === "static")) {
     return window2;
   }
   return offsetParent || getContainingBlock(element) || window2;
@@ -5829,7 +5829,7 @@ function mapToStyles(_ref2) {
     var widthProp = "clientWidth";
     if (offsetParent === getWindow(popper)) {
       offsetParent = getDocumentElement(popper);
-      if (getComputedStyle2(offsetParent).position !== "static" && position === "absolute") {
+      if (getComputedStyle3(offsetParent).position !== "static" && position === "absolute") {
         heightProp = "scrollHeight";
         widthProp = "scrollWidth";
       }
@@ -6018,7 +6018,7 @@ function getDocumentRect(element) {
   var height = max2(html.scrollHeight, html.clientHeight, body ? body.scrollHeight : 0, body ? body.clientHeight : 0);
   var x = -winScroll.scrollLeft + getWindowScrollBarX(element);
   var y = -winScroll.scrollTop;
-  if (getComputedStyle2(body || html).direction === "rtl") {
+  if (getComputedStyle3(body || html).direction === "rtl") {
     x += max2(html.clientWidth, body ? body.clientWidth : 0) - width;
   }
   return {
@@ -6031,7 +6031,7 @@ function getDocumentRect(element) {
 
 // node_modules/@popperjs/core/lib/dom-utils/isScrollParent.js
 function isScrollParent(element) {
-  var _getComputedStyle = getComputedStyle2(element), { overflow, overflowX, overflowY } = _getComputedStyle;
+  var _getComputedStyle = getComputedStyle3(element), { overflow, overflowX, overflowY } = _getComputedStyle;
   return /auto|scroll|overlay|hidden/.test(overflow + overflowY + overflowX);
 }
 
@@ -6088,7 +6088,7 @@ function getClientRectFromMixedType(element, clippingParent, strategy) {
 }
 function getClippingParents(element) {
   var clippingParents = listScrollParents(getParentNode(element));
-  var canEscapeClipping = ["absolute", "fixed"].indexOf(getComputedStyle2(element).position) >= 0;
+  var canEscapeClipping = ["absolute", "fixed"].indexOf(getComputedStyle3(element).position) >= 0;
   var clipperElement = canEscapeClipping && isHTMLElement2(element) ? getOffsetParent(element) : element;
   if (!isElement(clipperElement)) {
     return [];
@@ -12641,9 +12641,25 @@ var dateFnsLocalizer = function dateFnsLocalizer(_ref6) {
 // src/components/event-calendar/EventCalendar.tsx
 import { format, parse, startOfWeek, getDay } from "date-fns";
 import { enUS } from "date-fns/locale";
-import { createElement, isValidElement } from "react";
+import {
+  createElement,
+  isValidElement,
+  useEffect as useEffect7,
+  useRef as useRef7
+} from "react";
+import { ArrowLeftIcon, ArrowRightIcon, CalendarDaysIcon } from "lucide-react";
 import { jsx, jsxs } from "react/jsx-runtime";
 var eventCalendarLocalizer = dateFnsLocalizer({ format, parse, startOfWeek, getDay, locales: { "en-US": enUS } });
+function revealToday(calendar) {
+  const days = calendar?.querySelector(".rbc-time-content");
+  const today = days?.querySelector(":scope > .rbc-day-slot.rbc-today")?.getBoundingClientRect();
+  const hours = days?.querySelector(":scope > .rbc-time-gutter")?.getBoundingClientRect();
+  if (!days || !today || !hours)
+    return;
+  const frame = days.getBoundingClientRect();
+  const isRtl = getComputedStyle(days).direction === "rtl";
+  days.scrollLeft += isRtl ? today.right - (frame.right - hours.width) : today.left - (frame.left + hours.width);
+}
 function EventCalendarToolbar({
   label,
   view,
@@ -12652,33 +12668,59 @@ function EventCalendarToolbar({
   onView,
   localizer
 }) {
+  const toolbarRef = useRef7(null);
+  useEffect7(() => revealToday(toolbarRef.current?.closest(".ag-event-calendar")), [view, label]);
   const names = Array.isArray(views) ? views : Object.keys(views ?? {});
   return /* @__PURE__ */ jsxs("div", {
-    className: "mb-3 flex flex-wrap items-center justify-between gap-2",
+    ref: toolbarRef,
+    className: "@container/toolbar mb-3 flex flex-wrap items-center justify-between gap-2",
     children: [
       /* @__PURE__ */ jsxs("div", {
-        className: "flex gap-1",
+        className: "flex flex-wrap gap-1",
         children: [
-          /* @__PURE__ */ jsx(Button2, {
+          /* @__PURE__ */ jsxs(Button2, {
             type: "button",
             variant: "outline",
-            size: "sm",
+            size: "icon-sm",
             onClick: () => onNavigate("PREV"),
-            children: localizer.messages.previous
+            children: [
+              /* @__PURE__ */ jsx(ArrowLeftIcon, {
+                "aria-hidden": "true",
+                className: "rtl:rotate-180"
+              }),
+              /* @__PURE__ */ jsx("span", {
+                className: "sr-only",
+                children: localizer.messages.previous
+              })
+            ]
           }),
-          /* @__PURE__ */ jsx(Button2, {
+          /* @__PURE__ */ jsxs(Button2, {
             type: "button",
             variant: "outline",
             size: "sm",
             onClick: () => onNavigate("TODAY"),
-            children: localizer.messages.today
+            children: [
+              /* @__PURE__ */ jsx(CalendarDaysIcon, {
+                "data-icon": "inline-start"
+              }),
+              localizer.messages.today
+            ]
           }),
-          /* @__PURE__ */ jsx(Button2, {
+          /* @__PURE__ */ jsxs(Button2, {
             type: "button",
             variant: "outline",
-            size: "sm",
+            size: "icon-sm",
             onClick: () => onNavigate("NEXT"),
-            children: localizer.messages.next
+            children: [
+              /* @__PURE__ */ jsx(ArrowRightIcon, {
+                "aria-hidden": "true",
+                className: "rtl:rotate-180"
+              }),
+              /* @__PURE__ */ jsx("span", {
+                className: "sr-only",
+                children: localizer.messages.next
+              })
+            ]
           })
         ]
       }),
@@ -12688,7 +12730,7 @@ function EventCalendarToolbar({
         children: label
       }),
       /* @__PURE__ */ jsx("div", {
-        className: "flex flex-wrap gap-1",
+        className: "flex flex-wrap gap-1 @max-md/toolbar:w-full",
         "aria-label": "Calendar views",
         role: "group",
         children: names.map((name) => {
@@ -12698,6 +12740,7 @@ function EventCalendarToolbar({
             type: "button",
             size: "sm",
             variant: view === name ? "default" : "outline",
+            className: "@max-md/toolbar:flex-1 @max-md/toolbar:px-2",
             "aria-pressed": view === name,
             onClick: () => onView(name),
             children: localizer.messages[name] ?? name
@@ -12745,12 +12788,14 @@ function EventCalendar({
 // src/components/event-calendar/EventForm.tsx
 import { useId, useState as useState7 } from "react";
 import { format as format2 } from "date-fns";
+import { CheckIcon, XIcon } from "lucide-react";
 import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
 function EventForm({ label, initialValue, onSave, onCancel, disabled, density }) {
   const id = useId();
   const [start, setStart] = useState7(format2(initialValue.start, "yyyy-MM-dd'T'HH:mm"));
   const [pending, setPending] = useState7(false);
   const [error, setError] = useState7("");
+  const isLocked = disabled || pending;
   return /* @__PURE__ */ jsx2("form", {
     "aria-label": label,
     "data-density": density,
@@ -12775,7 +12820,7 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density })
       }
     },
     children: /* @__PURE__ */ jsxs2("fieldset", {
-      disabled: disabled || pending,
+      disabled: isLocked,
       className: "min-w-0",
       children: [
         /* @__PURE__ */ jsx2("legend", {
@@ -12785,6 +12830,7 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density })
         /* @__PURE__ */ jsxs2(FieldGroup2, {
           children: [
             /* @__PURE__ */ jsxs2(Field2, {
+              "data-disabled": isLocked,
               children: [
                 /* @__PURE__ */ jsx2(FieldLabel2, {
                   htmlFor: `${id}-title`,
@@ -12802,6 +12848,7 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density })
               className: "grid gap-3 sm:grid-cols-2",
               children: [
                 /* @__PURE__ */ jsxs2(Field2, {
+                  "data-disabled": isLocked,
                   children: [
                     /* @__PURE__ */ jsx2(FieldLabel2, {
                       htmlFor: `${id}-start`,
@@ -12818,6 +12865,7 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density })
                   ]
                 }),
                 /* @__PURE__ */ jsxs2(Field2, {
+                  "data-disabled": isLocked,
                   children: [
                     /* @__PURE__ */ jsx2(FieldLabel2, {
                       htmlFor: `${id}-end`,
@@ -12837,6 +12885,7 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density })
             }),
             /* @__PURE__ */ jsxs2(Field2, {
               orientation: "horizontal",
+              "data-disabled": isLocked,
               children: [
                 /* @__PURE__ */ jsx2(Checkbox2, {
                   id: `${id}-all-day`,
@@ -12857,16 +12906,28 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density })
             /* @__PURE__ */ jsxs2("div", {
               className: "flex flex-wrap justify-end gap-2",
               children: [
-                onCancel && /* @__PURE__ */ jsx2(Button2, {
+                onCancel && /* @__PURE__ */ jsxs2(Button2, {
                   type: "button",
                   variant: "outline",
+                  disabled: isLocked,
                   onClick: onCancel,
-                  children: "Cancel"
+                  children: [
+                    /* @__PURE__ */ jsx2(XIcon, {
+                      "data-icon": "inline-start"
+                    }),
+                    "Cancel"
+                  ]
                 }),
-                /* @__PURE__ */ jsx2(Button2, {
+                /* @__PURE__ */ jsxs2(Button2, {
                   type: "submit",
+                  disabled: isLocked,
                   loading: pending,
-                  children: "Save event"
+                  children: [
+                    /* @__PURE__ */ jsx2(CheckIcon, {
+                      "data-icon": "inline-start"
+                    }),
+                    "Save event"
+                  ]
                 })
               ]
             })

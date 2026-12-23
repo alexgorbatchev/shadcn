@@ -2,7 +2,6 @@ export declare const paper = "bg-card border border-frame-edge text-card-foregro
 export declare const floating = "bg-popover border border-frame-edge text-popover-foreground shadow-frame";
 export declare const field = "bg-secondary border border-input";
 export declare const fieldInteractive = "bg-secondary border border-input transition-colors hover:bg-accent";
-export declare const inkButton = "rounded-sm border border-transparent bg-primary font-semibold text-primary-foreground transition-colors hover:brightness-110 motion-reduce:transition-none";
 export declare const labelSwap = "col-start-1 row-start-1 flex w-max items-center gap-1.5 leading-none transition-[opacity] duration-300 motion-reduce:transition-none";
 export declare const labelSwapIn = "opacity-100 ";
 export declare const labelSwapOut = "pointer-events-none select-none opacity-0";

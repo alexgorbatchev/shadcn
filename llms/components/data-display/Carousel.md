@@ -8,8 +8,8 @@ Source: src/components/stories/data-display/Carousel.stories.tsx
 ## Public imports
 
 ```tsx
-import { type CarouselApi, Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@alexgorbatchev/shadcn/carousel";
-import { DirectionProvider, Input, Button } from "@alexgorbatchev/shadcn";
+import { type CarouselApi, Carousel, CarouselContent, CarouselControls, CarouselItem, CarouselNext, CarouselPrevious } from "@alexgorbatchev/shadcn/carousel";
+import { Card, CardContent, DirectionProvider, Input, Button } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -80,6 +80,28 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {}
+```
+
+### ControlsBelow
+
+```tsx
+{
+    render: (args) => (<Card className="w-72">
+      <CardContent>
+        <Carousel {...args}>
+          <CarouselContent>
+            {Array.from({ length: 3 }, (_, index) => (<CarouselItem key={index} aria-label={`${index + 1} of 3`}>
+                <div className="flex h-32 items-center justify-center border border-border">Project {index + 1}</div>
+              </CarouselItem>))}
+          </CarouselContent>
+          <CarouselControls>
+            <CarouselPrevious />
+            <CarouselNext />
+          </CarouselControls>
+        </Carousel>
+      </CardContent>
+    </Card>)
+}
 ```
 
 ### Vertical

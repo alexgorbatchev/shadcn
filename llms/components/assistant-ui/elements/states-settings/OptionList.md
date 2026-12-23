@@ -11,6 +11,12 @@ Source: src/components/stories/assistant-ui/elements/states-settings/OptionList.
 import { OptionList } from "@alexgorbatchev/shadcn/assistant-ui";
 ```
 
+## Supporting imports
+
+```tsx
+import { ArrowRightIcon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -46,6 +52,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { selectionMode: "multiple", minSelections: 1, maxSelections: 1 }
+}
+```
+
+### CustomConfirmIcon
+
+```tsx
+{
+    args: {
+        selectionMode: "multiple",
+        confirmLabel: "Next",
+        confirmIcon: <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180"/>,
+    }
 }
 ```
 
