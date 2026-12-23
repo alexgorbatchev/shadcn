@@ -255,6 +255,9 @@ export const fixture_featureTypeExports: Record<string, string> = {
   "persian-calendar": "PersianCalendar",
   carousel: "Carousel, useCarousel, type CarouselApi",
   command: "Command, CommandDialog",
+  "command-core": "createCommands, createPaletteModel, type ICommand, type ICommands",
+  shortcuts: "CommandProvider, CommandButton, ShortcutEditor, ShortcutList, useCommands",
+  "command-palette": "CommandPalette",
   resizable: "Resizable, SplitView",
   sonner: "Sonner, toast, useSonner",
   "input-otp": "InputOTP, InputOTPSlot",
@@ -323,6 +326,50 @@ export const fixture_featureConsumers: ReadonlyArray<readonly [string, readonly 
     }));
     `,
     JSON.stringify({ viewer: true, comparison: true, regions: 1 }),
+  ],
+  [
+    "command-core",
+    ["@tanstack/hotkeys"],
+    `
+    import { createCommands } from "@alexgorbatchev/shadcn/command-core";
+    const commands = createCommands({ context: () => ({ count: 2 }), platform: "linux" });
+    commands.add([{ id: "delete", label: ({ count }) => \`Delete \${count}\`, shortcuts: ["Mod+D"], run: ({ count }) => count }]);
+    console.log(JSON.stringify({ label: commands.getEntry("delete")?.label, result: commands.run("delete") }));
+    `,
+    JSON.stringify({ label: "Delete 2", result: { hasRun: true, value: 2 } }),
+  ],
+  [
+    "shortcuts",
+    ["@tanstack/hotkeys"],
+    `
+    import { renderToString } from "react-dom/server";
+    import { createCommands } from "@alexgorbatchev/shadcn/command-core";
+    import { CommandButton, CommandProvider, ShortcutListPanel } from "@alexgorbatchev/shadcn/shortcuts";
+    const commands = createCommands({ context: () => undefined, platform: "linux" });
+    commands.add([{ id: "save", label: "Save", shortcuts: ["Mod+S"], run: () => {} }]);
+    const markup = renderToString(
+      <CommandProvider commands={commands}><CommandButton commandId="save" /><ShortcutListPanel /></CommandProvider>,
+    );
+    console.log(markup.includes("Save") && markup.includes('aria-keyshortcuts="Control+S"'));
+    `,
+    "true",
+  ],
+  [
+    "command-palette",
+    ["@tanstack/hotkeys", "cmdk"],
+    `
+    import { renderToString } from "react-dom/server";
+    import { createCommands } from "@alexgorbatchev/shadcn/command-core";
+    import { CommandButton, CommandProvider } from "@alexgorbatchev/shadcn/shortcuts";
+    import { CommandPalette } from "@alexgorbatchev/shadcn/command-palette";
+    const commands = createCommands({ context: () => undefined, platform: "linux" });
+    commands.add([{ id: "save", label: "Save", run: () => {} }]);
+    const markup = renderToString(
+      <CommandProvider commands={commands}><CommandButton commandId="save" /><CommandPalette /></CommandProvider>,
+    );
+    console.log(markup.includes("Save") && !markup.includes("dialog"));
+    `,
+    "true",
   ],
   [
     "text-diff",

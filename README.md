@@ -50,34 +50,37 @@ Package preparation and contributor commands are documented in [AGENTS.md](./AGE
 
 Import shared controls and providers from `@alexgorbatchev/shadcn`. Import the following features from their dedicated entry points and install only the peers you use. These features, their hooks, and their types are not exported from the package root.
 
-| Import path suffix     | Components                                                           | Install alongside the package                                                                       |
-| ---------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `/analytics`           | AnalyticsProvider, AnalyticsScope, AnalyticsImpression, useAnalytics | Existing core peers; no vendor SDK                                                                  |
-| `/json-render`         | JSON Render component registry and catalog                           | `bun add @json-render/core@0.21.1 @json-render/react@0.21.1 embla-carousel-react@^8.6.0`            |
-| `/chart`               | Chart parts, AnalyticsChart, Sparkline, hooks and types              | `bun add recharts@3.8.0 cssesc@3.0.0 es-toolkit@1.52.0`                                             |
-| `/calendar`            | Calendar, CalendarDayButton, DatePicker, DateRangePicker             | `bun add @daypicker/react@^10.0.2`                                                                  |
-| `/persian-calendar`    | PersianCalendar                                                      | `bun add @daypicker/persian@^10.0.2 @daypicker/react@^10.0.2`                                       |
-| `/carousel`            | Carousel components, useCarousel, and carousel types                 | `bun add embla-carousel-react@^8.6.0`                                                               |
-| `/command`             | Command components, including CommandDialog                          | `bun add cmdk@^1.1.1`                                                                               |
-| `/resizable`           | Resizable components and SplitView                                   | `bun add react-resizable-panels@^4.14.3`                                                            |
-| `/fonts.css`           | JetBrains Mono font stylesheet                                       | `bun add @fontsource-variable/jetbrains-mono@^5.3.0`                                                |
-| `/sonner`              | Sonner, SonnerToaster, Toaster, toast, useSonner                     | `bun add sonner@2.0.8`; the patched runtime is bundled                                              |
-| `/input-otp`           | InputOTP components                                                  | `bun add input-otp@1.5.0`; the patched runtime is bundled                                           |
-| `/virtual-table`       | VirtualTable and row measurement props                               | `@tanstack/react-virtual@3.14.13`                                                                   |
-| `/message-scroller`    | MessageScroller components, hooks, and types                         | `bun add @shadcn/react@0.3.1`; the patched runtime is bundled                                       |
-| `/questionnaire`       | Questionnaire components and types                                   | `bun add @shadcn/react@0.3.1`; the patched runtime is bundled                                       |
-| `/data-grid`           | DataGrid, column picker, and native table helpers                    | `bun add @tanstack/react-table@9.2.8`                                                               |
-| `/virtual-data-grid`   | VirtualDataGrid and row measurement props                            | `bun add @tanstack/react-table@9.2.8 @tanstack/react-virtual@3.14.13`                               |
-| `/file-upload`         | FileUpload selection and validation                                  | `bun add react-dropzone@^20.1.4`                                                                    |
-| `/color-picker`        | ColorPicker                                                          | `bun add react-colorful@^5.8.1`                                                                     |
-| `/image-crop`          | ImageCrop and native export helpers                                  | `bun add react-image-crop@^11.1.2`                                                                  |
-| `/image-viewer`        | ImageViewer, ImageZoomToggle, ImageComparison, and image helpers     | Existing core peers                                                                                 |
-| `/text-diff`           | TextDiff: two versions of a text as a line diff                      | `bun add diff@9.0.0 parse-diff@0.12.0`                                                              |
-| `/reconnecting-stream` | useReconnectingStream and openReconnectingStream                     | React alone; no core peers                                                                          |
-| `/tree`                | Tree, TreeSelect, native hooks and features                          | `bun add @headless-tree/core@^1.8.0 @headless-tree/react@^1.8.0`; patched runtimes are bundled      |
-| `/editor`              | RichTextEditor, native Tiptap hooks and StarterKit                   | `bun add @tiptap/core@^3.32.0 @tiptap/react@^3.32.0 @tiptap/pm@^3.32.0 @tiptap/starter-kit@^3.32.0` |
-| `/event-calendar`      | EventCalendar, EventForm and native calendar APIs                    | `bun add date-fns@^4.4.0`; TypeScript: `bun add -d @types/react-big-calendar@^1.16.3`               |
-| `/gantt`               | Gantt and Roadmap                                                    | `bun add date-fns@^4.4.0 @date-fns/tz@^1.5.0`                                                       |
+| Import path suffix     | Components                                                                                                | Install alongside the package                                                                       |
+| ---------------------- | --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `/analytics`           | AnalyticsProvider, AnalyticsScope, AnalyticsImpression, useAnalytics                                      | Existing core peers; no vendor SDK                                                                  |
+| `/json-render`         | JSON Render component registry and catalog                                                                | `bun add @json-render/core@0.21.1 @json-render/react@0.21.1 embla-carousel-react@^8.6.0`            |
+| `/chart`               | Chart parts, AnalyticsChart, Sparkline, hooks and types                                                   | `bun add recharts@3.8.0 cssesc@3.0.0 es-toolkit@1.52.0`                                             |
+| `/calendar`            | Calendar, CalendarDayButton, DatePicker, DateRangePicker                                                  | `bun add @daypicker/react@^10.0.2`                                                                  |
+| `/persian-calendar`    | PersianCalendar                                                                                           | `bun add @daypicker/persian@^10.0.2 @daypicker/react@^10.0.2`                                       |
+| `/carousel`            | Carousel components, useCarousel, and carousel types                                                      | `bun add embla-carousel-react@^8.6.0`                                                               |
+| `/command`             | Command components, including CommandDialog                                                               | `bun add cmdk@^1.1.1`                                                                               |
+| `/command-core`        | createCommands, createPaletteModel, recordShortcut, createShortcutStorage and types                       | `bun add @tanstack/hotkeys@1.1.0`; no React and no core peers                                       |
+| `/shortcuts`           | CommandProvider, useCommands, CommandButton, CommandMenuItems, ShortcutHint, ShortcutList, ShortcutEditor | `bun add @tanstack/hotkeys@1.1.0`                                                                   |
+| `/command-palette`     | CommandPalette                                                                                            | `bun add @tanstack/hotkeys@1.1.0 cmdk@^1.1.1`                                                       |
+| `/resizable`           | Resizable components and SplitView                                                                        | `bun add react-resizable-panels@^4.14.3`                                                            |
+| `/fonts.css`           | JetBrains Mono font stylesheet                                                                            | `bun add @fontsource-variable/jetbrains-mono@^5.3.0`                                                |
+| `/sonner`              | Sonner, SonnerToaster, Toaster, toast, useSonner                                                          | `bun add sonner@2.0.8`; the patched runtime is bundled                                              |
+| `/input-otp`           | InputOTP components                                                                                       | `bun add input-otp@1.5.0`; the patched runtime is bundled                                           |
+| `/virtual-table`       | VirtualTable and row measurement props                                                                    | `@tanstack/react-virtual@3.14.13`                                                                   |
+| `/message-scroller`    | MessageScroller components, hooks, and types                                                              | `bun add @shadcn/react@0.3.1`; the patched runtime is bundled                                       |
+| `/questionnaire`       | Questionnaire components and types                                                                        | `bun add @shadcn/react@0.3.1`; the patched runtime is bundled                                       |
+| `/data-grid`           | DataGrid, column picker, and native table helpers                                                         | `bun add @tanstack/react-table@9.2.8`                                                               |
+| `/virtual-data-grid`   | VirtualDataGrid and row measurement props                                                                 | `bun add @tanstack/react-table@9.2.8 @tanstack/react-virtual@3.14.13`                               |
+| `/file-upload`         | FileUpload selection and validation                                                                       | `bun add react-dropzone@^20.1.4`                                                                    |
+| `/color-picker`        | ColorPicker                                                                                               | `bun add react-colorful@^5.8.1`                                                                     |
+| `/image-crop`          | ImageCrop and native export helpers                                                                       | `bun add react-image-crop@^11.1.2`                                                                  |
+| `/image-viewer`        | ImageViewer, ImageZoomToggle, ImageComparison, and image helpers                                          | Existing core peers                                                                                 |
+| `/text-diff`           | TextDiff: two versions of a text as a line diff                                                           | `bun add diff@9.0.0 parse-diff@0.12.0`                                                              |
+| `/reconnecting-stream` | useReconnectingStream and openReconnectingStream                                                          | React alone; no core peers                                                                          |
+| `/tree`                | Tree, TreeSelect, native hooks and features                                                               | `bun add @headless-tree/core@^1.8.0 @headless-tree/react@^1.8.0`; patched runtimes are bundled      |
+| `/editor`              | RichTextEditor, native Tiptap hooks and StarterKit                                                        | `bun add @tiptap/core@^3.32.0 @tiptap/react@^3.32.0 @tiptap/pm@^3.32.0 @tiptap/starter-kit@^3.32.0` |
+| `/event-calendar`      | EventCalendar, EventForm and native calendar APIs                                                         | `bun add date-fns@^4.4.0`; TypeScript: `bun add -d @types/react-big-calendar@^1.16.3`               |
+| `/gantt`               | Gantt and Roadmap                                                                                         | `bun add date-fns@^4.4.0 @date-fns/tz@^1.5.0`                                                       |
 
 Import `@alexgorbatchev/shadcn/event-calendar.css` for EventCalendar, and `react-image-crop/dist/ReactCrop.css` for ImageCrop. The root also provides application shells, dashboard and billing layouts, authentication/settings forms, account/workspace controls, Kanban, facets, tags, number fields, toolbars, meters, stat cards and status displays. See the [component catalog reference](./docs/internal/component-catalog.md) for source groups, native APIs, dependency costs and consumer responsibilities.
 
@@ -94,6 +97,61 @@ A production install of this package adds no third-party packages: every library
 The optional assistant-ui catalog provides presentational families under `/assistant-ui/<family>` and runtime adapters under `/assistant-ui/native/<family>`. For example, import `ApprovalCard` from `@alexgorbatchev/shadcn/assistant-ui/approval-card`. Add `@alexgorbatchev/shadcn/assistant-ui.css` to your stylesheet. Native threads require an actual assistant-ui runtime and the selected family's optional peers. See the [assistant-ui reference](./docs/internal/assistant-ui.md) for imports, dependency-bearing styles, source inventory, and the SelectionToolbar isolation limitation.
 
 For embedded surfaces, import `PortalProvider` from the package root and pass the real overlay `container`. Dialogs, alerts, sheets, drawers, menus, navigation popups, comboboxes, selects, hover cards, tooltips, popovers, and Base UI toasts inherit that container. The container applies to the outermost popup: a popup opened inside another one, such as a select in a dialog, renders inside that popup's portal, where a modal dialog counts it as inside the dialog and keeps it reachable by assistive technology and the pointer. Native portal props can still supply an explicit container override.
+
+## Commands and keyboard shortcuts
+
+Describe each action once as a command. Its keyboard shortcut, palette entry, menu item, button and place in the shortcut list all come from that description, and all of them refuse it for the same reason.
+
+```tsx
+import { useState } from "react";
+import { createCommands, createShortcutStorage } from "@alexgorbatchev/shadcn/command-core";
+import {
+  CommandButton,
+  CommandProvider,
+  ShortcutEditor,
+  ShortcutList,
+  useCommands,
+} from "@alexgorbatchev/shadcn/shortcuts";
+import { CommandPalette } from "@alexgorbatchev/shadcn/command-palette";
+
+const commands = createCommands({ context: () => undefined, ...createShortcutStorage("my-app.shortcuts") });
+
+export function App() {
+  return (
+    <CommandProvider commands={commands}>
+      <Document />
+      <CommandPalette />
+      <ShortcutList />
+      <ShortcutEditor />
+    </CommandProvider>
+  );
+}
+
+function Document() {
+  const [selection, setSelection] = useState<string[]>([]);
+  useCommands([
+    {
+      id: "document.delete",
+      label: "Delete",
+      group: "Edit",
+      shortcuts: ["Delete", "Backspace"],
+      when: () => selection.length > 0 || "Select something first",
+      run: () => setSelection([]),
+    },
+  ]);
+  return <CommandButton commandId="document.delete" />;
+}
+```
+
+- **Shortcuts** are `Mod+K` (Command on a Mac, Control elsewhere), a plain character such as `?`, or a sequence such as `G H`. They leave text fields, open dialogs, menus and focused widgets the keys those use. Set `inText` on a command that must also work while typing.
+- **Availability:** `when` returns `true` to run, a sentence to refuse and say why, or `false` to leave the command out, in which case its shortcut goes to the next command that uses it.
+- **Areas and modes:** `useCommands(list, { within })` limits shortcuts to an element that has focus inside it, and `{ exclusive: true }` switches every earlier command off while a mode lasts.
+- **Choices:** a command with `options` becomes a submenu in menus and a second step in the palette.
+- **Held keys:** with `hold`, `run` starts the action and returns the function that ends it on release.
+- **An app's own content:** `useCommandSource` adds a search of pages, files or records to the palette.
+- **Command IDs** are saved with people's own shortcuts, so keep them stable.
+
+`/command-core` works without React. `createCommands` returns a registry with `add`, `run`, `getEntries`, `subscribe` and `listen(window)`, and `createPaletteModel` holds what a palette shows, for an application that draws its own.
 
 ## Configurable analytics
 

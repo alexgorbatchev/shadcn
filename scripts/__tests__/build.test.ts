@@ -148,6 +148,19 @@ test("packed assistant stylesheet resolves its companion without optional peers"
   expect(build.outputs.some((output) => output.path.endsWith(".css") && output.size > 0)).toBe(true);
 });
 
+test("the command core imports its keyboard library alone, so it works without React", async () => {
+  const build = await Bun.build({
+    entrypoints: ["dist/components/command-core/index.js"],
+    packages: "external",
+    target: "browser",
+  });
+  expect(build.success, build.logs.map((log) => log.message).join("\n")).toBe(true);
+  const [output] = build.outputs;
+  assert(output);
+  const imports = new Bun.Transpiler({ loader: "js" }).scanImports(await output.text());
+  expect([...new Set(imports.map((entry) => entry.path))]).toEqual(["@tanstack/hotkeys"]);
+});
+
 test.each(fixture_featureConsumers)(
   "packed %s consumer builds and renders with only its required peers",
   async (name, peers, source, expected) => {

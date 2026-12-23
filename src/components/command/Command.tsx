@@ -79,6 +79,28 @@ function revealSelected(root: HTMLElement | null, value: string): void {
   item.scrollIntoView({ block: "nearest" });
 }
 
+/**
+ * cmdk keeps the ID of the option highlighted before when a controlled highlight moves to an option that has only just
+ * appeared, so assistive technology would announce the wrong one. This follows the option that is highlighted.
+ */
+function followActiveOption(root: HTMLElement): () => void {
+  const sync = (): void => {
+    const id = root.querySelector(`${ITEM}[aria-selected="true"]`)?.id;
+    for (const element of root.querySelectorAll('[cmdk-input=""], [cmdk-list=""]')) {
+      if (!id) element.removeAttribute("aria-activedescendant");
+      else if (element.getAttribute("aria-activedescendant") !== id) element.setAttribute("aria-activedescendant", id);
+    }
+  };
+  const observer = new MutationObserver(sync);
+  observer.observe(root, {
+    attributeFilter: ["aria-selected", "aria-activedescendant"],
+    childList: true,
+    subtree: true,
+  });
+  sync();
+  return () => observer.disconnect();
+}
+
 function Command({
   density,
   className,
@@ -93,12 +115,15 @@ function Command({
   // The highlight is controlled here so items with disabled reasons can receive it from the keyboard.
   const [ownValue, setOwnValue] = useState(defaultValue);
   const value = valueProp ?? ownValue;
+  const [refusals, setRefusals] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const mergedRef = useMergedRefs(ref, root);
   // cmdk scrolls before a controlled highlight applies, so the newly highlighted item is revealed here instead.
   useLayoutEffect(() => revealSelected(root.current, value), [value]);
+  useEffect(() => (root.current ? followActiveOption(root.current) : undefined), []);
   const select = (next: string): void => {
     if (valueProp === undefined) setOwnValue(next);
+    else if (next !== valueProp) setRefusals((count) => count + 1);
     onValueChange?.(next);
   };
   return (
@@ -109,7 +134,9 @@ function Command({
       className={cn("flex size-full flex-col overflow-hidden bg-popover p-1 text-popover-foreground", className)}
       {...props}
       loop={loop}
-      value={value}
+      // cmdk moves its own highlight before it asks, such as to nothing when no listed item is enabled, and never
+      // learns that the owner kept the old one. It trims the value, so a space makes it read an unchanged one again.
+      value={refusals % 2 ? `${value} ` : value}
       onValueChange={select}
       onKeyDown={(event) => {
         onKeyDown?.(event);
@@ -291,7 +318,8 @@ function CommandItem({
       onSelect={trackedOnSelect}
     >
       {disabledReason ? (
-        <span className="flex min-w-0 flex-1 flex-col">
+        // The reason starts under the label when an icon leads the row.
+        <span className="flex min-w-0 flex-1 flex-col has-[>:first-child_svg:first-child]:*:data-[slot=command-item-reason]:ps-[calc(1rem+var(--ag-control-gap))]">
           <span className="flex min-w-0 items-center gap-control-gap control-text-trim">
             {wrapControlText(contentChildren)}
           </span>

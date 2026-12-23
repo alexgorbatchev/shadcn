@@ -35,6 +35,7 @@ export const browserDependencies = [
   "anser",
   "strip-ansi",
   "zustand",
+  "@tanstack/hotkeys",
   "@tanstack/react-table",
   "motion/react",
   "react-hook-form",
