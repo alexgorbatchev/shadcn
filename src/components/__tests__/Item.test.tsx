@@ -98,3 +98,47 @@ test("a wide row keeps its actions beside the content", async () => {
   expect(actions?.getBoundingClientRect().top).toBeLessThan(content?.getBoundingClientRect().bottom ?? 0);
   expect(actions?.getBoundingClientRect().left).toBeGreaterThan(content?.getBoundingClientRect().left ?? 0);
 });
+
+// The colour a theme token resolves to, as the browser reports a border colour.
+function tokenColour(token: string): string {
+  const probe = document.createElement("div");
+  probe.style.borderColor = `var(${token})`;
+  document.body.append(probe);
+  const colour = getComputedStyle(probe).borderTopColor;
+  probe.remove();
+  return colour;
+}
+
+test("an outlined row that opens something has a control's border, while a static one keeps the quiet border", async () => {
+  const screen = await render(
+    <div>
+      <Item variant="outline" data-testid="static">
+        <ItemContent>
+          <ItemTitle>Static</ItemTitle>
+        </ItemContent>
+      </Item>
+      <Item variant="outline" render={<a href="#notes" />}>
+        <ItemContent>
+          <ItemTitle>Rendered link</ItemTitle>
+        </ItemContent>
+      </Item>
+      <Item variant="outline" data-testid="stretched">
+        <ItemContent>
+          <ItemTitle>
+            <ItemLink href="#voice">Stretched link</ItemLink>
+          </ItemTitle>
+        </ItemContent>
+      </Item>
+      <Item variant="outline" render={<a href="#open" aria-current="true" />}>
+        <ItemContent>
+          <ItemTitle>Open link</ItemTitle>
+        </ItemContent>
+      </Item>
+    </div>,
+  );
+  const border = (element: Element) => getComputedStyle(element).borderTopColor;
+  expect(border(screen.getByTestId("static").element())).toBe(tokenColour("--border"));
+  expect(border(screen.getByRole("link", { name: "Rendered link" }).element())).toBe(tokenColour("--input"));
+  expect(border(screen.getByTestId("stretched").element())).toBe(tokenColour("--input"));
+  expect(border(screen.getByRole("link", { name: "Open link" }).element())).toBe(tokenColour("--primary"));
+});
