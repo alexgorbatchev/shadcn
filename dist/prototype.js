@@ -2051,7 +2051,7 @@ var program = new Command;
 // package.json
 var package_default = {
   name: "@alexgorbatchev/shadcn",
-  version: "0.0.255",
+  version: "0.0.256",
   description: "Sharp, monospace React components with compact, comfortable, and touch densities.",
   license: "MIT",
   repository: {
@@ -3215,7 +3215,7 @@ var package_default = {
     "strip-ansi": "7.2.0",
     "tailwind-merge": "^3.7.0",
     tailwindcss: "^4.3.3",
-    "ts-unused": "3.7.1",
+    "ts-unused": "github:alexgorbatchev/ts-unused#b874f33a732e47c840a24f215d569de7fb7428ae",
     "tw-animate-css": "^1.4.0",
     typescript: "npm:@typescript/typescript6@^6.0.2",
     "usehooks-ts": "^3.1.1",

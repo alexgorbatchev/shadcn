@@ -1,7 +1,7 @@
 import {
   ShikiHighlighter2
-} from "../../../chunk-n2n7k3he.js";
-import"../../../chunk-en44w1pn.js";
+} from "../../../chunk-afjbzb4e.js";
+import"../../../chunk-wz4271k5.js";
 export {
   ShikiHighlighter2 as ShikiHighlighter
 };

@@ -1,7 +1,7 @@
 import {
   NumberTicker2
-} from "../../../chunk-vjsnyvt7.js";
-import"../../../chunk-en44w1pn.js";
+} from "../../../chunk-vaxwxjs7.js";
+import"../../../chunk-wz4271k5.js";
 export {
   NumberTicker2 as NumberTicker
 };

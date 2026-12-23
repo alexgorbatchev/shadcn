@@ -1,7 +1,7 @@
 import {
   MathBlock2
-} from "../../../chunk-0ybqnkcy.js";
-import"../../../chunk-en44w1pn.js";
+} from "../../../chunk-zm397ned.js";
+import"../../../chunk-wz4271k5.js";
 export {
   MathBlock2 as MathBlock
 };

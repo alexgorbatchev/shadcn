@@ -1,8 +1,8 @@
 import {
   VideoPlayer2
-} from "../../../chunk-01tn8d6a.js";
+} from "../../../chunk-ewr6kbs1.js";
 import"../../../chunk-paeyt5gz.js";
-import"../../../chunk-en44w1pn.js";
+import"../../../chunk-wz4271k5.js";
 export {
   VideoPlayer2 as VideoPlayer
 };

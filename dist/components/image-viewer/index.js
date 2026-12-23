@@ -1,56 +1,56 @@
 import {
   cn2
-} from "../../chunk-en44w1pn.js";
+} from "../../chunk-wz4271k5.js";
 import {
   useElementSize
 } from "../../chunk-fecmzpgx.js";
-import"../../chunk-7ny0vyek.js";
-import"../../chunk-8ssktt4b.js";
+import"../../chunk-r4m2rwnx.js";
+import"../../chunk-sngtcwn2.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-x90xmrba.js";
+import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-3bh94gze.js";
+} from "../../chunk-4je1rgy2.js";
 import {
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "../../chunk-wam7v756.js";
+} from "../../chunk-empt07at.js";
 import {
   ThemeContext
 } from "../../chunk-dpedhp0c.js";
-import"../../chunk-y56kjb3n.js";
+import"../../chunk-fmvcvp3c.js";
 import {
   Separator2
-} from "../../chunk-52aadmkc.js";
+} from "../../chunk-b6qrx2a1.js";
 import {
   Field2,
   FieldLabel2
-} from "../../chunk-snnr6c91.js";
+} from "../../chunk-xvr1bj9b.js";
 import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-38barrma.js";
+} from "../../chunk-cvd5psqp.js";
 import {
   FramedImage2
-} from "../../chunk-607s04df.js";
+} from "../../chunk-mv1cbhvx.js";
 import {
   Badge2
-} from "../../chunk-20a3wkm0.js";
+} from "../../chunk-1exqqrbs.js";
 import {
   Dialog2,
   DialogContent2,
   DialogHeader2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-bfasw9hz.js";
+} from "../../chunk-ydy0e3cm.js";
 import {
   Switch2
-} from "../../chunk-gzftvtrb.js";
-import"../../chunk-5mydsjp3.js";
+} from "../../chunk-m059bct7.js";
+import"../../chunk-7rgee5rs.js";
 
 // src/components/image-viewer/ImageViewer.tsx
 import { useControlled } from "@base-ui/utils/useControlled";
