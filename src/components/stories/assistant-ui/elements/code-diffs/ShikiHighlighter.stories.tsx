@@ -23,7 +23,8 @@ export const Highlighted: Story = {
   args: { ...Default.args, streaming: false, highlightLines: [1] },
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
-    await waitFor(() => expect(canvas.getByRole("mark")).toHaveTextContent("const ready = true;"));
+    // The highlighter loads its grammar on demand.
+    await waitFor(() => expect(canvas.getByRole("mark")).toHaveTextContent("const ready = true;"), { timeout: 10_000 });
   },
 };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };
@@ -59,7 +60,9 @@ export const AliasedLanguage: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await waitFor(() => expect(canvas.getByRole("mark")).toHaveTextContent("const second = false;"));
+    await waitFor(() => expect(canvas.getByRole("mark")).toHaveTextContent("const second = false;"), {
+      timeout: 10_000,
+    });
     await expect(canvas.getByTestId("ShikiHighlighter")).toHaveTextContent("const first = true;");
   },
 };
@@ -71,7 +74,9 @@ export const CustomGrammar: Story = {
     highlightLines: [1],
   },
   play: async ({ canvasElement }) => {
-    await waitFor(() => expect(within(canvasElement).getByRole("mark")).toHaveTextContent("READY review"));
+    await waitFor(() => expect(within(canvasElement).getByRole("mark")).toHaveTextContent("READY review"), {
+      timeout: 10_000,
+    });
   },
 };
 export const LazyGrammar: Story = {

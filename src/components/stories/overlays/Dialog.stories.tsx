@@ -212,6 +212,8 @@ export const TallContent: Story = {
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
   },
 };
+/** The Close button's enlarged tap area stays inside the dialog at compact density. */
+export const TallContentCompact: Story = { ...TallContent, globals: { density: "compact" } };
 export const Open: Story = {
   args: { defaultOpen: true },
   parameters: { docs: { story: { inline: false, height: "420px" } } },

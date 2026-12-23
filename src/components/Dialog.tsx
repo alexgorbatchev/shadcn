@@ -106,7 +106,12 @@ function DialogContent({
           <DialogPrimitive.Close
             data-slot="dialog-close"
             render={
-              <Button variant="outline" className="absolute top-panel end-panel" size="icon-sm" hitArea="large" />
+              <Button
+                variant="outline"
+                className="absolute top-panel end-panel [--target-large:min(44px,calc(2*var(--ag-panel-padding)+var(--ag-control-h)-2px))]"
+                size="icon-sm"
+                hitArea="large"
+              />
             }
           >
             <XIcon />

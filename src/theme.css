@@ -345,9 +345,9 @@
     --secondary: oklch(0.97 0 0);
     --secondary-foreground: oklch(0.205 0 0);
     --muted: oklch(0.97 0 0);
-    /* Upstream's oklch(0.556 0 0) is 4.34:1 on the muted fill and its red about 4:1 on its own tint; text needs 4.5:1
+    /* Upstream's oklch(0.556 0 0) is 4.34:1 on the muted fill, less on a tinted panel, and its red about 4:1 on its own tint; text needs 4.5:1
        (WCAG 2.2 SC 1.4.3). Both are darkened just enough to clear it. */
-    --muted-foreground: oklch(0.53 0 0);
+    --muted-foreground: oklch(0.51 0 0);
     --accent: oklch(0.97 0 0);
     --accent-foreground: oklch(0.205 0 0);
     --destructive: oklch(0.505 0.213 27.325);
@@ -917,15 +917,16 @@
 }
 
 /* A 44px hit area at every density, for a control that stands alone over other content, such as a carousel arrow or a
-   dialog's Close button. Placed after touch-target, which it extends. */
+   dialog's Close button. Placed after touch-target, which it extends. A container that puts the control close to its
+   edge lowers --target-large, so the area ends at that edge. */
 @utility touch-target-large {
   &::before {
     content: "";
     position: absolute;
     top: 50%;
     left: 50%;
-    width: max(100%, 44px);
-    height: max(100%, 44px);
+    width: max(100%, var(--target-large, 44px));
+    height: max(100%, var(--target-large, 44px));
     transform: translate(-50%, -50%);
   }
 }
