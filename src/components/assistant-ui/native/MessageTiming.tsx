@@ -48,7 +48,7 @@ export function MessageTiming({
             data-slot="message-timing-trigger"
             aria-label="Message timing"
             className={cn(
-              "text-muted-foreground hover:bg-accent hover:text-accent-foreground flex h-control-sm items-center rounded-sm px-control-x font-mono text-sm tabular-nums transition-colors",
+              "text-muted-foreground hover:bg-accent hover:text-accent-foreground relative touch-target flex h-control-sm items-center rounded-sm px-control-x font-mono text-sm tabular-nums transition-colors",
               className,
             )}
           />

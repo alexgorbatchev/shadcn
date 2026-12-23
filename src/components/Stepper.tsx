@@ -53,7 +53,7 @@ function StepperTrigger({
       data-slot="stepper-trigger"
       className={(state) =>
         cn(
-          "group/step flex min-h-control items-center gap-control-gap rounded-sm text-sm text-muted-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring data-active:text-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 control-text-trim",
+          "group/step relative touch-target flex min-h-control items-center gap-control-gap rounded-sm text-sm text-muted-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring data-active:text-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }

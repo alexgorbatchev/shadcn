@@ -89,6 +89,7 @@
     --ag-heading: 18px;
     --ag-leading: 1.65;
     --ag-cell-leading: calc(1.25 / 0.875);
+    --ag-cell-x: 10px;
     --ag-target-min: 0px;
     --ag-target-min-width: auto;
     --ag-target-basis: 0%;
@@ -376,6 +377,7 @@
     --ag-heading: 18px;
     --ag-leading: 1.65;
     --ag-cell-leading: calc(1.25 / 0.875);
+    --ag-cell-x: 10px;
     --ag-target-min: 0px;
     --ag-target-min-width: auto;
     --ag-target-basis: 0%;
@@ -400,6 +402,7 @@
     --ag-heading: 13px;
     --ag-leading: 1.35;
     --ag-cell-leading: calc(16 / 12);
+    --ag-cell-x: 6px;
     --ag-target-min: 0px;
     --ag-target-min-width: auto;
     --ag-target-basis: 0%;
@@ -424,6 +427,7 @@
     --ag-heading: 20px;
     --ag-leading: 1.45;
     --ag-cell-leading: 1.4;
+    --ag-cell-x: 12px;
     --ag-target-min: 0px;
     --ag-target-min-width: auto;
     --ag-target-basis: 0%;
@@ -446,6 +450,7 @@
     --ag-heading: 20px;
     --ag-leading: 1.5;
     --ag-cell-leading: 1.5;
+    --ag-cell-x: 12px;
     --ag-target-min: 44px;
     --ag-target-min-width: var(--ag-target-min);
     --ag-target-basis: auto;

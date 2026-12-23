@@ -6,6 +6,11 @@ import { DensityProvider } from "../DensityProvider";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../DropdownMenu";
 import { Input } from "../Input";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../InputGroup";
+import { Menubar, MenubarMenu, MenubarTrigger } from "../Menubar";
+import { NavigationMenu, NavigationMenuItem, NavigationMenuList, NavigationMenuTrigger } from "../NavigationMenu";
+import { OptionSelect } from "../OptionSelect";
+import { SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider } from "../Sidebar";
+import { Table, TableBody, TableCell, TableRow } from "../Table";
 import { Tabs, TabsList, TabsTrigger } from "../Tabs";
 import { Toggle } from "../Toggle";
 import "../../../.storybook/preview.css";
@@ -108,6 +113,93 @@ test("touch density keeps painted controls proportional while expanding hit area
 
   expect(elementOf("a").getBoundingClientRect().width).toBeLessThan(44);
   expect(getComputedStyle(elementOf("a"), "::before").content).toBe("none");
+});
+
+// How far a tap above and below a control's middle still reaches it.
+function tapHeightOf(control: Element): number {
+  const box = control.getBoundingClientRect();
+  const middle = box.top + box.height / 2;
+  const isHit = (y: number): boolean => {
+    const target = document.elementFromPoint(box.left + box.width / 2, y);
+    return target !== null && control.contains(target);
+  };
+  let above = 0;
+  let below = 0;
+  while (above < 60 && isHit(middle - above - 1)) above += 1;
+  while (below < 60 && isHit(middle + below + 1)) below += 1;
+  return above + below + 1;
+}
+
+test("touch density gives select, menu and navigation triggers a 44px tap area", async () => {
+  await page.viewport(390, 844);
+  const screen = await render(
+    <DensityProvider density="touch">
+      <div style={{ display: "grid", gap: 24, padding: 24, justifyItems: "start" }}>
+        <OptionSelect
+          aria-label="Records"
+          value="all"
+          onValueChange={() => {}}
+          options={[{ value: "all", label: "All" }]}
+        />
+        <Menubar>
+          <MenubarMenu>
+            <MenubarTrigger>File</MenubarTrigger>
+          </MenubarMenu>
+        </Menubar>
+        <NavigationMenu>
+          <NavigationMenuList>
+            <NavigationMenuItem>
+              <NavigationMenuTrigger>Products</NavigationMenuTrigger>
+            </NavigationMenuItem>
+          </NavigationMenuList>
+        </NavigationMenu>
+        <SidebarProvider>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton>Inbox</SidebarMenuButton>
+            </SidebarMenuItem>
+            <SidebarMenuItem>
+              <SidebarMenuButton size="sm">Archive</SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarProvider>
+      </div>
+    </DensityProvider>,
+  );
+  const controls = [
+    screen.getByRole("combobox", { name: "Records" }),
+    screen.getByRole("menuitem", { name: "File" }),
+    screen.getByRole("button", { name: "Products" }),
+    screen.getByRole("button", { name: "Inbox" }),
+    screen.getByRole("button", { name: "Archive" }),
+  ];
+  for (const control of controls) {
+    expect(tapHeightOf(control.element()), control.element().textContent ?? "").toBeGreaterThanOrEqual(43);
+  }
+});
+
+test("touch density spends no more width on table cells than the desktop density", async () => {
+  await page.viewport(390, 844);
+  const tableIn = (density: "touch" | "desktop") => (
+    <DensityProvider density={density}>
+      <Table>
+        <TableBody>
+          <TableRow>
+            <TableCell>{density}</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </DensityProvider>
+  );
+  const screen = await render(
+    <>
+      {tableIn("touch")}
+      {tableIn("desktop")}
+    </>,
+  );
+  const paddingOf = (name: string): string =>
+    getComputedStyle(screen.getByRole("cell", { name }).element()).paddingInlineStart;
+  expect(paddingOf("touch")).toBe(paddingOf("desktop"));
 });
 
 test("touch tabs of unequal labels keep every label whole", async () => {

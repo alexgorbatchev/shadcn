@@ -171,7 +171,7 @@ function TableHead({
       data-density={density}
       data-slot="table-head"
       className={cn(
-        "h-control-lg px-control-x leading-(--ag-cell-leading) font-semibold whitespace-nowrap text-foreground [&:has([role=checkbox])]:pe-0 [&_[data-slot=button]]:font-[weight:inherit]",
+        "h-control-lg px-(--ag-cell-x) leading-(--ag-cell-leading) font-semibold whitespace-nowrap text-foreground [&:has([role=checkbox])]:pe-0 [&_[data-slot=button]]:font-[weight:inherit]",
         alignmentClasses[textAlign],
         verticalAlignmentClasses[verticalAlign],
         truncate && "truncate",
@@ -201,7 +201,7 @@ function TableCell({
       data-density={density}
       data-slot="table-cell"
       className={cn(
-        "px-control-x py-control-gap leading-(--ag-cell-leading) whitespace-nowrap [&:has([role=checkbox])]:pe-0",
+        "px-(--ag-cell-x) py-control-gap leading-(--ag-cell-leading) whitespace-nowrap [&:has([role=checkbox])]:pe-0",
         textAlign && alignmentClasses[textAlign],
         verticalAlignmentClasses[verticalAlign],
         truncate && "truncate",

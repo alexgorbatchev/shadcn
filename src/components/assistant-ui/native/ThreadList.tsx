@@ -184,7 +184,7 @@ export function ThreadListItem(): ReactElement {
     <ThreadListItemPrimitive.Root
       data-slot="aui_thread-list-item"
       render={
-        <div className="group hover:bg-muted focus-visible:bg-muted data-active:bg-muted has-focus-visible:bg-muted has-data-[state=open]:bg-muted relative flex h-control-sm items-center rounded-md transition-colors focus-visible:outline-none" />
+        <div className="group hover:bg-muted focus-visible:bg-muted data-active:bg-muted has-focus-visible:bg-muted has-data-[state=open]:bg-muted relative flex h-[max(var(--spacing-control-sm),var(--ag-target-min))] items-center rounded-md transition-colors focus-visible:outline-none" />
       }
     >
       {isRenaming ? (

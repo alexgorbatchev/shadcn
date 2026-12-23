@@ -13,7 +13,7 @@ export function ContextDisplayTrigger(props: ContextDisplayTriggerProps): ReactE
           component="ContextDisplayTrigger"
           type="button"
           data-slot="context-display-trigger"
-          className="inline-flex h-control-sm items-center gap-control-gap rounded-sm px-control-x text-sm text-muted-foreground tabular-nums outline-none hover:bg-muted hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
+          className="relative touch-target inline-flex h-control-sm items-center gap-control-gap rounded-sm px-control-x text-sm text-muted-foreground tabular-nums outline-none hover:bg-muted hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
         />
       }
       {...props}

@@ -27,7 +27,7 @@ export function ModelSelectorTrigger({
           aria-haspopup="listbox"
           data-slot="model-selector-trigger"
           className={cn(
-            "inline-flex w-fit items-center justify-between gap-1.5 overflow-hidden rounded-sm text-sm whitespace-nowrap outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+            "relative touch-target inline-flex w-fit items-center justify-between gap-1.5 rounded-sm text-sm whitespace-nowrap outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
             size === "sm"
               ? "h-control-sm px-control-x"
               : size === "lg"
