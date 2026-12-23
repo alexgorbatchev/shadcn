@@ -17,7 +17,7 @@ export const NativePlayback: Story = {
     await waitFor(() => expect(media.readyState).toBeGreaterThanOrEqual(1));
     await expect(media.controls).toBe(true);
     await expect(media.duration).toBeCloseTo(2);
-    await expect(within(canvasElement).getByText("0:02")).toBeVisible();
+    await expect(await within(canvasElement).findByText("0:02")).toBeVisible();
     await expect(media.paused).toBe(true);
   },
 };
@@ -28,6 +28,6 @@ export const Portrait: Story = {
     await waitFor(() => expect(media.readyState).toBeGreaterThanOrEqual(1));
     const bounds = media.getBoundingClientRect();
     await expect(bounds.height).toBeGreaterThan(bounds.width);
-    await expect(within(canvasElement).getByText("0:02")).toBeVisible();
+    await expect(await within(canvasElement).findByText("0:02")).toBeVisible();
   },
 };
