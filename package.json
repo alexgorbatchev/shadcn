@@ -78,6 +78,10 @@
       "types": "./dist/components/questionnaire/index.d.ts",
       "import": "./dist/components/questionnaire/index.js"
     },
+    "./reconnecting-stream": {
+      "types": "./dist/components/reconnecting-stream/index.d.ts",
+      "import": "./dist/components/reconnecting-stream/index.js"
+    },
     "./assistant-ui": {
       "types": "./dist/components/assistant-ui/index.d.ts",
       "import": "./dist/components/assistant-ui/index.js"

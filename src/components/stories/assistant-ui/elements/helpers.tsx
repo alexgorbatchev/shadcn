@@ -6,7 +6,7 @@ export function MarkdownHeading({ children }: PropsWithChildren): ReactElement {
 import { useState, type JSX } from "react";
 import { Badge } from "../../../Badge.js";
 import { Button } from "../../../Button.js";
-import { AudioPlayer } from "../../../assistant-ui/elements/AudioPlayer.js";
+import { AudioPlayer } from "../../../AudioPlayer.js";
 import { ImageActions } from "../../../assistant-ui/elements/Image.js";
 import audio from "./fixtures/sample.wav?url";
 import actionImage from "./fixtures/sample.svg?url";

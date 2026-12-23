@@ -1,7 +1,7 @@
 import { cleanup, render, waitFor } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
-import { AudioPlayer } from "../assistant-ui/elements/AudioPlayer.js";
+import { AudioPlayer } from "../AudioPlayer.js";
 import { VideoPlayer } from "../assistant-ui/elements/VideoPlayer.js";
 import { File as AssistantFile } from "../assistant-ui/elements/File.js";
 import { AudioSourceFixture } from "../stories/assistant-ui/elements/helpers.js";

@@ -4,7 +4,7 @@ import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
 import { ShimmerLabel } from "./ShimmerLabel.js";
 import { clamp } from "../utils/range.js";
-import { formatMediaDuration } from "../utils/formatMediaDuration.js";
+import { formatMediaDuration } from "../../../utils/formatMediaDuration.js";
 export function ComposerVoice({ recording, seconds, audioLevels = [], ...props }: IComposerVoiceProps): JSX.Element {
   return (
     <div

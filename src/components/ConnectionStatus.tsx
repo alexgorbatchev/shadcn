@@ -1,0 +1,60 @@
+import type { ComponentProps, ReactElement } from "react";
+import type { IDensityProps } from "../density/types.js";
+import { Badge } from "./Badge.js";
+import { Button } from "./Button.js";
+import type { StreamState } from "./reconnecting-stream/types.js";
+
+type ConnectionStatusLabels = Readonly<Record<StreamState, string>>;
+
+const DEFAULT_LABELS: ConnectionStatusLabels = {
+  idle: "Not connected",
+  connecting: "Connecting",
+  open: "Connected",
+  reconnecting: "Reconnecting",
+  ended: "Disconnected",
+};
+const BADGE_VARIANTS: Record<StreamState, ComponentProps<typeof Badge>["variant"]> = {
+  idle: "outline",
+  connecting: "secondary",
+  open: "success",
+  reconnecting: "warning",
+  ended: "outline",
+};
+
+interface IConnectionStatusProps
+  extends Omit<ComponentProps<"span">, "children" | "className" | "style" | "role">, IDensityProps {
+  /** The state of the connection, such as `useReconnectingStream` reports. */
+  state: StreamState;
+  /** Replaces the wording of the states named, such as `{ open: "Live" }`. */
+  labels?: Partial<ConnectionStatusLabels> | undefined;
+  /** Offers "Retry now" while the connection is down. */
+  onRetry?: (() => void) | undefined;
+}
+
+/** Says whether live updates are arriving. A polite live region, so a change is announced without taking focus. */
+function ConnectionStatus({ state, labels, onRetry, density, ...props }: IConnectionStatusProps): ReactElement {
+  const isDown = state === "reconnecting" || state === "ended";
+  return (
+    <span
+      {...props}
+      data-slot="connection-status"
+      data-state={state}
+      data-density={density}
+      className="inline-flex items-center gap-2"
+    >
+      <span role="status">
+        <Badge variant={BADGE_VARIANTS[state]} density={density}>
+          {labels?.[state] ?? DEFAULT_LABELS[state]}
+        </Badge>
+      </span>
+      {onRetry && isDown ? (
+        <Button type="button" variant="ghost" size="sm" density={density} onClick={onRetry}>
+          Retry now
+        </Button>
+      ) : null}
+    </span>
+  );
+}
+
+export { ConnectionStatus };
+export type { ConnectionStatusLabels, IConnectionStatusProps };

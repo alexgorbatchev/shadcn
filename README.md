@@ -50,33 +50,34 @@ Package preparation and contributor commands are documented in [AGENTS.md](./AGE
 
 Import shared controls and providers from `@alexgorbatchev/shadcn`. Import the following features from their dedicated entry points and install only the peers you use. These features, their hooks, and their types are not exported from the package root.
 
-| Import path suffix   | Components                                                           | Install alongside the package                                                                       |
-| -------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| `/analytics`         | AnalyticsProvider, AnalyticsScope, AnalyticsImpression, useAnalytics | Existing core peers; no vendor SDK                                                                  |
-| `/json-render`       | JSON Render component registry and catalog                           | `bun add @json-render/core@0.21.1 @json-render/react@0.21.1 embla-carousel-react@^8.6.0`            |
-| `/chart`             | Chart parts, AnalyticsChart, Sparkline, hooks and types              | `bun add recharts@3.8.0 cssesc@3.0.0 es-toolkit@1.52.0`                                             |
-| `/calendar`          | Calendar, CalendarDayButton, DatePicker, DateRangePicker             | `bun add @daypicker/react@^10.0.2`                                                                  |
-| `/persian-calendar`  | PersianCalendar                                                      | `bun add @daypicker/persian@^10.0.2 @daypicker/react@^10.0.2`                                       |
-| `/carousel`          | Carousel components, useCarousel, and carousel types                 | `bun add embla-carousel-react@^8.6.0`                                                               |
-| `/command`           | Command components, including CommandDialog                          | `bun add cmdk@^1.1.1`                                                                               |
-| `/resizable`         | Resizable components and SplitView                                   | `bun add react-resizable-panels@^4.14.3`                                                            |
-| `/fonts.css`         | JetBrains Mono font stylesheet                                       | `bun add @fontsource-variable/jetbrains-mono@^5.3.0`                                                |
-| `/sonner`            | Sonner, SonnerToaster, Toaster, toast, useSonner                     | `bun add sonner@2.0.8`; the patched runtime is bundled                                              |
-| `/input-otp`         | InputOTP components                                                  | `bun add input-otp@1.5.0`; the patched runtime is bundled                                           |
-| `/virtual-table`     | VirtualTable and row measurement props                               | `@tanstack/react-virtual@3.14.13`                                                                   |
-| `/message-scroller`  | MessageScroller components, hooks, and types                         | `bun add @shadcn/react@0.3.1`; the patched runtime is bundled                                       |
-| `/questionnaire`     | Questionnaire components and types                                   | `bun add @shadcn/react@0.3.1`; the patched runtime is bundled                                       |
-| `/data-grid`         | DataGrid, column picker, and native table helpers                    | `bun add @tanstack/react-table@9.2.8`                                                               |
-| `/virtual-data-grid` | VirtualDataGrid and row measurement props                            | `bun add @tanstack/react-table@9.2.8 @tanstack/react-virtual@3.14.13`                               |
-| `/file-upload`       | FileUpload selection and validation                                  | `bun add react-dropzone@^20.1.4`                                                                    |
-| `/color-picker`      | ColorPicker                                                          | `bun add react-colorful@^5.8.1`                                                                     |
-| `/image-crop`        | ImageCrop and native export helpers                                  | `bun add react-image-crop@^11.1.2`                                                                  |
-| `/image-viewer`      | ImageViewer, ImageZoomToggle, ImageComparison, and image helpers     | Existing core peers                                                                                 |
-| `/text-diff`         | TextDiff: two versions of a text as a line diff                      | `bun add diff@9.0.0 parse-diff@0.12.0`                                                              |
-| `/tree`              | Tree, TreeSelect, native hooks and features                          | `bun add @headless-tree/core@^1.8.0 @headless-tree/react@^1.8.0`; patched runtimes are bundled      |
-| `/editor`            | RichTextEditor, native Tiptap hooks and StarterKit                   | `bun add @tiptap/core@^3.32.0 @tiptap/react@^3.32.0 @tiptap/pm@^3.32.0 @tiptap/starter-kit@^3.32.0` |
-| `/event-calendar`    | EventCalendar, EventForm and native calendar APIs                    | `bun add date-fns@^4.4.0`; TypeScript: `bun add -d @types/react-big-calendar@^1.16.3`               |
-| `/gantt`             | Gantt and Roadmap                                                    | `bun add date-fns@^4.4.0 @date-fns/tz@^1.5.0`                                                       |
+| Import path suffix     | Components                                                           | Install alongside the package                                                                       |
+| ---------------------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `/analytics`           | AnalyticsProvider, AnalyticsScope, AnalyticsImpression, useAnalytics | Existing core peers; no vendor SDK                                                                  |
+| `/json-render`         | JSON Render component registry and catalog                           | `bun add @json-render/core@0.21.1 @json-render/react@0.21.1 embla-carousel-react@^8.6.0`            |
+| `/chart`               | Chart parts, AnalyticsChart, Sparkline, hooks and types              | `bun add recharts@3.8.0 cssesc@3.0.0 es-toolkit@1.52.0`                                             |
+| `/calendar`            | Calendar, CalendarDayButton, DatePicker, DateRangePicker             | `bun add @daypicker/react@^10.0.2`                                                                  |
+| `/persian-calendar`    | PersianCalendar                                                      | `bun add @daypicker/persian@^10.0.2 @daypicker/react@^10.0.2`                                       |
+| `/carousel`            | Carousel components, useCarousel, and carousel types                 | `bun add embla-carousel-react@^8.6.0`                                                               |
+| `/command`             | Command components, including CommandDialog                          | `bun add cmdk@^1.1.1`                                                                               |
+| `/resizable`           | Resizable components and SplitView                                   | `bun add react-resizable-panels@^4.14.3`                                                            |
+| `/fonts.css`           | JetBrains Mono font stylesheet                                       | `bun add @fontsource-variable/jetbrains-mono@^5.3.0`                                                |
+| `/sonner`              | Sonner, SonnerToaster, Toaster, toast, useSonner                     | `bun add sonner@2.0.8`; the patched runtime is bundled                                              |
+| `/input-otp`           | InputOTP components                                                  | `bun add input-otp@1.5.0`; the patched runtime is bundled                                           |
+| `/virtual-table`       | VirtualTable and row measurement props                               | `@tanstack/react-virtual@3.14.13`                                                                   |
+| `/message-scroller`    | MessageScroller components, hooks, and types                         | `bun add @shadcn/react@0.3.1`; the patched runtime is bundled                                       |
+| `/questionnaire`       | Questionnaire components and types                                   | `bun add @shadcn/react@0.3.1`; the patched runtime is bundled                                       |
+| `/data-grid`           | DataGrid, column picker, and native table helpers                    | `bun add @tanstack/react-table@9.2.8`                                                               |
+| `/virtual-data-grid`   | VirtualDataGrid and row measurement props                            | `bun add @tanstack/react-table@9.2.8 @tanstack/react-virtual@3.14.13`                               |
+| `/file-upload`         | FileUpload selection and validation                                  | `bun add react-dropzone@^20.1.4`                                                                    |
+| `/color-picker`        | ColorPicker                                                          | `bun add react-colorful@^5.8.1`                                                                     |
+| `/image-crop`          | ImageCrop and native export helpers                                  | `bun add react-image-crop@^11.1.2`                                                                  |
+| `/image-viewer`        | ImageViewer, ImageZoomToggle, ImageComparison, and image helpers     | Existing core peers                                                                                 |
+| `/text-diff`           | TextDiff: two versions of a text as a line diff                      | `bun add diff@9.0.0 parse-diff@0.12.0`                                                              |
+| `/reconnecting-stream` | useReconnectingStream and openReconnectingStream                     | React alone; no core peers                                                                          |
+| `/tree`                | Tree, TreeSelect, native hooks and features                          | `bun add @headless-tree/core@^1.8.0 @headless-tree/react@^1.8.0`; patched runtimes are bundled      |
+| `/editor`              | RichTextEditor, native Tiptap hooks and StarterKit                   | `bun add @tiptap/core@^3.32.0 @tiptap/react@^3.32.0 @tiptap/pm@^3.32.0 @tiptap/starter-kit@^3.32.0` |
+| `/event-calendar`      | EventCalendar, EventForm and native calendar APIs                    | `bun add date-fns@^4.4.0`; TypeScript: `bun add -d @types/react-big-calendar@^1.16.3`               |
+| `/gantt`               | Gantt and Roadmap                                                    | `bun add date-fns@^4.4.0 @date-fns/tz@^1.5.0`                                                       |
 
 Import `@alexgorbatchev/shadcn/event-calendar.css` for EventCalendar, and `react-image-crop/dist/ReactCrop.css` for ImageCrop. The root also provides application shells, dashboard and billing layouts, authentication/settings forms, account/workspace controls, Kanban, facets, tags, number fields, toolbars, meters, stat cards and status displays. See the [component catalog reference](./docs/internal/component-catalog.md) for source groups, native APIs, dependency costs and consumer responsibilities.
 
@@ -575,6 +576,50 @@ function Screenshot({ src, onPick }: { src: string; onPick: (point: INormalizedI
 `TextDiff` (`@alexgorbatchev/shadcn/text-diff`) shows two versions of a text, `before` and `after`, as a line diff labelled by `beforeLabel` and `afterLabel` (default "Before" and "After"). Removed lines carry "-" and added lines "+" in a sign gutter as well as colour, and use `del` and `ins`; long lines wrap, so the diff never scrolls sideways. Unchanged runs further than `contextLines` (default 3) from a change fold behind a "Show N unchanged lines" button that toggles them with `aria-expanded`. `viewMode` is `"auto"` (default), `"unified"`, or `"split"`; auto shows the versions side by side once the diff's own width reaches `splitMinWidth` (default 560 px) and stacked below it, and stacked before the first measurement. A missing final newline is not shown as a change. `showLineNumbers` defaults to true.
 
 The toolbar holds the mode, orientation (enabled for side-by-side), zoom, hold-to-show-before (enabled for toggle), and highlight controls with the legend and status. It sits beside a comparison at least 48rem wide and wraps below narrower ones; `showToolbar={false}` hides it, leaving consumers to control the props themselves.
+
+# Live updates
+
+`useReconnectingStream` keeps a stream of server updates open while a component is mounted, and `ConnectionStatus` shows its state:
+
+```tsx
+import { ConnectionStatus } from "@alexgorbatchev/shadcn";
+import { useReconnectingStream } from "@alexgorbatchev/shadcn/reconnecting-stream";
+
+function PlanUpdates({ planId, onPlan, refetch }: IPlanUpdatesProps) {
+  const { state, retry } = useReconnectingStream({
+    url: `/api/plans/${planId}/events`,
+    events: { plan: (event) => onPlan(JSON.parse(String(event.data))) },
+    onOpen: ({ isReconnect }) => {
+      if (isReconnect) refetch();
+    },
+  });
+  return <ConnectionStatus state={state} labels={{ open: "Live" }} onRetry={retry} />;
+}
+```
+
+- It opens server-sent events by default. For a WebSocket, pass `connect: (url) => new WebSocket(url)`; its messages arrive as the `message` event. `connect` is also where to use another constructor or set `withCredentials`.
+- A stream does not replay what was sent while it was down. Refetch in `onOpen` when `isReconnect` is true.
+- The first retry waits 1 second, and the wait doubles up to 30 seconds. `retryDelay` replaces that schedule. The browser retries a dropped `EventSource` by itself, at the interval the server sets; the schedule applies once the browser gives up, such as after an error response.
+- A WebSocket the server closes with code 1000 is `ended` and stays closed until `retry()`.
+- `url: null` keeps the stream closed, such as before sign-in.
+
+`openReconnectingStream` is the same stream without React. The entry point needs only React, so an app can use it without installing the core peers.
+
+# Audio
+
+`AudioClipButton` plays a short clip from a row or a list, and `AudioPlayer` plays a recording with a seek bar. Both come from the package root. One plays at a time on the page; an audio element of your own joins in by calling `claimAudioPlayback(event.currentTarget)` from its `onPlay`.
+
+```tsx
+<AudioClipButton
+  label="clip of Voice 2"
+  src={() => api.getVoiceClip(voiceId)}
+  durationMs={4200}
+  showDuration
+  captions={captionsUrl}
+/>
+```
+
+`src` is a URL or a function that returns a URL or a `Blob`. Nothing is requested before the first press, and what the function returned is kept while the button is mounted. A clip that cannot be loaded and playback the browser blocked each show a message, and pressing again retries.
 
 # Drag and drop
 

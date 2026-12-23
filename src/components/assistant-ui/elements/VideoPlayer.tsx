@@ -1,8 +1,8 @@
 import { useRef, type ComponentProps, type JSX } from "react";
 import { cn } from "../../../utils/cn.js";
 import { field, mono } from "./constants.js";
-import { useMediaDuration } from "../hooks/useMediaDuration.js";
-import { formatMediaDuration } from "../utils/formatMediaDuration.js";
+import { useMediaDuration } from "../../../hooks/useMediaDuration.js";
+import { formatMediaDuration } from "../../../utils/formatMediaDuration.js";
 export interface IVideoPlayerProps extends Omit<Omit<ComponentProps<"div">, "children">, "className" | "style"> {
   src: string;
   poster?: string | undefined;

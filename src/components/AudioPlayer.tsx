@@ -1,61 +1,78 @@
-import { AnalyticsInput } from "../../analytics/AnalyticsInput.js";
-import { Button } from "../../Button.js";
-import { useMediaDuration } from "../hooks/useMediaDuration.js";
 import type { JSX } from "react";
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { PauseIcon, PlayIcon } from "lucide-react";
-import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
-import { paper } from "./constants.js";
+import { useMediaDuration } from "../hooks/useMediaDuration.js";
+import { claimAudioPlayback } from "../utils/claimAudioPlayback.js";
 import { formatMediaDuration } from "../utils/formatMediaDuration.js";
+import { isPlaybackBlocked } from "../utils/isPlaybackBlocked.js";
+import { AnalyticsInput } from "./analytics/AnalyticsInput.js";
+import { Button } from "./Button.js";
+
 export interface IAudioPlayerProps extends Omit<Omit<ComponentProps<"div">, "children">, "className" | "style"> {
   src: string;
   title?: string | undefined;
   artwork?: string | undefined;
+  /** The length to show until the file's own is known. */
   durationMs?: number | undefined;
+  /** The URL of a WebVTT captions track, for assistive technology and the media session. */
+  captions?: string | undefined;
 }
-export function AudioPlayer({ src, title, artwork, durationMs, ...props }: IAudioPlayerProps): JSX.Element {
+
+type PlaybackProblem = "blocked" | "failed";
+interface IPlayback {
+  src: string;
+  currentTime: number;
+  playing: boolean;
+  problem: PlaybackProblem | null;
+}
+
+const PROBLEM_MESSAGES: Record<PlaybackProblem, string> = {
+  blocked: "The browser blocked playback. Press play again.",
+  failed: "Can't play this audio",
+};
+
+/**
+ * An audio file with play, pause, and a seek bar. Starting it pauses any other AudioPlayer or AudioClipButton on the
+ * page. For a short clip in a row or a list, use AudioClipButton.
+ */
+export function AudioPlayer({ src, title, artwork, durationMs, captions, ...props }: IAudioPlayerProps): JSX.Element {
   const audioRef = useRef<HTMLAudioElement>(null);
-  const [playback, setPlayback] = useState({
-    src,
-    currentTime: 0,
-    playing: false,
-    hasError: false,
-  });
+  const initialPlayback: IPlayback = { src, currentTime: 0, playing: false, problem: null };
+  const [playback, setPlayback] = useState(initialPlayback);
   const { duration, setDurationFromMetadata } = useMediaDuration(audioRef, src, durationMs);
-  const playbackState = playback.src === src ? playback : { src, currentTime: 0, playing: false, hasError: false };
-  const { currentTime, playing, hasError } = playbackState;
-  const update = (patch: Partial<Omit<typeof playback, "src">>) =>
-    setPlayback((current) => ({
-      ...(current.src === src ? current : { src, currentTime: 0, playing: false, hasError: false }),
-      ...patch,
-    }));
+  const { currentTime, playing, problem } = playback.src === src ? playback : initialPlayback;
+  const hasFailed = problem === "failed";
+  const update = (patch: Partial<Omit<IPlayback, "src">>) =>
+    setPlayback((current) => ({ ...(current.src === src ? current : initialPlayback), ...patch }));
   const displayTitle = title ?? "Audio";
   const playbackLabel = title ? ` ${title}` : " audio";
   const durationLabel = duration === undefined ? "--:--" : formatMediaDuration(duration);
   useEffect(() => {
     if (audioRef.current?.error) {
-      setPlayback({ src, currentTime: 0, playing: false, hasError: true });
+      setPlayback({ src, currentTime: 0, playing: false, problem: "failed" });
     }
   }, [src]);
   const togglePlayback = () => {
     const audio = audioRef.current;
-    if (!audio || hasError) return;
+    if (!audio || hasFailed) return;
     if (playing) {
       audio.pause();
       update({ playing: false });
       return;
     }
     void audio.play().then(
-      () => update({ playing: true }),
-      () => update(audio.error ? { hasError: true, playing: false } : { playing: false }),
+      () => update({ playing: true, problem: null }),
+      (error: unknown) => {
+        if (audio.error) update({ problem: "failed", playing: false });
+        else update({ problem: isPlaybackBlocked(error) ? "blocked" : null, playing: false });
+      },
     );
   };
   return (
     <div
       data-testid="AudioPlayer"
       data-slot="audio-player"
-      className={cn(paper, "flex w-full max-w-md items-center gap-3 rounded-md p-3")}
+      className="flex w-full max-w-md flex-wrap items-center gap-3 rounded-md border border-frame-edge bg-card p-3 text-card-foreground shadow-frame"
       {...props}
     >
       {artwork ? <img src={artwork} alt="" className="size-10 shrink-0 rounded-lg object-cover" /> : null}
@@ -63,7 +80,7 @@ export function AudioPlayer({ src, title, artwork, durationMs, ...props }: IAudi
         variant="default"
         type="button"
         aria-label={`${playing ? "Pause" : "Play"}${playbackLabel}`}
-        disabled={hasError}
+        disabled={hasFailed}
         onClick={togglePlayback}
         size="icon"
       >
@@ -84,7 +101,7 @@ export function AudioPlayer({ src, title, artwork, durationMs, ...props }: IAudi
           value={Math.min(currentTime, duration ?? 0)}
           aria-label="Seek"
           aria-valuetext={`${formatMediaDuration(currentTime)} of ${durationLabel}`}
-          disabled={hasError}
+          disabled={hasFailed}
           onChange={(event) => {
             const nextTime = Number(event.currentTarget.value);
             if (!Number.isFinite(nextTime)) return;
@@ -95,7 +112,7 @@ export function AudioPlayer({ src, title, artwork, durationMs, ...props }: IAudi
           className="accent-foreground w-full cursor-pointer disabled:cursor-default"
         />
       </div>
-      <span className={cn(mono, "text-muted-foreground tabular-nums")}>
+      <span className="shrink-0 font-mono text-sm whitespace-nowrap text-muted-foreground tabular-nums">
         {formatMediaDuration(currentTime)}&nbsp;/ {durationLabel}
       </span>
       <audio
@@ -107,13 +124,18 @@ export function AudioPlayer({ src, title, artwork, durationMs, ...props }: IAudi
           setDurationFromMetadata(event.currentTarget.duration);
         }}
         onTimeUpdate={(event) => update({ currentTime: event.currentTarget.currentTime })}
-        onPlay={() => update({ playing: true })}
+        onPlay={(event) => {
+          claimAudioPlayback(event.currentTarget);
+          update({ playing: true, problem: null });
+        }}
         onPause={() => update({ playing: false })}
-        onError={() => update({ hasError: true, playing: false })}
-      />
-      {hasError ? (
-        <span role="alert" className="text-muted-foreground text-sm">
-          Can't play this audio
+        onError={() => update({ problem: "failed", playing: false })}
+      >
+        {captions === undefined ? null : <track kind="captions" default src={captions} />}
+      </audio>
+      {problem ? (
+        <span role="alert" className="basis-full text-sm text-muted-foreground">
+          {PROBLEM_MESSAGES[problem]}
         </span>
       ) : null}
     </div>

@@ -1,13 +1,21 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, waitFor, within } from "storybook/test";
+import { expect, spyOn, waitFor, within } from "storybook/test";
 
-import audio from "../fixtures/sample.wav?url";
-import { AudioPlayer } from "../../../../assistant-ui/elements/AudioPlayer.js";
-import { AudioSourceFixture } from "../helpers.js";
+import audio from "../assistant-ui/elements/fixtures/sample.wav?url";
+import { AudioPlayer } from "../../AudioPlayer";
+import { AudioSourceFixture } from "../assistant-ui/elements/helpers.js";
 const meta: Meta<typeof AudioPlayer> = {
-  title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/media-voice/AudioPlayer",
+  title: "@alexgorbatchev/shadcn/components/media/AudioPlayer",
   component: AudioPlayer,
   tags: ["autodocs", "test"],
+  parameters: {
+    docs: {
+      description: {
+        component:
+          "AudioPlayer plays an audio file with a seek bar and its position. Import it from the package root; `@alexgorbatchev/shadcn/assistant-ui/audio-player` exports the same component. Starting one pauses any other AudioPlayer or AudioClipButton on the page. A file that cannot be played and playback the browser blocked each say so. Pass `captions`, a WebVTT URL, when there is a transcript. For a short clip in a row or a list, use AudioClipButton.",
+      },
+    },
+  },
   args: { src: audio, title: "Narration" },
 };
 export default meta;
@@ -29,6 +37,20 @@ export const LoadFailure: Story = {
     await expect(await canvas.findByRole("alert")).toHaveTextContent("Can't play this audio");
     await expect(canvas.getByRole("button", { name: "Play Narration" })).toBeDisabled();
     await expect(canvas.getByRole("slider")).toBeDisabled();
+  },
+};
+export const PlaybackBlocked: Story = {
+  beforeEach: () => {
+    const play = spyOn(HTMLMediaElement.prototype, "play").mockRejectedValue(
+      new DOMException("play() is not allowed", "NotAllowedError"),
+    );
+    return () => play.mockRestore();
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: "Play Narration" }));
+    await expect(await canvas.findByRole("alert")).toHaveTextContent("The browser blocked playback. Press play again.");
+    await expect(canvas.getByRole("button", { name: "Play Narration" })).toBeEnabled();
   },
 };
 export const SourceRecovery: Story = {

@@ -1,6 +1,6 @@
 ---
 created_on: 2026-10-22 20:55
-last_modified: 2026-11-16 10:36
+last_modified: 2026-12-23 05:45
 status: current
 ---
 
@@ -40,6 +40,14 @@ FilterBar supplies controlled search and single-value facets with a clear action
 Kanban receives controlled items, ordered columns, and `onItemsChange`. Column selectors and up/down buttons offer keyboard equivalents to dragging. Without `onItemsChange` the board is read-only: no dragging or move controls, one Tab stop, arrow keys, Home and End move between cards, and Enter activates a card's first link or button. Columns share the width from a 48rem container, scroll sideways below 14rem each, and stack in narrower containers; `emptyLabel` names an empty column. `canMove` is domain validation. Board drag types are scoped to each instance, so an unrelated board cannot transfer cards accidentally. Consumers must keep IDs unique and column IDs valid.
 
 StatCard's `changeIntent` describes a positive, negative or neutral outcome independently of the change text's sign. A decrease in churn can therefore use positive presentation.
+
+## Live updates and audio
+
+The package owns the reconnecting stream as well as the status UI. Three applications had each written their own reconnect logic, differing in when they retried, how long they waited and whether they recovered missed updates, and the status component is only as truthful as the state it is given. The stream has its own entry point because it needs React alone: applications that do not install the core peers can still use it, and the root entry would make their bundler resolve Base UI. `ConnectionStatus` needs the core peers, so it is in the root and imports only the state type.
+
+`openReconnectingStream` leaves the browser's own `EventSource` retry to work, because closing the source to retry would drop `Last-Event-ID` and the server's `retry:` interval. It recognizes sockets and message events by shape rather than `instanceof`: an embedded script can take the `WebSocket` constructor from another window, whose objects are not instances of this window's classes.
+
+AudioPlayer lives with the core components and `/assistant-ui/audio-player` re-exports it, so both import paths give the same component. AudioClipButton starts playback in a layout effect of the press, which keeps the browser's user activation when the URL is already known.
 
 ## Optional imports and costs
 

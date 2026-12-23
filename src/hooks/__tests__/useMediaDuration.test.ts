@@ -1,7 +1,7 @@
 import { cleanup, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, test } from "vitest";
 import type { RefObject } from "react";
-import video from "../../../stories/assistant-ui/elements/fixtures/sample.webm?url";
+import video from "../../components/stories/assistant-ui/elements/fixtures/sample.webm?url";
 import { useMediaDuration } from "../useMediaDuration.js";
 afterEach(cleanup);
 describe("useMediaDuration", () => {
