@@ -1,8 +1,9 @@
 import { createTestDirectory } from "../../scripts/createTestDirectory";
 import { expect, test } from "bun:test";
+import { once } from "node:events";
 import { mkdir, rm } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { build, createLogger } from "vite";
+import { build, createLogger, createServer } from "vite";
 import { createStorybookViteConfig } from "../createStorybookViteConfig.ts";
 import { runConsumerCommand } from "../../scripts/__tests__/helpers.js";
 
@@ -74,7 +75,7 @@ test("Node-loaded Storybook configuration builds package source aliases", async 
     await Bun.write(`${root}/main.ts`, 'import { cn } from "@/utils/cn"; export const value = cn("p-2", "p-3");\n');
     const source = `
       import { importModule } from "storybook/internal/common";
-      import { build, createLogger } from "vite";
+      import { build, createLogger, createServer } from "vite";
       const config = await importModule(${JSON.stringify(pathToFileURL(`${process.cwd()}/.storybook/main.ts`).href)});
       const result = await build(await config.viteFinal({
         configFile: false,
@@ -119,6 +120,37 @@ test("the production build rejects oversized transferred JavaScript", async () =
       errors: [expect.objectContaining({ plugin: "storybook:bundle-budget", pluginCode: "STORYBOOK_BUNDLE_BUDGET" })],
     });
   } finally {
+    await rm(root, { recursive: true, force: true });
+  }
+});
+
+test("the development server watches sources but not generated files or linked worktrees", async () => {
+  const root = await createTestDirectory("storybook-watch");
+  const generated = [".cache", ".state", ".tmp", ".workspaces", "dist", "storybook-static"];
+  await Promise.all(["src", ...generated].map((directory) => Bun.write(`${root}/${directory}/nested/file.ts`, "")));
+  let ready: Promise<unknown> | undefined;
+  const server = await createServer({
+    configFile: false,
+    logLevel: "silent",
+    ...createStorybookViteConfig(
+      {
+        root,
+        server: { middlewareMode: true },
+        optimizeDeps: { noDiscovery: true },
+        plugins: [{ name: "watcher-ready", configureServer: ({ watcher }) => void (ready = once(watcher, "ready")) }],
+      },
+      { rootDirectory: root, allowedHosts: [] },
+    ),
+  });
+  try {
+    await ready;
+    const watched = Object.keys(server.watcher.getWatched());
+    expect(watched).toContain(`${root}/src/nested`);
+    expect(watched.filter((path) => generated.some((directory) => path.startsWith(`${root}/${directory}`)))).toEqual(
+      [],
+    );
+  } finally {
+    await server.close();
     await rm(root, { recursive: true, force: true });
   }
 });

@@ -5,6 +5,8 @@ import { STORYBOOK_BUNDLE_BUDGET } from "./constants.ts";
 import { createPreviewAssetBasePlugin } from "./plugins/createPreviewAssetBasePlugin.ts";
 import { createStorybookBundleBudgetPlugin } from "./plugins/createStorybookBundleBudgetPlugin.ts";
 
+const UNWATCHED_DIRECTORIES = [".cache", ".state", ".tmp", ".workspaces", "dist", "storybook-static"];
+
 interface IStorybookViteOptions {
   configType?: "DEVELOPMENT" | "PRODUCTION";
   rootDirectory: string;
@@ -25,7 +27,14 @@ export function createStorybookViteConfig(viteConfig: UserConfig, options: IStor
       ...(isDevelopmentPreview ? [createPreviewAssetBasePlugin(developmentAssetBase)] : []),
     ],
     build: { chunkSizeWarningLimit: STORYBOOK_BUNDLE_BUDGET.maxRawBytes / 1000 },
-    server: { allowedHosts: options.allowedHosts, headers: { "Cache-Control": "no-store" }, hmr: false },
+    server: {
+      allowedHosts: options.allowedHosts,
+      headers: { "Cache-Control": "no-store" },
+      hmr: false,
+      // Generated files and linked worktrees outnumber the sources a hundredfold. Watching them uses gigabytes of memory
+      // and makes system tools that read watch lists, such as lsof, take minutes.
+      watch: { ignored: UNWATCHED_DIRECTORIES.map((directory) => `${options.rootDirectory}/${directory}/**`) },
+    },
     resolve: { alias: { "@": `${options.rootDirectory}/src` } },
   });
 }
