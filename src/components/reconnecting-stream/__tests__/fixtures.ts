@@ -40,13 +40,15 @@ export class FakeWebSocket extends EventTarget implements WebSocket {
   onopen: WebSocket["onopen"] = null;
   readyState: WebSocket["readyState"] = 0;
   closeCode: number | undefined;
+  closeReason: string | undefined;
   readonly sent: unknown[] = [];
   constructor(readonly url: string) {
     super();
   }
-  close(code?: number): void {
+  close(code?: number, reason?: string): void {
     this.readyState = this.CLOSING;
     this.closeCode = code;
+    this.closeReason = reason;
   }
   send(data: unknown): void {
     this.sent.push(data);

@@ -83,8 +83,8 @@ describe("over a WebSocket", () => {
     const { server, states, messages, stream } = open();
     const socket = server.latest();
     socket.accept();
-    stream.close();
-    expect(socket.closeCode).toBe(1000);
+    stream.close("page closed");
+    expect([socket.closeCode, socket.closeReason]).toEqual([1000, "page closed"]);
     socket.emit("late");
     socket.drop(1006);
     stream.retry();

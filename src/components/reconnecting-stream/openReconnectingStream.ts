@@ -25,8 +25,8 @@ function isMessageEvent(event: Event): event is MessageEvent<unknown> {
   return "data" in event;
 }
 
-function closeSource(source: StreamSource): void {
-  if (isWebSocket(source)) source.close(NORMAL_CLOSURE_CODE);
+function closeSource(source: StreamSource, reason?: string): void {
+  if (isWebSocket(source)) source.close(NORMAL_CLOSURE_CODE, reason);
   else source.close();
 }
 
@@ -111,10 +111,10 @@ export function openReconnectingStream<TSource extends StreamSource>({
   open();
 
   return {
-    close: () => {
+    close: (reason) => {
       isClosed = true;
       cancelRetry();
-      if (source !== null) closeSource(source);
+      if (source !== null) closeSource(source, reason);
       source = null;
     },
     retry: () => {

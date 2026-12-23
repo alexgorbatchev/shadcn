@@ -38,8 +38,8 @@ export interface IReconnectingStreamOptions<TSource extends StreamSource> {
 }
 
 export interface IReconnectingStream<TSource extends StreamSource> {
-  /** Closes the stream for good; no handler runs after it. */
-  close: () => void;
+  /** Closes the stream for good; no handler runs after it. A WebSocket server is told the reason. */
+  close: (reason?: string) => void;
   /** Connects at once instead of waiting, also after the server ended the stream. Does nothing while connected. */
   retry: () => void;
   /** The current connection, such as to send over a WebSocket; `null` between connections. */
