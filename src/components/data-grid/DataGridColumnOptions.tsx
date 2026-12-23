@@ -1,6 +1,7 @@
 import { Subscribe, type RowData } from "@tanstack/react-table";
 import { ArrowDownIcon, ArrowUpIcon, Columns3Icon } from "lucide-react";
 import type { ReactElement } from "react";
+import { Badge } from "../Badge.js";
 import { Button } from "../Button.js";
 import { Checkbox } from "../Checkbox.js";
 import { Label } from "../Label.js";
@@ -146,9 +147,9 @@ export function DataGridColumnOptions<T extends RowData>({
         {hiddenCount === 0 && <Columns3Icon data-icon="inline-start" aria-hidden="true" />}
         {label}
         {hiddenCount > 0 && (
-          <span aria-hidden="true" className="rounded-sm bg-muted px-1 text-xs text-muted-foreground tabular-nums">
+          <Badge aria-hidden="true" variant="secondary" className="tabular-nums">
             {hiddenCount} hidden
-          </span>
+          </Badge>
         )}
       </Trigger>
       {isSheet ? (

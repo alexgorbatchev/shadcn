@@ -71,6 +71,12 @@ export const FittedColumns: Story = {
     const page = within(canvasElement.ownerDocument.body);
     const button = canvas.getByRole("button", { name: "Columns" });
     await waitFor(() => expect(button).toHaveAccessibleDescription("1 hidden to fit"));
+    // The chip's background surrounds its text instead of being trimmed to the letters.
+    const chip = button.lastElementChild!;
+    await expect(chip).toHaveTextContent(/^1 hidden$/);
+    await expect(chip.getBoundingClientRect().height).toBeGreaterThan(
+      Number.parseFloat(getComputedStyle(chip).fontSize),
+    );
     await expect(canvas.queryByText("Hidden to fit: Size.")).not.toBeInTheDocument();
     await userEvent.click(button);
     const menu = await page.findByRole("dialog");
