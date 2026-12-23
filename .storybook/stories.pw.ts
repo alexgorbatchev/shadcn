@@ -36,8 +36,17 @@ if (suite === "contrast") {
 }
 
 for (const { theme, density, preset } of matrix) {
-  test(`${suite}: ${theme} ${density}${preset === "devhost" ? "" : ` ${preset}`}`, async ({ baseURL, request }) => {
+  test(`${suite}: ${theme} ${density}${preset === "devhost" ? "" : ` ${preset}`}`, async ({
+    baseURL,
+    page,
+    request,
+  }) => {
     if (!baseURL) throw new Error("Storybook URL is missing");
+    // The first load makes the development server bundle the whole preview, which can outlast a story's own limit on a
+    // busy machine and leave its page without the requested theme.
+    await page.goto(`${baseURL}/iframe.html`, { timeout: 180_000 });
+    await page.waitForFunction(() => Boolean(window.__STORYBOOK_PREVIEW__), undefined, { timeout: 180_000 });
+    await page.close();
     const index = z
       .object({
         entries: z.record(
