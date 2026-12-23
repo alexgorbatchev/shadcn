@@ -105,7 +105,9 @@ function DialogContent({
         {showCloseButton && (
           <DialogPrimitive.Close
             data-slot="dialog-close"
-            render={<Button variant="ghost" className="absolute top-2 end-2" size="icon-sm" />}
+            render={
+              <Button variant="outline" className="absolute top-panel end-panel" size="icon-sm" hitArea="large" />
+            }
           >
             <XIcon />
             <span className="sr-only">Close</span>
@@ -123,8 +125,12 @@ function DialogHeader({ density, className, ...props }: DialogHeaderProps): Reac
     <div
       data-density={density}
       data-slot="dialog-header"
-      // The header ends before the corner Close button, so a long title truncates instead of running under it.
-      className={cn("flex shrink-0 flex-col gap-2 in-data-close-button:pe-7", className)}
+      // The header ends 12px before the corner Close button, so a long title truncates instead of running under it, and
+      // is at least as tall, so a title on its own shares its centre line.
+      className={cn(
+        "flex shrink-0 flex-col gap-1 in-data-close-button:min-h-control-sm in-data-close-button:justify-center in-data-close-button:pe-[calc(var(--ag-control-h)+0.75rem)]",
+        className,
+      )}
       {...props}
     />
   );
@@ -152,7 +158,12 @@ function DialogFooter({
       {...props}
     >
       {children}
-      {showCloseButton && <DialogPrimitive.Close render={<Button variant="outline" />}>Close</DialogPrimitive.Close>}
+      {showCloseButton && (
+        <DialogPrimitive.Close render={<Button variant="outline" />}>
+          <XIcon aria-hidden="true" data-icon="inline-start" />
+          Close
+        </DialogPrimitive.Close>
+      )}
     </div>
   );
 }
@@ -165,7 +176,7 @@ function DialogTitle({ density, className, ...props }: DialogTitleProps): ReactE
       data-density={density}
       data-slot="dialog-title"
       className={(state) =>
-        cn("text-base leading-none font-medium", typeof className === "function" ? className(state) : className)
+        cn("text-base leading-snug font-medium", typeof className === "function" ? className(state) : className)
       }
       {...props}
     />

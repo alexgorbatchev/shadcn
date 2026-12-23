@@ -74,6 +74,18 @@ const ELLIPSIS = glyph([
   [2, 4],
 ]);
 
+// An unplugged link: two halves with a gap across the diagonal.
+const OFFLINE = glyph([
+  [0, 3],
+  [0, 4],
+  [1, 3],
+  [1, 4],
+  [3, 0],
+  [3, 1],
+  [4, 0],
+  [4, 1],
+]);
+
 type Blink = { duration: number; delay: number; lo: number };
 
 type StateConfig = {
@@ -90,7 +102,8 @@ type StateConfig = {
 };
 
 const STATES = {
-  idle: { color: "text-muted-foreground", base: 0.3 },
+  // The dots are the indicator, so a resting grid still has to reach 3:1 on every preset's surface.
+  idle: { color: "text-muted-foreground", base: 0.75 },
   loading: {
     blink: (i) => ({
       duration: 0.9 + hash(i, 2, 700),
@@ -180,7 +193,7 @@ const STATES = {
   info: { color: "text-primary", glyph: INFO },
   paused: { color: "text-muted-foreground", glyph: PAUSE },
   stopped: { color: "text-muted-foreground", glyph: STOP },
-  offline: { color: "text-muted-foreground", base: 0.15 },
+  offline: { color: "text-muted-foreground", glyph: OFFLINE },
 } satisfies Record<string, StateConfig>;
 
 export type DotMatrixState = keyof typeof STATES;

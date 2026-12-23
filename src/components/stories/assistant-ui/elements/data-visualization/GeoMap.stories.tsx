@@ -3,6 +3,7 @@ import { useState, type ComponentProps, type ReactElement } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "../../../../Button.js";
 import { GeoMap } from "../../../../assistant-ui/elements/GeoMap.js";
+import { expectInside } from "../geometry.js";
 
 type GeoMapHarnessProps = ComponentProps<typeof GeoMap>;
 
@@ -66,6 +67,9 @@ export const Selection: Story = {
     await userEvent.click(canvas.getByRole("button", { name: /Paris Second stop/ }));
     await expect(args.onSelect).toHaveBeenLastCalledWith("paris");
     await expect(canvas.getByRole("button", { name: /Paris Second stop/ })).toHaveAttribute("aria-current", "true");
+    const paris = canvas.getByRole("button", { name: /Paris Second stop/ });
+    await expectInside(within(paris).getByText("Paris"), paris);
+    await expectInside(within(paris).getByText("Second stop"), paris);
     await userEvent.click(canvas.getByTitle("London"));
     await expect(args.onSelect).toHaveBeenLastCalledWith("london");
     await expect(canvas.getByRole("button", { name: /London First stop/ })).toHaveAttribute("aria-current", "true");

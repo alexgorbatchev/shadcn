@@ -28,7 +28,17 @@ export const Disclosure: Story = {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("button", { name: "2 tool calls" });
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
+    // Closed, the whole framed header is the trigger: only the one-pixel frame is left around it.
+    const frame = trigger.closest("[data-slot='tool-group-root']")!.getBoundingClientRect();
+    const target = trigger.getBoundingClientRect();
+    await expect(target.top - frame.top).toBeLessThanOrEqual(1.5);
+    await expect(frame.bottom - target.bottom).toBeLessThanOrEqual(1.5);
+    await expect(target.left - frame.left).toBeLessThanOrEqual(1.5);
+    await expect(frame.right - target.right).toBeLessThanOrEqual(1.5);
+    const chevron = trigger.querySelector("[data-slot='trigger-chevron']")!;
+    const closedRotation = getComputedStyle(chevron).rotate;
     await userEvent.click(trigger);
+    await waitFor(() => expect(getComputedStyle(chevron).rotate).not.toBe(closedRotation));
     await waitFor(() => expect(canvas.getByText("Inspected documentation and service status.")).toBeVisible());
     await expect(args.onOpenChange).toHaveBeenCalledWith(true);
     await userEvent.keyboard("{Enter}");

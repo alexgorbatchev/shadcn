@@ -55,15 +55,15 @@ export function Timeline({
             className="fade-in slide-in-from-left-1 animate-in fill-mode-both col-span-full grid grid-cols-subgrid duration-300"
           >
             {hasTime && (
-              <span className={cn(mono, "text-muted-foreground pt-[3px] text-end whitespace-nowrap tabular-nums")}>
-                {event.time}
+              <span className="text-end text-base whitespace-nowrap">
+                <span className={cn(mono, "text-muted-foreground tabular-nums")}>{event.time}</span>
               </span>
             )}
 
             <span aria-hidden="true" className="flex flex-col items-center">
               <span
                 className={cn(
-                  "mt-1 size-2 shrink-0 rounded-full",
+                  "mt-[calc((1lh-0.5rem)/2)] size-2 shrink-0 rounded-full text-base",
                   event.when === "now" && "bg-primary ring-4 ring-primary/15 forced-colors:bg-[Highlight]",
                   event.when === "past" && "bg-muted-foreground forced-colors:bg-[CanvasText]",
                   event.when === "future" && "border-muted-foreground border bg-transparent",
@@ -82,7 +82,7 @@ export function Timeline({
                 <div
                   className={cn(
                     "text-base break-words",
-                    event.when === "future" ? "text-muted-foreground" : "text-foreground",
+                    event.when === "future" ? "text-foreground/85" : "text-foreground",
                     event.when === "now" && "font-medium",
                   )}
                 >

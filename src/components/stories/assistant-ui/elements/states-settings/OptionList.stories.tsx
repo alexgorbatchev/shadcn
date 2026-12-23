@@ -1,6 +1,8 @@
+import { ArrowRightIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 
+import { expectCentredOn } from "../geometry.js";
 import { OptionList } from "../../../../assistant-ui/elements/OptionList.js";
 
 const meta: Meta<typeof OptionList> = {
@@ -38,6 +40,10 @@ export const Multiple: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("button", { name: "Confirm" })).toBeDisabled();
+    await expectCentredOn(
+      canvas.getByRole("checkbox", { name: "Compact Keep the page visible" }),
+      canvas.getByText("Compact"),
+    );
     await userEvent.click(canvas.getByRole("checkbox", { name: "Compact Keep the page visible" }));
     await expect(canvas.getByRole("checkbox", { name: "Wide" })).toHaveAttribute("aria-disabled", "true");
     await userEvent.click(canvas.getByRole("checkbox", { name: "Wide" }));
@@ -45,6 +51,20 @@ export const Multiple: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Confirm" }));
     await expect(args.onConfirm).toHaveBeenCalledWith(["compact"]);
     await expect(canvas.queryByRole("checkbox")).not.toBeInTheDocument();
+    await expectCentredOn(canvasElement.querySelector("svg")!, canvas.getByText("Compact"));
+  },
+};
+
+export const CustomConfirmIcon: Story = {
+  args: {
+    selectionMode: "multiple",
+    confirmLabel: "Next",
+    confirmIcon: <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />,
+  },
+  play: async ({ canvasElement }) => {
+    const next = within(canvasElement).getByRole("button", { name: "Next" });
+    await expect(next.querySelectorAll("svg")).toHaveLength(1);
+    await expect(next.querySelector("svg.lucide-arrow-right")).toBeInTheDocument();
   },
 };
 

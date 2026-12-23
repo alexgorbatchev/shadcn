@@ -1,4 +1,11 @@
-import { ChevronLeftIcon, ChevronRightIcon, Columns2Icon, Rows2Icon } from "lucide-react";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  Columns2Icon,
+  EyeIcon,
+  MessageSquarePlusIcon,
+  Rows2Icon,
+} from "lucide-react";
 import { useId, type KeyboardEvent, type ReactElement, type ReactNode } from "react";
 import type { IDensityProps } from "../../density/types.js";
 import { Button } from "../Button.js";
@@ -50,7 +57,7 @@ interface IToolbarSectionProps {
 
 function ToolbarSection({ title, titleId, children }: IToolbarSectionProps): ReactElement {
   return (
-    <div data-slot="image-comparison-toolbar-section" className="flex shrink-0 items-center">
+    <div data-slot="image-comparison-toolbar-section" className="flex min-w-0 grow items-center @md:grow-0">
       {/* The options name themselves; keeping group titles screen-reader-only lets the bar fit in one row. */}
       <span id={titleId} className="sr-only">
         {title}
@@ -81,7 +88,10 @@ function formatSize(size: IImageSize): string {
   return `${size.width} × ${size.height}`;
 }
 
-/** Comparison controls in a single horizontal wrapping toolbar row above the stage so images get the full width. */
+// On a phone a segmented control fills its line, sharing the extra width so its longest option still fits.
+const segmentClasses = "w-full *:grow @md:w-fit @md:*:grow-0";
+
+/** Comparison controls above the stage, so images get the full width: one line when wide, two below that. */
 export function ImageComparisonToolbar({
   mode,
   onModeChange,
@@ -120,198 +130,230 @@ export function ImageComparisonToolbar({
         `${beforeLabel} is fitted inside the ${afterLabel} image box.`
       : undefined;
 
+  const holdLabel = `Hold to show ${side === "before" ? "after" : "before"}`;
+
   return (
     <div
       role="group"
       aria-label="Comparison controls"
       data-slot="image-comparison-toolbar"
       data-density={density}
-      className="flex shrink-0 flex-wrap items-center gap-1.5 border-b border-border py-2"
+      className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border p-2"
     >
-      <ToolbarSection title="Mode" titleId={`${id}-mode`}>
-        <ToggleGroup
-          aria-labelledby={`${id}-mode`}
-          required
-          value={[mode]}
-          onValueChange={(value) => onModeChange(toMode(value[0]))}
-          variant="outline"
-          size="sm"
-          spacing={0}
-          density={density}
-        >
-          <ToggleGroupItem value="toggle">Toggle</ToggleGroupItem>
-          <ToggleGroupItem value="swipe">Swipe</ToggleGroupItem>
-          <ToggleGroupItem value="side-by-side">Side by side</ToggleGroupItem>
-        </ToggleGroup>
-      </ToolbarSection>
-      {mode === "toggle" && (
-        <ToolbarSection title="Shown image" titleId={`${id}-side`}>
+      {/* What is shown, then how it is drawn: two full lines that join on a wide stage. On a phone every group takes a
+          line of its own, so all of them share both edges. */}
+      <div
+        data-slot="image-comparison-toolbar-view"
+        className="flex min-w-0 basis-full flex-col gap-2 @md:flex-row @md:flex-wrap @md:items-center @md:justify-between @5xl:basis-auto @5xl:justify-start"
+      >
+        <ToolbarSection title="Mode" titleId={`${id}-mode`}>
           <ToggleGroup
-            aria-labelledby={`${id}-side`}
-            aria-keyshortcuts="B A"
+            aria-labelledby={`${id}-mode`}
             required
-            value={[side]}
-            onValueChange={(value) => onSideChange(value[0] === "before" ? "before" : "after")}
+            value={[mode]}
+            onValueChange={(value) => onModeChange(toMode(value[0]))}
             variant="outline"
             size="sm"
             spacing={0}
             density={density}
+            className={segmentClasses}
           >
-            <ToggleGroupItem value="before">{beforeLabel}</ToggleGroupItem>
-            <ToggleGroupItem value="after">{afterLabel}</ToggleGroupItem>
+            <ToggleGroupItem value="toggle">Toggle</ToggleGroupItem>
+            <ToggleGroupItem value="swipe">Swipe</ToggleGroupItem>
+            <ToggleGroupItem value="side-by-side">Side by side</ToggleGroupItem>
           </ToggleGroup>
         </ToolbarSection>
-      )}
-      {mode === "side-by-side" && (
-        <ToolbarSection title="Orientation" titleId={`${id}-orientation`}>
-          <ToggleGroup
-            aria-labelledby={`${id}-orientation`}
-            required
-            value={[orientation]}
-            onValueChange={(value) => onOrientationChange(value[0] === "vertical" ? "vertical" : "horizontal")}
-            variant="outline"
-            size="sm"
-            spacing={0}
-            density={density}
-          >
-            <ToggleGroupItem value="horizontal" aria-label="Horizontal">
-              <Columns2Icon data-icon="inline-start" />
-              <span className="hidden @md:inline">Horizontal</span>
-            </ToggleGroupItem>
-            <ToggleGroupItem value="vertical" aria-label="Vertical">
-              <Rows2Icon data-icon="inline-start" />
-              <span className="hidden @md:inline">Vertical</span>
-            </ToggleGroupItem>
-          </ToggleGroup>
-        </ToolbarSection>
-      )}
-      <ToolbarSection title="Zoom" titleId={`${id}-zoom`}>
-        {showZoomControl ? (
-          <ImageZoomControl
-            zoom={zoom}
-            scale={zoomScale}
-            scales={zoomScales}
-            onZoomChange={onZoomChange}
-            density={density}
-          />
-        ) : (
-          <ImageZoomToggle zoom={zoom} onZoomChange={onZoomChange} density={density} />
-        )}
-      </ToolbarSection>
-      {mode === "toggle" && (
-        <Button
-          variant="outline"
-          size="sm"
-          density={density}
-          className="shrink-0 touch-none"
-          onPointerDown={(event) => {
-            if (event.button === 0) onPeekChange(true);
-          }}
-          onPointerUp={releasePeek}
-          onPointerLeave={releasePeek}
-          onPointerCancel={releasePeek}
-          onKeyDown={(event) => {
-            if (isPeekKey(event)) onPeekChange(true);
-          }}
-          onKeyUp={(event) => {
-            if (isPeekKey(event)) releasePeek();
-          }}
-          onBlur={releasePeek}
-          onContextMenu={(event) => event.preventDefault()}
-        >
-          {`Hold to show ${side === "before" ? "after" : "before"}`}
-        </Button>
-      )}
-      {toolbar && (
-        <div data-slot="image-comparison-toolbar-extra" className="contents">
-          {toolbar}
-        </div>
-      )}
-      <div className="flex min-h-control-sm shrink-0 items-center gap-1.5">
-        <Switch
-          id={`${id}-differences`}
-          aria-labelledby={`${id}-differences-label`}
-          aria-describedby={`${id}-differences-status`}
-          checked={showDifferences && !isUnavailable}
-          disabled={isUnavailable}
-          onCheckedChange={onShowDifferencesChange}
-        />
-        <label
-          id={`${id}-differences-label`}
-          htmlFor={`${id}-differences`}
-          className="cursor-pointer text-sm leading-none font-medium whitespace-nowrap select-none"
-        >
-          Highlight differences
-        </label>
-        <p
-          id={`${id}-differences-status`}
-          role="status"
-          className={hasStepper || !statusText ? "sr-only" : "text-xs text-muted-foreground"}
-        >
-          {statusText}
-        </p>
-      </div>
-      {hasStepper && (
-        <div
-          role="group"
-          aria-label="Changed regions"
-          data-slot="image-comparison-stepper"
-          className="flex flex-wrap items-center gap-1.5"
-        >
-          <span
-            data-slot="image-comparison-legend"
-            className="flex items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground"
-          >
-            <span
-              aria-hidden="true"
-              className="mx-[3px] size-2.5 shrink-0 rounded-xs bg-warning/10 ring-1 ring-background outline-2 outline-offset-1 outline-warning"
-            />
-            <span className="hidden @md:inline">Changed region</span>
-            <span aria-hidden="true" className="hidden @md:inline">
-              ·
-            </span>
-          </span>
-          <span
-            data-slot="image-comparison-change-count"
-            className="text-xs whitespace-nowrap text-muted-foreground tabular-nums"
-          >
-            Change {activeRegionIndex + 1} of {regionCount}
-          </span>
-          <Button
-            variant="outline"
-            size="icon-sm"
-            density={density}
-            aria-label="Previous change"
-            aria-keyshortcuts="Shift+N"
-            onClick={() => onStepChange(-1)}
-          >
-            <ChevronLeftIcon />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon-sm"
-            density={density}
-            aria-label="Next change"
-            aria-keyshortcuts="N"
-            onClick={() => onStepChange(1)}
-          >
-            <ChevronRightIcon />
-          </Button>
-          {onCommentActiveDifference && (
+        {mode === "toggle" && (
+          <div className="flex items-center gap-2">
+            <ToolbarSection title="Shown image" titleId={`${id}-side`}>
+              <ToggleGroup
+                aria-labelledby={`${id}-side`}
+                aria-keyshortcuts="B A"
+                required
+                value={[side]}
+                onValueChange={(value) => onSideChange(value[0] === "before" ? "before" : "after")}
+                variant="outline"
+                size="sm"
+                spacing={0}
+                density={density}
+                className={segmentClasses}
+              >
+                <ToggleGroupItem value="before">{beforeLabel}</ToggleGroupItem>
+                <ToggleGroupItem value="after">{afterLabel}</ToggleGroupItem>
+              </ToggleGroup>
+            </ToolbarSection>
             <Button
               variant="outline"
               size="sm"
               density={density}
-              aria-label={`Comment on change ${activeRegionIndex + 1} of ${regionCount}`}
-              onClick={onCommentActiveDifference}
+              className="touch-none"
+              aria-label={holdLabel}
+              title={holdLabel}
+              onPointerDown={(event) => {
+                if (event.button === 0) onPeekChange(true);
+              }}
+              onPointerUp={releasePeek}
+              onPointerLeave={releasePeek}
+              onPointerCancel={releasePeek}
+              onKeyDown={(event) => {
+                if (isPeekKey(event)) onPeekChange(true);
+              }}
+              onKeyUp={(event) => {
+                if (isPeekKey(event)) releasePeek();
+              }}
+              onBlur={releasePeek}
+              onContextMenu={(event) => event.preventDefault()}
             >
-              Comment on change
+              <EyeIcon data-icon="inline-start" />
+              {/* Between a phone's stacked rows and a wide stage, the full label would push the group onto its own line. */}
+              <span>
+                Hold<span className="@md:@max-2xl:hidden">{holdLabel.slice("Hold".length)}</span>
+              </span>
             </Button>
+          </div>
+        )}
+        {mode === "side-by-side" && (
+          <ToolbarSection title="Orientation" titleId={`${id}-orientation`}>
+            <ToggleGroup
+              aria-labelledby={`${id}-orientation`}
+              required
+              value={[orientation]}
+              onValueChange={(value) => onOrientationChange(value[0] === "vertical" ? "vertical" : "horizontal")}
+              variant="outline"
+              size="sm"
+              spacing={0}
+              density={density}
+              className={segmentClasses}
+            >
+              <ToggleGroupItem value="horizontal">
+                <Columns2Icon data-icon="inline-start" />
+                Horizontal
+              </ToggleGroupItem>
+              <ToggleGroupItem value="vertical">
+                <Rows2Icon data-icon="inline-start" />
+                Vertical
+              </ToggleGroupItem>
+            </ToggleGroup>
+          </ToolbarSection>
+        )}
+        {toolbar && (
+          <div data-slot="image-comparison-toolbar-extra" className="flex min-w-0 flex-wrap items-center gap-2">
+            {toolbar}
+          </div>
+        )}
+      </div>
+      <div
+        data-slot="image-comparison-toolbar-display"
+        className="flex min-w-0 grow basis-full flex-col gap-x-4 gap-y-2 @md:flex-row @md:flex-wrap @md:items-center @md:justify-between @5xl:basis-auto"
+      >
+        <ToolbarSection title="Zoom" titleId={`${id}-zoom`}>
+          {showZoomControl ? (
+            <ImageZoomControl
+              zoom={zoom}
+              scale={zoomScale}
+              scales={zoomScales}
+              onZoomChange={onZoomChange}
+              density={density}
+            />
+          ) : (
+            <ImageZoomToggle zoom={zoom} onZoomChange={onZoomChange} density={density} className={segmentClasses} />
+          )}
+        </ToolbarSection>
+        <div className="flex min-w-0 flex-col gap-x-4 gap-y-2 @md:flex-row @md:flex-wrap @md:items-center">
+          <div className="flex min-w-0 items-start gap-2">
+            <Switch
+              id={`${id}-differences`}
+              aria-labelledby={`${id}-differences-label`}
+              aria-describedby={`${id}-differences-status`}
+              checked={showDifferences && !isUnavailable}
+              disabled={isUnavailable}
+              onCheckedChange={onShowDifferencesChange}
+            />
+            {/* The status drops under the label, not under the switch, when both do not fit on one line. */}
+            <div className="flex min-w-0 flex-wrap items-center gap-x-2">
+              <label
+                id={`${id}-differences-label`}
+                htmlFor={`${id}-differences`}
+                className="flex h-(--ag-switch-h) cursor-pointer items-center text-sm font-medium whitespace-nowrap select-none"
+              >
+                Highlight differences
+              </label>
+              <p
+                id={`${id}-differences-status`}
+                role="status"
+                className={hasStepper || !statusText ? "sr-only" : "min-w-0 text-xs text-muted-foreground"}
+              >
+                {statusText}
+              </p>
+            </div>
+          </div>
+          {hasStepper && (
+            <div
+              role="group"
+              aria-label="Changed regions"
+              data-slot="image-comparison-stepper"
+              className="flex min-w-0 flex-wrap items-center gap-2"
+            >
+              <span
+                data-slot="image-comparison-legend"
+                className="flex items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground"
+              >
+                <span
+                  aria-hidden="true"
+                  className="mx-[3px] size-2.5 shrink-0 rounded-xs bg-warning/10 ring-1 ring-background outline-2 outline-offset-1 outline-warning"
+                />
+                <span className="hidden @md:inline">Changed region</span>
+                <span aria-hidden="true" className="hidden @md:inline">
+                  ·
+                </span>
+              </span>
+              <span
+                data-slot="image-comparison-change-count"
+                className="me-auto text-xs whitespace-nowrap text-muted-foreground tabular-nums"
+              >
+                Change {activeRegionIndex + 1} of {regionCount}
+              </span>
+              <div className="flex items-center gap-2">
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  density={density}
+                  aria-label="Previous change"
+                  aria-keyshortcuts="Shift+N"
+                  onClick={() => onStepChange(-1)}
+                >
+                  <ChevronLeftIcon className="rtl:rotate-180" />
+                </Button>
+                <Button
+                  variant="outline"
+                  size="icon-sm"
+                  density={density}
+                  aria-label="Next change"
+                  aria-keyshortcuts="N"
+                  onClick={() => onStepChange(1)}
+                >
+                  <ChevronRightIcon className="rtl:rotate-180" />
+                </Button>
+              </div>
+              {onCommentActiveDifference && (
+                <Button
+                  variant="outline"
+                  className="grow @md:grow-0"
+                  size="sm"
+                  density={density}
+                  aria-label={`Comment on change ${activeRegionIndex + 1} of ${regionCount}`}
+                  onClick={onCommentActiveDifference}
+                >
+                  <MessageSquarePlusIcon data-icon="inline-start" />
+                  Comment on change
+                </Button>
+              )}
+            </div>
           )}
         </div>
-      )}
+      </div>
       {sizeMismatch && (
-        <p data-slot="image-comparison-size-mismatch" className="w-full text-xs text-muted-foreground">
+        <p data-slot="image-comparison-size-mismatch" className="basis-full text-xs text-muted-foreground">
           {sizeMismatch}
         </p>
       )}

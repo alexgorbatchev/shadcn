@@ -63,7 +63,7 @@ export function ImageGeneration({
             onClick={onRegenerate}
             size="icon"
           >
-            <RefreshCwIcon aria-hidden="true" data-icon="inline-start" />
+            <RefreshCwIcon aria-hidden="true" />
           </Button>
         ) : null}
       </div>

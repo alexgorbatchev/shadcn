@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import type { JSX } from "react";
-import { BrainIcon, ChevronDownIcon } from "lucide-react";
+import { BrainIcon } from "lucide-react";
+import { TriggerChevron } from "./TriggerChevron.js";
 import { cn } from "../../../utils/cn.js";
 import { CollapsibleTrigger } from "../../Collapsible.js";
 type ReasoningTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
@@ -16,7 +17,7 @@ export function ReasoningTrigger({ active, duration, className, ...props }: Reas
       {...props}
       className={(state) =>
         cn(
-          "aui-reasoning-trigger group/trigger flex max-w-[75%] cursor-pointer items-center gap-2 rounded-sm px-1 py-1.5 text-sm text-muted-foreground transition-colors [&:hover]:bg-accent hover:text-foreground motion-reduce:transition-none",
+          "aui-reasoning-trigger group/trigger flex max-w-[75%] cursor-pointer items-center gap-2 rounded-sm px-1 py-1.5 text-sm text-muted-foreground transition-colors [&:hover]:bg-accent outline-none hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring motion-reduce:transition-none",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -31,7 +32,7 @@ export function ReasoningTrigger({ active, duration, className, ...props }: Reas
       >
         Reasoning{durationText}
       </span>
-      <ChevronDownIcon aria-hidden="true" className={cn("size-4")} />
+      <TriggerChevron closed="down" />
     </CollapsibleTrigger>
   );
 }

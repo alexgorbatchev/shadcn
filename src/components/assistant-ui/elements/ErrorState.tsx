@@ -2,8 +2,9 @@ import { cn } from "../../../utils/cn.js";
 import type { JSX } from "react";
 import { useId, type ComponentProps } from "react";
 import { Button } from "../../Button.js";
-import { CircleAlertIcon, RefreshCwIcon } from "lucide-react";
+import { CircleAlertIcon, RefreshCwIcon, RotateCcwIcon } from "lucide-react";
 import { ShimmerLabel } from "./ShimmerLabel.js";
+import { RowIcon } from "./RowIcon.js";
 export interface IErrorStateProps extends Omit<ComponentProps<"div">, "children" | "role" | "className" | "style"> {
   title: string;
   detail: string;
@@ -39,8 +40,10 @@ export function ErrorState({ title, detail, retrying, onRetry, ...props }: IErro
       className="flex w-full max-w-sm items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 p-2 text-sm"
       {...props}
     >
-      <CircleAlertIcon aria-hidden="true" className={cn("size-4", "text-destructive")} />
-      <div>
+      <RowIcon>
+        <CircleAlertIcon aria-hidden="true" className="size-4 text-destructive" />
+      </RowIcon>
+      <div className="min-w-0 flex-1">
         <p id={titleId} className="font-medium text-destructive">
           {title}
         </p>
@@ -49,7 +52,7 @@ export function ErrorState({ title, detail, retrying, onRetry, ...props }: IErro
         </p>
       </div>
       <Button variant="destructive" onClick={onRetry}>
-        <RefreshCwIcon aria-hidden="true" data-icon="inline-start" />
+        <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
         Retry
       </Button>
     </div>

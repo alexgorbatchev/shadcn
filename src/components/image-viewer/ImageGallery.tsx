@@ -322,6 +322,7 @@ export function ImageGallery({
               <Button
                 variant="outline"
                 size="icon-sm"
+                hitArea="large"
                 density={density}
                 aria-label={previousLabel}
                 disabledReason={index === 0 ? "This is the first image" : undefined}
@@ -335,6 +336,7 @@ export function ImageGallery({
               <Button
                 variant="outline"
                 size="icon-sm"
+                hitArea="large"
                 density={density}
                 aria-label={nextLabel}
                 disabledReason={index === count - 1 ? "This is the last image" : undefined}

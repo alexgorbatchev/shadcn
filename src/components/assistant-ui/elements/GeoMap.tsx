@@ -276,24 +276,31 @@ export function GeoMap({
             <Button
               variant="ghost"
               align="start"
+              size="content"
+              fullWidth
+              className={selected ? "bg-secondary" : undefined}
               type="button"
               aria-current={selected || undefined}
               onClick={() => selectPlace(place)}
             >
-              <span className="min-w-0 flex-1">
-                <span className="text-foreground/90 block text-base leading-5 break-words">{place.label}</span>
-                {place.description ? (
-                  <span className="text-muted-foreground block text-sm leading-4 break-words">{place.description}</span>
+              <span className="flex w-full min-w-0 items-baseline gap-2">
+                <span className="min-w-0 flex-1">
+                  <span className="block text-base leading-5 break-words text-foreground">{place.label}</span>
+                  {place.description ? (
+                    <span className="block text-sm leading-4 font-normal break-words text-muted-foreground">
+                      {place.description}
+                    </span>
+                  ) : null}
+                </span>
+                {variant === "default" ? (
+                  <span
+                    data-slot="geo-map-coordinates"
+                    className={cn(mono, "shrink-0 font-normal text-muted-foreground tabular-nums")}
+                  >
+                    {place.lat.toFixed(4)}, {place.lng.toFixed(4)}
+                  </span>
                 ) : null}
               </span>
-              {variant === "default" ? (
-                <span
-                  data-slot="geo-map-coordinates"
-                  className={cn(mono, "text-muted-foreground shrink-0 pt-0.5 tabular-nums")}
-                >
-                  {place.lat.toFixed(4)}, {place.lng.toFixed(4)}
-                </span>
-              ) : null}
             </Button>
           </li>
         );

@@ -1,5 +1,6 @@
 import { TaskStateIcon } from "./TaskStateIcon.js";
-import { Button } from "../../Button.js";
+import { PanelHeader } from "./PanelHeader.js";
+import { TriggerChevron } from "./TriggerChevron.js";
 import type { JSX } from "react";
 type TaskCardProps = Omit<
   ComponentProps<"div">,
@@ -16,7 +17,6 @@ type TaskCardProps = Omit<
   children?: ReactNode | undefined;
 };
 import { Children, type ComponentProps, type ReactNode, useState } from "react";
-import { ChevronRightIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono, paper } from "./constants.js";
 export type TaskCardState = "working" | "waiting" | "done" | "failed" | "cancelled";
@@ -35,7 +35,7 @@ export function TaskCard({
   ...props
 }: TaskCardProps): JSX.Element {
   const hasTranscript = Children.toArray(children).length > 0;
-  const inert = open !== undefined && onOpenChange === undefined;
+  const canToggle = hasTranscript && (open === undefined || onOpenChange !== undefined);
   const [uncontrolledOpen, setUncontrolledOpen] = useState(false);
   const isOpen = open ?? uncontrolledOpen;
   const toggle = () => {
@@ -52,24 +52,18 @@ export function TaskCard({
       className={cn(paper, "flex w-full max-w-sm flex-col overflow-hidden rounded-md", className)}
       {...props}
     >
-      <Button
-        type="button"
-        aria-expanded={hasTranscript ? isOpen : undefined}
-        disabled={!hasTranscript || inert}
-        onClick={toggle}
-        variant="ghost"
-      >
+      <PanelHeader component="TaskCard" isOpen={isOpen} onToggle={canToggle ? toggle : undefined}>
         <TaskStateIcon state={state} />
         <span className="sr-only">{state}</span>
-        <span className="min-w-0 flex-1 truncate text-base">{label}</span>
+        <span className="min-w-0 flex-1 truncate font-medium">{label}</span>
         {meta !== undefined && (
           <span className={cn(mono, "text-muted-foreground max-w-24 shrink-0 truncate")}>{meta}</span>
         )}
         {elapsed !== undefined && (
           <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>{elapsed}</span>
         )}
-        {hasTranscript && <ChevronRightIcon aria-hidden="true" data-icon="inline-start" />}
-      </Button>
+        {canToggle && <TriggerChevron />}
+      </PanelHeader>
       {isRenderable(actions) && (
         <div data-slot="task-card-actions" className="border-border/60 border-t px-3.5 py-2.5">
           {actions}

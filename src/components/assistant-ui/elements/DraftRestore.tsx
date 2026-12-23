@@ -1,10 +1,10 @@
 import { Button } from "../../Button.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
-import { PencilLineIcon, XIcon } from "lucide-react";
+import { PencilLineIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
-import { paper } from "./constants.js";
+import { mono, paper } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export function DraftRestore({ draft, savedAt, onRestore, onDiscard, ...props }: IDraftRestoreProps): JSX.Element {
   return (
     <div
@@ -12,16 +12,21 @@ export function DraftRestore({ draft, savedAt, onRestore, onDiscard, ...props }:
       data-slot="draft-restore"
       className={cn(
         paper,
-        "fade-in slide-in-from-bottom-1 animate-in flex w-full max-w-sm items-center gap-2.5 rounded-md py-2 pr-2 pl-3.5 duration-300",
+        "fade-in slide-in-from-bottom-1 animate-in flex w-full max-w-sm items-center gap-2.5 rounded-md py-2 ps-3.5 pe-2 duration-300",
       )}
       {...props}
     >
-      <PencilLineIcon aria-hidden="true" className={cn("size-4")} />
-      <div className="flex min-w-0 flex-1 flex-col">
-        <span className="text-foreground/70 truncate text-base">{draft}</span>
-        <span className={cn(mono, "text-muted-foreground")}>unsent draft · {savedAt}</span>
+      <div className="flex min-w-0 flex-1 items-start gap-2.5">
+        <RowIcon text="base">
+          <PencilLineIcon aria-hidden="true" className="size-4" />
+        </RowIcon>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <span className="truncate text-base text-foreground">{draft}</span>
+          <span className={cn(mono, "text-muted-foreground")}>unsent draft · {savedAt}</span>
+        </div>
       </div>
       <Button type="button" onClick={onRestore} disabled={!onRestore} variant="outline">
+        <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
         Restore
       </Button>
       <Button
@@ -32,7 +37,7 @@ export function DraftRestore({ draft, savedAt, onRestore, onDiscard, ...props }:
         variant="ghost"
         size="icon"
       >
-        <XIcon aria-hidden="true" data-icon="inline-start" />
+        <XIcon aria-hidden="true" />
       </Button>
     </div>
   );

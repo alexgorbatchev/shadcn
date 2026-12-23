@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { ArtifactCard } from "../../../../assistant-ui/elements/ArtifactCard.js";
+import { expectInside } from "../geometry.js";
 const meta: Meta<typeof ArtifactCard> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/ArtifactCard",
   component: ArtifactCard,
@@ -14,6 +15,8 @@ export const Open: Story = {
     const button = within(canvasElement).getByRole("button", { name: /Review report/ });
     await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledTimes(1);
+    await expectInside(within(button).getByText("Review report"), button);
+    await expectInside(within(button).getByText("Markdown · 4 KB"), button);
   },
 };
 export const Generating: Story = {

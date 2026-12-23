@@ -13,6 +13,7 @@ type QuotaBannerProps = Omit<
   onUpgrade?: () => void;
 };
 import type { ComponentProps } from "react";
+import { CircleArrowUpIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono, paper } from "./constants.js";
 import { announced, pct } from "../utils/range.js";
@@ -38,13 +39,7 @@ export function QuotaBanner({
       {...props}
     >
       <div className="flex items-baseline gap-2">
-        <span
-          className={cn(
-            "text-base font-medium",
-            exhausted && "text-destructive text-destructive",
-            tight && "text-warning text-warning",
-          )}
-        >
+        <span className={cn("text-base font-medium", exhausted && "text-destructive", tight && "text-warning")}>
           {left} {unit} left
         </span>
         <span className={cn(mono, "text-muted-foreground ms-auto tabular-nums")}>resets in {resetsIn}</span>
@@ -57,11 +52,12 @@ export function QuotaBanner({
         tone={exhausted ? "destructive" : tight ? "warning" : "muted"}
       />
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <span className={cn(mono, "text-muted-foreground tabular-nums")}>
           {used} of {limit} used
         </span>
         <Button type="button" onClick={onUpgrade} variant="default">
+          <CircleArrowUpIcon aria-hidden="true" data-icon="inline-start" />
           {upgradeLabel}
         </Button>
       </div>

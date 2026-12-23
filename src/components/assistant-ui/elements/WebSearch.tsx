@@ -12,7 +12,8 @@ type WebSearchProps = Omit<
 import type { ComponentProps } from "react";
 import { SearchIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono } from "./constants.js";
+import { mono } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 import { ShimmerLabel } from "./ShimmerLabel.js";
 import { take } from "../utils/range.js";
 export interface IWebSearchResult {
@@ -37,18 +38,22 @@ export function WebSearch({
     >
       <span
         className={cn(
-          field,
-          "text-muted-foreground inline-flex w-fit items-center gap-1.5 rounded-full px-3.5 py-2 text-sm",
+          "bg-secondary",
+          "text-muted-foreground inline-flex w-fit max-w-full items-start gap-1.5 rounded-sm px-3 py-1.5 text-sm",
         )}
       >
-        <SearchIcon aria-hidden="true" className={cn("size-4")} />
-        {query}
+        <RowIcon>
+          <SearchIcon aria-hidden="true" className="size-4" />
+        </RowIcon>
+        <span className="min-w-0 wrap-anywhere">{query}</span>
       </span>
       <div className="text-muted-foreground text-sm">
         {searching ? (
           <ShimmerLabel>Searching</ShimmerLabel>
         ) : (
-          <span className="fade-in animate-in duration-300">Read 3 sources</span>
+          <span className="fade-in animate-in duration-300">
+            Read {results.length} {results.length === 1 ? "source" : "sources"}
+          </span>
         )}
       </div>
       <div className="flex min-h-[92px] flex-col">
@@ -57,7 +62,7 @@ export function WebSearch({
             key={`${cycle}-${result.domain}`}
             className="fade-in slide-in-from-bottom-1 animate-in fill-mode-both hover:bg-foreground/[0.03] -mx-2.5 flex items-center gap-2.5 rounded-md px-2.5 py-1.5 transition-colors duration-300"
           >
-            <span className="bg-foreground/[0.06] text-muted-foreground flex size-4 shrink-0 items-center justify-center rounded text-[9px] font-medium">
+            <span className="bg-foreground/[0.06] text-muted-foreground flex size-4 shrink-0 items-center justify-center rounded-sm text-[9px] font-medium">
               {result.domain.charAt(0).toUpperCase()}
             </span>
             <span className="text-foreground min-w-0 flex-1 truncate text-base">{result.title}</span>

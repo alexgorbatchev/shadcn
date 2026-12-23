@@ -4,6 +4,7 @@ import type { ComponentProps } from "react";
 import { CheckIcon, Loader2Icon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 import { pct, progressOf } from "../utils/range.js";
 export interface IAgentPlanStep {
   id?: string | undefined;
@@ -36,32 +37,18 @@ export function AgentPlan({ steps, activeIndex, title = "Plan", ...props }: IAge
           const active = !allDone && i === completed;
           const status = done ? "done" : active ? "in progress" : "not started";
           return (
-            <li
-              key={typeof step === "string" ? i : (step.id ?? i)}
-              className={cn("flex gap-2.5 text-base", active && item.description ? "items-start" : "items-center")}
-            >
-              <span className="flex size-4 shrink-0 items-center justify-center">
+            <li key={typeof step === "string" ? i : (step.id ?? i)} className="flex items-start gap-2.5 text-base">
+              <RowIcon>
                 {done ? (
                   <CheckIcon aria-hidden="true" className={cn("size-4")} />
                 ) : active ? (
                   <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
                 ) : (
-                  <span
-                    aria-hidden
-                    className="bg-foreground/15 inset-ring-border size-1.5 rounded-full inset-ring forced-colors:border"
-                  />
+                  <span aria-hidden className="size-2 rounded-full border border-muted-foreground" />
                 )}
-              </span>
-              <span className="min-w-0">
-                <span
-                  className={cn(
-                    done && "text-muted-foreground",
-                    active && "text-foreground/90",
-                    !done && !active && "text-muted-foreground",
-                  )}
-                >
-                  {item.label}
-                </span>
+              </RowIcon>
+              <span className="min-w-0 wrap-anywhere">
+                <span className={done ? "text-foreground/85" : "text-foreground"}>{item.label}</span>
                 <span className="sr-only">{` ${status}`}</span>
                 {active && item.description ? (
                   <span className="text-muted-foreground mt-0.5 block text-sm">{item.description}</span>

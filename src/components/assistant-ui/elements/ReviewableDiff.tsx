@@ -90,7 +90,7 @@ export function ReviewableDiff({
                     className={cn(
                       mono,
                       "fade-in animate-in duration-300",
-                      hunk.decision === "kept" ? "text-success text-success" : "text-muted-foreground",
+                      hunk.decision === "kept" ? "text-success" : "text-muted-foreground",
                     )}
                   >
                     {hunk.decision}
@@ -126,6 +126,7 @@ export function ReviewableDiff({
         </span>
         {onApply && (
           <Button type="button" disabled={pending > 0} onClick={onApply} variant="default">
+            <CheckIcon aria-hidden="true" data-icon="inline-start" />
             Apply {kept}
           </Button>
         )}

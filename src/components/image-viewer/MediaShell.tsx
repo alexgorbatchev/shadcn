@@ -32,9 +32,10 @@ export function MediaShell({
         size="fullscreen"
         density={density}
         data-slot="media-shell"
-        className="[@media(max-height:280px)]:gap-1.5 [@media(max-height:280px)]:p-2"
+        // On a very short screen, such as a zoomed-in phone in landscape, the inset shrinks; Close sits on the same inset.
+        className="[@media(max-height:280px)]:gap-1.5 [@media(max-height:280px)]:[--ag-panel-padding:8px]"
       >
-        <DialogHeader className="[@media(max-height:280px)]:min-h-control-sm [@media(max-height:280px)]:justify-center [@media(max-height:280px)]:pe-8">
+        <DialogHeader>
           <DialogTitle className="truncate">{title}</DialogTitle>
           {description !== undefined && (
             <DialogDescription className="[@media(max-height:280px)]:sr-only">{description}</DialogDescription>

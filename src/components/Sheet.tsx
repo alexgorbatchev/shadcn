@@ -124,7 +124,9 @@ function SheetContent({
         {showCloseButton && (
           <SheetPrimitive.Close
             data-slot="sheet-close"
-            render={<Button variant="ghost" className="absolute top-3 end-3" size="icon-sm" />}
+            render={
+              <Button variant="outline" className="absolute top-panel end-panel" size="icon-sm" hitArea="large" />
+            }
           >
             <XIcon />
             <span className="sr-only">Close</span>
@@ -142,9 +144,10 @@ function SheetHeader({ density, className, ...props }: SheetHeaderProps): ReactE
     <div
       data-density={density}
       data-slot="sheet-header"
-      // The header ends before the corner Close button, so a long title wraps instead of running under it.
+      // The header ends 12px before the corner Close button, so a long title wraps instead of running under it, and is
+      // at least as tall, so a title on its own shares its centre line.
       className={cn(
-        "flex flex-col gap-0.5 p-panel in-data-close-button:pe-[calc(1.25rem+var(--spacing-control-sm))]",
+        "flex flex-col gap-0.5 p-panel in-data-close-button:min-h-[calc(2*var(--ag-panel-padding)+var(--ag-control-h))] in-data-close-button:justify-center in-data-close-button:pe-[calc(var(--ag-panel-padding)+var(--ag-control-h)+0.75rem)]",
         className,
       )}
       {...props}

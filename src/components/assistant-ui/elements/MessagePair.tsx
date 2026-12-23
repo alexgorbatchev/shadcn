@@ -74,12 +74,12 @@ export function MessagePair({
           <div className="flex items-center gap-1 pt-1 opacity-0 transition-opacity group-focus-within/message:opacity-100 group-hover/message:opacity-100 motion-reduce:transition-none">
             {onCopy && (
               <Button type="button" aria-label="Copy response" onClick={onCopy} variant="ghost" size="icon">
-                <CopyIcon aria-hidden="true" data-icon="inline-start" />
+                <CopyIcon aria-hidden="true" />
               </Button>
             )}
             {onRegenerate && (
               <Button type="button" aria-label="Regenerate response" onClick={onRegenerate} variant="ghost" size="icon">
-                <RefreshCwIcon aria-hidden="true" data-icon="inline-start" />
+                <RefreshCwIcon aria-hidden="true" />
               </Button>
             )}
           </div>

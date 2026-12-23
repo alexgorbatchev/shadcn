@@ -1,8 +1,9 @@
 import { useId, type ComponentProps, type JSX } from "react";
-import { CheckIcon, ThumbsDownIcon } from "lucide-react";
+import { ArrowUpIcon, CheckIcon, ThumbsDownIcon } from "lucide-react";
 import { Button } from "../../Button.js";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "../../Card.js";
 import { Field, FieldLabel } from "../../Field.js";
+import { IconText } from "../../IconText.js";
 import { Textarea } from "../../Textarea.js";
 import { ToggleGroup, ToggleGroupItem } from "../../ToggleGroup.js";
 
@@ -20,12 +21,11 @@ export function FeedbackDialog({
   return (
     <Card data-testid="FeedbackDialog" className="w-full max-w-sm" {...props}>
       {/* Keep the live region mounted so assistive technology announces completion. */}
-      <div role="status" className={sent ? "flex items-center gap-control-gap px-panel" : "sr-only"}>
+      <div role="status" className={sent ? "px-panel" : "sr-only"}>
         {sent && (
-          <>
-            <CheckIcon aria-hidden="true" className="size-4 text-success" />
+          <IconText startEnhancer={<CheckIcon aria-hidden="true" className="size-4 text-success" />}>
             Thanks. That helps us tune the model.
-          </>
+          </IconText>
         )}
       </div>
       {!sent && (
@@ -70,7 +70,10 @@ export function FeedbackDialog({
           </CardContent>
           {onSubmit && (
             <CardFooter className="justify-end">
-              <Button onClick={onSubmit}>Send feedback</Button>
+              <Button onClick={onSubmit}>
+                <ArrowUpIcon aria-hidden="true" data-icon="inline-start" />
+                Send feedback
+              </Button>
             </CardFooter>
           )}
         </>

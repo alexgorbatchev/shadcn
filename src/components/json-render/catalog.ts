@@ -434,7 +434,8 @@ export const componentDefinitions = {
       variant: z.enum(["default", "outline"]).nullable(),
     }),
     events: ["change"],
-    description: "Toggle button. Use { $bindState } on pressed for state binding.",
+    description:
+      "Toggle button, outlined by default; the default variant has no border at rest. Use { $bindState } on pressed for state binding.",
   },
 
   ToggleGroup: {

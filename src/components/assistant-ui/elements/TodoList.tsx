@@ -8,7 +8,7 @@ type TodoListProps = Omit<ComponentProps<"div">, "children" | "items" | "revisio
   maxVisible?: number | undefined;
 };
 import { useId, useState, type ComponentProps } from "react";
-import { CheckIcon, Loader2Icon, MinusIcon, XIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, Loader2Icon, MinusIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
 import { clamp } from "../utils/range.js";
@@ -45,10 +45,10 @@ export function TodoList({
       className={cn(cn("flex w-full max-w-sm flex-col gap-3"), className)}
       {...props}
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex items-baseline justify-between gap-3">
         <div className="min-w-0">
           <span className="text-base font-medium">{title}</span>
-          {description ? <p className="text-muted-foreground text-sm leading-4 break-words">{description}</p> : null}
+          {description ? <p className="text-muted-foreground text-sm leading-snug break-words">{description}</p> : null}
         </div>
         <span className={cn(mono, "text-muted-foreground shrink-0 whitespace-nowrap tabular-nums")}>
           {revision === undefined ? `${done}/${total}` : `${done}/${total} · rev ${revision}`}
@@ -61,7 +61,7 @@ export function TodoList({
             "fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex items-start gap-2.5 py-0.5 text-base duration-300 motion-reduce:animate-none";
           const row = (
             <>
-              <span aria-hidden className="flex size-4 h-5 shrink-0 items-center justify-center">
+              <span aria-hidden className="flex h-[1lh] w-4 shrink-0 items-center justify-center">
                 {item.status === "done" ? (
                   <CheckIcon aria-hidden="true" className={cn("size-4")} />
                 ) : item.status === "failed" ? (
@@ -71,28 +71,26 @@ export function TodoList({
                 ) : item.status === "active" ? (
                   <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
                 ) : (
-                  <span className="border-foreground/15 size-3.5 rounded-[5px] border" />
+                  <span className="size-3.5 rounded-sm border border-muted-foreground" />
                 )}
               </span>
               <span className="sr-only">{item.status}</span>
-              <div className="min-w-0 flex-1 leading-5 break-words">
+              <div className="min-w-0 flex-1 break-words">
                 <span
                   className={cn(
-                    item.status === "done" && "text-muted-foreground line-through decoration-[1.5px]",
-                    item.status === "active" && "text-foreground",
-                    item.status === "pending" && "text-muted-foreground",
-                    item.status === "failed" && "text-destructive text-destructive",
-                    item.status === "cancelled" && "text-muted-foreground line-through decoration-[1.5px]",
+                    "text-foreground",
+                    (item.status === "done" || item.status === "cancelled") &&
+                      "text-foreground/85 line-through decoration-[1.5px]",
                   )}
                 >
                   {item.text}
                 </span>
                 {item.status === "failed" ? (
                   item.reason ? (
-                    <p className="text-muted-foreground text-sm leading-4 break-words">{item.reason}</p>
+                    <p className="text-muted-foreground text-sm leading-snug break-words">{item.reason}</p>
                   ) : null
                 ) : item.status !== "cancelled" && item.description ? (
-                  <p className="text-muted-foreground text-sm leading-4 break-words">{item.description}</p>
+                  <p className="text-muted-foreground text-sm leading-snug break-words">{item.description}</p>
                 ) : null}
               </div>
             </>
@@ -113,6 +111,11 @@ export function TodoList({
           onClick={() => setExpanded((current) => !current)}
           variant="ghost"
         >
+          {expanded ? (
+            <ChevronUpIcon aria-hidden="true" data-icon="inline-start" />
+          ) : (
+            <ChevronDownIcon aria-hidden="true" data-icon="inline-start" />
+          )}
           {expanded ? "Show less" : `Show ${hiddenItems.length} more`}
         </Button>
       ) : null}

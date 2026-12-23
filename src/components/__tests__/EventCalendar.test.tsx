@@ -83,3 +83,43 @@ test("controlled calendar waits for its owner to commit date and view changes", 
     .toHaveAttribute("aria-pressed", "true");
   await screen.unmount();
 });
+
+test("a week in a phone-wide container keeps readable days, scrolls sideways and opens at today", async () => {
+  const today = new Date();
+  const screen = await render(
+    <div data-testid="phone" style={{ width: 358 }}>
+      <EventCalendar
+        label="Phone calendar"
+        events={[{ title: "Design review", start: today, end: today }]}
+        defaultDate={today}
+        defaultView="week"
+        views={["month", "week", "day"]}
+        messages={{ previous: "Précédent", today: "Aujourd’hui", next: "Suivant" }}
+      />
+    </div>,
+  );
+  const phone = screen.getByTestId("phone").element();
+  const days = phone.querySelector<HTMLElement>(".rbc-time-content")!;
+  const header = phone.querySelector<HTMLElement>(".rbc-time-header")!;
+  const slots = [...days.querySelectorAll(":scope > .rbc-day-slot")];
+  const headings = [...header.querySelectorAll(".rbc-time-header-cell > .rbc-header")];
+  expect(slots).toHaveLength(7);
+  expect(headings).toHaveLength(7);
+  for (const slot of slots) expect(slot.getBoundingClientRect().width).toBeGreaterThanOrEqual(79);
+  for (const heading of headings) expect(heading.scrollWidth).toBeLessThanOrEqual(heading.clientWidth);
+  const hours = days.querySelector(".rbc-time-gutter")!;
+  const todaySlot = days.querySelector(".rbc-day-slot.rbc-today")!.getBoundingClientRect();
+  expect(todaySlot.left).toBeGreaterThanOrEqual(hours.getBoundingClientRect().right - 2);
+  expect(todaySlot.right).toBeLessThanOrEqual(days.getBoundingClientRect().right + 1);
+
+  // The headings follow the days, and the hours stay in view.
+  days.scrollLeft = 160;
+  await expect.poll(() => header.scrollLeft).toBe(days.scrollLeft);
+  for (const [index, slot] of slots.entries())
+    expect(Math.abs(slot.getBoundingClientRect().left - headings[index]!.getBoundingClientRect().left)).toBeLessThan(2);
+  expect(hours.getBoundingClientRect().left).toBeCloseTo(days.getBoundingClientRect().left, 0);
+
+  const frame = screen.getByRole("region", { name: "Phone calendar" }).element().getBoundingClientRect();
+  for (const name of ["Précédent", "Aujourd’hui", "Suivant"])
+    expect(screen.getByRole("button", { name }).element().getBoundingClientRect().right).toBeLessThan(frame.right);
+});

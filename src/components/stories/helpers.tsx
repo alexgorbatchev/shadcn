@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { useEffect } from "react";
 import { useId, useRef } from "react";
 import { casual, strict } from "chrono-node/en";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, Trash2Icon } from "lucide-react";
 import { Calendar } from "../calendar/Calendar";
 import { Field, FieldError, FieldGroup, FieldLabel } from "../Field";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../InputGroup";
@@ -215,6 +215,7 @@ export function DeleteConfirmationExample(props: ComponentProps<typeof AlertDial
                 setIsOpen(false);
               }}
             >
+              <Trash2Icon aria-hidden="true" data-icon="inline-start" />
               Delete
             </AlertDialogAction>
           </AlertDialogFooter>

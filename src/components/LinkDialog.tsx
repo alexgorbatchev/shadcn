@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactElement, type ReactNode } from "react";
+import { CheckIcon, Share2Icon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import { Button } from "./Button.js";
 import { CopyButton } from "./CopyButton.js";
@@ -66,11 +67,13 @@ export function LinkDialog({
       description={description}
       density={density}
       cancelLabel="Done"
+      cancelIcon={<CheckIcon aria-hidden="true" data-icon="inline-start" />}
       error={problem === null ? undefined : PROBLEM_MESSAGES[problem]}
       primaryAction={
         <>
           {open && canShareUrl(url) ? (
             <Button variant="outline" density={density} onClick={() => void share()}>
+              <Share2Icon aria-hidden="true" data-icon="inline-start" />
               Share
             </Button>
           ) : null}

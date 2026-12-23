@@ -1,4 +1,4 @@
-import { useCallback, useState, type ComponentProps, type JSX } from "react";
+import { useCallback, useState, type ComponentProps, type JSX, type ReactNode } from "react";
 import { CheckIcon } from "lucide-react";
 
 import { Button } from "../../Button.js";
@@ -7,6 +7,7 @@ import { cn } from "../../../utils/cn.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 import { clamp } from "../utils/range.js";
 import { OptionText } from "./OptionText.js";
+import { RowIcon } from "./RowIcon.js";
 import type { IOptionListOption } from "./types.js";
 
 interface IOptionListProps extends Omit<
@@ -20,6 +21,8 @@ interface IOptionListProps extends Omit<
   maxSelections?: number;
   onConfirm?: (ids: string[]) => void | Promise<void>;
   confirmLabel?: string;
+  /** Leading icon of the confirm button; defaults to a check. Pass one that fits `confirmLabel`, such as an arrow for "Next". */
+  confirmIcon?: ReactNode;
   choice?: readonly string[];
   variant?: "surface" | "embedded";
 }
@@ -32,6 +35,7 @@ export function OptionList({
   maxSelections,
   onConfirm,
   confirmLabel = "Confirm",
+  confirmIcon = <CheckIcon aria-hidden="true" data-icon="inline-start" />,
   choice,
   variant = "surface",
   ref,
@@ -105,8 +109,10 @@ export function OptionList({
           <span className="p-2 text-base text-muted-foreground">Nothing selected</span>
         ) : (
           chosen.map((option) => (
-            <div key={option.id} className="flex items-start gap-1 p-2">
-              <CheckIcon aria-hidden="true" className="size-4 text-success" />
+            <div key={option.id} className="flex items-start gap-2 p-2">
+              <RowIcon text="lg">
+                <CheckIcon aria-hidden="true" className="size-4 text-success" />
+              </RowIcon>
               <span className="sr-only">Selected:</span>
               <OptionText option={option} />
             </div>
@@ -157,7 +163,9 @@ export function OptionList({
               isSelected && "bg-accent",
             )}
           >
-            <Checkbox checked={isSelected} disabled={isUnavailable} onCheckedChange={() => toggle(option.id)} />
+            <RowIcon text="lg">
+              <Checkbox checked={isSelected} disabled={isUnavailable} onCheckedChange={() => toggle(option.id)} />
+            </RowIcon>
             <OptionText option={option} />
           </label>
         ) : (
@@ -194,6 +202,7 @@ export function OptionList({
               void commit(options.filter((option) => selectedIds.includes(option.id)).map((option) => option.id));
             }}
           >
+            {confirmIcon}
             {confirmLabel}
           </Button>
         </div>

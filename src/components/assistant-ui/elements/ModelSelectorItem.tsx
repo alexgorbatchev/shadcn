@@ -2,6 +2,7 @@ import type { ComponentProps, ReactElement } from "react";
 import { CommandItem } from "../../command/Command.js";
 import { useModelSelectorContext } from "../hooks/useModelSelectorContext.js";
 import type { ModelOption } from "../utils/modelSelection.js";
+import { RowIcon } from "./RowIcon.js";
 export interface IModelSelectorItemProps extends Omit<ComponentProps<typeof CommandItem>, "value" | "isChecked"> {
   model: ModelOption;
 }
@@ -22,13 +23,13 @@ export function ModelSelectorItem({ model, children, onSelect, ...props }: IMode
       }}
     >
       {children ?? (
-        <>
-          {model.icon}
+        <span className="flex min-w-0 flex-1 items-start gap-control-gap py-1">
+          {model.icon ? <RowIcon text="sm">{model.icon}</RowIcon> : null}
           <span className="flex min-w-0 flex-col">
             <span className="truncate font-medium">{model.name}</span>
             {model.description && <span className="truncate text-sm text-muted-foreground">{model.description}</span>}
           </span>
-        </>
+        </span>
       )}
     </CommandItem>
   );

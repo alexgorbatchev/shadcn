@@ -54,7 +54,7 @@ export function MessageQueue({ running, queued, onCancel, ...props }: IMessageQu
                 variant="ghost"
                 size="icon"
               >
-                <XIcon aria-hidden="true" data-icon="inline-start" />
+                <XIcon aria-hidden="true" />
               </Button>
             )}
           </li>

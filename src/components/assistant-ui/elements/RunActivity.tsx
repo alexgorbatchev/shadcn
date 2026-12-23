@@ -2,7 +2,8 @@ import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { collapsePanel } from "./constants.js";
 import type { JSX } from "react";
 import type { ReactNode } from "react";
-import { ChevronRightIcon } from "lucide-react";
+import { RowIcon } from "./RowIcon.js";
+import { TriggerChevron } from "./TriggerChevron.js";
 import { cn } from "../../../utils/cn.js";
 import { Collapsible } from "../../Collapsible.js";
 import { CollapsibleContent } from "../../Collapsible.js";
@@ -39,7 +40,7 @@ export function RunActivity({
 }: RunActivityProps): JSX.Element {
   const latestActivity = status === "running" ? entries.findLast((entry) => entry.label.trim())?.label : undefined;
   const summary = (
-    <span className="text-start tabular-nums">
+    <span className="min-w-0 text-start wrap-anywhere tabular-nums">
       {statusLabel}
       {durationLabel !== null && durationLabel !== undefined && <> {durationLabel}</>}
     </span>
@@ -59,15 +60,17 @@ export function RunActivity({
               <AnalyticsButton
                 component="RunActivity"
                 type="button"
-                className="group/trigger text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex max-w-full items-center gap-1.5 rounded-md py-1 text-sm outline-none focus-visible:ring-[3px]"
+                className="group/trigger text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex max-w-full items-start gap-1.5 rounded-md py-1 text-sm outline-none focus-visible:ring-[3px]"
               />
             }
           >
-            <ChevronRightIcon aria-hidden="true" className={cn("size-4")} />
+            <RowIcon>
+              <TriggerChevron />
+            </RowIcon>
             {summary}
           </CollapsibleTrigger>
           <CollapsibleContent render={<div className={cn(collapsePanel, "peer")} />}>
-            <ol className="border-border ms-1.5 flex min-w-0 flex-col gap-3 border-s ps-3.5 pt-2 text-sm wrap-anywhere">
+            <ol className="border-border ms-2 flex min-w-0 flex-col gap-3 border-s ps-3.25 pt-2 text-sm wrap-anywhere">
               {entries.map((entry) => (
                 <li key={entry.id} data-activity-kind={entry.kind}>
                   {entry.content}
@@ -77,7 +80,7 @@ export function RunActivity({
           </CollapsibleContent>
           {!open && latestActivity && (
             // The panel stays mounted during its exit transition.
-            <p className="text-muted-foreground ps-5 text-sm wrap-anywhere peer-[:not([hidden])]:hidden">
+            <p className="text-muted-foreground ps-5.5 text-sm wrap-anywhere peer-[:not([hidden])]:hidden">
               {latestActivity}
             </p>
           )}

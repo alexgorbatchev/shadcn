@@ -167,6 +167,7 @@ export function DiagramViewer({
               type="button"
               variant="outline"
               size="icon-sm"
+              hitArea="large"
               density={density}
               aria-label="Scroll toolbar left"
               className="shrink-0"
@@ -198,6 +199,7 @@ export function DiagramViewer({
               type="button"
               variant="outline"
               size="icon-sm"
+              hitArea="large"
               density={density}
               aria-label="Scroll toolbar right"
               className="shrink-0"

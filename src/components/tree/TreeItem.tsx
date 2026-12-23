@@ -24,6 +24,13 @@ import { Tooltip, TooltipContent } from "../Tooltip.js";
 import { use, useId } from "react";
 import { TreeTabStopContext } from "./TreeTabStopContext.js";
 
+/** The step each level indents by, for a tree whose config sets no `indent`. */
+const DEFAULT_INDENT = 12;
+
+// The disclosure, the empty space a leaf keeps in its place and the leading status share one box, whatever they hold and
+// at every density, so siblings line up. A control inside may be larger: it overflows the box evenly.
+const SLOT_CLASS_NAME = "flex h-4 w-5 shrink-0 items-center justify-center";
+
 type TreeItemState = {
   slot: "tree-item";
   selected: boolean;
@@ -351,7 +358,9 @@ export function TreeItem<T>({
               onDragStart: undefined,
             }
           : {}),
-        style: { paddingInlineStart: `${item.getItemMeta().level * (item.getTree().getConfig().indent ?? 20) + 8}px` },
+        style: {
+          paddingInlineStart: `${item.getItemMeta().level * (item.getTree().getConfig().indent ?? DEFAULT_INDENT) + 8}px`,
+        },
         className: cn(
           "relative flex min-h-control min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11",
           isAriaDisabled
@@ -377,7 +386,11 @@ export function TreeItem<T>({
               <Button
                 variant="plain"
                 size="icon-xs"
-                className={cn(faded)}
+                // As wide as the slot and as tall as the row, with a press area that also covers the gaps beside it.
+                className={cn(
+                  "-my-1 h-auto w-5 self-stretch [--ag-target-inline:max(2rem,var(--ag-target-min))]",
+                  faded,
+                )}
                 tabIndex={-1}
                 aria-hidden="true"
                 aria-label={`${isExpanded ? "Collapse" : "Expand"} ${item.getItemName()}`}
@@ -389,23 +402,19 @@ export function TreeItem<T>({
                 onDoubleClick={(event) => event.stopPropagation()}
                 onKeyDown={(event) => event.stopPropagation()}
               >
-                <ChevronRightIcon className={cn(isExpanded && "rotate-90")} />
+                <ChevronRightIcon className={cn("size-3.5", isExpanded && "rotate-90")} />
               </Button>
             ) : item.isFolder() ? (
-              <span aria-hidden="true" className={cn("inline-flex size-4 shrink-0 items-center justify-center", faded)}>
+              <span aria-hidden="true" className={cn(SLOT_CLASS_NAME, faded)}>
                 <ChevronRightIcon className={cn("size-3.5", isExpanded && "rotate-90")} />
               </span>
             ) : leading === undefined ? (
-              <span className={cn("shrink-0", expandOn === "disclosure" ? "size-control-xs" : "size-4")} />
+              <span className={SLOT_CLASS_NAME} />
             ) : null}
             {leading !== undefined && (
               <div
                 data-slot="tree-item-leading"
-                className={cn(
-                  "flex shrink-0 items-center justify-center",
-                  expandOn === "disclosure" ? "size-control-xs" : "size-4 has-[>button]:size-control-xs",
-                  faded,
-                )}
+                className={cn(SLOT_CLASS_NAME, faded)}
                 onClick={(event) => event.stopPropagation()}
                 onDoubleClick={(event) => event.stopPropagation()}
                 onKeyDown={(event) => event.stopPropagation()}

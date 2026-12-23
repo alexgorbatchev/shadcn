@@ -22,6 +22,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
     await waitFor(() => expect(canvas.getByText("README.md")).toBeVisible());
+    await waitFor(() => expect(canvas.getByText("1 passage above threshold")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("Workspace setup instructions")).toBeVisible());
     await expect((canvas.getByRole("meter", { name: "README.md relevance score" }) as HTMLMeterElement).value).toBe(95);
   },

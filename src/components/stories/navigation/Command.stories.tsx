@@ -271,6 +271,7 @@ export const Shortcuts: Story = {
         rtl: fieldBounds.left - closeBounds.right,
       };
       expect(separation[getComputedStyle(input).direction]).toBeGreaterThanOrEqual(4);
+      expect(closeBounds.top + closeBounds.bottom).toBeCloseTo(fieldBounds.top + fieldBounds.bottom, 0);
     });
     const profile = within(dialog).getByRole("option", { name: "Profile Ctrl+P" });
     await expect(profile.querySelector("svg")!.getBoundingClientRect().width).toBe(16);

@@ -13,11 +13,7 @@ export function ComposerVoiceButton({ active, ...props }: IComposerVoiceButtonPr
       {...props}
       size="icon"
     >
-      {active ? (
-        <SquareIcon aria-hidden="true" data-icon="inline-start" />
-      ) : (
-        <MicIcon aria-hidden="true" data-icon="inline-start" />
-      )}
+      {active ? <SquareIcon aria-hidden="true" /> : <MicIcon aria-hidden="true" />}
     </Button>
   );
 }

@@ -7,6 +7,7 @@ type OnboardingProps = Omit<ComponentProps<"div">, "children" | "steps" | "index
   onSkip?: () => void;
 };
 import type { ComponentProps } from "react";
+import { ArrowRightIcon, SkipForwardIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { field, mono, paper } from "./constants.js";
 import { indexIn } from "../utils/range.js";
@@ -39,23 +40,25 @@ export function Onboarding({ steps, index, onNext, onSkip, className, ...props }
       </div>
 
       <div className="flex items-center gap-2">
-        <span className="flex gap-1.5">
+        <span className="me-auto flex gap-1.5">
           {steps.map((_, i) => (
             <span
               key={i}
               aria-hidden
               className={cn(
                 "h-1 rounded-full transition-all duration-300 motion-reduce:transition-none",
-                i === current ? "bg-foreground/60 w-4" : "bg-foreground/15 w-1",
+                i === current ? "w-4 bg-primary" : "w-1 bg-muted-foreground",
               )}
             />
           ))}
         </span>
 
         <Button type="button" onClick={onSkip} variant="ghost">
+          <SkipForwardIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
           Skip
         </Button>
         <Button type="button" onClick={onNext} variant="default">
+          <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
           {last ? "Start" : "Next"}
         </Button>
       </div>

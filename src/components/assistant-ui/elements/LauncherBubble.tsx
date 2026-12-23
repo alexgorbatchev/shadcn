@@ -27,6 +27,7 @@ export function LauncherBubble({
 }: ILauncherBubbleProps): JSX.Element {
   const panelId = useId();
   const unreadId = useId();
+  const showsUnread = unread > 0 && !open;
   return (
     <div
       data-testid="LauncherBubble"
@@ -45,7 +46,14 @@ export function LauncherBubble({
           <div className="flex flex-col gap-1">
             {prompts.map((prompt) =>
               onPick ? (
-                <Button key={prompt} variant="ghost" align="start" onClick={() => onPick(prompt)}>
+                <Button
+                  key={prompt}
+                  variant="ghost"
+                  size="content"
+                  align="start"
+                  fullWidth
+                  onClick={() => onPick(prompt)}
+                >
                   {prompt}
                 </Button>
               ) : (
@@ -57,6 +65,7 @@ export function LauncherBubble({
           </div>
           {onStart ? (
             <Button variant="default" onClick={onStart}>
+              <MessageCircleIcon aria-hidden="true" data-icon="inline-start" />
               Start a conversation
             </Button>
           ) : null}
@@ -65,19 +74,25 @@ export function LauncherBubble({
       {onToggle || !open ? (
         <Button
           variant="default"
+          size={showsUnread ? "default" : "icon"}
+          hitArea="large"
           aria-expanded={open}
           aria-controls={open ? panelId : undefined}
-          aria-describedby={unread > 0 && !open ? unreadId : undefined}
+          aria-describedby={showsUnread ? unreadId : undefined}
           aria-label={open ? "Close the assistant" : "Open the assistant"}
           onClick={onToggle}
           disabled={!onToggle}
         >
           {open ? (
-            <XIcon aria-hidden="true" data-icon="inline-start" />
+            <XIcon aria-hidden="true" />
           ) : (
-            <MessageCircleIcon aria-hidden="true" data-icon="inline-start" />
+            <MessageCircleIcon aria-hidden="true" data-icon={showsUnread ? "inline-start" : undefined} />
           )}
-          {unread > 0 && !open ? <Badge id={unreadId}>{unread} unread</Badge> : null}
+          {showsUnread ? (
+            <Badge id={unreadId} variant="secondary">
+              {unread} unread
+            </Badge>
+          ) : null}
         </Button>
       ) : null}
     </div>

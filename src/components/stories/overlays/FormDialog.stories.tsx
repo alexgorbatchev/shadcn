@@ -1,7 +1,7 @@
 import { useState, type ComponentProps, type ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, within, waitFor } from "storybook/test";
-import { CircleAlertIcon } from "lucide-react";
+import { CheckIcon, CircleAlertIcon, PlusIcon } from "lucide-react";
 import { Alert, AlertDescription } from "../../Alert";
 import { FormDialog } from "../../FormDialog";
 import { Input } from "../../Input";
@@ -94,13 +94,39 @@ export const ConsentOnly: Story = {
   },
 };
 export const DoneOnly: Story = {
-  args: { onSubmit: undefined, submitLabel: undefined, cancelLabel: "Done" },
+  args: {
+    onSubmit: undefined,
+    submitLabel: undefined,
+    cancelLabel: "Done",
+    cancelIcon: <CheckIcon aria-hidden="true" data-icon="inline-start" />,
+  },
   play: async ({ canvasElement, userEvent }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Edit project" }));
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Edit project" });
     await expect(within(dialog).queryByRole("button", { name: "Cancel" })).not.toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole("button", { name: "Done" }));
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
+  },
+};
+/** `submitIcon` replaces the check mark where the action means something more specific, such as adding. */
+export const SubmitIcon: Story = {
+  args: {
+    title: "Add project",
+    submitLabel: "Add project",
+    submitIcon: <PlusIcon aria-hidden="true" data-icon="inline-start" />,
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Edit project" }));
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Add project" });
+    const submit = within(dialog).getByRole("button", { name: "Add project" });
+    await waitFor(() => expect(submit).toBeVisible());
+    await expect(submit.querySelector("svg")).not.toBeNull();
+    // The scrolling body clips what leaves it, so a field keeps the 4px that its focus ring takes.
+    const field = within(dialog).getByRole("textbox").getBoundingClientRect();
+    const viewport = dialog.querySelector('[data-slot="scroll-area-viewport"]')!.getBoundingClientRect();
+    await expect(field.left - viewport.left).toBeGreaterThanOrEqual(4);
+    await expect(viewport.right - field.right).toBeGreaterThanOrEqual(4);
+    await expect(field.top - viewport.top).toBeGreaterThanOrEqual(4);
   },
 };
 export const LongContent: Story = {

@@ -133,7 +133,8 @@ export const End: Story = {
     const bubble = canvas.getByText("The component review is ready.").getBoundingClientRect();
     await expect(avatar.left).toBeGreaterThan(content.right);
     await expect(bubble.right).toBeCloseTo(content.right, 0);
-    await expect(canvas.getByText("Alex").getBoundingClientRect().left).toBeCloseTo(content.left, 0);
+    // The sender name labels the bubble, so it ends at the same edge as the bubble and the footer.
+    await expect(canvas.getByText("Alex").getBoundingClientRect().right).toBeCloseTo(content.right, 0);
     await assertAvatarAtSurface(canvasElement);
   },
 };

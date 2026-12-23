@@ -20,6 +20,12 @@ export interface IThreadItem {
   time: string;
   unread?: boolean;
 }
+// The actions lie over the end of a selectable row, so its text gives up their width while they show. The width follows
+// the density: each action is a little narrower than one control height.
+const ACTION_SPACE: Record<number, string | undefined> = {
+  1: "group-focus-within:pe-[calc(var(--ag-control-h)+4px)] group-hover:pe-[calc(var(--ag-control-h)+4px)] [@media(hover:none)]:pe-[calc(var(--ag-control-h)+4px)]",
+  2: "group-focus-within:pe-[calc(var(--ag-control-h)*2+4px)] group-hover:pe-[calc(var(--ag-control-h)*2+4px)] [@media(hover:none)]:pe-[calc(var(--ag-control-h)*2+4px)]",
+};
 export function ThreadList({
   threads,
   activeIndex,
@@ -36,96 +42,94 @@ export function ThreadList({
       className={cn(cn("flex w-full max-w-[240px] flex-col gap-0.5"), className)}
       {...props}
     >
-      <div className={cn(mono, "text-muted-foreground px-3 pb-1.5")}>Today</div>
+      <div className={cn(mono, "text-muted-foreground px-control-x pb-1.5")}>Today</div>
       {threads.map((thread, i) => {
         const active = i === activeIndex;
-        const hasActions = onRename !== undefined || onDelete !== undefined;
-        const hasTwoActions = onRename !== undefined && onDelete !== undefined;
-        const rowClassName = cn(
-          "group relative flex w-full items-center rounded-md text-base transition-colors",
-          active ? field : onActiveIndexChange ? "hover:bg-foreground/[0.03]" : undefined,
-        );
-        const contentClassName = cn(
-          "flex min-w-0 flex-1 items-center justify-between gap-2 rounded-md px-3 py-2 text-start",
-          hasActions &&
-            (onActiveIndexChange
-              ? hasTwoActions
-                ? "group-focus-within:pe-14 group-hover:pe-14"
-                : "group-focus-within:pe-9 group-hover:pe-9"
-              : hasTwoActions
-                ? "pe-14"
-                : "pe-9"),
-        );
-        const content = (
-          <>
-            <span className="flex-1 truncate">{thread.title}</span>
-            <span
-              className={cn(
-                mono,
-                "text-muted-foreground flex items-center gap-1.5 tabular-nums",
-                hasActions && onActiveIndexChange && "group-focus-within:hidden group-hover:hidden",
-              )}
-            >
-              {thread.unread && !active && (
-                <>
-                  <span aria-hidden className="size-1.5 rounded-full bg-primary bg-primary" />
-                  <span className="sr-only">unread</span>
-                </>
-              )}
+        const actionCount = Number(onRename !== undefined) + Number(onDelete !== undefined);
+        const time = (
+          <span
+            className={cn(
+              mono,
+              "flex shrink-0 items-center gap-1.5 font-normal text-muted-foreground tabular-nums",
+              actionCount > 0 && onActiveIndexChange && "group-focus-within:hidden group-hover:hidden",
+            )}
+          >
+            {thread.unread && !active && (
+              <>
+                <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+                <span className="sr-only">unread</span>
+              </>
+            )}
+            {/* Without hover the actions stay on show, so the time gives its width to the title. */}
+            <span className={cn(actionCount > 0 && onActiveIndexChange && "[@media(hover:none)]:hidden")}>
               {thread.time}
             </span>
-          </>
+          </span>
         );
-        return (
-          <div key={thread.id} className={rowClassName}>
-            {onActiveIndexChange ? (
+        const actions = actionCount > 0 && (
+          <div
+            className={cn(
+              "flex shrink-0 items-center gap-0.5",
+              onActiveIndexChange &&
+                "absolute end-1 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100",
+            )}
+          >
+            {onRename && (
               <Button
                 type="button"
-                aria-current={active || undefined}
-                onClick={() => onActiveIndexChange(i)}
+                aria-label={`Rename ${thread.title}`}
+                onClick={() => onRename(i)}
                 variant="ghost"
-                align="start"
-                size="content"
-                fullWidth
+                size="icon-sm"
               >
-                {content}
+                <PencilIcon aria-hidden="true" />
               </Button>
-            ) : (
-              <div aria-current={active || undefined} className={contentClassName}>
-                {content}
-              </div>
             )}
-            {hasActions && (
-              <div
-                className={cn(
-                  "absolute end-2 flex items-center gap-0.5",
-                  onActiveIndexChange && "opacity-0 group-focus-within:opacity-100 group-hover:opacity-100",
-                )}
+            {onDelete && (
+              <Button
+                type="button"
+                aria-label={`Delete ${thread.title}`}
+                onClick={() => onDelete(i)}
+                variant="ghost"
+                size="icon-sm"
               >
-                {onRename && (
-                  <Button
-                    type="button"
-                    aria-label={`Rename ${thread.title}`}
-                    onClick={() => onRename(i)}
-                    variant="ghost"
-                    size="icon"
-                  >
-                    <PencilIcon aria-hidden="true" data-icon="inline-start" />
-                  </Button>
-                )}
-                {onDelete && (
-                  <Button
-                    type="button"
-                    aria-label={`Delete ${thread.title}`}
-                    onClick={() => onDelete(i)}
-                    variant="ghost"
-                    size="icon"
-                  >
-                    <Trash2Icon aria-hidden="true" data-icon="inline-start" />
-                  </Button>
-                )}
-              </div>
+                <Trash2Icon aria-hidden="true" />
+              </Button>
             )}
+          </div>
+        );
+        return onActiveIndexChange ? (
+          <div key={thread.id} className="group relative flex items-center">
+            <Button
+              type="button"
+              aria-current={active || undefined}
+              onClick={() => onActiveIndexChange(i)}
+              variant="ghost"
+              align="start"
+              size="content"
+              fullWidth
+              className={active ? "bg-secondary" : undefined}
+            >
+              <span className={cn("flex w-full min-w-0 items-center gap-2", ACTION_SPACE[actionCount])}>
+                <span className="min-w-0 flex-1 truncate text-base">{thread.title}</span>
+                {time}
+              </span>
+            </Button>
+            {actions}
+          </div>
+        ) : (
+          <div
+            key={thread.id}
+            aria-current={active || undefined}
+            className={cn(
+              "flex min-h-control items-center gap-2 rounded-sm border px-control-x text-base",
+              actionCount > 0 ? "py-1 pe-1" : "py-2",
+              active ? field : "border-transparent",
+            )}
+          >
+            <span className="min-w-0 flex-1 truncate">{thread.title}</span>
+            {time}
+            {actions}
           </div>
         );
       })}

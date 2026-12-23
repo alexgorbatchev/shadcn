@@ -1,9 +1,10 @@
 import { useId, type ComponentProps, type JSX, type ReactNode } from "react";
-import { CheckIcon, Loader2Icon, TerminalIcon, XIcon } from "lucide-react";
+import { CheckCheckIcon, CheckIcon, Loader2Icon, TerminalIcon, XIcon } from "lucide-react";
 
 import { Button } from "../../Button.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 import type { ILabelValue } from "../../../options/types.js";
+import { RowIcon } from "./RowIcon.js";
 
 export type ApprovalState = "request" | "running" | "done" | "denied";
 
@@ -66,13 +67,15 @@ export function ApprovalCard({
       aria-describedby={description ? descriptionId : undefined}
       className="flex w-full max-w-sm flex-col gap-2 rounded-md border border-frame-edge bg-card p-2 text-card-foreground shadow-frame"
     >
-      <div className="flex items-center gap-2">
-        {icon ?? (
-          <TerminalIcon
-            aria-hidden="true"
-            className={variant === "destructive" ? "size-4 text-destructive" : "size-4"}
-          />
-        )}
+      <div className="flex items-start gap-2">
+        <RowIcon text="lg">
+          {icon ?? (
+            <TerminalIcon
+              aria-hidden="true"
+              className={variant === "destructive" ? "size-4 text-destructive" : "size-4"}
+            />
+          )}
+        </RowIcon>
         <div className="flex min-w-0 flex-col">
           <p id={titleId} className="text-lg font-medium">
             {title}
@@ -108,16 +111,19 @@ export function ApprovalCard({
           <>
             {onDeny ? (
               <Button variant="ghost" onClick={onDeny}>
+                <XIcon aria-hidden="true" data-icon="inline-start" />
                 {denyLabel}
               </Button>
             ) : null}
             {onAlwaysAllow ? (
               <Button variant="outline" onClick={onAlwaysAllow}>
+                <CheckCheckIcon aria-hidden="true" data-icon="inline-start" />
                 {alwaysAllowLabel}
               </Button>
             ) : null}
             {onAllowOnce ? (
               <Button variant={variant === "destructive" ? "destructive" : "default"} onClick={onAllowOnce}>
+                <CheckIcon aria-hidden="true" data-icon="inline-start" />
                 {allowOnceLabel}
               </Button>
             ) : null}
@@ -128,14 +134,18 @@ export function ApprovalCard({
             ref={receiptRef}
             tabIndex={-1}
             role="status"
-            className="flex items-center gap-1 text-base text-muted-foreground"
+            className="flex items-start gap-1 text-base text-muted-foreground"
           >
-            {state === "running" ? (
-              <Loader2Icon aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
-            ) : null}
-            {state === "denied" ? <XIcon aria-hidden="true" className="size-4" /> : null}
-            {state === "done" ? <CheckIcon aria-hidden="true" className="size-4 text-success" /> : null}
-            {statusLabel ?? receiptText[state]}
+            <RowIcon>
+              {state === "running" ? (
+                <Loader2Icon aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
+              ) : state === "denied" ? (
+                <XIcon aria-hidden="true" className="size-4" />
+              ) : (
+                <CheckIcon aria-hidden="true" className="size-4 text-success" />
+              )}
+            </RowIcon>
+            <span className="min-w-0 break-words">{statusLabel ?? receiptText[state]}</span>
           </div>
         )}
       </div>

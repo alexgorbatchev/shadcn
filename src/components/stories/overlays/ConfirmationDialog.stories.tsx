@@ -1,5 +1,6 @@
 import { useState, type ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Trash2Icon } from "lucide-react";
 import { expect, fn, mocked, within, waitFor } from "storybook/test";
 import { ConfirmationDialog } from "../../ConfirmationDialog";
 import { Button } from "../../Button";
@@ -13,6 +14,7 @@ const meta: Meta<typeof ConfirmationDialog> = {
     title: "Remove image?",
     description: "The current image will be removed.",
     confirmLabel: "Remove image",
+    confirmIcon: <Trash2Icon aria-hidden="true" data-icon="inline-start" />,
     onConfirm: fn(),
     open: false,
     onOpenChange: fn(),

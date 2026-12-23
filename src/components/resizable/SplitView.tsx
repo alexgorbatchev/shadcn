@@ -446,7 +446,7 @@ export function SplitView({
                 <DrawerTitle>{sidebarLabel}</DrawerTitle>
               )}
               <DrawerClose render={<Button variant="ghost" size="sm" />}>
-                <XIcon aria-hidden="true" />
+                <XIcon data-icon="inline-start" aria-hidden="true" />
                 Close
               </DrawerClose>
             </div>

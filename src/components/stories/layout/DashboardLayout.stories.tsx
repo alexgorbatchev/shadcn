@@ -65,6 +65,17 @@ export const Default: Story = {
     const c = within(canvasElement);
     await expect(c.getByRole("heading", { name: "Overview" })).toBeVisible();
     await expect(c.getByLabelText("Customers")).toHaveTextContent("1,240");
+    // Every value stays inside its card's padding however narrow the layout is.
+    for (const text of ["$24,580", "99.99%"]) {
+      const value = c.getByText(text);
+      const range = document.createRange();
+      range.selectNodeContents(value);
+      const content = value.closest("[data-slot=card-content]")!;
+      const inset = Number.parseFloat(getComputedStyle(content).paddingRight);
+      await expect(range.getBoundingClientRect().right).toBeLessThanOrEqual(
+        content.getBoundingClientRect().right - inset + 1,
+      );
+    }
     await userEvent.click(c.getByRole("button", { name: "Export report" }));
     await expect(exportReport).toHaveBeenCalled();
   },

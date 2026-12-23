@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { DocumentReference } from "../../../../assistant-ui/elements/DocumentReference.js";
+import { expectInside, expectSameStart } from "../geometry.js";
 const meta: Meta<typeof DocumentReference> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/sources-research/DocumentReference",
   component: DocumentReference,
@@ -26,6 +27,10 @@ export const Jump: Story = {
     await expect(args.onJump).toHaveBeenCalledWith(3);
     await expect(canvas.getByRole("button", { name: /Deployment procedure/ })).toHaveAttribute("aria-current", "true");
     await expect(canvas.getByRole("button", { name: /Rollback procedure/ })).not.toHaveAttribute("aria-current");
+    const row = canvas.getByRole("button", { name: /Service boundary/ });
+    await expectInside(canvas.getByText("p. 3"), row);
+    await expectInside(canvas.getByText("Service boundary"), row);
+    await expectSameStart(canvas.getByText("p. 3"), canvas.getByText("Service boundary"));
   },
 };
 export const ReadOnly: Story = {

@@ -1,7 +1,7 @@
 import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalytics } from "../hooks/useAnalytics.js";
 import { useRef, type ReactElement } from "react";
-import { ImageIcon, UploadIcon } from "lucide-react";
+import { ImageIcon, UploadIcon, XIcon } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "./Avatar.js";
 import { Button } from "./Button.js";
 import { useObjectURL } from "../hooks/useObjectURL.js";
@@ -58,6 +58,7 @@ export function ImagePicker({
           Upload image
         </Button>
         <Button type="button" variant="outline" disabled={disabled || !image} onClick={onClear}>
+          <XIcon aria-hidden="true" data-icon="inline-start" />
           Unset image
         </Button>
       </div>

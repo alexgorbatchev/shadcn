@@ -5,6 +5,7 @@ import { useResolvedPortalContainer } from "../hooks/useResolvedPortalContainer.
 import { useDensity } from "../../../hooks/useDensity.js";
 import { Button } from "../../Button.js";
 import { Input } from "../../Input.js";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "../../InputGroup.js";
 import { Skeleton } from "../../Skeleton.js";
 import { cn } from "../../../utils/cn.js";
 import {
@@ -67,17 +68,21 @@ export const ThreadListSearch = forwardRef<HTMLInputElement, ThreadListSearchCon
   ref,
 ): ReactElement {
   return (
-    <div data-slot="aui_thread-list-search" className="relative px-0.5 py-1">
-      <SearchIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-      <Input
-        ref={ref}
-        type="search"
-        value={value}
-        onChange={(event) => onValueChange(event.target.value)}
-        aria-label="Search threads"
-        placeholder="Search threads"
-        {...props}
-      />
+    <div data-slot="aui_thread-list-search" className="px-0.5 py-1">
+      <InputGroup>
+        <InputGroupInput
+          ref={ref}
+          type="search"
+          value={value}
+          onChange={(event) => onValueChange(event.target.value)}
+          aria-label="Search threads"
+          placeholder="Search threads"
+          {...props}
+        />
+        <InputGroupAddon>
+          <SearchIcon aria-hidden="true" />
+        </InputGroupAddon>
+      </InputGroup>
     </div>
   );
 });
@@ -142,7 +147,7 @@ export const ThreadListNew = forwardRef<HTMLButtonElement, ThreadListNewContract
         <Button ref={ref} variant="ghost" className={className} data-slot="aui_thread-list-new" {...props}>
           {children ?? (
             <>
-              <PlusIcon aria-hidden="true" className="size-4 shrink-0" />
+              <PlusIcon aria-hidden="true" data-icon="inline-start" />
               <span data-slot="aui_thread-list-new-label" className={cn("whitespace-nowrap", labelClassName)}>
                 New Thread
               </span>
@@ -184,7 +189,7 @@ export function ThreadListItem(): ReactElement {
     <ThreadListItemPrimitive.Root
       data-slot="aui_thread-list-item"
       render={
-        <div className="group hover:bg-muted focus-visible:bg-muted data-active:bg-muted has-focus-visible:bg-muted has-data-[state=open]:bg-muted relative flex h-[max(var(--spacing-control-sm),var(--ag-target-min))] items-center rounded-md transition-colors focus-visible:outline-none" />
+        <div className="group hover:bg-muted focus-visible:bg-muted data-active:bg-muted has-focus-visible:bg-muted has-data-[state=open]:bg-muted relative flex h-[max(calc(var(--ag-control-h)-2px),var(--ag-target-min))] items-center rounded-md transition-colors focus-visible:outline-none" />
       }
     >
       {isRenaming ? (
@@ -201,7 +206,7 @@ export function ThreadListItem(): ReactElement {
           render={
             <AnalyticsButton
               component="ThreadListItem"
-              className="focus-visible:ring-ring/50 flex h-full min-w-0 flex-1 items-center rounded-md px-2.5 text-start text-sm outline-none group-hover:pe-9 group-has-focus-visible:pe-9 group-has-data-[state=open]:pe-9 group-data-active:pe-9 focus-visible:ring-1"
+              className="focus-visible:ring-ring/50 flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-md px-2.5 text-start text-sm outline-none focus-visible:ring-1"
             />
           }
         >
@@ -291,9 +296,8 @@ const ThreadListItemMore: FC<ThreadListItemMoreContract> = ({ onRename }) => {
   return (
     <ThreadListItemMorePrimitive.Root sharedFocusGroup>
       <ThreadListItemMorePrimitive.Trigger asChild>
-        <Button variant="ghost" data-slot="aui_thread-list-item-more">
-          <MoreHorizontalIcon aria-hidden="true" className="size-3.5 shrink-0" />
-          <span className="sr-only">More options</span>
+        <Button variant="ghost" size="icon-sm" aria-label="More options" data-slot="aui_thread-list-item-more">
+          <MoreHorizontalIcon aria-hidden="true" />
         </Button>
       </ThreadListItemMorePrimitive.Trigger>
       {isPortalReady && (

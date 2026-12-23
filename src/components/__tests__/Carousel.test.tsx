@@ -91,6 +91,44 @@ test.each(["ltr", "rtl"] as const)("reduced motion preserves native slide groupi
   await expect.element(screen.getByRole("button", { name: "Next slide" })).toBeDisabled();
 });
 
+test.each(["compact", "comfortable", "touch"] as const)(
+  "arrows clear the slides and take a 44px press area at %s density",
+  async (density) => {
+    const slides = (
+      <CarouselContent>
+        <CarouselItem>
+          <div className="h-40" />
+        </CarouselItem>
+        <CarouselItem />
+      </CarouselContent>
+    );
+    const screen = await render(
+      <ThemeProvider forcedTheme="dark">
+        <DensityProvider density={density}>
+          <div className="p-12">
+            <Carousel aria-label="Row" className="w-64">
+              {slides}
+              <CarouselPrevious />
+              <CarouselNext />
+            </Carousel>
+          </div>
+        </DensityProvider>
+      </ThemeProvider>,
+    );
+    const row = screen.getByRole("region", { name: "Row" }).element().getBoundingClientRect();
+    const previous = screen.getByRole("button", { name: "Previous slide" }).element().getBoundingClientRect();
+    const next = screen.getByRole("button", { name: "Next slide" });
+    const nextBounds = next.element().getBoundingClientRect();
+    expect(previous.right).toBeLessThan(row.left);
+    expect(previous.left).toBeGreaterThanOrEqual(row.left - 48);
+    expect(nextBounds.left).toBeGreaterThan(row.right);
+    expect(nextBounds.width).toBe(nextBounds.height);
+    await expect.element(next).toBeEnabled();
+    const middle = nextBounds.left + nextBounds.width / 2;
+    expect(document.elementFromPoint(middle, nextBounds.top + nextBounds.height / 2 - 21)).toBe(next.element());
+  },
+);
+
 test.each(["ltr", "rtl"] as const)("responsive gallery resizes native slides in %s", async (direction) => {
   await page.viewport(500, 800);
   const screen = await render(

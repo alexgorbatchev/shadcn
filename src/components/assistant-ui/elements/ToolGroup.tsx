@@ -1,4 +1,5 @@
-import { Button } from "../../Button.js";
+import { PanelHeader } from "./PanelHeader.js";
+import { TriggerChevron } from "./TriggerChevron.js";
 import type { JSX } from "react";
 type ToolGroupProps = Omit<ComponentProps<"div">, "children" | "label" | "tools" | "open" | "onOpenChange"> & {
   label: string;
@@ -7,7 +8,7 @@ type ToolGroupProps = Omit<ComponentProps<"div">, "children" | "label" | "tools"
   onOpenChange?: (open: boolean) => void;
 };
 import type { ComponentProps } from "react";
-import { CheckIcon, ChevronRightIcon, Loader2Icon, XIcon } from "lucide-react";
+import { CheckIcon, Loader2Icon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono, paper } from "./constants.js";
 export type GroupedToolState = "running" | "done" | "failed";
@@ -21,14 +22,10 @@ export interface IGroupedTool {
 export function ToolGroup({ label, tools, open, onOpenChange, className, ...props }: ToolGroupProps): JSX.Element {
   const running = tools.filter((tool) => tool.state === "running").length;
   const failed = tools.filter((tool) => tool.state === "failed").length;
-  const headerClassName = cn(
-    "flex items-center gap-2.5 px-3.5 py-2.5 text-start",
-    onOpenChange && "hover:bg-foreground/[0.03] transition-colors",
-  );
   const header = (
     <>
-      <ChevronRightIcon aria-hidden="true" className={cn("size-4")} />
-      <span className="min-w-0 flex-1 truncate text-base">{label}</span>
+      {onOpenChange && <TriggerChevron />}
+      <span className="min-w-0 flex-1 truncate font-medium">{label}</span>
       <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>
         {running > 0
           ? `${tools.length - running}/${tools.length}`
@@ -52,19 +49,15 @@ export function ToolGroup({ label, tools, open, onOpenChange, className, ...prop
       className={cn(cn(paper, "flex w-full max-w-sm flex-col overflow-hidden rounded-md"), className)}
       {...props}
     >
-      {onOpenChange ? (
-        <Button type="button" aria-expanded={open} onClick={() => onOpenChange(!open)} variant="ghost">
-          {header}
-        </Button>
-      ) : (
-        <div className={headerClassName}>{header}</div>
-      )}
+      <PanelHeader component="ToolGroup" isOpen={open} onToggle={onOpenChange ? () => onOpenChange(!open) : undefined}>
+        {header}
+      </PanelHeader>
 
       {open && (
         <div className="border-foreground/[0.06] fade-in slide-in-from-top-1 animate-in flex flex-col border-t duration-200">
           {tools.map((tool) => (
             <div key={tool.id} className="flex items-center gap-2.5 px-3.5 py-2">
-              <span className="flex size-3.5 shrink-0 items-center justify-center">
+              <span className="flex size-4 shrink-0 items-center justify-center">
                 {tool.state === "running" ? (
                   <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
                 ) : tool.state === "failed" ? (

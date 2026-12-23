@@ -34,7 +34,7 @@ export function ModelSelectorTrigger({
                 ? "h-control-lg px-control-x"
                 : "h-control px-control-x",
             variant === "outline"
-              ? "border border-frame-edge bg-transparent hover:bg-muted"
+              ? "border border-input bg-transparent hover:bg-muted"
               : variant === "muted"
                 ? "bg-secondary text-secondary-foreground hover:bg-muted"
                 : "hover:bg-muted",
@@ -52,7 +52,7 @@ export function ModelSelectorTrigger({
       {...props}
     >
       {children ?? <ModelSelectorValue />}
-      <ChevronDownIcon aria-hidden="true" />
+      <ChevronDownIcon aria-hidden="true" className="size-4 shrink-0" />
     </PopoverTrigger>
   );
 }

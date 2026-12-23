@@ -52,6 +52,7 @@ export function DataGridFilterSummary<T extends RowData>({
                   ))}
                 </ul>
                 <Button variant="ghost" size="xs" onClick={() => table.setColumnFilters([])}>
+                  <XIcon aria-hidden="true" data-icon="inline-start" />
                   Clear filters
                 </Button>
               </div>

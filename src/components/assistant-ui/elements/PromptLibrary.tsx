@@ -71,6 +71,7 @@ export function PromptLibrary({
         </InputGroupAddon>
         <InputGroupInput
           value={query}
+          readOnly={!onQueryChange}
           onChange={(event) => onQueryChange?.(event.target.value)}
           onKeyDown={onKeyDown}
           placeholder="Search prompts"
@@ -83,25 +84,18 @@ export function PromptLibrary({
         />
       </InputGroup>
 
-      <div id={listId} role="listbox" aria-label="Saved prompts" className="flex flex-col">
+      <div id={listId} role="listbox" aria-label="Saved prompts" className="flex flex-col gap-1">
         {matches.map((prompt) => {
-          const className = cn(
-            "flex items-center gap-2 rounded-md px-2 py-1.5 text-start transition-colors",
-            prompt.id === selectedId
-              ? "bg-foreground/[0.05]"
-              : onSelect || onInsert
-                ? "hover:bg-foreground/[0.03]"
-                : undefined,
-          );
+          const isSelected = prompt.id === selectedId;
           const content = (
-            <>
+            <span className="flex w-full min-w-0 items-center gap-2">
               <span className="min-w-0 flex-1 truncate text-base">{prompt.name}</span>
               {prompt.variables.length > 0 && (
-                <span className={cn(mono, "text-muted-foreground shrink-0")}>
+                <span className={cn(mono, "shrink-0 font-normal text-muted-foreground")}>
                   {`${prompt.variables.length} ${prompt.variables.length === 1 ? "var" : "vars"}`}
                 </span>
               )}
-            </>
+            </span>
           );
           return onSelect || onInsert ? (
             <Button
@@ -110,7 +104,8 @@ export function PromptLibrary({
               type="button"
               role="option"
               tabIndex={onSelect ? -1 : 0}
-              aria-selected={prompt.id === selectedId}
+              aria-selected={isSelected}
+              className={isSelected ? "bg-secondary" : undefined}
               onMouseDown={onSelect ? (event) => event.preventDefault() : undefined}
               onClick={(event) => {
                 if (onSelect) onSelect(prompt.id);
@@ -129,8 +124,8 @@ export function PromptLibrary({
               key={prompt.id}
               id={optionId(prompt.id)}
               role="option"
-              aria-selected={prompt.id === selectedId}
-              className={className}
+              aria-selected={isSelected}
+              className={cn("rounded-sm border border-transparent px-control-x py-2", isSelected && "bg-secondary")}
             >
               {content}
             </div>
@@ -151,7 +146,7 @@ export function PromptLibrary({
               {selected.variables.map((variable) => (
                 <span
                   key={variable}
-                  className={cn(mono, "bg-background/70 text-muted-foreground rounded px-1.5 py-0.5")}
+                  className={cn(mono, "rounded-sm bg-background px-1.5 py-0.5 text-muted-foreground")}
                 >
                   {`{${variable}}`}
                 </span>

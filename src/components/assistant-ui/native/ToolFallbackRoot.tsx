@@ -3,7 +3,16 @@ import type { ReactElement } from "react";
 import { type ComponentProps } from "react";
 import { type ComponentPropsWithoutRef, type ElementType, type MutableRefObject, type ForwardedRef } from "react";
 import { forwardRef, memo, useCallback, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
-import { AlertCircleIcon, CheckIcon, ChevronDownIcon, CircleMinusIcon, LoaderIcon, XCircleIcon } from "lucide-react";
+import {
+  AlertCircleIcon,
+  ArrowLeftIcon,
+  ArrowUpIcon,
+  CheckIcon,
+  CircleMinusIcon,
+  LoaderIcon,
+  XCircleIcon,
+  XIcon,
+} from "lucide-react";
 import {
   toolApprovalAcceptsText,
   useAuiState,
@@ -21,6 +30,8 @@ import { cn } from "../../../utils/cn.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible.js";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "../../Button.js";
+import { RowIcon } from "../elements/RowIcon.js";
+import { TriggerChevron } from "../elements/TriggerChevron.js";
 import { Textarea } from "../../Textarea.js";
 
 type ToolFallbackTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
@@ -137,18 +148,20 @@ export function ToolFallbackTrigger({ toolName, status, responseDeliveryStatus, 
       render={
         <AnalyticsButton
           component="ToolFallbackTrigger"
-          className="aui-tool-fallback-trigger group/trigger flex w-fit max-w-full cursor-pointer origin-left items-center gap-2 rounded-sm px-1 py-1.5 text-sm text-muted-foreground transition-colors [&:hover]:bg-accent hover:text-foreground"
+          className="aui-tool-fallback-trigger group/trigger flex w-fit max-w-full cursor-pointer origin-left items-start gap-2 rounded-sm px-1 py-1.5 text-sm text-muted-foreground transition-colors outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset [&:hover]:bg-accent hover:text-foreground"
         />
       }
     >
-      <StatusGlyph
-        aria-hidden="true"
-        className={cn("size-4 shrink-0 text-muted-foreground", isRunning && "animate-spin motion-reduce:animate-none")}
-      />
+      <RowIcon>
+        <StatusGlyph
+          aria-hidden="true"
+          className={cn("size-4 text-muted-foreground", isRunning && "animate-spin motion-reduce:animate-none")}
+        />
+      </RowIcon>
       <span
         data-slot="tool-fallback-trigger-label"
         className={cn(
-          "aui-tool-fallback-trigger-label-wrapper inline-block min-w-0 text-start leading-none wrap-anywhere",
+          "aui-tool-fallback-trigger-label-wrapper inline-block min-w-0 text-start wrap-anywhere",
           isCancelled && "text-muted-foreground line-through",
           isRunning && "shimmer motion-reduce:animate-none",
         )}
@@ -156,10 +169,9 @@ export function ToolFallbackTrigger({ toolName, status, responseDeliveryStatus, 
         {label}: <b>{toolName}</b>
       </span>
       <ToolFallbackDuration />
-      <ChevronDownIcon
-        aria-hidden="true"
-        className="size-4 shrink-0 transition-transform group-data-open:rotate-180 motion-reduce:transition-none"
-      />
+      <RowIcon>
+        <TriggerChevron closed="down" />
+      </RowIcon>
     </CollapsibleTrigger>
   );
 }
@@ -345,8 +357,10 @@ function ToolFallbackApprovalReceipt({
       {approval.prompt ? (
         <p className="aui-tool-fallback-approval-prompt text-muted-foreground whitespace-pre-line">{approval.prompt}</p>
       ) : null}
-      <p className="aui-tool-fallback-approval-receipt-label flex items-center gap-1.5">
-        <Icon aria-hidden className="text-muted-foreground size-3.5 shrink-0" />
+      <p className="aui-tool-fallback-approval-receipt-label flex items-start gap-1.5">
+        <RowIcon aria-hidden>
+          <Icon className="size-3.5 text-muted-foreground" />
+        </RowIcon>
         <span className="font-medium">{receipt.label}</span>
         {receipt.option !== undefined ? <span className="text-muted-foreground">· {receipt.option}</span> : null}
       </p>
@@ -471,10 +485,12 @@ function ToolFallbackApprovalQuestions({
       })}
       <div className="flex items-center gap-2">
         <Button onClick={send} disabled={locked || !complete}>
+          <ArrowUpIcon aria-hidden="true" data-icon="inline-start" />
           Send
         </Button>
         {dismissible ? (
           <Button variant="default" onClick={onDismiss} disabled={locked}>
+            <XIcon aria-hidden="true" data-icon="inline-start" />
             Dismiss
           </Button>
         ) : null}
@@ -679,6 +695,7 @@ function ToolFallbackApprovalImpl({
   const dismissible = question && respondToApproval != null && approval?.dismissible === true;
   const dismissButton = dismissible ? (
     <Button variant="default" onClick={dismiss} disabled={locked}>
+      <XIcon aria-hidden="true" data-icon="inline-start" />
       Dismiss
     </Button>
   ) : null;
@@ -699,6 +716,7 @@ function ToolFallbackApprovalImpl({
       {question && (
         <div className="flex items-center gap-2">
           <Button onClick={submitAnswer} disabled={locked}>
+            <ArrowUpIcon aria-hidden="true" data-icon="inline-start" />
             Send
           </Button>
           {dismissButton}
@@ -759,6 +777,7 @@ function ToolFallbackApprovalImpl({
         )}
         <div className="flex items-center gap-2">
           <Button onClick={() => respondWithOption(confirming)} disabled={locked}>
+            <CheckIcon aria-hidden="true" data-icon="inline-start" />
             Confirm
           </Button>
           <Button
@@ -769,6 +788,7 @@ function ToolFallbackApprovalImpl({
             }}
             disabled={locked}
           >
+            <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
             Back
           </Button>
         </div>
@@ -796,11 +816,17 @@ function ToolFallbackApprovalImpl({
               onClick={() => handleOption(option)}
               disabled={locked}
             >
+              {isAllowKind(option.kind) ? (
+                <CheckIcon aria-hidden="true" data-icon="inline-start" />
+              ) : isKnownKind(option.kind) ? (
+                <XIcon aria-hidden="true" data-icon="inline-start" />
+              ) : null}
               {approvalOptionLabel(option)}
             </Button>
           ))}
           {rejectOptions.length === 0 && !question && (
             <Button variant="default" onClick={() => respond(false)} disabled={locked}>
+              <XIcon aria-hidden="true" data-icon="inline-start" />
               Deny
             </Button>
           )}
@@ -840,9 +866,11 @@ function ToolFallbackApprovalImpl({
       {promptText}
       <div className="flex items-center gap-2">
         <Button onClick={() => respond(true)} disabled={locked}>
+          <CheckIcon aria-hidden="true" data-icon="inline-start" />
           Allow
         </Button>
         <Button variant="default" onClick={() => respond(false)} disabled={locked}>
+          <XIcon aria-hidden="true" data-icon="inline-start" />
           Deny
         </Button>
       </div>

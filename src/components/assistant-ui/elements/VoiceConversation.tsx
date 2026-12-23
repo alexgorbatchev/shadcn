@@ -138,15 +138,12 @@ export function VoiceConversation({
           onClick={onToggleMute}
           disabled={!onToggleMute}
           variant="ghost"
+          size="icon"
         >
-          {muted ? (
-            <MicOffIcon aria-hidden="true" data-icon="inline-start" />
-          ) : (
-            <MicIcon aria-hidden="true" data-icon="inline-start" />
-          )}
+          {muted ? <MicOffIcon aria-hidden="true" /> : <MicIcon aria-hidden="true" />}
         </Button>
         <Button type="button" aria-label="End the call" onClick={onEnd} disabled={!onEnd} variant="ghost" size="icon">
-          <PhoneOffIcon aria-hidden="true" data-icon="inline-start" />
+          <PhoneOffIcon aria-hidden="true" />
         </Button>
       </div>
     </div>

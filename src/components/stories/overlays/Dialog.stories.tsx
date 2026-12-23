@@ -98,7 +98,7 @@ export const LongTitleBesideClose: Story = {
     const close = within(popup).getByRole("button", { name: "Close" });
     const title = popup.querySelector<HTMLElement>("[data-slot=dialog-title]")!;
     await waitFor(() => expect(title.scrollWidth).toBeGreaterThan(title.clientWidth));
-    await expect(title.getBoundingClientRect().right).toBeLessThanOrEqual(close.getBoundingClientRect().left);
+    await expect(close.getBoundingClientRect().left - title.getBoundingClientRect().right).toBeGreaterThanOrEqual(8);
   },
 };
 

@@ -12,7 +12,7 @@ export function TypingIndicator({ variant = "bubble", className, ...props }: Typ
       key={delay}
       aria-hidden
       className={cn(
-        "bg-foreground/40 size-1.5 animate-bounce rounded-full motion-reduce:animate-none [animation-duration:1.1s]",
+        "size-1.5 animate-pulse bg-muted-foreground rounded-full motion-reduce:animate-none [animation-duration:1.1s]",
         delay,
       )}
     />
@@ -37,7 +37,7 @@ export function TypingIndicator({ variant = "bubble", className, ...props }: Typ
       data-testid="TypingIndicator"
       data-slot="typing-indicator"
       data-variant="bubble"
-      className={cn(cn(paper, "w-fit rounded-full px-4 py-3.5"), className)}
+      className={cn(cn(paper, "w-fit rounded-md px-3 py-2.5"), className)}
       {...props}
     >
       <div role="status" aria-label="Assistant is typing" className="flex gap-1">

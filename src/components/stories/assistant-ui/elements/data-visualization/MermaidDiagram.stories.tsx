@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { MermaidDiagram } from "../../../../assistant-ui/elements/MermaidDiagram.js";
 import { PortalProvider } from "../../../../PortalProvider.js";
+import { expectInside } from "../geometry.js";
 const meta: Meta<typeof MermaidDiagram> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/MermaidDiagram",
   component: MermaidDiagram,
@@ -25,6 +26,7 @@ export const ExpandAndZoom: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("button", { name: "Expand diagram" });
+    await expectInside(trigger, canvas.getByTestId("MermaidDiagram"));
     await userEvent.click(trigger);
     const dialog = await within(canvas.getByRole("region", { name: "Diagram portal" })).findByRole("dialog", {
       name: "Diagram",

@@ -1,5 +1,6 @@
 import { MessagePrimitive, useAui, useAuiState } from "@assistant-ui/react";
 import { type ReactElement, type FC, useState } from "react";
+import { ChevronDownIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { Button } from "../../Button.js";
 import { TASK_PAGE_SIZE, taskStateOf } from "../utils/taskUtils.js";
@@ -66,6 +67,7 @@ export function TaskGroup({ group, className }: TaskGroupProps): ReactElement {
           data-slot="aui_task-group-more"
           onClick={() => setVisible((count) => count + TASK_PAGE_SIZE)}
         >
+          <ChevronDownIcon aria-hidden="true" data-icon="inline-start" />
           Show {Math.min(hidden, TASK_PAGE_SIZE)} more
         </Button>
       )}

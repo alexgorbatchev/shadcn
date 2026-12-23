@@ -1,5 +1,5 @@
 import { Switch } from "../../Switch.js";
-import { Button } from "../../Button.js";
+import { ToggleGroup, ToggleGroupItem } from "../../ToggleGroup.js";
 import { Textarea } from "../../Textarea.js";
 import { Slider } from "../../Slider.js";
 import type { JSX } from "react";
@@ -26,7 +26,7 @@ type SettingsPanelProps = Omit<
   onTemperatureChange?: (temperature: number) => void;
   onToggle?: (key: string) => void;
 };
-import type { ComponentProps } from "react";
+import { useId, type ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
 import { field, mono, paper } from "./constants.js";
 import { clamp } from "../utils/range.js";
@@ -49,6 +49,7 @@ export function SettingsPanel({
   className,
   ...props
 }: SettingsPanelProps): JSX.Element {
+  const modelLabelId = useId();
   return (
     <div
       data-testid="SettingsPanel"
@@ -58,34 +59,44 @@ export function SettingsPanel({
       {...props}
     >
       <div className="flex flex-col gap-1.5">
-        <span className={cn(mono, "text-muted-foreground")}>model</span>
-        <div className={cn(field, "flex gap-0.5 rounded-full p-0.5")}>
-          {models.map((option) => {
-            const className = cn(
-              "flex-1 rounded-full py-1 text-sm font-medium transition-colors duration-150",
-              option === model
-                ? "bg-background text-foreground"
-                : onModelChange
-                  ? "text-muted-foreground hover:text-muted-foreground"
-                  : "text-muted-foreground",
-            );
-            return onModelChange ? (
-              <Button
+        <span id={modelLabelId} className={cn(mono, "text-muted-foreground")}>
+          model
+        </span>
+        {onModelChange ? (
+          <ToggleGroup
+            required
+            value={[model]}
+            onValueChange={(next) => {
+              const [selected] = next;
+              if (selected !== undefined) onModelChange(selected);
+            }}
+            aria-labelledby={modelLabelId}
+            variant="outline"
+            layout="fill"
+            spacing={0}
+          >
+            {models.map((option) => (
+              <ToggleGroupItem key={option} value={option}>
+                {option}
+              </ToggleGroupItem>
+            ))}
+          </ToggleGroup>
+        ) : (
+          <div role="group" aria-labelledby={modelLabelId} className={cn(field, "flex gap-0.5 rounded-sm p-0.5")}>
+            {models.map((option) => (
+              <span
                 key={option}
-                type="button"
-                aria-pressed={option === model}
-                onClick={() => onModelChange(option)}
-                variant="ghost"
+                aria-current={option === model ? "true" : undefined}
+                className={cn(
+                  "min-w-0 flex-1 truncate rounded-sm px-control-x py-1 text-center text-sm font-medium",
+                  option === model ? "bg-background text-foreground" : "text-muted-foreground",
+                )}
               >
                 {option}
-              </Button>
-            ) : (
-              <span key={option} aria-current={option === model ? "true" : undefined} className={className}>
-                {option}
               </span>
-            );
-          })}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
 
       <div className="flex flex-col gap-1.5">

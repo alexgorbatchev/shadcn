@@ -52,8 +52,8 @@ function FilterChip({
         {children}
       </span>
       <Button type="button" variant="ghost" size="xs" aria-keyshortcuts="Escape" onClick={onClear}>
+        <XIcon aria-hidden="true" data-icon="inline-start" />
         {clearLabel}
-        <XIcon aria-hidden="true" data-icon="inline-end" />
       </Button>
     </div>
   );

@@ -3,7 +3,7 @@ import { AnalyticsLink } from "../../analytics/AnalyticsLink.js";
 import { collapsePanel, fieldInteractive } from "./constants.js";
 import { SourceGlyph } from "./SourceGlyph.js";
 import type { JSX } from "react";
-import { ChevronDownIcon } from "lucide-react";
+import { TriggerChevron } from "./TriggerChevron.js";
 import { cn } from "../../../utils/cn.js";
 import { Collapsible } from "../../Collapsible.js";
 import { CollapsibleContent } from "../../Collapsible.js";
@@ -70,7 +70,7 @@ export function Sources({
               type="button"
               className={cn(
                 fieldInteractive,
-                "group/trigger text-muted-foreground hover:text-foreground inline-flex w-fit items-center gap-1.5 rounded-full px-3.5 py-2 text-sm outline-none",
+                "group/trigger text-muted-foreground hover:text-foreground inline-flex w-fit items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring",
               )}
             />
           }
@@ -90,7 +90,7 @@ export function Sources({
           ) : null}
           <span>Sources</span>
           <span className={cn(mono, "text-muted-foreground tabular-nums")}>{sources.length}</span>
-          <ChevronDownIcon aria-hidden="true" className={cn("size-4")} />
+          <TriggerChevron closed="down" />
         </CollapsibleTrigger>
       )}
       <CollapsibleContent render={<div className={cn(collapsePanel, "outline-none")} />}>
@@ -128,7 +128,7 @@ export function Sources({
                     ) : null}
                   </div>
                   {source.snippet || meta ? (
-                    <div className={cn("flex min-w-0 flex-col gap-1", domain && "pl-6.5")}>{details}</div>
+                    <div className={cn("flex min-w-0 flex-col gap-1", domain && "ps-6.5")}>{details}</div>
                   ) : null}
                 </>
               ) : (

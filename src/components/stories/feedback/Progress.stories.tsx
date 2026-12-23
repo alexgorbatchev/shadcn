@@ -33,6 +33,16 @@ export const Indeterminate: Story = {
     await expect(within(canvasElement).getByRole("progressbar", { name: "Upload progress" })).not.toHaveAttribute(
       "aria-valuenow",
     );
+    // Running work never shows the bare track that means 0%: a third of the bar moves along it, or with reduced motion
+    // stripes fill it.
+    const isStill = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const track = canvasElement.querySelector("[data-slot=progress-track]")!;
+    const indicator = canvasElement.querySelector("[data-slot=progress-indicator]")!;
+    await expect(indicator.getBoundingClientRect().width / track.getBoundingClientRect().width).toBeCloseTo(
+      isStill ? 1 : 1 / 3,
+      2,
+    );
+    await expect(indicator.getAnimations()).toHaveLength(isStill ? 0 : 1);
   },
 };
 export const StateCallback: Story = {

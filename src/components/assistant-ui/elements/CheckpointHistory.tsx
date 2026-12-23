@@ -5,6 +5,7 @@ import { RotateCcwIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
 import { paper } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export interface ICheckpoint {
   id: string;
   label: string;
@@ -34,32 +35,35 @@ export function CheckpointHistory({
           <div
             key={checkpoint.id}
             className={cn(
-              "group flex items-center gap-2.5 rounded-md px-1.5 py-1.5 transition-colors",
+              "group flex items-start gap-2.5 rounded-md px-1.5 py-1.5 transition-colors",
               current ? "bg-foreground/[0.05]" : "hover:bg-foreground/[0.03]",
-              ahead && "opacity-40",
             )}
           >
-            <span
-              aria-hidden
-              className={cn(
-                "size-1.5 shrink-0 rounded-full",
-                current ? "bg-primary bg-primary" : ahead ? "border-foreground/25 border" : "bg-foreground/25",
-              )}
-            />
+            <RowIcon text="base" aria-hidden>
+              <span
+                className={cn(
+                  "size-2 rounded-full",
+                  current ? "bg-primary" : ahead ? "border border-muted-foreground" : "bg-muted-foreground",
+                )}
+              />
+            </RowIcon>
 
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-base">{checkpoint.label}</span>
+              <span className={cn("truncate text-base", ahead && "text-foreground/85")}>{checkpoint.label}</span>
               <span className={cn(mono, "text-muted-foreground")}>
                 {checkpoint.at} · {checkpoint.files} files
               </span>
             </span>
 
             {current ? (
-              <span className={cn(mono, "text-muted-foreground shrink-0")}>current</span>
+              <span className="shrink-0 text-base">
+                <span className={cn(mono, "text-muted-foreground")}>current</span>
+              </span>
             ) : onRestore ? (
               <Button
                 type="button"
                 variant="ghost"
+                className="self-center"
                 aria-label={`Restore to ${checkpoint.label}`}
                 onClick={() => onRestore(checkpoint.id)}
               >

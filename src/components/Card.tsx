@@ -1,5 +1,5 @@
 import type { IDensityProps } from "../density/types.js";
-import type { ComponentProps, ReactElement } from "react";
+import { Children, isValidElement, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { cva, type VariantProps } from "class-variance-authority";
 import { useCardSpotlight } from "../hooks/useCardSpotlight.js";
@@ -45,14 +45,18 @@ function Card({ density, className, size = "default", variant = "default", ...pr
 type CardHeaderProps = ComponentProps<"div"> &
   IDensityProps & {
     /**
-     * Moves the action onto its own row under the title when the title would get less than 14rem beside it, instead of
-     * letting a long title and a wide action overflow a narrow card. The description then follows them on a row of its
-     * own.
+     * Moves the action onto its own row under the title and description when they would get less than 14rem beside it,
+     * instead of letting a long title and a wide action overflow a narrow card. Pass `CardAction` as a direct child.
      */
     wrap?: boolean;
   };
 
-function CardHeader({ density, wrap = false, className, ...props }: CardHeaderProps): ReactElement {
+function isCardAction(child: ReactNode): boolean {
+  return isValidElement(child) && child.type === CardAction;
+}
+
+function CardHeader({ density, wrap = false, className, children, ...props }: CardHeaderProps): ReactElement {
+  const items = wrap ? Children.toArray(children) : [];
   return (
     <div
       data-density={density}
@@ -61,12 +65,23 @@ function CardHeader({ density, wrap = false, className, ...props }: CardHeaderPr
       className={cn(
         "group/card-header @container/card-header items-start gap-1 rounded-t-md px-(--card-spacing) [.border-b]:pb-(--card-spacing)",
         wrap
-          ? "flex flex-wrap *:data-[slot=card-action]:ml-auto *:data-[slot=card-description]:order-last *:data-[slot=card-description]:basis-full *:data-[slot=card-title]:flex-[1_1_14rem]"
+          ? "flex flex-wrap gap-x-control-gap gap-y-2 *:data-[slot=card-action]:ms-auto"
           : "grid auto-rows-min has-data-[slot=card-action]:grid-cols-[1fr_auto] has-data-[slot=card-description]:grid-rows-[auto_auto]",
         className,
       )}
       {...props}
-    />
+    >
+      {wrap ? (
+        <>
+          <div data-slot="card-heading" className="flex min-w-0 flex-[1_1_14rem] flex-col gap-1">
+            {items.filter((item) => !isCardAction(item))}
+          </div>
+          {items.filter(isCardAction)}
+        </>
+      ) : (
+        children
+      )}
+    </div>
   );
 }
 

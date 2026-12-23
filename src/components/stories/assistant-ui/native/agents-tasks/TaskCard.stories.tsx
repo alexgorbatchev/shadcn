@@ -92,7 +92,8 @@ export const NestedTools: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(await canvas.findByRole("button", { name: /Review workspace/ }));
-    await expect(await canvas.findByRole("button", { name: /Review nested service/ })).toBeDisabled();
+    await waitFor(() => expect(canvas.getByText("Review nested service")).toBeVisible());
+    await expect(canvas.queryByRole("button", { name: /Review nested service/ })).not.toBeInTheDocument();
     await waitFor(() => expect(canvas.getByText("Nested review complete")).toBeVisible());
     await expect(canvas.getByRole("button", { name: /inspect/ })).toBeVisible();
   },

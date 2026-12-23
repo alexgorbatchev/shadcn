@@ -399,7 +399,7 @@ export const PhoneTabs: Story = {
     }
     // The button paints smaller than the area that takes a tap.
     const close = within(sheet).getByRole("button", { name: "Close" });
-    await expect(close.getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
+    await expect(Number.parseFloat(getComputedStyle(close, "::before").width)).toBeGreaterThanOrEqual(44);
     await expect(Number.parseFloat(getComputedStyle(close, "::before").height)).toBeGreaterThanOrEqual(44);
     await expect(within(sheet).queryByRole("link", { name: /^Home/ })).toBeNull();
     await userEvent.click(within(sheet).getByRole("link", { name: /^Settings/ }));

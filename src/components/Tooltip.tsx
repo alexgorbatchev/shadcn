@@ -80,11 +80,11 @@ function TooltipContent({
             <TooltipPrimitive.Arrow
               className={cn(
                 "h-[7px] w-3",
-                "data-[side=bottom]:-top-[7px] data-[side=top]:-bottom-[7px] data-[side=top]:rotate-180",
-                "data-[side=left]:-right-[9.5px] data-[side=left]:rotate-90",
-                "data-[side=right]:-left-[9.5px] data-[side=right]:-rotate-90",
-                "data-[side=inline-end]:-start-[9.5px] ltr:data-[side=inline-end]:-rotate-90 rtl:data-[side=inline-end]:rotate-90",
-                "data-[side=inline-start]:-end-[9.5px] ltr:data-[side=inline-start]:rotate-90 rtl:data-[side=inline-start]:-rotate-90",
+                "data-[side=bottom]:-top-[6px] data-[side=top]:-bottom-[6px] data-[side=top]:rotate-180",
+                "data-[side=left]:-right-[8.5px] data-[side=left]:rotate-90",
+                "data-[side=right]:-left-[8.5px] data-[side=right]:-rotate-90",
+                "data-[side=inline-end]:-start-[8.5px] ltr:data-[side=inline-end]:-rotate-90 rtl:data-[side=inline-end]:rotate-90",
+                "data-[side=inline-start]:-end-[8.5px] ltr:data-[side=inline-start]:rotate-90 rtl:data-[side=inline-start]:-rotate-90",
               )}
             >
               <svg viewBox="0 0 12 7" className="block h-full w-full">

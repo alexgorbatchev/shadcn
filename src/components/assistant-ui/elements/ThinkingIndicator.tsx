@@ -17,7 +17,7 @@ export function ThinkingIndicator({ label, elapsed, className, ...props }: Think
     >
       <span
         aria-hidden
-        className="size-1.5 shrink-0 animate-pulse rounded-full bg-primary motion-reduce:animate-none bg-primary"
+        className="size-1.5 shrink-0 animate-pulse rounded-full bg-primary motion-reduce:animate-none"
       />
       <ShimmerLabel key={label}>{label}</ShimmerLabel>
       {elapsed !== undefined && (

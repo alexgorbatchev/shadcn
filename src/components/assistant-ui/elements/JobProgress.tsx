@@ -70,7 +70,7 @@ export function JobProgress({
         </span>
         {running && onCancel ? (
           <Button variant="ghost" aria-label="Cancel the job" onClick={onCancel} size="icon">
-            <XIcon aria-hidden="true" data-icon="inline-start" />
+            <XIcon aria-hidden="true" />
           </Button>
         ) : null}
       </div>

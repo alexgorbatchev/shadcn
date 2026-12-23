@@ -30,7 +30,7 @@ type TerminalBlockProps = Omit<
   maxCollapsedLines?: number | undefined;
 };
 import { useId, useState, type ComponentProps } from "react";
-import { CheckIcon, CopyIcon, Loader2Icon, XIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, ChevronUpIcon, CopyIcon, Loader2Icon, XIcon } from "lucide-react";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard.js";
 import { cn } from "../../../utils/cn.js";
 import { mono, paper } from "./constants.js";
@@ -90,13 +90,13 @@ export function TerminalBlock({
       data-slot="terminal-block"
       data-state={state}
     >
-      <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-1.5">
+      <div className="flex items-start justify-between gap-3 px-4 pt-3 pb-1.5">
         <span className={cn("min-w-0 break-words", ink ? "text-muted-foreground" : "text-foreground")}>
           {cwd ? <span className={cn(ink ? "text-muted-foreground" : "text-muted-foreground")}>{cwd} $ </span> : null}
           {command}
         </span>
         {done ? (
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="flex h-[1lh] shrink-0 items-center gap-1.5">
             {failed ? (
               <XIcon aria-hidden="true" className={cn("size-4", "text-destructive")} />
             ) : (
@@ -121,17 +121,17 @@ export function TerminalBlock({
                 aria-label="Copy output"
                 onClick={() => copyToClipboard(output.map(({ line }) => parseTerminalLine(line).text).join("\n"))}
                 variant="ghost"
+                size="icon"
               >
-                {isCopied ? (
-                  <CheckIcon aria-hidden="true" data-icon="inline-start" />
-                ) : (
-                  <CopyIcon aria-hidden="true" data-icon="inline-start" />
-                )}
+                {isCopied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
               </Button>
             ) : null}
           </div>
         ) : (
-          <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
+          <Loader2Icon
+            aria-hidden="true"
+            className={cn("size-4 shrink-0", "animate-spin motion-reduce:animate-none")}
+          />
         )}
       </div>
       <div
@@ -169,6 +169,11 @@ export function TerminalBlock({
             onClick={() => setExpanded((value) => !value)}
             variant="ghost"
           >
+            {expanded ? (
+              <ChevronUpIcon aria-hidden="true" data-icon="inline-start" />
+            ) : (
+              <ChevronDownIcon aria-hidden="true" data-icon="inline-start" />
+            )}
             {expanded ? "Show less" : `Show all ${revealedLines.length} lines`}
           </Button>
         ) : null}

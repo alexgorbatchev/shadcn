@@ -2,7 +2,7 @@ import type { IAnalyticsProps } from "../../analytics/types.js";
 import { useAnalyticsCallback } from "../../hooks/useAnalyticsCallback.js";
 import { useId, type ReactElement, type ReactNode } from "react";
 import { useDropzone, type DropzoneOptions } from "react-dropzone";
-import { UploadIcon } from "lucide-react";
+import { FolderOpenIcon, UploadIcon } from "lucide-react";
 import type { IDensityProps } from "../../density/types.js";
 import { cn } from "../../utils/cn.js";
 import { Button } from "../Button.js";
@@ -71,6 +71,7 @@ function FileUpload({
           </p>
         )}
         <Button type="button" variant="outline" onClick={open} disabled={options.disabled || isProcessing}>
+          <FolderOpenIcon aria-hidden="true" data-icon="inline-start" />
           Choose files
         </Button>
         {isDragActive && <p role="status">{isDragReject ? "Some files cannot be accepted." : "Drop files here."}</p>}

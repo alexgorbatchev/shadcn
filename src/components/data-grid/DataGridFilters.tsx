@@ -1,6 +1,6 @@
 import type { BaseUIEvent } from "@base-ui/react/types";
 import { Subscribe, type RowData } from "@tanstack/react-table";
-import { ListFilterIcon } from "lucide-react";
+import { ListFilterIcon, XIcon } from "lucide-react";
 import { useId, useMemo, type KeyboardEvent, type ReactElement } from "react";
 import type { ILabelValue } from "../../options/types.js";
 import { useComboboxAnchor } from "../../hooks/useComboboxAnchor.js";
@@ -277,8 +277,10 @@ export function DataGridFilters<T extends RowData>({
         <Subscribe source={table.atoms.columnFilters}>
           {(filters) => (
             <>
-              <ScrollArea className="flex-1">
-                <div className="grid gap-3 pe-2.5">
+              {/* The scrollbar takes the panel's own padding, so the fields share their end edge with the button below. The
+                  scroll area clips what leaves it, so its content keeps room for a control's focus ring. */}
+              <ScrollArea className="-my-1 -ms-1 -me-2.5 flex-1">
+                <div className="grid gap-3 py-1 ps-1 pe-2.5">
                   {table.getAllLeafColumns().map((column) => {
                     const filter = column.columnDef.meta?.filter;
                     if (!filter) return null;
@@ -310,6 +312,7 @@ export function DataGridFilters<T extends RowData>({
                 disabled={filters.length === 0}
                 onClick={() => table.setColumnFilters([])}
               >
+                <XIcon aria-hidden="true" data-icon="inline-start" />
                 Clear filters
               </Button>
             </>

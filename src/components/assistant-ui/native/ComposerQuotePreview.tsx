@@ -5,6 +5,7 @@ import { memo } from "react";
 
 import { ComposerPrimitive } from "@assistant-ui/react";
 import { QuoteIcon, XIcon } from "lucide-react";
+import { RowIcon } from "../elements/RowIcon.js";
 
 type ComposerQuotePreviewRootProps = Omit<ComponentProps<typeof ComposerPrimitive.Quote>, "className" | "style">;
 type ComposerQuotePreviewTextProps = Omit<ComponentProps<typeof ComposerPrimitive.QuoteText>, "className" | "style">;
@@ -27,7 +28,11 @@ export function ComposerQuotePreviewRoot(props: ComposerQuotePreviewRootProps): 
   );
 }
 export function ComposerQuotePreviewIcon(): ReactElement {
-  return <QuoteIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />;
+  return (
+    <RowIcon text="sm">
+      <QuoteIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+    </RowIcon>
+  );
 }
 export function ComposerQuotePreviewText(props: ComposerQuotePreviewTextProps): ReactElement {
   return (
@@ -54,7 +59,7 @@ export function ComposerQuotePreviewDismiss({ children, ...props }: ComposerQuot
           type="button"
           aria-label="Dismiss quote"
           data-testid="ComposerQuotePreviewDismiss"
-          className="shrink-0 rounded-sm p-0.5 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          className="relative touch-target flex h-[1lh] w-5 shrink-0 items-center justify-center rounded-sm text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         />
       }
     >

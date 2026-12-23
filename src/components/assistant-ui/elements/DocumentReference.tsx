@@ -3,9 +3,8 @@ import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { FileTextIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field } from "./constants.js";
-import { mono } from "./constants.js";
-import { paper } from "./constants.js";
+import { field, mono, paper } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export interface IDocumentAnchor {
   page: number;
   quote: string;
@@ -27,11 +26,10 @@ export function DocumentReference({
       className={cn(paper, "flex w-full max-w-sm flex-col gap-3 rounded-md p-3.5")}
       {...props}
     >
-      <div className="flex items-center gap-2.5">
-        <FileTextIcon
-          aria-hidden="true"
-          className={cn("size-4", "text-muted-foreground", "rounded-sm bg-secondary p-1")}
-        />
+      <div className="flex items-start gap-2.5">
+        <RowIcon text="base">
+          <FileTextIcon aria-hidden="true" className="size-4 text-muted-foreground" />
+        </RowIcon>
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-base font-medium">{title}</span>
           <span className={cn(mono, "text-muted-foreground")}>
@@ -42,14 +40,11 @@ export function DocumentReference({
 
       <div className="flex flex-col gap-1.5">
         {anchors.map((anchor, i) => {
-          const className = cn(
-            "flex flex-col gap-1 rounded-md px-2.5 py-2 text-start transition-colors",
-            anchor.page === activePage ? field : onJump ? "hover:bg-foreground/[0.035]" : undefined,
-          );
+          const active = anchor.page === activePage;
           const content = (
-            <span className="flex flex-col gap-1">
-              <span className={cn(mono, "text-muted-foreground")}>p. {anchor.page}</span>
-              <q className="text-muted-foreground border-border border-s-2 ps-2 text-sm leading-relaxed break-words">
+            <span className="flex w-full min-w-0 flex-col gap-1">
+              <span className="font-mono text-base text-foreground">p. {anchor.page}</span>
+              <q className="border-s-2 border-border ps-2 text-sm leading-relaxed font-normal break-words text-muted-foreground">
                 {anchor.quote}
               </q>
             </span>
@@ -62,11 +57,18 @@ export function DocumentReference({
               onClick={() => onJump(anchor.page)}
               variant="ghost"
               align="start"
+              size="content"
+              fullWidth
+              className={active ? "bg-secondary" : undefined}
             >
               {content}
             </Button>
           ) : (
-            <div key={`${anchor.page}-${i}`} aria-current={i === currentIndex || undefined} className={className}>
+            <div
+              key={`${anchor.page}-${i}`}
+              aria-current={i === currentIndex || undefined}
+              className={cn("rounded-sm border px-control-x py-2", active ? field : "border-transparent")}
+            >
               {content}
             </div>
           );

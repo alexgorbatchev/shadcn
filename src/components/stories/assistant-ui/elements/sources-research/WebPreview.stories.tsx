@@ -32,6 +32,12 @@ export const Loading: Story = {
     const canvas = await within(canvasElement);
     await waitFor(() => expect(canvas.getByText("Loading preview")).toBeVisible());
     await expect(canvas.getByText("Rendered application")).not.toBeVisible();
+    const label = canvas.getByText("Loading preview").getBoundingClientRect();
+    const body = canvasElement
+      .querySelector("[data-slot='web-preview-loading']")!
+      .parentElement!.getBoundingClientRect();
+    await expect(Math.abs(label.left + label.right - body.left - body.right)).toBeLessThanOrEqual(2);
+    await expect(Math.abs(label.top + label.bottom - body.top - body.bottom)).toBeLessThanOrEqual(4);
   },
 };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };

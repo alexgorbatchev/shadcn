@@ -1,5 +1,5 @@
 import { Subscribe, type RowData } from "@tanstack/react-table";
-import { ArrowDownIcon, ArrowUpIcon, Columns3Icon } from "lucide-react";
+import { ArrowDownIcon, ArrowUpIcon, Columns3Icon, Undo2Icon } from "lucide-react";
 import type { ReactElement } from "react";
 import { Badge } from "../Badge.js";
 import { Button } from "../Button.js";
@@ -133,6 +133,7 @@ export function DataGridColumnOptions<T extends RowData>({
           table.resetColumnSizing();
         }}
       >
+        <Undo2Icon aria-hidden="true" data-icon="inline-start" />
         Reset columns
       </Button>
     </>
@@ -144,7 +145,7 @@ export function DataGridColumnOptions<T extends RowData>({
         aria-description={hiddenCount ? `${hiddenCount} hidden to fit` : undefined}
         title={hiddenCount ? `${hiddenCount} ${hiddenCount === 1 ? "column" : "columns"} hidden to fit` : undefined}
       >
-        {hiddenCount === 0 && <Columns3Icon data-icon="inline-start" aria-hidden="true" />}
+        <Columns3Icon data-icon="inline-start" aria-hidden="true" />
         {label}
         {hiddenCount > 0 && (
           <Badge aria-hidden="true" variant="secondary" className="tabular-nums">

@@ -14,7 +14,7 @@ export const JsonTable = ({ props }: BaseComponentProps<JsonProps<"Table">>) => 
   return (
     <div className="w-full min-w-0 rounded-md border border-border overflow-hidden">
       <TablePrimitive>
-        {props.caption && <TableCaption>{props.caption}</TableCaption>}
+        {props.caption && <TableCaption className="my-panel-sm">{props.caption}</TableCaption>}
         <TableHeader>
           <TableRow>
             {columns.map((col) => (

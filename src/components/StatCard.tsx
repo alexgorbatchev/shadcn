@@ -33,7 +33,7 @@ function StatCard({
           {loading ? (
             <Skeleton className="h-8 w-24" aria-label={`Loading ${label}`} />
           ) : (
-            <div className="text-2xl font-semibold tabular-nums">{value}</div>
+            <div className="min-w-0 text-2xl font-semibold wrap-break-word tabular-nums">{value}</div>
           )}
           {change && (
             <Badge

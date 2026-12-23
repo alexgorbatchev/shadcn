@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactElement } from "react";
 import { PopoverContent, PopoverTitle } from "../../Popover.js";
 import { useContextDisplay } from "../hooks/useContextDisplay.js";
-import { getContextSegments, getPercentColor } from "../utils/contextUsage.js";
+import { getContextSegments, getMeterTone, getPercentColor } from "../utils/contextUsage.js";
 import { formatTokenCount } from "../utils/tokens.js";
 import { ShareMeter } from "./ShareMeter.js";
 
@@ -22,11 +22,7 @@ export function ContextDisplayContent({ side = "top" }: IContextDisplayContentPr
             {formatTokenCount(totalTokens)} / {formatTokenCount(modelContextWindow)}
           </span>
         </div>
-        <ShareMeter
-          label="Context window used"
-          percentage={percent}
-          tone={percent > 85 ? "destructive" : percent >= 65 ? "warning" : "primary"}
-        />
+        <ShareMeter label="Context window used" percentage={percent} tone={getMeterTone(percent)} />
         {segments.length > 0 && (
           <div className="grid gap-1">
             {segments.map((segment) => (

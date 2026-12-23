@@ -13,7 +13,12 @@ type StatusTrackerProps = IDensityProps & {
   items: readonly StatusTrackerItem[];
   onItemSelect?: (item: StatusTrackerItem) => void;
 };
-const statusClasses = { success: "bg-success", warning: "bg-warning", error: "bg-destructive", unknown: "bg-muted" };
+const statusClasses = {
+  success: "bg-success",
+  warning: "bg-warning",
+  error: "bg-destructive",
+  unknown: "border border-input bg-muted",
+};
 function StatusTracker({ label, items, onItemSelect, density }: StatusTrackerProps): ReactElement {
   return (
     <TooltipProvider>

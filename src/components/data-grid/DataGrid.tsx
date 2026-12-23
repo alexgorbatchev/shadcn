@@ -33,7 +33,7 @@ import {
   type SortDirection,
   type TableState,
 } from "@tanstack/react-table";
-import { ArrowDownIcon, ArrowUpIcon, ChevronsUpDownIcon } from "lucide-react";
+import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, ChevronsUpDownIcon } from "lucide-react";
 import { useContext, useId, type AriaAttributes, type ReactElement, type ReactNode } from "react";
 import { DataGridColumnFitContext } from "./DataGridColumnFitContext.js";
 import type { IDensityProps } from "../../density/types.js";
@@ -471,6 +471,7 @@ function DataGridPagination<T extends RowData>({ table }: { table: DataGridTable
           disabled={!table.getCanPreviousPage()}
           onClick={() => table.previousPage()}
         >
+          <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
           Previous
         </Button>
         <Button
@@ -480,6 +481,7 @@ function DataGridPagination<T extends RowData>({ table }: { table: DataGridTable
           disabled={!table.getCanNextPage()}
           onClick={() => table.nextPage()}
         >
+          <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
           Next
         </Button>
       </div>

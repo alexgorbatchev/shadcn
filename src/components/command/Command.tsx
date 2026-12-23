@@ -146,7 +146,9 @@ function CommandDialog<Payload>({
           size={size}
           className={cn(
             "overflow-hidden p-0",
-            showCloseButton && "[&_[data-slot=command-input-wrapper]]:pe-10",
+            // The search field ends before the Close button and shares its centre line.
+            showCloseButton &&
+              "[&_[data-slot=command-input-wrapper]]:pe-[calc(var(--ag-panel-padding)+var(--ag-control-h))] [&_[data-slot=command-input-wrapper]]:pt-[calc(var(--ag-panel-padding)-5px)]",
             className,
           )}
           showCloseButton={showCloseButton}

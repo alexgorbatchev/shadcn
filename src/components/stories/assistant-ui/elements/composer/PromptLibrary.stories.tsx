@@ -64,6 +64,7 @@ export const ReadOnly: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("option", { name: "Source review 1 var" })).toHaveAttribute("aria-selected", "true");
+    await expect(canvas.getByRole("combobox")).toHaveAttribute("readonly");
     await waitFor(() => expect(canvas.getByText("Review {{file}} for correctness")).toBeVisible());
   },
 };

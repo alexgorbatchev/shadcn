@@ -78,6 +78,18 @@ export const FourDigitCode: Story = {
   },
 };
 
+export const PasteCode: Story = {
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await requestCode(canvasElement);
+    const code = await canvas.findByRole("textbox", { name: "Verification code" });
+    await userEvent.click(code);
+    await userEvent.paste("123-456");
+    await expect(code).toHaveValue("123456");
+    await waitFor(() => expect(args.onVerifyCode).toHaveBeenCalledWith("member@example.com", "123456"));
+  },
+};
+
 export const RequestFailure: Story = {
   args: { onRequestCode: fn(() => Promise.reject(new Error("This email cannot sign in."))) },
   play: async ({ canvasElement }) => {

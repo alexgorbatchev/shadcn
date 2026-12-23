@@ -1,5 +1,7 @@
 import { useCallback, useId, useLayoutEffect, useRef, useState, type ComponentProps, type JSX } from "react";
 
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
+
 import { Button } from "../../Button.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 import { OptionList } from "./OptionList.js";
@@ -152,6 +154,7 @@ export function QuestionFlow({
         </span>
         {currentIndex > 0 ? (
           <Button variant="ghost" disabled={isCompleting} onClick={() => setStepIndex(currentIndex - 1)}>
+            <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
             Back
           </Button>
         ) : null}
@@ -178,6 +181,11 @@ export function QuestionFlow({
         maxSelections={currentStep.maxSelections}
         onConfirm={confirm}
         confirmLabel={currentIndex === steps.length - 1 ? completeLabel : "Next"}
+        confirmIcon={
+          currentIndex === steps.length - 1 ? undefined : (
+            <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
+          )
+        }
         variant="embedded"
       />
     </div>

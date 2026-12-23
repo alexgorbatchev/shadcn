@@ -205,13 +205,13 @@ function PhoneTabs({ items, tabs, moreLabel, moreContent }: PhoneTabsProps): Rea
         <SheetContent side="bottom" density="touch" showCloseButton={false} className="max-h-[85dvh] gap-0">
           <SheetHeader className="flex-row items-center justify-between gap-control-gap py-panel-sm">
             <SheetTitle>{moreLabel}</SheetTitle>
-            <SheetClose render={<Button variant="ghost" size="icon" />}>
+            <SheetClose render={<Button variant="outline" size="icon" hitArea="large" />}>
               <XIcon />
               <span className="sr-only">Close</span>
             </SheetClose>
           </SheetHeader>
           <ScrollArea className="min-h-0 flex-1">
-            <div className="flex flex-col gap-panel px-panel pb-[max(var(--spacing-panel),env(safe-area-inset-bottom))]">
+            <div className="flex flex-col gap-panel px-panel pb-[max(var(--ag-panel-padding),env(safe-area-inset-bottom))]">
               <nav aria-label={moreLabel}>
                 <ul className="flex flex-col">
                   {moreItems.map((item) => (

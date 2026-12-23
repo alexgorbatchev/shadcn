@@ -22,6 +22,7 @@ export const Default: Story = {
     const canvas = await within(canvasElement);
     await waitFor(() => expect(canvas.getByText("Public guide")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("example.com")).toBeVisible());
+    await waitFor(() => expect(canvas.getByText("Read 1 source")).toBeVisible());
   },
 };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };

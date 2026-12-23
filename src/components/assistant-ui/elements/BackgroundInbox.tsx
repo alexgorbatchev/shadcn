@@ -2,6 +2,7 @@ import type { JSX, ComponentProps } from "react";
 import { CheckIcon, Loader2Icon, XIcon } from "lucide-react";
 import { Button } from "../../Button.js";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../Card.js";
+import { RowIcon } from "./RowIcon.js";
 
 export type BackgroundState = "running" | "ready" | "failed";
 export interface IBackgroundRun {
@@ -24,20 +25,26 @@ export function BackgroundInbox({ runs, onCollect, ...props }: IBackgroundInboxP
       <CardContent className="flex flex-col gap-control-gap">
         {runs.map((run) => {
           const content = (
-            <>
-              {run.state === "running" ? (
-                <Loader2Icon aria-hidden="true" className="size-4 shrink-0 animate-spin motion-reduce:animate-none" />
-              ) : run.state === "failed" ? (
-                <XIcon aria-hidden="true" className="size-4 shrink-0 text-destructive" />
-              ) : (
-                <CheckIcon aria-hidden="true" className="size-4 shrink-0 text-success" />
-              )}
-              <span className="flex min-w-0 flex-1 flex-col gap-control-gap">
-                <span className="truncate">{run.title}</span>
-                {run.summary && <span className="truncate text-sm text-muted-foreground">{run.summary}</span>}
+            <span className="flex w-full min-w-0 items-start gap-2">
+              <RowIcon text="base">
+                {run.state === "running" ? (
+                  <Loader2Icon aria-hidden="true" className="size-4 shrink-0 animate-spin motion-reduce:animate-none" />
+                ) : run.state === "failed" ? (
+                  <XIcon aria-hidden="true" className="size-4 shrink-0 text-destructive" />
+                ) : (
+                  <CheckIcon aria-hidden="true" className="size-4 shrink-0 text-success" />
+                )}
+              </RowIcon>
+              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+                <span className="truncate text-base">{run.title}</span>
+                {run.summary && (
+                  <span className="truncate text-sm font-normal text-muted-foreground">{run.summary}</span>
+                )}
               </span>
-              <span className="shrink-0 text-sm text-muted-foreground tabular-nums">{run.elapsed}</span>
-            </>
+              <RowIcon text="base" className="w-auto">
+                <span className="text-sm font-normal text-muted-foreground tabular-nums">{run.elapsed}</span>
+              </RowIcon>
+            </span>
           );
           return onCollect ? (
             <Button
@@ -52,7 +59,7 @@ export function BackgroundInbox({ runs, onCollect, ...props }: IBackgroundInboxP
               {content}
             </Button>
           ) : (
-            <div key={run.id} className="flex items-center gap-control-gap py-control-y">
+            <div key={run.id} className="py-control-y">
               {content}
             </div>
           );

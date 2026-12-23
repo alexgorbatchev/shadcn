@@ -52,7 +52,23 @@ export const Default: Story = {
     await chooseOption(c.getByRole("combobox", { name: "Timeline zoom" }), "Week scale");
     await expect(c.getByRole("table")).toBeVisible();
     await chooseOption(c.getByRole("combobox"), "Month scale");
-    await expect(c.getByRole("table")).toBeVisible();
+    // Each weekly label starts on the grid line of its own day.
+    for (const [label, date] of [
+      ["Oct 20", "2026-10-20"],
+      ["Oct 27", "2026-10-27"],
+    ]) {
+      const heading = c.getByRole("columnheader", { name: label });
+      const day = canvasElement.querySelector(`[data-date="${date}"]`)!;
+      await expect(heading.getBoundingClientRect().left).toBeCloseTo(day.getBoundingClientRect().left, 0);
+      await expect(heading.scrollWidth).toBeLessThanOrEqual(heading.clientWidth);
+    }
+    // The bar is level with the task's name.
+    const middle = (element: Element): number => {
+      const { top, height } = element.getBoundingClientRect();
+      return top + height / 2;
+    };
+    const bar = c.getByRole("button", { name: /^Build: / });
+    await expect(Math.abs(middle(bar) - middle(c.getByRole("button", { name: "Build" })))).toBeLessThanOrEqual(1);
   },
 };
 export const ReadOnly: Story = {

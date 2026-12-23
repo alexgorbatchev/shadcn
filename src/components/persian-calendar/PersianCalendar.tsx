@@ -40,7 +40,10 @@ function PersianCalendar({
       data-slot="calendar"
       showOutsideDays={showOutsideDays}
       captionLayout={captionLayout}
-      className={cn("group/calendar bg-background p-panel [--cell-size:var(--ag-control-h)]", className)}
+      className={cn(
+        "group/calendar bg-background p-panel [--cell-size:max(var(--ag-control-h),var(--ag-target-min))]",
+        className,
+      )}
       classNames={getCalendarClassNames({ buttonVariant, classNames })}
       components={{ DayButton: CalendarDayButton, Dropdown: CalendarDropdown, ...components }}
       {...props}

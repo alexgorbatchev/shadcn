@@ -30,7 +30,7 @@ export function ComputerUse({ url, steps, activeIndex, children, ...props }: ICo
             <span key={tint} aria-hidden className={cn("size-2 rounded-full", tint)} />
           ))}
         </span>
-        <span className={cn(field, mono, "text-muted-foreground min-w-0 flex-1 truncate rounded-full px-2.5 py-1")}>
+        <span className={cn(field, mono, "text-muted-foreground min-w-0 flex-1 truncate rounded-sm px-2.5 py-1")}>
           {url}
         </span>
       </div>

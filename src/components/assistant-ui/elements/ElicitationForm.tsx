@@ -1,13 +1,14 @@
 import { useId, type ComponentProps, type JSX } from "react";
-import { CheckIcon, PlugIcon, XIcon } from "lucide-react";
+import { ArrowUpIcon, CheckIcon, PlugIcon, XIcon } from "lucide-react";
 import { Button } from "../../Button.js";
+import { IconText } from "../../IconText.js";
 import { Input } from "../../Input.js";
 import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "../../Field.js";
 import { RadioGroup, RadioGroupItem } from "../../RadioGroup.js";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "../../Card.js";
 import { Switch } from "../../Switch.js";
+import { RowIcon } from "./RowIcon.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
-import { cn } from "../../../utils/cn.js";
 export type ElicitationState = "request" | "accepted" | "declined";
 export interface IElicitationField {
   name: string;
@@ -43,9 +44,8 @@ export function ElicitationForm({
   return (
     <Card data-testid="ElicitationForm" className="w-full max-w-sm" {...props} {...focusHandlers}>
       <CardHeader>
-        <CardTitle className="flex items-center gap-control-gap">
-          <PlugIcon aria-hidden="true" className="size-4" />
-          {server}
+        <CardTitle>
+          <IconText startEnhancer={<PlugIcon aria-hidden="true" className="size-4" />}>{server}</IconText>
         </CardTitle>
         <CardDescription>needs input · {message}</CardDescription>
       </CardHeader>
@@ -110,9 +110,11 @@ export function ElicitationForm({
         {state === "request" ? (
           <>
             <Button variant="ghost" onClick={onDecline} disabled={!onDecline}>
+              <XIcon aria-hidden="true" data-icon="inline-start" />
               Decline
             </Button>
             <Button variant="default" onClick={onAccept} disabled={missingRequired || !onAccept}>
+              <ArrowUpIcon aria-hidden="true" data-icon="inline-start" />
               Send
             </Button>
           </>
@@ -121,14 +123,16 @@ export function ElicitationForm({
             ref={receiptRef}
             role="status"
             tabIndex={-1}
-            className="flex items-center gap-1 text-sm text-muted-foreground"
+            className="flex items-start gap-1 text-sm text-muted-foreground"
           >
-            {state === "accepted" ? (
-              <CheckIcon aria-hidden="true" className={cn("size-4")} />
-            ) : (
-              <XIcon aria-hidden="true" className={cn("size-4")} />
-            )}
-            {state === "accepted" ? `Sent to ${server}` : "Declined"}
+            <RowIcon>
+              {state === "accepted" ? (
+                <CheckIcon aria-hidden="true" className="size-4" />
+              ) : (
+                <XIcon aria-hidden="true" className="size-4" />
+              )}
+            </RowIcon>
+            <span className="min-w-0 break-words">{state === "accepted" ? `Sent to ${server}` : "Declined"}</span>
           </span>
         )}
       </CardFooter>

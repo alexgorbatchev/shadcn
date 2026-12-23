@@ -1,5 +1,6 @@
 import { useId, useState, type ReactElement } from "react";
 import { format } from "date-fns";
+import { CheckIcon, XIcon } from "lucide-react";
 import type { IDensityProps } from "../../density/types.js";
 import { Field, FieldLabel, FieldGroup } from "../Field.js";
 import { Input } from "../Input.js";
@@ -23,6 +24,7 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density }:
   const [start, setStart] = useState(format(initialValue.start, "yyyy-MM-dd'T'HH:mm"));
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const isLocked = disabled || pending;
   return (
     <form
       aria-label={label}
@@ -48,15 +50,15 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density }:
         }
       }}
     >
-      <fieldset disabled={disabled || pending} className="min-w-0">
+      <fieldset disabled={isLocked} className="min-w-0">
         <legend className="sr-only">{label}</legend>
         <FieldGroup>
-          <Field>
+          <Field data-disabled={isLocked}>
             <FieldLabel htmlFor={`${id}-title`}>Title</FieldLabel>
             <Input id={`${id}-title`} name="title" required defaultValue={initialValue.title} />
           </Field>
           <div className="grid gap-3 sm:grid-cols-2">
-            <Field>
+            <Field data-disabled={isLocked}>
               <FieldLabel htmlFor={`${id}-start`}>Start</FieldLabel>
               <Input
                 id={`${id}-start`}
@@ -67,7 +69,7 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density }:
                 onChange={(event) => setStart(event.target.value)}
               />
             </Field>
-            <Field>
+            <Field data-disabled={isLocked}>
               <FieldLabel htmlFor={`${id}-end`}>End</FieldLabel>
               <Input
                 id={`${id}-end`}
@@ -79,7 +81,7 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density }:
               />
             </Field>
           </div>
-          <Field orientation="horizontal">
+          <Field orientation="horizontal" data-disabled={isLocked}>
             <Checkbox id={`${id}-all-day`} name="allDay" defaultChecked={initialValue.allDay} />
             <FieldLabel htmlFor={`${id}-all-day`}>All day</FieldLabel>
           </Field>
@@ -90,11 +92,13 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density }:
           )}
           <div className="flex flex-wrap justify-end gap-2">
             {onCancel && (
-              <Button type="button" variant="outline" onClick={onCancel}>
+              <Button type="button" variant="outline" disabled={isLocked} onClick={onCancel}>
+                <XIcon data-icon="inline-start" />
                 Cancel
               </Button>
             )}
-            <Button type="submit" loading={pending}>
+            <Button type="submit" disabled={isLocked} loading={pending}>
+              <CheckIcon data-icon="inline-start" />
               Save event
             </Button>
           </div>

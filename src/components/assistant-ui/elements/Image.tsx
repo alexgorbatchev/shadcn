@@ -295,12 +295,9 @@ export function ImageRegenerateButton({ onRegenerate }: IRegenerateButtonProps):
         data-slot="image-regenerate"
         aria-label="Regenerate image"
         variant="ghost"
+        size="icon"
       >
-        <RefreshCwIcon
-          aria-hidden="true"
-          data-icon="inline-start"
-          className={cn(isRegenerating && "animate-spin motion-reduce:animate-none")}
-        />
+        <RefreshCwIcon aria-hidden="true" className={cn(isRegenerating && "animate-spin motion-reduce:animate-none")} />
       </Button>
       {error !== null ? (
         <p role="alert" className="basis-full text-sm text-destructive">
@@ -343,8 +340,9 @@ export function ImageActions({ part, onRegenerate }: IImageActionsProps): JSX.El
         data-slot="image-download"
         aria-label="Download image"
         variant="ghost"
+        size="icon"
       >
-        <DownloadIcon aria-hidden="true" data-icon="inline-start" />
+        <DownloadIcon aria-hidden="true" />
       </Button>
       <Button
         type="button"
@@ -368,8 +366,9 @@ export function ImageActions({ part, onRegenerate }: IImageActionsProps): JSX.El
         data-slot="image-copy"
         aria-label="Copy image"
         variant="ghost"
+        size="icon"
       >
-        <CopyIcon aria-hidden="true" data-icon="inline-start" />
+        <CopyIcon aria-hidden="true" />
       </Button>
       {onRegenerate && <ImageRegenerateButton key={part.image} onRegenerate={onRegenerate} />}
       {feedback?.status === "error" ? (

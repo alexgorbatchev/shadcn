@@ -4,7 +4,15 @@ import type { KeyboardEvent } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import { useEffect, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../../carousel/Carousel";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselControls,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "../../carousel/Carousel";
+import { Card, CardContent } from "../../Card";
 import { DirectionProvider } from "../../DirectionProvider";
 import { Input } from "../../Input";
 import { Button } from "../../Button";
@@ -68,6 +76,46 @@ export const Horizontal: Story = {
     await userEvent.keyboard("{ArrowLeft}");
     await expect(canvas.getByLabelText("Current slide")).toHaveTextContent("2 of 3");
     await expect(args.onKeyDown).toHaveBeenCalled();
+  },
+};
+/** `CarouselControls` puts the arrows under the slides, for a carousel as wide as the card that would clip them. */
+export const ControlsBelow: Story = {
+  render: (args) => (
+    <Card className="w-72">
+      <CardContent>
+        <Carousel {...args}>
+          <CarouselContent>
+            {Array.from({ length: 3 }, (_, index) => (
+              <CarouselItem key={index} aria-label={`${index + 1} of 3`}>
+                <div className="flex h-32 items-center justify-center border border-border">Project {index + 1}</div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselControls>
+            <CarouselPrevious />
+            <CarouselNext />
+          </CarouselControls>
+        </Carousel>
+      </CardContent>
+    </Card>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const carousel = canvas.getByRole("region", { name: "Featured projects" }).getBoundingClientRect();
+    const slides = canvasElement.querySelector('[data-slot="carousel-content"]')!.getBoundingClientRect();
+    const previous = canvas.getByRole("button", { name: "Previous slide" });
+    const next = canvas.getByRole("button", { name: "Next slide" });
+    for (const button of [previous, next]) {
+      const bounds = button.getBoundingClientRect();
+      await expect(bounds.top).toBeGreaterThan(slides.bottom);
+      await expect(bounds.bottom).toBeLessThanOrEqual(carousel.bottom + 0.5);
+      await expect(bounds.left).toBeGreaterThanOrEqual(carousel.left);
+      await expect(bounds.right).toBeLessThanOrEqual(carousel.right);
+    }
+    await expect(previous.getBoundingClientRect().right).toBeLessThan(next.getBoundingClientRect().left);
+    await waitFor(() => expect(next).toBeEnabled());
+    await userEvent.click(next);
+    await waitFor(() => expect(previous).toBeEnabled());
   },
 };
 export const Vertical: Story = {

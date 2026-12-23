@@ -24,7 +24,16 @@ export const Default: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = await within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Deep" }));
+    const fast = canvas.getByRole("button", { name: "Fast" });
+    const deep = canvas.getByRole("button", { name: "Deep" });
+    await expect(fast).toHaveAttribute("aria-pressed", "true");
+    await expect(deep).toHaveAttribute("aria-pressed", "false");
+    // Joined buttons share one border, so the first is a pixel wider.
+    const widthDifference = fast.getBoundingClientRect().width - deep.getBoundingClientRect().width;
+    await expect(Math.abs(widthDifference)).toBeLessThanOrEqual(1);
+    await userEvent.click(fast);
+    await expect(args.onModelChange).not.toHaveBeenCalled();
+    await userEvent.click(deep);
     await expect(args.onModelChange).toHaveBeenCalledWith("Deep");
     await userEvent.click(canvas.getByRole("switch", { name: "Include sources" }));
     await expect(args.onToggle).toHaveBeenCalledWith("sources");
@@ -43,5 +52,16 @@ export const ReadOnly: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
     await expect(canvas.getByRole("switch", { name: "Include sources" })).toHaveAttribute("aria-disabled", "true");
+  },
+};
+export const ReadOnlyModel: Story = {
+  ...Default,
+  args: { ...Default.args, onModelChange: undefined, onSystemPromptChange: undefined },
+  play: async ({ canvasElement }) => {
+    const models = within(within(canvasElement).getByRole("group", { name: "model" }));
+    await expect(models.getByText("Fast")).toHaveAttribute("aria-current", "true");
+    await expect(models.getByText("Deep")).not.toHaveAttribute("aria-current");
+    await expect(models.queryByRole("button")).not.toBeInTheDocument();
+    await expect(within(canvasElement).getByRole("textbox", { name: "System prompt" })).toHaveAttribute("readonly");
   },
 };

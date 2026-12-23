@@ -1,6 +1,7 @@
 import { within } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, fn } from "storybook/test";
+import { expectCentredOn } from "../geometry.js";
 import { ToolError } from "../../../../assistant-ui/elements/ToolError.js";
 const meta: Meta<typeof ToolError> = {
   component: ToolError,
@@ -23,6 +24,7 @@ export const Default: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = await within(canvasElement);
+    await expectCentredOn(canvasElement.querySelector("svg")!, canvas.getByText("package.json"));
     await userEvent.click(canvas.getByRole("button", { name: "Retry" }));
     await expect(args.onRetry).toHaveBeenCalledOnce();
     await userEvent.click(canvas.getByRole("button", { name: "Skip" }));

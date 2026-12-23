@@ -32,6 +32,10 @@ export const Existing: Story = {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText("memory")).toBeVisible());
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
+    const text = canvas.getByText("Uses Neovim");
+    const label = text.getBoundingClientRect();
+    const chip = text.parentElement!.getBoundingClientRect();
+    await expect(label.left - chip.left).toBeCloseTo(chip.right - label.right, 0);
   },
 };
 export const Empty: Story = {

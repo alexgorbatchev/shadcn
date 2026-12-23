@@ -22,7 +22,7 @@ import { DeleteConfirmationExample } from "../helpers";
 import { Button } from "../../Button";
 import { DensityProvider } from "../../DensityProvider";
 import { DirectionProvider } from "../../DirectionProvider";
-import { BellIcon } from "lucide-react";
+import { BellIcon, CheckIcon } from "lucide-react";
 
 const meta: Meta<typeof AlertDialog> = {
   title: "@alexgorbatchev/shadcn/components/overlays/AlertDialog",
@@ -122,6 +122,7 @@ function PermissionConfirmationExample({
                   setIsOpen(false);
                 }}
               >
+                <CheckIcon aria-hidden="true" data-icon="inline-start" />
                 Allow
               </AlertDialogAction>
             </AlertDialogFooter>

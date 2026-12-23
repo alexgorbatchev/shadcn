@@ -602,6 +602,14 @@ export const StatusRows: Story = {
     const canvas = within(canvasElement);
     await expect(canvasElement.querySelectorAll("[data-slot='tree-item-leading']")).toHaveLength(8);
     await expect(canvasElement.querySelectorAll("[data-slot='tree-item-status']")).toHaveLength(7);
+    // A row whose status is a control lines up with, and is as tall as, a row whose status is a plain icon.
+    const rows = canvas.getAllByRole("treeitem").map((item) => item.closest("[data-slot=tree-item]") ?? item);
+    const boxes = rows.map((row) => ({
+      labelLeft: row.querySelector(".truncate")!.getBoundingClientRect().left,
+      height: row.getBoundingClientRect().height,
+    }));
+    await expect(new Set(boxes.map((box) => box.labelLeft)).size).toBe(1);
+    await expect(new Set(boxes.map((box) => box.height)).size).toBe(1);
     const control = canvas.getByRole("button", { name: "Mark Pricing page copy as reviewed" });
     await expect(control).toHaveAttribute("tabindex", "-1");
     await userEvent.click(control);

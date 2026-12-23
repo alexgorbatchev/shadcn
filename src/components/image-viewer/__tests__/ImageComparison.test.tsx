@@ -128,6 +128,37 @@ test("the toolbar sits above a wide fullscreen comparison in one row and side-by
     .toBeGreaterThan(100);
 });
 
+test("toolbar controls stay inset in the frame, and on a phone every group shares both edges", async () => {
+  const comparison = (width: number, mode: "toggle" | "side-by-side") => (
+    <div style={{ width, height: 600 }}>
+      <ImageComparison key={mode} before={{ ...before, src: "data:," }} after={after} defaultMode={mode} />
+    </div>
+  );
+  const screen = await render(comparison(528, "toggle"));
+  await expect.element(screen.getByText(/^Pixels cannot be read/)).toBeVisible();
+  const toolbar = () => screen.getByRole("group", { name: "Comparison controls" }).element();
+  const expectInset = () => {
+    const frame = toolbar().getBoundingClientRect();
+    for (const element of toolbar().querySelectorAll("button, label, p, [role=switch]")) {
+      const bounds = element.getBoundingClientRect();
+      if (bounds.width <= 1) continue;
+      expect(bounds.left).toBeGreaterThanOrEqual(frame.left + 7.5);
+      expect(bounds.right).toBeLessThanOrEqual(frame.right - 7.5);
+    }
+  };
+  expectInset();
+  for (const mode of ["toggle", "side-by-side"] as const) {
+    await screen.rerender(comparison(340, mode));
+    await expect.element(screen.getByText(/^Pixels cannot be read/)).toBeVisible();
+    expectInset();
+    const frame = toolbar().getBoundingClientRect();
+    const endOf = (name: string): number =>
+      screen.getByRole("button", { name, exact: true }).element().getBoundingClientRect().right;
+    const lineEnds = ["Side by side", "Original size", mode === "toggle" ? "Hold to show before" : "Vertical"];
+    for (const name of lineEnds) expect(endOf(name)).toBeCloseTo(frame.right - 8, 0);
+  }
+});
+
 test("gallery compare-all preserves every card footer and scrolls to the last option on a phone", async () => {
   await page.viewport(390, 844);
   const items = [

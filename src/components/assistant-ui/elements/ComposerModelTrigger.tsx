@@ -13,7 +13,7 @@ export function ComposerModelTrigger({ model, open, ...props }: IComposerModelTr
       {...props}
     >
       {model}
-      <ChevronDownIcon aria-hidden="true" data-icon="inline-start" />
+      <ChevronDownIcon aria-hidden="true" data-icon="inline-end" />
     </Button>
   );
 }

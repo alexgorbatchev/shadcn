@@ -24,7 +24,7 @@ export function AgentHandoff({
         <span
           className={cn(
             field,
-            "text-muted-foreground flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm transition-opacity duration-500",
+            "text-muted-foreground flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-sm transition-opacity duration-500",
             settled && "border-dashed",
           )}
         >
@@ -39,8 +39,8 @@ export function AgentHandoff({
 
         <span
           className={cn(
-            "flex items-center gap-1.5 rounded-full px-2.5 py-1 text-sm transition-colors duration-500",
-            settled ? cn(field, "text-foreground") : "bg-primary/15 text-primary",
+            "flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-sm transition-colors duration-500",
+            settled ? cn(field, "text-foreground") : "border-transparent bg-primary/15 text-primary",
           )}
         >
           <BotIcon aria-hidden="true" className={cn("size-3.5")} />

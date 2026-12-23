@@ -14,9 +14,10 @@ type ToolErrorProps = Omit<
   onSkip?: () => void;
 };
 import type { ComponentProps } from "react";
-import { AlertCircleIcon, Loader2Icon, RotateCwIcon } from "lucide-react";
+import { AlertCircleIcon, Loader2Icon, RotateCcwIcon, SkipForwardIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { field, mono, paper } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export function ToolError({
   name,
   target,
@@ -36,8 +37,10 @@ export function ToolError({
       className={cn(cn(paper, "flex w-full max-w-sm flex-col gap-3 rounded-md p-3.5"), className)}
       {...props}
     >
-      <div className="flex items-center gap-2.5">
-        <AlertCircleIcon aria-hidden="true" className={cn("size-4", "text-destructive")} />
+      <div className="flex items-baseline gap-2.5">
+        <RowIcon text="base">
+          <AlertCircleIcon aria-hidden="true" className="size-4 text-destructive" />
+        </RowIcon>
         <span className={cn(mono, "text-muted-foreground min-w-0 wrap-anywhere")}>{name}</span>
         <span className="text-foreground min-w-0 flex-1 truncate text-base">{target}</span>
         <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>
@@ -46,16 +49,14 @@ export function ToolError({
       </div>
 
       <div
-        className={cn(
-          field,
-          "rounded-md px-3 py-2 font-mono text-[11px] leading-relaxed break-words text-destructive text-destructive",
-        )}
+        className={cn(field, "rounded-md px-3 py-2 font-mono text-[11px] leading-relaxed break-words text-destructive")}
       >
         {message}
       </div>
 
       <div className="flex items-center justify-end gap-2">
         <Button type="button" onClick={onSkip} disabled={!onSkip} variant="ghost">
+          <SkipForwardIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
           Skip
         </Button>
         <Button type="button" onClick={onRetry} disabled={retrying} variant="ghost">
@@ -66,7 +67,7 @@ export function ToolError({
               className={cn("animate-spin motion-reduce:animate-none")}
             />
           ) : (
-            <RotateCwIcon aria-hidden="true" data-icon="inline-start" />
+            <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
           )}
           {retrying ? "Retrying" : "Retry"}
         </Button>

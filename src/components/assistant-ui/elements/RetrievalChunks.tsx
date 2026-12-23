@@ -12,7 +12,8 @@ type RetrievalChunksProps = Omit<
 import type { ComponentProps } from "react";
 import { DatabaseIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono, paper } from "./constants.js";
+import { mono, paper } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 import { ShimmerLabel } from "./ShimmerLabel.js";
 import { announced, pct, take } from "../utils/range.js";
 export interface IRetrievalChunk {
@@ -39,19 +40,23 @@ export function RetrievalChunks({
     >
       <span
         className={cn(
-          field,
-          "text-muted-foreground inline-flex w-fit items-center gap-1.5 rounded-full px-3.5 py-2 text-sm",
+          "bg-secondary",
+          "text-muted-foreground inline-flex w-fit max-w-full items-start gap-1.5 rounded-sm px-3 py-1.5 text-sm",
         )}
       >
-        <DatabaseIcon aria-hidden="true" className={cn("size-4")} />
-        {query}
+        <RowIcon>
+          <DatabaseIcon aria-hidden="true" className="size-4" />
+        </RowIcon>
+        <span className="min-w-0 wrap-anywhere">{query}</span>
       </span>
 
       <div className="text-muted-foreground text-sm">
         {searching ? (
           <ShimmerLabel>Retrieving</ShimmerLabel>
         ) : (
-          <span className="fade-in animate-in duration-300">{chunks.length} passages above threshold</span>
+          <span className="fade-in animate-in duration-300">
+            {chunks.length} {chunks.length === 1 ? "passage" : "passages"} above threshold
+          </span>
         )}
       </div>
 
@@ -71,7 +76,7 @@ export function RetrievalChunks({
                 className={cn(
                   mono,
                   "shrink-0 tabular-nums",
-                  chunk.score >= 0.8 ? "text-success text-success" : "text-muted-foreground",
+                  chunk.score >= 0.8 ? "text-success" : "text-muted-foreground",
                 )}
               >
                 {chunk.score.toFixed(2)}

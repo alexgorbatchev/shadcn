@@ -37,21 +37,21 @@ export function MapAnswer({ pins, activeId, route, onSelect, ...props }: IMapAns
               strokeWidth="1.2"
               strokeDasharray="3 2"
               strokeLinecap="round"
-              className="stroke-primary/60 stroke-primary/60"
+              className="stroke-primary/60"
             />
           )}
         </svg>
 
         {pins.map((pin) => {
           const className =
-            "focus-visible:ring-foreground/30 absolute flex size-6 -translate-x-1/2 -/2 items-center justify-center rounded-full outline-none focus-visible:ring-1";
+            "focus-visible:ring-foreground/30 absolute flex size-6 touch-target -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full outline-none focus-visible:ring-1";
           const content = (
             <span
               className={cn(
                 "block rounded-full border-2 transition-all duration-200 motion-reduce:transition-none",
                 pin.id === activeId
-                  ? "border-background size-3.5 bg-primary bg-primary"
-                  : "border-background bg-foreground/45 size-2.5",
+                  ? "border-background size-3.5 bg-primary"
+                  : "border-background size-2.5 bg-muted-foreground",
               )}
             />
           );
@@ -83,16 +83,13 @@ export function MapAnswer({ pins, activeId, route, onSelect, ...props }: IMapAns
         })}
       </div>
 
-      <div className="flex flex-col">
+      <div className="flex flex-col gap-1 p-2">
         {pins.map((pin) => {
-          const className = cn(
-            "border-foreground/[0.06] flex items-baseline gap-2 border-t px-3.5 py-2 text-start transition-colors",
-            pin.id === activeId ? "bg-foreground/[0.03]" : onSelect ? "hover:bg-foreground/[0.02]" : undefined,
-          );
+          const active = pin.id === activeId;
           const content = (
-            <span className="flex w-full items-baseline gap-2">
-              <span className="text-foreground/85 min-w-0 flex-1 truncate text-base">{pin.label}</span>
-              <span className={cn(mono, "text-muted-foreground shrink-0")}>{pin.detail}</span>
+            <span className="flex w-full min-w-0 items-baseline gap-2">
+              <span className="min-w-0 flex-1 truncate text-base text-foreground">{pin.label}</span>
+              <span className={cn(mono, "shrink-0 font-normal text-muted-foreground")}>{pin.detail}</span>
             </span>
           );
           return onSelect ? (
@@ -101,13 +98,20 @@ export function MapAnswer({ pins, activeId, route, onSelect, ...props }: IMapAns
               type="button"
               variant="ghost"
               align="start"
-              aria-current={pin.id === activeId || undefined}
+              size="content"
+              fullWidth
+              className={active ? "bg-secondary" : undefined}
+              aria-current={active || undefined}
               onClick={() => onSelect(pin.id)}
             >
               {content}
             </Button>
           ) : (
-            <div key={pin.id} aria-current={pin.id === activeId || undefined} className={className}>
+            <div
+              key={pin.id}
+              aria-current={active || undefined}
+              className={cn("rounded-sm border px-control-x py-2", active ? field : "border-transparent")}
+            >
               {content}
             </div>
           );

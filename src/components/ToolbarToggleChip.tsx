@@ -133,7 +133,7 @@ export function ToolbarToggleChip({
       focusableWhenDisabled
       className={cn(
         buttonVariants({ variant: "outline", size: hideLabel ? "icon-sm" : "sm" }),
-        "rounded-full bg-secondary/70 text-muted-foreground hover:text-foreground",
+        "bg-secondary/70 text-muted-foreground hover:text-foreground",
         !hideLabel && "gap-1.5 ps-2.5 pe-3",
         "data-[pressed=true]:border-primary data-[pressed=true]:bg-primary/15 data-[pressed=true]:text-foreground",
         "data-[pressed=mixed]:border-dashed data-[pressed=mixed]:border-primary data-[pressed=mixed]:bg-primary/5 data-[pressed=mixed]:text-foreground",

@@ -54,7 +54,7 @@ function Toast({ density, className, ...props }: ToastProps): ReactElement {
       data-slot="toast"
       className={(state) =>
         cn(
-          "group/toast pointer-events-auto absolute right-0 bottom-0 w-full rounded-md border border-frame-edge bg-popover text-popover-foreground shadow-frame outline-none select-none focus-visible:ring-1 focus-visible:ring-ring [--offset-y:calc(var(--toast-offset-y)*-1-var(--toast-index)*var(--spacing-panel))] [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--offset-y)+var(--toast-swipe-movement-y)))] transition-[transform,opacity] duration-120 ease-out data-limited:opacity-0 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none",
+          "group/toast pointer-events-auto absolute right-0 bottom-0 w-full rounded-md border border-frame-edge bg-popover text-popover-foreground shadow-frame outline-none select-none focus-visible:ring-1 focus-visible:ring-ring [--offset-y:calc(var(--toast-offset-y)*-1-var(--toast-index)*var(--ag-panel-padding))] [transform:translateX(var(--toast-swipe-movement-x))_translateY(calc(var(--offset-y)+var(--toast-swipe-movement-y)))] transition-[transform,opacity] duration-120 ease-out data-limited:opacity-0 data-starting-style:opacity-0 data-ending-style:opacity-0 motion-reduce:transition-none",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -122,7 +122,7 @@ function ToastClose({
   analytics,
   className,
   children,
-  render = <Button variant="ghost" size="icon-sm" />,
+  render = <Button variant="outline" size="icon-sm" hitArea="large" />,
   ...props
 }: ToastPrimitive.Close.Props & IAnalyticsProps): ReactElement {
   const trackedOnClick = useAnalyticsCallback("ToastClose", analytics, { name: "ui.activate" }, props.onClick);

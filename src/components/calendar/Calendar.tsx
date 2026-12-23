@@ -29,7 +29,10 @@ function Calendar({
       showOutsideDays={showOutsideDays}
       captionLayout={captionLayout}
       locale={locale}
-      className={cn("group/calendar bg-background p-panel [--cell-size:var(--ag-control-h)]", className)}
+      className={cn(
+        "group/calendar bg-background p-panel [--cell-size:max(var(--ag-control-h),var(--ag-target-min))]",
+        className,
+      )}
       formatters={{
         formatMonthDropdown: (date) => date.toLocaleString(locale?.code, { month: "short" }),
         ...formatters,
@@ -60,7 +63,7 @@ function CalendarDayButton({ className, day, modifiers, ...props }: ComponentPro
       data-range-middle={modifiers.range_middle}
       className={cn(
         buttonVariants({ variant: "ghost", size: "icon" }),
-        "relative size-(--cell-size) border-0 p-0 font-normal data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground",
+        "relative size-(--cell-size) border-0 p-0 font-normal data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:bg-transparent data-[range-middle=true]:text-foreground",
         className,
       )}
       {...props}

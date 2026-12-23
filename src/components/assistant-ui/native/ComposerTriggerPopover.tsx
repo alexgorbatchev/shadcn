@@ -6,7 +6,7 @@ import {
   type DirectiveFormatter,
   type TriggerItem,
 } from "@assistant-ui/react";
-import { ChevronLeftIcon, ChevronRightIcon, SparklesIcon } from "lucide-react";
+import { ArrowLeftIcon, ChevronRightIcon, SparklesIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 type IconComponent = FC<{
   className?: string;
@@ -92,7 +92,7 @@ const Categories: FC<CategoriesProps> = ({ iconMap, fallbackIcon, emptyLabel }) 
                 <CategoryGlyph aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
                 {cat.label}
               </span>
-              <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
+              <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground rtl:rotate-180" />
             </ComposerPrimitive.TriggerPopoverCategoryItem>
           );
         })}
@@ -122,7 +122,7 @@ const Items: FC<ItemsProps> = ({ iconMap, fallbackIcon, backLabel, emptyLabel, l
               />
             }
           >
-            <ChevronLeftIcon aria-hidden="true" className="size-3.5 shrink-0" />
+            <ArrowLeftIcon aria-hidden="true" className="size-3.5 shrink-0 rtl:rotate-180" />
             {backLabel}
           </ComposerPrimitive.TriggerPopoverBack>
 

@@ -41,11 +41,10 @@ export function CodeRunner({
             {state === "running" ? (
               <Loader2Icon
                 aria-hidden="true"
-                data-icon="inline-start"
                 className={cn(state === "running" && "animate-spin motion-reduce:animate-none")}
               />
             ) : (
-              <PlayIcon aria-hidden="true" data-icon="inline-start" />
+              <PlayIcon aria-hidden="true" />
             )}
           </Button>
         ) : null}

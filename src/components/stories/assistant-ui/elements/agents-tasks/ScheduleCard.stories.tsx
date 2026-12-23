@@ -2,6 +2,7 @@ import { within } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, fn } from "storybook/test";
 import { ScheduleCard } from "../../../../assistant-ui/elements/ScheduleCard.js";
+import { expectCentredOn } from "../geometry.js";
 const meta: Meta<typeof ScheduleCard> = {
   component: ScheduleCard,
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/agents-tasks/ScheduleCard",
@@ -22,6 +23,8 @@ export const Default: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = await within(canvasElement);
     await expect(canvas.getByRole("switch", { name: "Pause Review source" })).toBeChecked();
+    const run = canvas.getByText("Today");
+    await expectCentredOn(run.parentElement!.querySelector("svg")!, run);
     await userEvent.click(canvas.getByRole("switch"));
     await expect(args.onToggle).toHaveBeenCalledOnce();
   },

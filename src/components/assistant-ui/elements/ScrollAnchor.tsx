@@ -1,8 +1,8 @@
-import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
+import { Button } from "../../Button.js";
 import { useLayoutEffect, useRef, type ComponentProps, type JSX } from "react";
 import { ArrowDownIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, inkButton, paper } from "./constants.js";
+import { field, paper } from "./constants.js";
 export interface IScrollAnchorMessage {
   role: "user" | "assistant";
   text: string;
@@ -81,18 +81,16 @@ export function ScrollAnchor({
         </div>
       </div>
       {!isFollowing && unreadCount > 0 ? (
-        <AnalyticsButton
-          component="ScrollAnchor"
+        <Button
           type="button"
+          size="sm"
+          hitArea="large"
           onClick={() => onFollowingChange(true)}
-          className={cn(
-            inkButton,
-            "absolute bottom-2 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full px-3 py-1 text-sm",
-          )}
+          className="absolute bottom-2 left-1/2 -translate-x-1/2"
         >
-          <ArrowDownIcon aria-hidden="true" className={cn("size-4")} />
+          <ArrowDownIcon aria-hidden="true" data-icon="inline-start" />
           {unreadCount} new {unreadCount === 1 ? "message" : "messages"}
-        </AnalyticsButton>
+        </Button>
       ) : null}
     </div>
   );

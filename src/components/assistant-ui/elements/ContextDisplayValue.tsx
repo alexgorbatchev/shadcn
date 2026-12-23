@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import { useContextDisplay } from "../hooks/useContextDisplay.js";
-import { getStrokeColor } from "../utils/contextUsage.js";
+import { getMeterTone, getStrokeColor } from "../utils/contextUsage.js";
 import { formatTokenCount } from "../utils/tokens.js";
 import { ShareMeter } from "./ShareMeter.js";
 
@@ -19,7 +19,7 @@ export function ContextDisplayValue({ variant }: IContextDisplayValueProps): Rea
   if (variant === "bar")
     return (
       <span data-testid="ContextDisplayValue" className="flex items-center gap-1.5">
-        <ShareMeter label="Context window used" percentage={percent} size="compact" />
+        <ShareMeter label="Context window used" percentage={percent} tone={getMeterTone(percent)} size="compact" />
         <span className="tabular-nums">
           {formatTokenCount(totalTokens)} ({Math.round(percent)}%)
         </span>

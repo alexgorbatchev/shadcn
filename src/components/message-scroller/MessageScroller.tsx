@@ -97,10 +97,10 @@ function MessageScrollerButton({
       direction={direction}
       behavior={isReducedMotion ? "instant" : behavior}
       className={cn(
-        "absolute left-1/2 -translate-x-1/2 border-border bg-background text-foreground transition-opacity duration-120 motion-reduce:transition-none hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:opacity-0 data-[active=true]:opacity-100 data-[direction=end]:bottom-4 data-[direction=start]:top-4 data-[direction=start]:[&_svg]:rotate-180",
+        "absolute left-1/2 -translate-x-1/2 border-input bg-background text-foreground transition-opacity duration-120 motion-reduce:transition-none hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:opacity-0 data-[active=true]:opacity-100 data-[direction=end]:bottom-4 data-[direction=start]:top-4 data-[direction=start]:[&_svg]:rotate-180",
         className,
       )}
-      render={render ?? <Button density={density} variant={variant} size={size} />}
+      render={render ?? <Button density={density} variant={variant} size={size} hitArea="large" />}
       {...props}
       onClick={trackedOnClick}
     >

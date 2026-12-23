@@ -12,6 +12,7 @@ import {
   type MCPConnectionState,
 } from "@assistant-ui/react-mcp";
 import {
+  KeyRoundIcon,
   Loader2Icon,
   PlugIcon,
   PlugZapIcon,
@@ -19,6 +20,7 @@ import {
   ServerIcon,
   ShieldAlertIcon,
   Trash2Icon,
+  UnplugIcon,
   XIcon,
 } from "lucide-react";
 import { Badge } from "../../Badge.js";
@@ -27,6 +29,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Input } from "../../Input.js";
 import { Label } from "../../Label.js";
 import { Separator } from "../../Separator.js";
+import { RowIcon } from "../elements/RowIcon.js";
 import { STATUS_LABEL } from "../utils/mcpConfigState.js";
 import { useCustomServersSection } from "../hooks/useCustomServersSection.js";
 import { useServerActionFocus } from "../hooks/useServerActionFocus.js";
@@ -72,7 +75,7 @@ export function McpConfigDialog({ children }: McpConfigDialog.Props): ReactEleme
           ? undefined
           : (children ?? (
               <>
-                <PlugIcon aria-hidden="true" className="size-4 shrink-0" />
+                <PlugIcon aria-hidden="true" data-icon="inline-start" />
                 MCP servers
               </>
             ))}
@@ -143,12 +146,9 @@ const CustomServersSection: FC = () => {
         <McpManagerPrimitive.AddCustomTrigger ref={addTriggerRef} onClick={openForm} asChild>
           <AnalyticsButton
             component="CustomServersSection"
-            className={cn(
-              buttonVariants({ variant: "default" }),
-              "aui-mcp-add-trigger h-control justify-start gap-2 rounded-md px-3 text-sm",
-            )}
+            className={cn(buttonVariants({ variant: "default" }), "aui-mcp-add-trigger")}
           >
-            <PlusIcon aria-hidden="true" className="size-4 shrink-0" />
+            <PlusIcon aria-hidden="true" data-icon="inline-start" />
             Add server
           </AnalyticsButton>
         </McpManagerPrimitive.AddCustomTrigger>
@@ -180,9 +180,8 @@ const ServerCard: FC = () => {
           <div className="flex items-center gap-1">
             <ServerActions />
             <McpServerPrimitive.RemoveButton asChild>
-              <Button variant="ghost">
-                <Trash2Icon aria-hidden="true" className="size-4 shrink-0" />
-                <span className="sr-only">Remove</span>
+              <Button variant="ghost" size="icon" aria-label="Remove">
+                <Trash2Icon aria-hidden="true" />
               </Button>
             </McpServerPrimitive.RemoveButton>
           </div>
@@ -242,8 +241,10 @@ const ServerError: FC = () => {
   if (!message) return null;
   return (
     <div className="border-destructive/40 bg-destructive/5 text-destructive flex items-start gap-2 rounded-md border px-2 py-1.5 text-sm">
-      <ShieldAlertIcon aria-hidden="true" className="size-3.5 shrink-0" />
-      <span className="break-words">{message}</span>
+      <RowIcon>
+        <ShieldAlertIcon aria-hidden="true" className="size-3.5" />
+      </RowIcon>
+      <span className="min-w-0 break-words">{message}</span>
     </div>
   );
 };
@@ -265,6 +266,7 @@ const ServerActions: FC = () => {
           component="ServerActions"
           className={cn(buttonVariants({ variant: "default" }), "aui-mcp-server-authorize h-control-sm gap-2 text-sm")}
         >
+          <KeyRoundIcon aria-hidden="true" data-icon="inline-start" />
           Authorize
         </AnalyticsLink>
       </McpServerPrimitive.OAuthLink>
@@ -273,6 +275,7 @@ const ServerActions: FC = () => {
           component="ServerActions"
           className={cn(buttonVariants({ variant: "default" }), "aui-mcp-server-disconnect h-control-sm text-sm")}
         >
+          <UnplugIcon aria-hidden="true" data-icon="inline-start" />
           Disconnect
         </AnalyticsButton>
       </McpServerPrimitive.DisconnectButton>
@@ -294,9 +297,8 @@ const AddServerForm: FC<AddServerFormContract> = ({ onClose }) => {
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-medium">New server</h4>
           <McpAddFormPrimitive.Cancel asChild>
-            <Button type="button" variant="ghost">
-              <XIcon aria-hidden="true" className="size-4 shrink-0" />
-              <span className="sr-only">Close form</span>
+            <Button type="button" variant="ghost" size="icon" aria-label="Close form">
+              <XIcon aria-hidden="true" />
             </Button>
           </McpAddFormPrimitive.Cancel>
         </div>
@@ -336,11 +338,15 @@ const AddServerForm: FC<AddServerFormContract> = ({ onClose }) => {
         <div className="flex justify-end gap-2">
           <McpAddFormPrimitive.Cancel asChild>
             <Button type="button" variant="ghost">
+              <XIcon aria-hidden="true" data-icon="inline-start" />
               Cancel
             </Button>
           </McpAddFormPrimitive.Cancel>
           <McpAddFormPrimitive.Submit asChild>
-            <Button type="submit">Add server</Button>
+            <Button type="submit">
+              <PlusIcon aria-hidden="true" data-icon="inline-start" />
+              Add server
+            </Button>
           </McpAddFormPrimitive.Submit>
         </div>
       </div>

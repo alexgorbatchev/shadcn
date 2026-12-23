@@ -13,6 +13,7 @@ export interface IImageZoomToggleProps extends IDensityProps {
   /** `fill` stretches the options across the parent width. */
   layout?: "content" | "fill";
   disabled?: boolean;
+  className?: string;
 }
 
 /**
@@ -27,6 +28,7 @@ export function ImageZoomToggle({
   orientation = "horizontal",
   layout = "content",
   disabled = false,
+  className,
   density,
 }: IImageZoomToggleProps): ReactElement {
   return (
@@ -44,6 +46,7 @@ export function ImageZoomToggle({
       layout={layout}
       disabled={disabled}
       density={density}
+      className={className}
     >
       <ToggleGroupItem value="fit">Fit to screen</ToggleGroupItem>
       <ToggleGroupItem value="original">Original size</ToggleGroupItem>

@@ -29,10 +29,12 @@ function DashboardLayout({
       <PageHeader title={title} description={description} actions={actions} />
       {filters}
       {stats.length > 0 && (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {stats.map(({ id, ...stat }) => (
-            <StatCard key={id} {...stat} />
-          ))}
+        <div className="@container min-w-0">
+          <div className="grid gap-4 @sm:grid-cols-2 @3xl:grid-cols-4">
+            {stats.map(({ id, ...stat }) => (
+              <StatCard key={id} {...stat} />
+            ))}
+          </div>
         </div>
       )}
       <div className="grid min-w-0 gap-4">{children}</div>

@@ -1,4 +1,5 @@
 import type { ComponentProps, ReactElement } from "react";
+import { RotateCcwIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import { Badge } from "./Badge.js";
 import { Button } from "./Button.js";
@@ -49,6 +50,7 @@ function ConnectionStatus({ state, labels, onRetry, density, ...props }: IConnec
       </span>
       {onRetry && isDown ? (
         <Button type="button" variant="ghost" size="sm" density={density} onClick={onRetry}>
+          <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
           Retry now
         </Button>
       ) : null}

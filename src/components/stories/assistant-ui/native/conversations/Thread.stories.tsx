@@ -66,6 +66,21 @@ export const BottomComposer: Story = {
   },
 };
 
+export const ComposerGrowsWithText: Story = {
+  play: async ({ canvasElement, userEvent }) => {
+    const input = await within(canvasElement).findByRole("textbox", { name: "Message input" });
+    const oneLine = input.clientHeight;
+    await userEvent.click(input);
+    await userEvent.paste("Inspect every service in the workspace and report the ones that fail. ".repeat(3));
+    await waitFor(() => expect(input.clientHeight).toBeGreaterThan(oneLine));
+    await expect(input.scrollHeight).toBeLessThanOrEqual(input.clientHeight + 1);
+    // Past its height limit the field scrolls instead of pushing the conversation away.
+    await userEvent.paste("Another line.\n".repeat(40));
+    await waitFor(() => expect(input.scrollHeight).toBeGreaterThan(input.clientHeight));
+    await expect(input.clientHeight).toBeLessThanOrEqual(192);
+  },
+};
+
 export const SpokenExchange: Story = {
   render: (args) => (
     <NativeRuntimeFixture initialMessages={fixture_voiceExchange}>

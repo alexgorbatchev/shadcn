@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, spyOn, waitFor, within } from "storybook/test";
 
+import { expectInOrder, expectInside } from "../../elements/geometry.js";
 import { ThreadList } from "../../../../assistant-ui/native/ThreadList.js";
 import { Thread } from "../../../../assistant-ui/native/Thread.js";
 import { NativeRuntimeFixture } from "../helpers.js";
@@ -69,6 +70,10 @@ export const RenameAndSearch: Story = {
     {
       const input = await within(canvasElement.ownerDocument.body).findByRole("searchbox", { name: "Search threads" });
       await userEvent.clear(input);
+      const field = input.closest("[data-slot='input-group']")!;
+      const icon = field.querySelector("svg")!;
+      await expectInside(icon, field);
+      await expectInOrder(icon, input);
       await userEvent.type(input, "different topic");
     }
     await expect(canvas.getByText("No threads found")).toBeVisible();

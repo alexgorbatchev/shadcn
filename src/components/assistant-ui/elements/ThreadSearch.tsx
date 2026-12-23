@@ -6,6 +6,7 @@ import { useId, useRef, type ComponentProps } from "react";
 import { PinIcon, SearchIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono, paper } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export interface ISearchableThread {
   id: string;
   title: string;
@@ -29,14 +30,23 @@ type ThreadSearchProps = Omit<
   threads: readonly ISearchableThread[];
   query: string;
   activeId: string;
+  /**
+   * Called with a thread and the pinned state it should take. Adds a pin button beside every result; without it a pinned
+   * result only carries a marker.
+   */
+  onPinnedChange?: (id: string, pinned: boolean) => void;
   onQueryChange?: (query: string) => void;
   variant?: "default" | "scrollable";
 } & ThreadSearchInteractionProps;
+const LISTBOX_ROLES = { popup: "listbox", group: "group", item: "option" } as const;
+// A listbox may hold only options, so results with a pin button beside them form a grid, the other popup a combobox allows.
+const GRID_ROLES = { popup: "grid", group: "rowgroup", item: "gridcell" } as const;
 export function ThreadSearch({
   threads,
   query,
   activeId,
   onQueryChange,
+  onPinnedChange,
   onActiveChange,
   onSelect,
   variant = "default",
@@ -44,6 +54,7 @@ export function ThreadSearch({
   ...props
 }: ThreadSearchProps): JSX.Element {
   const listId = useId();
+  const roles = onPinnedChange ? GRID_ROLES : LISTBOX_ROLES;
   const listRef = useRef<HTMLDivElement>(null);
   const optionId = (id: string) => `${listId}-${id}`;
   const matches = threads.filter((thread) =>
@@ -84,27 +95,28 @@ export function ThreadSearch({
     }
   };
   const row = (thread: ISearchableThread) => {
-    const className = cn(
-      "flex flex-col gap-0.5 rounded-md px-2 py-1 text-start transition-colors",
-      thread.id === activeId ? "bg-foreground/[0.05]" : onSelect ? "hover:bg-foreground/[0.03]" : undefined,
-    );
+    const active = thread.id === activeId;
     const content = (
-      <>
-        <span className="flex items-center gap-1.5">
-          {thread.pinned && <PinIcon aria-hidden="true" className={cn("size-4")} />}
-          <span className="min-w-0 flex-1 truncate text-base">{thread.title}</span>
+      <span className="flex w-full min-w-0 items-start gap-2">
+        <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span className="truncate text-base text-foreground">{thread.title}</span>
+          <span className="truncate text-sm font-normal text-muted-foreground">{thread.preview}</span>
         </span>
-        <span className="text-muted-foreground truncate text-sm">{thread.preview}</span>
-      </>
+        {thread.pinned && !onPinnedChange && (
+          <RowIcon text="base">
+            <PinIcon aria-hidden="true" className="size-4 fill-current text-muted-foreground" />
+          </RowIcon>
+        )}
+      </span>
     );
-    return onSelect ? (
+    const option = onSelect ? (
       <Button
         key={thread.id}
         id={optionId(thread.id)}
         type="button"
-        role="option"
+        role={roles.item}
         tabIndex={-1}
-        aria-selected={thread.id === activeId}
+        aria-selected={active}
         onMouseDown={(event) => event.preventDefault()}
         onClick={() => {
           onActiveChange?.(thread.id);
@@ -114,6 +126,7 @@ export function ThreadSearch({
         align="start"
         size="content"
         fullWidth
+        className={cn("min-w-0 shrink", active && "bg-secondary")}
       >
         {content}
       </Button>
@@ -121,11 +134,33 @@ export function ThreadSearch({
       <div
         key={thread.id}
         id={optionId(thread.id)}
-        role="option"
-        aria-selected={thread.id === activeId}
-        className={className}
+        role={roles.item}
+        aria-selected={active}
+        className={cn(
+          "min-w-0 flex-1 rounded-sm border border-transparent px-control-x py-2",
+          active && "bg-secondary",
+        )}
       >
         {content}
+      </div>
+    );
+    if (!onPinnedChange) return option;
+    return (
+      <div key={thread.id} role="row" className="flex items-start gap-1">
+        {option}
+        <div role="gridcell" className="flex shrink-0 border border-transparent py-2">
+          <RowIcon text="base" className="w-auto">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              aria-label={`${thread.pinned ? "Unpin" : "Pin"} ${thread.title}`}
+              onClick={() => onPinnedChange(thread.id, !thread.pinned)}
+            >
+              <PinIcon aria-hidden="true" className={thread.pinned ? "fill-current" : undefined} />
+            </Button>
+          </RowIcon>
+        </div>
       </div>
     );
   };
@@ -149,11 +184,13 @@ export function ThreadSearch({
         </InputGroupAddon>
         <InputGroupInput
           value={query}
+          readOnly={!onQueryChange}
           onChange={(event) => onQueryChange?.(event.target.value)}
           onKeyDown={onKeyDown}
           placeholder="Search threads"
           aria-label="Search threads"
           role="combobox"
+          aria-haspopup={roles.popup}
           aria-expanded={true}
           aria-controls={listId}
           aria-autocomplete="list"
@@ -161,19 +198,19 @@ export function ThreadSearch({
         />
       </InputGroup>
 
-      <div id={listId} ref={listRef} role="listbox" aria-label="Threads" className="flex flex-col gap-1.5">
+      <div id={listId} ref={listRef} role={roles.popup} aria-label="Threads" className="flex flex-col gap-1.5">
         {pinned.length > 0 && (
-          <div role="group" aria-label="Pinned" className="flex flex-col">
-            <span aria-hidden className={cn(mono, "text-muted-foreground px-2 pb-1")}>
-              pinned
+          <div role={roles.group} aria-label="Pinned" className="flex flex-col gap-1">
+            <span aria-hidden className={cn(mono, "px-control-x pt-1 text-muted-foreground")}>
+              Pinned
             </span>
             {pinned.map(row)}
           </div>
         )}
 
         {groups.map((group) => (
-          <div key={group} role="group" aria-label={group} className="flex flex-col">
-            <span aria-hidden className={cn(mono, "text-muted-foreground px-2 pb-1")}>
+          <div key={group} role={roles.group} aria-label={group} className="flex flex-col gap-1">
+            <span aria-hidden className={cn(mono, "px-control-x pt-1 text-muted-foreground")}>
               {group}
             </span>
             {matches.filter((thread) => !thread.pinned && thread.group === group).map(row)}

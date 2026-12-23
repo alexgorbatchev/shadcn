@@ -9,12 +9,32 @@ import {
 } from "react-big-calendar";
 import { format, parse, startOfWeek, getDay } from "date-fns";
 import { enUS } from "date-fns/locale";
-import { createElement, isValidElement, type ComponentProps, type PropsWithChildren, type ReactElement } from "react";
+import {
+  createElement,
+  isValidElement,
+  useEffect,
+  useRef,
+  type ComponentProps,
+  type PropsWithChildren,
+  type ReactElement,
+} from "react";
+import { ArrowLeftIcon, ArrowRightIcon, CalendarDaysIcon } from "lucide-react";
 import type { IDensityProps } from "../../density/types.js";
 import { Button } from "../Button.js";
 import { cn } from "../../utils/cn.js";
 
 const eventCalendarLocalizer = dateFnsLocalizer({ format, parse, startOfWeek, getDay, locales: { "en-US": enUS } });
+/** Scrolls a week too wide for its container so today, when the week holds it, follows the hours column. */
+function revealToday(calendar: Element | null | undefined): void {
+  const days = calendar?.querySelector(".rbc-time-content");
+  const today = days?.querySelector(":scope > .rbc-day-slot.rbc-today")?.getBoundingClientRect();
+  const hours = days?.querySelector(":scope > .rbc-time-gutter")?.getBoundingClientRect();
+  if (!days || !today || !hours) return;
+  const frame = days.getBoundingClientRect();
+  const isRtl = getComputedStyle(days).direction === "rtl";
+  days.scrollLeft += isRtl ? today.right - (frame.right - hours.width) : today.left - (frame.left + hours.width);
+}
+
 function EventCalendarToolbar<T extends object, R extends object>({
   label,
   view,
@@ -23,18 +43,23 @@ function EventCalendarToolbar<T extends object, R extends object>({
   onView,
   localizer,
 }: ToolbarProps<T, R>): ReactElement {
+  const toolbarRef = useRef<HTMLDivElement>(null);
+  useEffect(() => revealToday(toolbarRef.current?.closest(".ag-event-calendar")), [view, label]);
   const names = Array.isArray(views) ? views : Object.keys(views ?? {});
   return (
-    <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-      <div className="flex gap-1">
-        <Button type="button" variant="outline" size="sm" onClick={() => onNavigate("PREV")}>
-          {localizer.messages.previous}
+    <div ref={toolbarRef} className="mb-3 flex flex-wrap items-center justify-between gap-2">
+      <div className="flex flex-wrap gap-1">
+        <Button type="button" variant="outline" size="icon-sm" onClick={() => onNavigate("PREV")}>
+          <ArrowLeftIcon aria-hidden="true" className="rtl:rotate-180" />
+          <span className="sr-only">{localizer.messages.previous}</span>
         </Button>
         <Button type="button" variant="outline" size="sm" onClick={() => onNavigate("TODAY")}>
+          <CalendarDaysIcon data-icon="inline-start" />
           {localizer.messages.today}
         </Button>
-        <Button type="button" variant="outline" size="sm" onClick={() => onNavigate("NEXT")}>
-          {localizer.messages.next}
+        <Button type="button" variant="outline" size="icon-sm" onClick={() => onNavigate("NEXT")}>
+          <ArrowRightIcon aria-hidden="true" className="rtl:rotate-180" />
+          <span className="sr-only">{localizer.messages.next}</span>
         </Button>
       </div>
       <h2 aria-live="polite" className="text-sm font-semibold">

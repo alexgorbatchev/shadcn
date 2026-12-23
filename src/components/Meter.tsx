@@ -15,7 +15,7 @@ function Meter({ density, className, tone = "default", ...props }: IMeterProps):
       data-tone={tone === "default" ? undefined : tone}
       className={(state) =>
         cn(
-          "group/meter flex min-w-0 flex-wrap items-center gap-field-gap",
+          "group/meter flex min-w-0 flex-wrap items-center gap-x-field-gap gap-y-2",
           typeof className === "function" ? className(state) : className,
         )
       }

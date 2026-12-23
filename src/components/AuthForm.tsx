@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactElement, type ReactNode } from "react";
+import { LogInIcon, MailIcon, UserPlusIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./Card.js";
 import { Field, FieldGroup, FieldLabel, FieldDescription } from "./Field.js";
@@ -7,6 +8,11 @@ import { Button } from "./Button.js";
 import { Alert, AlertTitle, AlertDescription } from "./Alert.js";
 import { passwordRules } from "../utils/passwordRules.js";
 type AuthFormMode = "sign-in" | "sign-up" | "reset-password";
+const SUBMIT_ICONS: Record<AuthFormMode, typeof LogInIcon> = {
+  "sign-in": LogInIcon,
+  "sign-up": UserPlusIcon,
+  "reset-password": MailIcon,
+};
 type AuthFormValues = {
   email: string;
   password: string;
@@ -41,6 +47,7 @@ function AuthForm({
   const isSignUp = mode === "sign-up";
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const SubmitIcon = SUBMIT_ICONS[mode];
   const title =
     mode === "sign-up" ? "Create an account" : mode === "reset-password" ? "Reset your password" : "Sign in";
   async function submit(event: FormEvent<HTMLFormElement>): Promise<void> {
@@ -114,6 +121,7 @@ function AuthForm({
               </Alert>
             )}
             <Button type="submit" disabled={disabled} loading={pending}>
+              <SubmitIcon aria-hidden="true" data-icon="inline-start" />
               {mode === "reset-password" ? "Send reset link" : title}
             </Button>
             {alternativeActions}

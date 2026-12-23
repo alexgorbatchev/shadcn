@@ -97,6 +97,9 @@ export const DisabledItem: Story = {
   play: async ({ canvasElement, userEvent, args }) => {
     const trigger = within(canvasElement).getByRole("button", { name: "Unavailable section" });
     await expect(trigger).toBeDisabled();
+    // A row that cannot open looks different from the rows that can.
+    const enabled = within(canvasElement).getByRole("button", { name: "Which densities are available?" });
+    await expect(Number(getComputedStyle(trigger).opacity)).toBeLessThan(Number(getComputedStyle(enabled).opacity));
     await userEvent.tab();
     await userEvent.tab();
     await userEvent.tab();
@@ -290,7 +293,11 @@ export const RightToLeft: Story = {
     await userEvent.tab();
     const density = canvas.getByRole("button", { name: "Which densities are available?" });
     const densityIcon = density.querySelector('[data-slot="accordion-trigger-icon"]') as SVGElement;
-    await expect(densityIcon.getBoundingClientRect().left - density.getBoundingClientRect().left).toBeLessThan(2);
+    const { paddingLeft, borderLeftWidth } = getComputedStyle(density);
+    await expect(densityIcon.getBoundingClientRect().left - density.getBoundingClientRect().left).toBeCloseTo(
+      Number.parseFloat(paddingLeft) + Number.parseFloat(borderLeftWidth),
+      0,
+    );
     await expect(density).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");

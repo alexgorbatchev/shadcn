@@ -1,3 +1,4 @@
+import { FoldVerticalIcon, UnfoldVerticalIcon } from "lucide-react";
 import type { ComponentProps, JSX } from "react";
 import { Fragment, useId, useMemo, useRef, useState } from "react";
 import { cn } from "../../utils/cn.js";
@@ -141,6 +142,11 @@ export function TextDiff({
                   aria-controls={regionId}
                   onClick={() => toggle(segment.start)}
                 >
+                  {isExpanded ? (
+                    <FoldVerticalIcon aria-hidden="true" data-icon="inline-start" />
+                  ) : (
+                    <UnfoldVerticalIcon aria-hidden="true" data-icon="inline-start" />
+                  )}
                   {isExpanded
                     ? `Hide ${formatUnchanged(segment.lines.length)}`
                     : `Show ${formatUnchanged(segment.lines.length)}`}

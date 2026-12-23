@@ -1,4 +1,5 @@
 import type { ReactElement, ReactNode, FormEventHandler } from "react";
+import { CheckIcon, Trash2Icon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./Card.js";
 import { FieldGroup } from "./Field.js";
@@ -42,6 +43,11 @@ function SettingsSection({
         <CardFooter className="flex flex-wrap items-center justify-between gap-control-gap">
           {footer}
           <Button type="submit" variant={destructive ? "destructive" : "default"} disabled={disabled} loading={pending}>
+            {destructive ? (
+              <Trash2Icon aria-hidden="true" data-icon="inline-start" />
+            ) : (
+              <CheckIcon aria-hidden="true" data-icon="inline-start" />
+            )}
             {saveLabel}
           </Button>
         </CardFooter>

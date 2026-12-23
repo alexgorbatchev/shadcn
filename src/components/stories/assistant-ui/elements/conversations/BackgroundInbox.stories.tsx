@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { BackgroundInbox } from "../../../../assistant-ui/elements/BackgroundInbox.js";
+import { expectCentredOn, expectSameStart } from "../geometry.js";
 
 const meta: Meta<typeof BackgroundInbox> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/BackgroundInbox",
@@ -31,7 +32,11 @@ export const Collect: Story = {
 export const ReadOnly: Story = {
   args: { onCollect: undefined },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByText("Three findings")).toBeVisible();
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("Three findings")).toBeVisible();
+    const title = canvas.getByText("Review");
+    await expectSameStart(title, canvas.getByText("Three findings"), canvas.getByText("Build"));
+    await expectCentredOn(canvasElement.querySelector("svg")!, title);
     await expect(within(canvasElement).queryByRole("button")).not.toBeInTheDocument();
   },
 };

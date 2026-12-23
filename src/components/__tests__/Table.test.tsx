@@ -142,3 +142,30 @@ test("Tab into a scrolled data grid shows the cursor row's whole ring below the 
     .toBeGreaterThanOrEqual(-0.5);
   expect(row.getBoundingClientRect().bottom).toBeLessThanOrEqual(viewport.getBoundingClientRect().bottom);
 });
+
+/** The horizontal offset of an element's first visible inset shadow; its sign names the side the edge is drawn on. */
+function edgeOffset(element: Element): number {
+  const offset = /(-?[1-9]\d*)px 0px 0px 0px inset/.exec(getComputedStyle(element).boxShadow)?.[1];
+  if (offset === undefined) throw new Error("Expected an inset shadow");
+  return Number(offset);
+}
+
+test.each([
+  ["ltr", 1],
+  ["rtl", -1],
+] as const)("the selection edge and the stripe are drawn at the leading edge in %s", async (dir, side) => {
+  const screen = await render(
+    <Table aria-label="Deployments" dir={dir} className="[&_tr]:transition-none">
+      <TableBody>
+        <TableRow aria-selected>
+          <TableCell>Selected</TableCell>
+        </TableRow>
+        <TableRow stripe="rgb(0, 144, 255)">
+          <TableCell>Striped</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>,
+  );
+  expect(edgeOffset(screen.getByRole("row", { name: "Selected" }).element())).toBe(3 * side);
+  expect(edgeOffset(screen.getByRole("cell", { name: "Striped" }).element())).toBe(4 * side);
+});

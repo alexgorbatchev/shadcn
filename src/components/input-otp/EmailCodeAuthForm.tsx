@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent, type ReactElement, type ReactNode } from "react";
 import { REGEXP_ONLY_DIGITS } from "input-otp";
+import { ArrowLeftIcon, ArrowUpIcon, CheckIcon, RotateCcwIcon } from "lucide-react";
 import type { IDensityProps } from "../../density/types.js";
 import { Alert, AlertDescription, AlertTitle } from "../Alert.js";
 import { Button } from "../Button.js";
@@ -148,6 +149,7 @@ function EmailCodeAuthForm({
               </Field>
               {errorAlert}
               <Button type="submit" disabled={isBusy} loading={pending === "request"}>
+                <ArrowUpIcon data-icon="inline-start" />
                 Send code
               </Button>
               {alternativeActions}
@@ -195,10 +197,12 @@ function EmailCodeAuthForm({
                 {isResent ? "A new code is on its way." : ""}
               </FieldDescription>
               <Button type="submit" disabled={isBusy || code.length !== codeLength} loading={pending === "verify"}>
+                <CheckIcon data-icon="inline-start" />
                 Verify
               </Button>
               <div className="flex flex-wrap justify-between gap-control-gap">
                 <Button type="button" variant="ghost" onClick={changeEmail} disabled={isBusy}>
+                  <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
                   Use a different email
                 </Button>
                 <Button
@@ -208,6 +212,7 @@ function EmailCodeAuthForm({
                   disabled={isBusy}
                   loading={pending === "resend"}
                 >
+                  <RotateCcwIcon data-icon="inline-start" />
                   Resend code
                 </Button>
               </div>

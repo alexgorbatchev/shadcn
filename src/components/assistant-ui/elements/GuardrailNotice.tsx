@@ -5,6 +5,7 @@ import type { ComponentProps } from "react";
 import { ShieldIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export function GuardrailNotice({
   title,
   explanation,
@@ -15,10 +16,12 @@ export function GuardrailNotice({
 }: IGuardrailNoticeProps): JSX.Element {
   return (
     <Alert data-testid="GuardrailNotice" {...props}>
-      <div className="flex items-center gap-2.5">
-        <ShieldIcon aria-hidden="true" className={cn("size-4", "text-warning", "rounded-sm bg-secondary p-1")} />
+      <div className="flex items-start gap-2">
+        <RowIcon>
+          <ShieldIcon aria-hidden="true" className="size-4 text-warning" />
+        </RowIcon>
         <AlertTitle>{title}</AlertTitle>
-        <span className={cn(mono, "text-muted-foreground shrink-0")}>{policy}</span>
+        <span className={cn(mono, "ms-auto shrink-0 text-muted-foreground")}>{policy}</span>
       </div>
 
       <AlertDescription>{explanation}</AlertDescription>

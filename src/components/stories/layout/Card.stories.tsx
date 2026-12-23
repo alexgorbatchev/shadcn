@@ -354,8 +354,8 @@ export const RightToLeft: Story = {
 };
 
 /**
- * `wrap` moves the action under the title when the title would get less than 14rem beside it, so a narrow card keeps a
- * long title and a wide action inside its edges; a wide card keeps them on one row, with the description under both.
+ * `wrap` moves the action under the title and description when they would get less than 14rem beside it, so a narrow
+ * card keeps a long title and a wide action inside its edges; a wide card keeps the action beside them.
  */
 export const WrappedAction: Story = {
   render: (args) => (
@@ -389,12 +389,13 @@ export const WrappedAction: Story = {
       const description = within(card).getByText("Asked by your agent").getBoundingClientRect();
       const action = within(card).getByRole("button", { name: "Show decision" }).getBoundingClientRect();
       const bounds = card.getBoundingClientRect();
-      // The action stays inside the card, at its end, and the description follows the title and the action.
+      // The action stays inside the card, at its end, and the description stays right under the title.
       await expect(action.right).toBeLessThanOrEqual(bounds.right);
       await expect(action.left).toBeGreaterThan(title.left);
-      await expect(description.top).toBeGreaterThanOrEqual(Math.max(title.bottom, action.bottom));
+      await expect(description.top).toBeGreaterThanOrEqual(title.bottom);
+      await expect(description.top - title.bottom).toBeLessThan(8);
       await expect(description.left).toBe(title.left);
-      if (name === "Narrow card") await expect(action.top).toBeGreaterThanOrEqual(title.bottom);
+      if (name === "Narrow card") await expect(action.top).toBeGreaterThanOrEqual(description.bottom);
       else {
         await expect(action.top).toBeLessThan(title.bottom);
         await expect(action.left).toBeGreaterThanOrEqual(title.right);

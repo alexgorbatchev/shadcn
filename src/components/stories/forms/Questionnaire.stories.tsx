@@ -198,7 +198,19 @@ export const NumberShortcuts: Story = {
     await expect(input).toHaveValue("12");
     await expect(input).not.toHaveAttribute("name");
     await userEvent.keyboard("{Control>}{Enter}{/Control}");
-    await expect(canvas.getByRole("group", { name: "What context should we inspect?" })).toHaveFocus();
+    const question = canvas.getByRole("group", { name: "What context should we inspect?" });
+    await expect(question).toHaveFocus();
+    // Marker, label and shortcut share the centre line of a one-line row.
+    const choice = question.querySelector<HTMLElement>("[data-slot=questionnaire-choice]")!;
+    const centre = (element: Element) => {
+      const { top, height } = element.getBoundingClientRect();
+      return top + height / 2;
+    };
+    for (const part of ["indicator", "label", "shortcut"])
+      await expect(centre(choice.querySelector(`[data-slot=questionnaire-choice-${part}]`)!)).toBeCloseTo(
+        centre(choice),
+        0,
+      );
   },
 };
 

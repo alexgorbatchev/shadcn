@@ -1,5 +1,5 @@
 import type { ComponentProps, FormEventHandler, ReactElement, ReactNode } from "react";
-import { CircleAlertIcon } from "lucide-react";
+import { CheckIcon, CircleAlertIcon, XIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import { Alert, AlertActions, AlertDescription } from "./Alert.js";
 import { Button } from "./Button.js";
@@ -24,10 +24,14 @@ interface IFormDialogProps extends IDensityProps {
   isBusy?: boolean;
   onSubmit?: FormEventHandler<HTMLFormElement>;
   submitLabel?: string;
+  /** The icon before `submitLabel`, such as a plus for adding something; a check mark by default. */
+  submitIcon?: ReactElement;
   submitVariant?: ComponentProps<typeof Button>["variant"];
   submitDisabled?: boolean;
   primaryAction?: ReactNode;
   cancelLabel?: string;
+  /** The icon before `cancelLabel`, such as a check mark for "Done"; a cross by default. */
+  cancelIcon?: ReactElement;
   /** The message of an error alert below the body. The alert is a live region, so its message is announced. */
   error?: ReactNode;
   /**
@@ -49,10 +53,12 @@ export function FormDialog({
   isBusy = false,
   onSubmit,
   submitLabel,
+  submitIcon = <CheckIcon aria-hidden="true" data-icon="inline-start" />,
   submitVariant,
   submitDisabled = false,
   primaryAction,
   cancelLabel = "Cancel",
+  cancelIcon = <XIcon aria-hidden="true" data-icon="inline-start" />,
   error,
   errorAction,
   children,
@@ -62,11 +68,12 @@ export function FormDialog({
   const body = (
     <>
       {/* The last control's tap area reaches up to 8px past its painted edge. The body takes that much of the gap above
-          the footer, so a form that fits shows no scrollbar and nothing visible moves. */}
-      <ScrollArea density={density} grow={isFullscreen} className="-mb-2">
+          the footer, so a form that fits shows no scrollbar and nothing visible moves. The scroll area clips what leaves it, so it also
+          takes 4px on the other sides for a control's focus ring. */}
+      <ScrollArea density={density} grow={isFullscreen} className="-mx-1 -mt-1 -mb-2">
         <div
           className={cn(
-            "flex flex-col gap-panel pb-2 group-data-has-overflow-y/scroll-area:pe-3.5",
+            "flex flex-col gap-panel px-1 pt-1 pb-2 group-data-has-overflow-y/scroll-area:pe-4.5",
             isFullscreen && "min-h-full",
           )}
         >
@@ -82,11 +89,13 @@ export function FormDialog({
       </ScrollArea>
       <DialogFooter density={density}>
         <DialogClose render={<Button variant="outline" density={density} disabled={isBusy} />}>
+          {cancelIcon}
           {cancelLabel}
         </DialogClose>
         {primaryAction ??
           (submitLabel && (
             <Button type="submit" variant={submitVariant} density={density} disabled={isBusy || submitDisabled}>
+              {submitIcon}
               {submitLabel}
             </Button>
           ))}

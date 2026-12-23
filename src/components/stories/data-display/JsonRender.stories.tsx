@@ -241,6 +241,18 @@ export const Display: Story = {
     await expect(canvas.getByRole("link", { name: "Read documentation" })).toHaveAttribute("href", "#docs");
     await userEvent.click(canvas.getByRole("button", { name: "Sync records" }));
     await expect(canvas.getByRole("status", { name: "Loading records" })).toBeVisible();
+    // The badge keeps its one-line height beside the taller alert.
+    const alert = canvas.getByRole("alert").getBoundingClientRect();
+    await expect(canvas.getByText("Ready").closest("[data-slot=badge]")!.getBoundingClientRect().height).toBeLessThan(
+      alert.height / 1.5,
+    );
+    // The card shows both carousel arrows whole.
+    const carousel = canvasElement.querySelector("[data-slot=carousel]")!.getBoundingClientRect();
+    for (const name of ["Previous slide", "Next slide"]) {
+      const arrow = canvas.getByRole("button", { name }).getBoundingClientRect();
+      await expect(arrow.left).toBeGreaterThanOrEqual(carousel.left);
+      await expect(arrow.right).toBeLessThanOrEqual(carousel.right);
+    }
   },
 };
 
@@ -684,6 +696,11 @@ export const TableInStack: Story = {
       );
       await expect(wrapper?.getBoundingClientRect().width).toBeCloseTo(stack?.getBoundingClientRect().width ?? 0, 0);
       await expect(within(table).getByRole("cell", { name: "Canary" })).toBeVisible();
+      // The caption stands as clear of the frame below as of the rows above.
+      const caption = within(table).getByText(`Benchmarks aligned ${alignment}`).getBoundingClientRect();
+      const rows = within(table).getByRole("cell", { name: "Canary" }).closest("tr")!.getBoundingClientRect();
+      const frame = wrapper!.getBoundingClientRect();
+      await expect(frame.bottom - caption.bottom).toBeGreaterThanOrEqual(caption.top - rows.bottom - 1);
     }
     const wide = canvas.getByRole("table", { name: "Wide benchmarks" });
     const container = wide.closest('[data-slot="table-container"]');

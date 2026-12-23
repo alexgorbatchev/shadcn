@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { field } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 import { Progress } from "../../Progress.js";
 import type { IComposerAttachment } from "./composer/types.js";
 export function ComposerAttachmentChip({ attachment, onRemove, ...props }: IComposerAttachmentChipProps): JSX.Element {
@@ -22,31 +23,39 @@ export function ComposerAttachmentChip({ attachment, onRemove, ...props }: IComp
       data-slot="composer-attachment"
       data-state={attachment.state}
       role={attachment.state === "error" ? "alert" : undefined}
-      className={cn(field, "relative flex items-center gap-2.5 overflow-hidden rounded-sm py-1.5 ps-1.5 pe-2.5")}
+      className={cn(field, "relative flex items-center gap-2 overflow-hidden rounded-sm px-control-x py-1.5")}
       {...props}
     >
-      <AttachmentGlyph aria-hidden="true" className={cn("size-4", "rounded-sm bg-secondary p-1")} />
-      <span className="flex flex-col">
-        <span className="max-w-36 truncate text-sm font-medium">{attachment.name}</span>
-        <span className={cn("text-xs", attachment.state === "error" ? "text-destructive" : "text-muted-foreground")}>
-          {attachment.meta}
+      <span className="flex min-w-0 flex-1 items-start gap-2">
+        <RowIcon text="sm">
+          <AttachmentGlyph aria-hidden="true" className="size-4 text-muted-foreground" />
+        </RowIcon>
+        <span className="flex flex-col">
+          <span className="max-w-36 truncate text-sm font-medium text-foreground">{attachment.name}</span>
+          <span className={cn("text-xs", attachment.state === "error" ? "text-destructive" : "text-muted-foreground")}>
+            {attachment.meta}
+          </span>
         </span>
       </span>
       <>
         {attachment.state === "uploading" ? (
-          <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
+          <RowIcon text="sm" className="self-start">
+            <Loader2Icon aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
+          </RowIcon>
         ) : attachment.state === "done" && onRemove ? (
           <Button
             type="button"
             aria-label={`Remove ${attachment.name}`}
             onClick={() => onRemove(attachment.name)}
             variant="ghost"
-            size="icon"
+            size="icon-sm"
           >
-            <XIcon aria-hidden="true" data-icon="inline-start" />
+            <XIcon aria-hidden="true" />
           </Button>
         ) : attachment.state === "done" ? (
-          <CheckIcon aria-hidden="true" className={cn("size-4", "text-success")} />
+          <RowIcon text="sm" className="self-start">
+            <CheckIcon aria-hidden="true" className="size-4 text-success" />
+          </RowIcon>
         ) : null}
       </>
       {attachment.state === "uploading" && (

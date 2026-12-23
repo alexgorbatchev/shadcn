@@ -112,12 +112,15 @@ export const LongTitle: Story = {
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog");
     const title = within(dialog).getByRole("heading");
     const close = within(dialog).getByRole("button", { name: "Close" });
+    // A clear gap keeps the Close button apart from the title at every density.
     await waitFor(() =>
-      expect(title.getBoundingClientRect().right).toBeLessThanOrEqual(close.getBoundingClientRect().left),
+      expect(close.getBoundingClientRect().left - title.getBoundingClientRect().right).toBeGreaterThanOrEqual(8),
     );
+    await expect(close.getBoundingClientRect().width).toBe(close.getBoundingClientRect().height);
   },
 };
 export const LongTitleCompact: Story = { ...LongTitle, args: { ...LongTitle.args, density: "compact" } };
+export const LongTitleTouch: Story = { ...LongTitle, args: { ...LongTitle.args, density: "touch" } };
 
 /** A wider side sheet for content such as code or data; it never grows past the viewport. */
 export const Wide: Story = {
@@ -214,7 +217,7 @@ export const RightToLeft: Story = {
     await waitFor(() => expect(close).toBeVisible());
     await expect(getComputedStyle(dialog).direction).toBe("rtl");
     await waitFor(() =>
-      expect(close.getBoundingClientRect().left - dialog.getBoundingClientRect().left).toBeLessThanOrEqual(16),
+      expect(close.getBoundingClientRect().left - dialog.getBoundingClientRect().left).toBeLessThanOrEqual(24),
     );
     await userEvent.click(close);
     await waitFor(() => expect(dialog).not.toBeInTheDocument());

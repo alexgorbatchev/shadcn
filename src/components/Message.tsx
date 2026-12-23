@@ -69,7 +69,7 @@ function MessageContent({ density, className, ...props }: MessageContentProps): 
       data-density={density}
       data-slot="message-content"
       className={cn(
-        "flex w-full min-w-0 flex-col gap-control-gap wrap-break-word group-data-[align=end]/message:[&>[data-slot]:not([data-slot=message-header])]:self-end",
+        "flex w-full min-w-0 flex-col gap-control-gap wrap-break-word group-data-[align=end]/message:[&>[data-slot]]:self-end",
         className,
       )}
       {...props}

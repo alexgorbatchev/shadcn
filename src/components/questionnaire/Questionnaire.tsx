@@ -1,13 +1,13 @@
 import type { IAnalyticsProps } from "../../analytics/types.js";
 import { useAnalyticsCallback } from "../../hooks/useAnalyticsCallback.js";
 import { useAnalyticsInput } from "../../hooks/useAnalyticsInput.js";
-import type { ComponentProps, ReactElement } from "react";
+import type { ComponentProps, ReactElement, ReactNode } from "react";
 import type { IDensityProps } from "../../density/types.js";
 import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire";
 import { cn } from "../../utils/cn.js";
 
 import { buttonVariants, type Button } from "../Button.js";
-import { CheckIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, SkipForwardIcon } from "lucide-react";
 
 function Questionnaire({
   analytics,
@@ -132,7 +132,7 @@ function QuestionnaireChoice({
       data-density={density}
       data-slot="questionnaire-choice"
       className={cn(
-        "group/questionnaire-choice relative flex min-h-control cursor-pointer items-start gap-control-gap rounded-sm border border-input bg-transparent px-control-x py-1 text-start text-sm transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-1 has-[>input:focus-visible]:ring-ring data-invalid:border-destructive data-checked:border-primary/40 data-checked:bg-muted motion-reduce:transition-none",
+        "group/questionnaire-choice relative flex min-h-control cursor-pointer items-start gap-control-gap rounded-sm border border-input bg-transparent px-control-x py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-1 has-[>input:focus-visible]:ring-ring data-invalid:border-destructive data-checked:border-primary/40 data-checked:bg-muted motion-reduce:transition-none",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
@@ -148,7 +148,7 @@ function QuestionnaireChoice({
         aria-hidden="true"
         data-density={density}
         data-slot="questionnaire-choice-indicator"
-        className="pointer-events-none relative flex size-4 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-sm border border-input group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground"
+        className="pointer-events-none relative flex mt-[calc((1.375*var(--ag-control-text)-1rem)/2)] size-4 shrink-0 items-center justify-center rounded-sm border border-input group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground"
       >
         <span
           data-density={density}
@@ -164,14 +164,14 @@ function QuestionnaireChoice({
       <QuestionnairePrimitive.ChoiceLabel
         data-density={density}
         data-slot="questionnaire-choice-label"
-        className="flex min-w-0 flex-1 flex-col gap-0.5 leading-snug"
+        className="flex min-w-0 flex-1 flex-col gap-0.5"
       >
         {children}
       </QuestionnairePrimitive.ChoiceLabel>
       <QuestionnairePrimitive.ChoiceShortcut
         data-density={density}
         data-slot="questionnaire-choice-shortcut"
-        className="pointer-events-none ms-auto hidden size-5 shrink-0 translate-y-[--spacing(0.45)] items-center justify-center rounded-sm border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-has-data-[slot=questionnaire-choice-description]/questionnaire-choice:translate-y-0.5 group-data-[shortcut]/questionnaire-choice:inline-flex"
+        className="pointer-events-none ms-auto hidden my-[calc((1.375*var(--ag-control-text)-1.25rem)/2)] size-5 shrink-0 items-center justify-center rounded-sm border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-data-[shortcut]/questionnaire-choice:inline-flex"
       />
     </QuestionnairePrimitive.Choice>
   );
@@ -250,6 +250,17 @@ function QuestionnaireActions({ density, className, ...props }: ComponentProps<"
   );
 }
 
+/** Puts the action's icon before a plain text label; a label composed by the caller brings its own. */
+function renderActionLabel(icon: ReactElement, label: ReactNode): ReactNode {
+  if (typeof label !== "string") return label;
+  return (
+    <>
+      {icon}
+      <span data-slot="control-label">{label}</span>
+    </>
+  );
+}
+
 function QuestionnairePrevious({
   analytics,
   children,
@@ -283,7 +294,10 @@ function QuestionnairePrevious({
       {...props}
       onClick={trackedOnClick}
     >
-      {children ?? "Previous"}
+      {renderActionLabel(
+        <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />,
+        children ?? "Previous",
+      )}
     </QuestionnairePrimitive.Previous>
   );
 }
@@ -316,7 +330,10 @@ function QuestionnaireSkip({
       {...props}
       onClick={trackedOnClick}
     >
-      {children ?? "Skip"}
+      {renderActionLabel(
+        <SkipForwardIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />,
+        children ?? "Skip",
+      )}
     </QuestionnairePrimitive.Skip>
   );
 }
@@ -349,7 +366,10 @@ function QuestionnaireNext({
       {...props}
       onClick={trackedOnClick}
     >
-      {children ?? "Next"}
+      {renderActionLabel(
+        <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />,
+        children ?? "Next",
+      )}
     </QuestionnairePrimitive.Next>
   );
 }
@@ -382,7 +402,7 @@ function QuestionnaireSubmit({
       {...props}
       onClick={trackedOnClick}
     >
-      {children ?? "Submit"}
+      {renderActionLabel(<CheckIcon aria-hidden="true" data-icon="inline-start" />, children ?? "Submit")}
     </QuestionnairePrimitive.Submit>
   );
 }

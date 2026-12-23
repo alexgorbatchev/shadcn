@@ -20,8 +20,12 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
     await waitFor(() => expect(canvas.getByText("3 packages found")).toBeVisible());
-    await userEvent.click(canvas.getByRole("button", { name: /Inspect the workspace/ }));
+    const header = canvas.getByRole("button", { name: /Inspect the workspace/ });
+    const chevron = header.querySelector("[data-slot='trigger-chevron']")!;
+    const closedRotation = getComputedStyle(chevron).rotate;
+    await userEvent.click(header);
     await waitFor(() => expect(canvas.getByText("Read package manifests")).toBeVisible());
+    await waitFor(() => expect(getComputedStyle(chevron).rotate).not.toBe(closedRotation));
     await expect(canvas.getByRole("button", { name: /Inspect the workspace/ })).toHaveAttribute(
       "aria-expanded",
       "true",
@@ -78,6 +82,15 @@ export const Cancelled: Story = {
       "aria-expanded",
       "true",
     );
+  },
+};
+export const NothingToExpand: Story = {
+  args: { label: "Inspect the workspace", state: "done", result: "3 packages found" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(canvas.getByText("3 packages found")).toBeVisible());
+    await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
+    await expect(canvasElement.querySelector("[data-slot='trigger-chevron']")).toBeNull();
   },
 };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };

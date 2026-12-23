@@ -1,5 +1,6 @@
 import type { ILabelValue } from "../options/types.js";
 import type { ReactElement } from "react";
+import { XIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import { Input } from "./Input.js";
 import { OptionSelect } from "./OptionSelect.js";
@@ -62,6 +63,7 @@ function FilterBar({
           onValueChange({});
         }}
       >
+        <XIcon aria-hidden="true" data-icon="inline-start" />
         Clear filters
       </Button>
     </fieldset>

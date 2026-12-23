@@ -48,8 +48,10 @@ export function MermaidZoom({ svg, children }: IMermaidZoomProps): JSX.Element {
           }
         }}
       >
-        <div className="absolute end-control-x top-control-y">
-          <DialogTrigger render={<Button variant="outline" size="icon-sm" aria-label="Expand diagram" />}>
+        <div className="absolute end-control-y top-control-y">
+          <DialogTrigger
+            render={<Button variant="outline" size="icon-sm" hitArea="large" aria-label="Expand diagram" />}
+          >
             <Maximize2Icon aria-hidden="true" />
           </DialogTrigger>
         </div>

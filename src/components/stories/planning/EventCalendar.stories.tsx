@@ -50,6 +50,11 @@ export const KeyboardSelection: Story = {
     button.focus();
     await userEvent.keyboard("{Enter}");
     await expect(args.onSelectEvent).toHaveBeenCalledWith(events[0], expect.anything());
+    // Selecting an event adds a marker and keeps the fill it shares with the others.
+    const selected = getComputedStyle(within(canvasElement).getByRole("button", { name: "Design review" }));
+    const other = getComputedStyle(within(canvasElement).getByRole("button", { name: "Launch" }));
+    await waitFor(() => expect(selected.boxShadow).not.toBe(other.boxShadow));
+    await expect(selected.backgroundColor).toBe(other.backgroundColor);
   },
 };
 export const CustomMessages: Story = {

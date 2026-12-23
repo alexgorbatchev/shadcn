@@ -193,17 +193,9 @@ async function exercisePlacement(
       right: rect.left - anchor.right,
     };
     expect(popup).toHaveAttribute("data-side", nativeSide);
-    expect(Math.abs(gaps[side] - 4)).toBeLessThanOrEqual(1);
+    expect(Math.abs(gaps[side] - 8)).toBeLessThanOrEqual(1);
     const arrowElement = popup.querySelector<HTMLElement>('[aria-hidden="true"]')!;
     const arrow = arrowElement.getBoundingClientRect();
-    const arrowStyle = getComputedStyle(arrowElement);
-    const arrowBorders: Record<PhysicalSide, [string, string]> = {
-      top: [arrowStyle.borderRightWidth, arrowStyle.borderBottomWidth],
-      bottom: [arrowStyle.borderTopWidth, arrowStyle.borderLeftWidth],
-      left: [arrowStyle.borderTopWidth, arrowStyle.borderRightWidth],
-      right: [arrowStyle.borderBottomWidth, arrowStyle.borderLeftWidth],
-    };
-    expect(arrowBorders[side]).toEqual(["1px", "1px"]);
     const centerX = (arrow.left + arrow.right) / 2,
       centerY = (arrow.top + arrow.bottom) / 2;
     const vertical = side === "top" || side === "bottom";
@@ -219,6 +211,14 @@ async function exercisePlacement(
     expect(Math.abs(crossAxisOffset)).toBeLessThanOrEqual(1);
     expect(arrowGaps[side]).toBeGreaterThan(0);
     expect(arrowGaps[side]).toBeLessThan(gaps[side]);
+    // The arrow's base overlaps the popup's border, so no line crosses it.
+    const overlaps: Record<PhysicalSide, number> = {
+      top: rect.bottom - arrow.top,
+      bottom: arrow.bottom - rect.top,
+      left: rect.right - arrow.left,
+      right: arrow.right - rect.left,
+    };
+    expect(overlaps[side]).toBeGreaterThan(0);
   });
   trigger.blur();
   await waitFor(() => expect(popup).not.toBeInTheDocument());

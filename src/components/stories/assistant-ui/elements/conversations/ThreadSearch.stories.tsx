@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ThreadSearch } from "../../../../assistant-ui/elements/ThreadSearch.js";
 import { ShadowThreadSearchFixture } from "../fixtures/nz/ShadowThreadSearchFixture.js";
+import { expectCentredOn, expectInOrder, expectInside, expectSameStart } from "../geometry.js";
 const meta: Meta<typeof ThreadSearch> = {
   component: ThreadSearch,
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/ThreadSearch",
@@ -25,6 +26,13 @@ export const Default: Story = {
     await expect(args.onSelect).toHaveBeenCalledWith("one");
     await userEvent.type(canvas.getByRole("combobox", { name: "Search threads" }), "s");
     await expect(args.onQueryChange).toHaveBeenCalledWith("s");
+    const option = canvas.getByRole("option", { name: /Workspace review/ });
+    const title = canvas.getByText("Workspace review");
+    const preview = canvas.getByText("Source inspection");
+    await expectInside(title, option);
+    await expectInside(preview, option);
+    await expectSameStart(title, preview);
+    await expect(preview.getBoundingClientRect().top).toBeGreaterThanOrEqual(title.getBoundingClientRect().bottom);
   },
 };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };
@@ -53,6 +61,27 @@ export const KeyboardNavigation: Story = {
     await expect(args.onSelect).not.toHaveBeenCalled();
     await userEvent.click(canvas.getByRole("option", { name: "Release Publish package" }));
     await expect(args.onSelect).toHaveBeenCalledWith("two");
+  },
+};
+export const PinResults: Story = {
+  args: { ...KeyboardNavigation.args, activeId: "one", onQueryChange: fn(), onPinnedChange: fn() },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const result = canvas.getByRole("gridcell", { name: "Workspace review Source inspection" });
+    const unpin = canvas.getByRole("button", { name: "Unpin Workspace review" });
+    await expect(result).not.toContainElement(unpin);
+    await expectInOrder(result, unpin);
+    await expectCentredOn(unpin, canvas.getByText("Workspace review"));
+    await userEvent.click(unpin);
+    await expect(args.onPinnedChange).toHaveBeenLastCalledWith("one", false);
+    await userEvent.click(canvas.getByRole("button", { name: "Pin Release" }));
+    await expect(args.onPinnedChange).toHaveBeenLastCalledWith("two", true);
+    await expect(args.onSelect).not.toHaveBeenCalled();
+    await userEvent.click(canvas.getByRole("combobox", { name: "Search threads" }));
+    await userEvent.keyboard("{ArrowDown}");
+    await expect(args.onActiveChange).toHaveBeenLastCalledWith("two");
+    await userEvent.click(result);
+    await expect(args.onSelect).toHaveBeenCalledWith("one");
   },
 };
 export const SelectActiveWithEnter: Story = {
@@ -86,7 +115,10 @@ export const ReadOnlyResults: Story = {
       "aria-selected",
       "false",
     );
-    await userEvent.click(canvas.getByRole("combobox"));
+    await expectSameStart(canvas.getByText("Workspace review"), canvas.getByText("Release"));
+    const input = canvas.getByRole("combobox");
+    await expect(input).toHaveAttribute("readonly");
+    await userEvent.click(input);
     await userEvent.keyboard("{ArrowDown}{ArrowUp}{Enter}a");
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
   },

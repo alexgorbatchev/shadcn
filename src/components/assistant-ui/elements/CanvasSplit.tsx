@@ -107,7 +107,7 @@ export function CanvasSplitHeader({
         variant="ghost"
         size="icon"
       >
-        <CopyIcon aria-hidden="true" data-icon="inline-start" />
+        <CopyIcon aria-hidden="true" />
       </Button>
       <Button
         type="button"
@@ -117,7 +117,7 @@ export function CanvasSplitHeader({
         variant="ghost"
         size="icon"
       >
-        <XIcon aria-hidden="true" data-icon="inline-start" />
+        <XIcon aria-hidden="true" />
       </Button>
     </div>
   );

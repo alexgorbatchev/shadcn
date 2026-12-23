@@ -54,8 +54,7 @@ export const OutlineBesideOutlineButton: Story = {
     const badge = getComputedStyle(badgeEl!);
     const button = canvas.getByRole("button", { name: "Later" });
     const buttonStyle = getComputedStyle(button);
-    await expect(badge.borderTopLeftRadius).not.toBe(buttonStyle.borderTopLeftRadius);
-    await expect(Number.parseFloat(badge.borderTopLeftRadius)).toBeGreaterThan(Number.parseFloat(badge.height) / 2 - 1);
+    await expect(badge.borderTopLeftRadius).toBe(buttonStyle.borderTopLeftRadius);
     await expect(Number(badge.fontWeight)).toBeLessThan(Number(buttonStyle.fontWeight));
     await expect(badge.borderTopColor).not.toBe(buttonStyle.borderTopColor);
     await expect(boundaryContrast(button)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
@@ -286,7 +285,7 @@ export const Wrap: Story = {
     await expect(warningWrap.getBoundingClientRect().height).toBeGreaterThan(singleLine.getBoundingClientRect().height);
     await expect(Number.parseFloat(getComputedStyle(outlineWrap).paddingTop)).toBeGreaterThanOrEqual(4);
     await expect(Number.parseFloat(getComputedStyle(outlineWrap).paddingBottom)).toBeGreaterThanOrEqual(4);
-    await expect(Number.parseFloat(getComputedStyle(outlineWrap).paddingLeft)).toBeGreaterThanOrEqual(12);
+    await expect(Number.parseFloat(getComputedStyle(outlineWrap).paddingLeft)).toBeGreaterThanOrEqual(8);
     await expect(container.scrollWidth).toBeLessThanOrEqual(container.clientWidth);
   },
 };

@@ -182,10 +182,17 @@ export function TreeSelect({
                 item={item}
                 expandOn="disclosure"
                 hasIcon={false}
-                selectionStyle="accent"
+                selectionStyle={isDisabled ? "subtle" : "accent"}
                 description={description}
-                marker={isChoice ? <CheckIcon aria-hidden="true" className="size-3.5 text-primary" /> : undefined}
-                isDimmed={Boolean(node.disabledReason) || isCurrent}
+                marker={
+                  isChoice ? (
+                    <CheckIcon
+                      aria-hidden="true"
+                      className={cn("size-3.5", isDisabled ? "text-muted-foreground" : "text-primary")}
+                    />
+                  ) : undefined
+                }
+                isDimmed={Boolean(node.disabledReason) || isCurrent || isDisabled}
                 aria-disabled={node.disabledReason || isDisabled ? true : undefined}
                 data-current={isCurrent ? "" : undefined}
                 onKeyDown={(event) => {

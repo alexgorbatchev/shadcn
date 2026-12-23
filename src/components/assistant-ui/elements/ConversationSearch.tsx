@@ -56,7 +56,7 @@ export function ConversationSearch({
                   variant="ghost"
                   size="icon"
                 >
-                  <ChevronUpIcon aria-hidden="true" data-icon="inline-start" />
+                  <ChevronUpIcon aria-hidden="true" />
                 </Button>
                 <Button
                   type="button"
@@ -66,7 +66,7 @@ export function ConversationSearch({
                   variant="ghost"
                   size="icon"
                 >
-                  <ChevronDownIcon aria-hidden="true" data-icon="inline-start" />
+                  <ChevronDownIcon aria-hidden="true" />
                 </Button>
               </>
             )}

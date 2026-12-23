@@ -7,7 +7,7 @@ import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon } from "lucide-react";
 import { cn } from "../utils/cn.js";
 import { Badge } from "./Badge.js";
 import { Button } from "./Button.js";
@@ -297,6 +297,7 @@ function FoldToggle({ fold, descriptionId }: IFoldToggleProps): ReactElement | n
         fold.open();
       }}
     >
+      <ChevronDownIcon aria-hidden="true" data-icon="inline-start" />
       More
     </Button>
   );

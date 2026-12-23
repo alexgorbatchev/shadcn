@@ -2,6 +2,7 @@
 import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type ReactElement } from "react";
 import type { IDensityProps } from "../density/types.js";
 import { cn } from "../utils/cn.js";
+import { ChevronDownIcon } from "lucide-react";
 import { Button } from "./Button.js";
 
 type ReadMoreProps = ComponentProps<"div"> &
@@ -68,6 +69,7 @@ function ReadMore({ maxHeight, density, className, style, children, ...props }: 
             setIsOpen(true);
           }}
         >
+          <ChevronDownIcon aria-hidden="true" data-icon="inline-start" />
           More
         </Button>
       )}

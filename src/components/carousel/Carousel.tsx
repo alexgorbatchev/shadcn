@@ -154,6 +154,24 @@ function CarouselItem({ className, ...props }: ComponentProps<"div">): ReactElem
   );
 }
 
+/**
+ * A row below the slides for `CarouselPrevious` and `CarouselNext`, which otherwise sit outside the carousel's edges.
+ * Use it where the container clips what lies outside the carousel, such as a full-width carousel in a Card.
+ */
+function CarouselControls({ className, ...props }: ComponentProps<"div">): ReactElement {
+  return (
+    <div
+      data-slot="carousel-controls"
+      // The gap keeps the 44px press areas of the two arrows apart.
+      className={cn("mt-panel-sm flex items-center justify-center gap-6", className)}
+      {...props}
+    />
+  );
+}
+
+const controlsPlacementClasses =
+  "in-data-[slot=carousel-controls]:relative in-data-[slot=carousel-controls]:inset-auto in-data-[slot=carousel-controls]:m-0 in-data-[slot=carousel-controls]:translate-x-0";
+
 function CarouselPrevious({
   className,
   variant = "outline",
@@ -161,6 +179,7 @@ function CarouselPrevious({
   disabled,
   onClick,
   children,
+  hitArea = "large",
   ...props
 }: ComponentProps<typeof Button>): ReactElement {
   const { orientation, scrollPrev, canScrollPrev } = useCarousel();
@@ -169,10 +188,14 @@ function CarouselPrevious({
       data-slot="carousel-previous"
       variant={variant}
       size={size}
+      hitArea={hitArea}
       className={(state) =>
         cn(
           "absolute touch-manipulation",
-          orientation === "horizontal" ? "inset-y-0 -start-10 my-auto" : "-top-10 left-1/2 -translate-x-1/2",
+          orientation === "horizontal"
+            ? "inset-y-0 end-full me-3 my-auto"
+            : "bottom-full left-1/2 mb-3 -translate-x-1/2",
+          controlsPlacementClasses,
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -200,6 +223,7 @@ function CarouselNext({
   disabled,
   onClick,
   children,
+  hitArea = "large",
   ...props
 }: ComponentProps<typeof Button>): ReactElement {
   const { orientation, scrollNext, canScrollNext } = useCarousel();
@@ -208,10 +232,14 @@ function CarouselNext({
       data-slot="carousel-next"
       variant={variant}
       size={size}
+      hitArea={hitArea}
       className={(state) =>
         cn(
           "absolute touch-manipulation",
-          orientation === "horizontal" ? "inset-y-0 -end-10 my-auto" : "-bottom-10 left-1/2 -translate-x-1/2",
+          orientation === "horizontal"
+            ? "inset-y-0 start-full ms-3 my-auto"
+            : "top-full left-1/2 mt-3 -translate-x-1/2",
+          controlsPlacementClasses,
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -232,4 +260,4 @@ function CarouselNext({
   );
 }
 
-export { Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext };
+export { Carousel, CarouselContent, CarouselItem, CarouselControls, CarouselPrevious, CarouselNext };

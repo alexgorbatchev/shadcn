@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { expectInOrder } from "../geometry.js";
 import { McpServerPanel } from "../../../../assistant-ui/elements/McpServerPanel.js";
 
 const meta: Meta<typeof McpServerPanel> = {
@@ -39,6 +40,18 @@ export const BrowseAndAuthorize: Story = {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText("1 of 4 connected")).toBeVisible());
     const remote = canvas.getByRole("button", { name: /Remote/ });
+    for (const [name, status] of [
+      ["Files", "connected"],
+      ["Remote", "needs auth"],
+      ["Pending", "connecting"],
+      ["Unavailable", "failed"],
+    ] as const) {
+      const row = canvas.getByRole("button", { name: new RegExp(name) });
+      await expect(within(row).getByText(status)).toBeVisible();
+      await expectInOrder(within(row).getByText(name), within(row).getByText(status), within(row).getByText(/tools?$/));
+    }
+    const files = canvas.getByRole("button", { name: /Files/ });
+    await expect(remote.getBoundingClientRect().top).toBeGreaterThan(files.getBoundingClientRect().bottom + 1);
     await userEvent.click(remote);
     await expect(remote).toHaveAttribute("aria-expanded", "true");
     await waitFor(() => expect(canvas.getByText("search")).toBeVisible());
@@ -46,7 +59,7 @@ export const BrowseAndAuthorize: Story = {
     await expect(args.onAuthorize).toHaveBeenCalledWith("remote");
     await userEvent.click(remote);
     await expect(remote).toHaveAttribute("aria-expanded", "false");
-    await expect(canvas.queryByText("search")).not.toBeInTheDocument();
+    await waitFor(() => expect(canvas.queryByText("search")).not.toBeInTheDocument());
   },
 };
 export const ReadOnly: Story = {

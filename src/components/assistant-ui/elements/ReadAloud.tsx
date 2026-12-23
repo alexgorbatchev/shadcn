@@ -48,7 +48,7 @@ export function ReadAloud({
               i < spokenIndex
                 ? "text-muted-foreground"
                 : i === spokenIndex
-                  ? "text-foreground rounded bg-primary/12 bg-primary/15"
+                  ? "text-foreground rounded bg-primary/15"
                   : "text-muted-foreground",
             )}
           >
@@ -58,12 +58,8 @@ export function ReadAloud({
       </p>
 
       <div className="flex items-center gap-2.5">
-        <Button type="button" aria-label={playing ? "Pause" : "Play"} onClick={onToggle} variant="ghost">
-          {playing ? (
-            <PauseIcon aria-hidden="true" data-icon="inline-start" />
-          ) : (
-            <PlayIcon aria-hidden="true" data-icon="inline-start" />
-          )}
+        <Button type="button" aria-label={playing ? "Pause" : "Play"} onClick={onToggle} variant="ghost" size="icon">
+          {playing ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
         </Button>
 
         <Progress
@@ -85,7 +81,7 @@ export function ReadAloud({
           {rate}×
         </Button>
 
-        <Volume2Icon aria-hidden="true" className={cn("size-4")} />
+        <Volume2Icon aria-hidden="true" className={cn("size-4 shrink-0")} />
       </div>
     </div>
   );

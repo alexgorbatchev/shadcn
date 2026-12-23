@@ -59,7 +59,7 @@ export const Compact: Story = {
   play: async (context) => {
     await Default.play?.(context);
     const slot = context.canvasElement.querySelector<HTMLElement>('[data-slot="input-otp-slot"]');
-    await expect(slot?.getBoundingClientRect().height).toBe(20);
+    await expect(slot?.getBoundingClientRect().height).toBe(32);
   },
 };
 export const Disabled: Story = {
@@ -84,14 +84,29 @@ export const Placeholder: Story = {
     await expect(canvasElement.querySelector('[data-slot="input-otp-group"]')).toHaveTextContent("000");
   },
 };
+/** A copied code fills every slot, with or without the separators it was written with. */
 export const Paste: Story = {
-  args: { pasteTransformer: (text: string) => text.replaceAll("-", "") },
   play: async ({ canvasElement, args }) => {
     const input = within(canvasElement).getByRole("textbox", { name: "Verification code" });
+    const slots = [...canvasElement.querySelectorAll('[data-slot="input-otp-slot"]')];
+    for (const code of ["123456", "123-456", " 123 456\n", "123\u2013456"]) {
+      await userEvent.clear(input);
+      await userEvent.click(input);
+      await userEvent.paste(code);
+      await expect(input).toHaveValue("123456");
+      await expect(slots.map((slot) => slot.textContent)).toEqual(["1", "2", "3", "4", "5", "6"]);
+    }
+    await waitFor(() => expect(args.onComplete).toHaveBeenCalledTimes(4));
+  },
+};
+/** `pasteTransformer` replaces the default clean-up, here to pick the code out of a whole message. */
+export const PasteTransformer: Story = {
+  args: { pasteTransformer: (text: string) => /\d{6}/.exec(text)?.[0] ?? "" },
+  play: async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole("textbox", { name: "Verification code" });
     await userEvent.click(input);
-    await userEvent.paste("123-456");
-    await expect(input).toHaveValue("123456");
-    await waitFor(() => expect(args.onComplete).toHaveBeenCalledWith("123456"));
+    await userEvent.paste("Your code is 654321.");
+    await expect(input).toHaveValue("654321");
   },
 };
 export const Invalid: Story = {
@@ -399,6 +414,26 @@ export const Form: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Resend code" }));
     await expect(input).toHaveValue("");
     await expect(canvas.getByLabelText("Verification result")).toHaveTextContent("Code resent");
+  },
+};
+/** A code longer than its column narrows its slots instead of overflowing. */
+export const NarrowColumn: Story = {
+  render: (args) => (
+    <div className="w-48">
+      <InputOTP {...args} maxLength={8}>
+        <InputOTPGroup>
+          {Array.from({ length: 8 }, (_, index) => (
+            <InputOTPSlot key={index} index={index} />
+          ))}
+        </InputOTPGroup>
+      </InputOTP>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const column = canvasElement.querySelector(".w-48")!.getBoundingClientRect();
+    const slots = [...canvasElement.querySelectorAll('[data-slot="input-otp-slot"]')];
+    await expect(slots.at(-1)!.getBoundingClientRect().right).toBeLessThanOrEqual(column.right + 0.5);
+    await expect(slots[0]!.getBoundingClientRect().height).toBeGreaterThan(slots[0]!.getBoundingClientRect().width);
   },
 };
 export const RightToLeftForm: Story = { ...Form, decorators: RightToLeftFourDigits.decorators };

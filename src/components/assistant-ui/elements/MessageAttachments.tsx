@@ -1,11 +1,10 @@
 import { Button } from "../../Button.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
-import { FileTextIcon, ImageIcon, PaperclipIcon } from "lucide-react";
+import { FileTextIcon, ImageIcon, PaperclipIcon, type LucideIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field } from "./constants.js";
-import { mono } from "./constants.js";
-import { paper } from "./constants.js";
+import { field, mono } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export interface IMessageAttachmentItem {
   id: string;
   name: string;
@@ -14,7 +13,14 @@ export interface IMessageAttachmentItem {
   pages?: number;
   image?: string;
 }
+const KIND_ICONS: Record<IMessageAttachmentItem["kind"], LucideIcon> = {
+  image: ImageIcon,
+  document: FileTextIcon,
+  file: PaperclipIcon,
+};
 export function MessageAttachments({ attachments, onOpen, ...props }: IMessageAttachmentsProps): JSX.Element {
+  // One thumbnail widens the leading slot of every row, so the names stay in one column.
+  const hasThumbnail = attachments.some((item) => item.kind === "image" && item.image);
   return (
     <div
       data-testid="MessageAttachments"
@@ -23,60 +29,53 @@ export function MessageAttachments({ attachments, onOpen, ...props }: IMessageAt
       {...props}
     >
       {attachments.map((item) => {
-        const content =
-          item.kind === "image" ? (
-            <>
-              {item.image ? (
-                <img src={item.image} alt="" className="size-10 shrink-0 rounded-md object-cover" />
+        const KindIcon = KIND_ICONS[item.kind];
+        const thumbnail = item.kind === "image" ? item.image : undefined;
+        const content = (
+          <span className="flex w-full min-w-0 items-start gap-2.5">
+            <span
+              data-slot="message-attachment-visual"
+              className={cn("flex shrink-0 justify-center", hasThumbnail ? "w-10" : "w-4")}
+            >
+              {thumbnail ? (
+                <img src={thumbnail} alt="" className="size-10 rounded-sm object-cover" />
               ) : (
-                <ImageIcon
-                  aria-hidden="true"
-                  className={cn("size-4", "text-muted-foreground", "rounded-sm bg-secondary p-1")}
-                />
+                <RowIcon text="base">
+                  <KindIcon aria-hidden="true" className="size-4 text-muted-foreground" />
+                </RowIcon>
               )}
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5 pe-2">
-                <span className="text-foreground/90 truncate text-base">{item.name}</span>
-                <span className={cn(mono, "text-muted-foreground")}>{item.size}</span>
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+              <span className="truncate text-base text-foreground">{item.name}</span>
+              <span className={cn(mono, "truncate font-normal text-muted-foreground")}>
+                {item.size}
+                {item.pages !== undefined && ` · ${item.pages} pages`}
               </span>
-              <ImageIcon aria-hidden="true" className={cn("size-4")} />
-            </>
-          ) : (
-            <>
-              {item.kind === "document" ? (
-                <FileTextIcon
-                  aria-hidden="true"
-                  className={cn("size-4", "text-muted-foreground", "rounded-sm bg-secondary p-1")}
-                />
-              ) : (
-                <PaperclipIcon
-                  aria-hidden="true"
-                  className={cn("size-4", "text-muted-foreground", "rounded-sm bg-secondary p-1")}
-                />
-              )}
-              <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                <span className="text-foreground/90 truncate text-base">{item.name}</span>
-                <span className={cn(mono, "text-muted-foreground")}>
-                  {item.size}
-                  {item.pages !== undefined && ` · ${item.pages} pages`}
-                </span>
-              </span>
-            </>
-          );
-        const className = cn(
-          item.kind === "image" ? paper : field,
-          item.kind === "image"
-            ? "fade-in animate-in fill-mode-both group flex w-full items-center gap-3 overflow-hidden rounded-md p-2 text-start duration-300"
-            : cn(
-                "fade-in animate-in fill-mode-both flex w-full items-center gap-2.5 rounded-md px-3 py-2.5 text-start transition-colors duration-300",
-                onOpen && "hover:bg-foreground/[0.07]",
-              ),
+            </span>
+            {thumbnail ? (
+              <RowIcon text="base">
+                <KindIcon aria-hidden="true" className="size-4 text-muted-foreground" />
+              </RowIcon>
+            ) : null}
+          </span>
         );
         return onOpen ? (
-          <Button variant="outline" key={item.id} type="button" onClick={() => onOpen(item.id)}>
+          <Button
+            variant="outline"
+            size="content"
+            align="start"
+            fullWidth
+            key={item.id}
+            type="button"
+            onClick={() => onOpen(item.id)}
+          >
             {content}
           </Button>
         ) : (
-          <div key={item.id} className={className}>
+          <div
+            key={item.id}
+            className={cn(field, "fade-in animate-in fill-mode-both rounded-sm px-control-x py-2 duration-300")}
+          >
             {content}
           </div>
         );

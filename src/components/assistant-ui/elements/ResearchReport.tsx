@@ -45,19 +45,19 @@ export function ResearchReport({
             className="border-foreground/[0.06] flex flex-col gap-1 border-t py-2 first:border-t-0 first:pt-0"
           >
             <div className="flex items-center gap-2">
-              <span className="flex size-3.5 shrink-0 items-center justify-center">
+              <span className="flex size-4 shrink-0 items-center justify-center">
                 {section.state === "done" ? (
                   <CheckIcon aria-hidden="true" className={cn("size-4")} />
                 ) : section.state === "writing" ? (
                   <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
                 ) : (
-                  <span aria-hidden className="bg-foreground/15 size-1.5 rounded-full" />
+                  <span aria-hidden className="size-2 rounded-full border border-muted-foreground" />
                 )}
               </span>
               <span
                 className={cn(
                   "min-w-0 flex-1 truncate text-base",
-                  section.state === "pending" ? "text-muted-foreground" : "text-foreground",
+                  section.state === "pending" ? "text-foreground/85" : "text-foreground",
                 )}
               >
                 {section.heading}
@@ -67,7 +67,7 @@ export function ResearchReport({
               )}
             </div>
             {section.preview && (
-              <p className="text-muted-foreground fade-in animate-in ps-5.5 text-sm leading-relaxed duration-300">
+              <p className="text-muted-foreground fade-in animate-in ps-6 text-sm leading-relaxed duration-300">
                 {section.preview}
               </p>
             )}

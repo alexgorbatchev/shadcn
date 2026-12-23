@@ -3,8 +3,8 @@ import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { BrainIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field } from "./constants.js";
-import { mono } from "./constants.js";
+import { field, mono } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export type MemoryChange = "added" | "updated" | "existing";
 export interface IMemoryChip {
   id: string;
@@ -30,23 +30,26 @@ export function MemoryChips({ chips, onForget, ...props }: IMemoryChipsProps): J
           <span
             key={chip.id}
             className={cn(
-              "fade-in animate-in fill-mode-both group flex items-center gap-1 rounded-full py-1 pr-1 pl-2.5 text-sm duration-300",
+              "fade-in animate-in fill-mode-both flex max-w-full items-start gap-1 rounded-sm border py-1 text-sm duration-300",
+              onForget ? "ps-2 pe-0.5" : "px-2",
               chip.change === "existing"
                 ? cn(field, "text-muted-foreground")
-                : "bg-primary/12 text-primary bg-primary/15 text-primary",
+                : "border-transparent bg-primary/15 text-primary",
             )}
           >
-            {chip.text}
+            <span className="min-w-0 break-words">{chip.text}</span>
             {onForget && (
-              <Button
-                type="button"
-                aria-label={`Forget "${chip.text}"`}
-                onClick={() => onForget(chip.id)}
-                variant="ghost"
-                size="icon"
-              >
-                <XIcon aria-hidden="true" data-icon="inline-start" />
-              </Button>
+              <RowIcon className="w-auto">
+                <Button
+                  type="button"
+                  aria-label={`Forget "${chip.text}"`}
+                  onClick={() => onForget(chip.id)}
+                  variant="ghost"
+                  size="icon-xs"
+                >
+                  <XIcon aria-hidden="true" />
+                </Button>
+              </RowIcon>
             )}
           </span>
         ))}

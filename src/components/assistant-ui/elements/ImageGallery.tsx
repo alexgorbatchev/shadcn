@@ -160,7 +160,7 @@ export function ImageGallery({ images, maxVisible = 6, onOpen, ...props }: IImag
                 variant="ghost"
                 size="icon"
               >
-                <ChevronLeftIcon aria-hidden="true" data-icon="inline-start" />
+                <ChevronLeftIcon aria-hidden="true" />
               </Button>
               <div className="flex min-w-0 flex-1 items-center gap-2 text-sm">
                 {activeImage.caption ? <p className="text-foreground/75 truncate">{activeImage.caption}</p> : null}
@@ -194,7 +194,7 @@ export function ImageGallery({ images, maxVisible = 6, onOpen, ...props }: IImag
                 variant="ghost"
                 size="icon"
               >
-                <ChevronRightIcon aria-hidden="true" data-icon="inline-start" />
+                <ChevronRightIcon aria-hidden="true" />
               </Button>
             </div>
           </DialogContent>

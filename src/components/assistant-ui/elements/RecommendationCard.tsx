@@ -1,8 +1,9 @@
 import { Button } from "../../Button.js";
 import type { ComponentProps, JSX, ReactNode } from "react";
-import { CheckIcon, XIcon } from "lucide-react";
+import { CheckIcon, ListIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono, paper } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 type RecommendationCardProps = Omit<ComponentProps<"div">, "children"> & {
   state: RecommendationState;
@@ -71,16 +72,19 @@ export function RecommendationCard({
             <div className="ms-auto flex flex-wrap items-center gap-2">
               {onReject && (
                 <Button type="button" onClick={onReject} variant="ghost">
+                  <XIcon aria-hidden="true" data-icon="inline-start" />
                   {rejectLabel}
                 </Button>
               )}
               {onAlternatives && (
                 <Button type="button" onClick={onAlternatives} variant="ghost">
+                  <ListIcon aria-hidden="true" data-icon="inline-start" />
                   {alternativesLabel}
                 </Button>
               )}
               {onAccept && (
                 <Button type="button" onClick={onAccept} variant="default">
+                  <CheckIcon aria-hidden="true" data-icon="inline-start" />
                   {acceptLabel}
                 </Button>
               )}
@@ -91,14 +95,16 @@ export function RecommendationCard({
             key={state}
             ref={receiptRef}
             tabIndex={-1}
-            className="fade-in animate-in text-muted-foreground flex items-center gap-2 text-sm duration-300"
+            className="fade-in animate-in text-muted-foreground flex items-start gap-2 text-sm duration-300"
           >
-            {state === "accepted" ? (
-              <CheckIcon aria-hidden="true" className={cn("size-4")} />
-            ) : (
-              <XIcon aria-hidden="true" className={cn("size-4")} />
-            )}
-            {state === "accepted" ? acceptedLabel : rejectedLabel}
+            <RowIcon>
+              {state === "accepted" ? (
+                <CheckIcon aria-hidden="true" className="size-4" />
+              ) : (
+                <XIcon aria-hidden="true" className="size-4" />
+              )}
+            </RowIcon>
+            <span className="min-w-0 wrap-anywhere">{state === "accepted" ? acceptedLabel : rejectedLabel}</span>
           </div>
         )}
       </div>

@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
+import { expectCentredOn } from "../geometry.js";
 
 import audio from "../fixtures/sample.wav?url";
 import video from "../fixtures/sample.webm?url";
@@ -28,6 +29,9 @@ export const AudioAttachment: Story = {
       "href",
       new URL(audio, import.meta.url).href,
     );
+    const player = canvas.getByTestId("FilePlayer").getBoundingClientRect();
+    const download = canvas.getByRole("link", { name: "Download voice.wav" }).getBoundingClientRect();
+    await expect(Math.abs(player.right - download.right)).toBeLessThanOrEqual(1);
   },
 };
 export const VideoAttachment: Story = {
@@ -46,6 +50,7 @@ export const UnnamedText: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Text file")).toBeVisible();
+    await expectCentredOn(canvas.getByTestId("FileIconDisplay").querySelector("svg")!, canvas.getByText("Text file"));
     await expect(canvas.getByRole("link", { name: "Download file" })).toHaveAttribute("download", "download");
   },
 };

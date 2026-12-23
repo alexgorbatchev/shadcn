@@ -28,6 +28,13 @@ export const Default: Story = {
     const filters = await page.findByRole("dialog", { name: "Filters" });
     const panel = within(filters);
     await expect(panel.getByRole("button", { name: "Clear filters" })).toBeDisabled();
+    await expect(
+      panel.getByRole("button", { name: "Clear filters" }).getBoundingClientRect().right -
+        panel
+          .getByRole("textbox", { name: "Maximum Tempo" })
+          .closest("[data-slot=number-field-group]")!
+          .getBoundingClientRect().right,
+    ).toBeCloseTo(0, 0);
     // Placeholders suggest the range of present values, formatted like the bounds.
     await expect(panel.getByRole("textbox", { name: "Minimum Tempo" })).toHaveAttribute("placeholder", "122");
     await expect(panel.getByRole("textbox", { name: "Maximum Tempo" })).toHaveAttribute("placeholder", "140");

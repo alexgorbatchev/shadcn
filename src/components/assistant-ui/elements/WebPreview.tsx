@@ -39,14 +39,10 @@ export function WebPreview({
     >
       <div className="flex items-center gap-1.5 px-2.5 py-2">
         <Button type="button" aria-label="Reload the preview" onClick={onReload} variant="ghost" size="icon">
-          <RotateCwIcon
-            aria-hidden="true"
-            data-icon="inline-start"
-            className={cn("animate-spin motion-reduce:animate-none")}
-          />
+          <RotateCwIcon aria-hidden="true" className={cn(loading && "animate-spin motion-reduce:animate-none")} />
         </Button>
 
-        <span className={cn(field, "flex min-w-0 flex-1 items-center gap-1.5 rounded-full px-2.5 py-1")}>
+        <span className={cn(field, "flex min-w-0 flex-1 items-center gap-1.5 rounded-sm px-2.5 py-1")}>
           <span className={cn(mono, "text-muted-foreground min-w-0 truncate")}>{origin}</span>
         </span>
 
@@ -57,7 +53,7 @@ export function WebPreview({
           variant="ghost"
           size="icon"
         >
-          <ExternalLinkIcon aria-hidden="true" data-icon="inline-start" />
+          <ExternalLinkIcon aria-hidden="true" />
         </Button>
       </div>
 
@@ -71,7 +67,14 @@ export function WebPreview({
         >
           {children}
         </div>
-        {loading && <ShimmerLabel>Loading preview</ShimmerLabel>}
+        {loading && (
+          <div
+            data-slot="web-preview-loading"
+            className="absolute inset-0 flex items-center justify-center p-4 text-sm text-muted-foreground"
+          >
+            <ShimmerLabel>Loading preview</ShimmerLabel>
+          </div>
+        )}
       </div>
     </div>
   );

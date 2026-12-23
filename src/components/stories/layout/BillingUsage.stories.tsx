@@ -23,6 +23,13 @@ export const Default: Story = {
     const c = within(canvasElement);
     await expect(c.getByRole("meter", { name: "Storage" })).toHaveAttribute("aria-valuenow", "42");
     await expect(c.getByText("42 / 100 GB")).toBeVisible();
+    // Each bar sits closer to its own label than to the next metric, and the value ends at the bar's end.
+    const storage = c.getByRole("meter", { name: "Storage" });
+    const track = storage.querySelector("[data-slot=meter-track]")!.getBoundingClientRect();
+    const value = c.getByText("42 / 100 GB").getBoundingClientRect();
+    const seats = c.getByRole("meter", { name: "Seats" }).getBoundingClientRect();
+    await expect(value.right).toBeCloseTo(track.right, 0);
+    await expect(track.top - value.bottom).toBeLessThan(seats.top - track.bottom);
     await userEvent.click(c.getByRole("button", { name: "Manage billing" }));
     await expect(args.onManage).toHaveBeenCalled();
   },

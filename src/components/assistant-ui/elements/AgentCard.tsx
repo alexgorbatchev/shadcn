@@ -1,11 +1,10 @@
 import type { JSX } from "react";
-import { useId, type ComponentProps } from "react";
+import { Fragment, useId, type ComponentProps } from "react";
 import { Button } from "../../Button.js";
-import { BotIcon, CheckIcon } from "lucide-react";
+import { BotIcon, CheckIcon, PlugIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field } from "./constants.js";
-import { mono } from "./constants.js";
-import { paper } from "./constants.js";
+import { field, mono, paper } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export interface IAgentSkill {
   name: string;
   description: string;
@@ -36,7 +35,9 @@ export function AgentCard({
       {...props}
     >
       <div className="flex items-start gap-3">
-        <BotIcon aria-hidden="true" className={cn("size-4")} />
+        <RowIcon text="base">
+          <BotIcon aria-hidden="true" className="size-4" />
+        </RowIcon>
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="flex items-baseline gap-2">
             <span id={titleId} className="truncate text-base font-medium">
@@ -52,14 +53,14 @@ export function AgentCard({
         {description}
       </p>
 
-      <div className="flex flex-col gap-1.5">
+      <div className="grid grid-cols-[fit-content(50%)_minmax(0,1fr)] items-baseline gap-x-2 gap-y-1.5">
         {skills.map((skill) => (
-          <div key={skill.name} className="flex items-baseline gap-2">
-            <span className={cn(field, mono, "text-muted-foreground shrink-0 rounded-md px-1.5 py-0.5")}>
+          <Fragment key={skill.name}>
+            <span className={cn(field, mono, "w-fit max-w-full truncate rounded-sm px-1.5 py-0.5 text-foreground")}>
               {skill.name}
             </span>
-            <span className="text-muted-foreground min-w-0 flex-1 truncate text-sm">{skill.description}</span>
-          </div>
+            <span className="min-w-0 truncate text-sm text-muted-foreground">{skill.description}</span>
+          </Fragment>
         ))}
       </div>
 
@@ -71,8 +72,10 @@ export function AgentCard({
       <Button variant={connected ? "outline" : "default"} onClick={onConnect} disabled={connected || !onConnect}>
         {connected ? (
           <CheckIcon aria-hidden="true" data-icon="inline-start" className={cn("text-success")} />
-        ) : undefined}
-        {connected ? <>Connected</> : "Connect"}
+        ) : (
+          <PlugIcon aria-hidden="true" data-icon="inline-start" />
+        )}
+        {connected ? "Connected" : "Connect"}
       </Button>
     </div>
   );

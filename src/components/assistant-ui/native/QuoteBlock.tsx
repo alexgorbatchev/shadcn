@@ -4,6 +4,7 @@ import { memo } from "react";
 import { type QuoteMessagePartComponent } from "@assistant-ui/react";
 
 import { QuoteIcon } from "lucide-react";
+import { RowIcon } from "../elements/RowIcon.js";
 
 type QuoteBlockRootProps = Omit<ComponentProps<"blockquote">, "className" | "style">;
 type QuoteBlockTextProps = Omit<ComponentProps<"p">, "className" | "style">;
@@ -18,7 +19,11 @@ export function QuoteBlockRoot(props: QuoteBlockRootProps): ReactElement {
   );
 }
 export function QuoteBlockIcon(): ReactElement {
-  return <QuoteIcon aria-hidden="true" className="size-3.5 shrink-0 text-muted-foreground" />;
+  return (
+    <RowIcon text="sm">
+      <QuoteIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+    </RowIcon>
+  );
 }
 export function QuoteBlockText(props: QuoteBlockTextProps): ReactElement {
   return (

@@ -40,6 +40,13 @@ export const getPercentColor = (percent: number): string => {
   return "text-muted-foreground";
 };
 
+export const getMeterTone = (percent: number): "primary" | "warning" | "destructive" => {
+  const severity = getUsageSeverity(percent);
+  if (severity === "critical") return "destructive";
+  if (severity === "warning") return "warning";
+  return "primary";
+};
+
 type ContextSegment = {
   label: string;
   tokens: number;

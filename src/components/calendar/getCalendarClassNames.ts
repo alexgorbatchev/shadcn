@@ -45,10 +45,15 @@ function getCalendarClassNames({
       defaultClassNames.week_number,
     ),
     day: cn("group/day relative size-(--cell-size) p-0 text-center", defaultClassNames.day),
-    range_start: cn("bg-muted", defaultClassNames.range_start),
-    range_middle: cn("bg-muted", defaultClassNames.range_middle),
-    range_end: cn("bg-muted", defaultClassNames.range_end),
-    today: cn("bg-muted text-foreground", defaultClassNames.today),
+    range_start: cn("bg-primary/15", defaultClassNames.range_start),
+    range_middle: cn("bg-primary/15", defaultClassNames.range_middle),
+    range_end: cn("bg-primary/15", defaultClassNames.range_end),
+    // A bar under a bold number, never a fill: a fill reads as part of a range. The bar takes the number's colour, so it
+    // also shows on a selected day.
+    today: cn(
+      "text-primary [&>button]:font-semibold [&>button]:after:absolute [&>button]:after:inset-x-1/4 [&>button]:after:bottom-[12%] [&>button]:after:h-0.5 [&>button]:after:bg-current",
+      defaultClassNames.today,
+    ),
     outside: cn("text-muted-foreground", defaultClassNames.outside),
     disabled: cn("text-muted-foreground opacity-50", defaultClassNames.disabled),
     hidden: cn("invisible", defaultClassNames.hidden),

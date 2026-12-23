@@ -17,7 +17,8 @@ export const JsonToggle = ({ props, bindings, emit }: BaseComponentProps<JsonPro
 
   const toggle = (
     <Toggle
-      variant={props.variant ?? "default"}
+      // Outlined unless the spec says otherwise: a bare text label does not read as something to press.
+      variant={props.variant ?? "outline"}
       pressed={pressed}
       disabled={mode === "locked"}
       onPressedChange={(v) => {

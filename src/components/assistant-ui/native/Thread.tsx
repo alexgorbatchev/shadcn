@@ -15,6 +15,7 @@ import { ReasoningText } from "../elements/ReasoningText.js";
 import { ReasoningTrigger } from "../elements/ReasoningTrigger.js";
 import { ToolFallback } from "./ToolFallbackRoot.js";
 import { ToolGroupContent, ToolGroupRoot, ToolGroupTrigger } from "./ToolGroup.js";
+import { RowIcon } from "../elements/RowIcon.js";
 import { TooltipIconButton } from "../elements/TooltipIconButton.js";
 import { Button } from "../../Button.js";
 import { Skeleton } from "../../Skeleton.js";
@@ -44,6 +45,7 @@ import {
   CheckIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
+  ChevronUpIcon,
   CopyIcon,
   DownloadIcon,
   MicIcon,
@@ -55,6 +57,7 @@ import {
   PlayIcon,
   ThumbsDownIcon,
   ThumbsUpIcon,
+  XIcon,
 } from "lucide-react";
 import {
   createContext,
@@ -314,13 +317,13 @@ const SpokenMessage: FC = () => {
         data-slot="aui_spoken-message-content"
         className="text-foreground flex items-start gap-2 text-sm leading-relaxed"
       >
-        <span className="text-muted-foreground mt-1 shrink-0" aria-hidden>
+        <RowIcon className="text-muted-foreground" aria-hidden>
           {role === "user" ? (
             <MicIcon aria-hidden="true" className="size-3.5 shrink-0" />
           ) : (
             <AudioLinesIcon aria-hidden="true" className="size-3.5 shrink-0" />
           )}
-        </span>
+        </RowIcon>
         <span className="sr-only">{role === "user" ? "You said" : "Assistant said"}</span>
         <div className="min-w-0 flex-1 wrap-break-word">
           <MessagePrimitive.Parts components={{ Text: SpokenText }} />
@@ -398,7 +401,8 @@ const ThreadLoadEarlier: FC = () => {
       </span>
       {visible && (
         <ThreadPrimitive.LoadEarlier asChild>
-          <Button variant="ghost" data-slot="aui_thread-load-earlier">
+          <Button variant="ghost" loading={loading} data-slot="aui_thread-load-earlier">
+            <ChevronUpIcon aria-hidden="true" data-icon="inline-start" />
             <span className={cn(loading && "shimmer motion-reduce:animate-none")}>
               {loading ? "Loading earlier messages" : "Load earlier messages"}
             </span>
@@ -414,6 +418,7 @@ const ThreadScrollToBottom: FC = () => {
       <TooltipIconButton
         tooltip="Scroll to bottom"
         variant="default"
+        hitArea="large"
         className="absolute end-0 bottom-full mb-2 disabled:invisible"
       >
         <ArrowDownIcon aria-hidden="true" className="size-4 shrink-0" />
@@ -452,7 +457,7 @@ const ThreadSuggestionItem: FC = () => {
       >
         <span
           aria-hidden
-          className="text-muted-foreground/60 group-hover:text-foreground font-mono text-sm transition-colors motion-reduce:transition-none"
+          className="text-muted-foreground group-hover:text-foreground font-mono text-sm transition-colors motion-reduce:transition-none"
         >
           {">"}
         </span>
@@ -493,7 +498,7 @@ const Composer: FC<{
           render={
             <AnalyticsTextarea
               component="Composer"
-              className="aui-composer-input caret-primary placeholder:text-muted-foreground/60 max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-lg leading-6 outline-none"
+              className="aui-composer-input caret-primary placeholder:text-muted-foreground field-sizing-content max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-lg leading-6 outline-none"
             />
           }
         />
@@ -853,16 +858,22 @@ const EditComposer: FC = () => {
           render={
             <AnalyticsTextarea
               component="EditComposer"
-              className="aui-edit-composer-input text-foreground min-h-14 w-full resize-none bg-transparent px-2 pt-2 pb-1 text-base outline-none"
+              className="aui-edit-composer-input text-foreground field-sizing-content max-h-48 min-h-14 w-full resize-none bg-transparent px-2 pt-2 pb-1 text-base outline-none"
             />
           }
         />
         <div className="aui-edit-composer-footer mx-2.5 mb-2.5 flex items-center gap-1.5 self-end">
           <ComposerPrimitive.Cancel asChild>
-            <Button variant="ghost">Cancel</Button>
+            <Button variant="ghost">
+              <XIcon aria-hidden="true" data-icon="inline-start" />
+              Cancel
+            </Button>
           </ComposerPrimitive.Cancel>
           <ComposerPrimitive.Send asChild>
-            <Button>Update</Button>
+            <Button>
+              <CheckIcon aria-hidden="true" data-icon="inline-start" />
+              Update
+            </Button>
           </ComposerPrimitive.Send>
         </div>
       </ComposerPrimitive.Root>

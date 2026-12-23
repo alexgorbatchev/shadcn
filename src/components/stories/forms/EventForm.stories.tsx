@@ -56,6 +56,10 @@ export const UnknownError: Story = {
 export const Disabled: Story = {
   args: { disabled: true },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("textbox", { name: "Title" })).toBeDisabled();
+    const c = within(canvasElement);
+    await expect(c.getByRole("textbox", { name: "Title" })).toBeDisabled();
+    // The buttons carry the disabled state themselves, which draws it; the fieldset alone only blocks them.
+    for (const name of ["Cancel", "Save event"])
+      await expect(c.getByRole("button", { name })).toHaveAttribute("data-disabled");
   },
 };

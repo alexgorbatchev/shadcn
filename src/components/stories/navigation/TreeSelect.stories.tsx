@@ -71,6 +71,17 @@ export const Hierarchy: Story = {
     await expect(within(tree).getByRole("treeitem", { name: "Week 46" })).toBeVisible();
     // Places carry no file or folder icon: a leaf place is still a place, and the disclosure shows what holds others.
     await expect(tree.querySelector("[data-slot=tree-item] svg.lucide-file")).toBeNull();
+    // Leaves and branches of one level share a label edge, and each level starts a small step after its parent.
+    const labelLeft = (name: string) =>
+      within(tree).getByRole("treeitem", { name }).querySelector(".truncate")!.getBoundingClientRect().left;
+    await expect(labelLeft("Archived: Q3 offsite")).toBe(labelLeft("Website redesign"));
+    for (const [parent, child] of [
+      ["Website redesign", "Homepage"],
+      ["November", "Week 46"],
+    ] as const) {
+      await expect(labelLeft(child)).toBeGreaterThan(labelLeft(parent));
+      await expect(labelLeft(child) - labelLeft(parent)).toBeLessThanOrEqual(16);
+    }
     await expect(within(tree).getByRole("treeitem", { name: "Navigation" })).toHaveAccessibleDescription(
       "Current location",
     );
@@ -156,6 +167,7 @@ export const Disabled: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("searchbox", { name: "Filter places" })).toBeDisabled();
+    for (const row of canvas.getAllByRole("treeitem")) await expect(row).toHaveAttribute("data-dimmed", "");
     await userEvent.click(canvas.getByRole("treeitem", { name: "Homepage" }));
     await expect(choose).not.toHaveBeenCalled();
   },

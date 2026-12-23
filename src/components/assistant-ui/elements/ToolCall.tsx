@@ -1,7 +1,8 @@
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { collapsePanel } from "./constants.js";
 import type { JSX } from "react";
-import { CheckIcon, ChevronRightIcon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
+import { TriggerChevron } from "./TriggerChevron.js";
 import { cn } from "../../../utils/cn.js";
 import { Collapsible } from "../../Collapsible.js";
 import { CollapsibleContent } from "../../Collapsible.js";
@@ -42,11 +43,11 @@ export function ToolCall({
           <AnalyticsButton
             component="ToolCall"
             type="button"
-            className="group/trigger text-muted-foreground hover:text-foreground flex w-full items-center gap-2 rounded-md py-1 text-[13.5px] transition-colors outline-none"
+            className="group/trigger text-muted-foreground hover:text-foreground flex w-full items-center gap-2 rounded-md py-1 text-[13.5px] transition-colors outline-none focus-visible:ring-1 focus-visible:ring-ring"
           />
         }
       >
-        <ChevronRightIcon aria-hidden="true" className={cn("size-4")} />
+        <TriggerChevron />
         <SwapLabel active={running ? 0 : 1}>
           <ShimmerLabel active={running}>{activeLabel}</ShimmerLabel>
           <>{label}</>

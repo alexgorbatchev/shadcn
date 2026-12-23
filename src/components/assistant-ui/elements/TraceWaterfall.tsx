@@ -18,9 +18,9 @@ export interface ITraceSpan {
   status: SpanStatus;
 }
 const TONE: Record<SpanStatus, string> = {
-  running: "bg-primary bg-primary",
-  completed: "bg-foreground/35",
-  failed: "bg-destructive/80",
+  running: "bg-primary",
+  completed: "bg-muted-foreground",
+  failed: "bg-destructive",
 };
 export function TraceWaterfall({
   spans,

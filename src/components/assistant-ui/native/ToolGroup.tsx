@@ -3,10 +3,11 @@ import type { ReactElement } from "react";
 import { toolGroupVariants } from "./constants.js";
 import { type ComponentProps } from "react";
 import { memo, useCallback, useRef, useState, type PropsWithChildren } from "react";
-import { ChevronDownIcon, LoaderIcon } from "lucide-react";
+import { LoaderIcon } from "lucide-react";
 import { type VariantProps } from "class-variance-authority";
 import { useScrollLock } from "@assistant-ui/react";
 import { cn } from "../../../utils/cn.js";
+import { TriggerChevron } from "../elements/TriggerChevron.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible.js";
 
 type ToolGroupTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
@@ -80,10 +81,10 @@ export function ToolGroupTrigger({ count, active = false, ...props }: ToolGroupT
         <AnalyticsButton
           component="ToolGroupTrigger"
           className={cn(
-            "aui-tool-group-trigger group/trigger flex cursor-pointer origin-left items-center gap-2 rounded-sm text-sm transition-colors [&:hover]:bg-accent",
+            "aui-tool-group-trigger group/trigger flex cursor-pointer origin-left items-center gap-2 rounded-sm text-sm transition-colors outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset [&:hover]:bg-accent",
             "group-data-[variant=ghost]/tool-group-root:px-1 group-data-[variant=ghost]/tool-group-root:py-1.5 group-data-[variant=ghost]/tool-group-root:text-muted-foreground group-data-[variant=ghost]/tool-group-root:hover:text-foreground",
-            "group-data-[variant=outline]/tool-group-root:w-full group-data-[variant=outline]/tool-group-root:px-4",
-            "group-data-[variant=muted]/tool-group-root:w-full group-data-[variant=muted]/tool-group-root:px-4",
+            "group-data-[variant=outline]/tool-group-root:min-h-[max(40px,var(--ag-target-min))] group-data-[variant=outline]/tool-group-root:w-full group-data-[variant=outline]/tool-group-root:px-4",
+            "group-data-[variant=muted]/tool-group-root:min-h-[max(40px,var(--ag-target-min))] group-data-[variant=muted]/tool-group-root:w-full group-data-[variant=muted]/tool-group-root:px-4",
           )}
         />
       }
@@ -103,10 +104,7 @@ export function ToolGroupTrigger({ count, active = false, ...props }: ToolGroupT
       >
         {label}
       </span>
-      <ChevronDownIcon
-        aria-hidden="true"
-        className="size-3.5 shrink-0 transition-transform group-data-open:rotate-180 motion-reduce:transition-none"
-      />
+      <TriggerChevron closed="down" />
     </CollapsibleTrigger>
   );
 }
@@ -134,8 +132,8 @@ export function ToolGroupContent({ children, ...props }: ComponentProps<typeof C
         className={cn(
           "mt-2 flex flex-col gap-2",
           "group-data-[variant=ghost]/tool-group-root:mt-1 group-data-[variant=ghost]/tool-group-root:gap-1",
-          "group-data-[variant=outline]/tool-group-root:mt-3 group-data-[variant=outline]/tool-group-root:border-t group-data-[variant=outline]/tool-group-root:px-4 group-data-[variant=outline]/tool-group-root:pt-3",
-          "group-data-[variant=muted]/tool-group-root:mt-3 group-data-[variant=muted]/tool-group-root:border-t group-data-[variant=muted]/tool-group-root:px-4 group-data-[variant=muted]/tool-group-root:pt-3",
+          "group-data-[variant=outline]/tool-group-root:mt-0 group-data-[variant=outline]/tool-group-root:border-t group-data-[variant=outline]/tool-group-root:px-4 group-data-[variant=outline]/tool-group-root:py-3",
+          "group-data-[variant=muted]/tool-group-root:mt-0 group-data-[variant=muted]/tool-group-root:border-t group-data-[variant=muted]/tool-group-root:px-4 group-data-[variant=muted]/tool-group-root:py-3",
           "group-data-open/collapsible-content:animate-in group-data-open/collapsible-content:fade-in-0 group-data-open/collapsible-content:slide-in-from-top-1 motion-reduce:animate-none",
         )}
       >

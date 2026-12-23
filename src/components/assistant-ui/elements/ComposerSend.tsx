@@ -14,11 +14,7 @@ export function ComposerSend({ streaming, idle, ...props }: IComposerSendProps):
       disabled={props.disabled || (idle && !streaming)}
       size="icon"
     >
-      {streaming ? (
-        <SquareIcon aria-hidden="true" data-icon="inline-start" />
-      ) : (
-        <ArrowUpIcon aria-hidden="true" data-icon="inline-start" />
-      )}
+      {streaming ? <SquareIcon aria-hidden="true" /> : <ArrowUpIcon aria-hidden="true" />}
     </Button>
   );
 }

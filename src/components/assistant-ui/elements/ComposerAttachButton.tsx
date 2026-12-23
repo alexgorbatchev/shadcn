@@ -14,7 +14,7 @@ export function ComposerAttachButton({ ...props }: ComposerAttachButtonProps): J
       disabled={props.disabled || !props.onClick}
       size="icon"
     >
-      <PlusIcon aria-hidden="true" data-icon="inline-start" />
+      <PlusIcon aria-hidden="true" />
     </Button>
   );
 }

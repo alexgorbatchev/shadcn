@@ -46,16 +46,16 @@ export function QuoteReply({
     >
       <p className="relative text-base leading-relaxed">
         <span className="text-muted-foreground">{before}</span>
-        <span className="text-foreground rounded bg-primary/18 px-0.5 bg-primary/25">{selection}</span>
+        <span className="text-foreground rounded bg-primary/25 px-0.5">{selection}</span>
         <span className="text-muted-foreground">{after}</span>
       </p>
 
-      <div className="flex h-9 items-start">
+      <div className="flex min-h-9 items-start">
         {toolbarVisible && onAction && (
           <div
             className={cn(
               floating,
-              "fade-in zoom-in-95 slide-in-from-top-1 animate-in flex items-center gap-0.5 rounded-full p-1 duration-200",
+              "fade-in slide-in-from-top-1 animate-in flex flex-wrap items-center gap-1 rounded-md p-1 duration-200",
             )}
           >
             {actions.map((action) => {

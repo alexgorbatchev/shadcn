@@ -1,6 +1,7 @@
 "use client";
 import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
+import { XIcon } from "lucide-react";
 
 import { useDensity } from "../hooks/useDensity.js";
 import { usePortalContainer } from "../hooks/usePortalContainer.js";
@@ -193,6 +194,7 @@ function AlertDialogCancel({
   className,
   variant = "outline",
   size = "default",
+  children,
   ...props
 }: AlertDialogCancelProps): ReactElement {
   return (
@@ -202,7 +204,11 @@ function AlertDialogCancel({
       className={className}
       render={<Button variant={variant} size={size} />}
       {...props}
-    />
+    >
+      {/* A label composed by the caller brings its own icon. */}
+      {typeof children === "string" && <XIcon aria-hidden="true" data-icon="inline-start" />}
+      {children}
+    </AlertDialogPrimitive.Close>
   );
 }
 

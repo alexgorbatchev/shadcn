@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { Trash2Icon } from "lucide-react";
 import { Badge } from "../../../../Badge.js";
 import { Button } from "../../../../Button.js";
 import { Timeline } from "../../../../assistant-ui/elements/Timeline.js";
@@ -65,6 +66,7 @@ export const Itinerary: Story = {
         meta: <Badge variant="secondary">Locked</Badge>,
         actions: (
           <Button variant="ghost" size="sm" onClick={() => removeStop("coffee")}>
+            <Trash2Icon aria-hidden="true" data-icon="inline-start" />
             Remove
           </Button>
         ),

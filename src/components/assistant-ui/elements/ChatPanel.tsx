@@ -99,7 +99,7 @@ export function ChatPanelComposer({
         />
         <InputGroupAddon align="inline-end">
           <Button type="submit" aria-label="Send" disabled={!onSend || !value.trim()} variant="default" size="icon">
-            <ArrowUpIcon aria-hidden="true" data-icon="inline-start" />
+            <ArrowUpIcon aria-hidden="true" />
           </Button>
         </InputGroupAddon>
       </InputGroup>

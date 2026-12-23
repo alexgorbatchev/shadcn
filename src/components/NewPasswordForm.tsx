@@ -1,4 +1,5 @@
 import { useState, type FormEvent, type ReactElement } from "react";
+import { CheckIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import { passwordRules } from "../utils/passwordRules.js";
 import { Alert, AlertDescription, AlertTitle } from "./Alert.js";
@@ -140,6 +141,7 @@ function NewPasswordForm({
           </Alert>
         )}
         <Button type="submit" disabled={disabled} loading={pending}>
+          <CheckIcon aria-hidden="true" data-icon="inline-start" />
           {submitLabel ?? formLabel}
         </Button>
       </FieldGroup>

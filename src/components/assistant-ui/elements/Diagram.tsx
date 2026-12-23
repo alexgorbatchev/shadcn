@@ -33,10 +33,10 @@ export function Diagram({
           variant="ghost"
           size="icon"
         >
-          <MinusIcon aria-hidden="true" data-icon="inline-start" />
+          <MinusIcon aria-hidden="true" />
         </Button>
         <Button type="button" aria-label="Zoom in" onClick={onZoomIn} disabled={!onZoomIn} variant="ghost" size="icon">
-          <PlusIcon aria-hidden="true" data-icon="inline-start" />
+          <PlusIcon aria-hidden="true" />
         </Button>
         <Button
           type="button"
@@ -46,7 +46,7 @@ export function Diagram({
           variant="ghost"
           size="icon"
         >
-          <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+          <RotateCcwIcon aria-hidden="true" />
         </Button>
         <Button
           type="button"
@@ -56,7 +56,7 @@ export function Diagram({
           variant="ghost"
           size="icon"
         >
-          <MaximizeIcon aria-hidden="true" data-icon="inline-start" />
+          <MaximizeIcon aria-hidden="true" />
         </Button>
       </div>
 

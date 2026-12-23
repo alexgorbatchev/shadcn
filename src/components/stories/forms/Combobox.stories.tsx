@@ -476,7 +476,7 @@ export const InputAddon: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByText("Stack"));
     await expect(canvas.getByRole("combobox", { name: "Technology with addon" })).toHaveFocus();
-    await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
+    await expect(canvasElement.querySelector("[data-slot=combobox-trigger]")).not.toBeInTheDocument();
   },
 };
 export const DensityAndDirection: Story = {

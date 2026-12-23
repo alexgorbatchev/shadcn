@@ -1,4 +1,4 @@
-import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
+import { Button } from "../../Button.js";
 import { useMemo, useState, type ComponentProps, type FC, type ReactElement } from "react";
 import { useAuiState, type TaskState } from "@assistant-ui/react";
 import { ChevronDownIcon } from "lucide-react";
@@ -7,6 +7,7 @@ import { cn } from "../../../utils/cn.js";
 import { AgentStatus as AgentStatusBase } from "../elements/AgentStatus.js";
 import type { AgentStatus } from "./AgentStatus.js";
 import { mono } from "../elements/constants.js";
+import { TriggerChevron } from "../elements/TriggerChevron.js";
 import { TaskStateIcon } from "../elements/TaskStateIcon.js";
 import { formatElapsed, TASK_PAGE_SIZE, taskLabel, taskMeta, taskStateOf } from "../utils/taskUtils.js";
 import { useTaskElapsed } from "../hooks/useTaskElapsed.js";
@@ -68,7 +69,7 @@ export function TaskTray({ className }: ComponentProps<typeof AgentStatus>): Rea
       <PopoverTrigger
         aria-label={summaryLabel(summary)}
         className={cn(
-          "focus-visible:ring-ring/50 cursor-pointer appearance-none rounded-full border-0 bg-transparent p-0 text-start focus-visible:ring-[3px] focus-visible:outline-none",
+          "group/trigger focus-visible:ring-ring/50 cursor-pointer appearance-none rounded-md border-0 bg-transparent p-0 text-start focus-visible:ring-[3px] focus-visible:outline-none",
           className,
         )}
       >
@@ -76,12 +77,7 @@ export function TaskTray({ className }: ComponentProps<typeof AgentStatus>): Rea
           state={summaryState(summary)}
           label={summaryLabel(summary)}
           elapsed={elapsedMs === undefined ? undefined : formatElapsed(elapsedMs)}
-          endEnhancer={
-            <ChevronDownIcon
-              aria-hidden="true"
-              className="size-3.5 shrink-0 transition-transform group-data-open:rotate-180 motion-reduce:transition-none"
-            />
-          }
+          endEnhancer={<TriggerChevron closed="down" />}
         />
       </PopoverTrigger>
       <PopoverContent align="end">
@@ -91,15 +87,16 @@ export function TaskTray({ className }: ComponentProps<typeof AgentStatus>): Rea
           ))}
           {hidden > 0 && (
             <li className="flex">
-              <AnalyticsButton
-                component="TaskTray"
+              <Button
                 type="button"
+                variant="ghost"
+                fullWidth
                 data-slot="aui_task-tray-more"
                 onClick={() => setVisible((count) => count + TASK_PAGE_SIZE)}
-                className="text-muted-foreground hover:text-foreground px-2.5 py-2 text-sm transition-colors"
               >
+                <ChevronDownIcon aria-hidden="true" data-icon="inline-start" />
                 Show {Math.min(hidden, TASK_PAGE_SIZE)} more
-              </AnalyticsButton>
+              </Button>
             </li>
           )}
         </ul>

@@ -44,7 +44,7 @@ export function MessageBranches({ variants, index, onIndexChange, ...props }: IM
           variant="ghost"
           size="icon"
         >
-          <ChevronLeftIcon aria-hidden="true" data-icon="inline-start" />
+          <ChevronLeftIcon aria-hidden="true" />
         </Button>
         <span className={cn(mono, "text-muted-foreground tabular-nums")}>
           {variants.length === 0 ? "0 / 0" : `${activeIndex + 1} / ${variants.length}`}
@@ -57,7 +57,7 @@ export function MessageBranches({ variants, index, onIndexChange, ...props }: IM
           variant="ghost"
           size="icon"
         >
-          <ChevronRightIcon aria-hidden="true" data-icon="inline-start" />
+          <ChevronRightIcon aria-hidden="true" />
         </Button>
       </div>
     </div>

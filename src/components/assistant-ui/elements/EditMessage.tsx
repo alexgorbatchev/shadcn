@@ -1,8 +1,9 @@
 import { useId, type JSX, type ComponentProps } from "react";
-import { AlertTriangleIcon } from "lucide-react";
+import { AlertTriangleIcon, ArrowUpIcon, XIcon } from "lucide-react";
 import { Button } from "../../Button.js";
 import { Card, CardContent, CardFooter } from "../../Card.js";
 import { Field, FieldLabel } from "../../Field.js";
+import { IconText } from "../../IconText.js";
 import { Textarea } from "../../Textarea.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 
@@ -28,6 +29,7 @@ export function EditMessage({
             receiptRef.current = element;
           }}
           size="content"
+          align="start"
           variant="secondary"
           disabled={!onStartEdit}
           onClick={onStartEdit}
@@ -54,17 +56,23 @@ export function EditMessage({
           />
         </Field>
         {discardedReplies > 0 && (
-          <p className="mt-control-gap flex items-center gap-control-gap text-sm text-warning">
-            <AlertTriangleIcon aria-hidden="true" className="size-4" />
+          <IconText
+            render={<p />}
+            inline={false}
+            className="mt-2 text-sm text-warning"
+            startEnhancer={<AlertTriangleIcon aria-hidden="true" className="size-4" />}
+          >
             sending discards {discardedReplies} {discardedReplies === 1 ? "reply" : "replies"}
-          </p>
+          </IconText>
         )}
       </CardContent>
       <CardFooter className="justify-end gap-control-gap">
         <Button variant="outline" disabled={!onCancel} onClick={onCancel}>
+          <XIcon aria-hidden="true" data-icon="inline-start" />
           Cancel
         </Button>
         <Button disabled={!onSave} onClick={onSave}>
+          <ArrowUpIcon aria-hidden="true" data-icon="inline-start" />
           Send
         </Button>
       </CardFooter>

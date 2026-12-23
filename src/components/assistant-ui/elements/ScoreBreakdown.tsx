@@ -51,7 +51,7 @@ export function ScoreBreakdown({
             className="fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex flex-col gap-1 duration-300"
           >
             <div className="flex items-baseline gap-2">
-              <span className="text-muted-foreground min-w-0 flex-1 truncate text-base">{criterion.label}</span>
+              <span className="min-w-0 flex-1 truncate text-base text-foreground">{criterion.label}</span>
               <span className={cn(mono, "text-muted-foreground shrink-0")}>×{criterion.weight}</span>
               <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>
                 {criterion.score.toFixed(1)}

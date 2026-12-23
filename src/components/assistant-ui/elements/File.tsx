@@ -16,7 +16,8 @@ import type { FileMessagePartComponent } from "@assistant-ui/react";
 import { cn } from "../../../utils/cn.js";
 import { AudioPlayer } from "./AudioPlayer.js";
 import { VideoPlayer } from "./VideoPlayer.js";
-const fileVariants = cva("inline-flex items-center gap-2 rounded-md text-foreground transition-colors", {
+import { RowIcon } from "./RowIcon.js";
+const fileVariants = cva("inline-flex max-w-full items-center gap-2 rounded-md text-foreground transition-colors", {
   variants: {
     variant: {
       outline: "border border-frame-edge bg-card text-card-foreground shadow-frame",
@@ -56,9 +57,9 @@ interface IFileIconDisplayProps extends Omit<React.ComponentProps<"span">, "clas
 export function FileIconDisplay({ mimeType, children, ...props }: IFileIconDisplayProps): JSX.Element {
   const IconComponent = mimeType ? getMimeTypeIcon(mimeType) : FileIcon;
   return (
-    <span data-testid="FileIconDisplay" data-slot="file-icon" {...props}>
+    <RowIcon data-testid="FileIconDisplay" data-slot="file-icon" {...props}>
       {children ?? <IconComponent aria-hidden="true" className={cn("size-4", "text-muted-foreground")} />}
-    </span>
+    </RowIcon>
   );
 }
 export function FileName({ children, ...props }: FileNameProps): JSX.Element {
@@ -108,7 +109,7 @@ export function FileDownload({
       aria-label={!children ? `Download ${filename || "file"}` : undefined}
       {...props}
     >
-      {!children ? <DownloadIcon aria-hidden="true" data-icon="inline-start" /> : null}
+      {!children ? <DownloadIcon aria-hidden="true" /> : null}
       {children}
     </AnalyticsLink>
   );
@@ -139,17 +140,18 @@ export function File({ filename, data, mimeType, sourceType }: FilePartProps): J
   const kind = getFileDataKind(data, sourceType);
   const showSize = typeof data === "string" && (kind === "base64" || kind === "data-uri");
   const mediaSource = getFileHref(data, mimeType, sourceType);
-  const isMedia = mimeType.toLowerCase().startsWith("audio/") || mimeType.toLowerCase().startsWith("video/");
+  const isAudio = mimeType.toLowerCase().startsWith("audio/");
+  const isMedia = isAudio || mimeType.toLowerCase().startsWith("video/");
   if (mediaSource && isMedia) {
     return (
-      <div data-testid="File" className="flex w-full max-w-xl flex-col gap-2">
+      <div data-testid="File" className={cn("flex w-full flex-col gap-2", isAudio ? "max-w-md" : "max-w-xl")}>
         <FilePlayer
           data={data}
           mimeType={mimeType}
           {...(filename !== undefined && { filename })}
           {...(sourceType !== undefined && { sourceType })}
         />
-        <div className="flex min-w-0 items-center justify-end gap-2 px-1">
+        <div className="flex min-w-0 items-center justify-end gap-2">
           {showSize && <FileSize bytes={kind === "data-uri" ? getDataUrlSize(data) : getBase64Size(data)} />}
           <FileDownload
             data={data}
@@ -163,10 +165,12 @@ export function File({ filename, data, mimeType, sourceType }: FilePartProps): J
   }
   return (
     <FileRoot data-testid="File">
-      <FileIconDisplay mimeType={mimeType} />
-      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <FileName>{filename || getFileLabel(mimeType)}</FileName>
-        {showSize && <FileSize bytes={kind === "data-uri" ? getDataUrlSize(data) : getBase64Size(data)} />}
+      <div className="flex min-w-0 flex-1 items-start gap-2">
+        <FileIconDisplay mimeType={mimeType} />
+        <div className="flex min-w-0 flex-1 flex-col gap-0.5">
+          <FileName>{filename || getFileLabel(mimeType)}</FileName>
+          {showSize && <FileSize bytes={kind === "data-uri" ? getDataUrlSize(data) : getBase64Size(data)} />}
+        </div>
       </div>
       <FileDownload
         data={data}

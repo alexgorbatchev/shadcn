@@ -67,7 +67,7 @@ function AccordionTrigger({
         data-chevron-placement={chevronPlacement}
         className={(state) =>
           cn(
-            "group/accordion-trigger relative flex min-w-0 flex-1 items-start rounded-sm border border-transparent py-2.5 text-start text-sm font-medium wrap-break-word transition-colors outline-none hover:underline focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:after:border-ring aria-disabled:pointer-events-none aria-disabled:opacity-50 control-text-trim **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
+            "group/accordion-trigger relative flex min-w-0 flex-1 items-start border border-transparent bg-muted px-control-x py-2.5 text-start text-sm font-semibold text-foreground wrap-break-word transition-colors outline-none hover:not-data-disabled:underline focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset data-disabled:cursor-not-allowed data-disabled:opacity-50 control-text-trim **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
             chevronPlacement === "end" ? "justify-between" : "justify-start gap-2",
             typeof className === "function" ? className(state) : className,
           )
@@ -111,7 +111,7 @@ function AccordionContent({ density, className, children, ...props }: AccordionC
       }
       {...props}
     >
-      <div className="min-w-0 pt-0 pb-2.5 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&>p:not(:last-child)]:mb-4">
+      <div className="min-w-0 px-[calc(var(--ag-control-x)+1px)] pt-3 pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&>p:not(:last-child)]:mb-4">
         {children}
       </div>
     </AccordionPrimitive.Panel>

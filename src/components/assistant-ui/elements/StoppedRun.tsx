@@ -7,9 +7,10 @@ type StoppedRunProps = Omit<ComponentProps<"div">, "children" | "words" | "reaso
   onDiscard?: () => void;
 };
 import type { ComponentProps } from "react";
-import { ArrowRightIcon, SquareIcon } from "lucide-react";
+import { ArrowRightIcon, SquareIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono } from "./constants.js";
+import { mono } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export function StoppedRun({
   words,
   reason,
@@ -33,19 +34,26 @@ export function StoppedRun({
         />
       </p>
 
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <span
-          className={cn(field, mono, "text-muted-foreground inline-flex items-center gap-1.5 rounded-full px-2.5 py-1")}
+          className={cn(
+            "bg-secondary",
+            mono,
+            "text-muted-foreground inline-flex max-w-full items-start gap-1.5 rounded-sm px-2 py-1",
+          )}
         >
-          <SquareIcon aria-hidden="true" className={cn("size-4")} />
-          {reason}
+          <RowIcon>
+            <SquareIcon aria-hidden="true" className="size-3.5" />
+          </RowIcon>
+          <span className="min-w-0 wrap-anywhere">{reason}</span>
         </span>
 
         <Button type="button" onClick={onContinue} variant="ghost">
+          <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
           Continue
-          <ArrowRightIcon aria-hidden="true" data-icon="inline-start" />
         </Button>
         <Button type="button" onClick={onDiscard} variant="ghost">
+          <XIcon aria-hidden="true" data-icon="inline-start" />
           Discard
         </Button>
       </div>

@@ -147,7 +147,7 @@ export const PressedCheck: Story = {
   },
 };
 
-/** Toggle chips read as pills with a state indicator in both states, distinct from a rectangular Select beside them. */
+/** A toggle chip carries a state indicator in both states, which sets it apart from a Select beside it. */
 export const BesideSelect: Story = {
   render: function Example(): ReactElement {
     const [onlyNew, setOnlyNew] = useState(true);
@@ -177,10 +177,8 @@ export const BesideSelect: Story = {
     const canvas = within(canvasElement);
     const mine = canvas.getByRole("button", { name: "Mine" });
     const select = canvas.getByRole("combobox", { name: "Sort order" });
-    // An unpressed toggle chip keeps a pill radius and an off-state indicator, distinct from the rectangular select.
-    await expect(Number.parseFloat(getComputedStyle(mine).borderTopLeftRadius)).toBeGreaterThan(
-      Number.parseFloat(getComputedStyle(select).borderTopLeftRadius),
-    );
+    // An unpressed chip keeps the corners of the controls beside it and shows an off-state indicator.
+    await expect(getComputedStyle(mine).borderTopLeftRadius).toBe(getComputedStyle(select).borderTopLeftRadius);
     await expect(mine.querySelector("[data-slot='toolbar-toggle-chip-indicator']")).toBeInTheDocument();
     await userEvent.click(mine);
     await expect(mine).toHaveAttribute("aria-pressed", "true");
