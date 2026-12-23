@@ -44,6 +44,8 @@ function SelectGroup({ density, className, ...props }: SelectGroupProps): ReactE
 type SelectValueProps = SelectPrimitive.Value.Props & IDensityProps;
 
 function SelectValue({ density, className, children, ...props }: SelectValueProps): ReactElement {
+  // The primitive resolves labels from `items`, `placeholder` and function children itself, so their text is only
+  // available to wrap for trimming when the element renders.
   return (
     <SelectPrimitive.Value
       data-density={density}
@@ -51,6 +53,7 @@ function SelectValue({ density, className, children, ...props }: SelectValueProp
       className={(state) =>
         cn("flex flex-1 text-start control-text-trim", typeof className === "function" ? className(state) : className)
       }
+      render={({ children: label, ...valueProps }) => <span {...valueProps}>{wrapControlText(label)}</span>}
       {...props}
     >
       {typeof children === "function" ? children : wrapControlText(children)}

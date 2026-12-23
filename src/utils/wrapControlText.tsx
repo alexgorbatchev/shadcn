@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, isValidElement, type ReactElement, type ReactNode } from "react";
 
 interface IWrapControlTextOptions {
   /**
@@ -10,9 +10,28 @@ interface IWrapControlTextOptions {
   truncate?: boolean;
 }
 
+function isTextFragment(child: ReactNode): child is ReactElement<{ children: string | number }> {
+  return (
+    isValidElement<{ children?: ReactNode }>(child) &&
+    child.type === Fragment &&
+    (typeof child.props.children === "string" || typeof child.props.children === "number")
+  );
+}
+
+// Base UI returns each label of a multiple selection as a keyed fragment around its text.
+function unwrapTextFragments(content: ReactNode): ReactNode {
+  if (!Array.isArray(content)) {
+    return isTextFragment(content) ? content.props.children : content;
+  }
+  return content.some(isTextFragment)
+    ? content.map((child: ReactNode) => (isTextFragment(child) ? child.props.children : child))
+    : content;
+}
+
 // Flex containers cannot apply `text-box-trim` to anonymous text nodes. Wrap every contiguous non-whitespace
 // string/number run in a span so `control-text-trim` optically centers both icon+label and plain-text controls.
-export function wrapControlText(children: ReactNode, options?: IWrapControlTextOptions): ReactNode {
+export function wrapControlText(content: ReactNode, options?: IWrapControlTextOptions): ReactNode {
+  const children = unwrapTextFragments(content);
   const onlyWithSiblingElement = options?.onlyWithSiblingElement ?? false;
   const truncate = options?.truncate ?? false;
   const labelClassName = truncate ? "min-w-0 truncate" : undefined;

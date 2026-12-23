@@ -242,6 +242,52 @@ test("trims cap-to-alphabetic text boxes across controls and navigation componen
   expect(getComputedStyle(stepIndicator!).textBoxTrim).toBe("none");
 });
 
+test("trims the selected text however the select resolves it", async () => {
+  const items = { 31: "Day 31", today: "Today" };
+  const screen = await render(
+    <div className="flex gap-3">
+      <Select items={items} defaultValue="today">
+        <SelectTrigger data-testid="select-items">
+          <SelectValue />
+        </SelectTrigger>
+      </Select>
+      <Select items={items}>
+        <SelectTrigger data-testid="select-placeholder">
+          <SelectValue placeholder="Pick a day" />
+        </SelectTrigger>
+      </Select>
+      <Select defaultValue="31">
+        <SelectTrigger data-testid="select-function">
+          <SelectValue>{(value: string) => `Day ${value}`}</SelectValue>
+        </SelectTrigger>
+      </Select>
+      <Select items={items} multiple defaultValue={["today", "31"]}>
+        <SelectTrigger data-testid="select-multiple">
+          <SelectValue />
+        </SelectTrigger>
+      </Select>
+    </div>,
+  );
+
+  for (const [id, text] of [
+    ["select-items", "Today"],
+    ["select-placeholder", "Pick a day"],
+    ["select-function", "Day 31"],
+    ["select-multiple", "Today, Day 31"],
+  ] as const) {
+    const trigger = screen.getByTestId(id).element();
+    const label = trigger.querySelector<HTMLElement>("[data-slot=control-label]");
+    expect(label?.textContent, `${id} text`).toBe(text);
+    expect(getComputedStyle(label!).textBoxTrim, `${id} textBoxTrim`).toBe("trim-both");
+    const triggerBox = trigger.getBoundingClientRect();
+    const labelBox = label!.getBoundingClientRect();
+    expect(
+      Math.abs((triggerBox.top + triggerBox.bottom) / 2 - (labelBox.top + labelBox.bottom) / 2),
+      `${id} is centered on its capital letters`,
+    ).toBeLessThanOrEqual(0.5);
+  }
+});
+
 test("IconText and Text keep icons optically centered on line 1 for both single-line and wrapped text", async () => {
   const screen = await render(
     <div className="flex w-60 flex-col gap-4">
