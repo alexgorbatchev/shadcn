@@ -130,14 +130,11 @@ test("standalone native thread renders and accepts its composer draft", async ()
 }, 30_000);
 
 test("standalone audio preview plays and pauses after browser input", async () => {
-  await checkStory(
-    "alexgorbatchev-shadcn-components-assistant-ui-elements-media-voice-audioplayer--playback",
-    async (page) => {
-      await page.getByRole("button", { name: "Play Narration" }).click();
-      await page.getByRole("button", { name: "Pause Narration" }).click();
-      await page.getByRole("button", { name: "Play Narration" }).waitFor();
-    },
-  );
+  await checkStory("alexgorbatchev-shadcn-components-media-audioplayer--playback", async (page) => {
+    await page.getByRole("button", { name: "Play Narration" }).click();
+    await page.getByRole("button", { name: "Pause Narration" }).click();
+    await page.getByRole("button", { name: "Play Narration" }).waitFor();
+  });
 }, 30_000);
 
 test("standalone voice orb preview renders its accessible GPU surface", async () => {
