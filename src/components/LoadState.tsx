@@ -32,26 +32,27 @@ interface ILoadStateProps<Data> {
 function LoadState<Data>({ state, label, loading, describeError, children }: ILoadStateProps<Data>): ReactElement {
   const { data, error, isFetching = false, refetch } = state;
   const hasData = data !== undefined;
-  if (error != null) {
-    const alert = (
-      <ErrorAlert
-        title={hasData ? `Could not refresh ${label}` : `Could not load ${label}`}
-        isRetrying={isFetching}
-        onRetry={refetch && (() => void refetch())}
-      >
-        {describeError?.(error)}
-      </ErrorAlert>
-    );
-    return hasData ? (
-      <div data-slot="load-state" className="flex min-w-0 flex-col gap-panel">
+  const hasError = error != null;
+  const alert = hasError ? (
+    <ErrorAlert
+      title={hasData ? `Could not refresh ${label}` : `Could not load ${label}`}
+      isRetrying={isFetching}
+      onRetry={refetch && (() => void refetch())}
+    >
+      {describeError?.(error)}
+    </ErrorAlert>
+  ) : null;
+  if (hasData) {
+    // One wrapper with or without the alert, so a failed refresh does not remount the content and lose what the reader
+    // typed. Without an alert it has no box, and the content sits in the caller's layout directly.
+    return (
+      <div data-slot="load-state" className={hasError ? "flex min-w-0 flex-col gap-panel" : "contents"}>
         {alert}
         {children(data)}
       </div>
-    ) : (
-      alert
     );
   }
-  if (hasData) return <>{children(data)}</>;
+  if (alert) return alert;
   return (
     <>
       {loading ?? (
