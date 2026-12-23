@@ -94,7 +94,7 @@ function ComboboxInput({
   ...props
 }: ComboboxInputProps): ReactElement {
   return (
-    <InputGroup density={density} className={cn("w-auto", frameClassName)}>
+    <ComboboxPrimitive.InputGroup render={<InputGroup density={density} className={cn("w-auto", frameClassName)} />}>
       <ComboboxPrimitive.Input disabled={disabled} className={className} render={<InputGroupInput />} {...props} />
       <InputGroupAddon align="inline-end">
         {showTrigger && (
@@ -112,7 +112,7 @@ function ComboboxInput({
         {showClear && <ComboboxClear disabled={disabled} aria-label={clearLabel} />}
       </InputGroupAddon>
       {children}
-    </InputGroup>
+    </ComboboxPrimitive.InputGroup>
   );
 }
 
@@ -153,7 +153,7 @@ function ComboboxContent({
             data-chips={!!anchor}
             className={(state) =>
               cn(
-                "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) overflow-hidden rounded-md bg-popover text-popover-foreground border border-frame-edge shadow-frame duration-120 data-[chips=true]:min-w-(--anchor-width) *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-control-frame *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
+                "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-md bg-popover text-popover-foreground border border-frame-edge shadow-frame duration-120 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-control-frame *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
                 typeof className === "function" ? className(state) : className,
               )
             }
@@ -285,7 +285,7 @@ function ComboboxChips({ density, className, ...props }: ComboboxChipsProps): Re
       data-slot="combobox-chips"
       className={(state) =>
         cn(
-          "flex min-h-control flex-wrap items-center gap-1 rounded-sm border border-input bg-transparent bg-clip-padding px-control-x py-px text-sm transition-colors focus-within:border-ring focus-within:ring-1 focus-within:ring-ring has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive has-data-[slot=combobox-chip]:px-1",
+          "flex min-h-control flex-wrap items-center gap-1 rounded-sm border border-input bg-transparent bg-clip-padding px-control-x py-px text-sm transition-colors focus-within:border-ring focus-within:ring-1 focus-within:ring-ring has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive has-data-[slot=combobox-chip]:px-1 has-[[data-slot=combobox-chip-input]:disabled]:cursor-not-allowed has-[[data-slot=combobox-chip-input]:disabled]:bg-muted has-[[data-slot=combobox-chip-input]:disabled]:opacity-60",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -313,7 +313,7 @@ function ComboboxChip({
       data-slot="combobox-chip"
       className={(state) =>
         cn(
-          "flex h-tag w-fit items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pe-0 control-text-trim",
+          "flex h-tag w-fit items-center justify-center gap-1 rounded-sm bg-muted px-1.5 text-xs font-medium whitespace-nowrap text-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-data-[slot=combobox-chip-remove]:pe-0 control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -323,7 +323,7 @@ function ComboboxChip({
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
           render={<Button variant="ghost" size="icon-xs" />}
-          className="size-tag -ms-1 opacity-50 hover:opacity-100"
+          className="size-tag opacity-70 hover:opacity-100 data-disabled:opacity-70"
           data-slot="combobox-chip-remove"
           aria-label={removeLabel}
         >
@@ -343,7 +343,7 @@ function ComboboxChipsInput({ density, className, ...props }: ComboboxChipsInput
       data-slot="combobox-chip-input"
       className={(state) =>
         cn(
-          "h-tag min-w-16 flex-1 py-0 text-sm leading-none outline-none",
+          "h-tag min-w-16 flex-1 bg-transparent py-0 text-sm leading-none outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed",
           typeof className === "function" ? className(state) : className,
         )
       }

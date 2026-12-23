@@ -40,7 +40,7 @@ function TooltipContent({
   density,
   className,
   side = "top",
-  sideOffset = 4,
+  sideOffset = 8,
   align = "center",
   alignOffset = 0,
   anchor,
@@ -76,18 +76,22 @@ function TooltipContent({
             {...props}
           >
             {children}
+            {/* The arrow's base covers the popup's border, so one outline runs around both. */}
             <TooltipPrimitive.Arrow
               className={cn(
-                "size-1.5 rotate-45 rounded-[1px] border-0 border-frame-edge bg-popover",
-                "data-[side=top]:-bottom-[2.5px] data-[side=top]:border-r data-[side=top]:border-b",
-                "data-[side=bottom]:-top-[2.5px] data-[side=bottom]:border-t data-[side=bottom]:border-l",
-                "data-[side=left]:-right-[2.5px] data-[side=left]:border-t data-[side=left]:border-r",
-                "data-[side=right]:-left-[2.5px] data-[side=right]:border-b data-[side=right]:border-l",
-                "data-[side=inline-end]:-start-[2.5px] data-[side=inline-start]:-end-[2.5px]",
-                "ltr:data-[side=inline-end]:border-b ltr:data-[side=inline-end]:border-l rtl:data-[side=inline-end]:border-t rtl:data-[side=inline-end]:border-r",
-                "ltr:data-[side=inline-start]:border-t ltr:data-[side=inline-start]:border-r rtl:data-[side=inline-start]:border-b rtl:data-[side=inline-start]:border-l",
+                "h-[7px] w-3",
+                "data-[side=bottom]:-top-[7px] data-[side=top]:-bottom-[7px] data-[side=top]:rotate-180",
+                "data-[side=left]:-right-[9.5px] data-[side=left]:rotate-90",
+                "data-[side=right]:-left-[9.5px] data-[side=right]:-rotate-90",
+                "data-[side=inline-end]:-start-[9.5px] ltr:data-[side=inline-end]:-rotate-90 rtl:data-[side=inline-end]:rotate-90",
+                "data-[side=inline-start]:-end-[9.5px] ltr:data-[side=inline-start]:rotate-90 rtl:data-[side=inline-start]:-rotate-90",
               )}
-            />
+            >
+              <svg viewBox="0 0 12 7" className="block h-full w-full">
+                <path d="M0 7 6 1 12 7Z" className="fill-popover" />
+                <path d="M0 6.5h.5L6 1l5.5 5.5h.5" className="fill-none stroke-frame-edge" />
+              </svg>
+            </TooltipPrimitive.Arrow>
           </TooltipPrimitive.Popup>
         </TooltipPrimitive.Positioner>
       </PortalProvider>

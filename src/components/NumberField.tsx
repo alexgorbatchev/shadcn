@@ -64,7 +64,7 @@ function NumberFieldInput({
       data-slot="number-field-input"
       className={(state) =>
         cn(
-          "min-w-0 flex-1 bg-transparent px-control-x text-center text-sm tabular-nums outline-none disabled:cursor-not-allowed",
+          "min-w-0 flex-1 bg-transparent px-control-x text-center text-sm tabular-nums outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed",
           typeof className === "function" ? className(state) : className,
         )
       }

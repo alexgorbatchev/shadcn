@@ -26,11 +26,17 @@ const plan = z
 const suite = process.env.STORYBOOK_SUITE ?? "stories";
 const matrix =
   suite === "contrast" || suite === "visual"
-    ? ["light", "dark"].flatMap((theme) => ["comfortable", "compact"].map((density) => ({ theme, density })))
-    : [{ theme: "dark", density: "comfortable" }];
+    ? ["light", "dark"].flatMap((theme) =>
+        ["comfortable", "compact"].map((density) => ({ theme, density, preset: "devhost" })),
+      )
+    : [{ theme: "dark", density: "comfortable", preset: "devhost" }];
+// The shadcn preset changes colours, not sizes, so its text contrast is measured at one density.
+if (suite === "contrast") {
+  matrix.push(...["light", "dark"].map((theme) => ({ theme, density: "comfortable", preset: "shadcn" })));
+}
 
-for (const { theme, density } of matrix) {
-  test(`${suite}: ${theme} ${density}`, async ({ baseURL, request }) => {
+for (const { theme, density, preset } of matrix) {
+  test(`${suite}: ${theme} ${density}${preset === "devhost" ? "" : ` ${preset}`}`, async ({ baseURL, request }) => {
     if (!baseURL) throw new Error("Storybook URL is missing");
     const index = z
       .object({
@@ -88,7 +94,7 @@ for (const { theme, density } of matrix) {
               await preview.ready();
               await preview.onUpdateGlobals({ globals });
             },
-            { theme, density },
+            { theme, density, preset },
           );
         },
         async preVisit(page, story) {

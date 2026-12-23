@@ -13,12 +13,12 @@ import { ButtonSizeContext } from "./ButtonSizeContext.js";
 // A keyboard hint child (Kbd or KbdGroup) sits at the trailing edge, so the label and icon keep the leading edge and the
 // hint never reads as part of the label.
 const buttonVariants = cva(
-  "group/button inline-flex min-w-(--ag-target-min-width) shrink-0 items-center [&>[data-slot=kbd-group]]:ms-auto [&>[data-slot=kbd-group]]:shrink-0 [&>[data-slot=kbd]]:ms-auto [&>[data-slot=kbd]]:shrink-0 rounded-sm border border-transparent text-sm font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:bg-transparent data-disabled:text-muted-foreground data-disabled:font-normal aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button inline-flex shrink-0 items-center [&>[data-slot=kbd-group]]:ms-auto [&>[data-slot=kbd-group]]:shrink-0 [&>[data-slot=kbd]]:ms-auto [&>[data-slot=kbd]]:shrink-0 rounded-sm border border-transparent text-sm font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:bg-transparent data-disabled:text-muted-foreground data-disabled:font-normal aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       truncate: { true: "max-w-full min-w-0" },
       fullWidth: { true: "w-full" },
-      align: { start: "justify-start", center: "justify-center", end: "justify-end" },
+      align: { start: "justify-start text-start", center: "justify-center", end: "justify-end text-end" },
       variant: {
         plain: "",
         pad: "rounded-none border-border bg-secondary text-secondary-foreground hover:bg-muted data-disabled:border-solid data-disabled:bg-secondary data-disabled:text-muted-foreground",
@@ -40,11 +40,12 @@ const buttonVariants = cva(
           "bg-warning text-warning-foreground hover:bg-warning/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         link: "text-primary underline-offset-4 hover:underline",
       },
+      hitArea: { control: "", large: "relative touch-target-large" },
       size: {
         content:
           "relative touch-target min-h-control h-auto gap-control-gap px-control-x py-2 whitespace-normal control-text-trim",
         // Inline buttons sit in running text, which sets their size; the touch floor applies to standalone controls.
-        inline: "h-auto min-w-0 gap-1 border-0 p-0 leading-[inherit]",
+        inline: "h-auto gap-1 border-0 p-0 leading-[inherit]",
         default:
           "relative touch-target h-control gap-control-gap px-control-x has-data-[icon=inline-end]:pe-control-icon-x has-data-[icon=inline-start]:ps-control-icon-x control-text-trim",
         xs: "relative touch-target h-control-xs gap-1 rounded-sm px-2 text-xs in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-3 control-text-trim",
@@ -58,6 +59,13 @@ const buttonVariants = cva(
       },
     },
     compoundVariants: [
+      // A borderless icon button that cannot be used stays borderless: a dashed box would make it stand out more than the
+      // usable icon buttons beside it.
+      {
+        variant: "ghost",
+        size: ["icon", "icon-xs", "icon-sm", "icon-lg"],
+        className: "data-disabled:border-transparent data-disabled:opacity-50",
+      },
       // Borderless is reserved for icon buttons, whose icon identifies them as controls. A ghost button sized for text
       // keeps a visible 3:1 boundary at rest, and an inline one takes the link colour, so no text action reads as a label.
       { variant: "ghost", size: ["content", "default", "xs", "sm", "lg"], className: "border-input" },
@@ -86,6 +94,12 @@ type ButtonProps = IAnalyticsProps &
      * keeps its accessible name and keyboard focus, and reports `aria-busy`.
      */
     loading?: boolean;
+    /**
+     * How far around the button a press still counts. `control` (default) follows the density: the painted button, and
+     * at least 44px at touch density. `large` takes at least 44px at every density, for a small button that stands alone
+     * over other content, such as a carousel arrow. Leave it out where other controls sit within a few pixels.
+     */
+    hitArea?: "control" | "large";
   };
 
 function Button({
@@ -100,6 +114,7 @@ function Button({
   children,
   disabledReason,
   loading = false,
+  hitArea = "control",
   ...props
 }: ButtonProps): ReactElement {
   const trackedOnClick = useAnalyticsCallback("Button", analytics, { name: "ui.activate" }, props.onClick);
@@ -124,7 +139,7 @@ function Button({
       data-size={size}
       className={(state) =>
         cn(
-          buttonVariants({ variant, size, align, truncate, fullWidth }),
+          buttonVariants({ variant, size, align, truncate, fullWidth, hitArea }),
           loading && "[&>svg:not([data-slot=spinner],[data-icon=inline-end])]:hidden",
           typeof className === "function" ? className(state) : className,
         )

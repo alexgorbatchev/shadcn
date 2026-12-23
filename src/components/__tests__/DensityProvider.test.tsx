@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 import { page } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { Button } from "../Button";
+import { ButtonGroup } from "../ButtonGroup";
 import { DensityProvider } from "../DensityProvider";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../DropdownMenu";
 import { Input } from "../Input";
@@ -88,8 +89,7 @@ test("touch density keeps painted controls proportional while expanding hit area
     elementOf(name, role).getBoundingClientRect().height;
   const hitHeightOf = (name: string, role: "button" | "tab" = "button"): number =>
     Number.parseFloat(getComputedStyle(elementOf(name, role), "::before").height);
-  const hitWidthOf = (name: string, role: "button" | "tab" = "button"): number =>
-    elementOf(name, role).getBoundingClientRect().width;
+  const hitWidthOf = (name: string): number => Number.parseFloat(getComputedStyle(elementOf(name), "::before").width);
 
   expect(heightOf("Small")).toBe(32);
   expect(heightOf("Extra small")).toBe(30);
@@ -103,10 +103,14 @@ test("touch density keeps painted controls proportional while expanding hit area
   expect(hitHeightOf("Extra small icon")).toBeGreaterThanOrEqual(44);
   expect(hitHeightOf("Small toggle")).toBeGreaterThanOrEqual(44);
   expect(hitHeightOf("One", "tab")).toBeGreaterThanOrEqual(44);
-  expect(hitWidthOf("I", "tab")).toBeGreaterThanOrEqual(44);
+  expect(elementOf("I", "tab").getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
   expect(hitHeightOf("Search")).toBeGreaterThanOrEqual(44);
   expect(hitHeightOf("Go")).toBeGreaterThanOrEqual(44);
   expect(hitWidthOf("Go")).toBeGreaterThanOrEqual(44);
+
+  // An icon button stays square; the room around it that still counts as a press is invisible.
+  const icon = elementOf("Extra small icon").getBoundingClientRect();
+  expect(icon.width).toBe(icon.height);
 
   const smallRect = elementOf("Small").getBoundingClientRect();
   expect(document.elementFromPoint(smallRect.left + smallRect.width / 2, smallRect.top - 4)).toBe(elementOf("Small"));
@@ -129,6 +133,38 @@ function tapHeightOf(control: Element): number {
   while (below < 60 && isHit(middle + below + 1)) below += 1;
   return above + below + 1;
 }
+
+test("a button joined to another keeps the whole of its painted area", async () => {
+  await page.viewport(390, 844);
+  const screen = await render(
+    <DensityProvider density="touch">
+      <div style={{ padding: 24 }}>
+        <ButtonGroup>
+          <Button size="icon" aria-label="Undo" />
+          <Button size="icon" aria-label="Redo" />
+        </ButtonGroup>
+      </div>
+    </DensityProvider>,
+  );
+  const undo = screen.getByRole("button", { name: "Undo" }).element();
+  const box = undo.getBoundingClientRect();
+  expect(document.elementFromPoint(box.right - 2, box.top + box.height / 2)).toBe(undo);
+});
+
+test("a button with a large hit area takes a press 44px wide at every density", async () => {
+  await page.viewport(1280, 800);
+  const screen = await render(
+    <DensityProvider density="compact">
+      <div style={{ padding: 48 }}>
+        <Button size="icon" hitArea="large" aria-label="Next slide" />
+      </div>
+    </DensityProvider>,
+  );
+  const next = screen.getByRole("button", { name: "Next slide" }).element();
+  const box = next.getBoundingClientRect();
+  expect(box.width).toBe(20);
+  expect(document.elementFromPoint(box.right + 10, box.top + box.height / 2)).toBe(next);
+});
 
 test("touch density gives select, menu and navigation triggers a 44px tap area", async () => {
   await page.viewport(390, 844);

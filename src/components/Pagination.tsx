@@ -37,8 +37,8 @@ function PaginationContent({ density, className, ...props }: PaginationContentPr
   );
 }
 
-function PaginationItem({ ...props }: ComponentProps<"li">): ReactElement {
-  return <li data-slot="pagination-item" {...props} />;
+function PaginationItem({ className, ...props }: ComponentProps<"li">): ReactElement {
+  return <li data-slot="pagination-item" className={cn("flex", className)} {...props} />;
 }
 
 type PaginationLinkProps = {
@@ -84,7 +84,7 @@ function PaginationPrevious({
       density={density}
       aria-label="Go to previous page"
       size="default"
-      className={cn("ps-1.5!", className)}
+      className={cn("max-sm:w-control max-sm:px-0! sm:ps-1.5!", className)}
       {...props}
     >
       <ChevronLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
@@ -99,7 +99,7 @@ function PaginationNext({ density, className, text = "Next", ...props }: Paginat
       density={density}
       aria-label="Go to next page"
       size="default"
-      className={cn("pe-1.5!", className)}
+      className={cn("max-sm:w-control max-sm:px-0! sm:pe-1.5!", className)}
       {...props}
     >
       <span className="hidden sm:block">{text}</span>
