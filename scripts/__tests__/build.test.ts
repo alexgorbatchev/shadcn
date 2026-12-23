@@ -2,6 +2,7 @@ import { createTestDirectory } from "../createTestDirectory";
 import { afterAll, afterEach, beforeAll, expect, test } from "bun:test";
 import assert from "node:assert/strict";
 import { mkdir, rm } from "node:fs/promises";
+import tailwind from "bun-plugin-tailwind";
 import manifest from "../../package.json";
 import { getPackageExportTargets, getInstalledRuntimeDependencies, runConsumerCommand } from "./helpers";
 import {
@@ -78,9 +79,44 @@ test("every packed public entry resolves to an included artifact", async () => {
   assert(packedManifestFile);
   const packedManifest: typeof manifest = JSON.parse(await packedManifestFile.text());
   for (const target of getPackageExportTargets(packedManifest.exports)) {
-    expect(files.has(`package/${target.replace(/^\.\//, "")}`), `Missing packed public artifact: ${target}`).toBe(true);
+    const artifact = new Bun.Glob(`package/${target.replace(/^\.\//, "").replace("*", "**/*")}`);
+    expect(
+      [...files.keys()].some((path) => artifact.match(path)),
+      `Missing packed public artifact: ${target}`,
+    ).toBe(true);
   }
 });
+
+test("packed source lists generate the utilities of the chosen entries alone", async () => {
+  const archive = new Bun.Archive(await Bun.file(`${consumerRoot}/package.tgz`).bytes());
+  const cwd = `${consumerRoot}/tailwind-sources`;
+  await Promise.all(
+    [...(await archive.files())].map(([path, file]) =>
+      Bun.write(`${cwd}/node_modules/@alexgorbatchev/shadcn/${path.replace(/^package\//, "")}`, file),
+    ),
+  );
+  const generate = async (...entries: string[]): Promise<string> => {
+    const path = `${cwd}/${entries.join("-").replaceAll("/", "-")}.css`;
+    const imports = entries.map((entry) => `@import "@alexgorbatchev/shadcn/sources/${entry}.css";`);
+    await Bun.write(path, ['@import "tailwindcss" source(none);', ...imports].join("\n"));
+    const build = await Bun.build({ entrypoints: [path], plugins: [tailwind], target: "browser" });
+    expect(build.success, build.logs.map((log) => log.message).join("\n")).toBe(true);
+    const [output] = build.outputs;
+    assert(output);
+    return output.text();
+  };
+  const [core, calendar, nested] = await Promise.all([
+    generate("core"),
+    generate("core", "calendar"),
+    generate("assistant-ui/approval-card"),
+  ]);
+  // A spinner turns in the core Button; only the calendar sizes its day cells.
+  expect(core).toContain(".animate-spin");
+  expect(core).not.toContain("--cell-size");
+  expect(calendar).toContain(".animate-spin");
+  expect(calendar).toContain("--cell-size");
+  expect(nested).toContain(".flex");
+}, 60_000);
 
 test("packed assistant stylesheet resolves its companion without optional peers", async () => {
   const archive = new Bun.Archive(await Bun.file(`${consumerRoot}/package.tgz`).bytes());

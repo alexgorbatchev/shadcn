@@ -30,3 +30,22 @@ test("resizable panels stay stationary while an explicit nested ScrollArea can s
   const viewport = screen.getByText("Scrollable panel content").element().closest('[data-slot="scroll-area-viewport"]');
   await expect.poll(() => viewport?.scrollTop).toBeGreaterThan(0);
 });
+
+test("sticky content in a panel follows the area scrolling around the group", async () => {
+  const screen = await render(
+    <div data-testid="Resizable--page" style={{ height: 200, width: 400, overflow: "auto" }}>
+      <Resizable style={{ height: 1000 }}>
+        <ResizablePanel>
+          <div style={{ position: "sticky", top: 0 }}>Panel tools</div>
+        </ResizablePanel>
+        <ResizableHandle />
+        <ResizablePanel>Content</ResizablePanel>
+      </Resizable>
+    </div>,
+  );
+  const scroller = screen.getByTestId("Resizable--page").element();
+  scroller.scrollTop = 300;
+  const top = (): number =>
+    screen.getByText("Panel tools").element().getBoundingClientRect().top - scroller.getBoundingClientRect().top;
+  await expect.poll(top).toBe(0);
+});

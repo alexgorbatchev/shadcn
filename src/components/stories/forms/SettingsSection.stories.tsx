@@ -37,7 +37,7 @@ export const Saving: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("form", { name: "Profile settings" })).toHaveAttribute("aria-busy", "true");
     await expect(canvas.getByRole("textbox", { name: "Display name" })).toBeDisabled();
-    await expect(canvas.getByRole("button", { name: /Save changes$/ })).toBeDisabled();
+    await expect(canvas.getByRole("button", { name: "Save changes" })).toHaveAttribute("aria-disabled", "true");
   },
 };
 export const Destructive: Story = {

@@ -5,7 +5,7 @@ import type { GroupProps, PanelProps, SeparatorProps } from "react-resizable-pan
 import { Group, Panel, Separator } from "react-resizable-panels";
 import { cn } from "../../utils/cn.js";
 
-function Resizable({ analytics, className, ...props }: GroupProps & IAnalyticsProps): ReactElement {
+function Resizable({ analytics, className, style, ...props }: GroupProps & IAnalyticsProps): ReactElement {
   const trackedOnLayoutChanged = useAnalyticsCallback(
     "Resizable",
     analytics,
@@ -17,6 +17,9 @@ function Resizable({ analytics, className, ...props }: GroupProps & IAnalyticsPr
     <Group
       data-slot="resizable-panel-group"
       resizeTargetMinimumSize={{ coarse: 24, fine: 10 }}
+      // Clipping, unlike the library's hidden overflow, creates no scroll container, so sticky content in a panel follows
+      // the page or scroll area around the group.
+      style={{ overflow: "clip", ...style }}
       className={cn("size-full", className)}
       {...props}
       onLayoutChanged={trackedOnLayoutChanged}

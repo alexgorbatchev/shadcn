@@ -2,7 +2,6 @@ import { useCallback, useState, type ComponentProps, type JSX } from "react";
 import { CheckIcon } from "lucide-react";
 
 import { Button } from "../../Button.js";
-import { Spinner } from "../../Spinner.js";
 import { Checkbox } from "../../Checkbox.js";
 import { cn } from "../../../utils/cn.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
@@ -169,11 +168,11 @@ export function OptionList({
             fullWidth
             align="start"
             disabled={isUnavailable}
+            loading={pending?.includes(option.id)}
             onClick={() => {
               void commit([option.id]);
             }}
           >
-            {pending?.includes(option.id) ? <Spinner /> : null}
             <OptionText option={option} />
           </Button>
         );
@@ -190,11 +189,11 @@ export function OptionList({
           </span>
           <Button
             disabled={!canConfirm}
+            loading={isLocked}
             onClick={() => {
               void commit(options.filter((option) => selectedIds.includes(option.id)).map((option) => option.id));
             }}
           >
-            {isLocked ? <Spinner /> : null}
             {confirmLabel}
           </Button>
         </div>

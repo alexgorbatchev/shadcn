@@ -1,7 +1,8 @@
 import type { IDensityProps } from "../density/types.js";
-import type { ReactElement, ReactNode } from "react";
+import { useState, type ReactElement, type ReactNode } from "react";
 
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
+import { ScrollViewportContext } from "../scroll-area/ScrollViewportContext.js";
 import { cn } from "../utils/cn.js";
 
 type ScrollAreaProps = ScrollAreaPrimitive.Root.Props &
@@ -19,6 +20,7 @@ function ScrollArea({
   grow = false,
   ...props
 }: ScrollAreaProps): ReactElement {
+  const [viewport, setViewport] = useState<HTMLDivElement | null>(null);
   return (
     <ScrollAreaPrimitive.Root
       data-density={density}
@@ -37,10 +39,11 @@ function ScrollArea({
       {/* A horizontal scrollbar overlays the bottom edge, so while one shows the viewport keeps that strip clear and the
           last line of content never sits under the track. */}
       <ScrollAreaPrimitive.Viewport
+        ref={setViewport}
         data-slot="scroll-area-viewport"
         className="relative size-full min-h-0 flex-1 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1 group-data-has-overflow-x/scroll-area:group-has-[>[data-slot=scroll-area-scrollbar][data-orientation=horizontal]]/scroll-area:pb-2.5"
       >
-        {children}
+        <ScrollViewportContext value={viewport}>{children}</ScrollViewportContext>
       </ScrollAreaPrimitive.Viewport>
       {scrollbars}
       <ScrollAreaPrimitive.Corner />

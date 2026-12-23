@@ -3,6 +3,7 @@ import ts from "typescript";
 import manifest from "../package.json";
 import config from "../tsconfig.json";
 import { buildLlmDocs } from "./buildLlmDocs";
+import { writeTailwindSources } from "./writeTailwindSources";
 
 const PATCHED_PEERS = ["@shadcn/react", "sonner", "input-otp", "@headless-tree/core", "@headless-tree/react"];
 
@@ -71,9 +72,19 @@ await Promise.all([
   Bun.write("dist/assistant-ui/geo-map.css", Bun.file("src/components/assistant-ui/geo-map.css")),
 ]);
 await Bun.write("dist/event-calendar.css", Bun.file("src/components/event-calendar/event-calendar.css"));
+const sourceCount = await writeTailwindSources(
+  "dist",
+  Object.fromEntries(
+    Object.entries(manifest.exports).flatMap(([path, entry]) =>
+      typeof entry === "string"
+        ? []
+        : [[path === "." ? "core" : path.replace("./", ""), entry.import.replace("./dist/", "")]],
+    ),
+  ),
+);
 await buildLlmDocs(process.cwd());
 console.log(
-  `Built ${result.outputs.length} JavaScript asset(s), exported theme/font stylesheets, and LLM documentation.`,
+  `Built ${result.outputs.length} JavaScript asset(s), exported theme/font stylesheets and ${sourceCount} Tailwind source list(s), and LLM documentation.`,
 );
 
 const prototypeBuild = await Bun.build({

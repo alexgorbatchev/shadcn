@@ -12,6 +12,8 @@ interface IStarRatingProps extends IDensityProps, IAnalyticsProps {
   label: string;
   value: number;
   disabled?: boolean;
+  /** Shows the rating without letting it change. Unlike `disabled`, nothing fades. */
+  readOnly?: boolean;
   /**
    * Whether the stars take a tab stop. Turn it off where the rating is a pointer affordance of a larger keyboard
    * target, such as a data-grid row that rates its track with its own keys.
@@ -48,6 +50,7 @@ export function StarRating({
   label,
   value,
   disabled,
+  readOnly = false,
   density: densityProp,
   focusable = true,
   commit = "change",
@@ -77,9 +80,12 @@ export function StarRating({
   const starProps = (star: number) => ({
     "aria-label": star === 0 ? "Unrated" : `${star} ${star === 1 ? "star" : "stars"}`,
     title: star === 0 ? "Clear rating" : `${star} stars`,
+    disabled: disabled || readOnly,
     className: cn(
       "inline-flex shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-primary focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
       ITEM_SIZES[density],
+      readOnly && "hover:text-muted-foreground disabled:cursor-default data-disabled:cursor-default",
+      readOnly && !disabled && "disabled:opacity-100 data-disabled:opacity-100",
     ),
     children:
       star === 0 ? (
@@ -101,6 +107,7 @@ export function StarRating({
         aria-label={label}
         aria-busy={busy || undefined}
         aria-disabled={disabled || undefined}
+        aria-readonly={readOnly || undefined}
         data-density={densityProp}
         className="inline-flex w-fit shrink-0 items-center gap-0.5"
         onBlur={onBlur}
@@ -114,7 +121,6 @@ export function StarRating({
             type="button"
             role="radio"
             tabIndex={-1}
-            disabled={disabled}
             aria-checked={star === shown}
             onClick={() => confirm(star)}
             onKeyDown={(event) => {
@@ -144,6 +150,7 @@ export function StarRating({
       aria-busy={busy || undefined}
       value={shown}
       disabled={disabled}
+      readOnly={readOnly}
       data-density={densityProp}
       className="inline-flex w-fit shrink-0 items-center gap-0.5"
       onValueChange={isConfirm ? (next: number) => setDraft(next) : onValueChange}

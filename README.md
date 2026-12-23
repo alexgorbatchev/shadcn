@@ -136,20 +136,22 @@ Register the plugin in your app's `bunfig.toml`:
 plugins = ["bun-plugin-tailwind"]
 ```
 
-In `src/styles.css`, import the theme after Tailwind and explicitly scan the installed package. The `@source` path is relative to this stylesheet; Tailwind excludes `node_modules` from automatic scanning. See [Tailwind source detection](https://tailwindcss.com/docs/detecting-classes-in-source-files#explicitly-registering-sources).
+In `src/styles.css`, import the theme after Tailwind, then one source stylesheet for each entry point your app imports: `sources/core.css` for the package root, and `sources/<entry>.css` for an optional one, such as `sources/data-grid.css` or `sources/assistant-ui/approval-card.css`. A source stylesheet registers the files its entry loads with Tailwind, which excludes `node_modules` from [automatic scanning](https://tailwindcss.com/docs/detecting-classes-in-source-files), so your build contains the utilities of the components you use.
 
 ```css
 @import "tailwindcss";
 @import "@alexgorbatchev/shadcn/theme.css";
 @import "@alexgorbatchev/shadcn/fonts.css";
-@source "../node_modules/@alexgorbatchev/shadcn/dist";
+@import "@alexgorbatchev/shadcn/sources/core.css";
 ```
+
+To generate the utilities of every entry point instead, replace the source stylesheets with `@source "../node_modules/@alexgorbatchev/shadcn/dist";`, whose path is relative to your stylesheet. The result is about 40% larger than the core alone.
 
 Omit the `fonts.css` import if your app supplies its own font. Bun's plugin registration is documented in [HTML and static sites](https://bun.com/docs/bundler/html-static#tailwind-css).
 
 The theme sets `body { position: relative; }`. Preserve a positioned body when overriding global styles: Drawer's absolute Safari backdrop needs it to cover a scrolled page. See the [Base UI Safari setup](https://base-ui.com/react/overview/quick-start#ios-26-safari).
 
-Give your application root `isolation: isolate` so page stacking levels stay below portaled menus and dialogs. For example, add `#root { isolation: isolate; }` to the stylesheet when mounting React into `#root`. SidebarProvider also isolates its own layout. See [Base UI portal setup](https://base-ui.com/react/overview/quick-start#portals).
+The theme also sets `#root { isolation: isolate; }`, so page stacking levels stay below portaled menus and dialogs. Give your application root the same rule when it has another id. SidebarProvider also isolates its own layout. See [Base UI portal setup](https://base-ui.com/react/overview/quick-start#portals).
 
 Import that stylesheet from your app entry, then render:
 
@@ -179,7 +181,7 @@ For a Vite consumer, install the maintained React and Tailwind plugins:
 bun add -d vite @vitejs/plugin-react @tailwindcss/vite tailwindcss
 ```
 
-Use this `vite.config.ts`, with the same stylesheet imports and `@source` declaration above:
+Use this `vite.config.ts`, with the same stylesheet imports as above:
 
 ```ts
 import { defineConfig } from "vite";
@@ -209,11 +211,11 @@ Use `<DensityProvider touchOnMobile>` to select touch density on phones while us
 
 Use `<DensityProvider density="desktop" touchOnMobile>` for 17px base text, 15px control labels, and 34px standard controls on wider screens with a fine pointer.
 
-`useTheme()` returns `theme`, `resolvedTheme`, `setTheme`, and `preset`. Call `setTheme("light")`, `setTheme("dark")`, or `setTheme("system")` from a component inside the provider.
+`useTheme()` returns `theme`, `resolvedTheme`, `setTheme`, and `preset`. Call `setTheme("light")`, `setTheme("dark")`, or `setTheme("system")` from a component inside the provider. `ThemeToggle` is a ready control for it: a light, dark and system choice shown as icons, or as text with `display="label"`; `size`, `layout` and `spacing` work as on `ToggleGroup`.
 
 Use `<ThemeProvider preset="shadcn" defaultTheme="system">` for the [default shadcn Neutral palette](https://ui.shadcn.com/docs/theming), system sans-serif text, and its rounded corner scale. The default `devhost` preset uses the package's monospace design and sharp corners. Both presets support light, dark, and system modes, including portaled content. The Neutral preset follows upstream's token values with one exception: its light focus ring is `oklch(0.556 0 0)` instead of upstream's `oklch(0.708 0 0)`, because upstream's measures about 2.6:1 on white and a focus indicator needs at least 3:1 (WCAG 2.2 SC 1.4.11). Code retains the monospace font. Density, component composition, and package-specific status colors remain independent of the preset.
 
-The preset is controlled by the prop; changing it updates the document without changing the saved color-mode preference. Persist that prop in your application if needed. Storybook exposes the same choice in its **Design** toolbar. For a page styled before React mounts, set `data-theme-preset="shadcn"` and `data-theme="light"` or `"dark"` on `<html>` to match the provider. The existing `theme.css` import and `@source` setup cover both presets.
+The preset is controlled by the prop; changing it updates the document without changing the saved color-mode preference. Persist that prop in your application if needed. Storybook exposes the same choice in its **Design** toolbar. For a page styled before React mounts, set `data-theme-preset="shadcn"` and `data-theme="light"` or `"dark"` on `<html>` to match the provider. The existing stylesheet setup covers both presets.
 
 Override tokens after the theme imports. This example uses the existing success palette as the primary accent:
 
@@ -280,7 +282,7 @@ The npm package includes the same index at `llms.txt` in its root and its linked
 | Overlays                 | AlertDialog, ContextMenu, Dialog, Drawer, DropdownMenu, HoverCard, Popover, Sheet, Tooltip                                                                                                                                 |
 | Loading                  | Progress, Skeleton, Spinner                                                                                                                                                                                                |
 | Conversations            | Attachment, Bubble, Marker, Message, MessageScroller                                                                                                                                                                       |
-| App configuration        | DensityProvider, DirectionProvider, ThemeProvider                                                                                                                                                                          |
+| App configuration        | DensityProvider, DirectionProvider, ThemeProvider, ThemeToggle                                                                                                                                                             |
 
 Use the composed parts exported from the package root, such as `DialogTrigger`, `DialogContent`, and `DialogTitle`. Storybook provides working compositions, variants, disabled states, and action callbacks. The local preview starts with `just storybook` and binds to `127.0.0.1:6006`.
 
@@ -290,11 +292,15 @@ Set `wrap` on `ItemTitle` to keep complete titles visible in narrow items, inclu
 
 `ToggleGroup` defaults to `layout="content"`, fitting its items. Set `layout="fill"` to fill the parent width and give horizontal items equal flexible widths. Items inherit the layout automatically; vertical groups fill the width while retaining their control heights. Use `spacing={0}` for joined items. Layout does not change selection, keyboard navigation, density or disabled behavior.
 
-`ScrollArea` supplies a native scroll viewport and one vertical `ScrollBar` by default. Set `scrollbars={<ScrollBar orientation="horizontal" />}` for a wide horizontal layout, or supply a fragment containing vertical and horizontal parts for both axes. The tracks stay outside the viewport and reserve their shared corner. `keepMounted` belongs to `ScrollBar`; root and track className callbacks receive native overflow/scroll state. Focus the viewport for native keyboard scrolling. The viewport is positioned, so absolutely positioned content inside it, such as a visually hidden label, is laid out and clipped there instead of stretching the page.
+`ScrollArea` supplies a native scroll viewport and one vertical `ScrollBar` by default. Set `scrollbars={<ScrollBar orientation="horizontal" />}` for a wide horizontal layout, or supply a fragment containing vertical and horizontal parts for both axes. The tracks stay outside the viewport and reserve their shared corner. `keepMounted` belongs to `ScrollBar`; root and track className callbacks receive native overflow/scroll state. Focus the viewport for native keyboard scrolling. The viewport is positioned, so absolutely positioned content inside it, such as a visually hidden label, is laid out and clipped there instead of stretching the page. `useScrollViewport()` returns the viewport element of the nearest `ScrollArea`, including the scrolling content of `AppShell`, so a component inside can scroll or observe it.
 
 Scrolling is intentional: cards, panels, dialogs, sheets, and floating surfaces carry `data-scroll="none"`. Put long content in a nested `ScrollArea` or an explicitly styled native scroll viewport; the outer surface stays stationary. `DialogContent` bounds its height to the viewport and uses a flex column, so give a nested `ScrollArea` `className="min-h-0"` to let it shrink within the dialog. Headers and footers stay outside that scroll area when they need to remain visible.
 
 `ThemeProvider` mounts the development-only `ScrollGuard`. Without a theme provider, mount `<ScrollGuard />` once in your app. Add `data-scroll="none"` to any HTML element to apply the same check. The guard throws a browser error identifying the element, axis, and scroll range when computed `overflow: auto` or `scroll` permits overflowing content to scroll. It checks the marked element itself, including portaled elements in the same document, after content and size changes; nested scroll viewports remain independent. Hidden and clipped overflow do not trigger it. Duplicate mounts share one observer per document, and the final unmount disconnects it. Pass `ownerDocument` to check an iframe's document; shadow roots require their own layout validation. The guard installs no observers when the consuming application's `NODE_ENV` is `"production"`.
+
+Set `loading` on a `Button` while the action it started runs. A spinner takes the leading icon's place, and activation, including submitting its form, is blocked. The button keeps its accessible name and, unlike a `disabled` one, keyboard focus.
+
+`useMediaQuery(query)` and `useReducedMotion()` follow a media query and the reduced-motion preference from React. Both return `false` during server rendering and hydration.
 
 Every action shows a visible affordance at rest. Interactive control edges use the `input` token, which keeps 3:1 against the page in both themes; the `border` token is for decorative dividers and cards. A `ghost` Button is borderless only at the icon sizes (`icon`, `icon-xs`, `icon-sm`, `icon-lg`), where its icon identifies it; at the text sizes it keeps an `input` edge, and at `size="inline"` it takes the link colour. A sortable `DataGridColumnHeader` is the exception: it keeps the header's colour and weight, and its sort icon identifies it as a control. Use `variant="link"` for a borderless text action that should read as a link. `ToolbarButton` and `ToolbarLink` default to `variant="outline"`; pass `variant="ghost"` only for icon-only toolbar buttons. In a vertical `Toolbar`, each tool spans its group and starts its label at the shared leading edge, so a list of tools in a side panel lines up. Pressed toggles, toggle group items and toolbar buttons carry a primary edge. The Storybook test suites fail any story that renders a text-labelled Button or toolbar button with no border, no fill and no link styling.
 
@@ -308,7 +314,7 @@ Every action shows a visible affordance at rest. Interactive control edges use t
 
 Compose `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, and `CardFooter` inside `Card`. Use a native heading inside `CardTitle` when the title belongs in the document outline. The `size="sm"` option reduces spacing; density controls the base inset. A leading image meets the frame without top padding, and cards without footers retain bottom padding. The `--card-spacing` CSS variable adjusts both section gaps and insets.
 
-`Label` retains native explicit and implicit associations and refs. Connect it to an input with `htmlFor` and the input's `id`, or wrap the input. Prefer `FieldLabel` in Field compositions. For disabled styling, mark a wrapper with `className="group"` and `data-disabled="true"`, or mark a preceding disabled control with `className="peer"`. `Skeleton` supplies a visual placeholder and respects reduced-motion preference; your loading region owns status announcements and `aria-busy`, and replaces placeholders when content arrives.
+`Label` retains native explicit and implicit associations and refs. Connect it to an input with `htmlFor` and the input's `id`, or wrap the input. Prefer `FieldLabel` in Field compositions. For disabled styling, mark a wrapper with `className="group"` and `data-disabled="true"`, or mark a preceding disabled control with `className="peer"`. `Skeleton` supplies a visual placeholder and respects reduced-motion preference; your loading region owns `aria-busy` and replaces placeholders when content arrives. Set `size` (`line`, `xs`, `sm`, `md`, `lg`, `xl`, or `2xl`) for a standard height at the parent's width, or size it with `className`. A skeleton with an `aria-label` is a `status` that announces it; leave the others in the region unnamed.
 
 Compose forms with `FieldGroup`, `Field`, labels, descriptions, and `FieldError`. The Field catalog demonstrates React Hook Form controllers with Zod validation, invalid-field focus, submission, and reset. To use that example, install `react-hook-form@7.89.0`, `@hookform/resolvers@5.9.1`, and `zod@4.6.5` in your app. These are optional example dependencies. The example uses `noValidate` to demonstrate schema errors; choose your app's browser-validation policy explicitly. `FieldError` deduplicates messages and omits alerts when the errors contain no nonempty messages. See the [official form guide](https://ui.shadcn.com/docs/forms/react-hook-form).
 
@@ -438,7 +444,7 @@ import {
 </Stack>;
 ```
 
-`AppShell` navigation items take either `href` or `render`, a router link element such as `{ id: "plans", label: "Plans", render: <Link to="/plans" />, active: true }`; the router element owns its destination and client-side navigation while the item keeps its active state, `aria-current="page"`, and activation analytics. `content="scroll"` (default) places children in a padded scrolling column; `content="fill"` gives them the remaining area without padding or scrolling, for full-height screens that manage their own scroll regions. The scrolling column is at least as tall as the area. `AppShellDock` is a bar a page renders last to dock it on the bottom edge of that area, such as a media player: a short page pushes it down, and a long page scrolls under it while it stays on the edge. Every flex column between the dock and the shell must grow, for example `<Stack grow>`.
+`AppShell` navigation items take either `href` or `render`, a router link element such as `{ id: "plans", label: "Plans", render: <Link to="/plans" />, active: true }`; the router element owns its destination and client-side navigation while the item keeps its active state, `aria-current="page"`, and activation analytics. `content="scroll"` (default) places children in a padded scrolling column; `content="fill"` gives them the remaining area without padding or scrolling, for full-height screens that manage their own scroll regions. The scrolling column is at least as tall as the area. `AppShellDock` is a bar a page renders last to dock it on the bottom edge of that area, such as a media player: a short page pushes it down, and a long page scrolls under it while it stays on the edge. Every flex column between the dock and the shell must grow, for example `<Stack grow>`. The area keeps the dock's height clear when it scrolls something into view, and a control the keyboard focuses behind the dock scrolls out from under it. `AppShellStickyColumn` keeps a column in view beside a longer one, such as a list next to its open item in a `<Grid columns={2} align="start">`; taller than the space above the dock, it scrolls on its own.
 
 `WeatherSummary` shows one day's forecast: a `label`, a `condition` from `clear`, `partly-cloudy`, `cloudy`, `fog`, `drizzle`, `rain`, `snow`, or `thunderstorm` with its icon, `high` and `low` temperatures in `unit` (`celsius` by default), and an optional `precipitationProbability` from 0 to 100. Values are rounded and formatted with `Intl` for `locale`; `conditionLabel` localizes the condition name. `WeatherForecast` renders several days, each with an `id`, as a list named by `label`: `variant="strip"` (default) wraps compact days side by side, and `variant="list"` shows one detailed day per row.
 
@@ -478,7 +484,7 @@ Embedded actions, links, menus, editable fields, and media controls retain their
 
 `PageHeader` accepts an optional `eyebrow` above its single page title. It accepts any React content without introducing another heading. Breadcrumbs, description, actions, and density remain independent slots; long action content wraps within narrow layouts.
 
-`StarRating` takes a controlled numeric `value` from 0 to 5, `onValueChange`, and an accessible `label`. Its native radio buttons support keyboard selection and an Unrated option to clear the rating. Set `disabled` while saving. `Avatar shape="square"` displays square artwork with matching image, fallback, and border corners.
+`StarRating` takes a controlled numeric `value` from 0 to 5, `onValueChange`, and an accessible `label`. Its native radio buttons support keyboard selection and an Unrated option to clear the rating. Set `disabled` while saving, and `readOnly` where the rating is shown but cannot change, which keeps its stars at full contrast. `Avatar shape="square"` displays square artwork with matching image, fallback, and border corners.
 
 `DialogContent size="wide"` uses a desktop maximum width of 576px; `size="narrow"` uses 192px, and the default uses 384px. Dialogs remain bounded by the viewport. `FieldGroup columns={2}` arranges fields in two columns on desktop and one on mobile.
 
@@ -616,7 +622,7 @@ Storybook binds to IPv4 loopback and allows the configured hostname in both Stor
 
 # Troubleshooting
 
-- **Components render without styling**: Check that your app imports the stylesheet, processes it with Tailwind v4, and registers the package's `dist` directory with `@source`. Adjust that path if your stylesheet lives somewhere other than `src/styles.css`.
+- **Components render without styling**: Check that your app imports the stylesheet, processes it with Tailwind v4, and imports the source stylesheet of each entry point it uses, such as `@alexgorbatchev/shadcn/sources/core.css`. If it registers the package's `dist` directory with `@source` instead, check that the path is relative to your stylesheet.
 - **A feature dependency cannot be resolved**: Install the peers listed for that feature under [Optional features](#optional-features). Importing a feature does not install its peers.
 - **An export is missing from the package root**: Import feature components, hooks, and types from their dedicated entry point, such as `@alexgorbatchev/shadcn/chart` or `@alexgorbatchev/shadcn/resizable` for `SplitView`.
 - **The custom font does not appear**: Install `@fontsource-variable/jetbrains-mono` and import `@alexgorbatchev/shadcn/fonts.css`, or override `--ag-font` with your app's font stack.

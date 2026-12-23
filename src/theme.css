@@ -468,6 +468,10 @@
     position: relative;
     @apply bg-background text-foreground font-sans text-base;
   }
+  /* Page stacking levels stay below menus and dialogs, which portal to the body beside the application root. */
+  #root {
+    isolation: isolate;
+  }
 
   @media (forced-colors: none) {
     @supports selector(::-webkit-scrollbar) {

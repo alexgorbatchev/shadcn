@@ -3,7 +3,6 @@ import type { IDensityProps } from "../density/types.js";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "./Card.js";
 import { FieldGroup } from "./Field.js";
 import { Button } from "./Button.js";
-import { Spinner } from "./Spinner.js";
 type SettingsSectionProps = IDensityProps & {
   title: string;
   description?: ReactNode;
@@ -42,8 +41,7 @@ function SettingsSection({
         </CardContent>
         <CardFooter className="flex flex-wrap items-center justify-between gap-control-gap">
           {footer}
-          <Button type="submit" variant={destructive ? "destructive" : "default"} disabled={disabled || pending}>
-            {pending && <Spinner data-icon="inline-start" />}
+          <Button type="submit" variant={destructive ? "destructive" : "default"} disabled={disabled} loading={pending}>
             {saveLabel}
           </Button>
         </CardFooter>

@@ -3,8 +3,9 @@ import { HomeIcon, SearchIcon, SettingsIcon, ActivityIcon, UserIcon } from "luci
 import { expect, fn, within, waitFor } from "storybook/test";
 import { AnalyticsProvider } from "../../analytics/index.js";
 import { ClientRouterLink } from "../helpers";
-import { AppShell, AppShellDock } from "../../AppShell";
+import { AppShell, AppShellDock, AppShellStickyColumn } from "../../AppShell";
 import { Button } from "../../Button";
+import { Grid } from "../../Grid";
 import { PageHeader } from "../../PageHeader";
 import { Stack } from "../../Stack";
 import { StatCard } from "../../StatCard";
@@ -189,6 +190,46 @@ export const Dock: Story = {
   },
 };
 
+// The list beside an open item stays in view, above the dock, while the item scrolls.
+export const StickyColumn: Story = {
+  args: {
+    footer: undefined,
+    children: (
+      <Stack grow gap="section">
+        <Grid columns={2} gap="section" align="start">
+          <AppShellStickyColumn data-testid="AppShell--column">
+            {Array.from({ length: 30 }, (_, index) => (
+              <Text key={index}>Recording {index + 1}</Text>
+            ))}
+          </AppShellStickyColumn>
+          <Stack>
+            {Array.from({ length: 60 }, (_, index) => (
+              <Text key={index}>Transcript line {index + 1}</Text>
+            ))}
+          </Stack>
+        </Grid>
+        <AppShellDock aria-label="Player">
+          <Button size="sm">Play</Button>
+        </AppShellDock>
+      </Stack>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const viewport = canvas
+      .getByRole("main", { name: "Application" })
+      .querySelector("[data-slot=scroll-area-viewport]")!;
+    const column = canvas.getByTestId("AppShell--column");
+    const dock = canvas.getByRole("region", { name: "Player" });
+    await expect(column.scrollHeight).toBeGreaterThan(column.clientHeight);
+    viewport.scrollTop = 300;
+    await waitFor(() =>
+      expect(column.getBoundingClientRect().top).toBeCloseTo(viewport.getBoundingClientRect().top, 0),
+    );
+    await expect(column.getBoundingClientRect().bottom).toBeCloseTo(dock.getBoundingClientRect().top, 0);
+  },
+};
+
 export const WithoutTopBar: Story = {
   args: {
     topBar: false,
@@ -352,13 +393,14 @@ export const PhoneTabs: Story = {
     await expect(within(sheet).getByText("Languages and calendars")).toBeVisible();
     await expect(within(sheet).getByText("Appearance")).toBeVisible();
     // The sheet is phone-only, so its rows and close button are full touch targets.
-    for (const target of [
-      within(sheet).getByRole("button", { name: "Close" }),
-      ...within(sheet).getAllByRole("link"),
-    ]) {
-      await expect(target.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
-      await expect(target.getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
+    for (const row of within(sheet).getAllByRole("link")) {
+      await expect(row.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+      await expect(row.getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
     }
+    // The button paints smaller than the area that takes a tap.
+    const close = within(sheet).getByRole("button", { name: "Close" });
+    await expect(close.getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
+    await expect(Number.parseFloat(getComputedStyle(close, "::before").height)).toBeGreaterThanOrEqual(44);
     await expect(within(sheet).queryByRole("link", { name: /^Home/ })).toBeNull();
     await userEvent.click(within(sheet).getByRole("link", { name: /^Settings/ }));
     await expect(navigateGrouped).toHaveBeenCalledWith("/settings");

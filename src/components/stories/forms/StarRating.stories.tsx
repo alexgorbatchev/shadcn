@@ -172,3 +172,25 @@ export const ConfirmInRowDisabled: Story = {
     await expect(args.onValueChange).not.toHaveBeenCalled();
   },
 };
+
+function ratingOpacities(canvas: ReturnType<typeof within>): string[] {
+  return ["1 star", "2 stars", "3 stars", "Unrated"].map(
+    (name) => getComputedStyle(canvas.getByRole("radio", { name })).opacity,
+  );
+}
+/** The rating cannot change here, but it is content, so its stars keep the contrast an unavailable control loses. */
+export const ReadOnly: Story = {
+  args: { readOnly: true },
+  play: async ({ canvasElement, userEvent, args }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("radiogroup", { name: "Track rating" })).toHaveAttribute("aria-readonly", "true");
+    await expect(ratingOpacities(canvas)).toEqual(["1", "1", "1", "1"]);
+    await userEvent.click(canvas.getByRole("radio", { name: "4 stars" }));
+    await expect(canvas.getByRole("radio", { name: "2 stars" })).toBeChecked();
+    await expect(args.onValueChange).not.toHaveBeenCalled();
+  },
+};
+export const ReadOnlyOutsideTabOrder: Story = {
+  args: { readOnly: true, focusable: false, commit: "confirm" },
+  play: ReadOnly.play,
+};

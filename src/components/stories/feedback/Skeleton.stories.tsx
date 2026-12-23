@@ -213,3 +213,31 @@ export const TablePlaceholder: Story = {
     }
   },
 };
+
+/** Standard heights at the parent's width. A named placeholder is announced as the region's loading status. */
+export const Sizes: Story = {
+  render: () => (
+    <div className="flex w-80 flex-col gap-3">
+      <Skeleton size="line" aria-label="Loading projects" />
+      <Skeleton size="xs" data-testid="Skeleton--xs" />
+      <Skeleton size="sm" data-testid="Skeleton--sm" />
+      <Skeleton size="md" data-testid="Skeleton--md" />
+      <Skeleton size="lg" data-testid="Skeleton--lg" />
+      <Skeleton size="xl" data-testid="Skeleton--xl" />
+      <Skeleton size="2xl" data-testid="Skeleton--2xl" />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const line = canvas.getByRole("status", { name: "Loading projects" });
+    await expect(canvas.getAllByRole("status")).toEqual([line]);
+    const heights = [
+      line,
+      ...["xs", "sm", "md", "lg", "xl", "2xl"].map((size) => canvas.getByTestId(`Skeleton--${size}`)),
+    ].map((placeholder) => {
+      const box = placeholder.getBoundingClientRect();
+      return { width: box.width, height: box.height };
+    });
+    await expect(heights).toEqual([16, 40, 48, 64, 96, 128, 256].map((height) => ({ width: 320, height })));
+  },
+};

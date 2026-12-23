@@ -188,6 +188,10 @@ export { ScrollGuard } from "./components/ScrollGuard.js";
 export type { IScrollGuardProps } from "./components/ScrollGuard.js";
 export type { IThemeProviderProps } from "./components/ThemeProvider.js";
 export { useTheme } from "./hooks/useTheme.js";
+export { useMediaQuery } from "./hooks/useMediaQuery.js";
+export { useReducedMotion } from "./hooks/useReducedMotion.js";
+export { ThemeToggle } from "./components/ThemeToggle.js";
+export type { ThemeToggleProps } from "./components/ThemeToggle.js";
 export type { ThemeMode, ResolvedTheme, ThemePreset, IThemeContextValue } from "./theme/types.js";
 export { useComboboxAnchor } from "./hooks/useComboboxAnchor.js";
 export { cn } from "./utils/cn.js";
@@ -468,8 +472,9 @@ export {
 export { ToolbarToggleChip } from "./components/ToolbarToggleChip.js";
 export type { IToolbarToggleChipProps, ToggleChipPressed } from "./components/ToolbarToggleChip.js";
 export { Stepper, StepperList, StepperTrigger, StepperIndicator, StepperContent } from "./components/Stepper.js";
-export { AppShell, AppShellDock } from "./components/AppShell.js";
+export { AppShell, AppShellDock, AppShellStickyColumn } from "./components/AppShell.js";
 export { useScrollRestoration } from "./hooks/useScrollRestoration.js";
+export { useScrollViewport } from "./hooks/useScrollViewport.js";
 export type {
   AppShellContent,
   AppShellDockProps,
@@ -477,6 +482,7 @@ export type {
   AppShellNavigationGroup,
   AppShellNavigationItem,
   AppShellProps,
+  AppShellStickyColumnProps,
 } from "./components/AppShell.js";
 export { Stack } from "./components/Stack.js";
 export type { StackProps } from "./components/Stack.js";

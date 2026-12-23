@@ -138,9 +138,9 @@ export const Pending: Story = {
     await expect(canvas.getByLabelText("New password")).toBeDisabled();
     await expect(canvas.getByLabelText("Repeat the password")).toBeDisabled();
     await expect(canvas.getByRole("textbox", { name: "Email" })).toBeDisabled();
-    const button = canvas.getByRole("button", { name: /Set password$/ });
-    await expect(button).toBeDisabled();
-    await expect(within(button).getByRole("status")).toBeInTheDocument();
+    const button = canvas.getByRole("button", { name: "Set password" });
+    await expect(button).toHaveAttribute("aria-disabled", "true");
+    await expect(button).toHaveAttribute("aria-busy", "true");
     await expect(args.onSubmit).toHaveBeenCalledOnce();
     pendingSubmit.resolve();
     await waitFor(() => expect(form).toHaveAttribute("aria-busy", "false"));

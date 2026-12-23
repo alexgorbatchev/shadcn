@@ -1,8 +1,8 @@
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { page, userEvent } from "vitest/browser";
-import { useEffect, useState, type ReactNode } from "react";
-import { AppShell, AppShellDock } from "../AppShell";
+import { useEffect, useState, type ReactElement, type ReactNode } from "react";
+import { AppShell, AppShellDock, AppShellStickyColumn } from "../AppShell";
 import { ThemeProvider } from "../ThemeProvider";
 import { DensityProvider } from "../DensityProvider";
 import { Stack } from "../Stack";
@@ -69,6 +69,83 @@ test("a dock stays on the bottom edge while a long page scrolls under it, throug
   expect(Math.abs(dockGap())).toBeLessThan(1);
 });
 
+test("a control the keyboard focuses behind the dock scrolls clear of it", async () => {
+  await page.viewport(390, 844);
+  await renderShell(
+    <Stack grow>
+      {Array.from({ length: 80 }, (_, index) => (
+        <button key={index} type="button">
+          Row {index + 1}
+        </button>
+      ))}
+      <AppShellDock aria-label="Player">
+        <button type="button">Play</button>
+      </AppShellDock>
+    </Stack>,
+  );
+  const viewport = scrollViewport();
+  const dock = page.getByRole("region", { name: "Player" });
+  await expect.element(dock).toBeVisible();
+  // The first row wholly behind the dock at rest, which the viewport alone counts as in view.
+  const covered = Array.from(viewport.querySelectorAll("button")).findIndex((row) => {
+    const box = row.getBoundingClientRect();
+    return box.top > dock.element().getBoundingClientRect().top;
+  });
+  const row = page.getByRole("button", { name: `Row ${covered + 1}`, exact: true });
+  page
+    .getByRole("button", { name: `Row ${covered}`, exact: true })
+    .element()
+    .focus({ preventScroll: true });
+  await userEvent.keyboard("{Tab}");
+  await expect.element(row).toHaveFocus();
+  expect(row.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(
+    dock.element().getBoundingClientRect().top + 1,
+  );
+  // The dock's own controls never move the page.
+  const { scrollTop } = viewport;
+  page.getByRole("button", { name: "Play" }).element().focus({ preventScroll: true });
+  expect(viewport.scrollTop).toBe(scrollTop);
+});
+
+function StickyPage({ hasDock }: { hasDock: boolean }): ReactElement {
+  return (
+    <Stack grow>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", alignItems: "start" }}>
+        <AppShellStickyColumn data-testid="AppShell--column">
+          {Array.from({ length: 80 }, (_, index) => (
+            <p key={index}>Item {index + 1}</p>
+          ))}
+        </AppShellStickyColumn>
+        <div style={{ height: 4000 }}>Detail</div>
+      </div>
+      {hasDock && <AppShellDock aria-label="Player">Playing</AppShellDock>}
+    </Stack>
+  );
+}
+
+test("a sticky column fits the content area, and a dock that comes and goes", async () => {
+  await page.viewport(1280, 844);
+  const shell = (hasDock: boolean): ReactElement => (
+    <ThemeProvider forcedTheme="light">
+      <AppShell brand="Acme" navigation={[]}>
+        <StickyPage hasDock={hasDock} />
+      </AppShell>
+    </ThemeProvider>
+  );
+  const screen = await render(shell(false));
+  const column = page.getByTestId("AppShell--column");
+  const height = (): number => column.element().getBoundingClientRect().height;
+  await expect.poll(height).toBe(scrollViewport().clientHeight);
+  await screen.rerender(shell(true));
+  const dock = page.getByRole("region", { name: "Player" }).element();
+  await expect.poll(height).toBe(scrollViewport().clientHeight - dock.getBoundingClientRect().height);
+  await page.viewport(1280, 600);
+  await expect.poll(height).toBe(scrollViewport().clientHeight - dock.getBoundingClientRect().height);
+  await screen.rerender(shell(false));
+  await expect.poll(height).toBe(scrollViewport().clientHeight);
+  expect(scrollViewport().style.scrollPaddingBottom).toBe("");
+});
+
 test("absolutely positioned content at the end of a long page stays inside the scroll area", async () => {
   await page.viewport(390, 844);
   await renderShell(
@@ -95,6 +172,36 @@ const navigation = [
   { id: "home", label: "Home", href: "#home", active: true },
   { id: "settings", label: "Settings", href: "#settings", description: "Languages", badge: 1 },
 ];
+
+test("the phone navigation sheet closes once a destination is chosen, but not for a new tab", async () => {
+  await page.viewport(390, 700);
+  await render(
+    <ThemeProvider forcedTheme="light">
+      <DensityProvider density="comfortable">
+        <AppShell brand="Acme" navigation={navigation}>
+          Content
+        </AppShell>
+      </DensityProvider>
+    </ThemeProvider>,
+  );
+  await userEvent.click(page.getByRole("button", { name: "Toggle Sidebar" }));
+  const sheet = page.getByRole("dialog", { name: "Sidebar" });
+  const settings = sheet.getByRole("link", { name: "Settings" });
+  await expect.element(settings).toBeVisible();
+  // The browser would open a tab, which this test does not need.
+  const keepPage = (event: Event): void => event.preventDefault();
+  document.addEventListener("click", keepPage);
+  settings
+    .element()
+    .dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, ctrlKey: true, metaKey: true }));
+  document.removeEventListener("click", keepPage);
+  await new Promise(requestAnimationFrame);
+  await expect.element(sheet).toBeVisible();
+  await userEvent.click(settings);
+  await expect.element(sheet).not.toBeInTheDocument();
+  expect(window.location.hash).toBe("#settings");
+  window.history.replaceState(null, "", window.location.pathname);
+});
 
 test("five phone tabs keep an eight-letter label whole on a 320px screen in touch density", async () => {
   await page.viewport(320, 640);

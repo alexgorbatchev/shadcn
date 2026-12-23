@@ -6,7 +6,6 @@ import { Button } from "../Button.js";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../Card.js";
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "../Field.js";
 import { Input } from "../Input.js";
-import { Spinner } from "../Spinner.js";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "./InputOTP.js";
 
 type EmailCodeAuthFormStep = "email" | "code";
@@ -148,8 +147,7 @@ function EmailCodeAuthForm({
                 />
               </Field>
               {errorAlert}
-              <Button type="submit" disabled={isBusy}>
-                {pending === "request" && <Spinner data-icon="inline-start" />}
+              <Button type="submit" disabled={isBusy} loading={pending === "request"}>
                 Send code
               </Button>
               {alternativeActions}
@@ -196,16 +194,20 @@ function EmailCodeAuthForm({
               <FieldDescription role="status" className="empty:hidden">
                 {isResent ? "A new code is on its way." : ""}
               </FieldDescription>
-              <Button type="submit" disabled={isBusy || code.length !== codeLength}>
-                {pending === "verify" && <Spinner data-icon="inline-start" />}
+              <Button type="submit" disabled={isBusy || code.length !== codeLength} loading={pending === "verify"}>
                 Verify
               </Button>
               <div className="flex flex-wrap justify-between gap-control-gap">
                 <Button type="button" variant="ghost" onClick={changeEmail} disabled={isBusy}>
                   Use a different email
                 </Button>
-                <Button type="button" variant="ghost" onClick={resendCode} disabled={isBusy}>
-                  {pending === "resend" && <Spinner data-icon="inline-start" />}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  onClick={resendCode}
+                  disabled={isBusy}
+                  loading={pending === "resend"}
+                >
                   Resend code
                 </Button>
               </div>

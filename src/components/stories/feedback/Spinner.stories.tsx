@@ -107,29 +107,23 @@ export const InEmpty: Story = {
 };
 export const RightToLeft: Story = {
   render: () => (
-    <Button dir="rtl" disabled>
-      <Spinner data-icon="inline-start" />
+    <Button dir="rtl" loading>
       Saving
     </Button>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const button = canvas.getByRole("button", { name: "Loading Saving" });
-    const spinner = canvas.getByRole("status", { name: "Loading" });
+    const button = canvas.getByRole("button", { name: "Saving" });
+    const spinner = button.querySelector("[data-slot=spinner]")!;
     const range = canvasElement.ownerDocument.createRange();
     range.selectNode(button.lastChild as Node);
-    await expect(button).toBeDisabled();
+    await expect(button).toHaveAttribute("aria-disabled", "true");
     await expect(spinner.getBoundingClientRect().left).toBeGreaterThan(range.getBoundingClientRect().right);
   },
 };
 export const InButton: Story = {
-  render: () => (
-    <Button disabled>
-      <Spinner data-icon="inline-start" />
-      Saving
-    </Button>
-  ),
+  render: () => <Button loading>Saving</Button>,
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("button", { name: "Loading Saving" })).toBeDisabled();
+    await expect(within(canvasElement).getByRole("button", { name: "Saving" })).toHaveAttribute("aria-busy", "true");
   },
 };

@@ -4,6 +4,7 @@ import type { IDensityProps } from "../density/types.js";
 import { use, useId, type ReactElement } from "react";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { cva, type VariantProps } from "class-variance-authority";
+import { Loader2Icon } from "lucide-react";
 import { cn } from "../utils/cn.js";
 import { wrapControlText } from "../utils/wrapControlText.js";
 import { Tooltip, TooltipTrigger, TooltipContent } from "./Tooltip.js";
@@ -80,6 +81,11 @@ type ButtonProps = IAnalyticsProps &
   IDensityProps & {
     /** Disables activation while keeping the button focusable and explaining why on focus or hover. */
     disabledReason?: string;
+    /**
+     * Shows a spinner in place of the leading icon and blocks activation while the action it started runs. The button
+     * keeps its accessible name and keyboard focus, and reports `aria-busy`.
+     */
+    loading?: boolean;
   };
 
 function Button({
@@ -93,6 +99,7 @@ function Button({
   fullWidth = false,
   children,
   disabledReason,
+  loading = false,
   ...props
 }: ButtonProps): ReactElement {
   const trackedOnClick = useAnalyticsCallback("Button", analytics, { name: "ui.activate" }, props.onClick);
@@ -100,6 +107,14 @@ function Button({
   const groupSize = use(ButtonSizeContext);
   const size = requestedSize ?? groupSize ?? "default";
   const reasonId = useId();
+  // A native disabled button drops keyboard focus, so a blocked button that explains itself or is still working stays
+  // focusable and ignores activation instead.
+  const isBlocked = Boolean(disabledReason) || loading;
+  const label = truncate
+    ? wrapControlText(children, { truncate: true })
+    : size === "inline"
+      ? children
+      : wrapControlText(children);
 
   const button = (
     <ButtonPrimitive
@@ -110,22 +125,29 @@ function Button({
       className={(state) =>
         cn(
           buttonVariants({ variant, size, align, truncate, fullWidth }),
+          loading && "[&>svg:not([data-slot=spinner],[data-icon=inline-end])]:hidden",
           typeof className === "function" ? className(state) : className,
         )
       }
       {...props}
-      disabled={Boolean(disabledReason) || props.disabled}
-      focusableWhenDisabled={Boolean(disabledReason) || props.focusableWhenDisabled}
+      disabled={isBlocked || props.disabled}
+      focusableWhenDisabled={isBlocked || props.focusableWhenDisabled}
+      aria-busy={loading || props["aria-busy"]}
       aria-describedby={
         [props["aria-describedby"], disabledReason ? reasonId : undefined].filter(Boolean).join(" ") || undefined
       }
       onClick={trackedOnClick}
     >
-      {truncate
-        ? wrapControlText(children, { truncate: true })
-        : size === "inline"
-          ? children
-          : wrapControlText(children)}
+      {loading && (
+        // Decorative, unlike `Spinner`: a status inside the button would join its accessible name.
+        <Loader2Icon
+          aria-hidden="true"
+          data-slot="spinner"
+          data-icon={size.startsWith("icon") ? undefined : "inline-start"}
+          className="animate-spin"
+        />
+      )}
+      {label}
     </ButtonPrimitive>
   );
 

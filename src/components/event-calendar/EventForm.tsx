@@ -5,7 +5,6 @@ import { Field, FieldLabel, FieldGroup } from "../Field.js";
 import { Input } from "../Input.js";
 import { Button } from "../Button.js";
 import { Checkbox } from "../Checkbox.js";
-import { Spinner } from "../Spinner.js";
 type EventDraft = {
   title: string;
   start: Date;
@@ -95,7 +94,9 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density }:
                 Cancel
               </Button>
             )}
-            <Button type="submit">{pending && <Spinner />}Save event</Button>
+            <Button type="submit" loading={pending}>
+              Save event
+            </Button>
           </div>
         </FieldGroup>
       </fieldset>

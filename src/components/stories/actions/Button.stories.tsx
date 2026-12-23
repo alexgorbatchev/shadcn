@@ -2,10 +2,10 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button, buttonVariants } from "../../Button";
 import { expect, fn, waitFor, within } from "storybook/test";
 
-import { ArrowRightIcon, BookmarkIcon } from "lucide-react";
+import { ArrowRightIcon, BookmarkIcon, RefreshCwIcon } from "lucide-react";
 import { Alert, AlertDescription } from "../../Alert";
 import { Kbd } from "../../Kbd";
-import { Spinner } from "../../Spinner";
+import { Input } from "../../Input";
 import { focusIndicatorContrasts, minimumBoundaryContrast } from "../../../../.storybook/controlBoundary";
 import { useState, type ReactElement, type FormEvent, type ComponentProps } from "react";
 
@@ -147,19 +147,97 @@ export const WithIcon: Story = {
 };
 export const Loading: Story = {
   tags: ["visual"],
-  ...Disabled,
-  args: {
-    disabled: true,
-    children: (
-      <>
-        <Spinner data-icon="inline-start" />
-        Saving
-      </>
-    ),
+  args: { loading: true, children: "Saving" },
+  play: async ({ canvasElement }) => {
+    // The spinner is decorative, so the name stays the label's.
+    const button = within(canvasElement).getByRole("button", { name: "Saving" });
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    await expect(button).toHaveAttribute("aria-disabled", "true");
+    await expect(button.querySelector("svg")).toBeVisible();
   },
-  play: async (context) => {
-    await Disabled.play?.(context);
-    await expect(within(context.canvasElement).getByRole("status", { name: "Loading" })).toBeVisible();
+};
+/** The spinner takes the leading icon's place, and the button that started the work keeps keyboard focus. */
+export const LoadingWithIcon: Story = {
+  render: function Example({ onClick }): ReactElement {
+    const [isLoading, setIsLoading] = useState(false);
+    return (
+      <div className="flex flex-col items-start gap-2">
+        <div className="flex gap-2">
+          <Button
+            loading={isLoading}
+            onClick={(event) => {
+              onClick?.(event);
+              setIsLoading(true);
+            }}
+          >
+            <RefreshCwIcon data-testid="Button--leading" data-icon="inline-start" />
+            Reload
+            <ArrowRightIcon data-testid="Button--trailing" data-icon="inline-end" />
+          </Button>
+          <Button variant="outline" onClick={() => setIsLoading(false)}>
+            Finish
+          </Button>
+        </div>
+        <Button loading={isLoading} size="icon-xs" variant="ghost" aria-label="Reconnect">
+          <RefreshCwIcon data-testid="Button--only" />
+        </Button>
+      </div>
+    );
+  },
+  play: async ({ canvasElement, args, userEvent }) => {
+    const canvas = within(canvasElement);
+    const button = canvas.getByRole("button", { name: "Reload" });
+    const iconButton = canvas.getByRole("button", { name: "Reconnect" });
+    const iconWidth = canvas.getByTestId("Button--only").getBoundingClientRect().width;
+    const width = button.getBoundingClientRect().width;
+    await userEvent.tab();
+    await userEvent.keyboard("{Enter}");
+    await expect(button).toHaveAttribute("aria-busy", "true");
+    await expect(button).toHaveFocus();
+    await expect(canvas.getByTestId("Button--leading")).not.toBeVisible();
+    await expect(canvas.getByTestId("Button--trailing")).toBeVisible();
+    await expect(canvas.getByTestId("Button--only")).not.toBeVisible();
+    // The label weight changes with the disabled style; the icon swap itself adds no width.
+    await expect(Math.abs(button.getBoundingClientRect().width - width)).toBeLessThan(4);
+    await expect(iconButton.querySelector("[data-slot=spinner]")!.getBoundingClientRect().width).toBeCloseTo(
+      iconWidth,
+      0,
+    );
+    await userEvent.keyboard("{Enter} ");
+    await userEvent.click(button);
+    await expect(args.onClick).toHaveBeenCalledOnce();
+    await userEvent.click(canvas.getByRole("button", { name: "Finish" }));
+    await expect(button).not.toHaveAttribute("aria-busy");
+    await expect(canvas.getByTestId("Button--leading")).toBeVisible();
+  },
+};
+/** Submitting again, by the button or by Enter in a field, waits until the first submission finishes. */
+export const LoadingBlocksSubmit: Story = {
+  render: function Example(): ReactElement {
+    const [submissions, setSubmissions] = useState(0);
+    return (
+      <form
+        className="flex items-center gap-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+          setSubmissions((count) => count + 1);
+        }}
+      >
+        <Input aria-label="Name" />
+        <Button type="submit" loading={submissions > 0}>
+          Save
+        </Button>
+        <output>{submissions} submitted</output>
+      </form>
+    );
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    await userEvent.type(canvas.getByRole("textbox", { name: "Name" }), "Ada{Enter}");
+    await expect(canvas.getByRole("status")).toHaveTextContent("1 submitted");
+    await userEvent.type(canvas.getByRole("textbox", { name: "Name" }), "{Enter}");
+    await userEvent.click(canvas.getByRole("button", { name: "Save" }));
+    await expect(canvas.getByRole("status")).toHaveTextContent("1 submitted");
   },
 };
 export const SizeXs: Story = { ...Default, args: { size: "xs" } };

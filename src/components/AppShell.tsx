@@ -1,5 +1,15 @@
 import { AnalyticsLink } from "./analytics/AnalyticsLink.js";
-import { useRef, useState, type ComponentProps, type CSSProperties, type ReactElement, type ReactNode } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+  type CSSProperties,
+  type MouseEvent,
+  type ReactElement,
+  type ReactNode,
+} from "react";
+import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
 import { ChevronRightIcon, EllipsisIcon, XIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import {
@@ -23,7 +33,9 @@ import { ScrollArea } from "./ScrollArea.js";
 import { Button } from "./Button.js";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./Sheet.js";
 import { useScrollRestoration } from "../hooks/useScrollRestoration.js";
+import { useScrollViewport } from "../hooks/useScrollViewport.js";
 import { useSidebar } from "../hooks/useSidebar.js";
+import { ScrollViewportContext } from "../scroll-area/ScrollViewportContext.js";
 import { cn } from "../utils/cn.js";
 type AppShellNavigationItem = {
   id: string;
@@ -124,6 +136,11 @@ function hasBadge(count: number | undefined): count is number {
   return count !== undefined && count > 0;
 }
 
+// A modified click opens the destination in another tab or window and leaves this page, and any open sheet, in place.
+function isPlainClick(event: MouseEvent): boolean {
+  return !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+}
+
 const TAB_CLASS_NAME =
   "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-1.5 text-xs text-muted-foreground outline-hidden transition-colors ring-inset ring-ring hover:text-foreground focus-visible:ring-1 data-active:font-medium data-active:text-primary [&_svg]:size-5 [&_svg]:shrink-0";
 
@@ -207,9 +224,7 @@ function PhoneTabs({ items, tabs, moreLabel, moreContent }: PhoneTabsProps): Rea
                             component="AppShell"
                             {...linkPropsOf(item)}
                             onClick={(event) => {
-                              if (!event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey) {
-                                setMoreOpen(false);
-                              }
+                              if (isPlainClick(event)) setMoreOpen(false);
                             }}
                           />
                         }
@@ -237,16 +252,88 @@ function PhoneTabs({ items, tabs, moreLabel, moreContent }: PhoneTabsProps): Rea
   );
 }
 
+type SidebarNavigationProps = {
+  groups: readonly AppShellNavigationGroup[];
+};
+
+// The sidebar's destinations. Narrow screens show the sidebar as a sheet over the page, which closes once a destination
+// is chosen so the page it opened is in view.
+function SidebarNavigation({ groups }: SidebarNavigationProps): ReactElement {
+  const { setOpenMobile } = useSidebar();
+  return (
+    <nav aria-label="Primary navigation">
+      {groups.map((group) => (
+        <SidebarGroup key={group.id}>
+          {group.label !== "" && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
+          <SidebarMenu>
+            {group.items.map((item) => (
+              <SidebarMenuItem key={item.id}>
+                <SidebarMenuButton
+                  render={
+                    <AnalyticsLink
+                      component="AppShell"
+                      {...linkPropsOf(item)}
+                      onClick={(event) => {
+                        if (isPlainClick(event)) setOpenMobile(false);
+                      }}
+                    />
+                  }
+                  isActive={item.active}
+                  tooltip={item.label}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </SidebarMenuButton>
+                {hasBadge(item.badge) && (
+                  <SidebarMenuBadge>
+                    <Badge>{item.badge}</Badge>
+                  </SidebarMenuBadge>
+                )}
+              </SidebarMenuItem>
+            ))}
+          </SidebarMenu>
+        </SidebarGroup>
+      ))}
+    </nav>
+  );
+}
+
+// The docked bar's height, published on the scroll viewport for the columns beside it.
+const DOCK_HEIGHT = "--app-shell-dock-height";
+
 type AppShellDockProps = Omit<ComponentProps<"section">, "className" | "style">;
 
 /**
  * A bar the page docks on the bottom edge of the scrolling content area, such as a media player: it rests there when the
  * page is shorter than the area and stays there while a longer page scrolls under it. Render it last in the page; every
- * flex column between it and the shell must grow (`Stack grow`) so a short page can push it down.
+ * flex column between it and the shell must grow (`Stack grow`) so a short page can push it down. The scrolling area
+ * keeps the dock's height clear when it scrolls something into view, and a control the keyboard focuses under the dock
+ * scrolls out from behind it.
  */
-function AppShellDock({ children, ...props }: AppShellDockProps): ReactElement {
+function AppShellDock({ children, ref, ...props }: AppShellDockProps): ReactElement {
+  const viewport = useScrollViewport();
+  const dockRef = useRef<HTMLElement>(null);
+  const mergedRef = useMergedRefs(ref, dockRef);
+  useEffect(() => {
+    const dock = dockRef.current;
+    if (dock === null || viewport === null) return undefined;
+    const reserve = (): void => {
+      const height = `${dock.offsetHeight}px`;
+      viewport.style.scrollPaddingBottom = height;
+      viewport.style.setProperty(DOCK_HEIGHT, height);
+    };
+    const resize = new ResizeObserver(reserve);
+    resize.observe(dock);
+    reserve();
+    return () => {
+      resize.disconnect();
+      viewport.style.removeProperty("scroll-padding-bottom");
+      viewport.style.removeProperty(DOCK_HEIGHT);
+    };
+  }, [viewport]);
   return (
     <section
+      ref={mergedRef}
       data-slot="app-shell-dock"
       data-scroll="none"
       className="sticky bottom-0 z-20 mt-auto shrink-0 border-t border-border bg-background py-2"
@@ -254,6 +341,38 @@ function AppShellDock({ children, ...props }: AppShellDockProps): ReactElement {
     >
       {children}
     </section>
+  );
+}
+
+type AppShellStickyColumnProps = Omit<ComponentProps<"div">, "className" | "style">;
+
+/**
+ * A column that stays in view while the page beside it scrolls, such as a list next to an open item in a `Grid` with
+ * `align="start"`. Taller than the scrolling content area above an `AppShellDock`, it scrolls on its own.
+ */
+function AppShellStickyColumn({ children, ref, ...props }: AppShellStickyColumnProps): ReactElement {
+  const viewport = useScrollViewport();
+  const [column, setColumn] = useState<HTMLDivElement | null>(null);
+  const mergedRef = useMergedRefs(ref, setColumn);
+  useEffect(() => {
+    if (column === null || viewport === null) return undefined;
+    const fit = (): void => {
+      column.style.maxHeight = `calc(${viewport.clientHeight}px - var(${DOCK_HEIGHT}, 0px))`;
+    };
+    const resize = new ResizeObserver(fit);
+    resize.observe(viewport);
+    fit();
+    return () => resize.disconnect();
+  }, [column, viewport]);
+  return (
+    <div
+      ref={mergedRef}
+      data-slot="app-shell-sticky-column"
+      className="sticky top-0 min-w-0 overflow-y-auto overscroll-contain"
+      {...props}
+    >
+      <ScrollViewportContext value={column}>{children}</ScrollViewportContext>
+    </div>
   );
 }
 
@@ -290,32 +409,7 @@ function AppShell({
       <Sidebar collapsible="icon" position="container">
         <SidebarHeader>{brand}</SidebarHeader>
         <SidebarContent>
-          <nav aria-label="Primary navigation">
-            {groups.map((group) => (
-              <SidebarGroup key={group.id}>
-                {group.label !== "" && <SidebarGroupLabel>{group.label}</SidebarGroupLabel>}
-                <SidebarMenu>
-                  {group.items.map((item) => (
-                    <SidebarMenuItem key={item.id}>
-                      <SidebarMenuButton
-                        render={<AnalyticsLink component="AppShell" {...linkPropsOf(item)} />}
-                        isActive={item.active}
-                        tooltip={item.label}
-                      >
-                        {item.icon}
-                        <span>{item.label}</span>
-                      </SidebarMenuButton>
-                      {hasBadge(item.badge) && (
-                        <SidebarMenuBadge>
-                          <Badge>{item.badge}</Badge>
-                        </SidebarMenuBadge>
-                      )}
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroup>
-            ))}
-          </nav>
+          <SidebarNavigation groups={groups} />
         </SidebarContent>
         {topBar ? (
           sidebarFooter && <SidebarFooter>{sidebarFooter}</SidebarFooter>
@@ -374,7 +468,7 @@ function AppShell({
     </SidebarProvider>
   );
 }
-export { AppShell, AppShellDock };
+export { AppShell, AppShellDock, AppShellStickyColumn };
 export type {
   AppShellContent,
   AppShellDockProps,
@@ -382,4 +476,5 @@ export type {
   AppShellNavigationGroup,
   AppShellNavigationItem,
   AppShellProps,
+  AppShellStickyColumnProps,
 };

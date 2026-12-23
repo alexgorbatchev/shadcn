@@ -5,7 +5,6 @@ import { Alert, AlertDescription, AlertTitle } from "./Alert.js";
 import { Button } from "./Button.js";
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "./Field.js";
 import { Input } from "./Input.js";
-import { Spinner } from "./Spinner.js";
 
 type NewPasswordFormValues = {
   /** The current password, or an empty string when `requireCurrentPassword` is off. */
@@ -140,8 +139,7 @@ function NewPasswordForm({
             <AlertDescription>{error}</AlertDescription>
           </Alert>
         )}
-        <Button type="submit" disabled={isBusy}>
-          {pending && <Spinner data-icon="inline-start" />}
+        <Button type="submit" disabled={disabled} loading={pending}>
           {submitLabel ?? formLabel}
         </Button>
       </FieldGroup>

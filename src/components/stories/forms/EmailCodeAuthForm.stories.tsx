@@ -141,7 +141,7 @@ export const Pending: Story = {
     await userEvent.type(code, "123456");
     const form = canvas.getByRole("form", { name: "Verify code" });
     await waitFor(() => expect(form).toHaveAttribute("aria-busy", "true"));
-    await expect(canvas.getByRole("button", { name: /Verify$/ })).toBeDisabled();
+    await expect(canvas.getByRole("button", { name: "Verify" })).toHaveAttribute("aria-disabled", "true");
     await expect(canvas.getByRole("button", { name: "Resend code" })).toBeDisabled();
     await expect(args.onVerifyCode).toHaveBeenCalledOnce();
     pendingVerification.resolve();

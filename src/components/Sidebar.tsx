@@ -166,8 +166,9 @@ function Sidebar({
           data-layout-boundary=""
           style={mobileStyle}
           side={side}
+          // The close button joins the sheet's flow, and stays positioned because it bounds its own enlarged touch target.
           className={cn(
-            "data-[side=left]:w-[min(var(--sidebar-width-mobile),calc(100vw-2rem))] data-[side=right]:w-[min(var(--sidebar-width-mobile),calc(100vw-2rem))] gap-0 bg-sidebar p-0 text-sidebar-foreground [&>[data-slot=sheet-close]]:static [&>[data-slot=sheet-close]]:order-first [&>[data-slot=sheet-close]]:self-end [&>[data-slot=sheet-close]]:m-2",
+            "data-[side=left]:w-[min(var(--sidebar-width-mobile),calc(100vw-2rem))] data-[side=right]:w-[min(var(--sidebar-width-mobile),calc(100vw-2rem))] gap-0 bg-sidebar p-0 text-sidebar-foreground [&>[data-slot=sheet-close]]:relative [&>[data-slot=sheet-close]]:inset-auto [&>[data-slot=sheet-close]]:order-first [&>[data-slot=sheet-close]]:self-end [&>[data-slot=sheet-close]]:m-2",
             className,
           )}
           {...props}

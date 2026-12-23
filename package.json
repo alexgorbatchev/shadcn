@@ -1,6 +1,6 @@
 {
   "name": "@alexgorbatchev/shadcn",
-  "version": "0.0.249",
+  "version": "0.0.250",
   "description": "Sharp, monospace React components with compact, comfortable, and touch densities.",
   "license": "MIT",
   "repository": {
@@ -33,6 +33,7 @@
     "./theme.css": "./dist/theme.css",
     "./typeset.css": "./dist/typeset.css",
     "./fonts.css": "./dist/fonts.css",
+    "./sources/*.css": "./dist/sources/*.css",
     "./chart": {
       "types": "./dist/components/chart/index.d.ts",
       "import": "./dist/components/chart/index.js"

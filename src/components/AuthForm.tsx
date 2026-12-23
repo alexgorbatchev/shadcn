@@ -5,7 +5,6 @@ import { Field, FieldGroup, FieldLabel, FieldDescription } from "./Field.js";
 import { Input } from "./Input.js";
 import { Button } from "./Button.js";
 import { Alert, AlertTitle, AlertDescription } from "./Alert.js";
-import { Spinner } from "./Spinner.js";
 import { passwordRules } from "../utils/passwordRules.js";
 type AuthFormMode = "sign-in" | "sign-up" | "reset-password";
 type AuthFormValues = {
@@ -114,8 +113,7 @@ function AuthForm({
                 <AlertDescription>{error}</AlertDescription>
               </Alert>
             )}
-            <Button type="submit" disabled={disabled || pending}>
-              {pending && <Spinner data-icon="inline-start" />}
+            <Button type="submit" disabled={disabled} loading={pending}>
               {mode === "reset-password" ? "Send reset link" : title}
             </Button>
             {alternativeActions}
