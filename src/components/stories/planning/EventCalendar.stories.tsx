@@ -79,3 +79,20 @@ export const CustomMessages: Story = {
     await expect(args.onView).toHaveBeenLastCalledWith("week");
   },
 };
+/** On a phone the views share one row, however long their translated names are. */
+export const CustomMessagesPhone: Story = {
+  args: CustomMessages.args,
+  globals: { density: "touch" },
+  decorators: [
+    (Story) => (
+      <div className="w-85">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const views = within(within(canvasElement).getByRole("group", { name: "Calendar views" })).getAllByRole("button");
+    await expect(new Set(views.map((view) => view.getBoundingClientRect().top)).size).toBe(1);
+    for (const view of views) await expect(view.scrollWidth).toBeLessThanOrEqual(view.clientWidth);
+  },
+};

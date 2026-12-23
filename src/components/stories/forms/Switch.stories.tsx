@@ -302,3 +302,5 @@ export const Indeterminate: Story = {
     await expect(control).not.toBeChecked();
   },
 };
+/** The two sizes stay distinct at compact density. */
+export const CompactSizes: Story = { ...Sizes, globals: { density: "compact" } };

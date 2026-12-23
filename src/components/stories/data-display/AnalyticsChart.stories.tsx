@@ -39,7 +39,7 @@ export const Default: Story = {
       ),
     ];
     await expect(seriesPaint.length).toBeGreaterThanOrEqual(3);
-    for (const paint of seriesPaint) await expect(paint).toMatch(/^(rgb|color)\(/);
+    for (const paint of seriesPaint) await expect(paint).toMatch(/^(rgb|color|oklch)\(/);
     await expect(new Set(seriesPaint).size).toBe(3);
     const chart = c.getByRole("application");
     chart.focus();

@@ -47,7 +47,7 @@ function EventCalendarToolbar<T extends object, R extends object>({
   useEffect(() => revealToday(toolbarRef.current?.closest(".ag-event-calendar")), [view, label]);
   const names = Array.isArray(views) ? views : Object.keys(views ?? {});
   return (
-    <div ref={toolbarRef} className="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div ref={toolbarRef} className="@container/toolbar mb-3 flex flex-wrap items-center justify-between gap-2">
       <div className="flex flex-wrap gap-1">
         <Button type="button" variant="outline" size="icon-sm" onClick={() => onNavigate("PREV")}>
           <ArrowLeftIcon aria-hidden="true" className="rtl:rotate-180" />
@@ -65,7 +65,7 @@ function EventCalendarToolbar<T extends object, R extends object>({
       <h2 aria-live="polite" className="text-sm font-semibold">
         {label}
       </h2>
-      <div className="flex flex-wrap gap-1" aria-label="Calendar views" role="group">
+      <div className="flex flex-wrap gap-1 @max-md/toolbar:w-full" aria-label="Calendar views" role="group">
         {names.map((name) => {
           if (name !== "month" && name !== "week" && name !== "work_week" && name !== "day" && name !== "agenda")
             return null;
@@ -75,6 +75,7 @@ function EventCalendarToolbar<T extends object, R extends object>({
               type="button"
               size="sm"
               variant={view === name ? "default" : "outline"}
+              className="@max-md/toolbar:flex-1 @max-md/toolbar:px-2"
               aria-pressed={view === name}
               onClick={() => onView(name)}
             >

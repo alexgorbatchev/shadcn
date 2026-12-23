@@ -12,7 +12,7 @@
 # What It Does
 
 - **Consistent controls**: Provides buttons, forms, selections, navigation, overlays, and loading states.
-- **Three densities**: Offers compact 20px, comfortable 28px, and touch 34px standard controls (with a 44px tap area at touch), with provider and component overrides.
+- **Three densities**: Offers compact 20px, comfortable 28px, and touch 38px standard controls (with a 44px tap area at touch), with provider and component overrides.
 - **Theme choices**: Supports light, dark, and system preference, with customizable accent colors and fonts.
 - **Interactive reference**: Shows component variants and states in Storybook with editable controls and source examples.
 
@@ -210,7 +210,7 @@ An independent production Vite consumer installed from the archive verifies RTL 
 | `DensityProvider.touchOnMobile` | `boolean`                                            | `false`                         | Selects touch density below 48rem or when the primary pointer is coarse. |
 | Component `density`             | `"compact" \| "comfortable" \| "desktop" \| "touch"` | inherited                       | Local override on styled components that expose the prop.                |
 
-Use `<DensityProvider touchOnMobile>` to select touch density on phones while using comfortable density on wider screens with a fine pointer. Touch uses 16px input text and draws standard controls 34px tall, and each control accepts taps in an area of at least 44px by 44px around its drawn box. Controls that touch each other, such as those in a `ButtonGroup`, a `ToggleGroup`, or a horizontal tab list, extend that area above and below only, so none takes taps from its neighbour. Rows of menus, selects, vertical tab lists, and calendars are drawn at 44px.
+Use `<DensityProvider touchOnMobile>` to select touch density on phones while using comfortable density on wider screens with a fine pointer. Touch uses 16px input text and draws standard controls 38px tall, and each control accepts taps in an area of at least 44px by 44px around its drawn box. Controls that touch each other, such as those in a `ButtonGroup`, a `ToggleGroup`, or a horizontal tab list, extend that area above and below only, so none takes taps from its neighbour. Rows of menus, selects, vertical tab lists, and calendars are drawn at 44px.
 
 Use `<DensityProvider density="desktop" touchOnMobile>` for 17px base text, 15px control labels, and 34px standard controls on wider screens with a fine pointer.
 

@@ -102,6 +102,8 @@
     --ag-control-y: 6px;
     --ag-switch-w: 40px;
     --ag-switch-h: 24px;
+    --ag-switch-sm-w: 28px;
+    --ag-switch-sm-h: 16px;
     --ag-control-gap: 6px;
     --ag-tag-h: 18px;
     --ag-tag-x: 5px;
@@ -397,6 +399,8 @@
     --ag-control-y: 6px;
     --ag-switch-w: 40px;
     --ag-switch-h: 24px;
+    --ag-switch-sm-w: 28px;
+    --ag-switch-sm-h: 16px;
     --ag-control-gap: 6px;
     --ag-tag-h: 18px;
     --ag-tag-x: 5px;
@@ -425,6 +429,8 @@
     --ag-control-y: 4px;
     --ag-switch-w: 28px;
     --ag-switch-h: 16px;
+    --ag-switch-sm-w: 22px;
+    --ag-switch-sm-h: 12px;
     --ag-control-gap: 4px;
     --ag-tag-h: 16px;
     --ag-tag-x: 4px;
@@ -453,6 +459,8 @@
     --ag-control-y: 8px;
     --ag-switch-w: 40px;
     --ag-switch-h: 24px;
+    --ag-switch-sm-w: 28px;
+    --ag-switch-sm-h: 16px;
     --ag-control-gap: 6px;
     --ag-tag-h: 20px;
     --ag-tag-x: 6px;
@@ -474,11 +482,13 @@
     --ag-target-min: 44px;
     --ag-target-min-width: var(--ag-target-min);
     --ag-target-basis: auto;
-    --ag-control-h: 34px;
-    --ag-control-x: 16px;
+    --ag-control-h: 38px;
+    --ag-control-x: 18px;
     --ag-control-y: 8px;
     --ag-switch-w: 40px;
     --ag-switch-h: 24px;
+    --ag-switch-sm-w: 28px;
+    --ag-switch-sm-h: 16px;
     --ag-control-gap: 8px;
     --ag-tag-h: 22px;
     --ag-tag-x: 6px;

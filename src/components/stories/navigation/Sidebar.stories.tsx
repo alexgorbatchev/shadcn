@@ -402,7 +402,7 @@ export const NonCollapsible: Story = {
 
 export const NestedTheme: Story = {
   args: { collapsible: "none" },
-  globals: { theme: "dark" },
+  globals: { theme: "dark", preset: "devhost" },
   render: (args) => (
     <div data-theme="light" data-testid="Sidebar--nested-theme" className="bg-background text-foreground">
       <SidebarProvider>
@@ -541,6 +541,8 @@ export const RightSide: Story = {
 };
 
 export const MobileSheet: Story = {
+  // Only the default preset draws the sheet in the page colour; the shadcn preset has its own sidebar colour.
+  globals: { preset: "devhost" },
   parameters: {
     viewport: {
       defaultViewport: "phone",

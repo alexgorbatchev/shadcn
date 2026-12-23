@@ -34,8 +34,8 @@ test("touch density enlarges controls and follows the provider through a portal"
     </DensityProvider>,
   );
   const save = screen.getByRole("button", { name: "Save" }).element();
-  expect(save.getBoundingClientRect().height).toBe(34);
-  expect(getComputedStyle(save).paddingLeft).toBe("16px");
+  expect(save.getBoundingClientRect().height).toBe(38);
+  expect(getComputedStyle(save).paddingLeft).toBe("18px");
   expect(Number.parseFloat(getComputedStyle(save, "::before").height)).toBeGreaterThanOrEqual(44);
   expect(getComputedStyle(screen.getByRole("textbox", { name: "Search" }).element()).fontSize).toBe("16px");
   expect(screen.getByRole("button", { name: "Compact action" }).element().getBoundingClientRect().height).toBe(20);
@@ -91,11 +91,11 @@ test("touch density keeps painted controls proportional while expanding hit area
     Number.parseFloat(getComputedStyle(elementOf(name, role), "::before").height);
   const hitWidthOf = (name: string): number => Number.parseFloat(getComputedStyle(elementOf(name), "::before").width);
 
-  expect(heightOf("Small")).toBe(32);
-  expect(heightOf("Extra small")).toBe(30);
-  expect(heightOf("Small toggle")).toBe(32);
+  expect(heightOf("Small")).toBe(36);
+  expect(heightOf("Extra small")).toBe(34);
+  expect(heightOf("Small toggle")).toBe(36);
   expect(heightOf("Nested compact")).toBe(18);
-  expect(screen.getByRole("textbox", { name: "Query" }).element().getBoundingClientRect().height).toBe(34);
+  expect(screen.getByRole("textbox", { name: "Query" }).element().getBoundingClientRect().height).toBe(38);
 
   expect(hitHeightOf("Small")).toBeGreaterThanOrEqual(44);
   expect(hitHeightOf("Extra small")).toBeGreaterThanOrEqual(44);
@@ -289,7 +289,7 @@ test("mobile opt-in updates density on resize without remounting inputs", async 
   expect(input.element().getBoundingClientRect().height).toBe(28);
   await input.fill("Edited");
   await page.viewport(390, 844);
-  await expect.poll(() => input.element().getBoundingClientRect().height).toBe(34);
+  await expect.poll(() => input.element().getBoundingClientRect().height).toBe(38);
   await expect.element(input).toHaveValue("Edited");
   await page.viewport(1280, 800);
   await expect.poll(() => input.element().getBoundingClientRect().height).toBe(28);
@@ -327,7 +327,7 @@ test("desktop density pairs larger type with shorter controls and retains respon
 
   await page.viewport(390, 844);
   await expect.poll(() => Number.parseFloat(getComputedStyle(save.element(), "::before").height)).toBe(44);
-  expect(save.element().getBoundingClientRect().height).toBe(34);
-  expect(input.element().getBoundingClientRect().height).toBe(34);
+  expect(save.element().getBoundingClientRect().height).toBe(38);
+  expect(input.element().getBoundingClientRect().height).toBe(38);
   expect(getComputedStyle(content.element()).fontSize).toBe("16px");
 });

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, within } from "storybook/test";
 import { Stepper, StepperList, StepperTrigger, StepperIndicator, StepperContent } from "../../Stepper";
+import { contrast, paint } from "../../../../.storybook/controlBoundary";
 const meta: Meta<typeof Stepper> = {
   title: "@alexgorbatchev/shadcn/components/forms/Stepper",
   component: Stepper,
@@ -29,6 +30,10 @@ type Story = StoryObj<typeof Stepper>;
 export const Default: Story = {
   play: async ({ canvasElement, userEvent, args }) => {
     const canvas = within(canvasElement);
+    // The current step keeps its tick visible once it is completed.
+    const tick = getComputedStyle(canvas.getAllByRole("tab")[0].querySelector("svg")!);
+    const fill = getComputedStyle(canvas.getAllByRole("tab")[0].querySelector("[data-slot=stepper-indicator]")!);
+    await expect(contrast(paint(tick.color, [0, 0, 0]), paint(fill.backgroundColor, [0, 0, 0]))).toBeGreaterThan(3);
     await userEvent.click(canvas.getByRole("tab", { name: "Profile" }));
     await userEvent.keyboard("{ArrowRight}");
     await expect(canvas.getByRole("tab", { name: "Workspace" })).toHaveFocus();
@@ -38,6 +43,24 @@ export const Default: Story = {
     await expect(args.onValueChange).toHaveBeenLastCalledWith("workspace", expect.anything());
     await expect(canvas.getByRole("tab", { name: "Review" })).toHaveAttribute("aria-disabled", "true");
     await expect(canvas.getByRole("tab", { name: "Review" })).toHaveStyle({ opacity: "0.5" });
+  },
+};
+/** Steps that do not fit beside each other continue on the next row. */
+export const NarrowTouch: Story = {
+  globals: { density: "touch" },
+  decorators: [
+    (Story) => (
+      <div className="w-72">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByRole("tablist", { name: "Onboarding steps" });
+    const [profile, , review] = canvas.getAllByRole("tab");
+    await expect(list.scrollWidth).toBeLessThanOrEqual(list.clientWidth);
+    await expect(review.getBoundingClientRect().top).toBeGreaterThan(profile.getBoundingClientRect().bottom);
   },
 };
 export const Vertical: Story = {

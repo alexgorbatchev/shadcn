@@ -7,6 +7,7 @@ import { Input } from "../../Input";
 import { AppWindowIcon, CodeIcon } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "../../Card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../Tabs";
+import { contrast, paint } from "../../../../.storybook/controlBoundary";
 
 const meta: Meta<typeof Tabs> = {
   title: "@alexgorbatchev/shadcn/components/navigation/Tabs",
@@ -143,17 +144,9 @@ export const Line: Story = {
     await expect(canvas.getByRole("tab", { name: "Overview" })).toHaveFocus();
   },
 };
-const channelsOf = (color: string): number[] => (color.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
-const luminanceOf = (color: string): number => {
-  const [r = 0, g = 0, b = 0] = channelsOf(color).map((channel) => {
-    const value = channel / 255;
-    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const contrastOf = (a: string, b: string): number => {
-  const [light, dark] = [luminanceOf(a), luminanceOf(b)].sort((x, y) => y - x);
-  return ((light ?? 0) + 0.05) / ((dark ?? 0) + 0.05);
+const contrastOf = (color: string, page: string): number => {
+  const surface = paint(page, [255, 255, 255]);
+  return contrast(paint(color, surface), surface);
 };
 const unselectedLineTabsDrawARule: Story["play"] = async ({ canvasElement, userEvent, globals }) => {
   const canvas = within(canvasElement);

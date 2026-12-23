@@ -58,6 +58,8 @@ export const ListsAndItalic: Story = {
 };
 /** Tools that do not fit move into the More formatting menu and work the same there. */
 export const NarrowToolbar: Story = {
+  // Compact tools fit this column without the overflow menu.
+  globals: { density: "comfortable" },
   decorators: [
     (Story) => (
       <div data-testid="column" className="w-40">

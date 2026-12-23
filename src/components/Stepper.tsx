@@ -33,7 +33,7 @@ function StepperList({
       activateOnFocus={activateOnFocus}
       className={(state) =>
         cn(
-          "flex min-w-0 gap-panel group-data-[orientation=vertical]/stepper:flex-col",
+          "flex min-w-0 flex-wrap gap-panel group-data-[orientation=vertical]/stepper:flex-col",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -71,7 +71,7 @@ function StepperIndicator({ completed = false, children, className, ...props }: 
       data-slot="stepper-indicator"
       data-completed={completed || undefined}
       className={cn(
-        "flex size-control shrink-0 items-center justify-center rounded-sm border border-input bg-secondary text-sm tabular-nums group-data-active/step:border-primary group-data-active/step:bg-primary group-data-active/step:text-primary-foreground data-completed:border-primary data-completed:text-primary [&_svg]:size-3.5",
+        "flex size-control shrink-0 items-center justify-center rounded-sm border border-input bg-secondary text-sm tabular-nums group-data-active/step:border-primary group-data-active/step:bg-primary group-data-active/step:text-primary-foreground data-completed:border-primary data-completed:text-primary group-data-active/step:data-completed:text-primary-foreground [&_svg]:size-3.5",
         className,
       )}
       {...props}
