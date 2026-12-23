@@ -200,7 +200,7 @@ const springItems: Record<string, ITreeData> = {
   loose: { name: "Loose" },
 };
 
-function SpringTree(): ReactElement {
+function SpringTree({ openDelay = 300 }: { openDelay?: number }): ReactElement {
   const [result, setResult] = useState("Waiting");
   const tree = useTree<ITreeData>({
     rootItemId: "root",
@@ -210,7 +210,7 @@ function SpringTree(): ReactElement {
       getItem: (id) => springItems[id]!,
       getChildren: (id) => springItems[id]?.children ?? [],
     },
-    openOnDropDelay: 300,
+    openOnDropDelay: openDelay,
     indent: 20,
     onDrop: (items, target) => setResult(`${items.map((item) => item.getId()).join()} into ${target.item.getId()}`),
     features: [syncDataLoaderFeature, hotkeysCoreFeature, selectionFeature, dragAndDropFeature],
@@ -254,8 +254,9 @@ test("a folder the drop lands in stays open, and an abandoned drag closes what i
   await expect.element(page.getByRole("treeitem", { name: "Inbox" })).toHaveAttribute("aria-expanded", "false");
 });
 
-test("a short hover leaves a folder closed", async () => {
-  await render(<SpringTree />);
+test("a hover shorter than the delay leaves a folder closed", async () => {
+  // A delay no hover here reaches, however long a loaded machine takes to move the pointer.
+  await render(<SpringTree openDelay={30_000} />);
   const state = await commands.treeHoverDrag("Loose", "Crates", 100, "Inbox");
   expect(state.expanded).toBe("false");
   await expect.element(page.getByRole("treeitem", { name: "Crates" })).toHaveAttribute("aria-expanded", "false");
