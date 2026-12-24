@@ -1,6 +1,9 @@
+import { ImageIcon, ScanIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import type { IDensityProps } from "../../density/types.js";
+import { cn } from "../../utils/cn.js";
 import { ToggleGroup, ToggleGroupItem } from "../ToggleGroup.js";
+import { phoneControlClasses } from "./phoneControlClasses.js";
 import type { ImageZoom } from "./types.js";
 
 export interface IImageZoomToggleProps extends IDensityProps {
@@ -46,10 +49,16 @@ export function ImageZoomToggle({
       layout={layout}
       disabled={disabled}
       density={density}
-      className={className}
+      className={cn(phoneControlClasses, className)}
     >
-      <ToggleGroupItem value="fit">Fit to screen</ToggleGroupItem>
-      <ToggleGroupItem value="original">Original size</ToggleGroupItem>
+      <ToggleGroupItem value="fit">
+        <ScanIcon data-icon="inline-start" />
+        Fit to screen
+      </ToggleGroupItem>
+      <ToggleGroupItem value="original">
+        <ImageIcon data-icon="inline-start" />
+        Original size
+      </ToggleGroupItem>
     </ToggleGroup>
   );
 }

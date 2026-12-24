@@ -1,9 +1,11 @@
-import { MinusIcon, PlusIcon } from "lucide-react";
+import { MinusIcon, MoveHorizontalIcon, PlusIcon, ScanIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import type { IDensityProps } from "../../density/types.js";
+import { cn } from "../../utils/cn.js";
 import { Button } from "../Button.js";
 import { Toggle } from "../Toggle.js";
 import { MAX_IMAGE_ZOOM, formatImageZoom, getNextImageZoom, getPreviousImageZoom } from "./imageZoom.js";
+import { phoneControlClasses } from "./phoneControlClasses.js";
 import type { IImageZoomScales, ImageZoom } from "./types.js";
 
 export interface IImageZoomControlProps extends IDensityProps {
@@ -36,7 +38,7 @@ export function ImageZoomControl({
       aria-label={label}
       data-slot="image-zoom-control"
       data-density={density}
-      className="flex shrink-0 items-center gap-control-gap"
+      className={cn("flex shrink-0 items-center gap-control-gap", phoneControlClasses)}
     >
       <Toggle
         variant="outline"
@@ -45,6 +47,7 @@ export function ImageZoomControl({
         pressed={zoom === "fit"}
         onPressedChange={() => onZoomChange("fit")}
       >
+        <ScanIcon data-icon="inline-start" />
         Fit
       </Toggle>
       <Toggle
@@ -54,6 +57,7 @@ export function ImageZoomControl({
         pressed={zoom === "fit-width"}
         onPressedChange={() => onZoomChange("fit-width")}
       >
+        <MoveHorizontalIcon data-icon="inline-start" />
         Fit width
       </Toggle>
       <Button
@@ -72,7 +76,7 @@ export function ImageZoomControl({
       <output
         aria-label="Zoom level"
         data-slot="image-zoom-level"
-        className="min-w-12 text-center text-sm tabular-nums"
+        className="min-w-12 text-center max-[22.5rem]:min-w-10 text-sm tabular-nums"
       >
         {isMeasured ? formatImageZoom(scale) : "–"}
       </output>

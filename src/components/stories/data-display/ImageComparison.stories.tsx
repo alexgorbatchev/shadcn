@@ -256,6 +256,29 @@ export const PhoneToolbar: Story = {
   },
 };
 
+/** On a 320 px phone every button stays inside the toolbar; the modes and the zoom pair give up their icons for it. */
+export const SmallestPhoneToolbar: Story = {
+  globals: { density: "touch" },
+  decorators: [
+    (Story) => (
+      <div className="h-150 w-72">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await canvas.findByRole("button", { name: "Side by side" });
+    const toolbar = canvasElement.querySelector<HTMLElement>("[data-slot=image-comparison-toolbar]");
+    if (!toolbar) throw new Error("The comparison toolbar is missing.");
+    const edge = toolbar.getBoundingClientRect().right - Number.parseFloat(getComputedStyle(toolbar).paddingRight);
+    for (const button of within(toolbar).getAllByRole("button")) {
+      await expect(button.scrollWidth).toBeLessThanOrEqual(button.clientWidth);
+      await expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(edge + 0.5);
+    }
+  },
+};
+
 export const Swipe: Story = {
   args: { defaultMode: "swipe" },
   play: async ({ canvasElement, userEvent }) => {

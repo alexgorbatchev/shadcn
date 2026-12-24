@@ -1,5 +1,5 @@
 import { useControlled } from "@base-ui/utils/useControlled";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon, LayoutGridIcon } from "lucide-react";
 import {
   useRef,
   useState,
@@ -258,6 +258,7 @@ export function ImageGallery({
         >
           <ImageZoomToggle zoom={compareZoom} onZoomChange={setCompareZoom} density={density} />
           <Toggle variant="outline" size="sm" density={density} pressed onPressedChange={setCompareAll}>
+            <LayoutGridIcon data-icon="inline-start" />
             {compareAllLabel}
           </Toggle>
         </div>
@@ -347,6 +348,7 @@ export function ImageGallery({
             </div>
             {canCompareAll && (
               <Toggle variant="outline" size="sm" density={density} pressed={false} onPressedChange={setCompareAll}>
+                <LayoutGridIcon data-icon="inline-start" />
                 {compareAllLabel}
               </Toggle>
             )}

@@ -1,13 +1,19 @@
 import {
+  ArrowLeftRightIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   Columns2Icon,
   EyeIcon,
   MessageSquarePlusIcon,
+  PanelLeftIcon,
+  PanelRightIcon,
   Rows2Icon,
+  SeparatorVerticalIcon,
+  SquareSplitHorizontalIcon,
 } from "lucide-react";
 import { useId, type KeyboardEvent, type ReactElement, type ReactNode } from "react";
 import type { IDensityProps } from "../../density/types.js";
+import { cn } from "../../utils/cn.js";
 import { Button } from "../Button.js";
 import { Switch } from "../Switch.js";
 import { ToggleGroup, ToggleGroupItem } from "../ToggleGroup.js";
@@ -90,6 +96,13 @@ function formatSize(size: IImageSize): string {
 
 // On a phone a segmented control fills its line, sharing the extra width so its longest option still fits.
 const segmentClasses = "w-full *:grow @md:w-fit @md:*:grow-0";
+// Touch density pads controls too widely for the modes and the zoom pair to share a phone's line, so they are padded
+// less there. With icons the modes then need 322px; on a narrower stage the labels keep the line.
+const tightSegmentClasses = cn(
+  segmentClasses,
+  "in-data-[density=touch]:@max-md:[--ag-control-gap:6px] in-data-[density=touch]:@max-md:[--ag-control-x:10px]",
+  "@max-[20.25rem]:[&_svg]:hidden",
+);
 
 /** Comparison controls above the stage, so images get the full width: one line when wide, two below that. */
 export function ImageComparisonToolbar({
@@ -156,11 +169,20 @@ export function ImageComparisonToolbar({
             size="sm"
             spacing={0}
             density={density}
-            className={segmentClasses}
+            className={tightSegmentClasses}
           >
-            <ToggleGroupItem value="toggle">Toggle</ToggleGroupItem>
-            <ToggleGroupItem value="swipe">Swipe</ToggleGroupItem>
-            <ToggleGroupItem value="side-by-side">Side by side</ToggleGroupItem>
+            <ToggleGroupItem value="toggle">
+              <ArrowLeftRightIcon data-icon="inline-start" />
+              Toggle
+            </ToggleGroupItem>
+            <ToggleGroupItem value="swipe">
+              <SeparatorVerticalIcon data-icon="inline-start" />
+              Swipe
+            </ToggleGroupItem>
+            <ToggleGroupItem value="side-by-side">
+              <SquareSplitHorizontalIcon data-icon="inline-start" />
+              Side by side
+            </ToggleGroupItem>
           </ToggleGroup>
         </ToolbarSection>
         {mode === "toggle" && (
@@ -179,8 +201,14 @@ export function ImageComparisonToolbar({
                 density={density}
                 className={segmentClasses}
               >
-                <ToggleGroupItem value="before">{beforeLabel}</ToggleGroupItem>
-                <ToggleGroupItem value="after">{afterLabel}</ToggleGroupItem>
+                <ToggleGroupItem value="before">
+                  <PanelLeftIcon data-icon="inline-start" />
+                  {beforeLabel}
+                </ToggleGroupItem>
+                <ToggleGroupItem value="after">
+                  <PanelRightIcon data-icon="inline-start" />
+                  {afterLabel}
+                </ToggleGroupItem>
               </ToggleGroup>
             </ToolbarSection>
             <Button
@@ -224,7 +252,7 @@ export function ImageComparisonToolbar({
               size="sm"
               spacing={0}
               density={density}
-              className={segmentClasses}
+              className={tightSegmentClasses}
             >
               <ToggleGroupItem value="horizontal">
                 <Columns2Icon data-icon="inline-start" />
@@ -257,7 +285,12 @@ export function ImageComparisonToolbar({
               density={density}
             />
           ) : (
-            <ImageZoomToggle zoom={zoom} onZoomChange={onZoomChange} density={density} className={segmentClasses} />
+            <ImageZoomToggle
+              zoom={zoom}
+              onZoomChange={onZoomChange}
+              density={density}
+              className={tightSegmentClasses}
+            />
           )}
         </ToolbarSection>
         <div className="flex min-w-0 flex-col gap-x-4 gap-y-2 @md:flex-row @md:flex-wrap @md:items-center">
