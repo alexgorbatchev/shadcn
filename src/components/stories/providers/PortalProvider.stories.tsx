@@ -1,3 +1,4 @@
+import { CheckIcon, ExternalLinkIcon, EyeIcon, InfoIcon, PanelLeftOpenIcon, Trash2Icon, XIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactElement, ReactNode } from "react";
 import { useState } from "react";
@@ -53,10 +54,16 @@ function ScopedPopover(): ReactElement {
       {container && (
         <PortalProvider container={container}>
           <Popover>
-            <PopoverTrigger render={<Button />}>Workspace details</PopoverTrigger>
+            <PopoverTrigger render={<Button />}>
+              <InfoIcon data-icon="inline-start" />
+              Workspace details
+            </PopoverTrigger>
             <PopoverContent>
               <PopoverTitle>Scoped details</PopoverTitle>
-              <Button>Inspect</Button>
+              <Button>
+                <EyeIcon data-icon="inline-start" />
+                Inspect
+              </Button>
             </PopoverContent>
           </Popover>
         </PortalProvider>
@@ -91,7 +98,10 @@ export const DialogContainer: Story = {
   render: () => (
     <ScopedOverlay>
       <Dialog>
-        <DialogTrigger render={<Button />}>Open dialog</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start" />
+          Open dialog
+        </DialogTrigger>
         <DialogContent>
           <DialogTitle>Scoped dialog</DialogTitle>
         </DialogContent>
@@ -110,7 +120,10 @@ export const SheetContainer: Story = {
   render: () => (
     <ScopedOverlay>
       <Sheet>
-        <SheetTrigger render={<Button />}>Open sheet</SheetTrigger>
+        <SheetTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start" />
+          Open sheet
+        </SheetTrigger>
         <SheetContent>
           <SheetTitle>Scoped sheet</SheetTitle>
         </SheetContent>
@@ -130,7 +143,10 @@ export const TooltipContainer: Story = {
     <ScopedOverlay>
       <TooltipProvider delay={0}>
         <Tooltip>
-          <TooltipTrigger render={<Button />}>Hover tooltip</TooltipTrigger>
+          <TooltipTrigger render={<Button />}>
+            <EyeIcon data-icon="inline-start" />
+            Hover tooltip
+          </TooltipTrigger>
           <TooltipContent>Scoped tooltip</TooltipContent>
         </Tooltip>
       </TooltipProvider>
@@ -149,6 +165,7 @@ export const HoverCardContainer: Story = {
     <ScopedOverlay>
       <HoverCard>
         <HoverCardTrigger render={<Button />} delay={0}>
+          <EyeIcon data-icon="inline-start" />
           Hover preview
         </HoverCardTrigger>
         <HoverCardContent>Scoped preview</HoverCardContent>
@@ -195,7 +212,10 @@ export const MenuContainer: Story = {
   render: () => (
     <ScopedOverlay>
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button />}>Open menu</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={<Button />}>
+          <PanelLeftOpenIcon data-icon="inline-start" />
+          Open menu
+        </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuItem>Inspect context</DropdownMenuItem>
         </DropdownMenuContent>
@@ -215,10 +235,16 @@ export const AlertDialogContainer: Story = {
   render: () => (
     <ScopedOverlay>
       <AlertDialog>
-        <AlertDialogTrigger render={<Button />}>Review removal</AlertDialogTrigger>
+        <AlertDialogTrigger render={<Button />}>
+          <Trash2Icon data-icon="inline-start" />
+          Review removal
+        </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogTitle>Remove workspace?</AlertDialogTitle>
-          <AlertDialogCancel>Keep workspace</AlertDialogCancel>
+          <AlertDialogCancel>
+            <XIcon data-icon="inline-start" />
+            Keep workspace
+          </AlertDialogCancel>
         </AlertDialogContent>
       </AlertDialog>
     </ScopedOverlay>
@@ -236,10 +262,16 @@ export const DrawerContainer: Story = {
   render: () => (
     <ScopedOverlay>
       <Drawer>
-        <DrawerTrigger render={<Button />}>Open workspace drawer</DrawerTrigger>
+        <DrawerTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start" />
+          Open workspace drawer
+        </DrawerTrigger>
         <DrawerContent>
           <DrawerTitle>Workspace drawer</DrawerTitle>
-          <DrawerClose render={<Button />}>Close drawer</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <XIcon data-icon="inline-start" />
+            Close drawer
+          </DrawerClose>
         </DrawerContent>
       </Drawer>
     </ScopedOverlay>
@@ -324,7 +356,10 @@ export const ToastContainer: Story = {
     return (
       <ScopedOverlay>
         <ToastToaster toastManager={manager} timeout={0}>
-          <Button onClick={() => manager.add({ title: "Workspace saved" })}>Save workspace</Button>
+          <Button onClick={() => manager.add({ title: "Workspace saved" })}>
+            <CheckIcon data-icon="inline-start" />
+            Save workspace
+          </Button>
         </ToastToaster>
       </ScopedOverlay>
     );
@@ -348,7 +383,10 @@ export const NestedSelectInDialogContainer: Story = {
   render: () => (
     <ScopedOverlay>
       <Dialog>
-        <DialogTrigger render={<Button />}>Open settings</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start" />
+          Open settings
+        </DialogTrigger>
         <DialogContent>
           <DialogTitle>Workspace settings</DialogTitle>
           <Select

@@ -1,5 +1,4 @@
 import { Button } from "../../Button.js";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { PlayIcon } from "lucide-react";
@@ -25,7 +24,7 @@ export function CodeRunner({
       className={cn(paper, "flex w-full max-w-md flex-col overflow-hidden rounded-md")}
       {...props}
     >
-      <div className="flex items-center gap-2 px-3.5 py-2">
+      <div className="flex items-center gap-2 px-panel-sm py-2">
         <span className={cn(mono, "text-muted-foreground min-w-0 flex-1")}>{language}</span>
         {durationMs !== undefined && state !== "running" && (
           <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>{durationMs}ms</span>
@@ -35,26 +34,26 @@ export function CodeRunner({
             type="button"
             aria-label="Run this snippet"
             onClick={onRun}
-            disabled={state === "running"}
+            loading={state === "running"}
             variant="ghost"
             size="icon"
           >
-            {state === "running" ? <DecorativeSpinner /> : <PlayIcon aria-hidden="true" />}
+            <PlayIcon aria-hidden="true" />
           </Button>
         ) : null}
       </div>
 
-      <pre className="border-foreground/[0.07] overflow-x-auto border-t px-3.5 py-2.5 font-mono text-sm leading-relaxed">
-        <code className="text-foreground/75">{code}</code>
+      <pre className="border-border overflow-x-auto border-t px-panel-sm py-2.5 font-mono text-sm leading-relaxed">
+        <code className="text-foreground">{code}</code>
       </pre>
 
       {state !== "idle" && (
         <div
           role="log"
           aria-label="Code output"
-          className="border-foreground/[0.07] fade-in animate-in flex flex-col border-t px-3.5 py-2.5 duration-300"
+          className="border-border fade-in animate-in flex flex-col border-t px-panel-sm py-2.5 duration-300"
         >
-          <span className={cn(mono, "text-muted-foreground pb-1")}>output</span>
+          <span className={"pb-1 text-sm text-muted-foreground"}>output</span>
           <div className={codeScroll}>
             <div className={cn(codeSurface, "flex flex-col")}>
               {output.map((line, i) => (
@@ -62,7 +61,7 @@ export function CodeRunner({
                   key={`${i}-${line}`}
                   className={cn(
                     "fade-in animate-in fill-mode-both font-mono text-sm leading-relaxed whitespace-pre",
-                    state === "error" ? "text-destructive text-destructive" : "text-foreground/70",
+                    state === "error" ? "text-destructive" : "text-foreground",
                   )}
                   style={{ animationDelay: `${i * 80}ms` }}
                 >

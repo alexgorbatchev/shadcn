@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { HomeIcon, SearchIcon, SettingsIcon, ActivityIcon, UserIcon } from "lucide-react";
+import { ActivityIcon, HomeIcon, PlayIcon, SearchIcon, SettingsIcon, UserIcon } from "lucide-react";
 import { expect, fn, within, waitFor } from "storybook/test";
 import { AnalyticsProvider } from "../../analytics/index.js";
 import { ClientRouterLink } from "../helpers";
@@ -184,7 +184,10 @@ export const Dock: Story = {
         <Text>08:12 Conversation</Text>
         <AppShellDock aria-label="Player">
           <Stack direction="horizontal" align="center" gap="control">
-            <Button size="sm">Play</Button>
+            <Button size="sm">
+              <PlayIcon data-icon="inline-start" />
+              Play
+            </Button>
             <Text tabular>08:12:00</Text>
           </Stack>
         </AppShellDock>
@@ -220,7 +223,10 @@ export const StickyColumn: Story = {
           </Stack>
         </Grid>
         <AppShellDock aria-label="Player">
-          <Button size="sm">Play</Button>
+          <Button size="sm">
+            <PlayIcon data-icon="inline-start" />
+            Play
+          </Button>
         </AppShellDock>
       </Stack>
     ),
@@ -395,6 +401,10 @@ export const PhoneTabs: Story = {
     await expect(tabs.queryByRole("link", { name: "Status" })).toBeNull();
     const more = tabs.getByRole("button", { name: "More 2" });
     await expect(more).not.toHaveAttribute("data-active");
+    // The count stands beside the icon, never over it.
+    const count = within(more).getByText("2").getBoundingClientRect();
+    const dots = more.querySelector("svg")!.getBoundingClientRect();
+    await expect(count.left >= dots.right || count.bottom <= dots.top).toBe(true);
     await expect(main.scrollWidth).toBeLessThanOrEqual(main.clientWidth);
     await userEvent.click(more);
     const sheet = await body.findByRole("dialog", { name: "More" });

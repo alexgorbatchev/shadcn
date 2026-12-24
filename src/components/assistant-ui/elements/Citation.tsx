@@ -1,7 +1,8 @@
+import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { AnalyticsLink } from "../../analytics/AnalyticsLink.js";
 import type { ComponentProps, JSX } from "react";
+import { ExternalLinkIcon } from "lucide-react";
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "../../HoverCard.js";
-import { Button } from "../../Button.js";
 import { hostOf, safeHref } from "../utils/href.js";
 import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
@@ -24,7 +25,7 @@ function formatPublishedAt(publishedAt: string | undefined): string | undefined 
   const date = new Date(publishedAt);
   return Number.isNaN(date.getTime()) ? undefined : dateFormatter.format(date);
 }
-export function Citation({ index, source, open, onOpenChange, ...props }: ICitationProps): JSX.Element {
+export function Citation({ index, source, open, onOpenChange, className, ...props }: ICitationProps): JSX.Element {
   const domain = source.domain ?? hostOf(source.url);
   const href = safeHref(source.url);
   const publishedAt = formatPublishedAt(source.publishedAt);
@@ -34,13 +35,16 @@ export function Citation({ index, source, open, onOpenChange, ...props }: ICitat
       <HoverCardTrigger
         delay={0}
         render={
-          <Button
+          <AnalyticsButton
+            component="Citation"
             {...props}
             data-testid="Citation"
             type="button"
-            variant="secondary"
-            size="inline"
             aria-label={`Source ${index + 1}: ${source.title}`}
+            className={cn(
+              "relative touch-target inline-flex h-tag min-w-(--ag-tag-h) cursor-pointer items-center justify-center rounded-sm border border-input bg-secondary px-tag-x align-middle text-xs font-medium text-secondary-foreground tabular-nums transition-colors hover:bg-accent hover:text-accent-foreground motion-reduce:transition-none",
+              className,
+            )}
           />
         }
       >
@@ -60,7 +64,7 @@ export function Citation({ index, source, open, onOpenChange, ...props }: ICitat
                 <span className={cn(mono, "text-muted-foreground")}>{domain}</span>
               </>
             ) : null}
-            {publishedAt ? <span className={cn(mono, "text-muted-foreground")}>{publishedAt}</span> : null}
+            {publishedAt ? <span className="ms-auto text-sm text-muted-foreground">{publishedAt}</span> : null}
           </div>
         ) : null}
         <p className={cn("text-sm leading-snug font-medium", hasMetadata && "mt-2")}>{source.title}</p>
@@ -71,8 +75,9 @@ export function Citation({ index, source, open, onOpenChange, ...props }: ICitat
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-muted-foreground hover:text-foreground mt-2 inline-flex text-sm underline-offset-2 transition-colors hover:underline motion-reduce:transition-none"
+            className="relative touch-target mt-2 inline-flex items-center gap-1 rounded-xs text-sm text-primary underline underline-offset-4"
           >
+            <ExternalLinkIcon aria-hidden="true" className="size-4 shrink-0" />
             Open source <span className="sr-only">(opens in a new tab)</span>
           </AnalyticsLink>
         ) : null}

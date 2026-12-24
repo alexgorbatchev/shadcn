@@ -209,9 +209,9 @@ export function ShortcutEditorPanel(): ReactElement {
         value={query}
         onChange={(event) => setQuery(event.currentTarget.value)}
       />
-      <ScrollArea ref={list} className="-mx-1 min-h-0 flex-1">
-        {/* Room for focus rings at the start and for the scrollbar at the end. */}
-        <div className="flex flex-col gap-panel ps-1 pe-4">
+      {/* The scrollbar and the focus rings lie in the space around the panel, so the rows end where the field above does. */}
+      <ScrollArea ref={list} className="-ms-1 -me-[min(0.625rem,var(--ag-panel-padding))] min-h-0 flex-1">
+        <div className="flex flex-col gap-panel ps-1 pe-[min(0.625rem,var(--ag-panel-padding))]">
           {groups.map(({ heading, rows }) => (
             <section key={heading} aria-label={heading} className="flex flex-col gap-1">
               <Text render={<h3 />} size="xs" tone="muted" weight="medium">

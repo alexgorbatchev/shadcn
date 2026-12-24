@@ -12,9 +12,8 @@ type RegenerateMenuProps = Omit<
   onPick?: (id: string) => void;
 };
 import type { ComponentProps } from "react";
-import { RefreshCwIcon } from "lucide-react";
+import { CheckIcon, RefreshCwIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
 export interface IRegenerateOption {
   id: string;
   label: string;
@@ -44,21 +43,20 @@ export function RegenerateMenu({
           <RefreshCwIcon aria-hidden="true" />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
-          {options.map((option) => {
-            const content = (
-              <>
-                <span className="min-w-0 flex-1 truncate text-base">{option.label}</span>
-                <span className={cn(mono, "text-muted-foreground shrink-0")}>
-                  {option.id === currentId ? "current" : option.detail}
-                </span>
-              </>
-            );
-            return (
-              <DropdownMenuItem key={option.id} disabled={!onPick} onClick={() => onPick?.(option.id)}>
-                {content}
-              </DropdownMenuItem>
-            );
-          })}
+          {options.map((option) => (
+            <DropdownMenuItem
+              key={option.id}
+              description={option.detail}
+              disabled={!onPick}
+              onClick={() => onPick?.(option.id)}
+            >
+              <span className="min-w-0 flex-1 truncate">{option.label}</span>
+              <span className="flex size-4 shrink-0 items-center justify-center">
+                {option.id === currentId && <CheckIcon aria-hidden="true" />}
+              </span>
+              {option.id === currentId && <span className="sr-only">current</span>}
+            </DropdownMenuItem>
+          ))}
         </DropdownMenuContent>
       </DropdownMenu>
     </div>

@@ -1,7 +1,7 @@
 import { Button } from "../../Button.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
-import { MaximizeIcon, MinusIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
+import { Maximize2Icon, MinusIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
 import { paper } from "./constants.js";
@@ -22,7 +22,7 @@ export function Diagram({
       className={cn(paper, "flex w-full max-w-md flex-col overflow-hidden rounded-md")}
       {...props}
     >
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-panel-sm py-control-y">
         {/* The title takes all spare room of a shared line; when both do not fit, the controls take the next line whole. */}
         <span className="min-w-0 grow-[999] truncate text-base font-medium">{title}</span>
         <div className="flex grow items-center gap-control-gap">
@@ -67,12 +67,12 @@ export function Diagram({
             variant="ghost"
             size="icon"
           >
-            <MaximizeIcon aria-hidden="true" />
+            <Maximize2Icon aria-hidden="true" />
           </Button>
         </div>
       </div>
 
-      <div className="border-foreground/[0.07] flex min-h-[160px] items-center justify-center overflow-hidden border-t p-4">
+      <div className="border-border flex min-h-[160px] items-center justify-center overflow-hidden border-t p-panel">
         <div
           className="origin-center transition-transform duration-200 ease-out motion-reduce:transition-none"
           style={{ transform: `scale(${zoom})` }}

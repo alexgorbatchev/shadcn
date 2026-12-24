@@ -1,3 +1,4 @@
+import { CheckIcon, ChevronsRightIcon, LockIcon, LockOpenIcon, PlayIcon, PlusIcon, SquareIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CarouselApi } from "../../carousel/types";
 import type { KeyboardEvent } from "react";
@@ -333,9 +334,13 @@ export const Api: Story = {
         </Carousel>
         <div className="flex gap-control-gap">
           <Button disabled={!api} onClick={() => api?.scrollTo(snaps - 1, true)}>
+            <ChevronsRightIcon aria-hidden="true" data-icon="inline-start" />
             Go to last project
           </Button>
-          <Button onClick={() => setCount(count + 1)}>Add project</Button>
+          <Button onClick={() => setCount(count + 1)}>
+            <PlusIcon aria-hidden="true" data-icon="inline-start" />
+            Add project
+          </Button>
         </div>
         <output aria-label="API selection">
           {snap} of {snaps}
@@ -397,9 +402,11 @@ export const AutoplayPlugin: Story = {
         </Carousel>
         <div className="flex gap-control-gap">
           <Button disabled={!api || isPlaying} onClick={() => plugin.play()}>
+            <PlayIcon aria-hidden="true" data-icon="inline-start" />
             Start autoplay
           </Button>
           <Button disabled={!isPlaying} onClick={() => plugin.stop()}>
+            <SquareIcon aria-hidden="true" data-icon="inline-start" />
             Stop autoplay
           </Button>
         </div>
@@ -455,8 +462,18 @@ export const CustomNavigation: Story = {
             Later project
           </CarouselNext>
         </Carousel>
-        <Button onClick={() => setLocked(!isLocked)}>{isLocked ? "Unlock navigation" : "Lock navigation"}</Button>
-        <Button onClick={() => setCancelled(false)}>Allow earlier project</Button>
+        <Button onClick={() => setLocked(!isLocked)}>
+          {isLocked ? (
+            <LockOpenIcon aria-hidden="true" data-icon="inline-start" />
+          ) : (
+            <LockIcon aria-hidden="true" data-icon="inline-start" />
+          )}
+          {isLocked ? "Unlock navigation" : "Lock navigation"}
+        </Button>
+        <Button onClick={() => setCancelled(false)}>
+          <CheckIcon aria-hidden="true" data-icon="inline-start" />
+          Allow earlier project
+        </Button>
       </div>
     );
   },

@@ -17,7 +17,7 @@ type ToolErrorProps = Omit<
 import type { ComponentProps } from "react";
 import { AlertCircleIcon, RotateCcwIcon, SkipForwardIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono, paper } from "./constants.js";
+import { card, field, mono } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 export function ToolError({
   name,
@@ -32,12 +32,7 @@ export function ToolError({
   ...props
 }: ToolErrorProps): JSX.Element {
   return (
-    <div
-      data-testid="ToolError"
-      data-slot="tool-error"
-      className={cn(cn(paper, "flex w-full max-w-sm flex-col gap-3 rounded-md p-3.5"), className)}
-      {...props}
-    >
+    <div data-testid="ToolError" data-slot="tool-error" className={cn(card, "max-w-sm gap-3", className)} {...props}>
       <div className="flex items-baseline gap-2.5">
         <RowIcon text="base">
           <AlertCircleIcon aria-hidden="true" className="size-4 text-destructive" />
@@ -49,13 +44,11 @@ export function ToolError({
         </span>
       </div>
 
-      <div
-        className={cn(field, "rounded-md px-3 py-2 font-mono text-[11px] leading-relaxed break-words text-destructive")}
-      >
+      <div className={cn(field, "rounded-md px-3 py-2 font-mono text-sm leading-relaxed break-words text-destructive")}>
         {message}
       </div>
 
-      <div className="flex items-center justify-end gap-2">
+      <div className="flex flex-wrap items-center justify-end gap-2">
         <Button type="button" onClick={onSkip} disabled={!onSkip} variant="ghost">
           <SkipForwardIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
           Skip

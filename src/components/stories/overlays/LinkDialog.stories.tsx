@@ -1,3 +1,4 @@
+import { UserPlusIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, spyOn, userEvent, waitFor, within } from "storybook/test";
@@ -27,7 +28,10 @@ const meta: Meta<typeof LinkDialog> = {
     const [open, setOpen] = useState(false);
     return (
       <>
-        <Button onClick={() => setOpen(true)}>Invite</Button>
+        <Button onClick={() => setOpen(true)}>
+          <UserPlusIcon data-icon="inline-start" />
+          Invite
+        </Button>
         <LinkDialog
           {...args}
           open={open}

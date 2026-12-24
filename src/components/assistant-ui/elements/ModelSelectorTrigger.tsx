@@ -1,9 +1,12 @@
 import type { ComponentProps, ReactElement } from "react";
 import { ChevronDownIcon } from "lucide-react";
+import { cn } from "../../../utils/cn.js";
 import { AnalyticsNamedButton } from "../../analytics/AnalyticsNamedButton.js";
 import { PopoverTrigger } from "../../Popover.js";
 import { useModelSelectorContext } from "../hooks/useModelSelectorContext.js";
 import { ModelSelectorValue } from "./ModelSelectorValue.js";
+// The trigger shrinks so a narrow row can cut its label; in a short column the same rule must not squash its height.
+const MIN_HEIGHT = { default: "min-h-control", sm: "min-h-control-sm", lg: "min-h-control-lg" } as const;
 export interface IModelSelectorTriggerProps extends Omit<ComponentProps<"button">, "className" | "style"> {
   variant?: "outline" | "ghost" | "muted";
   size?: "default" | "sm" | "lg";
@@ -26,7 +29,7 @@ export function ModelSelectorTrigger({
           role="combobox"
           aria-haspopup="listbox"
           data-slot="model-selector-trigger"
-          className="max-w-full min-w-0 shrink"
+          className={cn("max-w-full min-w-0 shrink", MIN_HEIGHT[size])}
         />
       }
       onKeyDown={(event) => {

@@ -1,5 +1,5 @@
 import type { ComponentProps, ReactElement } from "react";
-import { CheckIcon, CircleAlertIcon, CopyIcon } from "lucide-react";
+import { CheckIcon, CircleAlertIcon, CopyIcon, type LucideIcon } from "lucide-react";
 import { useCopy, type CopyStatus } from "../hooks/useCopy.js";
 import { Button } from "./Button.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip.js";
@@ -11,14 +11,10 @@ type CopyButtonProps = Omit<ComponentProps<typeof Button>, "children" | "value" 
   label?: string;
   copiedLabel?: string;
   failedLabel?: string;
+  /** The icon beside `failedLabel`: a warning sign by default, `RotateCcwIcon` for a label that offers another try. */
+  failedIcon?: LucideIcon;
   /** Called after each attempt with whether the browser accepted the text. */
   onCopy?: (isCopied: boolean) => void;
-};
-
-const STATUS_ICONS: Record<CopyStatus, typeof CopyIcon> = {
-  idle: CopyIcon,
-  copied: CheckIcon,
-  failed: CircleAlertIcon,
 };
 
 /**
@@ -30,13 +26,15 @@ function CopyButton({
   label = "Copy",
   copiedLabel = "Copied",
   failedLabel = "Copy failed",
+  failedIcon = CircleAlertIcon,
   onCopy,
   variant = "outline",
   size,
   ...props
 }: CopyButtonProps): ReactElement {
   const { status, copy } = useCopy();
-  const Icon = STATUS_ICONS[status];
+  const icons: Record<CopyStatus, LucideIcon> = { idle: CopyIcon, copied: CheckIcon, failed: failedIcon };
+  const Icon = icons[status];
   const labels: Record<CopyStatus, string> = { idle: label, copied: copiedLabel, failed: failedLabel };
   const isIconOnly = size?.startsWith("icon") ?? false;
   const button = (

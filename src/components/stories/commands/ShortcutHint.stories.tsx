@@ -36,6 +36,18 @@ export const Mac: Story = {
   },
 };
 
+/** Keys a Mac draws with a sign have an icon that is as tall as the letters beside it, and keep their name. */
+export const MacDeleteKeys: Story = {
+  render: () => (
+    <CommandStory platform="mac">
+      <ShortcutHint commandId="delete" />
+    </CommandStory>
+  ),
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole("img", { name: "Delete" })).toHaveTextContent("Del");
+  },
+};
+
 /** The keys of a sequence are pressed one after the other. */
 export const Sequence: Story = {
   args: { commandId: "home" },

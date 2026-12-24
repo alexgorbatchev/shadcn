@@ -21,7 +21,9 @@ export const Running: Story = {
   args: { state: "running", output: ["Starting"] },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("button", { name: "Run this snippet" })).toBeDisabled();
+    const run = canvas.getByRole("button", { name: "Run this snippet" });
+    await expect(run).toHaveAttribute("aria-disabled", "true");
+    await expect(run).toHaveAttribute("aria-busy", "true");
     await expect(canvas.getByRole("log", { name: "Code output" })).toHaveTextContent("Starting");
   },
 };

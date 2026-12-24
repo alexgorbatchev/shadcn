@@ -1,9 +1,11 @@
 import type { ReactElement } from "react";
+import type { Density } from "../../density/types";
 import type { TreeItemStatus } from "../tree";
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { page, userEvent } from "vitest/browser";
 import { Button } from "../Button";
+import { DensityProvider } from "../DensityProvider";
 import { ThemeProvider } from "../ThemeProvider";
 import {
   Tree,
@@ -66,11 +68,19 @@ function getRow(name: string): HTMLElement {
   return row;
 }
 
-/** The faded part of a row: its link, or the label wrapper of a row without one. */
-function contentOpacity(name: string): string {
-  const item = page.getByRole("treeitem", { name }).element();
-  const content = item.tagName === "A" ? item : item.querySelector(":scope > div.flex-1");
-  return content ? getComputedStyle(content).opacity : "missing content";
+function getLabel(name: string): Element {
+  const label = getRow(name).querySelector("[data-slot='tree-item-label']");
+  if (!label) throw new Error(`missing label ${name}`);
+  return label;
+}
+
+function labelColor(name: string): string {
+  return getComputedStyle(getLabel(name)).color;
+}
+
+function iconOpacity(name: string): string {
+  const icon = getLabel(name).previousElementSibling;
+  return icon ? getComputedStyle(icon).opacity : "missing icon";
 }
 
 function markerOpacity(name: string): string {
@@ -78,32 +88,40 @@ function markerOpacity(name: string): string {
   return marker ? getComputedStyle(marker).opacity : "missing marker";
 }
 
-test("dimmed rows return to full opacity while hovered or focused", async () => {
+test("dimmed rows return to their full colour while hovered or focused", async () => {
   await render(<ReviewTree />);
   // Earlier tests can leave the pointer anywhere; start it on the undimmed row so Notes is at rest.
   await userEvent.hover(page.getByRole("treeitem", { name: "Plan" }));
-  await expect.poll(() => contentOpacity("Notes")).toBe("0.7");
-  await expect.poll(() => contentOpacity("Plan")).toBe("1");
+  await expect.poll(() => iconOpacity("Notes")).toBe("0.7");
+  expect(iconOpacity("Plan")).toBe("1");
+  const full = labelColor("Plan");
+  const quiet = labelColor("Notes");
+  expect(quiet).not.toBe(full);
   await userEvent.hover(page.getByRole("treeitem", { name: "Notes" }));
-  await expect.poll(() => contentOpacity("Notes")).toBe("1");
+  await expect.poll(() => labelColor("Notes")).toBe(full);
+  await expect.poll(() => iconOpacity("Notes")).toBe("1");
   await userEvent.hover(page.getByRole("treeitem", { name: "Plan" }));
-  await expect.poll(() => contentOpacity("Notes")).toBe("0.7");
+  await expect.poll(() => labelColor("Notes")).toBe(quiet);
+  await expect.poll(() => iconOpacity("Notes")).toBe("0.7");
   await userEvent.click(page.getByRole("treeitem", { name: "Plan" }));
   await userEvent.keyboard("{Tab}");
   await expect.element(page.getByRole("button", { name: "Open Plan" })).toHaveFocus();
   await userEvent.keyboard("{Tab}");
   await expect.element(page.getByRole("button", { name: "Open Notes" })).toHaveFocus();
-  await expect.poll(() => contentOpacity("Notes")).toBe("1");
+  await expect.poll(() => labelColor("Notes")).toBe(full);
+  await expect.poll(() => iconOpacity("Notes")).toBe("1");
 });
 
 test("a dimmed row keeps its marker at full opacity and an unread row's label is bold", async () => {
   await render(<ReviewTree />);
   await userEvent.hover(page.getByRole("treeitem", { name: "Plan" }));
-  await expect.poll(() => contentOpacity("Notes")).toBe("0.7");
-  await expect.poll(() => contentOpacity("Draft")).toBe("0.7");
+  await expect.poll(() => iconOpacity("Notes")).toBe("0.7");
+  await expect.poll(() => iconOpacity("Draft")).toBe("0.7");
   // The row itself never fades, so nothing compounds the marker's opacity.
   expect(getComputedStyle(getRow("Notes")).opacity).toBe("1");
   expect(markerOpacity("Notes")).toBe("1");
+  const markerSlot = getRow("Notes").querySelector("[data-slot='tree-item-marker']");
+  expect(markerSlot && getComputedStyle(markerSlot).color).toBe(labelColor("Plan"));
   // Tags at the row's end stay at full opacity too, so their muted text keeps 4.5:1.
   const end = getRow("Notes").querySelector<HTMLElement>("[data-slot='tree-item-end']");
   expect(end && getComputedStyle(end).opacity).toBe("1");
@@ -367,4 +385,68 @@ test("leaf leading status sits in the disclosure column so sibling folders and p
   expect(labelLeft("SiblingPage")).toBe(labelLeft("Folder"));
   expect(labelLeft("NestedArchived")).toBeGreaterThan(labelLeft("SiblingPage"));
   expect(document.querySelector("[data-status='archived'] svg")).not.toBeNull();
+});
+
+function centre(element: Element): number {
+  const { top, bottom } = element.getBoundingClientRect();
+  return (top + bottom) / 2;
+}
+
+function DescribedTree({ density }: { density: Density }): ReactElement {
+  const tree = useTree<string>({
+    rootItemId: "root",
+    getItemName: (item) => item.getItemData(),
+    isItemFolder: (item) => item.getId() === "root",
+    dataLoader: { getItem: (id) => id, getChildren: (id) => (id === "root" ? ["Homepage", "Archive"] : []) },
+    features: [syncDataLoaderFeature, hotkeysCoreFeature, selectionFeature],
+  });
+  return (
+    <ThemeProvider forcedTheme="light">
+      <DensityProvider density={density}>
+        <Tree
+          tree={tree}
+          label="Places"
+          renderItem={(item) => (
+            <TreeItem
+              item={item}
+              isDimmed={item.getId() === "Archive"}
+              description={<span data-testid={`note-${item.getId()}`}>Archived</span>}
+              linkProps={{ href: `#${item.getId()}`, onClick: (event) => event.preventDefault() }}
+            />
+          )}
+        />
+      </DensityProvider>
+    </ThemeProvider>
+  );
+}
+
+test.each(["compact", "comfortable", "touch"] as const)(
+  "a label is centred on its icon, and a dimmed row's label is as strong as its note, at %s density",
+  async (density) => {
+    const screen = await render(<DescribedTree density={density} />);
+    for (const name of ["Homepage", "Archive"]) {
+      const label = getLabel(name);
+      const icon = label.previousElementSibling;
+      const note = screen.getByTestId(`note-${name}`).element();
+      if (!icon || !note.parentElement) throw new Error("Expected an icon and a note");
+      // The label's box ends at its capitals and baseline, so equal centres mean the letters are centred.
+      expect(Math.abs(centre(label) - centre(icon))).toBeLessThanOrEqual(0.5);
+      expect(Math.abs(centre(note.parentElement) - centre(icon))).toBeLessThanOrEqual(0.5);
+      expect(label.getBoundingClientRect().height).toBeLessThan(Number.parseFloat(getComputedStyle(label).fontSize));
+    }
+    expect(labelColor("Archive")).toBe(getComputedStyle(screen.getByTestId("note-Archive").element()).color);
+  },
+);
+
+test("a link row's focus ring clears its icon and its label", async () => {
+  await render(<DescribedTree density="comfortable" />);
+  const label = getLabel("Homepage");
+  const link = label.closest("a");
+  const icon = label.previousElementSibling;
+  if (!link || !icon) throw new Error("Expected a link row with an icon");
+  const ring = link.getBoundingClientRect();
+  // The ring is 2px wide and drawn inside the link.
+  expect(icon.getBoundingClientRect().left - ring.left).toBeGreaterThanOrEqual(3);
+  expect(ring.right - label.getBoundingClientRect().right).toBeGreaterThanOrEqual(3);
+  expect(Number.parseFloat(getComputedStyle(link).borderTopLeftRadius)).toBeGreaterThan(0);
 });

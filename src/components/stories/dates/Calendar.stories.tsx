@@ -6,9 +6,8 @@ import { useId, useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Calendar, CalendarDayButton } from "../../calendar/Calendar";
 import { DirectionProvider } from "../../DirectionProvider";
-import { CalendarIcon, Clock2Icon } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../../Card";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "../../InputGroup";
 import { Button } from "../../Button";
 import { Field, FieldGroup, FieldLabel } from "../../Field";
 import { Input } from "../../Input";
@@ -195,6 +194,11 @@ export const CustomCellSize: Story = {
     await expect(day.getBoundingClientRect().height).toBe(48);
     await expect(day.closest("td")!.getBoundingClientRect().width).toBe(48);
     await expect(day).toHaveTextContent("$100");
+    // The mark under today lies below the price, whose text box reaches a descent below its digits.
+    const today = canvas.getByRole("button", { name: /^Today, / });
+    const mark = getComputedStyle(today, "::after");
+    const markTop = today.getBoundingClientRect().bottom - parseFloat(mark.bottom) - parseFloat(mark.height);
+    await expect(markTop).toBeGreaterThanOrEqual(getTextBounds(within(today).getByText("$100")).bottom - 3);
     await expect(canvas.getByRole("button", { name: "Saturday, October 10th, 2026" })).toHaveTextContent("$120");
     await expect(canvas.getByRole("button", { name: "Go to the Next Month" }).getBoundingClientRect().height).toBe(48);
     await userEvent.click(day);
@@ -259,6 +263,27 @@ export const RightToLeftWeekNumbers: Story = {
   },
 };
 
+/** Where the days have less room than they ask for, they shrink alike and the calendar stays inside its container. */
+export const WeekNumbersInNarrowContainer: Story = {
+  args: { showWeekNumber: true, density: "touch" },
+  decorators: [
+    (Story) => (
+      <div className="w-80" data-testid="narrow">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const frame = canvas.getByTestId("narrow").getBoundingClientRect();
+    const grid = canvas.getByRole("grid").getBoundingClientRect();
+    const days = canvas.getAllByRole("gridcell").map((cell) => cell.getBoundingClientRect());
+    await expect(Math.max(...days.map(({ right }) => right))).toBeLessThanOrEqual(grid.right + 0.5);
+    await expect(grid.left - frame.left).toBeCloseTo(frame.right - grid.right, 0);
+    const widths = days.map(({ width }) => width);
+    await expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1);
+  },
+};
 export const TimeZone: Story = {
   render: function Render(args) {
     const [date, setDate] = useState<Date | undefined>(new TZDate(2026, 9, 8, "Pacific/Kiritimati"));
@@ -298,12 +323,12 @@ export const Presets: Story = {
     const [date, setDate] = useState<Date | undefined>(new Date(2026, 9, 8));
     const [month, setMonth] = useState(new Date(2026, 9, 1));
     return (
-      <Card className="w-fit">
+      <Card className="w-fit max-w-full">
         <CardHeader>
           <CardTitle>Schedule a reminder</CardTitle>
           <CardDescription>Choose a date or a preset.</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex justify-center">
           <Calendar
             {...args}
             mode="single"
@@ -359,45 +384,35 @@ export const TimeInputs: Story = {
     const [start, setStart] = useState("10:30:00"),
       [end, setEnd] = useState("12:30:00");
     return (
-      <Card className="w-fit">
+      <Card className="w-fit max-w-full">
         <CardHeader>
           <CardTitle>Book a session</CardTitle>
           <CardDescription>Choose a date and time interval.</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex justify-center">
           <Calendar {...args} mode="single" selected={date} onSelect={setDate} />
         </CardContent>
         <CardFooter className="flex-col items-start gap-panel">
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor={id + "-start"}>Start time</FieldLabel>
-              <InputGroup>
-                <InputGroupInput
-                  id={id + "-start"}
-                  type="time"
-                  step="1"
-                  value={start}
-                  onChange={(event) => setStart(event.target.value)}
-                />
-                <InputGroupAddon>
-                  <Clock2Icon aria-hidden="true" />
-                </InputGroupAddon>
-              </InputGroup>
+              <Input
+                id={id + "-start"}
+                type="time"
+                step="1"
+                value={start}
+                onChange={(event) => setStart(event.target.value)}
+              />
             </Field>
             <Field>
               <FieldLabel htmlFor={id + "-end"}>End time</FieldLabel>
-              <InputGroup>
-                <InputGroupInput
-                  id={id + "-end"}
-                  type="time"
-                  step="1"
-                  value={end}
-                  onChange={(event) => setEnd(event.target.value)}
-                />
-                <InputGroupAddon>
-                  <Clock2Icon aria-hidden="true" />
-                </InputGroupAddon>
-              </InputGroup>
+              <Input
+                id={id + "-end"}
+                type="time"
+                step="1"
+                value={end}
+                onChange={(event) => setEnd(event.target.value)}
+              />
             </Field>
           </FieldGroup>
           <output aria-label="Session interval">
@@ -446,7 +461,7 @@ function DatePickerComposition({
           <PopoverTrigger
             id={id}
             aria-describedby={id + "-selected"}
-            render={<Button density={args.density} variant="outline" />}
+            render={<Button density={args.density} variant="outline" align="start" />}
           >
             <CalendarIcon data-icon="inline-start" aria-hidden />
             {date ? formatDate(date) : "Choose date"}
@@ -588,7 +603,10 @@ function RangePicker(args: CalendarStoryProps): ReactElement {
     : "Choose date range";
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
-      <PopoverTrigger render={<Button density={args.density} variant="outline" />}>{label}</PopoverTrigger>
+      <PopoverTrigger render={<Button density={args.density} variant="outline" align="start" />}>
+        <CalendarIcon data-icon="inline-start" aria-hidden />
+        {label}
+      </PopoverTrigger>
       <PopoverContent density={args.density} fit="content">
         <PopoverTitle className="sr-only">Choose an appointment range</PopoverTitle>
         <Calendar
@@ -632,7 +650,8 @@ function BirthDatePicker(args: CalendarStoryProps): ReactElement {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
-      <PopoverTrigger render={<Button variant="outline" />}>
+      <PopoverTrigger render={<Button density={args.density} variant="outline" align="start" />}>
+        <CalendarIcon data-icon="inline-start" aria-hidden />
         {date ? formatDate(date) : "Choose date of birth"}
       </PopoverTrigger>
       <PopoverContent density={args.density} fit="content">

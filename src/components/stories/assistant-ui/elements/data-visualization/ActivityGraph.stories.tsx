@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within, waitFor } from "storybook/test";
 import { ActivityGraph } from "../../../../assistant-ui/elements/ActivityGraph.js";
+import { expectCentredOn } from "../geometry.js";
 const meta: Meta<typeof ActivityGraph> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/ActivityGraph",
   component: ActivityGraph,
@@ -23,6 +24,8 @@ export const Active: Story = {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText("Agent activity")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("6 tasks")).toBeVisible());
+    await expectCentredOn(canvas.getByText("Mon"), canvas.getByLabelText("4 contributions on Oct 12, 2026"));
+    await expectCentredOn(canvas.getByText("Sun"), canvas.getByLabelText("0 contributions on Oct 11, 2026"));
     await userEvent.hover(canvas.getByLabelText("4 contributions on Oct 12, 2026"));
     await expect(await canvas.findByRole("tooltip")).toHaveTextContent("4 contributions on Oct 12, 2026");
   },

@@ -3,7 +3,6 @@ import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { ArrowUpRightIcon, FileTextIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 import { ShimmerLabel } from "./ShimmerLabel.js";
 export function ArtifactCard({
@@ -33,7 +32,7 @@ export function ArtifactCard({
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="truncate text-base font-medium">{title}</span>
           {generating ? (
-            <span className={cn(mono, "flex items-center gap-1 font-normal text-muted-foreground")}>
+            <span className="text-sm flex items-center gap-1 font-normal text-muted-foreground">
               <ShimmerLabel>Writing</ShimmerLabel>
               <span>·</span>
               <span className="tabular-nums">{words} words</span>
@@ -41,7 +40,7 @@ export function ArtifactCard({
           ) : (
             <span
               className={cn(
-                mono,
+                "text-sm",
                 "fade-in blur-in-[2px] animate-in truncate font-normal text-muted-foreground duration-300 motion-reduce:animate-none",
               )}
             >

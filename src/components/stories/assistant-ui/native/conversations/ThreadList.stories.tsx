@@ -70,7 +70,7 @@ export const RenameAndSearch: Story = {
     {
       const input = await within(canvasElement.ownerDocument.body).findByRole("searchbox", { name: "Search threads" });
       await userEvent.clear(input);
-      const field = input.closest("[data-slot='input-group']")!;
+      const field = input.closest("[data-slot='search-field']")!;
       const icon = field.querySelector("svg")!;
       await expectInside(icon, field);
       await expectInOrder(icon, input);
@@ -79,7 +79,10 @@ export const RenameAndSearch: Story = {
     await expect(canvas.getByText("No threads found")).toBeVisible();
     {
       const input = await within(canvasElement.ownerDocument.body).findByRole("searchbox", { name: "Search threads" });
-      await userEvent.clear(input);
+      await userEvent.click(canvas.getByRole("button", { name: "Clear search" }));
+      await expect(input).toHaveValue("");
+      await expect(input).toHaveFocus();
+      await expect(canvas.queryByRole("button", { name: "Clear search" })).not.toBeInTheDocument();
       await userEvent.type(input, "PAGE");
     }
     await expect(canvas.getByRole("button", { name: "Page review" })).toBeVisible();

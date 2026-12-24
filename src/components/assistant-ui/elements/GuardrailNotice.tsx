@@ -20,39 +20,41 @@ export function GuardrailNotice({
         <RowIcon>
           <ShieldIcon aria-hidden="true" className="size-4 text-warning" />
         </RowIcon>
-        <AlertTitle>{title}</AlertTitle>
-        <span className={cn(mono, "ms-auto shrink-0 text-muted-foreground")}>{policy}</span>
-      </div>
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="flex flex-col gap-0.5">
+            <div className="flex items-baseline gap-2">
+              <AlertTitle>{title}</AlertTitle>
+              <span className={cn(mono, "ms-auto shrink-0 text-muted-foreground")}>{policy}</span>
+            </div>
+            <AlertDescription>{explanation}</AlertDescription>
+          </div>
 
-      <AlertDescription>{explanation}</AlertDescription>
-
-      {alternatives.length > 0 && (
-        <div className="flex flex-col gap-1.5">
-          <span className={cn(mono, "text-muted-foreground")}>try instead</span>
-          {alternatives.map((alternative) =>
-            onPick ? (
-              <Button
-                key={alternative}
-                type="button"
-                onClick={() => onPick(alternative)}
-                variant="ghost"
-                align="start"
-                size="content"
-                fullWidth
-              >
-                {alternative}
-              </Button>
-            ) : (
-              <span
-                key={alternative}
-                className="text-muted-foreground -mx-1.5 rounded-lg px-1.5 py-1 text-start text-base"
-              >
-                {alternative}
-              </span>
-            ),
+          {alternatives.length > 0 && (
+            <div className="flex flex-col gap-1.5">
+              <span className="text-sm text-muted-foreground">try instead</span>
+              {alternatives.map((alternative) =>
+                onPick ? (
+                  <Button
+                    key={alternative}
+                    type="button"
+                    onClick={() => onPick(alternative)}
+                    variant="ghost"
+                    align="start"
+                    size="content"
+                    fullWidth
+                  >
+                    {alternative}
+                  </Button>
+                ) : (
+                  <span key={alternative} className="text-start text-sm text-foreground">
+                    {alternative}
+                  </span>
+                ),
+              )}
+            </div>
           )}
         </div>
-      )}
+      </div>
     </Alert>
   );
 }

@@ -18,7 +18,7 @@ function InputGroup({ density, className, ...props }: InputGroupProps): ReactEle
       data-slot="input-group"
       role="group"
       className={cn(
-        "group/input-group relative flex h-control-frame w-full min-w-0 items-center rounded-sm border border-input bg-background transition-colors dark:bg-secondary outline-none in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-[[data-slot=input-group-control]:disabled]:border-dashed has-[[data-slot=input-group-control]:disabled]:border-muted-foreground has-[[data-slot=input-group-control]:disabled]:bg-transparent has-[[data-slot=input-group-control][readonly]]:bg-muted dark:has-[[data-slot=input-group-control]:disabled]:bg-transparent dark:has-[[data-slot=input-group-control][readonly]]:bg-muted has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-1 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-destructive has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pe-1.5 has-[>[data-align=inline-start]]:[&>input]:ps-1.5",
+        "group/input-group relative flex [--inner:max(14px,calc(var(--ag-control-h)-8px))] [--inset:calc((var(--ag-control-h)-2px-var(--inner))/2)] h-control-frame w-full min-w-0 items-center rounded-sm border border-input bg-field transition-colors outline-none in-data-[slot=combobox-content]:focus-within:border-inherit in-data-[slot=combobox-content]:focus-within:ring-0 has-[[data-slot=input-group-control]:disabled]:border-dashed has-[[data-slot=input-group-control]:disabled]:border-muted-foreground has-[[data-slot=input-group-control]:disabled]:bg-transparent has-[[data-slot=input-group-control][readonly]:not(:disabled)]:bg-muted has-[[data-slot=input-group-control][readonly]:not(:disabled,:focus-visible)]:border-border has-[[data-slot=input-group-control]:focus-visible]:border-ring has-[[data-slot=input-group-control]:focus-visible]:ring-1 has-[[data-slot=input-group-control]:focus-visible]:ring-ring has-[[data-slot][aria-invalid=true]]:border-destructive has-[[data-slot][aria-invalid=true]]:ring-3 has-[[data-slot][aria-invalid=true]]:ring-destructive has-[>[data-align=block-end]]:h-auto has-[>[data-align=block-end]]:flex-col has-[>[data-align=block-start]]:h-auto has-[>[data-align=block-start]]:flex-col has-[>textarea]:h-auto has-[>[data-align=block-end]]:[&>input]:pt-3 has-[>[data-align=block-start]]:[&>input]:pb-3 has-[>[data-align=inline-end]]:[&>input]:pe-1.5 has-[>[data-align=inline-start]]:[&>input]:ps-1.5",
         className,
       )}
       {...props}
@@ -32,9 +32,9 @@ const inputGroupAddonVariants = cva(
     variants: {
       align: {
         "inline-start":
-          "order-first ps-control-icon-x has-[>button]:ps-2 has-[>button]:ms-[-0.3rem] has-[>kbd]:ms-[-0.15rem]",
+          "[--button-h:var(--inner)] [--button-radius:var(--ag-radius-xs)] [--button-x:8px] order-first ps-control-x has-[>svg:first-child]:ps-control-icon-x has-[>button]:ps-(--inset) has-[>kbd]:ms-[-0.15rem]",
         "inline-end":
-          "order-last pe-control-icon-x has-[>button]:pe-2 has-[>button]:me-[-0.3rem] has-[>kbd]:me-[-0.15rem]",
+          "[--button-h:var(--inner)] [--button-radius:var(--ag-radius-xs)] [--button-x:8px] order-last pe-control-x has-[>svg:last-child]:pe-control-icon-x has-[>button]:pe-(--inset) has-[>kbd]:me-[-0.15rem]",
         "block-start":
           "order-first w-full justify-start px-control-x pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2",
         "block-end":
@@ -89,19 +89,24 @@ function InputGroupAddon({
   );
 }
 
-const inputGroupButtonVariants = cva("flex items-center gap-2 text-sm shadow-none", {
-  variants: {
-    size: {
-      xs: "h-control-xs gap-1 rounded-sm px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
-      sm: "h-control-sm",
-      "icon-xs": "size-control-xs rounded-sm p-0 has-[>svg]:p-0",
-      "icon-sm": "size-control-sm p-0 has-[>svg]:p-0",
+// Beside a one-line field a button keeps the same small gap to the field's frame on every side. The addon sizes it
+// through variables, so a height or radius in the button's own className still wins.
+const inputGroupButtonVariants = cva(
+  "flex items-center gap-2 text-sm shadow-none rounded-[var(--button-radius,var(--ag-radius-sm))]",
+  {
+    variants: {
+      size: {
+        xs: "h-[var(--button-h,calc(var(--ag-control-h)-4px))] gap-1 px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
+        sm: "h-[var(--button-h,calc(var(--ag-control-h)-2px))] px-[var(--button-x,var(--ag-control-x))]",
+        "icon-xs": "size-[var(--button-h,calc(var(--ag-control-h)-4px))] p-0 has-[>svg]:p-0",
+        "icon-sm": "size-[var(--button-h,calc(var(--ag-control-h)-2px))] p-0 has-[>svg]:p-0",
+      },
+    },
+    defaultVariants: {
+      size: "xs",
     },
   },
-  defaultVariants: {
-    size: "xs",
-  },
-});
+);
 
 type InputGroupButtonProps = Omit<ComponentProps<typeof Button>, "size" | "type"> &
   VariantProps<typeof inputGroupButtonVariants> & {
@@ -123,7 +128,12 @@ function InputGroupButton({
       size={size}
       variant={variant}
       className={(state) =>
-        cn(inputGroupButtonVariants({ size }), typeof className === "function" ? className(state) : className)
+        cn(
+          inputGroupButtonVariants({ size }),
+          // The addon's muted text would make a usable text button look disabled.
+          variant === "ghost" && !size?.startsWith("icon") && "text-foreground",
+          typeof className === "function" ? className(state) : className,
+        )
       }
       {...props}
     />
@@ -156,7 +166,8 @@ function InputGroupInput({ density, className, ...props }: InputGroupInputProps)
       data-slot="input-group-control"
       className={(state) =>
         cn(
-          "flex-1 rounded-none border-0 bg-transparent shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent [&[readonly]]:bg-transparent dark:[&[readonly]]:bg-transparent",
+          // Browser spinners would be a second, foreign kind of button inside the group.
+          "flex-1 [appearance:textfield] rounded-none border-0 bg-transparent shadow-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 [&[readonly]:not(:disabled)]:bg-transparent",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -173,7 +184,7 @@ function InputGroupTextarea({ density, className, ...props }: InputGroupTextarea
       density={density}
       data-slot="input-group-control"
       className={cn(
-        "flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 dark:bg-transparent [&[readonly]]:bg-transparent dark:[&[readonly]]:bg-transparent",
+        "flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 aria-invalid:ring-0 [&[readonly]:not(:disabled)]:bg-transparent",
         className,
       )}
       {...props}

@@ -2,15 +2,18 @@ import { DiffViewerText } from "./DiffViewerText.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import type { IParsedDiffLine } from "../utils/diffViewer/types.js";
+import type { DiffTokens, IParsedDiffLine } from "../utils/diffViewer/types.js";
 import { diffLineVariants, diffLineTextVariants } from "../utils/diffViewer/constants.js";
 interface IDiffViewerLineProps extends ComponentProps<"div"> {
   line: IParsedDiffLine;
   showLineNumbers?: boolean | undefined;
+  /** Syntax colours of the file's lines. */
+  tokens?: DiffTokens | undefined;
 }
 export function DiffViewerLine({
   line,
   showLineNumbers = true,
+  tokens,
   className,
   ...props
 }: IDiffViewerLineProps): JSX.Element {
@@ -39,11 +42,11 @@ export function DiffViewerLine({
       )}
       <span
         data-slot="diff-viewer-indicator"
-        className={cn("w-4 shrink-0 text-center select-none", diffLineTextVariants({ type: line.type }))}
+        className={cn("w-6 shrink-0 text-center select-none", diffLineTextVariants({ type: line.type }))}
       >
         {indicator}
       </span>
-      <DiffViewerText line={line} />
+      <DiffViewerText line={line} tokens={tokens} />
     </div>
   );
 }

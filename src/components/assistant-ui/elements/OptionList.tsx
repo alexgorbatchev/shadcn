@@ -103,7 +103,7 @@ export function OptionList({
         data-testid="OptionList"
         data-slot="option-list"
         data-state="receipt"
-        className={rootClassName}
+        className={cn(rootClassName, "outline-none")}
       >
         {chosen.length === 0 ? (
           <span className="p-2 text-base text-muted-foreground">Nothing selected</span>
@@ -186,12 +186,19 @@ export function OptionList({
         );
       })}
       {error ? (
-        <p role="alert" className="px-2 text-base text-destructive">
+        <p
+          role="alert"
+          className={cn(
+            "text-base text-destructive",
+            // The transparent border stands in for the border of the single-choice buttons above.
+            variant === "surface" && (isMultiple ? "px-2" : "border-x border-transparent px-control-x"),
+          )}
+        >
           {error}
         </p>
       ) : null}
       {isMultiple ? (
-        <div className="flex items-center justify-between gap-2 p-2">
+        <div className={cn("flex items-center justify-between gap-2", variant === "surface" ? "p-2" : "pt-1")}>
           <span className="text-base text-muted-foreground tabular-nums">
             {selectedIds.length} of {max}
           </span>

@@ -8,8 +8,9 @@ const alertVariants = cva(
     "group/alert relative grid w-full grid-cols-[1fr] gap-x-2 gap-y-0.5 rounded-sm border p-panel text-start text-sm",
     // Columns: the icon, the text, the action. An action sits in the grid on the title's line, not over the padding.
     "has-[>svg]:grid-cols-[auto_1fr] has-data-[slot=alert-action]:grid-cols-[1fr_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_1fr_auto]",
-    // The icon is centred on the whole text block: the title and the description below it, however many lines each.
-    "*:[svg]:col-start-1 *:[svg]:row-start-1 *:[svg]:self-center not-has-[>[data-slot=alert-actions]]:has-data-[slot=alert-title]:has-data-[slot=alert-description]:*:[svg]:row-span-2",
+    // The icon is centred on the first line of the text: the title, or the description without one. It may be taller
+    // than that line, so it also spans the description's row and never pushes the description down.
+    "*:[svg]:relative *:[svg]:top-[0.5lh] *:[svg]:col-start-1 *:[svg]:row-start-1 *:[svg]:-translate-y-1/2 *:[svg]:self-start not-has-[>[data-slot=alert-actions]]:has-data-[slot=alert-title]:has-data-[slot=alert-description]:*:[svg]:row-span-2",
     // The description stops where the action's column starts: a button is taller than the title's line, so it would
     // cover the end of a description that ran under it.
     "has-[>[data-slot=alert-action]]:*:data-[slot=alert-description]:col-end-[-2]",
@@ -122,8 +123,7 @@ type AlertActionsProps = ComponentProps<"div"> & IDensityProps;
 
 /**
  * Actions in a row of their own below the alert's title and description. Place it after them. Use it, rather than the
- * description, for buttons that follow the message: the icon stays centred on the title and the description. Without
- * content it takes up no space.
+ * description, for buttons that follow the message. Without content it takes up no space.
  */
 function AlertActions({ density, className, ...props }: AlertActionsProps): ReactElement {
   return (

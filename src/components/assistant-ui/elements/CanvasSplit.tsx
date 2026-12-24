@@ -3,8 +3,7 @@ import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { CheckIcon, CopyIcon, FileTextIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field } from "./constants.js";
-import { mono } from "./constants.js";
+import { UserBubble } from "./UserBubble.js";
 import { paper } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 export function CanvasSplit({ layout = "card", children, ...props }: ICanvasSplitProps): JSX.Element {
@@ -34,7 +33,7 @@ export function CanvasSplitThread({ ...props }: CanvasSplitThreadProps): JSX.Ele
       data-testid="CanvasSplitThread"
       data-slot="canvas-split-thread"
       className={cn(
-        "border-foreground/[0.07] flex flex-col gap-3 border-b p-4",
+        "border-border flex flex-col gap-3 border-b p-panel",
         "group-data-[layout=card]/canvas-split:@xl:w-[240px] group-data-[layout=card]/canvas-split:@xl:shrink-0 group-data-[layout=card]/canvas-split:@xl:overflow-y-auto group-data-[layout=card]/canvas-split:@xl:border-e group-data-[layout=card]/canvas-split:@xl:border-b-0",
         "group-data-[layout=fill]/canvas-split:min-h-0 group-data-[layout=fill]/canvas-split:flex-1 group-data-[layout=fill]/canvas-split:overflow-y-auto group-data-[layout=fill]/canvas-split:@3xl:w-[clamp(320px,36%,440px)] group-data-[layout=fill]/canvas-split:@3xl:flex-none group-data-[layout=fill]/canvas-split:@3xl:border-e group-data-[layout=fill]/canvas-split:@3xl:border-b-0",
       )}
@@ -43,15 +42,22 @@ export function CanvasSplitThread({ ...props }: CanvasSplitThreadProps): JSX.Ele
   );
 }
 export function CanvasSplitMessage({ speaker, ...props }: ICanvasSplitMessageProps): JSX.Element {
+  if (speaker === "user")
+    return (
+      <UserBubble
+        data-testid="CanvasSplitMessage"
+        data-slot="canvas-split-message"
+        data-speaker={speaker}
+        className="fade-in animate-in fill-mode-both duration-300 motion-reduce:animate-none"
+        {...props}
+      />
+    );
   return (
     <div
       data-testid="CanvasSplitMessage"
       data-slot="canvas-split-message"
       data-speaker={speaker}
-      className={cn(
-        "fade-in animate-in fill-mode-both text-base leading-relaxed duration-300",
-        speaker === "user" ? cn(field, "text-foreground/80 ms-auto rounded-md px-3 py-2") : "text-foreground/60",
-      )}
+      className="fade-in animate-in fill-mode-both text-sm leading-relaxed duration-300 motion-reduce:animate-none"
       {...props}
     />
   );
@@ -78,7 +84,7 @@ export function CanvasSplitHeader({
     <div
       data-testid="CanvasSplitHeader"
       data-slot="canvas-split-header"
-      className={cn("border-foreground/[0.07] flex shrink-0 items-center gap-2 border-b px-3.5 py-2.5")}
+      className={cn("border-border flex shrink-0 items-center gap-2 border-b px-panel py-control-y")}
       {...props}
     >
       <div className="flex min-w-0 flex-1 items-start gap-2">
@@ -88,12 +94,12 @@ export function CanvasSplitHeader({
         <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
           {/* Its width counts in full when the line breaks, so the version and state wrap below before the title shortens. */}
           <span className="min-w-0 grow truncate text-base font-medium">{title}</span>
-          <span className={cn(mono, "flex shrink-0 gap-2 text-muted-foreground")}>
+          <span className={"flex shrink-0 gap-2 text-sm text-muted-foreground tabular-nums"}>
             <span>v{version}</span>
             <span className={cn("transition-colors duration-300", saved && "text-success")}>
               {saved ? (
                 <span className="flex items-center gap-1">
-                  <CheckIcon aria-hidden="true" className="size-3.5" />
+                  <CheckIcon aria-hidden="true" className="size-3.5 text-success" />
                   saved
                 </span>
               ) : (
@@ -132,7 +138,7 @@ export function CanvasSplitBody({ writing, children, ...props }: ICanvasSplitBod
       data-testid="CanvasSplitBody"
       data-slot="canvas-split-body"
       className={cn(
-        "flex flex-1 flex-col gap-1.5 overflow-y-auto p-4",
+        "flex flex-1 flex-col gap-1.5 overflow-y-auto p-panel",
         "group-data-[layout=card]/canvas-split:min-h-[144px] group-data-[layout=fill]/canvas-split:min-h-0",
       )}
       {...props}

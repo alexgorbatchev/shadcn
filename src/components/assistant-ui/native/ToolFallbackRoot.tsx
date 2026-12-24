@@ -1,18 +1,9 @@
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import type { ReactElement } from "react";
 import { type ComponentProps } from "react";
-import { type ComponentPropsWithoutRef, type ElementType, type MutableRefObject, type ForwardedRef } from "react";
+import { type ComponentPropsWithoutRef, type MutableRefObject, type ForwardedRef } from "react";
 import { forwardRef, memo, useCallback, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
-import {
-  AlertCircleIcon,
-  ArrowLeftIcon,
-  ArrowUpIcon,
-  CheckIcon,
-  CircleMinusIcon,
-  LoaderIcon,
-  XCircleIcon,
-  XIcon,
-} from "lucide-react";
+import { ArrowLeftIcon, ArrowUpIcon, CheckIcon, XIcon } from "lucide-react";
 import {
   toolApprovalAcceptsText,
   useAuiState,
@@ -28,9 +19,10 @@ import {
 } from "@assistant-ui/react";
 import { cn } from "../../../utils/cn.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible.js";
-import type { LucideIcon } from "lucide-react";
 import { Button } from "../../Button.js";
+import { disclosureTrigger } from "../elements/disclosureTrigger.js";
 import { RowIcon } from "../elements/RowIcon.js";
+import { TaskStateIcon } from "../elements/TaskStateIcon.js";
 import { TriggerChevron } from "../elements/TriggerChevron.js";
 import { Textarea } from "../../Textarea.js";
 
@@ -99,12 +91,21 @@ export function ToolFallbackRoot({
     </Collapsible>
   );
 }
-type ToolStatus = ToolCallMessagePartStatus["type"];
-const statusIconMap: Record<ToolStatus, LucideIcon> = {
-  running: LoaderIcon,
-  complete: CheckIcon,
-  incomplete: XCircleIcon,
-  "requires-action": AlertCircleIcon,
+const toolState = (
+  status: ToolCallMessagePartStatus | undefined,
+  isReplyQueued: boolean,
+): ComponentProps<typeof TaskStateIcon>["state"] => {
+  if (isReplyQueued) return "waiting";
+  switch (status?.type) {
+    case "running":
+      return "working";
+    case "requires-action":
+      return "waiting";
+    case "incomplete":
+      return status.reason === "cancelled" ? "cancelled" : "failed";
+    default:
+      return "done";
+  }
 };
 const formatToolDuration = (ms: number) => {
   if (ms < 1000) return "<1s";
@@ -130,17 +131,16 @@ export function ToolFallbackTrigger({ toolName, status, responseDeliveryStatus, 
   const statusType = status?.type ?? "complete";
   const isRunning = statusType === "running";
   const isCancelled = status?.type === "incomplete" && status.reason === "cancelled";
-  const StatusGlyph = statusIconMap[statusType];
-  const label =
-    responseDeliveryStatus === "queued"
-      ? "Reply queued, not sent yet"
-      : statusType === "running"
-        ? "Running tool"
-        : statusType === "requires-action"
-          ? "Waiting on tool"
-          : statusType === "incomplete"
-            ? `${isCancelled ? "Cancelled" : "Failed"} tool`
-            : "Used tool";
+  const isReplyQueued = responseDeliveryStatus === "queued";
+  const label = isReplyQueued
+    ? "Reply queued, not sent yet"
+    : statusType === "running"
+      ? "Running tool"
+      : statusType === "requires-action"
+        ? "Waiting on tool"
+        : statusType === "incomplete"
+          ? `${isCancelled ? "Cancelled" : "Failed"} tool`
+          : "Used tool";
   return (
     <CollapsibleTrigger
       data-slot="tool-fallback-trigger"
@@ -148,15 +148,12 @@ export function ToolFallbackTrigger({ toolName, status, responseDeliveryStatus, 
       render={
         <AnalyticsButton
           component="ToolFallbackTrigger"
-          className="aui-tool-fallback-trigger group/trigger flex w-fit max-w-full cursor-pointer origin-left items-start gap-2 rounded-sm px-1 py-1.5 text-sm text-muted-foreground transition-colors outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset [&:hover]:bg-accent hover:text-foreground"
+          className={cn(disclosureTrigger, "aui-tool-fallback-trigger w-fit max-w-full items-start")}
         />
       }
     >
       <RowIcon>
-        <StatusGlyph
-          aria-hidden="true"
-          className={cn("size-4 text-muted-foreground", isRunning && "animate-spin motion-reduce:animate-none")}
-        />
+        <TaskStateIcon state={toolState(status, isReplyQueued)} />
       </RowIcon>
       <span
         data-slot="tool-fallback-trigger-label"
@@ -196,7 +193,7 @@ export function ToolFallbackContent({ children, ...props }: ComponentProps<typeo
     >
       <div
         className={cn(
-          "flex flex-col gap-2 ps-6 pt-1 pb-2 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none",
+          "flex flex-col gap-2 ps-7 pe-1 pt-1 pb-2 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none",
           "group-data-open/collapsible-content:animate-in group-data-open/collapsible-content:fade-in-0 group-data-open/collapsible-content:blur-in-[2px] group-data-open/collapsible-content:slide-in-from-top-1",
           "group-data-closed/collapsible-content:animate-out group-data-closed/collapsible-content:fade-out-0 group-data-closed/collapsible-content:blur-out-[2px] group-data-closed/collapsible-content:slide-out-to-top-1",
           "group-data-closed/collapsible-content:animation-duration-(--animation-duration) group-data-open/collapsible-content:animation-duration-(--animation-duration)",
@@ -322,10 +319,10 @@ const approvalReceipt = (approval: NonNullable<ToolCallMessagePart["approval"]>)
   };
 };
 const receiptIcons = {
-  allowed: CheckIcon,
-  refused: XCircleIcon,
-  closed: CircleMinusIcon,
-} satisfies Record<ApprovalReceipt["outcome"], ElementType>;
+  allowed: <TaskStateIcon state="done" />,
+  refused: <XIcon className="size-4 text-muted-foreground" />,
+  closed: <TaskStateIcon state="cancelled" />,
+} satisfies Record<ApprovalReceipt["outcome"], ReactElement>;
 function ToolFallbackApprovalReceipt({
   approval,
   className,
@@ -339,7 +336,6 @@ function ToolFallbackApprovalReceipt({
     if (shouldFocus) receiptRef.current?.focus({ preventScroll: true });
   }, [approval.id, focusReceiptRef, receiptRef]);
   const receipt = approvalReceipt(approval);
-  const Icon = receiptIcons[receipt.outcome];
   const notes = [
     ...new Set(
       [approval.text, approval.reason].filter((value): value is string => typeof value === "string" && value !== ""),
@@ -351,18 +347,23 @@ function ToolFallbackApprovalReceipt({
       data-slot="tool-fallback-approval-receipt"
       data-outcome={receipt.outcome}
       tabIndex={-1}
-      className={cn("aui-tool-fallback-approval-receipt flex flex-col gap-1.5 pt-1", className)}
+      className={cn("aui-tool-fallback-approval-receipt flex flex-col gap-1.5 outline-none", className)}
       {...props}
     >
       {approval.prompt ? (
         <p className="aui-tool-fallback-approval-prompt text-muted-foreground whitespace-pre-line">{approval.prompt}</p>
       ) : null}
-      <p className="aui-tool-fallback-approval-receipt-label flex items-start gap-1.5">
-        <RowIcon aria-hidden>
-          <Icon className="size-3.5 text-muted-foreground" />
-        </RowIcon>
-        <span className="font-medium">{receipt.label}</span>
-        {receipt.option !== undefined ? <span className="text-muted-foreground">· {receipt.option}</span> : null}
+      <p className="aui-tool-fallback-approval-receipt-label flex items-start gap-2">
+        <RowIcon aria-hidden>{receiptIcons[receipt.outcome]}</RowIcon>
+        <span className="min-w-0 wrap-anywhere">
+          <span className="font-medium">{receipt.label}</span>
+          {receipt.option !== undefined ? (
+            <>
+              {"\u00a0"}
+              <span className="text-muted-foreground">· {receipt.option}</span>
+            </>
+          ) : null}
+        </span>
       </p>
       {approval.answers &&
         approval.questions?.map((question) => {
@@ -489,7 +490,7 @@ function ToolFallbackApprovalQuestions({
           Send
         </Button>
         {dismissible ? (
-          <Button variant="default" onClick={onDismiss} disabled={locked}>
+          <Button variant="outline" onClick={onDismiss} disabled={locked}>
             <XIcon aria-hidden="true" data-icon="inline-start" />
             Dismiss
           </Button>
@@ -607,7 +608,9 @@ function ToolFallbackApprovalImpl({
     );
   if (hidePendingApproval || !offersInterruptAction(status, approval, interrupt)) return null;
   const promptText = approval?.prompt ? (
-    <p className="aui-tool-fallback-approval-prompt text-foreground whitespace-pre-line">{approval.prompt}</p>
+    <p className="aui-tool-fallback-approval-prompt text-base font-medium text-foreground whitespace-pre-line">
+      {approval.prompt}
+    </p>
   ) : null;
   if (!canAnswer)
     return (
@@ -615,7 +618,7 @@ function ToolFallbackApprovalImpl({
         <div
           data-slot="tool-fallback-approval"
           tabIndex={-1}
-          className={cn("aui-tool-fallback-approval flex flex-col gap-2 pt-1", className)}
+          className={cn("aui-tool-fallback-approval flex flex-col gap-2 outline-none", className)}
           {...props}
           ref={setPendingGroup}
         >
@@ -694,7 +697,7 @@ function ToolFallbackApprovalImpl({
   const question = isQuestion(approval);
   const dismissible = question && respondToApproval != null && approval?.dismissible === true;
   const dismissButton = dismissible ? (
-    <Button variant="default" onClick={dismiss} disabled={locked}>
+    <Button variant="outline" onClick={dismiss} disabled={locked}>
       <XIcon aria-hidden="true" data-icon="inline-start" />
       Dismiss
     </Button>
@@ -729,7 +732,7 @@ function ToolFallbackApprovalImpl({
       <div
         data-slot="tool-fallback-approval"
         tabIndex={-1}
-        className={cn("aui-tool-fallback-approval flex flex-col gap-3 pt-1", className)}
+        className={cn("aui-tool-fallback-approval flex flex-col gap-3 outline-none", className)}
         {...props}
         ref={setPendingGroup}
       >
@@ -752,11 +755,11 @@ function ToolFallbackApprovalImpl({
       <div
         data-slot="tool-fallback-approval-confirm"
         tabIndex={-1}
-        className={cn("aui-tool-fallback-approval-confirm flex flex-col gap-2 pt-1", className)}
+        className={cn("aui-tool-fallback-approval-confirm flex flex-col gap-2 outline-none", className)}
         {...props}
         ref={setPendingGroup}
       >
-        <p className="aui-tool-fallback-approval-confirm-title font-semibold">
+        <p className="aui-tool-fallback-approval-confirm-title text-base font-medium">
           {confirmMeta?.title ?? `${approvalOptionLabel(confirming)}?`}
         </p>
         {confirmDescription && (
@@ -781,7 +784,7 @@ function ToolFallbackApprovalImpl({
             Confirm
           </Button>
           <Button
-            variant="default"
+            variant="outline"
             onClick={() => {
               focusPendingGroup();
               setConfirmingId(null);
@@ -803,7 +806,7 @@ function ToolFallbackApprovalImpl({
       <div
         data-slot="tool-fallback-approval"
         tabIndex={-1}
-        className={cn("aui-tool-fallback-approval flex flex-col gap-2 pt-1", className)}
+        className={cn("aui-tool-fallback-approval flex flex-col gap-2 outline-none", className)}
         {...props}
         ref={setPendingGroup}
       >
@@ -825,7 +828,7 @@ function ToolFallbackApprovalImpl({
             </Button>
           ))}
           {rejectOptions.length === 0 && !question && (
-            <Button variant="default" onClick={() => respond(false)} disabled={locked}>
+            <Button variant="outline" onClick={() => respond(false)} disabled={locked}>
               <XIcon aria-hidden="true" data-icon="inline-start" />
               Deny
             </Button>
@@ -844,7 +847,7 @@ function ToolFallbackApprovalImpl({
       <div
         data-slot="tool-fallback-approval"
         tabIndex={-1}
-        className={cn("aui-tool-fallback-approval flex flex-col gap-2 pt-1", className)}
+        className={cn("aui-tool-fallback-approval flex flex-col gap-2 outline-none", className)}
         {...props}
         ref={setPendingGroup}
       >
@@ -859,7 +862,7 @@ function ToolFallbackApprovalImpl({
     <div
       data-slot="tool-fallback-approval"
       tabIndex={-1}
-      className={cn("aui-tool-fallback-approval flex flex-col gap-2 pt-1", className)}
+      className={cn("aui-tool-fallback-approval flex flex-col gap-2 outline-none", className)}
       {...props}
       ref={setPendingGroup}
     >
@@ -869,7 +872,7 @@ function ToolFallbackApprovalImpl({
           <CheckIcon aria-hidden="true" data-icon="inline-start" />
           Allow
         </Button>
-        <Button variant="default" onClick={() => respond(false)} disabled={locked}>
+        <Button variant="outline" onClick={() => respond(false)} disabled={locked}>
           <XIcon aria-hidden="true" data-icon="inline-start" />
           Deny
         </Button>

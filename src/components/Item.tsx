@@ -170,8 +170,9 @@ function ItemTitle({
           ? "block min-w-0 max-w-full truncate text-start text-sm leading-snug font-medium underline-offset-4"
           : [
               !wrap && "overflow-x-clip overflow-y-visible control-text-trim",
-              "flex w-fit items-center gap-2 text-sm leading-snug font-medium underline-offset-4",
-              wrap && "min-w-0 max-w-full wrap-anywhere",
+              "flex w-fit gap-2 text-sm leading-snug font-medium underline-offset-4",
+              // An icon as tall as a line of the text stays centred on the first line, however many follow.
+              wrap ? "min-w-0 max-w-full items-start wrap-anywhere [&>svg]:h-[1lh] [&>svg]:shrink-0" : "items-center",
             ],
         className,
       )}

@@ -15,6 +15,7 @@ import { useId, type KeyboardEvent, type ReactElement, type ReactNode } from "re
 import type { IDensityProps } from "../../density/types.js";
 import { cn } from "../../utils/cn.js";
 import { Button } from "../Button.js";
+import { Label } from "../Label.js";
 import { Switch } from "../Switch.js";
 import { ToggleGroup, ToggleGroupItem } from "../ToggleGroup.js";
 import { ImageZoomControl } from "./ImageZoomControl.js";
@@ -94,18 +95,16 @@ function formatSize(size: IImageSize): string {
   return `${size.width} × ${size.height}`;
 }
 
+// Touch density pads controls too widely for a segmented control to fit a phone's line, so every control with an icon and
+// a label is padded less there, and all of them keep one gap between the two.
+const tightControlClasses =
+  "in-data-[density=touch]:@max-md:[--ag-control-gap:6px] in-data-[density=touch]:@max-md:[--ag-control-x:10px]";
 // On a phone a segmented control fills its line, sharing the extra width so its longest option still fits.
-const segmentClasses = "w-full *:grow @md:w-fit @md:*:grow-0";
-// Touch density pads controls too widely for a segmented control to fit a phone's line, so it is padded less there.
-const tightSegmentClasses = cn(
-  segmentClasses,
-  "in-data-[density=touch]:@max-md:[--ag-control-gap:6px] in-data-[density=touch]:@max-md:[--ag-control-x:10px]",
-);
+const segmentClasses = cn("w-full *:grow @md:w-fit @md:*:grow-0", tightControlClasses);
 // The modes need 322px with their icons and the zoom pair nearly as much; on a narrower stage their labels keep the line.
-const iconSegmentClasses = cn(
-  tightSegmentClasses,
-  "@max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden",
-);
+const iconSegmentClasses = cn(segmentClasses, "@max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden");
+// A small button's own gap is narrower than a segment's; the controls stand side by side, so they share the wider one.
+const buttonClasses = cn("grow gap-control-gap @md:grow-0", tightControlClasses);
 
 /** Comparison controls above the stage, so images get the full width: one line when wide, two below that. */
 export function ImageComparisonToolbar({
@@ -218,7 +217,7 @@ export function ImageComparisonToolbar({
               variant="outline"
               size="sm"
               density={density}
-              className="grow touch-none @md:grow-0"
+              className={cn("touch-none", buttonClasses)}
               aria-label={holdLabel}
               title={holdLabel}
               onPointerDown={(event) => {
@@ -255,7 +254,7 @@ export function ImageComparisonToolbar({
               size="sm"
               spacing={0}
               density={density}
-              className={tightSegmentClasses}
+              className={segmentClasses}
             >
               <ToggleGroupItem value="horizontal">
                 <Columns2Icon data-icon="inline-start" />
@@ -303,13 +302,15 @@ export function ImageComparisonToolbar({
             />
             {/* The status drops under the label, not under the switch, when both do not fit on one line. */}
             <div className="flex min-w-0 flex-wrap items-center gap-x-2">
-              <label
-                id={`${id}-differences-label`}
-                htmlFor={`${id}-differences`}
-                className="flex h-(--ag-switch-h) cursor-pointer items-center text-sm font-medium whitespace-nowrap select-none"
-              >
-                Highlight differences
-              </label>
+              <div className="group flex h-(--ag-switch-h) items-center" data-disabled={isUnavailable}>
+                <Label
+                  id={`${id}-differences-label`}
+                  htmlFor={`${id}-differences`}
+                  className="cursor-pointer whitespace-nowrap"
+                >
+                  Highlight differences
+                </Label>
+              </div>
               <p
                 id={`${id}-differences-status`}
                 role="status"
@@ -371,7 +372,7 @@ export function ImageComparisonToolbar({
               {onCommentActiveDifference && (
                 <Button
                   variant="outline"
-                  className="grow @md:grow-0"
+                  className={buttonClasses}
                   size="sm"
                   density={density}
                   aria-label={`Comment on change ${activeRegionIndex + 1} of ${regionCount}`}

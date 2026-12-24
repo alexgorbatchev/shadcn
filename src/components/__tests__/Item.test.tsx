@@ -142,3 +142,27 @@ test("an outlined row that opens something has a control's border, while a stati
   expect(border(screen.getByTestId("stretched").element())).toBe(tokenColour("--input"));
   expect(border(screen.getByRole("link", { name: "Open link" }).element())).toBe(tokenColour("--primary"));
 });
+
+test("the icon of a wrapped title is centred on the title's first line", async () => {
+  const text = "A long file name that wraps over several lines in a narrow list";
+  const screen = await render(
+    <div style={{ width: 200 }}>
+      <Item>
+        <ItemContent>
+          <ItemTitle wrap>
+            <svg data-testid="icon" className="size-4" viewBox="0 0 1 1" />
+            <span>{text}</span>
+          </ItemTitle>
+        </ItemContent>
+      </Item>
+    </div>,
+  );
+  const range = document.createRange();
+  range.selectNodeContents(screen.getByText(text).element());
+  const lines = [...range.getClientRects()];
+  const icon = screen.getByTestId("icon").element().getBoundingClientRect();
+  expect(lines.length).toBeGreaterThan(2);
+  const first = lines[0];
+  if (!first) throw new Error("Expected a wrapped title");
+  expect(Math.abs((icon.top + icon.bottom) / 2 - (first.top + first.bottom) / 2)).toBeLessThanOrEqual(1);
+});

@@ -4,7 +4,7 @@ import { CheckIcon } from "lucide-react";
 import { hotkeysCoreFeature, selectionFeature, syncDataLoaderFeature } from "@headless-tree/core";
 import { useTree } from "@headless-tree/react";
 import { cn } from "../../utils/cn.js";
-import { Input } from "../Input.js";
+import { SearchField } from "../SearchField.js";
 import { Tree } from "./Tree.js";
 import { TreeItem } from "./TreeItem.js";
 
@@ -148,15 +148,15 @@ export function TreeSelect({
       data-slot="tree-select"
       className={cn("flex min-w-0 flex-col gap-2", grow && "min-h-0 flex-1")}
     >
-      <Input
+      <SearchField
         id={filterId}
-        type="search"
-        aria-label={filterLabel}
+        label={filterLabel}
+        clearLabel="Clear filter"
         placeholder={filterPlaceholder}
         value={filter}
         disabled={isDisabled}
         autoComplete="off"
-        onChange={(event) => setFilter(event.target.value)}
+        onValueChange={setFilter}
         onKeyDown={(event) => {
           if (event.key !== "ArrowDown") return;
           const target =

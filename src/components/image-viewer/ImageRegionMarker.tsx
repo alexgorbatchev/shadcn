@@ -11,11 +11,11 @@ const imageRegionMarkerVariants = cva(
     variants: {
       variant: {
         /** A saved comment's region. */
-        comment: "bg-primary/10 outline-primary",
+        comment: "bg-primary/10 outline-primary [--region-edge:var(--primary)]",
         /** A region being drawn or placed, before it has a comment. */
-        draft: "bg-primary/10 outline-dashed outline-primary",
+        draft: "bg-primary/10 outline-dashed outline-primary [--region-edge:var(--primary)]",
         /** A changed region found by comparing two images. */
-        difference: "bg-warning/5 outline-dashed outline-warning/80",
+        difference: "bg-warning/5 outline-dashed outline-warning/80 [--region-edge:var(--warning)]",
       },
     },
     defaultVariants: { variant: "comment" },
@@ -93,8 +93,8 @@ export interface IImageRegionMarkerBadgeProps extends ComponentProps<"div"> {
 }
 
 /**
- * Holds an interactive control, such as a comment-count button, beside an `ImageRegionMarker`. It carries the
- * marker's outline and halo, so its edge stays visible on light and dark screenshots. Position it with `position`
+ * Holds an interactive control, such as a comment-count button, beside an `ImageRegionMarker`. Inside a marker it
+ * carries that marker's outline colour and halo, so its edge stays visible on light and dark screenshots. Position it with `position`
  * relative to the marker's box; it receives pointer events although the marker does not, unless `interactive` is
  * `false`.
  */
@@ -110,7 +110,7 @@ export function ImageRegionMarkerBadge({
       data-slot="image-region-marker-badge"
       data-interactive={interactive}
       className={cn(
-        "absolute z-10 rounded-sm shadow-[0_0_0_4px_var(--background)] outline-2 outline-primary forced-colors:outline-[Highlight]",
+        "absolute z-10 rounded-sm shadow-[0_0_0_4px_var(--background)] outline-2 outline-(--region-edge,var(--primary)) forced-colors:outline-[Highlight]",
         interactive ? "pointer-events-auto" : "pointer-events-none",
         className,
       )}

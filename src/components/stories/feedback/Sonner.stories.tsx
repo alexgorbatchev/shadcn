@@ -1,3 +1,13 @@
+import {
+  ArchiveIcon,
+  CheckIcon,
+  DownloadIcon,
+  ExternalLinkIcon,
+  PlusIcon,
+  Trash2Icon,
+  UploadIcon,
+  XIcon,
+} from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { useState } from "react";
@@ -25,6 +35,7 @@ const meta: Meta<typeof Sonner> = {
             })
           }
         >
+          <CheckIcon data-icon="inline-start" />
           Save changes
         </Button>
         <output aria-label="Result">{isUndone ? "Undone" : "Saved"}</output>
@@ -68,9 +79,13 @@ export const Variants: Story = {
           toast.error("Error", { toasterId: args.id });
         }}
       >
+        <PlusIcon data-icon="inline-start" />
         Create notifications
       </Button>
-      <Button onClick={() => toast.dismiss()}>Dismiss notifications</Button>
+      <Button onClick={() => toast.dismiss()}>
+        <XIcon data-icon="inline-start" />
+        Dismiss notifications
+      </Button>
     </>
   ),
   play: async ({ canvasElement }) => {
@@ -103,10 +118,17 @@ export const PromiseSuccess: Story = {
             })
           }
         >
+          <UploadIcon data-icon="inline-start" />
           Start upload
         </Button>
-        <Button onClick={() => upload.resolve("report.csv")}>Complete upload</Button>
-        <Button onClick={() => upload.reject(new Error("Upload failed"))}>Fail upload</Button>
+        <Button onClick={() => upload.resolve("report.csv")}>
+          <CheckIcon data-icon="inline-start" />
+          Complete upload
+        </Button>
+        <Button onClick={() => upload.reject(new Error("Upload failed"))}>
+          <XIcon data-icon="inline-start" />
+          Fail upload
+        </Button>
       </>
     );
   },
@@ -149,6 +171,7 @@ export const Cancel: Story = {
             })
           }
         >
+          <Trash2Icon data-icon="inline-start" />
           Request deletion
         </Button>
         <output aria-label="Deletion result">{isCancelled ? "Report kept" : "Awaiting decision"}</output>
@@ -171,6 +194,7 @@ export const UpdateInPlace: Story = {
       <>
         <Sonner {...args} />
         <Button onClick={() => setUploadId(toast.loading("Uploading report", { toasterId: args.id }))}>
+          <UploadIcon data-icon="inline-start" />
           Start upload
         </Button>
         <Button
@@ -182,6 +206,7 @@ export const UpdateInPlace: Story = {
             })
           }
         >
+          <CheckIcon data-icon="inline-start" />
           Complete upload
         </Button>
       </>
@@ -241,9 +266,13 @@ export const CollapsedStack: Story = {
           toast("Latest notification", { toasterId: args.id });
         }}
       >
+        <PlusIcon data-icon="inline-start" />
         Create stack
       </Button>
-      <Button onClick={() => toast.dismiss()}>Dismiss stack</Button>
+      <Button onClick={() => toast.dismiss()}>
+        <XIcon data-icon="inline-start" />
+        Dismiss stack
+      </Button>
     </>
   ),
   play: async ({ canvasElement }) => {
@@ -289,6 +318,7 @@ export const AutoDismiss: Story = {
             })
           }
         >
+          <PlusIcon data-icon="inline-start" />
           Create notification
         </Button>
         <output aria-label="Automatic close result">{autoClosedId ?? "Not closed automatically"}</output>
@@ -346,6 +376,7 @@ export const CustomContent: Story = {
                         toast.dismiss(id);
                       }}
                     >
+                      <ExternalLinkIcon data-icon="inline-start" />
                       Open report
                     </Button>
                   </ItemActions>
@@ -355,6 +386,7 @@ export const CustomContent: Story = {
             )
           }
         >
+          <DownloadIcon data-icon="inline-start" />
           Export report
         </Button>
         <output aria-label="Report result">{isReportOpen ? "Report opened" : "Report closed"}</output>
@@ -393,6 +425,7 @@ export const PauseOnHover: Story = {
             });
           }}
         >
+          <PlusIcon data-icon="inline-start" />
           Create notifications
         </Button>
         <output aria-label="Upload close result">{isUploadClosed ? "Upload closed" : "Upload open"}</output>
@@ -438,6 +471,7 @@ export const AnnouncedByApplication: Story = {
             setAnnouncement("Archived Pricing. Undo is in Notifications.");
           }}
         >
+          <ArchiveIcon data-icon="inline-start" />
           Archive page
         </Button>
       </>

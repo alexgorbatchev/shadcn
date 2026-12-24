@@ -1,7 +1,7 @@
 import { useState, type ComponentProps, type ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, within, waitFor } from "storybook/test";
-import { CheckIcon, CircleAlertIcon, PlusIcon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon, CircleAlertIcon, EyeIcon, PencilIcon, PlusIcon, RefreshCwIcon } from "lucide-react";
 import { Alert, AlertDescription } from "../../Alert";
 import { FormDialog } from "../../FormDialog";
 import { Input } from "../../Input";
@@ -25,7 +25,10 @@ const meta: Meta<typeof FormDialog> = {
     const [open, setOpen] = useState(false);
     return (
       <>
-        <Button onClick={() => setOpen(true)}>Edit project</Button>
+        <Button onClick={() => setOpen(true)}>
+          <PencilIcon data-icon="inline-start" />
+          Edit project
+        </Button>
         <FormDialog
           {...args}
           open={open}
@@ -78,7 +81,12 @@ export const ConsentOnly: Story = {
   args: {
     onSubmit: undefined,
     submitLabel: undefined,
-    primaryAction: <Button onClick={fixture_formDialogAction}>Review changes</Button>,
+    primaryAction: (
+      <Button onClick={fixture_formDialogAction}>
+        <EyeIcon data-icon="inline-start" />
+        Review changes
+      </Button>
+    ),
   },
   play: async ({ canvasElement, userEvent, args }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Edit project" }));
@@ -220,9 +228,19 @@ function ErrorDialog(args: ComponentProps<typeof FormDialog>): ReactElement {
       {...args}
       open
       error={current && renderErrorLines(current.lines)}
-      errorAction={current?.hasAction && <Button onClick={onReload}>Reload project</Button>}
+      errorAction={
+        current?.hasAction && (
+          <Button onClick={onReload}>
+            <RefreshCwIcon data-icon="inline-start" />
+            Reload project
+          </Button>
+        )
+      }
     >
-      <Button onClick={() => setIndex((shown) => shown + 1)}>Next error</Button>
+      <Button onClick={() => setIndex((shown) => shown + 1)}>
+        <ArrowRightIcon data-icon="inline-start" className="rtl:rotate-180" />
+        Next error
+      </Button>
     </FormDialog>
   );
 }
@@ -233,7 +251,8 @@ async function expectIconBesideMessage(alert: HTMLElement): Promise<void> {
   const lineHeight = Number.parseFloat(getComputedStyle(message).lineHeight);
   await expect(Math.round(rect.height / lineHeight)).toBe(Number(message.dataset.message));
   const icon = (alert.querySelector("svg") as SVGElement).getBoundingClientRect();
-  const offset = Math.abs(icon.top + icon.height / 2 - (rect.top + rect.height / 2));
+  // The icon stays on the first line, however many follow it.
+  const offset = Math.abs(icon.top + icon.height / 2 - (rect.top + lineHeight / 2));
   await expect(offset, `${message.dataset.message} lines`).toBeLessThanOrEqual(1);
   await expect(rect.left - icon.right).toBeCloseTo(8, 0);
   const action = within(alert).queryByRole("button", { name: "Reload project" });
@@ -243,7 +262,7 @@ async function expectIconBesideMessage(alert: HTMLElement): Promise<void> {
 }
 
 /**
- * `errorAction` stands below the error's message and leaves the icon centred on the message. Both are in the one alert,
+ * `errorAction` stands below the error's message and leaves the icon on the first line of the message. Both are in the one alert,
  * so the action's label is announced after the message. Using the action does not submit the form.
  */
 export const ErrorActionLight: Story = {
@@ -276,7 +295,10 @@ export const ErrorActionKeyboard: Story = {
     error: renderErrorLines(1),
     errorAction: (
       <>
-        <Button onClick={onReload}>Reload project</Button>
+        <Button onClick={onReload}>
+          <RefreshCwIcon data-icon="inline-start" />
+          Reload project
+        </Button>
         <button type="button" onClick={onReload}>
           Reload settings
         </button>
@@ -319,7 +341,14 @@ export const ErrorActionNumber: Story = {
 
 /** Without an error there is no alert, and its action is not shown. */
 export const ErrorActionWithoutError: Story = {
-  args: { errorAction: <Button>Reload project</Button> },
+  args: {
+    errorAction: (
+      <Button>
+        <RefreshCwIcon data-icon="inline-start" />
+        Reload project
+      </Button>
+    ),
+  },
   play: async ({ canvasElement, userEvent }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Edit project" }));
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Edit project" });
@@ -335,7 +364,12 @@ export const ErrorActionInScrollingBody: Story = {
   args: {
     children: Array.from({ length: 60 }, (_, index) => <p key={index}>Project detail {index + 1}</p>),
     error: renderErrorLines(2),
-    errorAction: <Button>Reload project</Button>,
+    errorAction: (
+      <Button>
+        <RefreshCwIcon data-icon="inline-start" />
+        Reload project
+      </Button>
+    ),
   },
   play: async ({ canvasElement, userEvent }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Edit project" }));

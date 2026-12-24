@@ -1,4 +1,5 @@
 import { expect, test } from "vitest";
+import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { TableCell, TableHead, TableRow } from "../Table";
 import { VirtualTable } from "../virtual-table/VirtualTable";
@@ -58,4 +59,41 @@ test("rows mounting above the viewport leave the scroll position where scrolling
     await nextFrames(10);
     expect({ name, moved: Math.round(rowTop(name) - before) }).toEqual({ name, moved: 100 });
   }
+});
+
+test("keyboard focus draws one ring around the whole scroll region, above its header and rows", async () => {
+  const screen = await render(
+    <div className="w-80">
+      <VirtualTable
+        label="Rows"
+        items={ROWS}
+        getItemKey={(row) => row}
+        maxHeight={200}
+        estimateRowHeight={30}
+        header={
+          <TableRow>
+            <TableHead>Row</TableHead>
+          </TableRow>
+        }
+        renderRow={(row, rowProps) => (
+          <TableRow {...rowProps}>
+            <TableCell>{`Row ${row}`}</TableCell>
+          </TableRow>
+        )}
+      />
+    </div>,
+  );
+  const region = screen.getByRole("region", { name: "Rows" }).element();
+  await userEvent.keyboard("{Tab}");
+  expect(region).toHaveFocus();
+  const ring = region.nextElementSibling;
+  if (!ring) throw new Error("Expected a ring layer after the scroll region");
+  expect(getComputedStyle(ring).outlineStyle).toBe("solid");
+  expect(Number.parseFloat(getComputedStyle(ring).outlineWidth)).toBeGreaterThanOrEqual(2);
+  const area = region.getBoundingClientRect();
+  const layer = ring.getBoundingClientRect();
+  for (const side of ["left", "top", "right", "bottom"] as const) expect(layer[side]).toBeCloseTo(area[side], 0);
+  // The layer never takes a press from the rows it covers.
+  const hit = document.elementFromPoint(area.left + 20, area.top + area.height / 2);
+  expect(region.contains(hit)).toBe(true);
 });

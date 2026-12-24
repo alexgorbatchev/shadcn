@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps, ReactElement } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { useId, useRef, useState } from "react";
-import { MoreHorizontalIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, MoreHorizontalIcon, MoveHorizontalIcon } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "../../Dialog";
 import {
   DropdownMenu,
@@ -45,6 +45,7 @@ import { Checkbox } from "../../Checkbox";
 import { Input } from "../../Input";
 import { Field, FieldGroup, FieldLabel } from "../../Field";
 import { OptionSelect } from "../../OptionSelect";
+import { TableSortButton } from "../../TableSortButton";
 import { fixture_invoices } from "../fixtures";
 import { chooseOption } from "../helpers";
 
@@ -190,9 +191,9 @@ const invoiceColumns = invoiceColumnHelper.columns([
   }),
   invoiceColumnHelper.accessor("email", {
     header: ({ column }) => (
-      <Button variant="ghost" onClick={column.getToggleSortingHandler()}>
+      <TableSortButton direction={column.getIsSorted() || undefined} onClick={column.getToggleSortingHandler()}>
         Email
-      </Button>
+      </TableSortButton>
     ),
     cell: (context) => context.getValue(),
     filterFn: "includesString",
@@ -200,9 +201,9 @@ const invoiceColumns = invoiceColumnHelper.columns([
   }),
   invoiceColumnHelper.accessor("amount", {
     header: ({ column }) => (
-      <Button variant="ghost" onClick={column.getToggleSortingHandler()}>
+      <TableSortButton direction={column.getIsSorted() || undefined} onClick={column.getToggleSortingHandler()}>
         Amount
-      </Button>
+      </TableSortButton>
     ),
     cell: (context) =>
       new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(context.getValue()),
@@ -353,9 +354,11 @@ function InvoiceTable({ records = fixture_invoices, hasRowActions = false, ...ar
       </output>
       <Field orientation="horizontal">
         <Button variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>
+          <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" />
           Previous invoices
         </Button>
         <Button variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
+          <ArrowRightIcon aria-hidden="true" data-icon="inline-start" />
           Next invoices
         </Button>
       </Field>
@@ -580,7 +583,10 @@ export const ResponsiveColumns: Story = {
     const [isWide, setWide] = useState(false);
     return (
       <>
-        <Button onClick={() => setWide(!isWide)}>Resize table</Button>
+        <Button onClick={() => setWide(!isWide)}>
+          <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start" />
+          Resize table
+        </Button>
         <div className={isWide ? "w-[600px]" : "w-[350px]"}>
           <Table>
             <TableHeader>
@@ -621,7 +627,10 @@ export const ResponsiveColumnWidths: Story = {
     const [isWide, setWide] = useState(false);
     return (
       <>
-        <Button onClick={() => setWide(!isWide)}>Resize table</Button>
+        <Button onClick={() => setWide(!isWide)}>
+          <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start" />
+          Resize table
+        </Button>
         {/* The outer width differs from the table container, as when a scroll viewport narrows the table. */}
         <div className={isWide ? "w-[420px]" : "w-[390px]"}>
           <Table layout="fixed">

@@ -1,5 +1,5 @@
 import { AnalyticsLink } from "../../analytics/AnalyticsLink.js";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
+import { ImageGeneratingLabel } from "./ImageGeneratingLabel.js";
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { useState, useEffect, useRef, type ComponentProps, type JSX, type PropsWithChildren } from "react";
 import { Button } from "../../Button.js";
@@ -239,8 +239,7 @@ export function ImageGenerating(): JSX.Element {
       data-slot="image-generating"
       className={cn("bg-secondary flex min-h-32 items-center justify-center p-4")}
     >
-      <DecorativeSpinner />
-      <span className="sr-only">Generating image…</span>
+      <ImageGeneratingLabel />
     </div>
   );
 }

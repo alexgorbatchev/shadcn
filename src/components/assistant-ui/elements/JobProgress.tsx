@@ -1,13 +1,12 @@
 import { Button } from "../../Button.js";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import { Progress } from "../../Progress.js";
 import { formatJobElapsed } from "../utils/formatJobElapsed.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
-import { CheckIcon, CircleAlertIcon, CircleSlashIcon, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
-import { paper } from "./constants.js";
+import { card } from "./constants.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 import { clamp, pct, progressOf, take } from "../utils/range.js";
 export interface IJobStage {
   name: string;
@@ -50,23 +49,15 @@ export function JobProgress({
       data-testid="JobProgress"
       data-slot="job-progress"
       data-state={state}
-      className={cn(paper, "flex w-full max-w-sm flex-col gap-3 rounded-md p-4")}
+      className={cn(card, "max-w-sm gap-3")}
       {...props}
     >
       <div className="flex items-center gap-2.5">
-        {outcome?.status === "partial" ? (
-          <CircleAlertIcon aria-hidden="true" className={cn("size-4")} />
-        ) : outcome?.status === "failed" ? (
-          <XIcon aria-hidden="true" className={cn("size-4", "text-destructive")} />
-        ) : outcome?.status === "cancelled" ? (
-          <CircleSlashIcon aria-hidden="true" className={cn("size-4")} />
-        ) : !running ? (
-          <CheckIcon aria-hidden="true" className={cn("size-4", "text-success")} />
-        ) : (
-          <DecorativeSpinner />
-        )}
+        <TaskStateIcon
+          state={running ? "working" : outcome && outcome.status !== "success" ? outcome.status : "done"}
+        />
         <span className="min-w-0 flex-1 truncate text-base font-medium">{title}</span>
-        <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>
+        <span className={"shrink-0 text-sm text-muted-foreground tabular-nums"}>
           {elapsed ? <time dateTime={elapsed.dateTime}>{elapsed.label}</time> : !running ? statusWord : eta}
         </span>
         {running && onCancel ? (
@@ -95,7 +86,7 @@ export function JobProgress({
       <div className="flex flex-col gap-0.5">
         <div className="flex flex-wrap gap-x-3 gap-y-1">
           {stages.map((item, i) => (
-            <span key={item.name} className={cn(mono, i === stage ? "text-foreground/90" : "text-muted-foreground")}>
+            <span key={item.name} className={cn("text-sm", i === stage ? "text-foreground" : "text-muted-foreground")}>
               {item.name}
             </span>
           ))}
@@ -105,7 +96,7 @@ export function JobProgress({
         ) : null}
       </div>
       {outcome?.summary ? (
-        <p className="text-foreground/60 text-base leading-snug break-words">{outcome.summary}</p>
+        <p className="text-sm leading-snug break-words text-muted-foreground">{outcome.summary}</p>
       ) : null}
       <span className="sr-only" role="status">
         {announcement}

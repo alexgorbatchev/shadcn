@@ -2,6 +2,7 @@ import { within } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor } from "storybook/test";
 import { TraceWaterfall } from "../../../../assistant-ui/elements/TraceWaterfall.js";
+import { expectSameEnd } from "../geometry.js";
 const meta: Meta<typeof TraceWaterfall> = {
   component: TraceWaterfall,
   render: (args) => <TraceWaterfall {...args} />,
@@ -19,6 +20,8 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
     await waitFor(() => expect(canvas.getByText("Read source")).toBeVisible());
+    await expect(canvas.getByText("100ms")).toBeVisible();
+    await waitFor(() => expectSameEnd(canvas.getByText("200ms"), canvas.getByText("100ms")));
   },
 };
 export const FailedSpan: Story = {

@@ -16,6 +16,9 @@ export const ImagePreview: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const trigger = await canvas.findByRole("button", { name: "Preview diagram.svg" });
+    const picture = trigger.querySelector("img")?.getBoundingClientRect();
+    await expect(picture?.width).toBeCloseTo(trigger.clientWidth, 0);
+    await expect(picture?.height).toBeCloseTo(trigger.clientHeight, 0);
     await userEvent.click(trigger);
     const dialog = await canvas.findByRole("dialog", { name: "Preview diagram.svg" });
     await waitFor(() => expect(within(dialog).getByRole("img", { name: "Preview of diagram.svg" })).toBeVisible());

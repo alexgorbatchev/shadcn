@@ -33,7 +33,16 @@ function Table({
       <table
         data-slot="table"
         dir={dir}
-        className={cn("w-full caption-bottom text-sm", layout === "fixed" && "table-fixed", className)}
+        className={cn(
+          "w-full caption-bottom text-sm",
+          // What the rows draw at their leading edge, which every row's first cell keeps clear of; see TableRow.
+          "[--table-lane:3px] has-[>*>[data-stripe-lane]]:[--table-lane:7px]",
+          layout === "fixed"
+            ? "table-fixed"
+            : // The column of row checkboxes takes no spare width, so the next column never moves with the rows' content.
+              "[&>thead>tr>th:has(>[role=checkbox])]:w-px",
+          className,
+        )}
         {...props}
       />
     </div>
@@ -87,17 +96,20 @@ type TableRowProps = ComponentProps<"tr"> &
   IDensityProps & {
     /**
      * A CSS color drawn as a 4 px stripe at the row's leading edge, such as a track's label color. A selected row
-     * keeps its selection edge and draws the stripe just inside it.
+     * keeps its selection edge and draws the stripe just inside it. Where some rows have no color, pass `undefined` on
+     * those: a table with a `stripe` on any row, set or not, keeps room for it in every row, so its columns never move.
      */
     stripe?: string;
   };
 
-function TableRow({ density, className, stripe, style, ...props }: TableRowProps): ReactElement {
+function TableRow(rowProps: TableRowProps): ReactElement {
+  const { density, className, stripe, style, ...props } = rowProps;
   return (
     <tr
       data-density={density}
       data-slot="table-row"
       data-stripe={stripe ? "" : undefined}
+      data-stripe-lane={"stripe" in rowProps ? "" : undefined}
       style={stripe ? { ...style, ["--row-stripe" as string]: stripe } : style}
       className={cn(
         "border-b transition-colors outline-none hover:bg-muted/50 has-aria-expanded:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
@@ -105,6 +117,7 @@ function TableRow({ density, className, stripe, style, ...props }: TableRowProps
         // theme.css, which would otherwise draw it outside.
         "forced-colors:focus-visible:-outline-offset-2!",
         selectedRowClasses,
+        "*:[--row-lane:0px] [&>:first-child]:[--row-lane:calc(var(--table-lane,3px)+5px)]",
         "data-stripe:[&>td:first-child]:shadow-[inset_calc(4*var(--row-lead))_0_0_var(--row-stripe)] data-stripe:[&:is([aria-selected=true],[data-state=selected])>td:first-child]:shadow-[inset_calc(3*var(--row-lead))_0_0_var(--primary),inset_calc(7*var(--row-lead))_0_0_var(--row-stripe)]",
         className,
       )}
@@ -173,8 +186,11 @@ function TableHead({
       data-density={density}
       data-slot="table-head"
       className={cn(
-        "h-control-lg px-(--ag-cell-x) leading-(--ag-cell-leading) font-semibold whitespace-nowrap text-foreground [&:has([role=checkbox])]:pe-0 [&_[data-slot=button]]:font-[weight:inherit]",
+        "h-control-lg ps-[max(var(--ag-cell-x),var(--row-lane,0px))] pe-(--ag-cell-x) leading-(--ag-cell-leading) font-semibold whitespace-nowrap text-foreground [&:has([role=checkbox])]:pe-0 [&_[data-slot=button]]:font-[weight:inherit]",
         alignmentClasses[textAlign],
+        // A sort icon has 4px of empty space beside its drawing; without it, the drawing ends on the same edge as the
+        // values below.
+        textAlign === "end" && "[&_[data-size=inline]>svg:last-child]:-me-1",
         verticalAlignmentClasses[verticalAlign],
         truncate && "truncate",
         wrap && "whitespace-normal",
@@ -203,7 +219,7 @@ function TableCell({
       data-density={density}
       data-slot="table-cell"
       className={cn(
-        "px-(--ag-cell-x) py-control-gap leading-(--ag-cell-leading) whitespace-nowrap [&:has([role=checkbox])]:pe-0",
+        "ps-[max(var(--ag-cell-x),var(--row-lane,0px))] pe-(--ag-cell-x) py-control-gap leading-(--ag-cell-leading) whitespace-nowrap [&:has([role=checkbox])]:pe-0",
         textAlign && alignmentClasses[textAlign],
         verticalAlignmentClasses[verticalAlign],
         truncate && "truncate",

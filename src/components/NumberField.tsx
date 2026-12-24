@@ -44,7 +44,7 @@ function NumberFieldGroup({
       data-slot="number-field-group"
       className={(state) =>
         cn(
-          "flex h-control min-w-0 items-stretch rounded-sm border border-input bg-background text-foreground transition-colors dark:bg-secondary dark:data-disabled:bg-transparent focus-within:border-ring focus-within:ring-1 focus-within:ring-ring data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:bg-transparent data-disabled:text-muted-foreground motion-reduce:transition-none",
+          "group/number-field flex h-control min-w-0 items-stretch rounded-sm border border-input bg-field text-foreground transition-colors data-readonly:not-data-disabled:not-focus-within:border-border data-readonly:not-data-disabled:bg-muted focus-within:border-ring focus-within:ring-1 focus-within:ring-ring data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:bg-transparent data-disabled:text-muted-foreground motion-reduce:transition-none",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -64,7 +64,7 @@ function NumberFieldInput({
       data-slot="number-field-input"
       className={(state) =>
         cn(
-          "min-w-0 flex-1 bg-transparent px-control-x text-center text-base text-ellipsis tabular-nums outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed",
+          "min-w-0 flex-1 bg-transparent px-control-x text-start group-has-data-[slot=number-field-decrement]/number-field:text-center text-base text-ellipsis tabular-nums outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -85,7 +85,7 @@ function NumberFieldDecrement({
       data-slot="number-field-decrement"
       className={(state) =>
         cn(
-          "flex w-control shrink-0 items-center justify-center rounded-s-sm outline-none hover:bg-muted focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5",
+          "flex w-control shrink-0 items-center justify-center rounded-s-sm outline-none hover:bg-muted focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:text-muted-foreground [&_svg]:size-3.5",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -108,7 +108,7 @@ function NumberFieldIncrement({
       data-slot="number-field-increment"
       className={(state) =>
         cn(
-          "flex w-control shrink-0 items-center justify-center rounded-e-sm outline-none hover:bg-muted focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-3.5",
+          "flex w-control shrink-0 items-center justify-center rounded-e-sm outline-none hover:bg-muted focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:text-muted-foreground [&_svg]:size-3.5",
           typeof className === "function" ? className(state) : className,
         )
       }

@@ -5,7 +5,7 @@ import type { ReactElement } from "react";
 import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { cn } from "../utils/cn.js";
 import { wrapControlText } from "../utils/wrapControlText.js";
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
+import { DisclosureChevron, disclosureContentClassName, disclosureHeaderClassName } from "./DisclosureHeader.js";
 
 type AccordionProps = IAnalyticsProps & AccordionPrimitive.Root.Props & IDensityProps;
 
@@ -66,31 +66,12 @@ function AccordionTrigger({
         data-slot="accordion-trigger"
         data-chevron-placement={chevronPlacement}
         className={(state) =>
-          cn(
-            "group/accordion-trigger relative flex min-w-0 flex-1 items-start border border-transparent bg-muted px-control-x py-2.5 text-start text-sm font-semibold text-foreground wrap-break-word transition-colors outline-none hover:not-data-disabled:underline focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset data-disabled:cursor-not-allowed data-disabled:opacity-50 control-text-trim **:data-[slot=accordion-trigger-icon]:size-4 **:data-[slot=accordion-trigger-icon]:text-muted-foreground",
-            chevronPlacement === "end" ? "justify-between" : "justify-start gap-2",
-            typeof className === "function" ? className(state) : className,
-          )
+          cn(disclosureHeaderClassName, typeof className === "function" ? className(state) : className)
         }
         {...props}
       >
         {wrapControlText(children)}
-        <span
-          data-slot="accordion-trigger-icon-wrap"
-          className={cn(
-            "pointer-events-none inline-flex h-[1cap] shrink-0 items-center",
-            chevronPlacement === "end" && "ms-auto",
-          )}
-        >
-          <ChevronDownIcon
-            data-slot="accordion-trigger-icon"
-            className="pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
-          />
-          <ChevronUpIcon
-            data-slot="accordion-trigger-icon"
-            className="pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
-          />
-        </span>
+        <DisclosureChevron placement={chevronPlacement} />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );
@@ -111,7 +92,12 @@ function AccordionContent({ density, className, children, ...props }: AccordionC
       }
       {...props}
     >
-      <div className="min-w-0 px-[calc(var(--ag-control-x)+1px)] pt-3 pb-4 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&>p:not(:last-child)]:mb-4">
+      <div
+        className={cn(
+          disclosureContentClassName,
+          "[&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&>p:not(:last-child)]:mb-4",
+        )}
+      >
         {children}
       </div>
     </AccordionPrimitive.Panel>

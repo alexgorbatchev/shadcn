@@ -42,7 +42,6 @@ export const Default: Story = {
     await expect(canvas.getByRole("tabpanel", { name: "Workspace" })).toHaveTextContent("Configure your workspace.");
     await expect(args.onValueChange).toHaveBeenLastCalledWith("workspace", expect.anything());
     await expect(canvas.getByRole("tab", { name: "Review" })).toHaveAttribute("aria-disabled", "true");
-    await expect(canvas.getByRole("tab", { name: "Review" })).toHaveStyle({ opacity: "0.5" });
   },
 };
 /** Steps that do not fit beside each other continue on the next row. */

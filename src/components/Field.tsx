@@ -7,6 +7,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "../utils/cn.js";
 import { wrapControlText } from "../utils/wrapControlText.js";
 
+import { choiceLabelCardClasses } from "./choiceClasses.js";
 import { Label } from "./Label.js";
 import { Separator } from "./Separator.js";
 
@@ -57,20 +58,24 @@ function FieldGroup({ density, className, columns = 1, ...props }: FieldGroupPro
   );
 }
 
-const fieldVariants = cva("group/field flex w-full gap-2 data-[invalid=true]:text-destructive", {
-  variants: {
-    orientation: {
-      vertical: "flex-col [&>:where(:not([role=checkbox],[role=radio],[role=switch],.sr-only))]:w-full",
-      horizontal:
-        "flex-row items-center has-[>[data-slot=field-content]]:items-start *:data-[slot=field-label]:min-w-min *:data-[slot=field-label]:flex-auto has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px has-[>[data-slot=switch][data-size=default]]:*:data-[slot=field-content]:pt-[max(0px,calc((var(--ag-switch-h)-1.375*var(--ag-control-text))/2))]",
-      responsive:
-        "flex-col [&>:where(:not([role=checkbox],[role=radio],[role=switch],.sr-only))]:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>:where(:not([role=checkbox],[role=radio],[role=switch],.sr-only))]:w-auto @md/field-group:has-[>[data-slot=field-content]]:items-start @md/field-group:*:data-[slot=field-label]:min-w-min @md/field-group:*:data-[slot=field-label]:flex-auto @md/field-group:has-[>[data-slot=field-content]]:[&>[role=checkbox],[role=radio]]:mt-px @md/field-group:has-[>[data-slot=switch][data-size=default]]:*:data-[slot=field-content]:pt-[max(0px,calc((var(--ag-switch-h)-1.375*var(--ag-control-text))/2))]",
+const fieldVariants = cva(
+  "group/field flex w-full gap-x-2 gap-y-[min(8px,calc(var(--ag-field-gap)-8px))] data-[invalid=true]:text-destructive",
+  {
+    variants: {
+      orientation: {
+        vertical: "flex-col [&>:where(:not([role=checkbox],[role=radio],[role=switch],.sr-only))]:w-full",
+        // A choice control's own baseline puts its middle on the capitals of its label's first line.
+        horizontal:
+          "flex-row items-center not-has-[>:is([role=checkbox],[role=radio],[role=switch])]:has-[>[data-slot=field-content]]:items-start has-[>:is([role=checkbox],[role=radio],[role=switch])]:items-baseline *:data-[slot=field-label]:min-w-min *:data-[slot=field-label]:flex-auto",
+        responsive:
+          "flex-col [&>:where(:not([role=checkbox],[role=radio],[role=switch],.sr-only))]:w-full @md/field-group:flex-row @md/field-group:items-center @md/field-group:[&>:where(:not([role=checkbox],[role=radio],[role=switch],.sr-only))]:w-auto @md/field-group:not-has-[>:is([role=checkbox],[role=radio],[role=switch])]:has-[>[data-slot=field-content]]:items-start @md/field-group:has-[>:is([role=checkbox],[role=radio],[role=switch])]:items-baseline @md/field-group:*:data-[slot=field-label]:min-w-min @md/field-group:*:data-[slot=field-label]:flex-auto",
+      },
+    },
+    defaultVariants: {
+      orientation: "vertical",
     },
   },
-  defaultVariants: {
-    orientation: "vertical",
-  },
-});
+);
 
 type FieldProps = ComponentProps<"div"> &
   VariantProps<typeof fieldVariants> &
@@ -128,8 +133,8 @@ function FieldLabel({ density, className, selectable = false, onClick, ...props 
       data-slot="field-label"
       data-selectable={selectable || undefined}
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-data-checked:border-primary/30 has-data-checked:bg-primary/5 forced-colors:has-data-checked:border-[Highlight] forced-colors:has-data-checked:outline forced-colors:has-data-checked:outline-[Highlight] has-[>[data-slot=field]]:rounded-sm has-[>[data-slot=field]]:border has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-muted/50 has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-1 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring *:data-[slot=field]:p-2.5",
-        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
+        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:text-muted-foreground",
+        choiceLabelCardClasses,
         selectable && "select-text",
         className,
       )}
@@ -151,7 +156,7 @@ function FieldTitle({ density, className, children, ...props }: FieldTitleProps)
       data-density={density}
       data-slot="field-label"
       className={cn(
-        "flex w-fit items-center gap-2 text-sm font-medium group-data-[disabled=true]/field:opacity-50 control-text-trim",
+        "flex w-fit items-center gap-2 text-sm font-medium group-data-[disabled=true]/field:text-muted-foreground control-text-trim",
         className,
       )}
       {...props}
@@ -204,14 +209,17 @@ function FieldSeparator({
       data-slot="field-separator"
       data-tone={tone === "default" ? undefined : tone}
       data-content={!!children}
-      className={cn("relative -my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2", className)}
+      className={cn(
+        "relative -my-2 flex h-5 items-center justify-center text-sm group-data-[variant=outline]/field-group:-mb-2",
+        className,
+      )}
       {...props}
     >
-      <Separator className={cn("absolute inset-0 top-1/2", tone === "accent" && "bg-primary/45")} />
+      <Separator className={cn("absolute inset-x-0 top-1/2 -translate-y-1/2", tone === "accent" && "bg-primary/45")} />
       {children && (
         <span
           className={cn(
-            "relative mx-auto block w-fit bg-background px-2",
+            "relative bg-background px-2 text-trim-cap",
             tone === "accent" ? "text-xs font-medium text-primary" : "text-muted-foreground",
           )}
           data-slot="field-separator-content"

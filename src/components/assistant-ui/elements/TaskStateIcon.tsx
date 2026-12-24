@@ -1,44 +1,43 @@
-import { Ban, CheckIcon, XIcon } from "lucide-react";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
-import { cn } from "../../../utils/cn.js";
+import { Ban, CheckIcon, CircleAlertIcon, XIcon } from "lucide-react";
 import type { JSX } from "react";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import type { TaskCardState } from "./TaskCard.js";
+
 type TaskStateIconProps = {
-  state: TaskCardState;
+  /** State of a task, plan step, job, run or todo. `partial` is a finished job that did only part of its work. */
+  state: TaskCardState | "partial";
 };
-const BOX = "flex size-4 shrink-0 items-center justify-center";
+
+function StateGlyph({ state }: TaskStateIconProps): JSX.Element {
+  switch (state) {
+    case "done":
+      return <CheckIcon className="size-4 text-success" />;
+    case "failed":
+      return <XIcon className="size-4 text-destructive" />;
+    case "partial":
+      return <CircleAlertIcon className="size-4 text-warning" />;
+    case "cancelled":
+      return <Ban className="size-4 text-muted-foreground" />;
+    case "working":
+      return <DecorativeSpinner />;
+    case "waiting":
+      return <span className="size-2 rounded-full border border-muted-foreground" />;
+  }
+}
+
+/**
+ * The one marker for a finished, running, waiting, failed or cancelled piece of work. It is decorative: name the state in
+ * text beside it. Wrap it in `RowIcon` where the text can wrap, so the marker stays on the first line.
+ */
 export function TaskStateIcon({ state }: TaskStateIconProps): JSX.Element {
-  if (state === "done") {
-    return (
-      <span data-testid="TaskStateIcon" className={BOX}>
-        <CheckIcon aria-hidden="true" className={cn("size-4")} />
-      </span>
-    );
-  }
-  if (state === "failed") {
-    return (
-      <span data-testid="TaskStateIcon" className={BOX}>
-        <XIcon aria-hidden="true" className={cn("size-4", "text-destructive")} />
-      </span>
-    );
-  }
-  if (state === "cancelled") {
-    return (
-      <span data-testid="TaskStateIcon" className={BOX}>
-        <Ban aria-hidden="true" className={cn("size-4")} />
-      </span>
-    );
-  }
-  if (state === "working") {
-    return (
-      <span data-testid="TaskStateIcon" className={BOX}>
-        <DecorativeSpinner />
-      </span>
-    );
-  }
   return (
-    <span data-testid="TaskStateIcon" aria-hidden className={BOX}>
-      <span className="size-2 rounded-full border border-muted-foreground" />
+    <span
+      data-testid="TaskStateIcon"
+      data-state={state}
+      aria-hidden="true"
+      className="flex size-4 shrink-0 items-center justify-center"
+    >
+      <StateGlyph state={state} />
     </span>
   );
 }

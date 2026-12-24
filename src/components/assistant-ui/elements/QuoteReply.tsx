@@ -15,7 +15,7 @@ type QuoteReplyProps = Omit<
 import type { ComponentProps } from "react";
 import { PencilLineIcon, QuoteIcon, SparklesIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { floating, mono } from "./constants.js";
+import { floating } from "./constants.js";
 export interface IQuoteAction {
   key: string;
   label: string;
@@ -73,7 +73,7 @@ export function QuoteReply({
 
       {quoted && (
         <div className="fade-in slide-in-from-bottom-1 animate-in flex flex-col gap-1 duration-300">
-          <span className={cn(mono, "text-muted-foreground")}>replying to</span>
+          <span className="text-sm text-muted-foreground">replying to</span>
           <div className="border-foreground/15 text-muted-foreground border-s-2 ps-2.5 text-sm leading-relaxed">
             {quoted}
           </div>

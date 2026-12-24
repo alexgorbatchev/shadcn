@@ -91,6 +91,8 @@ export const WithEyebrow: Story = {
     await expect(eyebrow.compareDocumentPosition(title) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await expect(title.compareDocumentPosition(description) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await expect(canvas.getByRole("navigation", { name: "Breadcrumb" })).toBeVisible();
+    // The eyebrow has a line of its own, so the action stays level with the title.
+    await expectSharedCentre(title, canvas.getByRole("button", { name: "New project" }));
     await userEvent.click(canvas.getByRole("button", { name: "New project" }));
     await expect(action).toHaveBeenCalledOnce();
   },

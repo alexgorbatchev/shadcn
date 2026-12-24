@@ -45,7 +45,7 @@ function ProgressTrack({ density, className, ...props }: ProgressTrackProps): Re
     <ProgressPrimitive.Track
       className={(state) =>
         cn(
-          "relative flex h-1 w-full items-center overflow-x-hidden rounded-sm bg-muted",
+          "relative flex h-1 w-full items-center overflow-x-hidden rounded-sm bg-track",
           typeof className === "function" ? className(state) : className,
         )
       }

@@ -1,3 +1,17 @@
+import {
+  BellIcon,
+  CheckIcon,
+  CircleAlertIcon,
+  CircleCheckIcon,
+  DownloadIcon,
+  InfoIcon,
+  LoaderIcon,
+  PlusIcon,
+  Trash2Icon,
+  TriangleAlertIcon,
+  UploadIcon,
+  XIcon,
+} from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps } from "react";
 import { useState } from "react";
@@ -55,7 +69,10 @@ export const DirectionOverride: Story = {
     return (
       <DirectionProvider direction="rtl">
         <ToastProvider toastManager={manager} timeout={0}>
-          <Button onClick={() => manager.add({ title: "Explicit direction" })}>Create toast</Button>
+          <Button onClick={() => manager.add({ title: "Explicit direction" })}>
+            <PlusIcon data-icon="inline-start" />
+            Create toast
+          </Button>
           <ToastPortal>
             <ToastViewport dir="ltr">
               <CallbackList />
@@ -95,13 +112,22 @@ export const Default: Story = {
   },
 };
 
+const TOAST_TYPES = [
+  { label: "Default", Icon: BellIcon },
+  { label: "Success", Icon: CircleCheckIcon },
+  { label: "Info", Icon: InfoIcon },
+  { label: "Warning", Icon: TriangleAlertIcon },
+  { label: "Error", Icon: CircleAlertIcon },
+  { label: "Loading", Icon: LoaderIcon },
+];
+
 export const Types: Story = {
   render: function Render() {
     const [manager] = useState(() => createToastManager());
     return (
       <ToastToaster toastManager={manager} timeout={0}>
         <div className="flex flex-wrap gap-control-gap">
-          {["Default", "Success", "Info", "Warning", "Error", "Loading"].map((label) => (
+          {TOAST_TYPES.map(({ label, Icon }) => (
             <Button
               key={label}
               variant="outline"
@@ -112,6 +138,7 @@ export const Types: Story = {
                 })
               }
             >
+              <Icon data-icon="inline-start" />
               {label}
             </Button>
           ))}
@@ -151,6 +178,7 @@ export const UpdateInPlace: Story = {
           <Button
             onClick={() => setId(manager.add({ id: "export-progress", title: "Preparing export", type: "loading" }))}
           >
+            <DownloadIcon data-icon="inline-start" />
             Start export
           </Button>
           <Button
@@ -164,12 +192,14 @@ export const UpdateInPlace: Story = {
               }))
             }
           >
+            <CheckIcon data-icon="inline-start" />
             Complete export
           </Button>
           <Button
             disabled={!id}
             onClick={() => manager.add({ id, title: "Export downloaded", description: "report.csv", type: "info" })}
           >
+            <DownloadIcon data-icon="inline-start" />
             Download export
           </Button>
         </div>
@@ -214,6 +244,7 @@ export const Lifecycle: Story = {
             })
           }
         >
+          <PlusIcon data-icon="inline-start" />
           Create temporary notification
         </Button>
         <output aria-label="Lifecycle events">{events.join(", ") || "Waiting"}</output>
@@ -243,6 +274,7 @@ export const Limit: Story = {
               manager.add({ title });
           }}
         >
+          <PlusIcon data-icon="inline-start" />
           Create limited stack
         </Button>
       </ToastToaster>
@@ -276,6 +308,7 @@ function ToastButton() {
   const manager = useToastManager();
   return (
     <Button onClick={() => manager.add({ title: "Saved", description: "Your changes are saved.", type: "success" })}>
+      <PlusIcon data-icon="inline-start" />
       Create toast
     </Button>
   );
@@ -302,6 +335,7 @@ export const Action: Story = {
             });
           }}
         >
+          <Trash2Icon data-icon="inline-start" />
           Delete file
         </Button>
         <output aria-label="Result">{isUndone ? "Restored" : "Deleted"}</output>
@@ -329,6 +363,7 @@ export const CompactStack: Story = {
             manager.add({ title: "Second", description: "Second notification", type: "error" });
           }}
         >
+          <PlusIcon data-icon="inline-start" />
           Create stack
         </Button>
       </ToastToaster>
@@ -357,7 +392,10 @@ export const StateCallbacks: Story = {
     const [manager] = useState(() => createToastManager());
     return (
       <ToastProvider toastManager={manager} timeout={0}>
-        <Button onClick={() => manager.add({ title: "Callback toast", type: "info" })}>Create toast</Button>
+        <Button onClick={() => manager.add({ title: "Callback toast", type: "info" })}>
+          <PlusIcon data-icon="inline-start" />
+          Create toast
+        </Button>
         <ToastPortal>
           <ToastViewport>
             <CallbackList className={args.className} />
@@ -385,7 +423,10 @@ function CallbackList({ className }: Pick<ComponentProps<typeof Toast>, "classNa
           <ToastContent className={() => "font-normal"}>
             <ToastTitle className={() => "font-normal"} />
             <ToastDescription className={() => "font-normal"}>Read this notification.</ToastDescription>
-            <ToastAction className={() => "font-normal"}>Acknowledge</ToastAction>
+            <ToastAction className={() => "font-normal"}>
+              <CheckIcon data-icon="inline-start" />
+              Acknowledge
+            </ToastAction>
             <ToastClose className={() => "font-normal"} />
           </ToastContent>
         </Toast>
@@ -411,10 +452,17 @@ function UploadToast() {
               .catch(() => undefined);
           }}
         >
+          <UploadIcon data-icon="inline-start" />
           Start upload
         </Button>
-        <Button onClick={() => upload.resolve("report.csv")}>Complete upload</Button>
-        <Button onClick={() => upload.reject(new Error("Upload failed"))}>Fail upload</Button>
+        <Button onClick={() => upload.resolve("report.csv")}>
+          <CheckIcon data-icon="inline-start" />
+          Complete upload
+        </Button>
+        <Button onClick={() => upload.reject(new Error("Upload failed"))}>
+          <XIcon data-icon="inline-start" />
+          Fail upload
+        </Button>
       </div>
     </ToastToaster>
   );

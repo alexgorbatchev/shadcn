@@ -42,6 +42,7 @@ export const ServerError: Story = {
     const c = within(canvasElement);
     await userEvent.click(c.getByRole("button", { name: "Save event" }));
     await waitFor(() => expect(c.getByRole("alert")).toHaveTextContent("Could not save."));
+    await expect(c.getByRole("alert")).toHaveTextContent("Event not saved");
     await expect(c.getByRole("button", { name: "Save event" })).toBeEnabled();
   },
 };

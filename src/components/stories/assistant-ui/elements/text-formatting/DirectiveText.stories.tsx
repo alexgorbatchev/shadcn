@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, within, waitFor } from "storybook/test";
+import { FileIcon } from "lucide-react";
 import { DirectiveText, type IDirectiveTextFormatter } from "../../../../assistant-ui/elements/DirectiveText.js";
 import { GitHubIcon } from "../../../../assistant-ui/elements/GitHubIcon.js";
-import { ClaudeLogo } from "../../../../assistant-ui/elements/ClaudeLogo.js";
 const meta: Meta<typeof DirectiveText> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/text-formatting/DirectiveText",
   component: DirectiveText,
@@ -57,7 +57,7 @@ export const MappedIcon: Story = {
 export const FallbackIcon: Story = {
   args: {
     text: "@Layout",
-    options: { fallbackIcon: ClaudeLogo },
+    options: { fallbackIcon: FileIcon },
     formatter: {
       parse: fn<IDirectiveTextFormatter["parse"]>(() => [
         { kind: "mention", type: "file", label: "Layout.tsx", id: "src/Layout.tsx" },
@@ -67,7 +67,10 @@ export const FallbackIcon: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByLabelText("file: Layout.tsx")).toHaveTextContent("Layout.tsx");
-    await waitFor(() => expect(canvas.getByTestId("ClaudeLogo")).toBeVisible());
+    const chip = canvas.getByLabelText("file: Layout.tsx");
+    const icon = chip.querySelector("svg")!;
+    await expect(icon).toBeVisible();
+    await expect(getComputedStyle(icon).color).toBe(getComputedStyle(chip).color);
   },
 };
 export const Whitespace: Story = {

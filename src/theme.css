@@ -32,6 +32,7 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-field: var(--field);
   --color-track: var(--track);
   --color-ring: var(--ring);
   --color-frame-edge: var(--frame-edge);
@@ -150,6 +151,7 @@
     --chart-5: #d55181;
     --border: #353b44;
     --input: #6f7783;
+    --field: var(--secondary);
     --track: #626a76;
     --ring: #ff5cd6;
     --frame-edge: rgb(255 255 255 / 0.34);
@@ -191,6 +193,7 @@
     --chart-5: #d55181;
     --border: #353b44;
     --input: #6f7783;
+    --field: var(--secondary);
     --track: #626a76;
     --ring: #ff5cd6;
     --frame-edge: rgb(255 255 255 / 0.34);
@@ -232,6 +235,7 @@
     --chart-5: #e87ba4;
     --border: #c7ccd4;
     --input: #747c88;
+    --field: var(--background);
     --track: #8d95a1;
     --ring: #b8168c;
     --frame-edge: rgb(0 0 0 / 0.42);
@@ -276,6 +280,7 @@
       --chart-5: #e87ba4;
       --border: #c7ccd4;
       --input: #747c88;
+      --field: var(--background);
       --track: #8d95a1;
       --ring: #b8168c;
       --frame-edge: rgb(0 0 0 / 0.42);
@@ -324,6 +329,8 @@
     --destructive-foreground: oklch(0.145 0 0);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 40%);
+    /* Darker than --muted, so an editable field differs from a read-only one. */
+    --field: oklch(0.205 0 0);
     --track: oklch(1 0 0 / 36%);
     --ring: oklch(0.556 0 0);
     --chart-1: oklch(0.488 0.243 264.376);
@@ -364,6 +371,7 @@
     /* Upstream draws control outlines at 1.26:1 on white, which leaves an empty checkbox or field barely visible; a
        control's boundary needs 3:1 (WCAG 2.2 SC 1.4.11). Dividers keep the upstream colour in --border. */
     --input: oklch(0.64 0 0);
+    --field: oklch(1 0 0);
     --track: oklch(0.66 0 0);
     /* Upstream uses oklch(0.708 0 0), about 2.6:1 on white; a focus indicator needs 3:1 (WCAG 2.2 SC 1.4.11), so this
        takes the darkest upstream neutral step that clears it, about 4.7:1 (README, design presets). */
@@ -812,6 +820,50 @@
   }
 }
 
+@property --scroll-fade-t {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@theme inline {
+  @keyframes scroll-fade-reveal-t {
+    from {
+      --scroll-fade-t: 0px;
+    }
+    to {
+      --scroll-fade-t: var(--scroll-fade-size, min(12%, calc(var(--spacing) * 10)));
+    }
+  }
+}
+
+/* Fades only the edges with more content past them. Without scroll-driven animations neither edge fades, because a
+   permanent fade would cover the first line of content that is at its top. */
+@utility scroll-fade-y {
+  --scroll-fade-mask: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 var(--scroll-fade-t, 0px),
+    #000 calc(100% - var(--scroll-fade-b, 0px)),
+    transparent 100%
+  );
+
+  @supports (animation-timeline: scroll()) {
+    -webkit-mask-image: var(--scroll-fade-mask);
+    mask-image: var(--scroll-fade-mask);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    animation:
+      scroll-fade-reveal-t 1ms ease-in-out,
+      scroll-fade-reveal-b 1ms ease-in-out;
+    animation-timeline: scroll(self y), scroll(self y);
+    animation-range:
+      0% var(--scroll-fade-reveal, calc(var(--spacing) * 24)),
+      calc(100% - var(--scroll-fade-reveal, calc(var(--spacing) * 24))) 100%;
+    animation-fill-mode: both;
+  }
+}
+
 /* Pointer-following border highlight and surface glow. useCardSpotlight writes --card-spotlight-x/y while the
    pointer is inside the card; without them both gradients sit off-screen and the frame shows the plain border.
    Forced colors compute gradient backgrounds to none and force border-color, leaving the native system border. */
@@ -948,15 +1000,15 @@
   }
 }
 
-/* Marks the target a jump went to: a 2px gap, a light 2px line, then a dark 2px line outside it. Against any
+/* Marks the target a jump went to: a 3px gap, a light 2px line, then a dark 2px line outside it. Against any
    colour one of the two keeps at least 3:1. Forced colours drop the shadow, so both lines become one Highlight
    outline. */
 @utility target-emphasis {
   outline: 2px solid var(--target-emphasis);
-  outline-offset: 4px;
+  outline-offset: 5px;
   box-shadow:
-    0 0 0 2px var(--background),
-    0 0 0 4px var(--target-emphasis-contrast);
+    0 0 0 3px var(--background),
+    0 0 0 5px var(--target-emphasis-contrast);
 
   @media (forced-colors: active) {
     outline: 4px solid Highlight;

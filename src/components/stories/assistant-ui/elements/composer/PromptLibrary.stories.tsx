@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor } from "storybook/test";
 import { PromptLibrary } from "../../../../assistant-ui/elements/PromptLibrary.js";
 import { PromptLibraryFixture } from "../fixtures/promptLibrary.js";
+import { expectSameStart } from "../geometry.js";
 const meta: Meta<typeof PromptLibrary> = {
   component: PromptLibrary,
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/composer/PromptLibrary",
@@ -22,10 +23,12 @@ export const Default: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = await within(canvasElement);
+    await expectSameStart(canvas.getByText("Source review"), canvas.getByText("Review {{file}} for correctness"));
     await userEvent.click(canvas.getByRole("option", { name: /Source review/ }));
     await expect(args.onSelect).toHaveBeenCalledWith("review");
   },
 };
+export const Touch: Story = { ...Default, globals: { density: "touch" }, play: Default.play };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };
 export const DarkTheme: Story = { ...Default, globals: { theme: "dark" }, play: Default.play };
 export const KeyboardSearchAndInsert: Story = {

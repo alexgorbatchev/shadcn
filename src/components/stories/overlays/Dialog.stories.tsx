@@ -1,5 +1,19 @@
 import { useId, useRef, useState } from "react";
-import { CheckIcon, XIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  EyeIcon,
+  FocusIcon,
+  Maximize2Icon,
+  PencilIcon,
+  PlayIcon,
+  PlusIcon,
+  RotateCcwIcon,
+  Share2Icon,
+  UserIcon,
+  XIcon,
+} from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
@@ -23,6 +37,7 @@ import { Input } from "../../Input";
 import { DensityProvider } from "../../DensityProvider";
 import { DirectionProvider } from "../../DirectionProvider";
 import { ScrollArea } from "../../ScrollArea";
+import { getOffsetFromFirstLine } from "../geometry";
 
 const meta: Meta<typeof Dialog> = {
   title: "@alexgorbatchev/shadcn/components/overlays/Dialog",
@@ -33,7 +48,10 @@ const meta: Meta<typeof Dialog> = {
     const storyId = useId();
     return (
       <Dialog {...args}>
-        <DialogTrigger render={<Button variant="outline" />}>Edit profile</DialogTrigger>
+        <DialogTrigger render={<Button variant="outline" />}>
+          <PencilIcon data-icon="inline-start" />
+          Edit profile
+        </DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
@@ -64,7 +82,10 @@ type Story = StoryObj<typeof Dialog>;
 export const Fullscreen: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger render={<Button />}>Expand diagram</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <Maximize2Icon data-icon="inline-start" />
+        Expand diagram
+      </DialogTrigger>
       <DialogContent size="fullscreen">
         <DialogTitle>Diagram canvas</DialogTitle>
         <DialogDescription>Explore the diagram in the full viewport.</DialogDescription>
@@ -109,6 +130,29 @@ export const LongTitleBesideClose: Story = {
   },
 };
 
+/** The Close button stands on the title's first line, however many lines the title takes. */
+export const WrappingTitleBesideClose: Story = {
+  render: (args) => (
+    <Dialog {...args} defaultOpen>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Move every part of the workshop archive to the new storage building</DialogTitle>
+          <DialogDescription>The parts keep their labels.</DialogDescription>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>
+  ),
+  play: async () => {
+    const popup = await within(document.body).findByRole("dialog");
+    const close = within(popup).getByRole("button", { name: "Close" });
+    const title = within(popup).getByRole("heading");
+    await waitFor(() => expect(getOffsetFromFirstLine(close, title)).toBeLessThanOrEqual(1));
+    await expect(close.getBoundingClientRect().left).toBeGreaterThanOrEqual(title.getBoundingClientRect().right);
+  },
+};
+export const WrappingTitleBesideCloseCompact: Story = { ...WrappingTitleBesideClose, globals: { density: "compact" } };
+export const WrappingTitleBesideCloseTouch: Story = { ...WrappingTitleBesideClose, globals: { density: "touch" } };
+
 export const Default: Story = {
   play: async ({ canvasElement, userEvent, args }) => {
     const trigger = within(canvasElement).getByRole("button", { name: "Edit profile" });
@@ -137,7 +181,10 @@ export const Default: Story = {
 export const WideForm: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger render={<Button />}>Edit metadata</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <PencilIcon data-icon="inline-start" />
+        Edit metadata
+      </DialogTrigger>
       <DialogContent size="wide">
         <DialogHeader>
           <DialogTitle>Metadata</DialogTitle>
@@ -170,7 +217,10 @@ export const WideForm: Story = {
 export const TallContent: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger render={<Button />}>Review fields</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <EyeIcon data-icon="inline-start" />
+        Review fields
+      </DialogTrigger>
       <DialogContent size="wide">
         <DialogHeader>
           <DialogTitle>Review fields</DialogTitle>
@@ -192,7 +242,10 @@ export const TallContent: Story = {
               <XIcon />
               Cancel
             </DialogClose>
-            <Button type="submit">Apply</Button>
+            <Button type="submit">
+              <CheckIcon data-icon="inline-start" />
+              Apply
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -238,9 +291,15 @@ export const NonModal: Story = {
   args: { modal: false },
   render: (args) => (
     <>
-      <Button>Outside action</Button>
+      <Button>
+        <PlayIcon data-icon="inline-start" />
+        Outside action
+      </Button>
       <Dialog {...args}>
-        <DialogTrigger render={<Button />}>Open nonmodal</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start" />
+          Open nonmodal
+        </DialogTrigger>
         <DialogContent>
           <DialogTitle>Nonmodal profile</DialogTitle>
           <DialogDescription>Outside controls remain available.</DialogDescription>
@@ -280,6 +339,7 @@ export const DisabledTrigger: Story = {
   render: (args) => (
     <Dialog {...args}>
       <DialogTrigger disabled render={<Button />}>
+        <PencilIcon data-icon="inline-start" />
         Unavailable editor
       </DialogTrigger>
       <DialogContent>
@@ -329,7 +389,10 @@ export const Controlled: Story = {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <>
-        <Button onClick={() => setIsOpen(true)}>Show controlled editor</Button>
+        <Button onClick={() => setIsOpen(true)}>
+          <PencilIcon data-icon="inline-start" />
+          Show controlled editor
+        </Button>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogContent showCloseButton={false}>
             <DialogTitle>Controlled profile</DialogTitle>
@@ -354,7 +417,10 @@ export const Controlled: Story = {
 export const OutsideDismissal: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger render={<Button />}>Open dismissible editor</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <PencilIcon data-icon="inline-start" />
+        Open dismissible editor
+      </DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogTitle>Dismissible profile</DialogTitle>
         <DialogClose render={<Button />}>
@@ -393,11 +459,17 @@ export const PreventOutsideDismissal: Story = {
 export const NativeCallbacks: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger className={(state) => (state.open ? "w-64" : "w-48")}>Callback editor</DialogTrigger>
+      <DialogTrigger render={<Button />} className={(state) => (state.open ? "w-64" : "w-48")}>
+        <PencilIcon data-icon="inline-start" />
+        Callback editor
+      </DialogTrigger>
       <DialogContent className={(state) => (state.open ? "w-64" : "w-48")}>
         <DialogTitle className={() => "h-12"}>Callback profile</DialogTitle>
         <DialogDescription className={() => "h-10"}>Callback description</DialogDescription>
-        <DialogClose className={(state) => (state.disabled ? "h-12" : "h-8")}>Done</DialogClose>
+        <DialogClose render={<Button />} className={(state) => (state.disabled ? "h-12" : "h-8")}>
+          <CheckIcon data-icon="inline-start" />
+          Done
+        </DialogClose>
       </DialogContent>
     </Dialog>
   ),
@@ -420,7 +492,10 @@ export const NativeCallbacks: Story = {
 export const OverlayCallback: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger render={<Button />}>Open backdrop example</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open backdrop example
+      </DialogTrigger>
       <DialogPortal>
         <DialogOverlay data-testid="Dialog--overlay" className={(state) => (state.open ? "opacity-50" : "opacity-0")} />
         <DialogPrimitive.Popup className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-popover p-panel">
@@ -446,7 +521,10 @@ export const CompactPortal: Story = {
   render: (args) => (
     <DensityProvider density="compact">
       <Dialog {...args}>
-        <DialogTrigger render={<Button />}>Open compact editor</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <PencilIcon data-icon="inline-start" />
+          Open compact editor
+        </DialogTrigger>
         <DialogContent showCloseButton={false}>
           <DialogTitle>Compact profile</DialogTitle>
           <DialogDescription>Compact portal content.</DialogDescription>
@@ -470,7 +548,10 @@ export const RTL: Story = {
     <DirectionProvider direction="rtl">
       <section dir="rtl">
         <Dialog {...args}>
-          <DialogTrigger render={<Button />}>Open RTL editor</DialogTrigger>
+          <DialogTrigger render={<Button />}>
+            <PencilIcon data-icon="inline-start" />
+            Open RTL editor
+          </DialogTrigger>
           <DialogContent>
             <DialogTitle>RTL profile</DialogTitle>
             <DialogDescription>Direction follows the portal.</DialogDescription>
@@ -497,7 +578,10 @@ export const CustomFocusAndNativeRender: Story = {
     const popupRef = useRef<HTMLDivElement>(null);
     return (
       <>
-        <Button ref={finalRef}>Return target</Button>
+        <Button ref={finalRef}>
+          <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
+          Return target
+        </Button>
         <Dialog {...args}>
           <DialogTrigger render={<button type="button" />}>Custom focus editor</DialogTrigger>
           <DialogContent render={<section />} ref={popupRef} initialFocus={inputRef} finalFocus={finalRef}>
@@ -507,7 +591,10 @@ export const CustomFocusAndNativeRender: Story = {
               <CheckIcon />
               Done
             </DialogClose>
-            <Button onClick={() => popupRef.current?.focus()}>Focus surface</Button>
+            <Button onClick={() => popupRef.current?.focus()}>
+              <FocusIcon data-icon="inline-start" />
+              Focus surface
+            </Button>
           </DialogContent>
         </Dialog>
       </>
@@ -531,7 +618,10 @@ export const CustomFocusAndNativeRender: Story = {
 export const FooterCloseOnly: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger render={<Button />}>Open footer example</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open footer example
+      </DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogTitle>Footer example</DialogTitle>
         <DialogFooter showCloseButton />
@@ -549,14 +639,23 @@ export const FooterCloseOnly: Story = {
 export const Nested: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger render={<Button />}>Open parent</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open parent
+      </DialogTrigger>
       <DialogContent>
         <DialogTitle>Parent editor</DialogTitle>
         <Dialog>
-          <DialogTrigger render={<Button />}>Open child</DialogTrigger>
+          <DialogTrigger render={<Button />}>
+            <ExternalLinkIcon data-icon="inline-start" />
+            Open child
+          </DialogTrigger>
           <DialogContent>
             <DialogTitle>Child editor</DialogTitle>
-            <DialogClose render={<Button />}>Finish child</DialogClose>
+            <DialogClose render={<Button />}>
+              <CheckIcon data-icon="inline-start" />
+              Finish child
+            </DialogClose>
           </DialogContent>
         </Dialog>
       </DialogContent>
@@ -612,10 +711,16 @@ export const FocusTrapWithoutScrollLock: Story = {
     const [count, setCount] = useState(0);
     return (
       <>
-        <Button onClick={() => setCount(count + 1)}>Outside counter</Button>
+        <Button onClick={() => setCount(count + 1)}>
+          <PlusIcon data-icon="inline-start" />
+          Outside counter
+        </Button>
         <output aria-label="Outside count">{count}</output>
         <Dialog {...args} modal="trap-focus" disablePointerDismissal>
-          <DialogTrigger render={<Button />}>Open focus trap</DialogTrigger>
+          <DialogTrigger render={<Button />}>
+            <ExternalLinkIcon data-icon="inline-start" />
+            Open focus trap
+          </DialogTrigger>
           <DialogContent>
             <DialogTitle>Focus trap</DialogTitle>
             <Input aria-label="Trapped field" />
@@ -647,10 +752,16 @@ export const ImperativeClosing: Story = {
     const actionsRef = useRef<DialogPrimitive.Root.Actions>(null);
     return (
       <Dialog {...args} actionsRef={actionsRef}>
-        <DialogTrigger render={<Button />}>Open imperative editor</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <PencilIcon data-icon="inline-start" />
+          Open imperative editor
+        </DialogTrigger>
         <DialogContent>
           <DialogTitle>Imperative editor</DialogTitle>
-          <Button onClick={() => actionsRef.current?.close()}>Finish imperatively</Button>
+          <Button onClick={() => actionsRef.current?.close()}>
+            <CheckIcon data-icon="inline-start" />
+            Finish imperatively
+          </Button>
         </DialogContent>
       </Dialog>
     );
@@ -676,7 +787,10 @@ export const NativeForm: Story = {
     return (
       <>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-          <DialogTrigger render={<Button />}>Open profile form</DialogTrigger>
+          <DialogTrigger render={<Button />}>
+            <ExternalLinkIcon data-icon="inline-start" />
+            Open profile form
+          </DialogTrigger>
           <DialogContent>
             <DialogTitle>Profile form</DialogTitle>
             <form
@@ -691,8 +805,14 @@ export const NativeForm: Story = {
                 <FieldLabel htmlFor={id}>Name</FieldLabel>
                 <Input id={id} name="name" required defaultValue="Alex" />
               </Field>
-              <Button type="reset">Reset name</Button>
-              <Button type="submit">Save profile</Button>
+              <Button type="reset">
+                <RotateCcwIcon data-icon="inline-start" />
+                Reset name
+              </Button>
+              <Button type="submit">
+                <CheckIcon data-icon="inline-start" />
+                Save profile
+              </Button>
             </form>
           </DialogContent>
         </Dialog>
@@ -725,9 +845,11 @@ export const DetachedTriggers: Story = {
     return (
       <>
         <DialogTrigger handle={handle} payload="Alex" render={<Button />}>
+          <UserIcon data-icon="inline-start" />
           Detached Alex
         </DialogTrigger>
         <DialogTrigger handle={handle} payload="Blair" render={<Button />}>
+          <UserIcon data-icon="inline-start" />
           Detached Blair
         </DialogTrigger>
         <Dialog handle={handle}>
@@ -768,7 +890,10 @@ function ScrollableDialogExample({
     <DirectionProvider direction={direction}>
       <div dir={direction}>
         <Dialog {...args}>
-          <DialogTrigger render={<Button variant="outline" />}>Read project agreement</DialogTrigger>
+          <DialogTrigger render={<Button variant="outline" />}>
+            <EyeIcon data-icon="inline-start" />
+            Read project agreement
+          </DialogTrigger>
           <DialogContent className="max-h-[calc(100dvh-2rem)]">
             <DialogHeader>
               <DialogTitle>Project agreement</DialogTitle>
@@ -789,7 +914,10 @@ function ScrollableDialogExample({
             </div>
             {hasFooter && (
               <DialogFooter>
-                <DialogClose render={<Button />}>Accept agreement</DialogClose>
+                <DialogClose render={<Button />}>
+                  <CheckIcon data-icon="inline-start" />
+                  Accept agreement
+                </DialogClose>
               </DialogFooter>
             )}
           </DialogContent>
@@ -858,7 +986,10 @@ export const CustomCloseButton: Story = {
     const id = useId();
     return (
       <Dialog {...args}>
-        <DialogTrigger render={<Button />}>Share project</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <Share2Icon data-icon="inline-start" />
+          Share project
+        </DialogTrigger>
         <DialogContent showCloseButton={false}>
           <DialogHeader>
             <DialogTitle>Share link</DialogTitle>
@@ -869,7 +1000,10 @@ export const CustomCloseButton: Story = {
             <Input id={id} readOnly defaultValue="https://example.com/project" />
           </Field>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>Done sharing</DialogClose>
+            <DialogClose render={<Button variant="outline" />}>
+              <CheckIcon data-icon="inline-start" />
+              Done sharing
+            </DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -892,7 +1026,10 @@ export const CustomCloseButton: Story = {
 export const NoCloseButton: Story = {
   render: (args) => (
     <Dialog {...args}>
-      <DialogTrigger render={<Button />}>Read information</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <EyeIcon data-icon="inline-start" />
+        Read information
+      </DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Information</DialogTitle>

@@ -2,7 +2,6 @@ import { ShowMoreButton } from "./ShowMoreButton.js";
 import { parseTerminalLine } from "../utils/parseTerminalLine.js";
 import { TerminalAnsiFragment } from "./TerminalAnsiFragment.js";
 import { CopyButton } from "../../CopyButton.js";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import type { JSX } from "react";
 type TerminalBlockProps = Omit<
   ComponentProps<"div">,
@@ -32,9 +31,9 @@ type TerminalBlockProps = Omit<
   maxCollapsedLines?: number | undefined;
 };
 import { useId, useState, type ComponentProps } from "react";
-import { CheckIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono, paper } from "./constants.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 import { clamp, take } from "../utils/range.js";
 const formatDuration = (durationMs: number) => {
   const duration = Math.floor(clamp(durationMs, 0, Number.MAX_SAFE_INTEGER));
@@ -90,7 +89,7 @@ export function TerminalBlock({
       data-slot="terminal-block"
       data-state={state}
     >
-      <div className="flex items-start justify-between gap-3 px-4 pt-3 pb-1.5">
+      <div className="flex items-start justify-between gap-3 px-panel-sm pt-panel-sm pb-1.5">
         <span className={cn("min-w-0 break-words", ink ? "text-muted-foreground" : "text-foreground")}>
           {cwd ? <span className="text-muted-foreground">{cwd} $ </span> : null}
           {command}
@@ -100,11 +99,7 @@ export function TerminalBlock({
             <span
               className={cn(mono, "flex items-center gap-1.5", failed ? "text-destructive" : "text-muted-foreground")}
             >
-              {failed ? (
-                <XIcon aria-hidden="true" className="size-4" />
-              ) : (
-                <CheckIcon aria-hidden="true" className="size-4 text-foreground" />
-              )}
+              <TaskStateIcon state={failed ? "failed" : "done"} />
               exit {exitCode}
             </span>
             {durationMs !== undefined ? (
@@ -125,10 +120,12 @@ export function TerminalBlock({
             ) : null}
           </div>
         ) : (
-          <DecorativeSpinner className="shrink-0" />
+          <div className="flex h-[1lh] items-center">
+            <TaskStateIcon state="working" />
+          </div>
         )}
       </div>
-      <div className="flex min-h-[136px] flex-col gap-1 px-4 pt-1 pb-3.5 text-muted-foreground">
+      <div className="flex min-h-[136px] flex-col gap-1 px-panel-sm pt-1 pb-panel-sm text-muted-foreground">
         <div id={outputId} className="flex flex-col gap-1">
           {displayedLines.map(({ line, stderr: isStderr }, index) => {
             const isLast = index === revealedLines.length - 1;

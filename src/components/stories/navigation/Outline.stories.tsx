@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Outline, OutlineItem, OutlineSection } from "../../Outline";
+import { getFirstLine } from "../geometry";
 
 const meta: Meta<typeof Outline> = {
   title: "@alexgorbatchev/shadcn/components/navigation/Outline",
@@ -33,6 +34,10 @@ export const Default: Story = {
     const basics = canvas.getByRole("region", { name: "Basics" });
     await expect(basics).toHaveTextContent("2 of 3 answered");
     await expect(within(basics).getAllByRole("button")).toHaveLength(3);
+    // The section's title and its items share one start.
+    const start = getFirstLine(within(basics).getByText("Basics")).left;
+    for (const item of within(basics).getAllByRole("button"))
+      await expect(getFirstLine(item).left).toBeCloseTo(start, 0);
     await expect(
       within(basics).getByRole("button", { name: "Describe the company in one sentence Not answered" }),
     ).toBeVisible();

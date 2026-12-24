@@ -94,7 +94,7 @@ export function ToolbarToggleChip({
       aria-hidden="true"
       className={cn(
         "inline-block size-3 shrink-0 overflow-hidden",
-        !hideLabel && "me-1.5 align-[calc(0.5cap-0.375rem)]",
+        !hideLabel && "me-control-gap align-[calc(0.5cap-0.375rem)]",
       )}
     >
       <span
@@ -134,7 +134,7 @@ export function ToolbarToggleChip({
       className={cn(
         buttonVariants({ variant: "outline", size: hideLabel ? "icon-sm" : "sm" }),
         "bg-secondary/70 text-muted-foreground hover:text-foreground",
-        !hideLabel && "gap-1.5 ps-2.5 pe-3",
+        !hideLabel && "gap-control-gap ps-control-icon-x",
         "data-[pressed=true]:border-primary data-[pressed=true]:bg-primary/15 data-[pressed=true]:text-foreground",
         "data-[pressed=mixed]:border-dashed data-[pressed=mixed]:border-primary data-[pressed=mixed]:bg-primary/5 data-[pressed=mixed]:text-foreground",
         className,
@@ -157,7 +157,7 @@ export function ToolbarToggleChip({
           <span
             aria-hidden="true"
             data-slot="toolbar-toggle-chip-state"
-            className="me-1.5 inline-block size-3.5 overflow-hidden align-[calc(0.5cap-0.4375rem)]"
+            className="me-control-gap inline-block size-3.5 overflow-hidden align-[calc(0.5cap-0.4375rem)]"
           >
             <span className="grid size-full place-items-center">
               {pressed === true && <CheckIcon data-slot="toolbar-toggle-chip-check" className="size-3.5" />}

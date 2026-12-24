@@ -8,7 +8,7 @@ import { cn } from "../utils/cn.js";
 import { wrapControlText } from "../utils/wrapControlText.js";
 
 const toggleVariants = cva(
-  "group/toggle relative touch-target inline-flex shrink-0 items-center justify-center gap-control-gap rounded-sm border border-transparent text-sm font-medium whitespace-nowrap transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive aria-pressed:border-primary aria-pressed:bg-primary/15 aria-pressed:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim",
+  "group/toggle relative touch-target inline-flex shrink-0 items-center justify-center gap-control-gap rounded-sm border border-transparent text-sm font-medium whitespace-nowrap transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:pointer-events-none data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:text-muted-foreground data-disabled:aria-pressed:bg-muted aria-invalid:border-destructive aria-invalid:ring-destructive aria-pressed:border-primary aria-pressed:bg-primary/15 aria-pressed:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim",
   {
     variants: {
       variant: {
@@ -19,6 +19,9 @@ const toggleVariants = cva(
         default:
           "h-control min-w-control px-control-x has-data-[icon=inline-end]:pe-control-icon-x has-data-[icon=inline-start]:ps-control-icon-x",
         sm: "h-control-sm min-w-control-sm px-control-x has-data-[icon=inline-end]:pe-control-sm-icon-x has-data-[icon=inline-start]:ps-control-sm-icon-x [&_svg:not([class*='size-'])]:size-3.5",
+        /** Square, for an icon alone, whose toggle needs an `aria-label`. */
+        icon: "size-control",
+        "icon-sm": "size-control-sm",
         lg: "h-control-lg min-w-control-lg px-control-x has-data-[icon=inline-end]:pe-control-icon-x has-data-[icon=inline-start]:ps-control-icon-x",
       },
     },

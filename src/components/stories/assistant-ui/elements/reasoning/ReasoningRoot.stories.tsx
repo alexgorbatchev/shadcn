@@ -70,7 +70,12 @@ export const StreamingScroll: Story = {
     const viewport = await canvas.findByTestId("ReasoningText");
     await waitFor(() => expect(viewport).toBeVisible());
     await document.fonts.ready;
-    await waitFor(() => expect(viewport.getAnimations({ subtree: true })).toHaveLength(0));
+    // The scroll-driven fade never finishes; only animations that run over time do.
+    await waitFor(() =>
+      expect(
+        viewport.getAnimations({ subtree: true }).filter((animation) => animation.timeline === document.timeline),
+      ).toHaveLength(0),
+    );
     await waitFor(() =>
       expect(viewport.scrollTop + viewport.clientHeight).toBeGreaterThanOrEqual(viewport.scrollHeight - 1),
     );

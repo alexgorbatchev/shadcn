@@ -71,6 +71,36 @@ export const Default: Story = {
     await expect(Math.abs(middle(bar) - middle(c.getByRole("button", { name: "Build" })))).toBeLessThanOrEqual(1);
   },
 };
+/** A bar's name starts at the bar, and ends in an ellipsis inside it. */
+export const LongNames: Story = {
+  render: () => (
+    <Gantt
+      label="Delivery plan"
+      tasks={[
+        {
+          id: "survey",
+          title: "Survey every depot and record the condition of its loading ramps",
+          start: new Date("2026-10-20T00:00:00Z"),
+          end: new Date("2026-10-23T00:00:00Z"),
+        },
+      ]}
+      startDate={new Date("2026-10-20T00:00:00Z")}
+      days={14}
+      timeZone="UTC"
+      onTaskSelect={select}
+    />
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const bar = canvas.getByRole("button", { name: /^Survey every depot.*: / });
+    const name = within(bar).getByText(/^Survey every depot/);
+    await expect(name.scrollWidth).toBeGreaterThan(name.clientWidth);
+    await expect(getComputedStyle(name).textOverflow).toBe("ellipsis");
+    const box = bar.getBoundingClientRect();
+    await expect(name.getBoundingClientRect().right).toBeLessThanOrEqual(box.right);
+    await expect(name.getBoundingClientRect().left - box.left).toBeLessThanOrEqual(12);
+  },
+};
 export const ReadOnly: Story = {
   render: () => <Example readOnly />,
   play: async ({ canvasElement }) => {

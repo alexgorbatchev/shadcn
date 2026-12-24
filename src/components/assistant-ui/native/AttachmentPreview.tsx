@@ -6,7 +6,6 @@ import { XIcon, PlusIcon, FileText, AlertCircleIcon } from "lucide-react";
 import { AttachmentPrimitive, ComposerPrimitive, MessagePrimitive, useAuiState, useAui } from "@assistant-ui/react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../Tooltip.js";
 import { Dialog, DialogTitle, DialogContent, DialogTrigger } from "../../Dialog.js";
-import { Avatar, AvatarImage, AvatarFallback } from "../../Avatar.js";
 import { TooltipIconButton } from "../elements/TooltipIconButton.js";
 import { useAttachmentSrc } from "../hooks/useAttachmentSrc.js";
 import { cn } from "../../../utils/cn.js";
@@ -62,14 +61,10 @@ const AttachmentPreviewDialog: FC<AttachmentPreviewDialogProps> = ({ children, s
   );
 };
 const AttachmentThumb: FC<AttachmentThumbContract> = ({ src }) => {
-  return (
-    <Avatar size="lg">
-      <AvatarImage src={src} alt="" />
-      <AvatarFallback>
-        <FileText aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
-      </AvatarFallback>
-    </Avatar>
-  );
+  const [failedSrc, setFailedSrc] = useState<string | undefined>();
+  if (!src || failedSrc === src)
+    return <FileText aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />;
+  return <img src={src} alt="" className="size-full object-cover" onError={() => setFailedSrc(src)} />;
 };
 const AttachmentUI: FC = () => {
   const aui = useAui();

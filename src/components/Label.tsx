@@ -13,7 +13,7 @@ function Label({ density, className, children, ...props }: LabelProps): ReactEle
       data-density={density}
       data-slot="label"
       className={cn(
-        "flex min-w-0 items-center gap-2 text-sm leading-snug font-medium wrap-break-word select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:opacity-50 peer-disabled:cursor-not-allowed peer-disabled:opacity-50 control-text-trim",
+        "flex min-w-0 items-center gap-2 has-[>:is([role=checkbox],[role=radio],[role=switch])]:items-baseline text-sm leading-snug font-medium wrap-break-word select-none group-data-[disabled=true]:pointer-events-none group-data-[disabled=true]:text-muted-foreground peer-disabled:cursor-not-allowed peer-disabled:text-muted-foreground control-text-trim",
         className,
       )}
       {...props}

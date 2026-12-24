@@ -1,5 +1,6 @@
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { collapsePanel } from "./constants.js";
+import { disclosureTrigger } from "./disclosureTrigger.js";
 import type { JSX } from "react";
 import { RowIcon } from "./RowIcon.js";
 import { TriggerChevron } from "./TriggerChevron.js";
@@ -44,13 +45,7 @@ export function ReasoningPanel({
       render={<div className={cn("w-full max-w-sm")} />}
     >
       <CollapsibleTrigger
-        render={
-          <AnalyticsButton
-            component="ReasoningPanel"
-            type="button"
-            className="group/trigger text-muted-foreground hover:text-foreground flex items-center gap-1.5 rounded-sm py-1 text-[13.5px] transition-colors outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          />
-        }
+        render={<AnalyticsButton component="ReasoningPanel" type="button" className={disclosureTrigger} />}
       >
         <SwapLabel active={streaming ? 0 : 1}>
           <>
@@ -62,7 +57,7 @@ export function ReasoningPanel({
         <TriggerChevron closed="down" />
       </CollapsibleTrigger>
       <CollapsibleContent render={<div className={cn(collapsePanel, "outline-none")} />}>
-        <ol className="flex flex-col gap-4 pt-3 pb-1">
+        <ol className="flex flex-col gap-4 px-1 pt-3 pb-1">
           {shown.map((step, i) => {
             const active = streaming && i === shown.length - 1;
             return (

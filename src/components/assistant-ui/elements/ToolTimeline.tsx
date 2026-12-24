@@ -3,6 +3,8 @@ import { collapsePanel } from "./constants.js";
 import { cn } from "../../../utils/cn.js";
 import type { JSX } from "react";
 import type { LucideIcon } from "lucide-react";
+import { disclosureTrigger } from "./disclosureTrigger.js";
+import { RowIcon } from "./RowIcon.js";
 import { TriggerChevron } from "./TriggerChevron.js";
 import { Collapsible } from "../../Collapsible.js";
 import { CollapsibleContent } from "../../Collapsible.js";
@@ -50,13 +52,7 @@ export function ToolTimeline({
       render={<div className={cn("w-full max-w-sm")} />}
     >
       <CollapsibleTrigger
-        render={
-          <AnalyticsButton
-            component="ToolTimeline"
-            type="button"
-            className="group/trigger text-muted-foreground hover:text-foreground flex items-center gap-1.5 rounded-md py-1 text-[13.5px] transition-colors outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          />
-        }
+        render={<AnalyticsButton component="ToolTimeline" type="button" className={disclosureTrigger} />}
       >
         <TriggerChevron />
         <SwapLabel active={streaming ? 0 : 1}>
@@ -65,18 +61,20 @@ export function ToolTimeline({
         </SwapLabel>
       </CollapsibleTrigger>
       <CollapsibleContent render={<div className={cn(collapsePanel, "outline-none")} />}>
-        <div className="flex flex-col gap-2.5 ps-5.5 pt-2.5">
+        <div className="flex flex-col gap-2.5 ps-7 pe-1 pt-2.5">
           {take(steps, visibleSteps).map((step, index, shown) => {
             const Glyph = step.icon;
             const active = streaming && index === shown.length - 1;
             return (
               <div
                 key={step.id ? `id:${step.id}` : index}
-                className="fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-muted-foreground flex items-center gap-2 text-base duration-300"
+                className="fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-muted-foreground flex items-baseline gap-2 text-base duration-300"
               >
-                <Glyph aria-hidden="true" className={cn("size-4")} />
+                <RowIcon>
+                  <Glyph aria-hidden="true" className="size-4" />
+                </RowIcon>
                 <ShimmerLabel active={active}>{step.verb}</ShimmerLabel>
-                <span className="bg-foreground/[0.06] text-muted-foreground rounded-md px-1.5 py-0.5 font-mono text-[11px]">
+                <span className="bg-foreground/[0.06] text-muted-foreground min-w-0 rounded-sm px-1.5 py-0.5 font-mono text-sm wrap-anywhere">
                   {step.chip}
                 </span>
               </div>
@@ -87,9 +85,9 @@ export function ToolTimeline({
               {stats.map((stat) => (
                 <span
                   key={stat.file}
-                  className="bg-foreground/[0.06] text-muted-foreground inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 font-mono text-[11px]"
+                  className="bg-foreground/[0.06] text-muted-foreground inline-flex min-w-0 items-baseline gap-1 rounded-sm px-1.5 py-0.5 font-mono text-sm"
                 >
-                  <span>{stat.file}</span>
+                  <span className="min-w-0 wrap-anywhere">{stat.file}</span>
                   {stat.added !== undefined && <span className="text-success">+{stat.added}</span>}
                   {stat.removed !== undefined && <span className="text-destructive">−{stat.removed}</span>}
                 </span>

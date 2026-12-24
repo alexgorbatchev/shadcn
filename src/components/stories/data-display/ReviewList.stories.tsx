@@ -1,3 +1,4 @@
+import { InfoIcon, PlayIcon, SquareIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
@@ -18,13 +19,23 @@ function ReviewListExample({ canHold = false }: { canHold?: boolean }): ReactEle
     content: <span>{`${title} · Minimal → Tech House`}</span>,
     cells: [
       <Button key="details" size="sm" variant="ghost" tabIndex={-1}>
+        <InfoIcon aria-hidden="true" data-icon="inline-start" />
         {`Details for ${title}`}
       </Button>,
     ],
   }));
   return (
     <div className="flex w-[480px] flex-col gap-2">
-      {canHold && <Button onClick={() => setHeld(!isHeld)}>{isHeld ? "End the request" : "Start the request"}</Button>}
+      {canHold && (
+        <Button onClick={() => setHeld(!isHeld)}>
+          {isHeld ? (
+            <SquareIcon aria-hidden="true" data-icon="inline-start" />
+          ) : (
+            <PlayIcon aria-hidden="true" data-icon="inline-start" />
+          )}
+          {isHeld ? "End the request" : "Start the request"}
+        </Button>
+      )}
       <p data-testid="included">{TITLES.filter((title) => included.has(title)).join(", ") || "none"}</p>
       <ReviewList
         label="Tracks"
@@ -83,7 +94,39 @@ export const PointerGestures: Story = {
     await userEvent.click(canvas.getByText("Harbour Lights · Minimal → Tech House"));
     await userEvent.keyboard("{/Control}");
     await expect(canvas.getByRole("checkbox", { name: "Include Harbour Lights" })).toBeChecked();
+    // Leaving a row out quiets its text, not its button, which still works.
+    const buttonColor = (title: string): string =>
+      getComputedStyle(canvas.getByRole("button", { name: `Details for ${title}` })).color;
+    await expect(canvas.getByRole("checkbox", { name: "Include Signal Path" })).not.toBeChecked();
+    await expect(getComputedStyle(cellOf(canvasElement, "Signal Path")!).color).not.toBe(
+      getComputedStyle(cellOf(canvasElement, "Undertow Signal")!).color,
+    );
+    await expect(buttonColor("Signal Path")).toBe(buttonColor("Undertow Signal"));
   },
+};
+
+/** The checkbox sits beside the first line of its row, and the focus ring leaves a gap before the text. */
+async function expectAlignedRow(canvasElement: HTMLElement): Promise<void> {
+  const cell = cellOf(canvasElement, "Undertow Signal");
+  const checkbox = within(canvasElement).getByRole("checkbox", { name: "Include Undertow Signal" });
+  if (!cell) throw new Error("Expected a content cell");
+  const text = document.createRange();
+  text.selectNodeContents(within(cell).getByText(/^Undertow Signal/));
+  const line = text.getClientRects()[0];
+  if (!line) throw new Error("Expected a line of text");
+  const box = checkbox.getBoundingClientRect();
+  await expect(Math.abs((box.top + box.bottom) / 2 - (line.top + line.bottom) / 2)).toBeLessThanOrEqual(1);
+  await expect(line.left - cell.getBoundingClientRect().left).toBeGreaterThanOrEqual(4);
+}
+
+export const Comfortable: Story = {
+  globals: { density: "comfortable" },
+  play: async ({ canvasElement }) => expectAlignedRow(canvasElement),
+};
+
+export const Compact: Story = {
+  globals: { density: "compact" },
+  play: async ({ canvasElement }) => expectAlignedRow(canvasElement),
 };
 
 /** One tab stop: arrows move the cursor and between cells, X and Shift+Space toggle, Mod+A includes every row. */

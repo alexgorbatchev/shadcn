@@ -15,9 +15,9 @@ type PromptLibraryProps = Omit<
   onInsert?: (id: string) => void;
 };
 import { useId, type ComponentProps } from "react";
-import { BookmarkIcon } from "lucide-react";
+import { SearchIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono, paper } from "./constants.js";
+import { card, field } from "./constants.js";
 export interface ISavedPrompt {
   id: string;
   name: string;
@@ -63,12 +63,12 @@ export function PromptLibrary({
     <div
       data-testid="PromptLibrary"
       data-slot="prompt-library"
-      className={cn(cn(paper, "flex w-full max-w-sm flex-col gap-2 rounded-md p-3"), className)}
+      className={cn(card, "max-w-sm gap-2", className)}
       {...props}
     >
       <InputGroup>
         <InputGroupAddon>
-          <BookmarkIcon aria-hidden="true" />
+          <SearchIcon aria-hidden="true" />
         </InputGroupAddon>
         <InputGroupInput
           value={query}
@@ -92,7 +92,7 @@ export function PromptLibrary({
             <span className="flex w-full min-w-0 items-center gap-2">
               <span className="min-w-0 flex-1 truncate text-base">{prompt.name}</span>
               {prompt.variables.length > 0 && (
-                <span className={cn(mono, "shrink-0 font-normal text-muted-foreground")}>
+                <span className={"shrink-0 text-sm font-normal text-muted-foreground"}>
                   {`${prompt.variables.length} ${prompt.variables.length === 1 ? "var" : "vars"}`}
                 </span>
               )}
@@ -140,7 +140,7 @@ export function PromptLibrary({
       )}
 
       {selected && (
-        <div className={cn(field, "fade-in animate-in flex flex-col gap-2 rounded-md p-2.5 duration-200")}>
+        <div className={cn(field, "fade-in animate-in flex flex-col gap-2 rounded-sm px-control-x py-2 duration-200")}>
           <p className="text-muted-foreground text-sm leading-relaxed break-words">{selected.body}</p>
           {selected.variables.length > 0 && (
             <div className="flex flex-wrap gap-1">

@@ -79,6 +79,22 @@ export const CustomMessages: Story = {
     await expect(args.onView).toHaveBeenLastCalledWith("week");
   },
 };
+/** The focus ring of a date in the first week is inside the calendar's frame, which clips what crosses it. */
+export const FocusInFirstWeek: Story = {
+  play: async ({ canvasElement, userEvent }) => {
+    const calendar = within(canvasElement).getByRole("region", { name: "Team calendar" });
+    const date = calendar.querySelector<HTMLElement>(".rbc-date-cell .rbc-button-link")!;
+    date.focus();
+    await userEvent.keyboard("{Shift}");
+    const row = date.closest(".rbc-month-row")!.getBoundingClientRect();
+    const { left, top } = date.getBoundingClientRect();
+    const style = getComputedStyle(date);
+    // An outline that starts inside the element has no part outside the row.
+    const reach = Math.max(0, parseFloat(style.outlineOffset) + parseFloat(style.outlineWidth));
+    await expect(top - reach).toBeGreaterThanOrEqual(row.top);
+    await expect(left - reach).toBeGreaterThanOrEqual(row.left);
+  },
+};
 /** On a phone the views share one row, however long their translated names are. */
 export const CustomMessagesPhone: Story = {
   args: CustomMessages.args,

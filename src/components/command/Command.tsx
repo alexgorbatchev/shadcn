@@ -132,7 +132,10 @@ function Command({
       ref={mergedRef}
       data-density={density}
       data-slot="command"
-      className={cn("flex size-full flex-col overflow-hidden bg-popover p-1 text-popover-foreground", className)}
+      className={cn(
+        "group/command flex size-full flex-col overflow-hidden bg-popover p-1 text-popover-foreground",
+        className,
+      )}
       {...props}
       loop={loop}
       // cmdk moves its own highlight before it asks, such as to nothing when no listed item is enabled, and never
@@ -224,7 +227,7 @@ function CommandEmpty({ className, ...props }: ComponentProps<typeof CommandPrim
   return (
     <CommandPrimitive.Empty
       data-slot="command-empty"
-      className={cn("p-panel text-center text-sm", className)}
+      className={cn("p-panel text-center text-sm text-muted-foreground", className)}
       {...props}
     />
   );
@@ -235,7 +238,9 @@ function CommandGroup({ className, ...props }: ComponentProps<typeof CommandPrim
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "overflow-hidden p-1 [&_[cmdk-group-heading]]:px-control-x [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground",
+        // Under a visible search field the rows are as far from the frame as the field, so both share their edges. A field
+        // a caller hides in a wrapper of its own leaves the rows as near the frame as a menu's.
+        "overflow-hidden p-1 group-has-[>[data-slot=command-input-wrapper]]/command:px-2 [&_[cmdk-group-heading]]:px-control-x [&_[cmdk-group-heading]]:py-1 [&_[cmdk-group-heading]]:text-xs [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground",
         className,
       )}
       {...props}

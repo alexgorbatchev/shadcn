@@ -1,14 +1,13 @@
 import type { JSX } from "react";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 type ResearchReportProps = Omit<ComponentProps<"div">, "children" | "title" | "sections" | "sourcesRead"> & {
   title: string;
   sections: readonly IReportSection[];
   sourcesRead: number;
 };
 import type { ComponentProps } from "react";
-import { CheckIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { card } from "./constants.js";
 export type SectionState = "pending" | "writing" | "done";
 export interface IReportSection {
   id: string;
@@ -29,12 +28,12 @@ export function ResearchReport({
     <div
       data-testid="ResearchReport"
       data-slot="research-report"
-      className={cn(cn(paper, "flex w-full max-w-sm flex-col gap-3 rounded-md p-4"), className)}
+      className={cn(card, "max-w-sm gap-3", className)}
       {...props}
     >
       <div className="flex flex-col gap-1">
         <span className="text-base font-medium">{title}</span>
-        <span className={cn(mono, "text-muted-foreground tabular-nums")}>
+        <span className={"text-sm text-muted-foreground tabular-nums"}>
           {done}/{sections.length} sections · {sourcesRead} sources read
         </span>
       </div>
@@ -46,15 +45,9 @@ export function ResearchReport({
             className="border-foreground/[0.06] flex flex-col gap-1 border-t py-2 first:border-t-0 first:pt-0"
           >
             <div className="flex items-center gap-2">
-              <span className="flex size-4 shrink-0 items-center justify-center">
-                {section.state === "done" ? (
-                  <CheckIcon aria-hidden="true" className={cn("size-4")} />
-                ) : section.state === "writing" ? (
-                  <DecorativeSpinner />
-                ) : (
-                  <span aria-hidden className="size-2 rounded-full border border-muted-foreground" />
-                )}
-              </span>
+              <TaskStateIcon
+                state={section.state === "done" ? "done" : section.state === "writing" ? "working" : "waiting"}
+              />
               <span
                 className={cn(
                   "min-w-0 flex-1 truncate text-base",
@@ -64,7 +57,7 @@ export function ResearchReport({
                 {section.heading}
               </span>
               {section.sources > 0 && (
-                <span className={cn(mono, "text-muted-foreground shrink-0")}>{section.sources} src</span>
+                <span className={"shrink-0 text-sm text-muted-foreground tabular-nums"}>{section.sources} src</span>
               )}
             </div>
             {section.preview && (

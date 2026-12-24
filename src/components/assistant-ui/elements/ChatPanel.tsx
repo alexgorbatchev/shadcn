@@ -1,11 +1,10 @@
-import { Button } from "../../Button.js";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "../../InputGroup.js";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../../InputGroup.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { ArrowUpIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field } from "./constants.js";
 import { paper } from "./constants.js";
+import { UserBubble } from "./UserBubble.js";
 export function ChatPanel({ ...props }: ChatPanelProps): JSX.Element {
   return (
     <div
@@ -22,20 +21,17 @@ export function ChatPanelMessages({ ...props }: ChatPanelMessagesProps): JSX.Ele
     <div
       data-testid="ChatPanelMessages"
       data-slot="chat-panel-messages"
-      className={cn("flex flex-1 flex-col justify-end gap-2.5 overflow-y-auto p-4")}
+      className={cn("flex flex-1 flex-col justify-end gap-2.5 overflow-y-auto p-panel")}
       {...props}
     />
   );
 }
 export function ChatPanelUserMessage({ ...props }: ChatPanelUserMessageProps): JSX.Element {
   return (
-    <div
+    <UserBubble
       data-testid="ChatPanelUserMessage"
       data-slot="chat-panel-user-message"
-      className={cn(
-        field,
-        "fade-in slide-in-from-bottom-1 animate-in self-end rounded-md px-3 py-1.5 text-sm duration-300",
-      )}
+      className="fade-in slide-in-from-bottom-1 animate-in duration-300 motion-reduce:animate-none"
       {...props}
     />
   );
@@ -45,7 +41,7 @@ export function ChatPanelAssistantMessage({ ...props }: ChatPanelAssistantMessag
     <p
       data-testid="ChatPanelAssistantMessage"
       data-slot="chat-panel-assistant-message"
-      className={cn("text-foreground/70 max-w-[85%] self-start text-sm leading-relaxed")}
+      className={cn("max-w-[85%] self-start text-sm leading-relaxed")}
       {...props}
     />
   );
@@ -98,9 +94,15 @@ export function ChatPanelComposer({
           onChange={(event) => onValueChange?.(event.currentTarget.value)}
         />
         <InputGroupAddon align="inline-end">
-          <Button type="submit" aria-label="Send" disabled={!onSend || !value.trim()} variant="default" size="icon">
+          <InputGroupButton
+            type="submit"
+            aria-label="Send"
+            disabled={!onSend || !value.trim()}
+            variant="default"
+            size="icon-xs"
+          >
             <ArrowUpIcon aria-hidden="true" />
-          </Button>
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
     </form>

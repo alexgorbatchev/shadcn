@@ -1,3 +1,4 @@
+import { PlusIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 import { EmptyState } from "../../EmptyState";
@@ -18,7 +19,15 @@ export const Default: Story = {
   },
 };
 export const WithAction: Story = {
-  args: { ...Default.args, children: <Button>Add music</Button> },
+  args: {
+    ...Default.args,
+    children: (
+      <Button>
+        <PlusIcon data-icon="inline-start" />
+        Add music
+      </Button>
+    ),
+  },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole("button", { name: "Add music" })).toBeVisible();
   },

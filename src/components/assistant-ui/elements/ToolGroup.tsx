@@ -1,5 +1,5 @@
 import { PanelHeader } from "./PanelHeader.js";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 import { TriggerChevron } from "./TriggerChevron.js";
 import type { JSX } from "react";
 type ToolGroupProps = Omit<ComponentProps<"div">, "children" | "label" | "tools" | "open" | "onOpenChange"> & {
@@ -9,9 +9,8 @@ type ToolGroupProps = Omit<ComponentProps<"div">, "children" | "label" | "tools"
   onOpenChange?: (open: boolean) => void;
 };
 import type { ComponentProps } from "react";
-import { CheckIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { cardBand, cardDivider, mono, paper } from "./constants.js";
 export type GroupedToolState = "running" | "done" | "failed";
 export interface IGroupedTool {
   id: string;
@@ -34,13 +33,7 @@ export function ToolGroup({ label, tools, open, onOpenChange, className, ...prop
             ? `${failed} failed`
             : `${tools.length} done`}
       </span>
-      {running > 0 ? (
-        <DecorativeSpinner />
-      ) : failed > 0 ? (
-        <XIcon aria-hidden="true" className={cn("size-4", "text-destructive")} />
-      ) : (
-        <CheckIcon aria-hidden="true" className={cn("size-4")} />
-      )}
+      <TaskStateIcon state={running > 0 ? "working" : failed > 0 ? "failed" : "done"} />
     </>
   );
   return (
@@ -55,18 +48,11 @@ export function ToolGroup({ label, tools, open, onOpenChange, className, ...prop
       </PanelHeader>
 
       {open && (
-        <div className="border-foreground/[0.06] fade-in slide-in-from-top-1 animate-in flex flex-col border-t duration-200">
+        <div className={cn(cardDivider, "fade-in slide-in-from-top-1 animate-in flex flex-col py-1 duration-200")}>
           {tools.map((tool) => (
-            <div key={tool.id} className="flex items-center gap-2.5 px-3.5 py-2">
-              <span className="flex size-4 shrink-0 items-center justify-center">
-                {tool.state === "running" ? (
-                  <DecorativeSpinner />
-                ) : tool.state === "failed" ? (
-                  <XIcon aria-hidden="true" className={cn("size-4", "text-destructive")} />
-                ) : (
-                  <CheckIcon aria-hidden="true" className={cn("size-4")} />
-                )}
-              </span>
+            <div key={tool.id} className={cn(cardBand, "flex items-center gap-2.5")}>
+              <TaskStateIcon state={tool.state === "running" ? "working" : tool.state} />
+              <span className="sr-only">{tool.state}</span>
               <span className={cn(mono, "text-muted-foreground shrink-0")}>{tool.name}</span>
               <span className="text-foreground min-w-0 flex-1 truncate text-base">{tool.target}</span>
               {tool.durationMs !== undefined && (

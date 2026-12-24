@@ -137,8 +137,11 @@ for (const theme of ["light", "dark"] as const) {
     );
     const { pixels, scale } = await capture();
     const row = (REGION.top + REGION.height / 2) * scale;
-    const light = pixelAt(pixels, (REGION.left - 1.5) * scale, row);
-    const dark = pixelAt(pixels, (REGION.left - 3.5) * scale, row);
+    const gap = pixelAt(pixels, (REGION.left - 1.5) * scale, row);
+    const surface = pixelAt(pixels, 4 * scale, row);
+    const light = pixelAt(pixels, (REGION.left - 4) * scale, row);
+    const dark = pixelAt(pixels, (REGION.left - 6) * scale, row);
+    expect(contrast(gap, surface)).toBeCloseTo(1, 1);
     expect(contrast(light, dark)).toBeGreaterThanOrEqual(3);
     for (let value = 0; value <= 255; value += 5) {
       const content: Rgb = [value, value, value];
@@ -192,4 +195,17 @@ test("a badge that is not interactive lets the pointer through", async () => {
   const badge = screen.container.querySelector<HTMLElement>("[data-slot=image-region-marker-badge]");
   expect(getComputedStyle(badge ?? document.body).pointerEvents).toBe("none");
   expect(badge?.dataset.interactive).toBe("false");
+});
+
+test("a difference region's badge is outlined in another colour than a comment's", async () => {
+  const badgeOutline = async (variant: ImageRegionMarkerVariant): Promise<string> => {
+    const screen = await render(<RegionFixture theme="dark" screenshot="#ffffff" variant={variant} />);
+    const badge = screen.container.querySelector("[data-slot=image-region-marker-badge]") ?? document.body;
+    const { outlineColor } = getComputedStyle(badge);
+    await screen.unmount();
+    return outlineColor;
+  };
+  const comment = await badgeOutline("comment");
+  expect(await badgeOutline("draft")).toBe(comment);
+  expect(await badgeOutline("difference")).not.toBe(comment);
 });

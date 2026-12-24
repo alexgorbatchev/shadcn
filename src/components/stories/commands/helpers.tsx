@@ -1,5 +1,15 @@
 import { useState, type ReactElement, type ReactNode } from "react";
-import { CopyIcon, FileTextIcon, PaletteIcon, PencilIcon, Trash2Icon } from "lucide-react";
+import {
+  CopyIcon,
+  FileTextIcon,
+  FootprintsIcon,
+  HouseIcon,
+  KeyboardIcon,
+  PaletteIcon,
+  PencilIcon,
+  SearchIcon,
+  Trash2Icon,
+} from "lucide-react";
 import { createCommands } from "../../command-core/createCommands";
 import type { ICommand, ICommandEntry, ICommandsOptions } from "../../command-core/types";
 import { CommandProvider } from "../../shortcuts/CommandProvider";
@@ -31,7 +41,12 @@ const ICONS: Readonly<Record<string, ReactNode>> = {
   color: <PaletteIcon aria-hidden />,
   delete: <Trash2Icon aria-hidden />,
   duplicate: <CopyIcon aria-hidden />,
+  home: <HouseIcon aria-hidden />,
+  "palette.open": <SearchIcon aria-hidden />,
   rename: <PencilIcon aria-hidden />,
+  "shortcuts.edit": <PencilIcon aria-hidden />,
+  "shortcuts.show": <KeyboardIcon aria-hidden />,
+  walk: <FootprintsIcon aria-hidden />,
 };
 
 function renderIcon(entry: ICommandEntry): ReactNode {

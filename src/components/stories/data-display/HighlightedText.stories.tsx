@@ -60,6 +60,32 @@ export const SeveralTerms: Story = {
   },
 };
 
+/** A match that wraps keeps its padding and rounded ends on both lines. */
+export const WrappedMatch: Story = {
+  args: { text: "Call the dental plan today.", terms: ["dental plan"] },
+  decorators: [
+    (Story) => (
+      <div style={{ width: "17ch" }}>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const mark = canvasElement.querySelector("mark");
+    if (!mark) throw new Error("Expected a match");
+    const text = document.createRange();
+    text.selectNodeContents(mark);
+    const [fills, lines] = [[...mark.getClientRects()], [...text.getClientRects()]];
+    await expect(fills).toHaveLength(2);
+    for (const [index, fill] of fills.entries()) {
+      const line = lines[index];
+      if (!line) throw new Error("Expected text in each part of the match");
+      await expect(line.left - fill.left).toBeGreaterThanOrEqual(1.5);
+      await expect(fill.right - line.right).toBeGreaterThanOrEqual(1.5);
+    }
+  },
+};
+
 export const NoTerms: Story = {
   args: { text: "Nothing is marked without terms.", terms: [] },
   play: async ({ canvasElement }) => {

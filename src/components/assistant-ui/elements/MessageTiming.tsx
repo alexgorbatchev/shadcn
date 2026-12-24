@@ -19,7 +19,7 @@ export function MessageTiming({ stats, streaming, className, ...props }: IMessag
     >
       {stats.map((stat) => (
         <div key={stat.label} className="flex items-baseline gap-1">
-          <dt className={cn(mono, "text-muted-foreground")}>{stat.label}</dt>
+          <dt className="text-sm text-muted-foreground">{stat.label}</dt>
           <dd className={cn(mono, "m-0 tabular-nums", streaming ? "text-primary" : "text-muted-foreground")}>
             {stat.value}
           </dd>

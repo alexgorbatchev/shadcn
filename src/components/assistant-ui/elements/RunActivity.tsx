@@ -60,7 +60,7 @@ export function RunActivity({
               <AnalyticsButton
                 component="RunActivity"
                 type="button"
-                className="group/trigger text-muted-foreground hover:text-foreground focus-visible:ring-ring/50 flex max-w-full items-start gap-1.5 rounded-md py-1 text-sm outline-none focus-visible:ring-[3px]"
+                className="group/trigger text-muted-foreground hover:text-foreground -mx-1 flex max-w-[calc(100%+0.5rem)] items-start gap-1.5 rounded-sm px-1 py-1 text-sm"
               />
             }
           >
@@ -70,7 +70,7 @@ export function RunActivity({
             {summary}
           </CollapsibleTrigger>
           <CollapsibleContent render={<div className={cn(collapsePanel, "peer")} />}>
-            <ol className="border-border ms-2 flex min-w-0 flex-col gap-3 border-s ps-3.25 pt-2 text-sm wrap-anywhere">
+            <ol className="border-border ms-2 flex min-w-0 flex-col gap-3 border-s mt-1 ps-3.25 pt-1 text-sm wrap-anywhere">
               {entries.map((entry) => (
                 <li key={entry.id} data-activity-kind={entry.kind}>
                   {entry.content}

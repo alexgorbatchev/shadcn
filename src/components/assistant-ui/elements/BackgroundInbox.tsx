@@ -1,9 +1,9 @@
 import type { JSX, ComponentProps } from "react";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
-import { CheckIcon, XIcon } from "lucide-react";
 import { Button } from "../../Button.js";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../Card.js";
+import { cn } from "../../../utils/cn.js";
+import { card } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 
 export type BackgroundState = "running" | "ready" | "failed";
 export interface IBackgroundRun {
@@ -18,23 +18,25 @@ export function BackgroundInbox({ runs, onCollect, ...props }: IBackgroundInboxP
   const ready = runs.filter((run) => run.state === "ready").length;
   const running = runs.filter((run) => run.state === "running").length;
   return (
-    <Card data-testid="BackgroundInbox" className="w-full max-w-sm" {...props}>
-      <CardHeader>
-        <CardTitle>Running elsewhere</CardTitle>
-        <CardDescription>{ready > 0 ? `${ready} ready` : `${running} in flight`}</CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-control-gap">
+    <div
+      data-testid="BackgroundInbox"
+      data-slot="background-inbox"
+      data-scroll="none"
+      className={cn(card, "max-w-sm gap-2")}
+      {...props}
+    >
+      <div className="flex flex-col gap-0.5">
+        <span className="text-base font-medium">Running elsewhere</span>
+        <span className="text-sm text-muted-foreground">{ready > 0 ? `${ready} ready` : `${running} in flight`}</span>
+      </div>
+      <div className="flex flex-col gap-control-gap">
         {runs.map((run) => {
           const content = (
             <span className="flex w-full min-w-0 items-start gap-2">
               <RowIcon text="base">
-                {run.state === "running" ? (
-                  <DecorativeSpinner className="shrink-0" />
-                ) : run.state === "failed" ? (
-                  <XIcon aria-hidden="true" className="size-4 shrink-0 text-destructive" />
-                ) : (
-                  <CheckIcon aria-hidden="true" className="size-4 shrink-0 text-success" />
-                )}
+                <TaskStateIcon
+                  state={run.state === "running" ? "working" : run.state === "failed" ? "failed" : "done"}
+                />
               </RowIcon>
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="truncate text-base">{run.title}</span>
@@ -65,8 +67,8 @@ export function BackgroundInbox({ runs, onCollect, ...props }: IBackgroundInboxP
             </div>
           );
         })}
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
 

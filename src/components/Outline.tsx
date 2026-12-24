@@ -18,7 +18,7 @@ function OutlineSection({ title, meta, children }: IOutlineSectionProps): ReactE
   const titleId = useId();
   return (
     <section aria-labelledby={titleId} data-slot="outline-section" className="flex min-w-0 flex-col gap-1">
-      <div className="flex min-w-0 items-baseline justify-between gap-2">
+      <div className="flex min-w-0 items-baseline justify-between gap-2 px-1.5">
         {/* A long title wraps like the items under it, so nothing is cut off in a narrow popover. */}
         <p id={titleId} className="min-w-0 font-medium break-words">
           {title}

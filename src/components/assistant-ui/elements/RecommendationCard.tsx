@@ -2,7 +2,7 @@ import { Button } from "../../Button.js";
 import type { ComponentProps, JSX, ReactNode } from "react";
 import { CheckIcon, ListIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { card } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 type RecommendationCardProps = Omit<ComponentProps<"div">, "children"> & {
@@ -49,12 +49,12 @@ export function RecommendationCard({
       data-testid="RecommendationCard"
       data-slot="recommendation-card"
       data-scroll="none"
-      className={cn(cn(paper, "flex w-full flex-col gap-3 rounded-md p-4", !fullWidth && "max-w-sm"), className)}
+      className={cn(card, "gap-3", !fullWidth && "max-w-sm", className)}
       {...props}
       {...focusHandlers}
     >
-      <p className="text-sm font-medium">{question}</p>
-      <div className="text-muted-foreground text-base leading-relaxed">{children}</div>
+      <p className="text-base font-medium">{question}</p>
+      <div className="text-sm leading-relaxed text-muted-foreground">{children}</div>
 
       <div className="flex min-h-8 flex-wrap items-center justify-between gap-2">
         {state === "idle" ? (
@@ -63,10 +63,10 @@ export function RecommendationCard({
               <div className="flex items-center gap-2">
                 <span className="flex items-end gap-0.5" aria-hidden>
                   {CONFIDENCE_BARS.map((bar) => (
-                    <span key={bar} className="w-1 rounded-full bg-success/70" style={{ height: 6 + bar * 3 }} />
+                    <span key={bar} className="w-1 rounded-mark bg-success" style={{ height: 6 + bar * 3 }} />
                   ))}
                 </span>
-                <span className={cn(mono, "text-muted-foreground")}>{confidenceLabel}</span>
+                <span className={"text-sm text-muted-foreground"}>{confidenceLabel}</span>
               </div>
             )}
             <div className="ms-auto flex flex-wrap items-center justify-end gap-control-gap">
@@ -99,7 +99,7 @@ export function RecommendationCard({
           >
             <RowIcon>
               {state === "accepted" ? (
-                <CheckIcon aria-hidden="true" className="size-4" />
+                <CheckIcon aria-hidden="true" className="size-4 text-success" />
               ) : (
                 <XIcon aria-hidden="true" className="size-4" />
               )}

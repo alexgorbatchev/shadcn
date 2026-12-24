@@ -28,7 +28,7 @@ type SettingsPanelProps = Omit<
 };
 import { useId, type ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { card, mono } from "./constants.js";
 import { ReadOnlySegments } from "./ReadOnlySegments.js";
 import { clamp } from "../utils/range.js";
 export interface ISettingToggle {
@@ -56,12 +56,12 @@ export function SettingsPanel({
       data-testid="SettingsPanel"
       data-slot="settings-panel"
       data-scroll="none"
-      className={cn(cn(paper, "flex w-full max-w-sm flex-col gap-4 rounded-md p-4"), className)}
+      className={cn(card, "max-w-sm gap-4", className)}
       {...props}
     >
       <div className="flex flex-col gap-1.5">
-        <span id={modelLabelId} className={cn(mono, "text-muted-foreground")}>
-          model
+        <span id={modelLabelId} className="text-sm text-muted-foreground">
+          Model
         </span>
         {onModelChange ? (
           <ToggleGroup
@@ -92,7 +92,7 @@ export function SettingsPanel({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <span className={cn(mono, "text-muted-foreground")}>system prompt</span>
+        <span className="text-sm text-muted-foreground">System prompt</span>
         <Textarea
           value={systemPrompt}
           readOnly={!onSystemPromptChange}
@@ -104,7 +104,7 @@ export function SettingsPanel({
 
       <div className="flex flex-col gap-1.5">
         <span className="flex items-baseline justify-between">
-          <span className={cn(mono, "text-muted-foreground")}>temperature</span>
+          <span className="text-sm text-muted-foreground">Temperature</span>
           <span className={cn(mono, "text-muted-foreground tabular-nums")}>{clamp(temperature, 0, 2).toFixed(1)}</span>
         </span>
         <Slider

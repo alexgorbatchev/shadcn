@@ -80,7 +80,7 @@ export const EmptyMap: Story = {
   play: async ({ canvasElement }) => {
     const region = within(canvasElement).getByRole("region", { name: "Map of 0 places" });
     await waitFor(() => expect(region).not.toHaveAttribute("aria-busy", "true"));
-    await expect(within(region).getByRole("button", { name: "Zoom in" })).toBeVisible();
+    await expect(within(canvasElement).getByRole("button", { name: "Zoom in" })).toBeVisible();
   },
 };
 export const StreamingMarkdown: Story = {

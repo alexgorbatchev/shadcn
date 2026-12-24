@@ -7,10 +7,12 @@ import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 import { CheckboxGroup as CheckboxGroupPrimitive } from "@base-ui/react/checkbox-group";
 import { Radio as RadioPrimitive } from "@base-ui/react/radio";
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group";
-import { CheckIcon, ChevronDownIcon } from "lucide-react";
+import { ChevronDownIcon } from "lucide-react";
 import { cn } from "../utils/cn.js";
 import { Badge } from "./Badge.js";
 import { Button } from "./Button.js";
+import { ChoiceMark } from "./ChoiceMark.js";
+import { choiceCardClasses } from "./choiceClasses.js";
 
 /**
  * How a group places its cards: `stack` (the default) puts one card per row; `row` puts cards side by side in equal
@@ -132,8 +134,7 @@ interface IOptionCardSpanProps {
 // A recommended card keeps the plain frame: only the checked card has a coloured frame, so a recommendation never
 // reads as the selection. Its Recommended tag says it. The leading column fits its mark, so a radio card's label and a
 // checkbox card's label start at the same x when the two kinds stack.
-const CARD_CLASS =
-  "group/option-card grid h-full w-full cursor-pointer grid-cols-[max-content_minmax(0,1fr)] content-start items-start gap-x-2 rounded-md border border-input bg-card p-panel-sm text-start text-sm text-card-foreground transition-colors outline-none hover:bg-muted/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid data-checked:border-primary data-checked:ring-1 data-checked:ring-primary forced-colors:data-checked:border-[color:Highlight] aria-invalid:not-data-checked:border-destructive data-disabled:cursor-not-allowed data-disabled:opacity-50 data-disabled:hover:bg-card data-readonly:cursor-default data-folding:pb-10";
+const CARD_CLASS = `group/option-card grid h-full w-full cursor-pointer grid-cols-[max-content_minmax(0,1fr)] content-start items-baseline gap-x-2 bg-card p-panel-sm text-start text-sm text-card-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid aria-invalid:not-data-checked:border-destructive data-folding:pb-10 ${choiceCardClasses}`;
 
 const CARD_CONTROL_SELECTOR = '[data-slot="option-card"], [data-slot="option-checkbox-card"]';
 
@@ -221,7 +222,7 @@ function OptionCardContent({
       {image !== undefined && (
         <span
           data-slot="option-card-image"
-          className="col-span-full mb-2 block overflow-hidden rounded-sm border border-border"
+          className="col-span-full mb-2 block overflow-hidden rounded-sm border border-border group-data-disabled/option-card:opacity-50"
         >
           {image}
         </span>
@@ -229,7 +230,7 @@ function OptionCardContent({
       <span
         data-slot="option-card-marker"
         aria-hidden="true"
-        className="font-mono leading-5 text-muted-foreground group-data-checked/option-card:text-primary forced-colors:group-data-checked/option-card:text-[color:Highlight]"
+        className="font-mono leading-5 text-muted-foreground group-data-checked/option-card:not-group-data-disabled/option-card:not-group-data-readonly/option-card:text-primary forced-colors:group-data-checked/option-card:text-[color:Highlight]"
       >
         {marker}
       </span>
@@ -259,9 +260,9 @@ function OptionCardContent({
           >
             {description !== undefined && <span className="block">{description}</span>}
             {reason !== undefined && (
-              <span data-slot="option-card-reason" className="flow-root">
-                <span className="float-start me-1 font-semibold">Why:</span>
-                {reason}
+              <span data-slot="option-card-reason" className="flex items-baseline gap-1.5">
+                <span className="shrink-0 font-semibold">Why:</span>
+                <span className="block min-w-0">{reason}</span>
               </span>
             )}
           </span>
@@ -335,13 +336,11 @@ function OptionCard({
   const ids = useOptionCardIds();
   const fold = useFold(descriptionLines);
   const radioMarker = (
-    <span className="flex items-start gap-1.5">
-      <span
-        data-slot="option-card-radio"
-        className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full border border-input group-data-checked/option-card:border-primary"
-      >
-        <span className="hidden size-2 rounded-full bg-primary group-data-checked/option-card:block forced-colors:bg-[Highlight]" />
-      </span>
+    <span className="flex items-baseline gap-1.5">
+      <RadioPrimitive.Indicator
+        keepMounted
+        render={(_props, state) => <ChoiceMark kind="radio" state={state} data-slot="option-card-radio" />}
+      />
       {marker}
     </span>
   );
@@ -403,12 +402,10 @@ function OptionCheckboxCard({
   const ids = useOptionCardIds();
   const fold = useFold(descriptionLines);
   const marker = (
-    <span
-      data-slot="option-checkbox-indicator"
-      className="mt-0.5 flex size-4 items-center justify-center rounded-sm border border-input group-data-checked/option-card:border-primary group-data-checked/option-card:bg-primary group-data-checked/option-card:text-primary-foreground [&>svg]:size-3.5"
-    >
-      <CheckIcon className="hidden group-data-checked/option-card:block" />
-    </span>
+    <CheckboxPrimitive.Indicator
+      keepMounted
+      render={(_props, state) => <ChoiceMark kind="checkbox" state={state} data-slot="option-checkbox-indicator" />}
+    />
   );
   const content = { label, description, descriptionLines, recommended, recommendedLabel, reason, image, marker };
   return (

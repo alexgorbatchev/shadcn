@@ -22,6 +22,10 @@ export const Default: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = await within(canvasElement);
     await waitFor(() => expect(canvas.getByText("3 packages found")).toBeVisible());
+    // The focus ring lies 2px outside the trigger, so the text needs a gap of its own from the trigger's edge.
+    const trigger = canvas.getByRole("button", { name: /Review complete/ });
+    const label = within(trigger).getByText(/2 seconds/);
+    await expect(trigger.getBoundingClientRect().right - label.getBoundingClientRect().right).toBeGreaterThanOrEqual(2);
     await userEvent.click(canvas.getByRole("button", { name: /Review complete/ }));
     await expect(args.onOpenChange).toHaveBeenCalledWith(false);
   },

@@ -25,9 +25,12 @@ function AccountMenu({ name, email, image, onAction, density }: AccountMenuProps
         render={<Button variant="ghost" density={density} />}
         aria-label={`Account menu for ${name}`}
       >
-        <Avatar className="size-control">
+        <Avatar size="control">
           <AvatarImage src={image} alt="" />
-          <AvatarFallback>{name.slice(0, 2).toUpperCase()}</AvatarFallback>
+          {/* The button takes the avatar's own fill while it is pointed at or open, so the avatar changes places with it. */}
+          <AvatarFallback className="group-hover/button:bg-background group-aria-expanded/button:bg-background">
+            {name.slice(0, 2).toUpperCase()}
+          </AvatarFallback>
         </Avatar>
         <span>{name}</span>
       </DropdownMenuTrigger>

@@ -23,7 +23,7 @@ Exact reviewed source revisions and links are in [upstream test reuse](./upstrea
 
 ## Core imports
 
-The package root exports NumberField parts, Toolbar parts, Meter parts, Stepper parts, TagInput, FilterBar, Kanban, AppShell, PageHeader, PageIntro, WorkspaceSwitcher, AccountMenu, AuthForm, NewPasswordForm, SettingsSection, StatCard, BarList, StatusTracker, DashboardLayout, BillingUsage, the layout components Stack, Grid, GridItem, and Container, the typography components Text and Heading, the DescriptionList parts (DescriptionListItem, DescriptionTerm, DescriptionDetails), CopyButton with `useCopy`, LinkDialog, ErrorAlert, LoadState, RelativeTime with `formatRelativeTime`, `formatDuration` and `formatBytes`, and WeatherSummary and WeatherForecast. `EmailCodeAuthForm` ships from `/input-otp` with the InputOTP parts it composes.
+The package root exports NumberField parts, Toolbar parts, Meter parts, Stepper parts, TagInput, SearchField, FilterBar, Kanban, AppShell, PageHeader, PageIntro, WorkspaceSwitcher, AccountMenu, AuthForm, NewPasswordForm, SettingsSection, StatCard, BarList, StatusTracker, DashboardLayout, BillingUsage, the layout components Stack, Grid, GridItem, and Container, the typography components Text and Heading, the DescriptionList parts (DescriptionListItem, DescriptionTerm, DescriptionDetails), CopyButton with `useCopy`, LinkDialog, ErrorAlert, LoadState, RelativeTime with `formatRelativeTime`, `formatDuration` and `formatBytes`, and WeatherSummary and WeatherForecast. `EmailCodeAuthForm` ships from `/input-otp` with the InputOTP parts it composes.
 
 NumberField's noninteractive viewport scrub cursor uses Base UI's document.body portal and resolves density through React context. Its viewport portal is independent of custom popup containers.
 
@@ -34,6 +34,8 @@ LoadState takes a structural `ILoadable`, so a TanStack Query result fits withou
 Stepper uses manual tab activation by default: arrows move focus and Enter/Space selects a step. Disabled steps remain unavailable. Consumers own validation and which steps are complete. The completed indicator supplies a visual check; consumers should give steps meaningful labels.
 
 TagInput is a multiple-selection Combobox over supplied string options. Its change handler receives Base UI's native value and event details. Chip removal has a specific accessible label; `ComboboxChip.removeLabel` is also public.
+
+SearchField is a controlled filter field with a search icon and a clear button that appears once text is entered and returns focus to the field; `label` names it and `clearLabel` names the button. FilterBar and TreeSelect use it.
 
 FilterBar supplies controlled search and single-value facets with a clear action. A facet can set `allLabel` when the default "All {label}" does not read correctly, and `searchPlaceholder` replaces the default "Search {label}…" hint. Consumers apply those values to domain data. It is not a query-language parser.
 

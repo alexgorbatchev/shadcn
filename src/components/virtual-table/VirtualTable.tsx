@@ -17,6 +17,7 @@ import {
   type Range,
   type Virtualizer,
 } from "@tanstack/react-virtual";
+import { cn } from "../../utils/cn.js";
 import { Table, TableBody, TableHeader } from "../Table.js";
 
 export interface IVirtualTableRowProps {
@@ -125,60 +126,70 @@ export function VirtualTable<T>({
   const last = rows.at(-1);
   return (
     <div
-      ref={viewport}
-      data-testid="VirtualTable"
-      role="region"
-      aria-label={label}
-      tabIndex={isRowGrid ? -1 : 0}
-      className={
-        height === "fill"
-          ? "isolate h-full min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain"
-          : "isolate min-w-0 overflow-auto overscroll-contain"
-      }
-      // The virtualizer corrects the scroll position for rows that mount above the viewport at another height than
-      // estimated; scroll anchoring would correct it a second time and stop keyboard scrolls short of their target.
-      style={height === "fill" ? { overflowAnchor: "none" } : { maxHeight, overflowAnchor: "none" }}
-      onFocusCapture={(event) => {
-        const row = event.target.closest<HTMLTableRowElement>("tr[data-index]");
-        const item = items[Number(row?.dataset.index)];
-        if (row && item) setFocusedKey(getItemKey(item));
-      }}
+      className={cn("relative flex min-h-0 min-w-0 flex-col", height === "fill" && "h-full flex-1")}
+      style={height === "fill" ? undefined : { maxHeight }}
     >
-      {/* Spacer rows hold only one cell, so they never add grid columns that hidden responsive cells leave empty. */}
-      <Table
-        scrollContainer="parent"
-        layout={layout}
+      <div
+        ref={viewport}
+        data-testid="VirtualTable"
+        role="region"
         aria-label={label}
-        aria-rowcount={items.length + 1}
-        {...(isRowGrid && { role: "grid", "aria-multiselectable": true })}
+        tabIndex={isRowGrid ? -1 : 0}
+        className={cn(
+          "peer isolate min-h-0 min-w-0 overflow-auto overscroll-contain outline-none",
+          height === "fill" && "flex-1",
+        )}
+        // The virtualizer corrects the scroll position for rows that mount above the viewport at another height than
+        // estimated; scroll anchoring would correct it a second time and stop keyboard scrolls short of their target.
+        style={{ overflowAnchor: "none" }}
+        onFocusCapture={(event) => {
+          const row = event.target.closest<HTMLTableRowElement>("tr[data-index]");
+          const item = items[Number(row?.dataset.index)];
+          if (row && item) setFocusedKey(getItemKey(item));
+        }}
       >
-        {columns}
-        <TableHeader sticky>{header}</TableHeader>
-        <TableBody>
-          {rows.map((row, index) => (
-            <Fragment key={row.key}>
-              {row.start > (rows[index - 1]?.end ?? 0) && (
-                // The spacer carries a row border, so the row after it collapses the same half border onto its top
-                // as rows after other rows do and measures the same height.
-                <tr aria-hidden="true" className="border-b border-transparent">
-                  <td style={{ height: row.start - (rows[index - 1]?.end ?? 0), padding: 0, border: 0 }} />
-                </tr>
-              )}
-              <VirtualTableRow
-                item={items[row.index]!}
-                index={row.index}
-                renderRow={renderRow}
-                measureElement={virtualizer.measureElement}
-              />
-            </Fragment>
-          ))}
-          {last && virtualizer.getTotalSize() > last.end && (
-            <tr aria-hidden="true">
-              <td style={{ height: virtualizer.getTotalSize() - last.end, padding: 0, border: 0 }} />
-            </tr>
-          )}
-        </TableBody>
-      </Table>
+        {/* Spacer rows hold only one cell, so they never add grid columns that hidden responsive cells leave empty. */}
+        <Table
+          scrollContainer="parent"
+          layout={layout}
+          aria-label={label}
+          aria-rowcount={items.length + 1}
+          {...(isRowGrid && { role: "grid", "aria-multiselectable": true })}
+        >
+          {columns}
+          <TableHeader sticky>{header}</TableHeader>
+          <TableBody>
+            {rows.map((row, index) => (
+              <Fragment key={row.key}>
+                {row.start > (rows[index - 1]?.end ?? 0) && (
+                  // The spacer carries a row border, so the row after it collapses the same half border onto its top
+                  // as rows after other rows do and measures the same height.
+                  <tr aria-hidden="true" className="border-b border-transparent">
+                    <td style={{ height: row.start - (rows[index - 1]?.end ?? 0), padding: 0, border: 0 }} />
+                  </tr>
+                )}
+                <VirtualTableRow
+                  item={items[row.index]!}
+                  index={row.index}
+                  renderRow={renderRow}
+                  measureElement={virtualizer.measureElement}
+                />
+              </Fragment>
+            ))}
+            {last && virtualizer.getTotalSize() > last.end && (
+              <tr aria-hidden="true">
+                <td style={{ height: virtualizer.getTotalSize() - last.end, padding: 0, border: 0 }} />
+              </tr>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+      {/* The sticky header and the row borders paint over an outline of the scroll region itself, so its ring is a layer
+          above them. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-ring peer-focus-visible:outline-solid"
+      />
     </div>
   );
 }

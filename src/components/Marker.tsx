@@ -39,7 +39,11 @@ function MarkerIcon({ density, className, ...props }: MarkerIconProps): ReactEle
       data-density={density}
       data-slot="marker-icon"
       aria-hidden="true"
-      className={cn("size-4 shrink-0 [&_svg:not([class*='size-'])]:size-4", className)}
+      // As tall as the row, with the icon centred on the content's first line; in a column it is centred across.
+      className={cn(
+        "flex min-h-4 min-w-4 shrink-0 items-start justify-center self-stretch *:mt-[max(0px,calc((1lh-1rem)/2))] [&_svg:not([class*='size-'])]:size-4",
+        className,
+      )}
       {...props}
     />
   );
@@ -53,7 +57,8 @@ function MarkerContent({ density, className, ...props }: MarkerContentProps): Re
       data-density={density}
       data-slot="marker-content"
       className={cn(
-        "min-w-0 wrap-break-word text-trim-cap group-data-[variant=separator]/marker:text-center [&>a]:underline [&>a]:underline-offset-3 [&>a:hover]:text-foreground",
+        // The trimmed text keeps its line box as padding, so its first line sits where the icon's does.
+        "min-w-0 py-[calc((1lh-1cap)/2)] wrap-break-word text-trim-cap group-data-[variant=separator]/marker:text-center [&>a]:underline [&>a]:underline-offset-3 [&>a:hover]:text-foreground",
         className,
       )}
       {...props}

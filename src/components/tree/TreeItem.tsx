@@ -63,9 +63,9 @@ type TreeItemProps<T> = useRender.ComponentProps<"div", TreeItemState> &
     isEditing?: boolean;
     isDropTarget?: boolean;
     /**
-     * Fades a settled row, such as completed work, to 70% opacity; hover and keyboard focus restore full opacity. The
-     * `marker` and the `endEnhancer`'s tags stay at full opacity, so new activity on a settled row stands out without
-     * un-fading it, and muted tag text keeps 4.5:1.
+     * Quiets a settled row, such as completed work: its label turns the muted colour of its `description` and its icons
+     * fade to 70% opacity, until hover or keyboard focus restores both. Plain text in `endEnhancer` turns muted too, never
+     * fainter, while the `marker` keeps its colour, so new activity on a settled row stands out.
      */
     isDimmed?: boolean;
     /** Marks a row with activity its reader has not seen yet: the label turns bold. Pair it with a `marker`. */
@@ -268,22 +268,31 @@ export function TreeItem<T>({
     if (!event.shiftKey) item.getTree().getDataRef<SelectionDataRef>().current.selectUpToAnchorId = item.getId();
     item.primaryAction();
   };
-  // A dimmed row fades its content rather than itself, so the marker can stay at full opacity; hovering or focusing a
-  // choosable dimmed row restores the content, while an aria-disabled row stays dimmed so it never looks active.
+  // A dimmed row takes the muted text colour rather than an opacity, so its label keeps 4.5:1 and is never fainter than
+  // the description beside it; only its icons fade. Hovering or focusing a choosable dimmed row restores both, while an
+  // aria-disabled row stays dimmed so it never looks active.
   const isAriaDisabled = props["aria-disabled"] === true || props["aria-disabled"] === "true";
   const faded =
     isDimmed &&
     (isAriaDisabled
-      ? "text-muted-foreground opacity-80"
+      ? "opacity-70"
       : "opacity-70 group-hover/tree-item:opacity-100 group-focus-within/tree-item:opacity-100");
   const label = (
     <>
       {(hasIcon || startEnhancer) && (
-        <span aria-hidden="true" className={cn("flex shrink-0 [&>svg]:size-4", tone === "warning" && "text-warning")}>
+        <span
+          aria-hidden="true"
+          className={cn("flex shrink-0 [&>svg]:size-4", tone === "warning" && "text-warning", faded)}
+        >
           {startEnhancer ?? (item.isFolder() ? isExpanded ? <FolderOpenIcon /> : <FolderIcon /> : <FileIcon />)}
         </span>
       )}
-      <div className={cn("min-w-0 flex-1 truncate", isUnread && "font-semibold")}>{children ?? item.getItemName()}</div>
+      <div
+        data-slot="tree-item-label"
+        className={cn("min-w-0 flex-1 truncate", !isEditing && "text-trim-cap", isUnread && "font-semibold")}
+      >
+        {children ?? item.getItemName()}
+      </div>
     </>
   );
   const link = useRender({
@@ -295,8 +304,7 @@ export function TreeItem<T>({
         ...nativeProps,
         ref: undefined,
         className: cn(
-          "flex min-w-0 flex-1 items-center gap-2 self-stretch -my-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
-          faded,
+          "-mx-1 -my-1 flex min-w-0 flex-1 items-center gap-2 self-stretch rounded-sm px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
         ),
         children: label,
         onFocus: () => item.setFocused(),
@@ -376,7 +384,11 @@ export function TreeItem<T>({
             "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none forced-colors:[&_*]:text-[HighlightText]",
           tone === "warning" &&
             "before:pointer-events-none before:absolute before:inset-y-1 before:start-0 before:w-0.5 before:rounded-full before:bg-warning",
-          isDimmed && "group/tree-item",
+          isDimmed &&
+            cn(
+              "group/tree-item text-muted-foreground",
+              !isAriaDisabled && "hover:text-foreground focus-within:text-foreground",
+            ),
         ),
         children: (
           <>
@@ -422,15 +434,7 @@ export function TreeItem<T>({
                 {leading}
               </div>
             )}
-            {linkProps && !isEditing ? (
-              link
-            ) : isDimmed ? (
-              <div className={cn("flex min-w-0 flex-1 items-center gap-2", faded)}>{label}</div>
-            ) : (
-              label
-            )}
-            {/* The end slot keeps full opacity on a dimmed row: its tags and counts are already muted, and fading them
-                again would take their text below 4.5:1. */}
+            {linkProps && !isEditing ? link : label}
             {endEnhancer && (
               <div
                 data-slot="tree-item-end"
@@ -443,7 +447,11 @@ export function TreeItem<T>({
               </div>
             )}
             {marker !== undefined && marker !== null && marker !== false && (
-              <div aria-hidden="true" data-slot="tree-item-marker" className="flex shrink-0 items-center">
+              <div
+                aria-hidden="true"
+                data-slot="tree-item-marker"
+                className={cn("flex shrink-0 items-center", isDimmed && "text-foreground")}
+              >
                 {marker}
               </div>
             )}
@@ -462,7 +470,7 @@ export function TreeItem<T>({
                     aria-hidden="true"
                     id={descriptionLabel ? undefined : descriptionId}
                     data-slot="tree-item-description"
-                    className="text-muted-foreground"
+                    className="text-muted-foreground text-trim-cap"
                   >
                     {description}
                   </span>

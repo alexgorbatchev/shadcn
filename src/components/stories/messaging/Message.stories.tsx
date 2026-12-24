@@ -24,7 +24,8 @@ import {
   AttachmentTitle,
   AttachmentTrigger,
 } from "../../Attachment";
-import { FileTextIcon } from "lucide-react";
+import { ChevronsUpDownIcon, ExternalLinkIcon, EyeIcon, FileTextIcon, Rows3Icon, ThumbsUpIcon } from "lucide-react";
+import { getOffsetFromFirstLine } from "../geometry";
 
 function Reply(args: ComponentProps<typeof Message>): ReactElement {
   return (
@@ -190,7 +191,10 @@ export const TallFooter: Story = {
           </Bubble>
           <MessageFooter className="flex-col items-start gap-2">
             <p>Delivered to the review queue.</p>
-            <Button size="lg">Open review</Button>
+            <Button size="lg">
+              <ExternalLinkIcon data-icon="inline-start" />
+              Open review
+            </Button>
           </MessageFooter>
         </MessageContent>
       </Message>
@@ -218,13 +222,22 @@ function DynamicFooter(): ReactElement {
           </Bubble>
           {hasFooter && (
             <MessageFooter>
-              <Button size="lg">Review details</Button>
+              <Button size="lg">
+                <EyeIcon data-icon="inline-start" />
+                Review details
+              </Button>
             </MessageFooter>
           )}
         </MessageContent>
       </Message>
-      <Button onClick={() => setHasFooter(!hasFooter)}>Toggle footer</Button>
-      <Button onClick={() => setIsComfortable(!isComfortable)}>Toggle density</Button>
+      <Button onClick={() => setHasFooter(!hasFooter)}>
+        <ChevronsUpDownIcon data-icon="inline-start" />
+        Toggle footer
+      </Button>
+      <Button onClick={() => setIsComfortable(!isComfortable)}>
+        <Rows3Icon data-icon="inline-start" />
+        Toggle density
+      </Button>
     </div>
   );
 }
@@ -288,6 +301,7 @@ function ActionFooter(): ReactElement {
         </Bubble>
         <MessageFooter ref={footerRef}>
           <Button variant="ghost" aria-pressed={isLiked} onClick={() => setIsLiked(!isLiked)}>
+            <ThumbsUpIcon data-icon="inline-start" />
             {isLiked ? "Liked" : "Like reply"}
           </Button>
         </MessageFooter>
@@ -328,7 +342,10 @@ function GrowingFooter(): ReactElement {
           </MessageFooter>
         </MessageContent>
       </Message>
-      <Button onClick={() => setHasDetails(!hasDetails)}>Toggle details</Button>
+      <Button onClick={() => setHasDetails(!hasDetails)}>
+        <ChevronsUpDownIcon data-icon="inline-start" />
+        Toggle details
+      </Button>
     </div>
   );
 }
@@ -358,7 +375,10 @@ export const CustomFooterSpacing: Story = {
             <BubbleContent>The component review is ready.</BubbleContent>
           </Bubble>
           <MessageFooter density="comfortable">
-            <Button size="lg">Review details</Button>
+            <Button size="lg">
+              <EyeIcon data-icon="inline-start" />
+              Review details
+            </Button>
           </MessageFooter>
         </MessageContent>
       </Message>
@@ -370,7 +390,10 @@ const standaloneClick = fn();
 export const StandaloneFooter: Story = {
   render: () => (
     <MessageFooter role="group" aria-label="Reply actions">
-      <Button onClick={standaloneClick}>Review details</Button>
+      <Button onClick={standaloneClick}>
+        <EyeIcon data-icon="inline-start" />
+        Review details
+      </Button>
     </MessageFooter>
   ),
   play: async ({ canvasElement }) => {
@@ -397,7 +420,10 @@ export const PaddedContent: Story = {
             <BubbleContent>The component review is ready.</BubbleContent>
           </Bubble>
           <MessageFooter className="mt-4">
-            <Button>Review details</Button>
+            <Button>
+              <EyeIcon data-icon="inline-start" />
+              Review details
+            </Button>
           </MessageFooter>
         </MessageContent>
       </Message>
@@ -439,6 +465,7 @@ export const CollapsedThread: Story = {
     const summary = canvas.getByRole("button", { name: "3 replies · last: your agent, 2m ago" });
     await expect(summary).toHaveAttribute("aria-expanded", "false");
     await expect(canvas.queryByRole("article", { name: "Agent reply" })).toBeNull();
+    await expect(getOffsetFromFirstLine(summary.querySelector("svg") as SVGElement, summary)).toBeLessThanOrEqual(1);
     await userEvent.click(summary);
     await expect(summary).toHaveAttribute("aria-expanded", "true");
     await expect(canvas.getByRole("article", { name: "Agent reply" })).toBeVisible();

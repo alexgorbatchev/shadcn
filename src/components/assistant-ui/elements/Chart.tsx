@@ -1,9 +1,9 @@
 import type { JSX, ComponentProps } from "react";
 import { AreaChart, Area, LineChart, Line, BarChart, Bar, XAxis, YAxis } from "recharts";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "../../Card.js";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../../chart/Chart.js";
 import type { ChartConfig } from "../../chart/types.js";
 import { cn } from "../../../utils/cn.js";
+import { card } from "./constants.js";
 import { take } from "../utils/range.js";
 
 export type ChartVariant = "area" | "line" | "bars";
@@ -41,10 +41,16 @@ export function Chart({
   );
   const tooltip = <ChartTooltip content={<ChartTooltipContent hideLabel />} isAnimationActive={false} />;
   return (
-    <Card data-testid="Chart" className="w-full max-w-sm" {...props}>
-      <CardHeader>
-        <CardDescription>{label}</CardDescription>
-        <CardTitle>{value}</CardTitle>
+    <div
+      data-testid="Chart"
+      data-slot="chart-card"
+      data-scroll="none"
+      className={cn(card, "max-w-sm gap-2")}
+      {...props}
+    >
+      <div className="flex flex-col gap-0.5">
+        <span className="text-sm text-muted-foreground">{label}</span>
+        <span className="text-base font-medium">{value}</span>
         {delta !== undefined && (
           <span
             data-trend={direction}
@@ -56,43 +62,41 @@ export function Chart({
             {delta}
           </span>
         )}
-      </CardHeader>
-      <CardContent>
-        <ChartContainer config={CONFIG} className="h-24 w-full" initialDimension={{ width: 300, height: 96 }}>
-          {variant === "bars" ? (
-            <BarChart accessibilityLayer aria-label={`${label}: ${value}`} data={data}>
-              {axes}
-              {tooltip}
-              {/* A set size, because Recharts takes it from the shown points and draws a single one without width. */}
-              <Bar
-                dataKey="amount"
-                fill="var(--color-amount)"
-                barSize={`${80 / Math.max(1, points.length)}%`}
-                isAnimationActive={false}
-              />
-            </BarChart>
-          ) : variant === "line" ? (
-            <LineChart accessibilityLayer aria-label={`${label}: ${value}`} data={data}>
-              {axes}
-              {tooltip}
-              <Line dataKey="amount" stroke="var(--color-amount)" dot={false} isAnimationActive={false} />
-            </LineChart>
-          ) : (
-            <AreaChart accessibilityLayer aria-label={`${label}: ${value}`} data={data}>
-              {axes}
-              {tooltip}
-              <Area
-                dataKey="amount"
-                stroke="var(--color-amount)"
-                fill="var(--color-amount)"
-                fillOpacity={0.15}
-                isAnimationActive={false}
-              />
-            </AreaChart>
-          )}
-        </ChartContainer>
-      </CardContent>
-    </Card>
+      </div>
+      <ChartContainer config={CONFIG} className="h-24 w-full" initialDimension={{ width: 300, height: 96 }}>
+        {variant === "bars" ? (
+          <BarChart accessibilityLayer aria-label={`${label}: ${value}`} data={data}>
+            {axes}
+            {tooltip}
+            {/* A set size, because Recharts takes it from the shown points and draws a single one without width. */}
+            <Bar
+              dataKey="amount"
+              fill="var(--color-amount)"
+              barSize={`${80 / Math.max(1, points.length)}%`}
+              isAnimationActive={false}
+            />
+          </BarChart>
+        ) : variant === "line" ? (
+          <LineChart accessibilityLayer aria-label={`${label}: ${value}`} data={data}>
+            {axes}
+            {tooltip}
+            <Line dataKey="amount" stroke="var(--color-amount)" dot={false} isAnimationActive={false} />
+          </LineChart>
+        ) : (
+          <AreaChart accessibilityLayer aria-label={`${label}: ${value}`} data={data}>
+            {axes}
+            {tooltip}
+            <Area
+              dataKey="amount"
+              stroke="var(--color-amount)"
+              fill="var(--color-amount)"
+              fillOpacity={0.15}
+              isAnimationActive={false}
+            />
+          </AreaChart>
+        )}
+      </ChartContainer>
+    </div>
   );
 }
 

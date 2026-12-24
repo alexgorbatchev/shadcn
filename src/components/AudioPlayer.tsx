@@ -114,7 +114,7 @@ export function AudioPlayer({ src, title, artwork, durationMs, captions, ...prop
               }}
             />
           </div>
-          <span className="shrink-0 font-mono text-sm whitespace-nowrap text-muted-foreground tabular-nums">
+          <span className="shrink-0 text-sm whitespace-nowrap text-muted-foreground tabular-nums">
             {formatMediaDuration(currentTime)}&nbsp;/ {durationLabel}
           </span>
         </div>

@@ -1,7 +1,6 @@
 import { useState, type ComponentProps, type JSX } from "react";
 import { ArrowUpIcon } from "lucide-react";
 import { InputGroup, InputGroupInput, InputGroupAddon, InputGroupButton } from "../../InputGroup.js";
-import { paper } from "./constants.js";
 import { cn } from "../../../utils/cn.js";
 interface IEmptyStateComposerProps extends Omit<ComponentProps<"form">, "children" | "onSubmit" | "defaultValue"> {
   placeholder: string;
@@ -27,7 +26,7 @@ export function EmptyStateComposer({
     <form
       data-testid="EmptyStateComposer"
       data-slot="empty-state-composer"
-      className={cn(cn(paper, "flex w-full items-center gap-1 rounded-md p-2"), className)}
+      className={cn("w-full", className)}
       onSubmit={(event) => {
         event.preventDefault();
         if (!canSend || onSend === undefined) return;

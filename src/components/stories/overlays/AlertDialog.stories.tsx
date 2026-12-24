@@ -22,7 +22,21 @@ import { DeleteConfirmationExample } from "../helpers";
 import { Button } from "../../Button";
 import { DensityProvider } from "../../DensityProvider";
 import { DirectionProvider } from "../../DirectionProvider";
-import { BellIcon, CheckIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  BanIcon,
+  BellIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  EyeIcon,
+  FocusIcon,
+  InfoIcon,
+  PlayIcon,
+  Rows3Icon,
+  ShieldCheckIcon,
+  UserIcon,
+  XIcon,
+} from "lucide-react";
 
 const meta: Meta<typeof AlertDialog> = {
   title: "@alexgorbatchev/shadcn/components/overlays/AlertDialog",
@@ -103,7 +117,10 @@ function PermissionConfirmationExample({
             if (!details.isCanceled) setIsOpen(open);
           }}
         >
-          <AlertDialogTrigger render={<Button variant="outline" />}>Review permission</AlertDialogTrigger>
+          <AlertDialogTrigger render={<Button variant="outline" />}>
+            <EyeIcon data-icon="inline-start" />
+            Review permission
+          </AlertDialogTrigger>
           <AlertDialogContent size={size}>
             <AlertDialogHeader>
               {hasMedia && (
@@ -115,7 +132,10 @@ function PermissionConfirmationExample({
               <AlertDialogDescription>Receive project updates.</AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>
+                <XIcon data-icon="inline-start" />
+                Cancel
+              </AlertDialogCancel>
               <AlertDialogAction
                 onClick={() => {
                   setPermission("Notifications allowed.");
@@ -268,11 +288,15 @@ export const DisabledTrigger: Story = {
   render: (args) => (
     <AlertDialog {...args}>
       <AlertDialogTrigger disabled render={<Button />}>
+        <CheckIcon data-icon="inline-start" />
         Unavailable confirmation
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogTitle>Unavailable confirmation</AlertDialogTitle>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>
+          <XIcon data-icon="inline-start" />
+          Cancel
+        </AlertDialogCancel>
       </AlertDialogContent>
     </AlertDialog>
   ),
@@ -318,14 +342,18 @@ export const CancelledClosing: Story = {
 export const NativeCallbacks: Story = {
   render: (args) => (
     <AlertDialog {...args}>
-      <AlertDialogTrigger className={(state) => (state.open ? "w-64" : "w-48")}>
+      <AlertDialogTrigger render={<Button />} className={(state) => (state.open ? "w-64" : "w-48")}>
+        <ShieldCheckIcon data-icon="inline-start" />
         Callback confirmation
       </AlertDialogTrigger>
       <AlertDialogContent className={(state) => (state.open ? "w-64" : "w-48")}>
         <AlertDialogTitle className={() => "h-12"}>Callback confirmation title</AlertDialogTitle>
         <AlertDialogDescription className={() => "h-10"}>Callback description</AlertDialogDescription>
         <AlertDialogFooter>
-          <AlertDialogCancel className={(state) => (state.disabled ? "h-12" : "h-8")}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel className={(state) => (state.disabled ? "h-12" : "h-8")}>
+            <XIcon data-icon="inline-start" />
+            Cancel
+          </AlertDialogCancel>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -354,7 +382,10 @@ export const ActionCallback: Story = {
     const [count, setCount] = useState(0);
     return (
       <AlertDialog {...args}>
-        <AlertDialogTrigger render={<Button />}>Action example</AlertDialogTrigger>
+        <AlertDialogTrigger render={<Button />}>
+          <PlayIcon data-icon="inline-start" />
+          Action example
+        </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogTitle>Action stays open</AlertDialogTitle>
           <AlertDialogAction
@@ -362,11 +393,18 @@ export const ActionCallback: Story = {
             className={(state) => (state.disabled ? "h-12" : "h-8")}
             onClick={() => setCount(count + 1)}
           >
+            <PlayIcon data-icon="inline-start" />
             Run action
           </AlertDialogAction>
-          <Button onClick={() => setIsDisabled(true)}>Disable action</Button>
+          <Button onClick={() => setIsDisabled(true)}>
+            <BanIcon data-icon="inline-start" />
+            Disable action
+          </Button>
           <output aria-label="Action count">{count}</output>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>
+            <XIcon data-icon="inline-start" />
+            Cancel
+          </AlertDialogCancel>
         </AlertDialogContent>
       </AlertDialog>
     );
@@ -394,7 +432,10 @@ export const ActionCallback: Story = {
 export const OverlayCallback: Story = {
   render: (args) => (
     <AlertDialog {...args}>
-      <AlertDialogTrigger render={<Button />}>Open backdrop example</AlertDialogTrigger>
+      <AlertDialogTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open backdrop example
+      </AlertDialogTrigger>
       <AlertDialogPortal>
         <AlertDialogOverlay
           data-testid="AlertDialog--overlay"
@@ -402,7 +443,10 @@ export const OverlayCallback: Story = {
         />
         <AlertDialogPrimitive.Popup className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-popover p-panel">
           <AlertDialogTitle>Backdrop example</AlertDialogTitle>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>
+            <XIcon data-icon="inline-start" />
+            Cancel
+          </AlertDialogCancel>
         </AlertDialogPrimitive.Popup>
       </AlertDialogPortal>
     </AlertDialog>
@@ -420,11 +464,17 @@ export const CompactPortal: Story = {
   render: (args) => (
     <DensityProvider density="compact">
       <AlertDialog {...args}>
-        <AlertDialogTrigger render={<Button />}>Compact confirmation</AlertDialogTrigger>
+        <AlertDialogTrigger render={<Button />}>
+          <Rows3Icon data-icon="inline-start" />
+          Compact confirmation
+        </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogTitle>Compact alert</AlertDialogTitle>
           <AlertDialogDescription>Compact portal content.</AlertDialogDescription>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>
+            <XIcon data-icon="inline-start" />
+            Cancel
+          </AlertDialogCancel>
         </AlertDialogContent>
       </AlertDialog>
     </DensityProvider>
@@ -444,14 +494,20 @@ export const RTL: Story = {
     <DirectionProvider direction="rtl">
       <section dir="rtl">
         <AlertDialog {...args}>
-          <AlertDialogTrigger render={<Button />}>RTL confirmation</AlertDialogTrigger>
+          <AlertDialogTrigger render={<Button />}>
+            <InfoIcon data-icon="inline-start" />
+            RTL confirmation
+          </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>RTL alert</AlertDialogTitle>
               <AlertDialogDescription>Direction follows the portal.</AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>
+                <XIcon data-icon="inline-start" />
+                Cancel
+              </AlertDialogCancel>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
@@ -476,14 +532,26 @@ export const CustomFocusAndNativeRender: Story = {
       popupRef = useRef<HTMLDivElement>(null);
     return (
       <>
-        <Button ref={finalRef}>Return target</Button>
+        <Button ref={finalRef}>
+          <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
+          Return target
+        </Button>
         <AlertDialog {...args}>
           <AlertDialogTrigger render={<button type="button" />}>Custom confirmation</AlertDialogTrigger>
           <AlertDialogContent render={<section />} ref={popupRef} initialFocus={cancelRef} finalFocus={finalRef}>
             <AlertDialogTitle>Custom confirmation title</AlertDialogTitle>
-            <AlertDialogAction>Action</AlertDialogAction>
-            <AlertDialogCancel ref={cancelRef}>Cancel</AlertDialogCancel>
-            <Button onClick={() => popupRef.current?.focus()}>Focus surface</Button>
+            <AlertDialogAction>
+              <PlayIcon data-icon="inline-start" />
+              Action
+            </AlertDialogAction>
+            <AlertDialogCancel ref={cancelRef}>
+              <XIcon data-icon="inline-start" />
+              Cancel
+            </AlertDialogCancel>
+            <Button onClick={() => popupRef.current?.focus()}>
+              <FocusIcon data-icon="inline-start" />
+              Focus surface
+            </Button>
           </AlertDialogContent>
         </AlertDialog>
       </>
@@ -513,7 +581,10 @@ export const Payload: Story = {
           <AlertDialogTrigger<string> payload="Blair">Remove Blair</AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogTitle>Remove {payload}?</AlertDialogTitle>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>
+              <XIcon data-icon="inline-start" />
+              Cancel
+            </AlertDialogCancel>
           </AlertDialogContent>
         </>
       )}
@@ -533,11 +604,17 @@ export const Controlled: Story = {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <>
-        <Button onClick={() => setIsOpen(true)}>Open controlled confirmation</Button>
+        <Button onClick={() => setIsOpen(true)}>
+          <ExternalLinkIcon data-icon="inline-start" />
+          Open controlled confirmation
+        </Button>
         <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
           <AlertDialogContent>
             <AlertDialogTitle>Controlled confirmation</AlertDialogTitle>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>
+              <XIcon data-icon="inline-start" />
+              Cancel
+            </AlertDialogCancel>
           </AlertDialogContent>
         </AlertDialog>
         <output aria-label="Confirmation state">{String(isOpen)}</output>
@@ -561,7 +638,10 @@ export const Controlled: Story = {
 export const Media: Story = {
   render: (args) => (
     <AlertDialog {...args}>
-      <AlertDialogTrigger render={<Button />}>Review media confirmation</AlertDialogTrigger>
+      <AlertDialogTrigger render={<Button />}>
+        <EyeIcon data-icon="inline-start" />
+        Review media confirmation
+      </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogMedia data-testid="AlertDialog--media">
@@ -571,7 +651,10 @@ export const Media: Story = {
           <AlertDialogDescription>Confirm workspace notification settings.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>
+            <XIcon data-icon="inline-start" />
+            Cancel
+          </AlertDialogCancel>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>
@@ -595,16 +678,21 @@ export const DetachedTriggers: Story = {
     return (
       <>
         <AlertDialogTrigger handle={handle} payload="Alex" render={<Button />}>
+          <UserIcon data-icon="inline-start" />
           Detached Alex
         </AlertDialogTrigger>
         <AlertDialogTrigger handle={handle} payload="Blair" render={<Button />}>
+          <UserIcon data-icon="inline-start" />
           Detached Blair
         </AlertDialogTrigger>
         <AlertDialog handle={handle}>
           {({ payload }) => (
             <AlertDialogContent>
               <AlertDialogTitle>Remove detached {payload}?</AlertDialogTitle>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>
+                <XIcon data-icon="inline-start" />
+                Cancel
+              </AlertDialogCancel>
             </AlertDialogContent>
           )}
         </AlertDialog>

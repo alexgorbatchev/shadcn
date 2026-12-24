@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { MouseEvent } from "react";
-import { CheckIcon, BookmarkIcon } from "lucide-react";
+import { BookmarkIcon, CheckIcon, ClockIcon } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Badge } from "../../Badge";
 import { Spinner } from "../../Spinner";
@@ -44,7 +44,10 @@ export const OutlineBesideOutlineButton: Story = {
   render: () => (
     <div className="flex items-center gap-2">
       <Badge variant="outline">Required</Badge>
-      <Button variant="outline">Later</Button>
+      <Button variant="outline">
+        <ClockIcon aria-hidden="true" data-icon="inline-start" />
+        Later
+      </Button>
     </div>
   ),
   play: async ({ canvasElement }) => {

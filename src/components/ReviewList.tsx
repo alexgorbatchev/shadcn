@@ -160,16 +160,13 @@ export function ReviewList({
             aria-level={isTree ? (row.level ?? 1) : undefined}
             aria-expanded={row.isExpanded}
             data-included={row.isIncluded || undefined}
-            className={cn(
-              "flex min-w-0 items-start gap-2 rounded-sm px-1 py-0.5 focus-within:bg-accent/50",
-              !row.isIncluded && "text-muted-foreground",
-            )}
+            className="flex min-w-0 items-start gap-2 rounded-sm px-1 py-0.5 focus-within:bg-accent/50"
           >
             <div
               ref={cellRef(0)}
               role="gridcell"
               tabIndex={tabIndex(0)}
-              className="flex shrink-0 items-center pt-0.5 outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="flex h-[1lh] shrink-0 items-center rounded-xs outline-offset-0"
               onClick={(event) => onRowClick(event, row, index, 0)}
             >
               <Checkbox
@@ -191,12 +188,15 @@ export function ReviewList({
               ref={cellRef(1)}
               role="gridcell"
               tabIndex={tabIndex(1)}
-              className="flex min-w-0 flex-1 items-start gap-1 outline-none focus-visible:ring-1 focus-visible:ring-ring"
-              style={isTree ? { paddingInlineStart: `${((row.level ?? 1) - 1) * 1.25}rem` } : undefined}
+              className={cn(
+                "-mx-1 flex min-w-0 flex-1 items-start gap-1 rounded-xs px-1 -outline-offset-2",
+                !row.isIncluded && "text-muted-foreground",
+              )}
+              style={isTree ? { paddingInlineStart: `${((row.level ?? 1) - 1) * 1.25 + 0.25}rem` } : undefined}
               onClick={(event) => onRowClick(event, row, index, 1)}
             >
               {isTree && (
-                <span className="flex size-5 shrink-0 items-center justify-center">
+                <span className="flex h-[1lh] w-5 shrink-0 items-center justify-center">
                   {row.isExpanded !== undefined && (
                     <button
                       type="button"
@@ -224,7 +224,11 @@ export function ReviewList({
                 ref={cellRef(offset + 2)}
                 role="gridcell"
                 tabIndex={tabIndex(offset + 2)}
-                className="shrink-0 outline-none focus-visible:ring-1 focus-visible:ring-ring"
+                className={cn(
+                  "shrink-0 rounded-xs outline-offset-0",
+                  // A control in the cell works whatever the row's tick, so only plain text fades with the row.
+                  !row.isIncluded && "not-has-[a,button,input]:text-muted-foreground",
+                )}
                 onClick={(event) => onRowClick(event, row, index, offset + 2)}
               >
                 {cell}

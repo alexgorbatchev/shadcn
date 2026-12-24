@@ -1,8 +1,8 @@
 import { useId, useState } from "react";
 import { useBoundProp } from "@json-render/react";
 import { type BaseComponentProps } from "@json-render/react";
-import { Label } from "../../index.js";
-import { Slider } from "../../index.js";
+import { Label, Slider } from "../../index.js";
+import { cn } from "../../utils/cn.js";
 import { type JsonProps } from "./catalog.js";
 import { JsonFieldTags, JsonFieldValue, NOT_SET_TEXT, useJsonField } from "./JsonForm.js";
 
@@ -28,7 +28,7 @@ export const JsonSlider = ({ props, bindings, emit }: BaseComponentProps<JsonPro
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             {field.label && (
-              <Label id={id} className="text-sm">
+              <Label id={id} className={cn("text-sm", field.mode === "locked" && "text-muted-foreground")}>
                 {field.label}
               </Label>
             )}

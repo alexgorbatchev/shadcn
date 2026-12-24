@@ -1,5 +1,6 @@
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
-import { DecorativeSpinner } from "../elements/DecorativeSpinner.js";
+import { TaskStateIcon } from "../elements/TaskStateIcon.js";
+import { disclosureTrigger } from "../elements/disclosureTrigger.js";
 import type { ReactElement } from "react";
 import { toolGroupVariants } from "./constants.js";
 import { type ComponentProps } from "react";
@@ -81,15 +82,15 @@ export function ToolGroupTrigger({ count, active = false, ...props }: ToolGroupT
         <AnalyticsButton
           component="ToolGroupTrigger"
           className={cn(
-            "aui-tool-group-trigger group/trigger flex cursor-pointer origin-left items-center gap-2 rounded-sm text-sm transition-colors outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset [&:hover]:bg-accent",
-            "group-data-[variant=ghost]/tool-group-root:px-1 group-data-[variant=ghost]/tool-group-root:py-1.5 group-data-[variant=ghost]/tool-group-root:text-muted-foreground group-data-[variant=ghost]/tool-group-root:hover:text-foreground",
-            "group-data-[variant=outline]/tool-group-root:min-h-[max(40px,var(--ag-target-min))] group-data-[variant=outline]/tool-group-root:w-full group-data-[variant=outline]/tool-group-root:px-4",
-            "group-data-[variant=muted]/tool-group-root:min-h-[max(40px,var(--ag-target-min))] group-data-[variant=muted]/tool-group-root:w-full group-data-[variant=muted]/tool-group-root:px-4",
+            disclosureTrigger,
+            "aui-tool-group-trigger",
+            "group-data-[variant=outline]/tool-group-root:min-h-[max(40px,var(--ag-target-min))] group-data-[variant=outline]/tool-group-root:w-full group-data-[variant=outline]/tool-group-root:px-4 group-data-[variant=outline]/tool-group-root:text-foreground",
+            "group-data-[variant=muted]/tool-group-root:min-h-[max(40px,var(--ag-target-min))] group-data-[variant=muted]/tool-group-root:w-full group-data-[variant=muted]/tool-group-root:px-4 group-data-[variant=muted]/tool-group-root:text-foreground",
           )}
         />
       }
     >
-      {active && <DecorativeSpinner className="size-3.5 shrink-0" />}
+      {active && <TaskStateIcon state="working" />}
       <span
         data-slot="tool-group-trigger-label"
         className={cn(

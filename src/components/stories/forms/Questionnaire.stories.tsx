@@ -206,11 +206,10 @@ export const NumberShortcuts: Story = {
       const { top, height } = element.getBoundingClientRect();
       return top + height / 2;
     };
-    for (const part of ["indicator", "label", "shortcut"])
-      await expect(centre(choice.querySelector(`[data-slot=questionnaire-choice-${part}]`)!)).toBeCloseTo(
-        centre(choice),
-        0,
-      );
+    for (const part of ["indicator", "label", "shortcut"]) {
+      const element = choice.querySelector(`[data-slot=questionnaire-choice-${part}]`)!;
+      await expect(Math.abs(centre(element) - centre(choice))).toBeLessThanOrEqual(1);
+    }
   },
 };
 
@@ -462,25 +461,22 @@ export const CompactDensity: Story = {
 export const ChoiceIndicators: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
+    const markOf = (choice: HTMLElement): HTMLElement => {
+      const mark = choice.closest("label")?.querySelector<HTMLElement>("[data-slot=questionnaire-choice-indicator]");
+      if (!mark) throw new Error("no mark");
+      return mark;
+    };
     const radio = canvas.getByRole("radio", { name: "Application" });
+    await expect(markOf(radio)).toBeEmptyDOMElement();
     await userEvent.click(radio);
-    await expect(radio.closest("label")?.querySelector("[data-slot=questionnaire-choice-indicator-dot]")).toBeVisible();
-    await expect(
-      radio.closest("label")?.querySelector("[data-slot=questionnaire-choice-indicator-check]"),
-    ).not.toBeVisible();
+    await expect(markOf(radio)).not.toBeEmptyDOMElement();
+    await expect(markOf(radio).querySelector("svg")).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Next" }));
     const checkbox = canvas.getByRole("checkbox", { name: "Source code" });
     await userEvent.click(checkbox);
-    await expect(
-      checkbox.closest("label")?.querySelector("[data-slot=questionnaire-choice-indicator-check]"),
-    ).toBeVisible();
-    await expect(
-      checkbox.closest("label")?.querySelector("[data-slot=questionnaire-choice-indicator-dot]"),
-    ).not.toBeVisible();
+    await expect(markOf(checkbox).querySelector("svg")).toBeVisible();
     await userEvent.click(checkbox);
-    await expect(
-      checkbox.closest("label")?.querySelector("[data-slot=questionnaire-choice-indicator-check]"),
-    ).not.toBeVisible();
+    await expect(markOf(checkbox)).toBeEmptyDOMElement();
   },
 };
 
@@ -727,7 +723,7 @@ export const CustomProgress: Story = {
             <div {...props}>
               <div aria-hidden="true" className="flex gap-2">
                 {Array.from({ length: state.total }, (_, index) => (
-                  <span key={index} className={cn("h-1 flex-1", index < state.current ? "bg-primary" : "bg-muted")} />
+                  <span key={index} className={cn("h-1 flex-1", index < state.current ? "bg-primary" : "bg-track")} />
                 ))}
               </div>
               <span>

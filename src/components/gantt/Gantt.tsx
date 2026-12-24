@@ -36,6 +36,8 @@ type GanttProps<T extends GanttTask> = IDensityProps & {
   onTaskChange?: (task: T) => void;
 };
 const TASK_COLUMN_WIDTH = 224;
+/** The space between the pinned task column and the label of a bar that starts behind it. */
+const LABEL_INSET = 8;
 
 interface ITimelineScale {
   dayWidth: number;
@@ -43,16 +45,30 @@ interface ITimelineScale {
   tickDays: number;
   /** date-fns format of a tick's label. */
   tickFormat: string;
-  /** The fewest days a tick may span and still show its label, for the last tick, which the timeline may cut short. */
-  minLabelDays: number;
 }
 
-const DAY_SCALE: ITimelineScale = { dayWidth: 56, tickDays: 1, tickFormat: "EEE d", minLabelDays: 1 };
+const DAY_SCALE: ITimelineScale = { dayWidth: 56, tickDays: 1, tickFormat: "EEE d" };
 const TIMELINE_SCALES: Partial<Record<string, ITimelineScale>> = {
   day: DAY_SCALE,
-  week: { dayWidth: 24, tickDays: 1, tickFormat: "d", minLabelDays: 1 },
-  month: { dayWidth: 12, tickDays: 7, tickFormat: "MMM d", minLabelDays: 5 },
+  week: { dayWidth: 24, tickDays: 1, tickFormat: "d" },
+  month: { dayWidth: 12, tickDays: 7, tickFormat: "MMM d" },
 };
+
+interface ITickLabelProps {
+  date: Date;
+  format: string;
+}
+
+/** A tick's date. The last week of a month timeline can be too narrow for its date, which then only has a name. */
+function TickLabel({ date, format: pattern }: ITickLabelProps): ReactElement {
+  return (
+    <span className="@container block">
+      <abbr title={format(date, "PPP")} className="sr-only no-underline @min-[3rem]:not-sr-only">
+        {format(date, pattern)}
+      </abbr>
+    </span>
+  );
+}
 
 /** Civil-day timeline. End dates are inclusive; shifting preserves wall-clock times across DST. */
 function Gantt<T extends GanttTask>({
@@ -68,13 +84,16 @@ function Gantt<T extends GanttTask>({
   const id = useId();
   const type = `application/x-gantt-${id.replaceAll(":", "").toLowerCase()}`;
   const [zoom, setZoom] = useState("day");
-  const { dayWidth: width, tickDays, tickFormat, minLabelDays } = TIMELINE_SCALES[zoom] ?? DAY_SCALE;
+  const { dayWidth: width, tickDays, tickFormat } = TIMELINE_SCALES[zoom] ?? DAY_SCALE;
   const start = startOfDay(new TZDate(startDate, timeZone));
   const dates = Array.from({ length: days }, (_, index) => addDays(start, index));
   const ticks = Array.from({ length: Math.ceil(days / tickDays) }, (_, index) => ({
     date: addDays(start, index * tickDays),
     span: Math.min(tickDays, days - index * tickDays),
   }));
+  // Weeks: a last one cut short by the end of the timeline shares its heading with the space after it.
+  const hasWeeks = tickDays > 1;
+  const isLastTickCut = hasWeeks && days % tickDays !== 0;
   const shift = (task: T, delta: number): void => {
     onTaskChange?.({
       ...task,
@@ -124,19 +143,32 @@ function Gantt<T extends GanttTask>({
                 <TableHead scope="col" className="sticky start-0 z-20 bg-card">
                   Task
                 </TableHead>
-                {ticks.map(({ date, span }) => (
+                {ticks.map(({ date }, index) => (
                   <TableHead
                     key={date.toISOString()}
                     scope="col"
-                    textAlign={tickDays === 1 ? "center" : "start"}
-                    className={cn("border-s border-border text-xs", tickDays === 1 ? "px-0" : "px-1")}
+                    colSpan={isLastTickCut && index === ticks.length - 1 ? 2 : undefined}
+                    textAlign={hasWeeks ? "start" : "center"}
+                    className={cn("border-s border-border text-xs", hasWeeks ? "px-1" : "px-0")}
                   >
-                    <abbr title={format(date, "PPP")} className="no-underline">
-                      <span className={span < minLabelDays ? "sr-only" : undefined}>{format(date, tickFormat)}</span>
-                    </abbr>
+                    {hasWeeks ? (
+                      <TickLabel date={date} format={tickFormat} />
+                    ) : (
+                      <abbr title={format(date, "PPP")} className="no-underline">
+                        {format(date, tickFormat)}
+                      </abbr>
+                    )}
                   </TableHead>
                 ))}
-                <TableCell aria-hidden="true" className="border-s border-border p-0" />
+                {!isLastTickCut && (
+                  <TableCell
+                    aria-hidden="true"
+                    className="border-s border-border px-1 py-0 text-xs font-medium text-muted-foreground"
+                  >
+                    {/* The date the space after the timeline starts on, so no week line stands without one. */}
+                    {hasWeeks && <TickLabel date={addDays(start, days)} format={tickFormat} />}
+                  </TableCell>
+                )}
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -157,7 +189,7 @@ function Gantt<T extends GanttTask>({
                           align="start"
                           truncate
                           title={task.title}
-                          className="flex-1 px-0"
+                          className="-ms-1 flex-1 px-[calc(0.25rem-1px)] in-data-[theme-preset=shadcn]:underline"
                           onClick={() => onTaskSelect(task)}
                         >
                           {task.title}
@@ -215,9 +247,18 @@ function Gantt<T extends GanttTask>({
                             data={task.id}
                             labels={[task.title]}
                             disabled={!onTaskChange}
-                            render={<Button type="button" variant="secondary" onClick={() => onTaskSelect(task)} />}
+                            render={
+                              <Button
+                                type="button"
+                                variant="secondary"
+                                align="start"
+                                title={task.title}
+                                onClick={() => onTaskSelect(task)}
+                              />
+                            }
                             aria-label={`${task.title}: ${format(new TZDate(task.start, timeZone), "PPP")} to ${format(new TZDate(task.end, timeZone), "PPP")}${task.progress === undefined ? "" : `, ${task.progress}% complete`}`}
-                            className="absolute inset-y-0 my-auto overflow-hidden border border-input px-1 text-xs data-dragging:opacity-50"
+                            // Clipped without becoming a scroll container, so the label can stick to the timeline.
+                            className="absolute inset-y-0 my-auto overflow-clip border border-input px-1.5 text-xs data-dragging:opacity-50"
                             style={{ insetInlineStart: left * width + 2, width: (right - left) * width - 4 }}
                           >
                             {task.progress !== undefined && (
@@ -227,12 +268,18 @@ function Gantt<T extends GanttTask>({
                                 style={{ width: `${Math.max(0, Math.min(100, task.progress))}%` }}
                               />
                             )}
-                            <span className="relative truncate">{task.title}</span>
+                            {/* A long bar scrolled past its start keeps its label in view, beside the pinned task column. */}
+                            <span
+                              className="sticky min-w-0 truncate"
+                              style={{ insetInlineStart: TASK_COLUMN_WIDTH + LABEL_INSET }}
+                            >
+                              {task.title}
+                            </span>
                           </DragSource>
                         )}
                       </div>
                     </TableCell>
-                    <TableCell aria-hidden="true" className="border-s border-border p-0" />
+                    <TableCell aria-hidden="true" className={cn("border-border p-0", !isLastTickCut && "border-s")} />
                   </TableRow>
                 );
               })}

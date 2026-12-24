@@ -1,5 +1,5 @@
 import type { JSX } from "react";
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { ArrowRightIcon } from "lucide-react";
 import { CopyButton } from "../../CopyButton.js";
 import { cn } from "../../../utils/cn.js";
@@ -14,6 +14,8 @@ interface IDiffViewerHeaderProps extends ComponentProps<"div"> {
   showStats?: boolean | undefined;
   copyText?: string | undefined;
   copyable?: boolean | undefined;
+  /** Shown between the counts and the copy button, such as how many hunks are kept. */
+  children?: ReactNode;
 }
 export function DiffViewerHeader({
   oldName,
@@ -25,6 +27,7 @@ export function DiffViewerHeader({
   copyText,
   copyable = true,
   className,
+  children,
   ...props
 }: IDiffViewerHeaderProps): JSX.Element | null {
   if (!oldName && !newName) return null;
@@ -34,28 +37,33 @@ export function DiffViewerHeader({
       data-testid="DiffViewerHeader"
       data-slot="diff-viewer-header"
       className={cn(
-        "border-frame-edge text-muted-foreground flex min-h-control-lg items-center gap-control-gap border-b px-control-x text-xs font-medium tracking-wide",
+        "border-frame-edge text-muted-foreground flex min-h-control-lg items-center gap-control-gap border-b px-panel-sm font-mono text-sm font-medium",
         className,
       )}
       {...props}
     >
-      {showIcon && <DiffViewerFileBadge filename={displayName} />}
-      <span className="min-w-0 flex-1 truncate">
-        {oldName && newName && oldName !== newName ? (
-          <>
-            <span className="text-muted-foreground">{oldName}</span>
-            <ArrowRightIcon
-              role="img"
-              aria-label="renamed to"
-              className="mx-1.5 inline size-3 align-middle text-muted-foreground rtl:rotate-180"
-            />
-            <span className="text-foreground">{newName}</span>
-          </>
-        ) : (
-          displayName
+      <div className="flex min-w-0 flex-1 items-baseline gap-control-gap">
+        {showIcon && <DiffViewerFileBadge filename={displayName} />}
+        <span className="min-w-0 flex-1 truncate text-foreground">
+          {oldName && newName && oldName !== newName ? (
+            <>
+              <span className="text-muted-foreground">{oldName}</span>
+              <ArrowRightIcon
+                role="img"
+                aria-label="renamed to"
+                className="mx-1.5 inline size-3.5 align-[-0.125em] text-muted-foreground rtl:rotate-180"
+              />
+              {newName}
+            </>
+          ) : (
+            displayName
+          )}
+        </span>
+        {showStats && (additions > 0 || deletions > 0) && (
+          <DiffViewerStats additions={additions} deletions={deletions} />
         )}
-      </span>
-      {showStats && (additions > 0 || deletions > 0) && <DiffViewerStats additions={additions} deletions={deletions} />}
+        {children}
+      </div>
       {copyable && copyText && (
         <CopyButton value={copyText} label={`Copy diff of ${displayName}`} variant="ghost" size="icon-sm" />
       )}

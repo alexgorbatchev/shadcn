@@ -11,7 +11,7 @@ interface IPanelHeaderProps {
   children: ReactNode;
 }
 
-const layout = "flex w-full min-w-0 items-center gap-2.5 px-3.5 py-2.5 text-start text-base";
+const layout = "flex w-full min-w-0 items-center gap-2.5 px-panel-sm py-control-y text-start text-base";
 
 /** The first row of a framed panel. It fills the frame's width, so the frame supplies the only border. */
 export function PanelHeader({ component, isOpen, onToggle, children }: IPanelHeaderProps): JSX.Element {

@@ -6,6 +6,7 @@ import { EditorContent, useEditorState, type Editor } from "@tiptap/react";
 import { BoldIcon, ItalicIcon, ListIcon, ListOrderedIcon, Redo2Icon, Undo2Icon, type LucideIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import type { IDensityProps } from "../../density/types.js";
+import { Skeleton } from "../Skeleton.js";
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "../Toolbar.js";
 
 interface IEditorTool {
@@ -114,7 +115,12 @@ function RichTextEditor({ editor, label, density, analytics }: RichTextEditorPro
   ];
 
   return (
-    <div data-density={density} data-scroll="none" className="min-w-0 rounded-sm border border-input bg-background">
+    <div
+      data-density={density}
+      data-scroll="none"
+      aria-busy={editor ? undefined : true}
+      className="min-w-0 rounded-sm border border-input bg-field"
+    >
       <Toolbar
         density={density}
         aria-label={`${label} formatting`}
@@ -144,11 +150,21 @@ function RichTextEditor({ editor, label, density, analytics }: RichTextEditorPro
           </Fragment>
         ))}
       </Toolbar>
-      <EditorContent
-        editor={editor}
-        aria-label={label}
-        className="max-h-96 overflow-auto p-3 [&_.tiptap]:min-h-32 [&_.tiptap]:outline-none [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_blockquote]:border-s-2 [&_blockquote]:border-border [&_blockquote]:ps-3"
-      />
+      {editor ? (
+        <EditorContent
+          editor={editor}
+          aria-label={label}
+          // 4ch holds a two-digit list number inside the text's inset.
+          className="max-h-96 overflow-auto p-3 [&_.tiptap]:min-h-32 [&_.tiptap]:outline-none [&_ul]:list-disc [&_ul]:ps-[4ch] [&_ol]:list-decimal [&_ol]:ps-[4ch] [&_blockquote]:border-s-2 [&_blockquote]:border-border [&_blockquote]:ps-3"
+        />
+      ) : (
+        <div data-slot="rich-text-editor-placeholder" className="p-3">
+          <div className="flex min-h-32 flex-col gap-2">
+            <Skeleton className="h-4 w-3/4" />
+            <Skeleton className="h-4 w-1/2" />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

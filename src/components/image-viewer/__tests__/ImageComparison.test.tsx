@@ -2,6 +2,7 @@ import { assert, beforeEach, expect, onTestFinished, test, vi } from "vitest";
 import { commands, page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { observeScrollGuards } from "../../../utils/observeScrollGuards";
+import { DensityProvider } from "../../DensityProvider";
 import { SplitView } from "../../resizable/SplitView";
 import { ImageComparison } from "../ImageComparison";
 import { ImageGallery } from "../ImageGallery";
@@ -388,6 +389,13 @@ test("pixels of a cross-origin image served without CORS cannot be compared", as
   await expect.element(highlight).toHaveAttribute("aria-disabled", "true");
   await expect.element(highlight).not.toBeChecked();
   expect(document.querySelector("[data-slot=image-difference-region]")).toBeNull();
+  // The label is as quiet as the note beside it and takes no press.
+  const label = document.querySelector("[data-slot=image-comparison-toolbar] label");
+  expect(label?.textContent).toBe("Highlight differences");
+  const note = document.querySelector("[data-slot=image-comparison-toolbar] [role=status]");
+  assert(label && note);
+  expect(getComputedStyle(label).pointerEvents).toBe("none");
+  expect(getComputedStyle(label).color).toBe(getComputedStyle(note).color);
 });
 
 test("a failed after image names the missing image in place of the comparison", async () => {
@@ -427,4 +435,69 @@ test.each([
   const swipeViewport = screen.getByRole("region", { name: /^Before and After(, \d+%)?$/ }).element();
   await expect.poll(() => swipeViewport.scrollWidth + swipeViewport.scrollHeight).toBeGreaterThan(0);
   expect(swipeViewport[image.axis]).toBe(0);
+});
+
+test("a change that spans the picture keeps a closed outline inside it", async () => {
+  const wide = (color: Rgba) => ({
+    src: createSvgImageUrl(960, 600, WHITE, [{ rect: { x: 0, y: 200, width: 960, height: 100 }, color }]),
+    alt: "Capture",
+  });
+  await render(
+    <div className="h-120 w-160">
+      <ImageComparison
+        before={wide([37, 99, 235, 255])}
+        after={wide([220, 38, 38, 255])}
+        beforeLabel="Old"
+        afterLabel="New"
+        defaultShowDifferences
+      />
+    </div>,
+  );
+  await expect.poll(() => document.querySelector("[data-slot=image-difference-region]")).not.toBeNull();
+  const region = document.querySelector("[data-slot=image-difference-region]");
+  const picture = region?.parentElement;
+  assert(region && picture);
+  const { outlineOffset, outlineWidth } = getComputedStyle(region);
+  const reach = Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth);
+  const box = region.getBoundingClientRect();
+  const frame = picture.getBoundingClientRect();
+  expect(box.left - reach).toBeGreaterThanOrEqual(frame.left);
+  expect(box.right + reach).toBeLessThanOrEqual(frame.right);
+});
+
+test("both panes meet the divider, and a scroll hint covers only a few pixels of the picture", async () => {
+  const screen = await render(
+    <div className="h-120 w-160">
+      <ImageComparison before={before} after={after} defaultMode="side-by-side" defaultZoom={1} showToolbar={false} />
+    </div>,
+  );
+  const pane = (name: RegExp) => screen.getByRole("region", { name }).element().getBoundingClientRect();
+  await expect
+    .poll(() => document.querySelectorAll("[data-slot=image-viewport-scroll-hint]").length)
+    .toBeGreaterThan(0);
+  expect(pane(/^After/).left - pane(/^Before/).right).toBeLessThanOrEqual(1);
+  for (const hint of document.querySelectorAll("[data-slot=image-viewport-scroll-hint]")) {
+    const { width, height } = hint.getBoundingClientRect();
+    expect(Math.min(width, height)).toBeLessThanOrEqual(5);
+  }
+});
+
+test("the icon and the text of every toolbar button stand the same distance apart", async () => {
+  await page.viewport(390, 844);
+  const screen = await render(
+    <DensityProvider density="touch">
+      <div className="h-160 w-full">
+        <ImageComparison before={before} after={after} />
+      </div>
+    </DensityProvider>,
+  );
+  const toolbar = screen.getByRole("group", { name: "Comparison controls" }).element();
+  const gaps = [...toolbar.querySelectorAll("button > [data-icon=inline-start]")].map((icon) => {
+    const text = document.createRange();
+    text.setStartAfter(icon);
+    text.setEndAfter(icon.parentElement?.lastChild ?? icon);
+    return Math.round(text.getBoundingClientRect().left - icon.getBoundingClientRect().right);
+  });
+  expect(gaps.length).toBeGreaterThan(5);
+  expect(new Set(gaps).size).toBe(1);
 });

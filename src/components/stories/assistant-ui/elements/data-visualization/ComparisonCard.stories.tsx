@@ -21,6 +21,8 @@ export const Recommendation: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("pick").parentElement).toHaveTextContent("Local");
+    const pick = canvas.getByText("Local").getBoundingClientRect();
+    await expect(Math.abs(pick.top - canvas.getByText("Fast").getBoundingClientRect().top)).toBeLessThanOrEqual(0.5);
     await expect(canvas.getByText("Offline")).toBeVisible();
     await expect(canvas.getByText("Available")).toBeVisible();
     await expect(canvas.getByText("Choose local when working offline.")).toBeVisible();

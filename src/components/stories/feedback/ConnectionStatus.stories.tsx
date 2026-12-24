@@ -41,6 +41,8 @@ export const States: Story = {
       "Reconnecting",
       "Disconnected",
     ]);
+    // Every state has an icon of its own shape, so the state does not depend on colour alone.
+    for (const status of statuses) await expect(status.querySelector("svg")).toBeVisible();
   },
 };
 

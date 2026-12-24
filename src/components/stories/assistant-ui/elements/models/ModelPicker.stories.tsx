@@ -71,5 +71,6 @@ export const Empty: Story = {
   args: { models: [] },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).queryByRole("radio")).not.toBeInTheDocument();
+    await expect(within(canvasElement).getByText("No models")).toBeVisible();
   },
 };

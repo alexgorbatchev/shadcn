@@ -1,3 +1,4 @@
+import { ListChecksIcon, ListFilterIcon, ReplaceIcon, XIcon } from "lucide-react";
 import { createColumnHelper, useTable } from "@tanstack/react-table";
 import { memo, useState } from "react";
 import { Button } from "../../../Button";
@@ -70,10 +71,22 @@ export function SelectionControls({
           focusable={focusable}
         />
       ))}
-      <Button onClick={() => table.getColumn("name")?.setFilterValue("Disabled")}>Filter disabled</Button>
-      <Button onClick={() => table.setColumnFilters([])}>Clear filter</Button>
-      <Button onClick={() => setReplacement(true)}>Replace rows</Button>
-      <Button onClick={() => setEnabled((enabled) => !enabled)}>Toggle selection availability</Button>
+      <Button onClick={() => table.getColumn("name")?.setFilterValue("Disabled")}>
+        <ListFilterIcon aria-hidden="true" data-icon="inline-start" />
+        Filter disabled
+      </Button>
+      <Button onClick={() => table.setColumnFilters([])}>
+        <XIcon aria-hidden="true" data-icon="inline-start" />
+        Clear filter
+      </Button>
+      <Button onClick={() => setReplacement(true)}>
+        <ReplaceIcon aria-hidden="true" data-icon="inline-start" />
+        Replace rows
+      </Button>
+      <Button onClick={() => setEnabled((enabled) => !enabled)}>
+        <ListChecksIcon aria-hidden="true" data-icon="inline-start" />
+        Toggle selection availability
+      </Button>
     </div>
   );
 }

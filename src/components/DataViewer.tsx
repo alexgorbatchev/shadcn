@@ -52,7 +52,7 @@ function DataValue({ value, formatLabel }: { value: unknown; formatLabel: (key: 
     if (value.length === 0) return <Placeholder>None</Placeholder>;
     // Lists of plain values read as one line; lists of records are numbered so each record stays distinct.
     return value.some(isNested) ? (
-      <ol className="flex list-decimal flex-col gap-2 pl-5 marker:text-muted-foreground">
+      <ol className="flex list-decimal flex-col gap-2 ps-5 marker:text-muted-foreground">
         {value.map((item, index) => (
           <li key={index} className="min-w-0">
             <DataValue value={item} formatLabel={formatLabel} />
@@ -60,10 +60,11 @@ function DataValue({ value, formatLabel }: { value: unknown; formatLabel: (key: 
         ))}
       </ol>
     ) : (
-      <ul className="flex flex-wrap gap-x-3 gap-y-1">
+      <ul className="flex flex-wrap gap-x-[1ch] gap-y-1">
         {value.map((item, index) => (
           <li key={index} className="min-w-0 break-words">
             <DataValue value={item} formatLabel={formatLabel} />
+            {index < value.length - 1 && ","}
           </li>
         ))}
       </ul>
@@ -77,7 +78,12 @@ function DataValue({ value, formatLabel }: { value: unknown; formatLabel: (key: 
         {entries.map(([key, item]) => (
           <Fragment key={key}>
             <dt className="min-w-0 break-words text-muted-foreground">{formatLabel(key)}</dt>
-            <dd className={cn("min-w-0 break-words", isRecord(item) && "border-l border-border pl-3")}>
+            <dd
+              className={cn(
+                "min-w-0 break-words",
+                isRecord(item) && Object.keys(item).length > 0 && "border-s border-border ps-3",
+              )}
+            >
               <DataValue value={item} formatLabel={formatLabel} />
             </dd>
           </Fragment>

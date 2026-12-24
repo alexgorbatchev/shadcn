@@ -34,7 +34,7 @@ export const TrackResult: Story = {
     const view = within(canvasElement).getByRole("region", { name: "Result" });
     await expect(pairs(view)).toEqual([
       ["Track ID", "42"],
-      ["Playlist IDs", "312"],
+      ["Playlist IDs", "3,12"],
       ["Original path", "/Music/First light.flac"],
       ["Timing cleared", "No"],
       ["Reanalysis required", "Yes"],
@@ -42,7 +42,7 @@ export const TrackResult: Story = {
       ["Comment", "Empty"],
     ]);
     const [first, second] = within(view).getAllByRole("listitem");
-    await expect([first?.textContent, second?.textContent]).toEqual(["3", "12"]);
+    await expect([first?.textContent, second?.textContent]).toEqual(["3,", "12"]);
     await expect(view).not.toHaveTextContent("{");
     await expect(view).not.toHaveTextContent('"');
   },

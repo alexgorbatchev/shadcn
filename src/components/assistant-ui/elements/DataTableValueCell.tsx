@@ -125,13 +125,13 @@ export function DataTableValueCell({ column, row, locale, relativeTo }: IDataTab
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className="underline underline-offset-2"
+        className="rounded-xs underline underline-offset-2"
       >
         {textValue(value)}
         <span className="sr-only"> (opens in a new tab)</span>
       </AnalyticsLink>
     ) : (
-      <AnalyticsLink component="DataTableValueCell" href={href} className="underline underline-offset-2">
+      <AnalyticsLink component="DataTableValueCell" href={href} className="rounded-xs underline underline-offset-2">
         {textValue(value)}
       </AnalyticsLink>
     );

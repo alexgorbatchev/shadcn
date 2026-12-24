@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import { CheckIcon, XIcon } from "lucide-react";
+import { CheckIcon, ExternalLinkIcon, PencilIcon, SettingsIcon, XIcon } from "lucide-react";
 import { useId, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
@@ -17,6 +17,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "../../Sheet";
+import { getOffsetFromFirstLine } from "../geometry";
 
 type SheetStoryProps = ComponentProps<typeof SheetContent> & {
   titleClassName?: ComponentProps<typeof SheetTitle>["className"];
@@ -37,7 +38,10 @@ type Story = StoryObj<SheetStoryProps>;
 export const Default: Story = {
   render: (args) => (
     <Sheet>
-      <SheetTrigger render={<Button variant="outline" />}>Open preferences</SheetTrigger>
+      <SheetTrigger render={<Button variant="outline" />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open preferences
+      </SheetTrigger>
       <SheetContent {...args}>
         <SheetHeader>
           <SheetTitle>Preferences</SheetTitle>
@@ -100,7 +104,10 @@ export const LongTitle: Story = {
   args: { side: "right", width: 640 },
   render: (args) => (
     <Sheet>
-      <SheetTrigger render={<Button variant="outline" />}>Open commit</SheetTrigger>
+      <SheetTrigger render={<Button variant="outline" />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open commit
+      </SheetTrigger>
       <SheetContent {...args}>
         <SheetHeader>
           <SheetTitle>
@@ -121,6 +128,8 @@ export const LongTitle: Story = {
       expect(close.getBoundingClientRect().left - title.getBoundingClientRect().right).toBeGreaterThanOrEqual(8),
     );
     await expect(close.getBoundingClientRect().width).toBe(close.getBoundingClientRect().height);
+    // However many lines the title takes, the button stays on the first.
+    await waitFor(() => expect(getOffsetFromFirstLine(close, title)).toBeLessThanOrEqual(1));
   },
 };
 export const LongTitleCompact: Story = { ...LongTitle, args: { ...LongTitle.args, density: "compact" } };
@@ -171,7 +180,10 @@ export const StateCallbacks: Story = {
   args: { className: fn(() => "gap-8"), titleClassName: fn(() => "mb-2"), descriptionClassName: fn(() => "mt-2") },
   render: ({ titleClassName, descriptionClassName, ...args }) => (
     <Sheet>
-      <SheetTrigger render={<Button />}>Open callback preferences</SheetTrigger>
+      <SheetTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open callback preferences
+      </SheetTrigger>
       <SheetContent {...args}>
         <SheetHeader>
           <SheetTitle className={titleClassName}>Callback preferences</SheetTitle>
@@ -238,9 +250,11 @@ export const Payload: Story = {
       {({ payload }) => (
         <>
           <SheetTrigger<string> payload="Alpha" render={<Button />}>
+            <PencilIcon data-icon="inline-start" />
             Edit Alpha
           </SheetTrigger>
           <SheetTrigger<string> payload="Beta" render={<Button />}>
+            <PencilIcon data-icon="inline-start" />
             Edit Beta
           </SheetTrigger>
           <SheetContent>
@@ -295,7 +309,10 @@ export const ProfileForm: Story = {
     return (
       <div className="flex flex-col items-start gap-4">
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
-          <SheetTrigger render={<Button variant="outline" />}>Edit profile</SheetTrigger>
+          <SheetTrigger render={<Button variant="outline" />}>
+            <PencilIcon data-icon="inline-start" />
+            Edit profile
+          </SheetTrigger>
           <SheetContent {...args}>
             <SheetHeader>
               <SheetTitle>Edit profile</SheetTitle>
@@ -316,7 +333,10 @@ export const ProfileForm: Story = {
                 </Field>
               </FieldGroup>
               <SheetFooter>
-                <Button type="submit">Save profile</Button>
+                <Button type="submit">
+                  <CheckIcon data-icon="inline-start" />
+                  Save profile
+                </Button>
                 <SheetClose render={<Button variant="outline" />}>
                   <XIcon />
                   Cancel
@@ -367,7 +387,10 @@ export const CancelledOpening: Story = {
         if (isOpen) details.cancel();
       }}
     >
-      <SheetTrigger render={<Button />}>Restricted preferences</SheetTrigger>
+      <SheetTrigger render={<Button />}>
+        <SettingsIcon data-icon="inline-start" />
+        Restricted preferences
+      </SheetTrigger>
       <SheetContent {...args}>
         <SheetTitle>Restricted preferences</SheetTitle>
       </SheetContent>

@@ -430,7 +430,7 @@ export function DateInputPickerExample({
                 render={
                   <InputGroupButton
                     aria-label={isNaturalLanguage ? "Select schedule date" : "Select subscription date"}
-                    size="icon-xs"
+                    size="icon-sm"
                   />
                 }
               >

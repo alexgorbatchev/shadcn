@@ -8,7 +8,7 @@ import {
   CommandItem,
   CommandShortcut,
 } from "../../command/Command.js";
-import { Kbd } from "../../Kbd.js";
+import { Kbd, KbdGroup } from "../../Kbd.js";
 
 export interface IPaletteCommand {
   id: string;
@@ -58,9 +58,11 @@ export function CommandPalette({
                     {command.label}
                     {command.keys.length > 0 && (
                       <CommandShortcut>
-                        {command.keys.map((key) => (
-                          <Kbd key={key}>{key}</Kbd>
-                        ))}
+                        <KbdGroup>
+                          {command.keys.map((key) => (
+                            <Kbd key={key}>{key}</Kbd>
+                          ))}
+                        </KbdGroup>
                       </CommandShortcut>
                     )}
                   </CommandItem>

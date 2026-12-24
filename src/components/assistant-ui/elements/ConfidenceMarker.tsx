@@ -1,10 +1,10 @@
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import type { JSX } from "react";
-import { useId } from "react";
+import { Fragment, useId } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
 import { floating } from "./constants.js";
-import { mono } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export type Confidence = "grounded" | "inferred" | "uncertain";
 export interface IConfidenceClaim {
   id: string;
@@ -13,9 +13,9 @@ export interface IConfidenceClaim {
   basis: string;
 }
 const UNDERLINE: Record<Confidence, string> = {
-  grounded: "decoration-success/50",
-  inferred: "decoration-warning/60",
-  uncertain: "decoration-destructive/50 decoration-dotted",
+  grounded: "decoration-success",
+  inferred: "decoration-warning",
+  uncertain: "decoration-destructive decoration-dotted",
 };
 const LABEL: Record<Confidence, string> = {
   grounded: "from a source",
@@ -34,47 +34,50 @@ export function ConfidenceMarker({ claims, hoveredId, onHover, ...props }: IConf
     >
       <p className="text-base leading-relaxed">
         {claims.map((claim) => (
-          <AnalyticsButton
-            component="ConfidenceMarker"
-            key={claim.id}
-            type="button"
-            aria-describedby={hoveredId === claim.id ? basisId : undefined}
-            onMouseEnter={() => onHover?.(claim.id)}
-            onMouseLeave={() => onHover?.("")}
-            onFocus={() => onHover?.(claim.id)}
-            onBlur={() => onHover?.("")}
-            className={cn(
-              "focus-visible:ring-foreground/20 inline cursor-help rounded text-start underline decoration-2 underline-offset-[3px] transition-colors outline-none focus-visible:ring-1",
-              UNDERLINE[claim.confidence],
-              hoveredId === claim.id ? "text-foreground/95" : "text-foreground/70",
-            )}
-          >
-            {claim.text}{" "}
-          </AnalyticsButton>
+          <Fragment key={claim.id}>
+            <AnalyticsButton
+              component="ConfidenceMarker"
+              type="button"
+              aria-describedby={hoveredId === claim.id ? basisId : undefined}
+              onMouseEnter={() => onHover?.(claim.id)}
+              onMouseLeave={() => onHover?.("")}
+              onFocus={() => onHover?.(claim.id)}
+              onBlur={() => onHover?.("")}
+              className={cn(
+                "inline cursor-help rounded-xs text-start underline decoration-2 underline-offset-[3px] transition-colors",
+                UNDERLINE[claim.confidence],
+                hoveredId === claim.id && "bg-accent text-accent-foreground",
+              )}
+            >
+              {claim.text}
+            </AnalyticsButton>{" "}
+          </Fragment>
         ))}
       </p>
 
-      <div className="flex h-9 items-start">
+      <div className="flex min-h-9 items-start">
         {hovered && (
           <span
             id={basisId}
             role="status"
             className={cn(
               floating,
-              mono,
-              "fade-in animate-in text-muted-foreground flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 duration-150",
+              "fade-in animate-in text-muted-foreground flex min-w-0 items-start gap-1.5 rounded-sm px-2.5 py-1.5 text-sm duration-150",
             )}
           >
-            <span
-              aria-hidden
-              className={cn(
-                "size-1.5 rounded-full",
-                hovered.confidence === "grounded" && "bg-success",
-                hovered.confidence === "inferred" && "bg-warning",
-                hovered.confidence === "uncertain" && "bg-destructive",
-              )}
-            />
-            {LABEL[hovered.confidence]} · {hovered.basis}
+            <RowIcon aria-hidden className="w-2">
+              <span
+                className={cn(
+                  "size-2 rounded-full",
+                  hovered.confidence === "grounded" && "bg-success",
+                  hovered.confidence === "inferred" && "bg-warning",
+                  hovered.confidence === "uncertain" && "bg-destructive",
+                )}
+              />
+            </RowIcon>
+            <span className="min-w-0 wrap-anywhere">
+              {LABEL[hovered.confidence]} · {hovered.basis}
+            </span>
           </span>
         )}
       </div>

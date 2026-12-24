@@ -20,8 +20,9 @@ import { cn } from "../utils/cn.js";
 import { wrapControlText } from "../utils/wrapControlText.js";
 import { ChevronRightIcon, CheckIcon } from "lucide-react";
 
-const menuItemClassName =
-  "group/menu-item relative flex min-h-(--ag-item-min-h) cursor-default items-center data-has-description:flex-wrap data-has-reason:flex-wrap data-has-reason:data-disabled:pointer-events-auto data-has-reason:data-disabled:opacity-100 data-has-reason:data-disabled:text-muted-foreground gap-control-gap rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:ps-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive control-text-trim";
+/** The look of one menu row. A menu on another primitive, such as an assistant-ui one, takes it to match. */
+export const menuItemClassName =
+  "group/menu-item relative flex min-h-(--ag-item-min-h) cursor-default items-center data-has-description:flex-wrap data-has-reason:flex-wrap data-has-reason:data-disabled:pointer-events-auto data-has-reason:data-disabled:opacity-100 data-has-reason:data-disabled:text-muted-foreground gap-control-gap rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:[&_:not([data-slot=menu-item-description],[data-slot=menu-item-reason])]:text-accent-foreground data-inset:ps-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive control-text-trim";
 
 function MenuGroup({ ...props }: MenuPrimitive.Group.Props): ReactElement {
   return <MenuPrimitive.Group data-slot="menu-group" {...props} />;
@@ -102,7 +103,7 @@ function MenuItem({
           id={descriptionId}
           aria-hidden
           data-slot="menu-item-description"
-          className="basis-full text-xs text-muted-foreground group-has-[>svg]/menu-item:ps-6"
+          className="basis-full text-xs text-muted-foreground group-has-[>svg]/menu-item:ps-[calc(1rem+var(--ag-control-gap))]"
         >
           {description}
         </span>
@@ -111,7 +112,7 @@ function MenuItem({
         <span
           id={reasonId}
           data-slot="menu-item-reason"
-          className="basis-full text-xs text-muted-foreground group-has-[>svg]/menu-item:ps-6"
+          className="basis-full text-xs text-muted-foreground group-has-[>svg]/menu-item:ps-[calc(1rem+var(--ag-control-gap))]"
         >
           {disabledReason}
         </span>

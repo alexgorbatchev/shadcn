@@ -1,3 +1,4 @@
+import { Maximize2Icon, MessageSquarePlusIcon, SquareDashedMousePointerIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { useState, type ReactElement } from "react";
@@ -101,7 +102,10 @@ function FullscreenExample(props: IImageViewerProps): ReactElement {
   const [zoom, setZoom] = useState<ImageZoom>("fit");
   return (
     <Dialog>
-      <DialogTrigger render={<Button />}>Open screenshot</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <Maximize2Icon aria-hidden="true" data-icon="inline-start" />
+        Open screenshot
+      </DialogTrigger>
       <DialogContent size="fullscreen">
         <DialogHeader>
           <DialogTitle>Dashboard screenshot</DialogTitle>
@@ -276,6 +280,7 @@ function RegionToolExample(props: IImageViewerProps): ReactElement {
         }}
         toolbar={
           <Toggle variant="outline" size="sm" pressed={isOn} onPressedChange={setIsOn}>
+            <SquareDashedMousePointerIcon aria-hidden="true" data-icon="inline-start" />
             Comment on a region
           </Toggle>
         }
@@ -299,9 +304,11 @@ export const NarrowToolbar: Story = {
         toolbar={
           <>
             <Toggle variant="outline" size="sm">
+              <SquareDashedMousePointerIcon aria-hidden="true" data-icon="inline-start" />
               Comment on a region
             </Toggle>
             <Button variant="outline" size="sm">
+              <MessageSquarePlusIcon aria-hidden="true" data-icon="inline-start" />
               Comment on image
             </Button>
           </>

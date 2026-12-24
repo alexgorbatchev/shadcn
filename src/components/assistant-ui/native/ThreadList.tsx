@@ -6,7 +6,9 @@ import { useResolvedPortalContainer } from "../hooks/useResolvedPortalContainer.
 import { useDensity } from "../../../hooks/useDensity.js";
 import { Button } from "../../Button.js";
 import { Input } from "../../Input.js";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "../../InputGroup.js";
+import { menuItemClassName } from "../../MenuParts.js";
+import { menuPopupClassName } from "../../MenuPopup.js";
+import { SearchField, type SearchFieldProps } from "../../SearchField.js";
 import { Skeleton } from "../../Skeleton.js";
 import { cn } from "../../../utils/cn.js";
 import {
@@ -17,13 +19,10 @@ import {
   useAui,
   useAuiState,
 } from "@assistant-ui/react";
-import { ArchiveIcon, MoreHorizontalIcon, PencilIcon, PlusIcon, SearchIcon, TrashIcon } from "lucide-react";
+import { ArchiveIcon, MoreHorizontalIcon, PencilIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { forwardRef, Fragment, useEffect, useRef, useState, type ComponentPropsWithoutRef, type FC } from "react";
 
-type ThreadListSearchContract = Omit<ComponentPropsWithoutRef<typeof Input>, "value" | "onChange"> & {
-  value: string;
-  onValueChange: (value: string) => void;
-};
+type ThreadListSearchContract = Omit<SearchFieldProps, "label" | "ref"> & Partial<Pick<SearchFieldProps, "label">>;
 
 type ThreadListItemsProps = ComponentPropsWithoutRef<"div"> & {
   searchQuery?: string;
@@ -57,25 +56,12 @@ export function ThreadList(): ReactElement {
   );
 }
 export const ThreadListSearch = forwardRef<HTMLInputElement, ThreadListSearchContract>(function ThreadListSearch(
-  { value, onValueChange, ...props },
+  { label = "Search threads", placeholder = "Search threads", ...props },
   ref,
 ): ReactElement {
   return (
-    <div data-slot="aui_thread-list-search" className="px-0.5 py-1">
-      <InputGroup>
-        <InputGroupInput
-          ref={ref}
-          type="search"
-          value={value}
-          onChange={(event) => onValueChange(event.target.value)}
-          aria-label="Search threads"
-          placeholder="Search threads"
-          {...props}
-        />
-        <InputGroupAddon>
-          <SearchIcon aria-hidden="true" />
-        </InputGroupAddon>
-      </InputGroup>
+    <div data-slot="aui_thread-list-search" className="py-1">
+      <SearchField ref={ref} label={label} placeholder={placeholder} {...props} />
     </div>
   );
 });
@@ -199,7 +185,7 @@ export function ThreadListItem(): ReactElement {
           render={
             <AnalyticsButton
               component="ThreadListItem"
-              className="focus-visible:ring-ring/50 flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-md px-2.5 text-start text-sm outline-none focus-visible:ring-1"
+              className="focus-visible:ring-ring focus-visible:ring-inset flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-md px-2.5 text-start text-sm outline-none focus-visible:ring-1"
             />
           }
         >
@@ -305,7 +291,12 @@ const ThreadListItemMore: FC<ThreadListItemMoreContract> = ({ onRename }) => {
           asChild
           portalProps={{ container: portalContainer }}
         >
-          <div className="bg-popover text-popover-foreground data-[state=open]:fade-in-0  data-[state=open]:animate-in data-[state=closed]:fade-out-0  data-[state=closed]:animate-out data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 min-w-32 overflow-hidden rounded-md border p-1.5">
+          <div
+            className={cn(
+              menuPopupClassName,
+              "z-50 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0",
+            )}
+          >
             <ThreadListItemMorePrimitive.Item
               data-slot="aui_thread-list-item-more-item"
               onSelect={() => {
@@ -313,14 +304,14 @@ const ThreadListItemMore: FC<ThreadListItemMoreContract> = ({ onRename }) => {
               }}
               asChild
             >
-              <div className="hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-sm outline-none select-none">
+              <div className={menuItemClassName}>
                 <PencilIcon aria-hidden="true" className="size-4 shrink-0" />
                 Rename
               </div>
             </ThreadListItemMorePrimitive.Item>
             <ThreadListItemPrimitive.Archive asChild>
               <ThreadListItemMorePrimitive.Item data-slot="aui_thread-list-item-more-item" asChild>
-                <div className="hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-sm outline-none select-none">
+                <div className={menuItemClassName}>
                   <ArchiveIcon aria-hidden="true" className="size-4 shrink-0" />
                   Archive
                 </div>
@@ -328,8 +319,8 @@ const ThreadListItemMore: FC<ThreadListItemMoreContract> = ({ onRename }) => {
             </ThreadListItemPrimitive.Archive>
             <ThreadListItemPrimitive.Delete asChild>
               <ThreadListItemMorePrimitive.Item data-slot="aui_thread-list-item-more-item" asChild>
-                <div className="text-destructive hover:bg-destructive/10 hover:text-destructive focus:bg-destructive/10 focus:text-destructive flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-sm outline-none select-none">
-                  <TrashIcon aria-hidden="true" className="size-4 shrink-0" />
+                <div className={menuItemClassName} data-variant="destructive">
+                  <Trash2Icon aria-hidden="true" className="size-4 shrink-0" />
                   Delete
                 </div>
               </ThreadListItemMorePrimitive.Item>

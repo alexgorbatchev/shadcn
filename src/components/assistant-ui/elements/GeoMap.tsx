@@ -1,4 +1,6 @@
+import { MinusIcon, PlusIcon } from "lucide-react";
 import { Button } from "../../Button.js";
+import { ButtonGroup } from "../../ButtonGroup.js";
 import { ScrollArea } from "../../ScrollArea.js";
 import { isCoordinate, markerIcon } from "../utils/geoMap.js";
 import type { JSX } from "react";
@@ -6,9 +8,7 @@ import type { Map as LeafletMap, Marker as LeafletMarker } from "leaflet";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import { field } from "./constants.js";
-import { mono } from "./constants.js";
-import { paper } from "./constants.js";
+import { card, field, mono } from "./constants.js";
 export interface IGeoMapPlace {
   id: string;
   lat: number;
@@ -55,6 +55,10 @@ export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "
   showPlaces?: boolean | undefined;
   variant?: "default" | "embedded";
 }
+interface IZoomLimits {
+  canZoomIn: boolean;
+  canZoomOut: boolean;
+}
 type LeafletModule = typeof import("leaflet");
 type Coordinate = [lat: number, lng: number];
 const DEFAULT_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -81,6 +85,7 @@ export function GeoMap({
   const leafletRef = useRef<LeafletModule | null>(null);
   const markersRef = useRef(new Map<string, LeafletMarker>());
   const [mapReady, setMapReady] = useState(false);
+  const [zoomLimits, setZoomLimits] = useState<IZoomLimits>({ canZoomIn: true, canZoomOut: true });
   const mapContent = useMemo(() => {
     const validPlaces = places.filter((place) => isCoordinate(place.lat, place.lng));
     const routePoints: Coordinate[] = [];
@@ -142,9 +147,13 @@ export function GeoMap({
       const leaflet = await import("leaflet");
       if (cancelled) return;
       leafletRef.current = leaflet;
-      map = leaflet.map(container, { keyboard: true });
+      map = leaflet.map(container, { keyboard: true, zoomControl: false });
       mapRef.current = map;
       const observedMap = map;
+      map.on("zoomend", () => {
+        const zoom = observedMap.getZoom();
+        setZoomLimits({ canZoomIn: zoom < observedMap.getMaxZoom(), canZoomOut: zoom > observedMap.getMinZoom() });
+      });
       map.on("moveend", () => {
         const bounds = observedMap.getBounds();
         viewportCallbackRef.current?.({
@@ -268,7 +277,7 @@ export function GeoMap({
   }, [activeId, contentSignature]);
   const isFill = height === "fill";
   const placeList = (
-    <ol className="mt-2 flex flex-col gap-0.5">
+    <ol className="flex flex-col gap-0.5">
       {validPlaces.map((place) => {
         const selected = place.id === activeId;
         return (
@@ -312,32 +321,58 @@ export function GeoMap({
       data-testid="GeoMap"
       data-slot="geo-map"
       data-height={isFill ? "fill" : undefined}
-      className={cn(
-        paper,
-        "flex w-full flex-col overflow-hidden rounded-md p-2",
-        isFill ? "h-full min-h-0" : variant === "default" && "max-w-sm",
-      )}
+      className={cn(card, "gap-2 overflow-hidden", isFill ? "h-full min-h-0" : variant === "default" && "max-w-sm")}
       {...props}
     >
-      <div
-        data-slot="assistant-map"
-        data-native-tiles={tileUrl === undefined || undefined}
-        ref={containerRef}
-        role="region"
-        aria-label={`Map of ${validPlaces.length} places`}
-        aria-busy={!mapReady || undefined}
-        style={isFill ? undefined : { height }}
-        data-theme={theme}
-        className={cn(field, "relative overflow-hidden rounded-md", isFill && "min-h-40 flex-1")}
-      >
-        {!mapReady ? (
-          <span className="text-muted-foreground absolute inset-0 flex items-center justify-center text-sm">
-            Loading map
-          </span>
-        ) : null}
+      {/* Its own stacking context keeps the map library's layers under popups over the page. */}
+      <div className={cn("relative isolate flex", isFill && "min-h-40 flex-1")}>
+        <div
+          data-slot="assistant-map"
+          data-native-tiles={tileUrl === undefined || undefined}
+          ref={containerRef}
+          role="region"
+          aria-label={`Map of ${validPlaces.length} places`}
+          aria-busy={!mapReady || undefined}
+          style={isFill ? undefined : { height }}
+          data-theme={theme}
+          className={cn(field, "relative min-w-0 flex-1 overflow-hidden rounded-md focus-visible:-outline-offset-2")}
+        >
+          {!mapReady ? (
+            <span className="text-muted-foreground absolute inset-0 flex items-center justify-center text-sm">
+              Loading map
+            </span>
+          ) : null}
+        </div>
+
+        <ButtonGroup orientation="vertical" className="absolute start-2 top-2 z-1000" aria-label="Zoom">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Zoom in"
+            focusableWhenDisabled
+            disabled={!mapReady || !zoomLimits.canZoomIn}
+            onClick={() => mapRef.current?.zoomIn()}
+          >
+            <PlusIcon aria-hidden="true" />
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            aria-label="Zoom out"
+            focusableWhenDisabled
+            disabled={!mapReady || !zoomLimits.canZoomOut}
+            onClick={() => mapRef.current?.zoomOut()}
+          >
+            <MinusIcon aria-hidden="true" />
+          </Button>
+        </ButtonGroup>
       </div>
 
-      {showPlaces && (isFill ? <ScrollArea className="max-h-[40%] shrink-0">{placeList}</ScrollArea> : placeList)}
+      {showPlaces &&
+        validPlaces.length > 0 &&
+        (isFill ? <ScrollArea className="max-h-[40%] shrink-0">{placeList}</ScrollArea> : placeList)}
     </div>
   );
 }

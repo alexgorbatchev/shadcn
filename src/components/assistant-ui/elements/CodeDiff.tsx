@@ -1,57 +1,41 @@
-import type { JSX } from "react";
-import type { ComponentProps } from "react";
+import { useMemo, type ComponentProps, type JSX } from "react";
 import { cn } from "../../../utils/cn.js";
-import { codeScroll } from "./constants.js";
-import { codeSurface } from "./constants.js";
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "../../Card.js";
+import { useDiffTokens } from "../hooks/useDiffTokens.js";
+import { diffViewerVariants } from "../utils/diffViewer/constants.js";
+import { toParsedDiffLines } from "../utils/diffViewer/toParsedDiffLines.js";
+import { paper } from "./constants.js";
+import { DiffViewerContent } from "./DiffViewerContent.js";
+import { DiffViewerHeader } from "./DiffViewerHeader.js";
+import { DiffViewerLine } from "./DiffViewerLine.js";
+
 export type DiffKind = "context" | "added" | "removed";
 export interface IDiffLine {
   kind: DiffKind;
   text: string;
 }
-const GUTTER: Record<DiffKind, string> = {
-  context: "",
-  added: "+",
-  removed: "−",
-};
 export function CodeDiff({ filename, additions, deletions, lines, cycle, ...props }: ICodeDiffProps): JSX.Element {
+  const hunks = useMemo(() => [toParsedDiffLines(lines)], [lines]);
+  const tokens = useDiffTokens(hunks, filename);
   return (
-    <Card data-testid="CodeDiff" className="w-full max-w-md" {...props}>
-      <CardHeader>
-        <CardTitle>{filename}</CardTitle>
-        <CardDescription>
-          <span className="text-success">+{additions}</span> <span className="text-destructive">−{deletions}</span>
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className={codeScroll}>
-          <pre className={codeSurface}>
-            <code>
-              {lines.map((line, i) => (
-                <span
-                  key={`${cycle}-${i}-${line.text}`}
-                  className={cn(
-                    "fade-in animate-in fill-mode-both flex px-4 py-0.5 leading-relaxed whitespace-pre duration-300",
-                    line.kind === "context" && "text-muted-foreground",
-                    line.kind === "added" && "bg-success/5 text-success",
-                    line.kind === "removed" && "bg-destructive/10 text-destructive",
-                  )}
-                >
-                  <span className="w-4 shrink-0 select-none">{GUTTER[line.kind]}</span>
-                  {line.kind === "added" ? (
-                    <ins className="no-underline">{line.text}</ins>
-                  ) : line.kind === "removed" ? (
-                    <del className="no-underline">{line.text}</del>
-                  ) : (
-                    <span>{line.text}</span>
-                  )}
-                </span>
-              ))}
-            </code>
-          </pre>
-        </div>
-      </CardContent>
-    </Card>
+    <div
+      data-testid="CodeDiff"
+      data-slot="code-diff"
+      className={cn(diffViewerVariants(), paper, "w-full max-w-md")}
+      {...props}
+    >
+      <DiffViewerHeader newName={filename} additions={additions} deletions={deletions} copyable={false} />
+      <DiffViewerContent className="py-2">
+        {hunks[0]?.map((line, index) => (
+          <DiffViewerLine
+            key={`${cycle}-${index}-${line.content}`}
+            line={line}
+            tokens={tokens}
+            showLineNumbers={false}
+            className="fade-in animate-in fill-mode-both duration-300 motion-reduce:animate-none"
+          />
+        ))}
+      </DiffViewerContent>
+    </div>
   );
 }
 interface ICodeDiffProps extends Omit<

@@ -8,7 +8,7 @@ test.each([
   ["Mod+K", "linux", { steps: [["Ctrl", "K"]], text: "Ctrl+K", aria: "Control+K" }],
   ["G H", "mac", { steps: [["G"], ["H"]], text: "G then H", aria: undefined }],
   ["[BracketLeft]", "linux", { steps: [["["]], text: "Left Bracket", aria: "[" }],
-  ["Delete", "mac", { steps: [["⌦"]], text: "Delete", aria: "Delete" }],
+  ["Delete", "mac", { steps: [["Del"]], text: "Delete", aria: "Delete" }],
   ["Delete", "windows", { steps: [["Del"]], text: "Delete", aria: "Delete" }],
   ["Shift+PageUp", "windows", { steps: [["Shift", "Page Up"]], text: "Shift+Page Up", aria: "Shift+PageUp" }],
   ["", "linux", { steps: [], text: "", aria: undefined }],

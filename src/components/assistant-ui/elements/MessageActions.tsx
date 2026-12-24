@@ -29,18 +29,14 @@ export function MessageActions({
       data-testid="MessageActions"
       role="group"
       aria-label="Response actions"
-      className="flex items-center gap-control-gap"
+      className="flex items-center gap-2"
       {...props}
     >
-      <Button
-        variant={copied ? "success" : "ghost"}
-        size="icon-sm"
-        aria-label={copied ? "Copied response" : "Copy response"}
-        onClick={onCopy}
-      >
+      <Button variant="ghost" size="icon-sm" aria-label={copied ? "Copied response" : "Copy response"} onClick={onCopy}>
         {copied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
       </Button>
       <ToggleGroup
+        size="icon-sm"
         value={reaction ? [reaction] : []}
         aria-label="Response rating"
         onValueChange={(next) => {

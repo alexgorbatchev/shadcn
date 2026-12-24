@@ -44,7 +44,7 @@ export const JsonSwitch = ({ props, bindings, emit }: BaseComponentProps<JsonPro
 
   return (
     <div className="space-y-1">
-      <Field orientation="horizontal">
+      <Field orientation="horizontal" data-disabled={field.mode === "locked"}>
         <Switch
           id={id}
           checked={checked}

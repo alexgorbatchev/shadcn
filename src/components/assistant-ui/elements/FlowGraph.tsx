@@ -1,8 +1,7 @@
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
-import { Card, CardContent } from "../../Card.js";
+import { card } from "./constants.js";
 import { take } from "../utils/range.js";
 export type FlowNodeState = "done" | "active" | "pending";
 export interface IFlowNode {
@@ -32,8 +31,8 @@ export function FlowGraph({ nodes, edges, visibleCount, ...props }: IFlowGraphPr
     y: node.row * ROW_H + NODE_H / 2,
   });
   return (
-    <Card data-testid="FlowGraph" className="w-full max-w-md" {...props}>
-      <CardContent className="overflow-x-auto">
+    <div data-testid="FlowGraph" data-slot="flow-graph" data-scroll="none" className={cn(card, "max-w-md")} {...props}>
+      <div className="overflow-x-auto">
         <ol aria-label="Workflow nodes" className="relative list-none" style={{ width, height, minWidth: width }}>
           <svg aria-hidden className="absolute inset-0 overflow-visible" width={width} height={height}>
             {edges.map((edge) => {
@@ -51,8 +50,8 @@ export function FlowGraph({ nodes, edges, visibleCount, ...props }: IFlowGraphPr
                   fill="none"
                   strokeWidth="1.5"
                   className={cn(
-                    "transition-opacity duration-500 motion-reduce:transition-none",
-                    live ? "stroke-foreground/20" : "stroke-foreground/5",
+                    "stroke-input transition-opacity duration-500 motion-reduce:transition-none",
+                    !live && "opacity-0",
                   )}
                 />
               );
@@ -64,10 +63,10 @@ export function FlowGraph({ nodes, edges, visibleCount, ...props }: IFlowGraphPr
               key={node.id}
               aria-label={`${node.label}: ${node.state}`}
               className={cn(
-                "fade-in animate-in fill-mode-both absolute flex items-center justify-center rounded-md border text-center text-[11.5px] leading-tight duration-300",
-                node.state === "done" && "border-foreground/10 bg-foreground/[0.04] text-muted-foreground",
-                node.state === "active" && "text-foreground/90 border-primary/30 bg-primary/10 border-primary/30",
-                node.state === "pending" && "border-border text-muted-foreground border-dashed",
+                "fade-in animate-in fill-mode-both absolute flex items-center justify-center rounded-sm border text-center leading-tight duration-300",
+                node.state === "done" && "border-input bg-secondary text-foreground",
+                node.state === "active" && "border-primary bg-primary/10 text-foreground",
+                node.state === "pending" && "border-dashed border-input text-muted-foreground",
               )}
               style={{
                 left: node.column * COL_W,
@@ -76,12 +75,12 @@ export function FlowGraph({ nodes, edges, visibleCount, ...props }: IFlowGraphPr
                 height: NODE_H,
               }}
             >
-              <span className={cn(mono, "px-2")}>{node.label}</span>
+              <span className="truncate px-2 text-sm">{node.label}</span>
             </li>
           ))}
         </ol>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
 interface IFlowGraphProps extends Omit<

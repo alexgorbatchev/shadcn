@@ -14,7 +14,7 @@ export const JsonImage = ({ props }: BaseComponentProps<JsonProps<"Image">>) => 
   }
   return (
     <div
-      className="bg-muted border border-border rounded flex items-center justify-center text-xs text-muted-foreground"
+      className="bg-muted border border-border rounded flex items-center justify-center p-2 text-center text-xs text-muted-foreground"
       style={{ width: props.width ?? 80, height: props.height ?? 60 }}
     >
       {props.alt || "img"}

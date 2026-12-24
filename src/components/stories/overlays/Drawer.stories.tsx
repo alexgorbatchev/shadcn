@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, ExternalLinkIcon, EyeIcon, Maximize2Icon, Minimize2Icon, PlusIcon, XIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
@@ -33,7 +33,10 @@ type Story = StoryObj<typeof Drawer>;
 export const Default: Story = {
   render: (args) => (
     <Drawer {...args}>
-      <DrawerTrigger render={<Button variant="outline" />}>Open details</DrawerTrigger>
+      <DrawerTrigger render={<Button variant="outline" />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open details
+      </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Project details</DrawerTitle>
@@ -89,7 +92,10 @@ export const Nested: Story = {
   render: (args) => (
     <DensityProvider density="compact">
       <Drawer {...args} showSwipeHandle>
-        <DrawerTrigger render={<Button />}>Open parent</DrawerTrigger>
+        <DrawerTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start" />
+          Open parent
+        </DrawerTrigger>
         <DrawerContent>
           <DrawerHeader>
             <DrawerTitle>Parent drawer</DrawerTitle>
@@ -97,20 +103,29 @@ export const Nested: Story = {
           </DrawerHeader>
           <div className="p-panel">
             <Drawer showSwipeHandle>
-              <DrawerTrigger render={<Button />}>Open child</DrawerTrigger>
+              <DrawerTrigger render={<Button />}>
+                <ExternalLinkIcon data-icon="inline-start" />
+                Open child
+              </DrawerTrigger>
               <DrawerContent className={nestedClassName}>
                 <DrawerHeader>
                   <DrawerTitle>Child drawer</DrawerTitle>
                   <DrawerDescription>Review this task.</DrawerDescription>
                 </DrawerHeader>
                 <DrawerFooter>
-                  <DrawerClose render={<Button />}>Close child</DrawerClose>
+                  <DrawerClose render={<Button />}>
+                    <XIcon data-icon="inline-start" />
+                    Close child
+                  </DrawerClose>
                 </DrawerFooter>
               </DrawerContent>
             </Drawer>
           </div>
           <DrawerFooter>
-            <DrawerClose render={<Button />}>Close parent</DrawerClose>
+            <DrawerClose render={<Button />}>
+              <XIcon data-icon="inline-start" />
+              Close parent
+            </DrawerClose>
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
@@ -137,7 +152,10 @@ export const Nested: Story = {
 export const Scrollable: Story = {
   render: () => (
     <Drawer>
-      <DrawerTrigger render={<Button />}>Open activity</DrawerTrigger>
+      <DrawerTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open activity
+      </DrawerTrigger>
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Project activity</DrawerTitle>
@@ -228,9 +246,11 @@ export const Payload: Story = {
       {({ payload }) => (
         <>
           <DrawerTrigger<string> payload="Alpha" render={<Button />}>
+            <EyeIcon data-icon="inline-start" />
             Review Alpha
           </DrawerTrigger>
           <DrawerTrigger<string> payload="Beta" render={<Button />}>
+            <EyeIcon data-icon="inline-start" />
             Review Beta
           </DrawerTrigger>
           <DrawerContent>
@@ -306,10 +326,16 @@ export const NonModal: Story = {
     const [count, setCount] = useState(0);
     return (
       <div className="flex flex-col items-start gap-4">
-        <Button onClick={() => setCount(count + 1)}>Outside counter</Button>
+        <Button onClick={() => setCount(count + 1)}>
+          <PlusIcon data-icon="inline-start" />
+          Outside counter
+        </Button>
         <output aria-label="Outside count">{count}</output>
         <Drawer {...args} disablePointerDismissal swipeDirection="right">
-          <DrawerTrigger render={<Button />}>Open persistent drawer</DrawerTrigger>
+          <DrawerTrigger render={<Button />}>
+            <ExternalLinkIcon data-icon="inline-start" />
+            Open persistent drawer
+          </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>Persistent drawer</DrawerTitle>
@@ -366,15 +392,24 @@ export const ControlledSnapPoints: Story = {
     const [point, setPoint] = useState<ComponentProps<typeof Drawer>["snapPoint"]>(0.5);
     return (
       <Drawer snapPoints={[0.5, 1]} snapPoint={point} onSnapPointChange={setPoint} showSwipeHandle>
-        <DrawerTrigger render={<Button />}>Open snap controls</DrawerTrigger>
+        <DrawerTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start" />
+          Open snap controls
+        </DrawerTrigger>
         <DrawerContent>
           <DrawerHeader>
             <DrawerTitle>Snap controls</DrawerTitle>
             <DrawerDescription>Choose a compact or expanded view.</DrawerDescription>
           </DrawerHeader>
           <div className="flex flex-1 flex-col gap-4 p-panel">
-            <Button onClick={() => setPoint(1)}>Expand drawer</Button>
-            <Button onClick={() => setPoint(0.5)}>Compact drawer</Button>
+            <Button onClick={() => setPoint(1)}>
+              <Maximize2Icon data-icon="inline-start" />
+              Expand drawer
+            </Button>
+            <Button onClick={() => setPoint(0.5)}>
+              <Minimize2Icon data-icon="inline-start" />
+              Compact drawer
+            </Button>
             <output aria-label="Active snap point">{point}</output>
           </div>
           <DrawerFooter>
@@ -443,7 +478,10 @@ export const RightToLeftResponsive: Story = { ...Responsive, decorators: RightTo
 export const CustomHeight: Story = {
   render: (args) => (
     <Drawer {...args}>
-      <DrawerTrigger render={<Button />}>Open half-height drawer</DrawerTrigger>
+      <DrawerTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open half-height drawer
+      </DrawerTrigger>
       <DrawerContent className="h-[50vh]">
         <DrawerHeader>
           <DrawerTitle>Half-height drawer</DrawerTitle>
@@ -475,7 +513,10 @@ export const CustomHeight: Story = {
 export const CustomWidth: Story = {
   render: (args) => (
     <Drawer {...args} swipeDirection="right">
-      <DrawerTrigger render={<Button />}>Open custom-width drawer</DrawerTrigger>
+      <DrawerTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open custom-width drawer
+      </DrawerTrigger>
       <DrawerContent className="w-80">
         <DrawerHeader>
           <DrawerTitle>Custom-width drawer</DrawerTitle>
@@ -501,7 +542,10 @@ export const CustomWidth: Story = {
 export const Inset: Story = {
   render: (args) => (
     <Drawer {...args}>
-      <DrawerTrigger render={<Button />}>Open floating drawer</DrawerTrigger>
+      <DrawerTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open floating drawer
+      </DrawerTrigger>
       <DrawerContent className="[--drawer-inset:1rem]">
         <DrawerHeader>
           <DrawerTitle>Floating drawer</DrawerTitle>

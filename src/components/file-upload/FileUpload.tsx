@@ -58,7 +58,7 @@ function FileUpload({
             "grid justify-items-center gap-3 rounded-sm border border-dashed border-input bg-card p-6 text-center",
             isDragActive && "border-primary bg-accent",
             isDragReject && "border-destructive",
-            options.disabled && "opacity-50",
+            options.disabled && "border-muted-foreground bg-transparent text-muted-foreground",
           ),
         })}
       >

@@ -4,22 +4,32 @@ import "../../../.storybook/preview.css";
 import { Input } from "../Input.js";
 import { ThemeProvider } from "../ThemeProvider.js";
 
-test.each(["light", "dark"] as const)("mutes a read-only field but not a file picker in %s", async (theme) => {
+const APPEARANCES = [
+  ["devhost", "light"],
+  ["devhost", "dark"],
+  ["shadcn", "light"],
+  ["shadcn", "dark"],
+] as const;
+
+test.each(APPEARANCES)("mutes a read-only field but not a file picker in %s %s", async (preset, theme) => {
   const screen = await render(
-    <ThemeProvider defaultTheme={theme}>
+    <ThemeProvider forcedTheme={theme} preset={preset}>
       <Input aria-label="Editable" />
       <Input aria-label="Read only" readOnly defaultValue="Fixed" />
+      <Input aria-label="Disabled" disabled defaultValue="Fixed" />
       <Input aria-label="File" type="file" />
     </ThemeProvider>,
   );
-  const colors = (label: string): string[] => {
-    const style = getComputedStyle(screen.getByLabelText(label).element());
-    return [style.backgroundColor, style.color];
-  };
+  const styleOf = (label: string): CSSStyleDeclaration => getComputedStyle(screen.getByLabelText(label).element());
+  const editable = styleOf("Editable");
+  const readOnly = styleOf("Read only");
+  const disabled = styleOf("Disabled");
 
-  expect(colors("File")).toEqual(colors("Editable"));
-  const [mutedBackground, mutedText] = colors("Read only");
-  const [background, text] = colors("Editable");
-  expect(mutedBackground).not.toBe(background);
-  expect(mutedText).not.toBe(text);
+  expect(styleOf("File").backgroundColor).toBe(editable.backgroundColor);
+  expect(readOnly.backgroundColor).not.toBe(editable.backgroundColor);
+  expect(readOnly.borderTopColor).not.toBe(editable.borderTopColor);
+  expect(readOnly.borderTopStyle).not.toBe(disabled.borderTopStyle);
+  // The value of a read-only field is content, so it reads as brightly as an editable one.
+  expect(readOnly.color).toBe(editable.color);
+  expect(disabled.color).not.toBe(editable.color);
 });

@@ -1,3 +1,4 @@
+import { EllipsisIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import {
@@ -203,7 +204,10 @@ export const Submenu: Story = {
   },
   render: (args) => (
     <ActionsMenu {...args}>
-      <ActionsMenuTrigger>Track options</ActionsMenuTrigger>
+      <ActionsMenuTrigger>
+        <EllipsisIcon data-icon="inline-start" />
+        Track options
+      </ActionsMenuTrigger>
     </ActionsMenu>
   ),
   play: async ({ canvasElement }) => {

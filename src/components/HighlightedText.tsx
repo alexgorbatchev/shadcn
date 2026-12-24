@@ -66,7 +66,7 @@ function HighlightedText({ text, terms, className, ...props }: HighlightedTextPr
           <mark
             key={run.start}
             data-slot="highlighted-text-match"
-            className="rounded-sm bg-warning/35 px-0.5 text-foreground"
+            className="rounded-xs box-decoration-clone bg-warning/35 px-0.5 text-foreground"
           >
             {run.text}
           </mark>

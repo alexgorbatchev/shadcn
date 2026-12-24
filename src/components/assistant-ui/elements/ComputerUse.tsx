@@ -24,7 +24,7 @@ export function ComputerUse({ url, steps, activeIndex, children, ...props }: ICo
       className={cn(paper, "flex w-full max-w-md flex-col overflow-hidden rounded-md")}
       {...props}
     >
-      <div className="flex items-center gap-2 px-3 py-2">
+      <div className="flex items-center gap-2 px-panel-sm py-control-y">
         <span className="flex shrink-0 gap-1">
           {["bg-destructive/50", "bg-warning/50", "bg-success/50"].map((tint) => (
             <span key={tint} aria-hidden className={cn("size-2 rounded-full", tint)} />
@@ -35,7 +35,7 @@ export function ComputerUse({ url, steps, activeIndex, children, ...props }: ICo
         </span>
       </div>
 
-      <div className="border-foreground/[0.07] relative min-h-[136px] overflow-hidden border-t">
+      <div className="border-border relative min-h-[136px] overflow-hidden border-t">
         {children}
 
         <svg
@@ -59,8 +59,8 @@ export function ComputerUse({ url, steps, activeIndex, children, ...props }: ICo
       </div>
 
       {active && (
-        <div className="border-foreground/[0.07] flex items-center gap-2 border-t px-3.5 py-2">
-          <span className={cn(mono, "text-muted-foreground shrink-0")}>{active.action}</span>
+        <div className="border-border flex items-center gap-2 border-t px-panel-sm py-control-y">
+          <span className={"shrink-0 text-sm text-muted-foreground"}>{active.action}</span>
           <span className="text-foreground/80 min-w-0 flex-1 truncate text-base">{active.target}</span>
           <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>
             {index + 1}/{steps.length}

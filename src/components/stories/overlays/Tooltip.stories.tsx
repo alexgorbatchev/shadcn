@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
-import { SaveIcon } from "lucide-react";
+import { CheckIcon, EyeIcon, InfoIcon, SaveIcon } from "lucide-react";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider } from "../../Tooltip";
 import { Button } from "../../Button";
@@ -14,7 +14,10 @@ const meta: Meta<typeof Tooltip> = {
   tags: ["autodocs", "test"],
   render: (args) => (
     <Tooltip {...args}>
-      <TooltipTrigger render={<Button variant="outline" />}>Hover or focus</TooltipTrigger>
+      <TooltipTrigger render={<Button variant="outline" />}>
+        <EyeIcon data-icon="inline-start" />
+        Hover or focus
+      </TooltipTrigger>
       <TooltipContent>Save your changes.</TooltipContent>
     </Tooltip>
   ),
@@ -58,7 +61,10 @@ export const Open: Story = {
 export const Below: Story = {
   render: (args) => (
     <Tooltip {...args}>
-      <TooltipTrigger render={<Button variant="outline" />}>Below</TooltipTrigger>
+      <TooltipTrigger render={<Button variant="outline" />}>
+        <InfoIcon data-icon="inline-start" />
+        Below
+      </TooltipTrigger>
       <TooltipContent side="bottom">Additional information.</TooltipContent>
     </Tooltip>
   ),
@@ -76,7 +82,10 @@ export const Below: Story = {
 export const NativeCallback: Story = {
   render: (args) => (
     <Tooltip {...args}>
-      <TooltipTrigger render={<Button />}>Callback hint</TooltipTrigger>
+      <TooltipTrigger render={<Button />}>
+        <InfoIcon data-icon="inline-start" />
+        Callback hint
+      </TooltipTrigger>
       <TooltipContent className={(state) => (state.open ? "min-w-80" : "min-w-0")}>
         Native callback hint.
       </TooltipContent>
@@ -105,7 +114,10 @@ export const RightToLeft: Story = {
   render: () => (
     <div className="p-32">
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline" />}>RTL hint</TooltipTrigger>
+        <TooltipTrigger render={<Button variant="outline" />}>
+          <InfoIcon data-icon="inline-start" />
+          RTL hint
+        </TooltipTrigger>
         <TooltipContent side="bottom" align="start">
           معلومات إضافية عن المشروع
         </TooltipContent>
@@ -134,9 +146,11 @@ export const Payload: Story = {
       {({ payload }) => (
         <div className="flex gap-4 p-32">
           <TooltipTrigger<string> payload="Alpha" render={<Button />}>
+            <EyeIcon data-icon="inline-start" />
             Preview Alpha
           </TooltipTrigger>
           <TooltipTrigger<string> payload="Beta" render={<Button />}>
+            <EyeIcon data-icon="inline-start" />
             Preview Beta
           </TooltipTrigger>
           <TooltipContent>Project: {payload?.toUpperCase()}</TooltipContent>
@@ -167,7 +181,10 @@ function PlacementHint({ side }: PlacementHintProps): ReactElement {
   return (
     <div className="flex justify-center p-32">
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline" />}>Placement hint</TooltipTrigger>
+        <TooltipTrigger render={<Button variant="outline" />}>
+          <InfoIcon data-icon="inline-start" />
+          Placement hint
+        </TooltipTrigger>
         <TooltipContent side={side}>Project information</TooltipContent>
       </Tooltip>
     </div>
@@ -321,6 +338,7 @@ export const DisabledButton: Story = {
       <Tooltip>
         <TooltipTrigger render={<span tabIndex={0} aria-label="Feature availability" className="inline-block w-fit" />}>
           <Button variant="outline" disabled>
+            <CheckIcon data-icon="inline-start" />
             Unavailable save
           </Button>
         </TooltipTrigger>
@@ -361,7 +379,10 @@ export const ProviderDelay: Story = {
   render: (args) => (
     <TooltipProvider delay={150}>
       <Tooltip {...args}>
-        <TooltipTrigger render={<Button />}>Delayed hint</TooltipTrigger>
+        <TooltipTrigger render={<Button />}>
+          <InfoIcon data-icon="inline-start" />
+          Delayed hint
+        </TooltipTrigger>
         <TooltipContent>Delay completed.</TooltipContent>
       </Tooltip>
     </TooltipProvider>

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { BookmarkIcon, CalendarIcon, HeartIcon, SparklesIcon } from "lucide-react";
+import { BookmarkIcon, CalendarIcon, HeartIcon, PlusIcon, SparklesIcon } from "lucide-react";
 import { expect, fn, within } from "storybook/test";
 import { PageIntro } from "../../PageIntro";
 import { Button } from "../../Button";
@@ -19,7 +19,12 @@ const meta: Meta<typeof PageIntro> = {
     icon: <BookmarkIcon />,
     title: "Projects",
     description: "Everything your team is working on, in one place you will actually want to open.",
-    actions: <Button onClick={action}>New project</Button>,
+    actions: (
+      <Button onClick={action}>
+        <PlusIcon data-icon="inline-start" />
+        New project
+      </Button>
+    ),
     highlights,
   },
 };

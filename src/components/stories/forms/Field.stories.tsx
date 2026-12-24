@@ -472,8 +472,9 @@ export const RadioChoiceCards: Story = {
     await expect(vm).toBeChecked();
     await expect(cluster).not.toBeChecked();
     await expect(vm).toHaveFocus();
-    await expect(getComputedStyle(vmCard).backgroundColor).toBe(selectedColor);
-    await expect(getComputedStyle(clusterCard).backgroundColor).toBe(plainColor);
+    // The cards change colour in a short transition.
+    await waitFor(() => expect(getComputedStyle(vmCard).backgroundColor).toBe(selectedColor));
+    await waitFor(() => expect(getComputedStyle(clusterCard).backgroundColor).toBe(plainColor));
     await userEvent.keyboard("{ArrowUp}");
     await expect(cluster).toBeChecked();
   },

@@ -3,7 +3,7 @@ import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { FileTextIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono, paper } from "./constants.js";
+import { card, field } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 export interface IDocumentAnchor {
   page: number;
@@ -23,7 +23,7 @@ export function DocumentReference({
     <div
       data-testid="DocumentReference"
       data-slot="document-reference"
-      className={cn(paper, "flex w-full max-w-sm flex-col gap-3 rounded-md p-3.5")}
+      className={cn(card, "max-w-sm gap-3")}
       {...props}
     >
       <div className="flex items-start gap-2.5">
@@ -32,7 +32,7 @@ export function DocumentReference({
         </RowIcon>
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-base font-medium">{title}</span>
-          <span className={cn(mono, "text-muted-foreground")}>
+          <span className={"text-sm text-muted-foreground"}>
             {pages} pages · {anchors.length} cited
           </span>
         </div>
@@ -43,7 +43,7 @@ export function DocumentReference({
           const active = anchor.page === activePage;
           const content = (
             <span className="flex w-full min-w-0 flex-col gap-1">
-              <span className="font-mono text-base text-foreground">p. {anchor.page}</span>
+              <span className="text-base text-foreground tabular-nums">p. {anchor.page}</span>
               <q className="border-s-2 border-border ps-2 text-sm leading-relaxed font-normal break-words text-muted-foreground">
                 {anchor.quote}
               </q>

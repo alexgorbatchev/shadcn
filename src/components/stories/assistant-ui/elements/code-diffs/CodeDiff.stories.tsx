@@ -25,7 +25,7 @@ type Story = StoryObj<typeof CodeDiff>;
 export const Changes: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("code")).toHaveTextContent("function connect()");
+    await waitFor(() => expect(canvas.getAllByRole("code")[0]).toHaveTextContent("function connect()"));
     await expect(canvas.getByRole("deletion")).toHaveTextContent("return oldClient();");
     const insertion = canvas.getByRole("insertion");
     await expect(insertion).toHaveTextContent("return newClient();");
@@ -41,7 +41,9 @@ export const Changes: Story = {
 export const Empty: Story = {
   args: { lines: [], additions: 0, deletions: 0 },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("code")).toBeEmptyDOMElement();
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("client.ts")).toBeVisible();
+    await expect(canvas.queryByRole("code")).not.toBeInTheDocument();
   },
 };
 export const CompactLight: Story = { ...Changes, globals: { theme: "light", density: "compact" }, play: Changes.play };

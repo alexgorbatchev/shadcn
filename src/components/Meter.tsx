@@ -15,7 +15,7 @@ function Meter({ density, className, tone = "default", ...props }: IMeterProps):
       data-tone={tone === "default" ? undefined : tone}
       className={(state) =>
         cn(
-          "group/meter flex min-w-0 flex-wrap items-center gap-x-field-gap gap-y-2",
+          "group/meter flex min-w-0 flex-wrap items-center gap-x-field-gap gap-y-1.5",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -58,7 +58,7 @@ function MeterTrack({ density, className, ...props }: MeterPrimitive.Track.Props
       data-slot="meter-track"
       className={(state) =>
         cn(
-          "h-1 w-full overflow-hidden rounded-sm bg-muted",
+          "h-1 w-full overflow-hidden rounded-sm bg-track",
           typeof className === "function" ? className(state) : className,
         )
       }

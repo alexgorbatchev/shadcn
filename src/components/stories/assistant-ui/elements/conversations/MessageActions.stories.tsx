@@ -40,6 +40,14 @@ export const Actions: Story = {
   },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
+    // Every button is a square of one size, so the icons are evenly spaced.
+    const boxes = canvas.getAllByRole("button").map((button) => button.getBoundingClientRect());
+    const step = boxes[1]!.left - boxes[0]!.left;
+    for (const [index, box] of boxes.entries()) {
+      await expect(box.width).toBeCloseTo(box.height, 0);
+      await expect(box.width).toBeCloseTo(boxes[0]!.width, 0);
+      await expect(box.left - boxes[0]!.left).toBeCloseTo(step * index, 0);
+    }
     await userEvent.click(canvas.getByRole("button", { name: "Copy response" }));
     await expect(args.onCopy).toHaveBeenCalledTimes(1);
     await expect(canvas.getByRole("button", { name: "Copied response" })).toBeVisible();

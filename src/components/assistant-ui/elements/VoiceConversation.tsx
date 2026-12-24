@@ -17,7 +17,7 @@ type VoiceConversationProps = Omit<
 import type { ComponentProps } from "react";
 import { MicIcon, MicOffIcon, PhoneOffIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { paper } from "./constants.js";
 import { clamp } from "../utils/range.js";
 export type VoiceMode = "connecting" | "listening" | "thinking" | "speaking";
 export type IVoiceTurn = IConversationTurn;
@@ -51,7 +51,7 @@ export function VoiceConversation({
     <div
       data-testid="VoiceConversation"
       data-slot="voice-conversation"
-      className={cn(cn(paper, "flex w-full max-w-xs flex-col items-center gap-4 rounded-md px-5 py-5"), className)}
+      className={cn(cn(paper, "flex w-full max-w-xs flex-col items-center gap-4 rounded-md p-panel-sm"), className)}
       {...props}
     >
       <AnalyticsButton
@@ -60,13 +60,13 @@ export function VoiceConversation({
         onClick={onInterrupt}
         disabled={!canInterrupt}
         aria-label="Interrupt the assistant"
-        className="relative flex size-24 items-center justify-center rounded-full outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-default"
+        className="relative flex size-24 items-center justify-center rounded-full disabled:cursor-default"
       >
         <span
           aria-hidden
           className={cn(
             "absolute size-24 rounded-full transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none",
-            mode === "speaking" ? "bg-primary/12 bg-primary/15" : "bg-foreground/[0.05]",
+            mode === "speaking" ? "bg-primary/15" : "bg-foreground/[0.05]",
           )}
           style={{
             transform: `scale(${active ? 0.72 + level * 0.28 : 0.62})`,
@@ -77,7 +77,7 @@ export function VoiceConversation({
           aria-hidden
           className={cn(
             "absolute size-[68px] rounded-full transition-[transform,opacity] duration-150 ease-out motion-reduce:transition-none",
-            mode === "speaking" ? "bg-primary/20 bg-primary/25" : "bg-foreground/[0.08]",
+            mode === "speaking" ? "bg-primary/25" : "bg-foreground/[0.08]",
           )}
           style={{
             transform: `scale(${active ? 0.8 + level * 0.22 : 0.7})`,
@@ -90,7 +90,7 @@ export function VoiceConversation({
             mode === "connecting" && "bg-foreground/20 animate-pulse",
             mode === "listening" && "bg-foreground/80",
             mode === "thinking" && "bg-foreground/30 animate-pulse",
-            mode === "speaking" && "bg-primary bg-primary",
+            mode === "speaking" && "bg-primary",
           )}
           style={{ transform: `scale(${active ? 0.9 + level * 0.2 : 0.85})` }}
         />
@@ -98,7 +98,7 @@ export function VoiceConversation({
 
       <div className="flex flex-col items-center gap-1">
         <span className="text-base font-medium">{CAPTION[mode]}</span>
-        <span className={cn(mono, "text-muted-foreground")}>
+        <span className="text-sm text-muted-foreground">
           {muted ? "Mic off" : canInterrupt ? "Tap to interrupt" : HINT[mode]}
         </span>
       </div>
@@ -109,13 +109,7 @@ export function VoiceConversation({
             key={turn.id}
             className="fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex gap-2 text-sm leading-relaxed duration-300"
           >
-            <span
-              className={cn(
-                mono,
-                "w-8 shrink-0",
-                turn.role === "user" ? "text-muted-foreground" : "text-primary text-primary",
-              )}
-            >
+            <span className={cn("w-8 shrink-0", turn.role === "user" ? "text-muted-foreground" : "text-primary")}>
               {turn.role === "user" ? "you" : "ai"}
             </span>
             <span

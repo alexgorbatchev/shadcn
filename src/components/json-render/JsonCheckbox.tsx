@@ -27,7 +27,7 @@ export const JsonCheckbox = ({ props, bindings, emit }: BaseComponentProps<JsonP
 
   return (
     <div className="space-y-1">
-      <Field orientation="horizontal">
+      <Field orientation="horizontal" data-disabled={field.mode === "locked"}>
         <Checkbox
           id={id}
           checked={checked}

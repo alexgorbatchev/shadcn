@@ -3,7 +3,6 @@ import type { ComponentProps } from "react";
 import { ArrowRightIcon, BotIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { Badge } from "../../Badge.js";
-import { mono } from "./constants.js";
 export function AgentHandoff({
   from,
   to,
@@ -41,7 +40,7 @@ export function AgentHandoff({
 
       {carried.length > 0 && (
         <div className="flex flex-col gap-1">
-          <span className={cn(mono, "text-muted-foreground")}>carried over</span>
+          <span className="text-sm text-muted-foreground">carried over</span>
           {carried.map((item) => (
             <span
               key={item}

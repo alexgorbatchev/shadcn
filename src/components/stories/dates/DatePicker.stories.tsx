@@ -1,3 +1,4 @@
+import { XIcon } from "lucide-react";
 import { fr } from "@daypicker/react/locale/fr";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState, type ReactElement } from "react";
@@ -49,7 +50,10 @@ function ControlledExample(): ReactElement {
         name="date"
         calendarProps={{ defaultMonth: new Date(2026, 9) }}
       />
-      <Button onClick={() => setValue(undefined)}>Clear date</Button>
+      <Button onClick={() => setValue(undefined)}>
+        <XIcon data-icon="inline-start" />
+        Clear date
+      </Button>
     </>
   );
 }

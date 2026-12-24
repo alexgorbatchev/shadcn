@@ -1,7 +1,7 @@
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
+import { UserBubble } from "./UserBubble.js";
 export interface IDatedMessage {
   id: string;
   day: string;
@@ -23,24 +23,18 @@ export function DaySeparator({ messages, ...props }: IDaySeparatorProps): JSX.El
           <div key={message.id} className="flex flex-col gap-2">
             {isNewDay && (
               <div role="separator" aria-label={message.day} className="flex items-center gap-2 py-1">
-                <span className="bg-foreground/[0.08] h-px flex-1" />
-                <span className={cn(mono, "text-muted-foreground")}>{message.day}</span>
-                <span className="bg-foreground/[0.08] h-px flex-1" />
+                <span className="h-px bg-border flex-1" />
+                <span className={"text-sm text-muted-foreground"}>{message.day}</span>
+                <span className="h-px bg-border flex-1" />
               </div>
             )}
             <div className={cn("group flex items-baseline gap-2", message.role === "user" && "flex-row-reverse")}>
+              <div className="max-w-[80%] min-w-0 text-sm leading-relaxed break-words">
+                {message.role === "user" ? <UserBubble maxWidth="full">{message.text}</UserBubble> : message.text}
+              </div>
               <span
                 className={cn(
-                  "max-w-[80%] text-base leading-relaxed break-words",
-                  message.role === "user" ? "bg-foreground/[0.05] rounded-md px-3.5 py-2" : "text-foreground/75",
-                )}
-              >
-                {message.text}
-              </span>
-              <span
-                className={cn(
-                  mono,
-                  "text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 shrink-0 tabular-nums transition-opacity",
+                  "text-sm text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 shrink-0 tabular-nums transition-opacity",
                 )}
               >
                 {message.time}

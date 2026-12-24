@@ -5,7 +5,7 @@ import type { JSX } from "react";
 import { useId, useRef, type ComponentProps } from "react";
 import { PinIcon, SearchIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { card } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 export interface ISearchableThread {
   id: string;
@@ -168,14 +168,7 @@ export function ThreadSearch({
     <div
       data-testid="ThreadSearch"
       data-slot="thread-search"
-      className={cn(
-        cn(
-          paper,
-          "flex w-full max-w-sm flex-col gap-1.5 rounded-md p-3",
-          variant === "scrollable" && "max-h-48 overflow-y-auto",
-        ),
-        className,
-      )}
+      className={cn(card, "max-w-sm gap-1.5", variant === "scrollable" && "max-h-48 overflow-y-auto", className)}
       {...props}
     >
       <InputGroup>
@@ -201,7 +194,7 @@ export function ThreadSearch({
       <div id={listId} ref={listRef} role={roles.popup} aria-label="Threads" className="flex flex-col gap-1.5">
         {pinned.length > 0 && (
           <div role={roles.group} aria-label="Pinned" className="flex flex-col gap-1">
-            <span aria-hidden className={cn(mono, "px-control-x pt-1 text-muted-foreground")}>
+            <span aria-hidden className={"px-control-x pt-1 text-sm text-muted-foreground"}>
               Pinned
             </span>
             {pinned.map(row)}
@@ -210,7 +203,7 @@ export function ThreadSearch({
 
         {groups.map((group) => (
           <div key={group} role={roles.group} aria-label={group} className="flex flex-col gap-1">
-            <span aria-hidden className={cn(mono, "px-control-x pt-1 text-muted-foreground")}>
+            <span aria-hidden className={"px-control-x pt-1 text-sm text-muted-foreground"}>
               {group}
             </span>
             {matches.filter((thread) => !thread.pinned && thread.group === group).map(row)}

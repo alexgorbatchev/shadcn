@@ -57,7 +57,8 @@ function BreadcrumbList({
           overflow === "wrap"
             ? "flex-wrap wrap-break-word"
             : cn(
-                "min-w-0 flex-nowrap overflow-hidden whitespace-nowrap [&>li>*]:min-w-0 [&>li>*]:truncate",
+                // The padding is room for a focused link's ring inside the clipped list.
+                "-m-1 min-w-0 flex-nowrap overflow-hidden p-1 whitespace-nowrap [&>li>*]:min-w-0 [&>li>*]:truncate",
                 // Steps before the page start at a few characters and share the remaining width equally, each up to its
                 // own length, so short ones reach their full text before long ones do.
                 "[&>li]:max-w-max [&>li]:min-w-[4ch] [&>li]:flex-[1_1_0]",

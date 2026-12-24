@@ -4,7 +4,7 @@ import { expect, fn, waitFor, within } from "storybook/test";
 import { DirectionProvider } from "../../DirectionProvider";
 import { Button } from "../../Button";
 import { Input } from "../../Input";
-import { AppWindowIcon, CodeIcon } from "lucide-react";
+import { AppWindowIcon, BanIcon, CodeIcon, Trash2Icon } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "../../Card";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../../Tabs";
 import { contrast, paint } from "../../../../.storybook/controlBoundary";
@@ -148,38 +148,46 @@ const contrastOf = (color: string, page: string): number => {
   const surface = paint(page, [255, 255, 255]);
   return contrast(paint(color, surface), surface);
 };
-const unselectedLineTabsDrawARule: Story["play"] = async ({ canvasElement, userEvent, globals }) => {
+const oneRuleUnderTheLineTabs: Story["play"] = async ({ canvasElement, userEvent, globals }) => {
   const canvas = within(canvasElement);
   await waitFor(() => expect(document.documentElement.dataset.theme).toBe(globals.theme));
+  const list = canvas.getByRole("tablist");
   const overview = canvas.getByRole("tab", { name: "Overview" });
   const settings = canvas.getByRole("tab", { name: "Settings" });
   const page = getComputedStyle(document.body).backgroundColor;
-  const rule = (tab: Element): { width: number; color: string } => {
-    const style = getComputedStyle(tab);
-    return { width: parseFloat(style.borderBottomWidth), color: style.borderBottomColor };
-  };
-  await Promise.all(document.getAnimations().map((animation) => animation.finished));
-  // The unselected tab's rule meets 3:1 against the page (WCAG 1.4.11), so it reads as a control.
-  await expect(rule(settings).width).toBeGreaterThan(0);
-  await expect(contrastOf(rule(settings).color, page)).toBeGreaterThanOrEqual(3);
-  // Its rule continues the selected tab's bottom border.
-  await expect(rule(settings).color).toBe(rule(overview).color);
-  await expect(getComputedStyle(settings).borderTopColor).toBe("rgba(0, 0, 0, 0)");
-  await userEvent.click(settings);
-  await waitFor(() => expect(getComputedStyle(overview).borderTopColor).toBe("rgba(0, 0, 0, 0)"));
-  await expect(contrastOf(rule(overview).color, page)).toBeGreaterThanOrEqual(3);
+  // The list draws one rule under all of its tabs, and it meets 3:1 against the page (WCAG 1.4.11).
+  const rule = getComputedStyle(list);
+  await expect(parseFloat(rule.borderBottomWidth)).toBeGreaterThan(0);
+  await expect(contrastOf(rule.borderBottomColor, page)).toBeGreaterThanOrEqual(3);
+  await expect(rule.borderBottomLeftRadius).toBe("0px");
+  for (const selected of [overview, settings]) {
+    await userEvent.click(selected);
+    await Promise.all(document.getAnimations().map((animation) => animation.finished));
+    // No tab draws a box or a rule of its own.
+    for (const tab of [overview, settings]) {
+      const { borderTopWidth, borderBottomWidth, backgroundColor } = getComputedStyle(tab);
+      await expect([borderTopWidth, borderBottomWidth, backgroundColor]).toEqual(["0px", "0px", "rgba(0, 0, 0, 0)"]);
+    }
+    // The selected tab's mark is as wide as the tab and ends where the rule ends.
+    const mark = getComputedStyle(selected, "::after");
+    const tab = selected.getBoundingClientRect();
+    await expect(mark.opacity).toBe("1");
+    await expect(parseFloat(mark.width)).toBeCloseTo(tab.width, 0);
+    const markBottom = tab.bottom - parseFloat(mark.bottom);
+    await expect(markBottom).toBeCloseTo(list.getBoundingClientRect().bottom, 1);
+  }
 };
-/** In light theme every unselected line tab draws a rule that meets 3:1 against the page. */
+/** In light theme line tabs share one rule, and the selected tab's mark lies on it. */
 export const LineUnselectedRuleLight: Story = {
   render: Line.render,
   globals: { theme: "light" },
-  play: unselectedLineTabsDrawARule,
+  play: oneRuleUnderTheLineTabs,
 };
-/** In dark theme every unselected line tab draws a rule that meets 3:1 against the page. */
+/** In dark theme line tabs share one rule, and the selected tab's mark lies on it. */
 export const LineUnselectedRuleDark: Story = {
   render: Line.render,
   globals: { theme: "dark" },
-  play: unselectedLineTabsDrawARule,
+  play: oneRuleUnderTheLineTabs,
 };
 /** Segmented tabs where every segment draws its own outline and the selected one is outlined in the text colour. */
 export const Outlined: Story = {
@@ -251,30 +259,6 @@ export const OutlinedBoundaryDark: Story = {
   render: Outlined.render,
   globals: { theme: "dark" },
   play: outlinedSegmentsMeetThreeToOne,
-};
-/** A consumer can still clear the line variant's selected border. */
-export const LineBorderOverride: Story = {
-  render: (args) => (
-    <Tabs {...args}>
-      <TabsList variant="line" aria-label="Project sections">
-        <TabsTrigger value="overview" className="data-active:border-transparent">
-          Overview
-        </TabsTrigger>
-        <TabsTrigger value="settings">Settings</TabsTrigger>
-      </TabsList>
-      <TabsContent value="overview">Project overview.</TabsContent>
-    </Tabs>
-  ),
-  play: async ({ canvasElement, userEvent }) => {
-    const canvas = within(canvasElement);
-    const overview = canvas.getByRole("tab", { name: "Overview" });
-    const settings = canvas.getByRole("tab", { name: "Settings" });
-    const border = (element: Element): string => getComputedStyle(element).borderTopColor;
-    await Promise.all(document.getAnimations().map((animation) => animation.finished));
-    await expect(border(overview)).toBe("rgba(0, 0, 0, 0)");
-    await userEvent.click(settings);
-    await waitFor(() => expect(border(settings)).not.toBe("rgba(0, 0, 0, 0)"));
-  },
 };
 export const NativeRootCallback: Story = {
   args: { className: (state) => (state.orientation === "horizontal" ? "gap-6" : "gap-2") },
@@ -471,7 +455,10 @@ export const SelectedTabRemoved: Story = {
         </TabsList>
         <TabsContent value="overview">Project overview.</TabsContent>
         <TabsContent value="settings">Project settings.</TabsContent>
-        <Button onClick={() => setHasOverview(false)}>Remove overview</Button>
+        <Button onClick={() => setHasOverview(false)}>
+          <Trash2Icon data-icon="inline-start" />
+          Remove overview
+        </Button>
       </Tabs>
     );
   },
@@ -498,7 +485,10 @@ export const SelectedTabDisabled: Story = {
         </TabsList>
         <TabsContent value="overview">Project overview.</TabsContent>
         <TabsContent value="settings">Project settings.</TabsContent>
-        <Button onClick={() => setIsDisabled(true)}>Disable overview</Button>
+        <Button onClick={() => setIsDisabled(true)}>
+          <BanIcon data-icon="inline-start" />
+          Disable overview
+        </Button>
       </Tabs>
     );
   },

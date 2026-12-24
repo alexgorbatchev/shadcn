@@ -85,15 +85,15 @@ export function ConversationMap({
                     so the rail says which turn the card belongs to. */}
             <span
               className={cn(
-                "w-3 rounded-full transition-[width,height,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
+                "w-3 rounded-mark transition-[width,height,background-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
                 current
-                  ? "bg-foreground/90 h-[3px] group-focus-within/rail:w-6 group-hover/rail:w-6"
+                  ? "h-[3px] bg-foreground group-focus-within/rail:w-6 group-hover/rail:w-6"
                   : cn(
-                      "group-hover:bg-foreground/70 group-focus-visible:bg-foreground/70 h-0.5",
+                      "h-0.5 group-hover:bg-foreground group-focus-visible:bg-foreground",
                       "group-hover:w-6! group-focus-visible:w-6!",
                       onScreen
-                        ? "bg-foreground/50 group-focus-within/rail:w-[18px] group-hover/rail:w-[18px]"
-                        : "bg-foreground/15",
+                        ? "bg-muted-foreground group-focus-within/rail:w-[18px] group-hover/rail:w-[18px]"
+                        : "w-2 bg-input",
                     ),
               )}
             />

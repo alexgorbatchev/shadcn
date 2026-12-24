@@ -1,3 +1,4 @@
+import { RotateCcwIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Button } from "../../Button";
@@ -32,7 +33,15 @@ export const Default: Story = {
 
 const retry = fn();
 export const WithAction: Story = {
-  args: { ...Default.args, children: <Button onClick={retry}>Retry</Button> },
+  args: {
+    ...Default.args,
+    children: (
+      <Button onClick={retry}>
+        <RotateCcwIcon data-icon="inline-start" />
+        Retry
+      </Button>
+    ),
+  },
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole("button", { name: "Retry" });
     button.focus();

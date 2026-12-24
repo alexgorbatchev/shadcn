@@ -131,9 +131,9 @@ function DialogHeader({ density, className, ...props }: DialogHeaderProps): Reac
       data-density={density}
       data-slot="dialog-header"
       // The header ends 12px before the corner Close button, so a long title truncates instead of running under it, and
-      // is at least as tall, so a title on its own shares its centre line.
+      // starts its title lower where the button is taller than the title's line, so the two share a centre line.
       className={cn(
-        "flex shrink-0 flex-col gap-1 in-data-close-button:min-h-control-sm in-data-close-button:justify-center in-data-close-button:pe-[calc(var(--ag-control-h)+0.75rem)]",
+        "flex shrink-0 flex-col gap-1 in-data-close-button:min-h-control-sm in-data-close-button:pt-[max(0px,calc((var(--ag-control-h)-2px-var(--ag-text)*1.375)/2))] in-data-close-button:pe-[calc(var(--ag-control-h)+0.75rem)]",
         className,
       )}
       {...props}

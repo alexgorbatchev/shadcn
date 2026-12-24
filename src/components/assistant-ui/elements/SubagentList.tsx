@@ -1,5 +1,5 @@
 import { Progress } from "../../Progress.js";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 import type { JSX } from "react";
 type SubagentListProps = Omit<
   ComponentProps<"div">,
@@ -12,9 +12,8 @@ type SubagentListProps = Omit<
   summaryAgent: ISubagentItem;
 };
 import type { ComponentProps } from "react";
-import { CheckIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { card } from "./constants.js";
 import { pct } from "../utils/range.js";
 export interface ISubagentItem {
   name: string;
@@ -41,27 +40,22 @@ export function SubagentList({
         const width = progress[index] ?? 0;
         const percentage = pct(width, 100);
         return (
-          <div key={agent.name} className={cn(paper, "flex flex-col gap-2 rounded-md px-3.5 py-2.5")}>
+          <div key={agent.name} className={cn(card, "gap-2")}>
             <div className="flex items-center gap-2">
-              {done ? <CheckIcon aria-hidden="true" className={cn("size-4")} /> : <DecorativeSpinner />}
+              <TaskStateIcon state={done ? "done" : "working"} />
               <span className="flex-1 truncate text-base">{agent.name}</span>
-              <span className={cn(mono, "text-muted-foreground")}>{agent.model}</span>
+              <span className={"text-sm text-muted-foreground"}>{agent.model}</span>
             </div>
             <Progress aria-label={`${agent.name} progress`} value={percentage} tone={done ? "success" : "muted"} />
           </div>
         );
       })}
       {showSummary && (
-        <div
-          className={cn(
-            paper,
-            "fade-in slide-in-from-bottom-2 animate-in flex flex-col gap-2 rounded-md px-3.5 py-2.5 duration-300",
-          )}
-        >
+        <div className={cn(card, "fade-in slide-in-from-bottom-2 animate-in gap-2 duration-300")}>
           <div className="flex items-center gap-2">
-            <DecorativeSpinner />
+            <TaskStateIcon state="working" />
             <span className="flex-1 truncate text-base">{summaryAgent.name}</span>
-            <span className={cn(mono, "text-muted-foreground")}>{summaryAgent.model}</span>
+            <span className={"text-sm text-muted-foreground"}>{summaryAgent.model}</span>
           </div>
           <Progress aria-label={`${summaryAgent.name} progress`} value={null} />
         </div>

@@ -149,10 +149,10 @@ function SheetHeader({ density, className, ...props }: SheetHeaderProps): ReactE
     <div
       data-density={density}
       data-slot="sheet-header"
-      // The header ends 12px before the corner Close button, so a long title wraps instead of running under it, and is
-      // at least as tall, so a title on its own shares its centre line.
+      // The header ends 12px before the corner Close button, so a long title wraps instead of running under it, and
+      // starts its title lower where the button is taller than the title's line, so the two share a centre line.
       className={cn(
-        "flex flex-col gap-0.5 p-panel in-data-close-button:min-h-[calc(2*var(--ag-panel-padding)+var(--ag-control-h))] in-data-close-button:justify-center in-data-close-button:pe-[calc(var(--ag-panel-padding)+var(--ag-control-h)+0.75rem)]",
+        "flex flex-col gap-0.5 p-panel in-data-close-button:min-h-[calc(2*var(--ag-panel-padding)+var(--ag-control-h)-2px)] in-data-close-button:pt-[calc(var(--ag-panel-padding)+max(0px,(var(--ag-control-h)-2px-var(--ag-text)*1.375)/2))] in-data-close-button:pe-[calc(var(--ag-panel-padding)+var(--ag-control-h)+0.75rem)]",
         className,
       )}
       {...props}
@@ -181,7 +181,10 @@ function SheetTitle({ density, className, ...props }: SheetTitleProps): ReactEle
       data-density={density}
       data-slot="sheet-title"
       className={(state) =>
-        cn(" text-base font-medium text-foreground", typeof className === "function" ? className(state) : className)
+        cn(
+          "text-base leading-snug font-medium text-foreground",
+          typeof className === "function" ? className(state) : className,
+        )
       }
       {...props}
     />

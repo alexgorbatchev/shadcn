@@ -1,5 +1,4 @@
 import { ShowMoreButton } from "./ShowMoreButton.js";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import type { JSX } from "react";
 type TodoListProps = Omit<ComponentProps<"div">, "children" | "items" | "revision" | "title"> & {
   items: readonly ITodoItem[];
@@ -9,11 +8,18 @@ type TodoListProps = Omit<ComponentProps<"div">, "children" | "items" | "revisio
   maxVisible?: number | undefined;
 };
 import { useId, useState, type ComponentProps } from "react";
-import { CheckIcon, MinusIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 import { clamp } from "../utils/range.js";
 export type TodoStatus = "pending" | "active" | "done" | "failed" | "cancelled";
+const ICON_STATES = {
+  pending: "waiting",
+  active: "working",
+  done: "done",
+  failed: "failed",
+  cancelled: "cancelled",
+} as const;
 export interface ITodoItem {
   id: string;
   text: string;
@@ -51,7 +57,7 @@ export function TodoList({
           <span className="text-base font-medium">{title}</span>
           {description ? <p className="text-muted-foreground text-sm leading-snug break-words">{description}</p> : null}
         </div>
-        <span className={cn(mono, "text-muted-foreground shrink-0 whitespace-nowrap tabular-nums")}>
+        <span className={"shrink-0 text-sm whitespace-nowrap text-muted-foreground tabular-nums"}>
           {revision === undefined ? `${done}/${total}` : `${done}/${total} · rev ${revision}`}
         </span>
       </div>
@@ -62,19 +68,9 @@ export function TodoList({
             "fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex items-start gap-2.5 py-0.5 text-base duration-300 motion-reduce:animate-none";
           const row = (
             <>
-              <span aria-hidden className="flex h-[1lh] w-4 shrink-0 items-center justify-center">
-                {item.status === "done" ? (
-                  <CheckIcon aria-hidden="true" className={cn("size-4")} />
-                ) : item.status === "failed" ? (
-                  <XIcon aria-hidden="true" className={cn("size-4", "text-destructive")} />
-                ) : item.status === "cancelled" ? (
-                  <MinusIcon aria-hidden="true" className={cn("size-4")} />
-                ) : item.status === "active" ? (
-                  <DecorativeSpinner />
-                ) : (
-                  <span className="size-3.5 rounded-sm border border-muted-foreground" />
-                )}
-              </span>
+              <RowIcon>
+                <TaskStateIcon state={ICON_STATES[item.status]} />
+              </RowIcon>
               <span className="sr-only">{item.status}</span>
               <div className="min-w-0 flex-1 break-words">
                 <span

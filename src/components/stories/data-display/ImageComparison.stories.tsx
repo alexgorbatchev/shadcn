@@ -1,3 +1,4 @@
+import { Maximize2Icon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { useState, type ReactElement } from "react";
@@ -100,7 +101,10 @@ function ControlledComparison(props: IImageComparisonProps): ReactElement {
 function FullscreenComparison(props: IImageComparisonProps): ReactElement {
   return (
     <Dialog>
-      <DialogTrigger render={<Button />}>Compare screenshots</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <Maximize2Icon aria-hidden="true" data-icon="inline-start" />
+        Compare screenshots
+      </DialogTrigger>
       <DialogContent size="fullscreen">
         <DialogHeader>
           <DialogTitle>Checkout evidence</DialogTitle>

@@ -119,7 +119,13 @@ export const Empty: Story = {
   play: async ({ canvasElement }) => {
     const region = within(canvasElement).getByRole("region", { name: "Map of 0 places" });
     await waitFor(() => expect(region).not.toHaveAttribute("aria-busy", "true"), MAP_LOAD);
-    await expect(within(region).getByRole("button", { name: "Zoom in" })).toBeVisible();
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("button", { name: "Zoom in" })).toBeVisible();
+    // Without a list below it, the map keeps the same distance from the frame on every side.
+    const root = canvas.getByTestId("GeoMap").getBoundingClientRect();
+    const map = region.getBoundingClientRect();
+    await expect(Math.abs(map.top - root.top - (root.bottom - map.bottom))).toBeLessThanOrEqual(0.5);
+    await expect(Math.abs(map.top - root.top - (map.left - root.left))).toBeLessThanOrEqual(0.5);
   },
 };
 
@@ -243,8 +249,10 @@ export const Radius: Story = {
       expect(circleBounds.top).toBeGreaterThan(mapBounds.top);
       expect(circleBounds.bottom).toBeLessThan(mapBounds.bottom);
     });
-    await userEvent.click(within(region).getByRole("button", { name: "Zoom in" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Zoom in" }));
     await waitFor(() => expect(args.onViewportChange).toHaveBeenCalledWith(expect.objectContaining({ zoom: 14 })));
+    await userEvent.click(canvas.getByRole("button", { name: "Zoom out" }));
+    await waitFor(() => expect(args.onViewportChange).toHaveBeenLastCalledWith(expect.objectContaining({ zoom: 13 })));
     circle.focus();
     await expect(await canvas.findByText("1200 meter radius")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Expand radius" }));

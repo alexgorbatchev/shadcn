@@ -76,16 +76,19 @@ export function StarRating({
     if (draft !== null && draft !== value) onValueChange(draft);
     setDraft(null);
   };
-  const stars = clearable ? [1, 2, 3, 4, 5, 0] : [1, 2, 3, 4, 5];
+  const stars = clearable && !readOnly ? [1, 2, 3, 4, 5, 0] : [1, 2, 3, 4, 5];
+  const rootClassName = cn(
+    "inline-flex w-fit shrink-0 items-center gap-0.5",
+    readOnly && "rounded-sm bg-muted ring-1 ring-border",
+  );
   const starProps = (star: number) => ({
     "aria-label": star === 0 ? "Unrated" : `${star} ${star === 1 ? "star" : "stars"}`,
     title: star === 0 ? "Clear rating" : `${star} stars`,
     disabled: disabled || readOnly,
     className: cn(
-      "inline-flex shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-primary focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+      "inline-flex shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-primary focus-visible:z-1 focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed data-disabled:cursor-not-allowed",
       ITEM_SIZES[density],
       readOnly && "hover:text-muted-foreground disabled:cursor-default data-disabled:cursor-default",
-      readOnly && !disabled && "disabled:opacity-100 data-disabled:opacity-100",
     ),
     children:
       star === 0 ? (
@@ -93,7 +96,18 @@ export function StarRating({
       ) : (
         <StarIcon
           aria-hidden="true"
-          className={star <= shown ? cn(STAR_SIZES[density], "fill-primary text-primary") : STAR_SIZES[density]}
+          className={
+            star <= shown
+              ? cn(
+                  STAR_SIZES[density],
+                  disabled
+                    ? "fill-muted-foreground"
+                    : readOnly
+                      ? "fill-foreground text-foreground"
+                      : "fill-primary text-primary",
+                )
+              : STAR_SIZES[density]
+          }
         />
       ),
   });
@@ -109,7 +123,7 @@ export function StarRating({
         aria-disabled={disabled || undefined}
         aria-readonly={readOnly || undefined}
         data-density={densityProp}
-        className="inline-flex w-fit shrink-0 items-center gap-0.5"
+        className={rootClassName}
         onBlur={onBlur}
       >
         {stars.map((star, index) => (
@@ -152,7 +166,7 @@ export function StarRating({
       disabled={disabled}
       readOnly={readOnly}
       data-density={densityProp}
-      className="inline-flex w-fit shrink-0 items-center gap-0.5"
+      className={rootClassName}
       onValueChange={isConfirm ? (next: number) => setDraft(next) : onValueChange}
       onBlur={onBlur}
     >

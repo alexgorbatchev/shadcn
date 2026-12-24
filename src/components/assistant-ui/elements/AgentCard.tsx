@@ -4,7 +4,7 @@ import { Badge } from "../../Badge.js";
 import { Button } from "../../Button.js";
 import { BotIcon, CheckIcon, PlugIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { card, mono } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 export interface IAgentSkill {
   name: string;
@@ -32,7 +32,7 @@ export function AgentCard({
       aria-describedby={descriptionId}
       data-slot="agent-card"
       data-scroll="none"
-      className={cn(paper, "flex w-full max-w-sm flex-col gap-2 rounded-md p-2")}
+      className={cn(card, "max-w-sm gap-2")}
       {...props}
     >
       <div className="flex items-start gap-3">
@@ -54,18 +54,20 @@ export function AgentCard({
         {description}
       </p>
 
-      <div className="grid grid-cols-[fit-content(50%)_minmax(0,1fr)] items-baseline gap-x-2 gap-y-1.5">
-        {skills.map((skill) => (
-          <Fragment key={skill.name}>
-            <Badge variant="secondary" wrap>
-              {skill.name}
-            </Badge>
-            <span className="min-w-0 truncate text-sm text-muted-foreground">{skill.description}</span>
-          </Fragment>
-        ))}
-      </div>
+      {skills.length > 0 && (
+        <div className="grid grid-cols-[fit-content(50%)_minmax(0,1fr)] items-baseline gap-x-2 gap-y-1.5">
+          {skills.map((skill) => (
+            <Fragment key={skill.name}>
+              <Badge variant="secondary" wrap>
+                {skill.name}
+              </Badge>
+              <span className="min-w-0 truncate text-sm text-muted-foreground">{skill.description}</span>
+            </Fragment>
+          ))}
+        </div>
+      )}
 
-      <div className="border-foreground/[0.07] flex items-center gap-2 border-t pt-3">
+      <div className="flex border-border items-center gap-2 border-t pt-3">
         <span className={cn(mono, "text-muted-foreground min-w-0 flex-1 truncate")}>{endpoint}</span>
         <span className={cn(mono, "text-muted-foreground shrink-0")}>{model}</span>
       </div>

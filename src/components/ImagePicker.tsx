@@ -52,7 +52,7 @@ export function ImagePicker({
           event.currentTarget.value = "";
         }}
       />
-      <div className="flex flex-wrap justify-center gap-2">
+      <div className="flex w-64 max-w-full flex-wrap gap-2 *:flex-1">
         <Button type="button" variant="outline" disabled={disabled} onClick={() => input.current?.click()}>
           <UploadIcon data-icon="inline-start" />
           Upload image

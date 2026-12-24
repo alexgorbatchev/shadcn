@@ -93,7 +93,7 @@ export function QuestionFlow({
         data-testid="QuestionFlow"
         data-slot="question-flow"
         data-state="receipt"
-        className="flex w-full max-w-sm flex-col gap-2 rounded-md border border-frame-edge bg-card p-2 text-card-foreground shadow-frame"
+        className="outline-none flex w-full max-w-sm flex-col gap-2 rounded-md border border-frame-edge bg-card p-2 text-card-foreground shadow-frame"
       >
         {steps.flatMap((step) => {
           const selected = completedChoice[step.id];

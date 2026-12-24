@@ -146,7 +146,7 @@ const TAB_CLASS_NAME =
 
 function TabBadge({ count }: { count: number }): ReactElement {
   return (
-    <Badge data-slot="app-shell-tab-badge" className="absolute top-1 start-[calc(50%+0.5rem)] min-w-5 px-1">
+    <Badge data-slot="app-shell-tab-badge" className="absolute top-1 start-[calc(50%+0.75rem)] min-w-5 px-1">
       {count}
     </Badge>
   );

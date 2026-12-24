@@ -12,6 +12,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "../../Pagination";
+import { getFirstLine } from "../geometry";
 
 const meta: Meta<typeof Pagination> = {
   title: "@alexgorbatchev/shadcn/components/navigation/Pagination",
@@ -74,6 +75,8 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("navigation", { name: "pagination" })).toBeVisible();
     await expect(canvas.getByRole("link", { name: "1" })).toHaveAttribute("aria-current", "page");
+    const word = getFirstLine(canvas.getByRole("link", { name: "Go to previous page" }));
+    await expect(getFirstLine(canvas.getByRole("link", { name: "1" })).bottom).toBeCloseTo(word.bottom, 0);
     await userEvent.click(canvas.getByRole("link", { name: "2" }));
     await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("2");
     await expect(canvas.getByRole("link", { name: "2" })).toHaveAttribute("aria-current", "page");

@@ -1,3 +1,4 @@
+import { EyeIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, fn, waitFor, within } from "storybook/test";
@@ -6,6 +7,9 @@ import { DirectionProvider } from "../../DirectionProvider";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../Card";
 import { Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "../../Accordion";
 import { assertLayoutContained } from "../../../../.storybook/assertLayoutContained";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible";
+import { DensityProvider } from "../../DensityProvider";
+import { getFirstLine, getOffsetFromFirstLine } from "../geometry";
 
 const meta: Meta<typeof Accordion> = {
   title: "@alexgorbatchev/shadcn/components/layout/Accordion",
@@ -225,7 +229,10 @@ export const DynamicContent: Story = {
         <AccordionItem value="details">
           <AccordionTrigger>Details</AccordionTrigger>
           <AccordionContent>
-            <Button onClick={() => setHasMore(true)}>Show more details</Button>
+            <Button onClick={() => setHasMore(true)}>
+              <EyeIcon data-icon="inline-start" />
+              Show more details
+            </Button>
             {hasMore && (
               <p>
                 Additional details.
@@ -356,6 +363,65 @@ export const InCard: Story = {
     await expect(canvas.getByRole("region", { name: "Which densities are available?" })).toHaveTextContent(
       "Compact and comfortable.",
     );
+  },
+};
+
+const DENSITIES = ["compact", "comfortable", "touch"] as const;
+/**
+ * A header is as tall as a control, or a touch target at touch density, and stays the twin of a `section` Collapsible.
+ * The chevron keeps a gap from the longest line of the title.
+ */
+export const HeaderDensities: Story = {
+  render: () => (
+    <div className="flex w-72 flex-col gap-4">
+      {DENSITIES.map((density) => (
+        <DensityProvider key={density} density={density}>
+          <div data-density={density} data-testid={density} className="flex flex-col gap-2">
+            <Accordion>
+              <AccordionItem value="short">
+                <AccordionTrigger>Shipping</AccordionTrigger>
+                <AccordionContent>Three to five days.</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="long">
+                <AccordionTrigger>Which countries can the workshop send a repaired bicycle to?</AccordionTrigger>
+                <AccordionContent>Every country with a depot.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+            <Collapsible>
+              <CollapsibleTrigger variant="section">Shipping details</CollapsibleTrigger>
+              <CollapsibleContent variant="section">Three to five days.</CollapsibleContent>
+            </Collapsible>
+          </div>
+        </DensityProvider>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const heights: Record<(typeof DENSITIES)[number], number> = { compact: 20, comfortable: 28, touch: 44 };
+    for (const density of DENSITIES) {
+      const group = within(within(canvasElement).getByTestId(density));
+      const short = group.getByRole("button", { name: "Shipping" });
+      const long = group.getByRole("button", { name: /^Which countries/ });
+      const section = group.getByRole("button", { name: "Shipping details" });
+      for (const header of [short, section])
+        await expect(header.getBoundingClientRect().height, density).toBeCloseTo(heights[density], 0);
+      await expect(long.getBoundingClientRect().height, density).toBeGreaterThan(heights[density]);
+      const chevrons = [short, long, section].map((header) => header.querySelector("svg") as SVGElement);
+      for (const [index, header] of [short, long, section].entries()) {
+        await expect(getOffsetFromFirstLine(chevrons[index], header), density).toBeLessThanOrEqual(1);
+        await expect(chevrons[index].getBoundingClientRect().right, density).toBeCloseTo(
+          chevrons[0].getBoundingClientRect().right,
+          0,
+        );
+        await expect(getFirstLine(header).left, density).toBeCloseTo(getFirstLine(short).left, 0);
+      }
+      const range = document.createRange();
+      range.selectNodeContents(long);
+      const lines = [...range.getClientRects()].filter(({ width }) => width > 16);
+      const end = Math.max(...lines.map(({ right }) => right));
+      await expect(chevrons[1].getBoundingClientRect().left - end, density).toBeGreaterThanOrEqual(4);
+      await expect(getComputedStyle(section).backgroundColor).toBe(getComputedStyle(short).backgroundColor);
+    }
   },
 };
 

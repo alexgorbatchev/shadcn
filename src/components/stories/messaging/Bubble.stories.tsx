@@ -1,3 +1,4 @@
+import { EyeIcon, ThumbsUpIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactElement } from "react";
 import { useState } from "react";
@@ -245,6 +246,7 @@ function ReactionExample(): ReactElement {
       <BubbleContent>The review is ready.</BubbleContent>
       <BubbleReactions side="top" align="start">
         <Button variant="secondary" size="xs" aria-pressed={isLiked} onClick={() => setIsLiked(!isLiked)}>
+          <ThumbsUpIcon data-icon="inline-start" />
           Like {Number(isLiked)}
         </Button>
       </BubbleReactions>
@@ -334,7 +336,10 @@ export const CollapsibleReply: Story = {
       <BubbleContent>
         <Collapsible>
           <p>The review found two focus states to update.</p>
-          <CollapsibleTrigger render={<Button variant="link" />}>Read details</CollapsibleTrigger>
+          <CollapsibleTrigger render={<Button variant="link" />}>
+            <EyeIcon data-icon="inline-start" />
+            Read details
+          </CollapsibleTrigger>
           <CollapsibleContent>The menu needs separate hover and keyboard focus styling.</CollapsibleContent>
         </Collapsible>
       </BubbleContent>
@@ -358,6 +363,7 @@ export const SpacedReactions: Story = {
         <BubbleContent>The review is ready.</BubbleContent>
         <BubbleReactions>
           <Button size="xs" variant="secondary">
+            <ThumbsUpIcon data-icon="inline-start" />
             Like review
           </Button>
         </BubbleReactions>

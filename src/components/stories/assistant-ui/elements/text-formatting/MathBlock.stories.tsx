@@ -51,6 +51,6 @@ export const Streaming: Story = {
 export const Empty: Story = {
   args: { label: undefined, visibleSteps: 0 },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByTestId("MathBlock")).toBeEmptyDOMElement();
+    await expect(within(canvasElement).getByText("No steps yet")).toBeVisible();
   },
 };

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within, waitFor } from "storybook/test";
 
 import { HeatGraph } from "../../../../assistant-ui/elements/HeatGraph.js";
+import { expectCentredOn } from "../geometry.js";
 const meta: Meta<typeof HeatGraph> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/HeatGraph",
   component: HeatGraph,
@@ -21,6 +22,9 @@ export const Contributions: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByRole("group", { name: "Contributions" })).toBeVisible());
+    await expectCentredOn(canvas.getByText("Mon"), canvas.getByLabelText("4 contributions on Oct 12, 2026"));
+    await expectCentredOn(canvas.getByText("Wed"), canvas.getByLabelText("0 contributions on Oct 14, 2026"));
+    await expectCentredOn(canvas.getByText("Sun"), canvas.getByLabelText("0 contributions on Oct 11, 2026"));
     await userEvent.hover(canvas.getByLabelText("4 contributions on Oct 12, 2026"));
     await expect(await canvas.findByRole("tooltip")).toHaveTextContent("4 contributions on Oct 12, 2026");
     await userEvent.hover(canvas.getByText("Less"));

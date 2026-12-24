@@ -17,7 +17,7 @@ export function MermaidDiagram({ code, streaming = false }: IMermaidDiagramProps
         bg: "var(--background)",
         fg: "var(--foreground)",
         muted: "var(--muted-foreground)",
-        border: "var(--border)",
+        border: "var(--input)",
         accent: "var(--primary)",
         surface: "var(--secondary)",
         font: "JetBrains Mono Variable",

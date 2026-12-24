@@ -2,15 +2,18 @@ import { DiffViewerText } from "./DiffViewerText.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import type { ISplitDiffLinePair } from "../utils/diffViewer/types.js";
+import type { DiffTokens, ISplitDiffLinePair } from "../utils/diffViewer/types.js";
 import { diffLineVariants, diffLineTextVariants } from "../utils/diffViewer/constants.js";
 interface IDiffViewerSplitLineProps extends ComponentProps<"div"> {
   pair: ISplitDiffLinePair;
   showLineNumbers?: boolean | undefined;
+  /** Syntax colours of the file's lines. */
+  tokens?: DiffTokens | undefined;
 }
 export function DiffViewerSplitLine({
   pair,
   showLineNumbers = true,
+  tokens,
   className,
   ...props
 }: IDiffViewerSplitLineProps): JSX.Element {
@@ -25,7 +28,12 @@ export function DiffViewerSplitLine({
       <div
         data-slot="diff-viewer-split-left"
         data-type={left?.type ?? "empty"}
-        className={cn("border-frame-edge flex w-1/2 border-e", diffLineVariants({ type: left?.type ?? "empty" }))}
+        className={cn(
+          "flex w-1/2",
+          diffLineVariants({ type: left?.type ?? "empty" }),
+          // The column divider keeps its own colour; the variant colours every edge of the line.
+          "border-e border-e-border",
+        )}
       >
         {showLineNumbers && (
           <span className="text-muted-foreground w-10 shrink-0 px-2 text-end tabular-nums select-none">
@@ -33,11 +41,11 @@ export function DiffViewerSplitLine({
           </span>
         )}
         <span
-          className={cn("w-4 shrink-0 text-center select-none", diffLineTextVariants({ type: left?.type ?? "empty" }))}
+          className={cn("w-6 shrink-0 text-center select-none", diffLineTextVariants({ type: left?.type ?? "empty" }))}
         >
           {left ? (left.type === "del" ? "-" : left.type === "marker" ? "" : " ") : ""}
         </span>
-        <DiffViewerText line={left} />
+        <DiffViewerText line={left} tokens={tokens} />
       </div>
       <div
         data-slot="diff-viewer-split-right"
@@ -50,11 +58,11 @@ export function DiffViewerSplitLine({
           </span>
         )}
         <span
-          className={cn("w-4 shrink-0 text-center select-none", diffLineTextVariants({ type: right?.type ?? "empty" }))}
+          className={cn("w-6 shrink-0 text-center select-none", diffLineTextVariants({ type: right?.type ?? "empty" }))}
         >
           {right ? (right.type === "add" ? "+" : right.type === "marker" ? "" : " ") : ""}
         </span>
-        <DiffViewerText line={right} />
+        <DiffViewerText line={right} tokens={tokens} />
       </div>
     </div>
   );

@@ -27,6 +27,9 @@ const INDEX_TICK_MARGIN = 10;
 /** The smallest gap between two index labels; recharts then shows every nth label, evenly, from the first. */
 const INDEX_TICK_GAP = 16;
 
+/** Space above the plot, so the highest value label centres on its line instead of being pushed inside the chart. */
+const PLOT_MARGIN = { top: 10, right: 5, bottom: 5, left: 5 };
+
 interface IValueAxis {
   domain: [number, number];
   ticks: number[];
@@ -110,7 +113,7 @@ function AnalyticsChart({
       : undefined;
   return (
     <Chart role="region" aria-label={label} density={density} config={config} className="h-72 w-full aspect-auto">
-      <ComposedChart data={data} accessibilityLayer>
+      <ComposedChart data={data} margin={PLOT_MARGIN} accessibilityLayer>
         <CartesianGrid vertical={false} />
         <XAxis
           dataKey={index}

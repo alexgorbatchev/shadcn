@@ -39,6 +39,7 @@ import { DataGridColumnFitContext } from "./DataGridColumnFitContext.js";
 import type { IDensityProps } from "../../density/types.js";
 import type { ILabelValue } from "../../options/types.js";
 import { Button } from "../Button.js";
+import { formatDataLabel } from "../DataViewer.js";
 import { TableSortButton } from "../TableSortButton.js";
 import {
   Table,
@@ -95,7 +96,10 @@ type DataGridColumnFilter = IDataGridRangeFilter | IDataGridOptionsFilter;
 
 /** Presentation settings a column definition carries in its `meta`. */
 interface IDataGridColumnMeta {
-  /** Name in the column picker and resize handle; defaults to a string header, then the column ID. */
+  /**
+   * Name in the column picker and resize handle; defaults to a string header, then the column ID as words, such as
+   * "Release year" for `releaseYear`. Set it when a rendered header reads differently.
+   */
   label?: string;
   textAlign?: TableTextAlign;
   truncate?: boolean;
@@ -168,7 +172,10 @@ type DataGridColumn<T extends RowData> = Column<DataGridFeatures, T, CellData>;
 
 function getDataGridColumnLabel<T extends RowData>(column: DataGridColumn<T>): string {
   const header = column.columnDef.header;
-  return column.columnDef.meta?.label ?? (typeof header === "string" ? header : column.id);
+  if (column.columnDef.meta?.label) return column.columnDef.meta.label;
+  if (typeof header === "string") return header;
+  // A field name reads as words, such as "releaseYear" as "Release year"; an ID written as a title stays as it is.
+  return /^[a-z]/.test(column.id) ? formatDataLabel(column.id) : column.id;
 }
 
 function sortDirection(direction: SortDirection | false | undefined) {

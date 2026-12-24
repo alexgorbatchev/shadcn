@@ -46,8 +46,7 @@ function PageHeader({
   density,
 }: PageHeaderProps): ReactElement {
   const hasSeparateTitle = title !== undefined;
-  // An eyebrow is the first line instead, and the actions stay level with it.
-  const centersOnActions = Boolean(actions) && eyebrow == null;
+  const centersOnActions = Boolean(actions);
   return (
     <header
       data-density={density}
@@ -56,11 +55,14 @@ function PageHeader({
       className="flex min-w-0 flex-col gap-field-gap"
     >
       {hasSeparateTitle && breadcrumbs}
+      {/* Above the row, so the actions stay level with the title. */}
+      {eyebrow != null && (
+        <div className="-mb-[calc(var(--ag-field-gap)-0.5rem)] text-xs font-medium tracking-widest text-muted-foreground">
+          {eyebrow}
+        </div>
+      )}
       <div className="flex min-w-0 flex-wrap items-start justify-between gap-panel">
         <div className="min-w-0">
-          {eyebrow != null && (
-            <div className="mb-2 text-xs font-medium tracking-widest text-muted-foreground">{eyebrow}</div>
-          )}
           {hasSeparateTitle ? (
             <Heading
               level={1}

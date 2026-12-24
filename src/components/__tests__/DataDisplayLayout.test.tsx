@@ -65,7 +65,10 @@ test.each(groups)(
         </AvatarGroup>
       </Stage>,
     );
-    const covers = [screen.getByText("JD").element().parentElement, screen.getByTestId("count").element()];
+    const covers = [
+      screen.getByText("JD").element().closest("[data-slot=avatar]"),
+      screen.getByTestId("count").element(),
+    ];
     for (const [index, initials] of ["AG", "JD"].entries()) {
       const cover = covers[index];
       if (!cover) throw new Error("Expected an overlapping neighbour");

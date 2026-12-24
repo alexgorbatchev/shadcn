@@ -1,6 +1,7 @@
 import { ShowMoreButton } from "./ShowMoreButton.js";
 import type { JSX } from "react";
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
+import { useDiffTokens } from "../hooks/useDiffTokens.js";
 import type { IParsedDiffFile, ISplitDiffLinePair } from "../utils/diffViewer/types.js";
 import { formatUnifiedDiff } from "../utils/diffViewer/formatUnifiedDiff.js";
 import { DiffViewerFile } from "./DiffViewerFile.js";
@@ -30,6 +31,8 @@ export function DiffViewerFileContent({
 }: IDiffViewerFileContentProps): JSX.Element {
   const [isExpanded, setIsExpanded] = useState(false);
   const contentId = useId();
+  const hunkLines = useMemo(() => file.hunks.map((hunk) => hunk.lines), [file.hunks]);
+  const tokens = useDiffTokens(hunkLines, file.newName === "/dev/null" ? file.oldName : (file.newName ?? file.oldName));
   const renderedLineCount = viewMode === "split" ? splitLinePairs.length : file.lines.length;
   const isCollapsible =
     maxCollapsedLines !== undefined && maxCollapsedLines >= 0 && renderedLineCount > maxCollapsedLines;
@@ -52,16 +55,16 @@ export function DiffViewerFileContent({
           ? splitLinePairs
               .slice(0, visibleLineCount)
               .map((pair, pairIndex) => (
-                <DiffViewerSplitLine key={pairIndex} pair={pair} showLineNumbers={showLineNumbers} />
+                <DiffViewerSplitLine key={pairIndex} pair={pair} showLineNumbers={showLineNumbers} tokens={tokens} />
               ))
           : file.lines
               .slice(0, visibleLineCount)
               .map((line, lineIndex) => (
-                <DiffViewerLine key={lineIndex} line={line} showLineNumbers={showLineNumbers} />
+                <DiffViewerLine key={lineIndex} line={line} showLineNumbers={showLineNumbers} tokens={tokens} />
               ))}
       </DiffViewerContent>
       {isCollapsible && (
-        <div className="border-frame-edge flex border-t px-3.5 py-1.5">
+        <div className="border-frame-edge flex border-t px-panel-sm py-1.5">
           <ShowMoreButton
             isExpanded={!isCollapsed}
             onExpandedChange={setIsExpanded}

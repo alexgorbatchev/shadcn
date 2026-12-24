@@ -100,3 +100,67 @@ export const SelectWithRename: Story = {
     await expect(args.onRename).toHaveBeenCalledWith(1);
   },
 };
+
+/**
+ * In a narrow column the date moves under the title and both actions share one menu, so the title keeps most of the
+ * row.
+ */
+export const NarrowColumn: Story = {
+  args: { threads: Default.args?.threads, activeIndex: 0, onRename: fn(), onDelete: fn() },
+  decorators: [
+    (Story) => (
+      <div className="w-[280px]">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    const list = canvas.getByTestId("ThreadList").getBoundingClientRect();
+    for (const name of ["Workspace review", "API design"]) {
+      const title = canvas.getByText(name);
+      await expect(title.scrollWidth).toBeLessThanOrEqual(title.clientWidth);
+      await expect(title.getBoundingClientRect().width).toBeGreaterThan(list.width * 0.6);
+    }
+    const date = canvas.getByText("Yesterday").getBoundingClientRect();
+    await expect(date.top).toBeGreaterThanOrEqual(canvas.getByText("API design").getBoundingClientRect().bottom - 1);
+
+    await expect(canvas.queryByRole("button", { name: "Rename API design" })).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Actions for API design" }));
+    const page = within(canvasElement.ownerDocument.body);
+    await userEvent.click(await page.findByRole("menuitem", { name: "Rename" }));
+    await expect(args.onRename).toHaveBeenCalledWith(1);
+  },
+};
+/** On a phone, a title too long for the row still gets most of it. */
+export const PhoneWidth: Story = {
+  args: { ...LongTitle.args, onActiveIndexChange: undefined },
+  globals: { density: "touch" },
+  decorators: [
+    (Story) => (
+      <div className="w-[342px]">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const title = canvas.getByText(/^Investigate/).getBoundingClientRect();
+    await expect(title.width).toBeGreaterThan(canvas.getByTestId("ThreadList").getBoundingClientRect().width * 0.6);
+    await expectInOrder(canvas.getByText(/^Investigate/), canvas.getByRole("button", { name: /^Actions for/ }));
+  },
+};
+/** A selectable row in the same column: its menu shows on hover and focus, and the title makes room for it. */
+export const NarrowSelectable: Story = {
+  ...NarrowColumn,
+  args: { ...LongTitle.args },
+  play: async ({ canvasElement, args }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("button", { name: /^Investigate/ }));
+    const menu = canvas.getByRole("button", { name: /^Actions for/ });
+    await expectInOrder(canvas.getByText(/^Investigate/), menu);
+    await userEvent.click(menu);
+    await userEvent.click(await within(canvasElement.ownerDocument.body).findByRole("menuitem", { name: "Delete" }));
+    await expect(args.onDelete).toHaveBeenCalledWith(0);
+  },
+};

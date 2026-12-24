@@ -1,3 +1,12 @@
+import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  ExternalLinkIcon,
+  HistoryIcon,
+  PlayIcon,
+  PlusIcon,
+  SearchIcon,
+} from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { Density } from "../../../density/types";
@@ -27,10 +36,22 @@ function Controls(): ReactElement {
   return (
     <>
       <div className="flex gap-2">
-        <Button onClick={() => scrollToStart()}>First reply</Button>
-        <Button onClick={() => scrollToEnd()}>Latest reply</Button>
-        <Button onClick={() => setIsFound(scrollToMessage("row-4", { align: "start" }))}>Find reply 4</Button>
-        <Button onClick={() => setIsFound(scrollToMessage("missing"))}>Find missing reply</Button>
+        <Button onClick={() => scrollToStart()}>
+          <ArrowUpIcon data-icon="inline-start" />
+          First reply
+        </Button>
+        <Button onClick={() => scrollToEnd()}>
+          <ArrowDownIcon data-icon="inline-start" />
+          Latest reply
+        </Button>
+        <Button onClick={() => setIsFound(scrollToMessage("row-4", { align: "start" }))}>
+          <SearchIcon data-icon="inline-start" />
+          Find reply 4
+        </Button>
+        <Button onClick={() => setIsFound(scrollToMessage("missing"))}>
+          <SearchIcon data-icon="inline-start" />
+          Find missing reply
+        </Button>
       </div>
       <output aria-label="Available edges">{JSON.stringify({ start, end })}</output>
       <output aria-label="Current anchor">{currentAnchorId ?? "none"}</output>
@@ -93,9 +114,18 @@ function Transcript({
         </div>
         <Controls />
         <div className="flex gap-2">
-          <Button onClick={() => setRows([(rows[0] ?? 0) - 2, (rows[0] ?? 0) - 1, ...rows])}>Load history</Button>
-          <Button onClick={() => setStreamCount(streamCount + 1)}>Stream reply</Button>
-          <Button onClick={() => setRows([...rows, rows.length])}>Append turn</Button>
+          <Button onClick={() => setRows([(rows[0] ?? 0) - 2, (rows[0] ?? 0) - 1, ...rows])}>
+            <HistoryIcon data-icon="inline-start" />
+            Load history
+          </Button>
+          <Button onClick={() => setStreamCount(streamCount + 1)}>
+            <PlayIcon data-icon="inline-start" />
+            Stream reply
+          </Button>
+          <Button onClick={() => setRows([...rows, rows.length])}>
+            <PlusIcon data-icon="inline-start" />
+            Append turn
+          </Button>
         </div>
       </div>
     </MessageScrollerProvider>
@@ -466,9 +496,13 @@ function SavedThread(): ReactElement {
   return (
     <div className="flex w-96 flex-col gap-4">
       <Button onClick={() => setIsQueued(scrollToMessage("saved-4", { align: "start", behavior: "instant" }))}>
+        <ExternalLinkIcon data-icon="inline-start" />
         Open saved permalink
       </Button>
-      <Button onClick={() => setHasRows(true)}>Load saved transcript</Button>
+      <Button onClick={() => setHasRows(true)}>
+        <HistoryIcon data-icon="inline-start" />
+        Load saved transcript
+      </Button>
       <output aria-label="Permalink queued">{String(isQueued)}</output>
       <div className="h-64">
         <MessageScroller>

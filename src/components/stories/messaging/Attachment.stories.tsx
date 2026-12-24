@@ -2,7 +2,7 @@ import type { ComponentProps, FormEvent, MouseEvent, ReactElement } from "react"
 import type { Button as ButtonPrimitive } from "@base-ui/react/button";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
-import { FileIcon, XIcon } from "lucide-react";
+import { CheckIcon, FileIcon, PlayIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import {
   Attachment,
@@ -112,6 +112,7 @@ export const Error: Story = {
       </AttachmentContent>
       <AttachmentActions>
         <AttachmentAction size="sm" onClick={retryClick}>
+          <RotateCcwIcon data-icon="inline-start" />
           Retry
         </AttachmentAction>
       </AttachmentActions>
@@ -418,8 +419,14 @@ function UploadLifecycle(): ReactElement {
   return (
     <div className="flex flex-col gap-4">
       <FileAttachment state={state} />
-      <Button onClick={() => setState("processing")}>Process file</Button>
-      <Button onClick={() => setState("done")}>Finish upload</Button>
+      <Button onClick={() => setState("processing")}>
+        <PlayIcon data-icon="inline-start" />
+        Process file
+      </Button>
+      <Button onClick={() => setState("done")}>
+        <CheckIcon data-icon="inline-start" />
+        Finish upload
+      </Button>
     </div>
   );
 }

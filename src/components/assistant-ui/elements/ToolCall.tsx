@@ -1,7 +1,8 @@
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { collapsePanel } from "./constants.js";
 import type { JSX } from "react";
-import { CheckIcon } from "lucide-react";
+import { disclosureTrigger } from "./disclosureTrigger.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 import { TriggerChevron } from "./TriggerChevron.js";
 import { cn } from "../../../utils/cn.js";
 import { Collapsible } from "../../Collapsible.js";
@@ -39,13 +40,7 @@ export function ToolCall({
       render={<div className={cn("w-full max-w-sm")} />}
     >
       <CollapsibleTrigger
-        render={
-          <AnalyticsButton
-            component="ToolCall"
-            type="button"
-            className="group/trigger text-muted-foreground hover:text-foreground flex w-full items-center gap-2 rounded-md py-1 text-[13.5px] transition-colors outline-none focus-visible:ring-1 focus-visible:ring-ring"
-          />
-        }
+        render={<AnalyticsButton component="ToolCall" type="button" className={cn(disclosureTrigger, "w-full")} />}
       >
         <TriggerChevron />
         <SwapLabel active={running ? 0 : 1}>
@@ -53,23 +48,23 @@ export function ToolCall({
           <>{label}</>
         </SwapLabel>
         <span
-          className={cn(mono, "bg-foreground/[0.06] text-muted-foreground min-w-0 truncate rounded-md px-1.5 py-0.5")}
+          className={cn(mono, "bg-foreground/[0.06] text-muted-foreground min-w-0 truncate rounded-sm px-1.5 py-0.5")}
         >
           {query}
         </span>
-        <span className="ms-auto flex w-4 shrink-0 items-center justify-end">
-          {!running && <CheckIcon aria-hidden="true" className={cn("size-4")} />}
+        <span className="ms-auto">
+          <TaskStateIcon state={running ? "working" : "done"} />
         </span>
       </CollapsibleTrigger>
       <CollapsibleContent render={<div className={cn(collapsePanel, "outline-none")} />}>
         <div className={cn(field, "mt-2 overflow-hidden rounded-md text-sm")}>
-          <div className="px-3.5 pt-2.5 pb-2">
-            <p className={cn(mono, "text-muted-foreground mb-1")}>Request</p>
+          <div className="px-panel-sm pt-2.5 pb-2">
+            <p className="mb-1 text-muted-foreground">Request</p>
             <p className="text-muted-foreground font-mono break-words">{request}</p>
           </div>
-          <div className="bg-foreground/[0.06] mx-3.5 h-px" />
-          <div className="px-3.5 pt-2 pb-2.5">
-            <p className={cn(mono, "text-muted-foreground mb-1")}>Result</p>
+          <div className="mx-panel-sm h-px bg-border" />
+          <div className="px-panel-sm pt-2 pb-2.5">
+            <p className="mb-1 text-muted-foreground">Result</p>
             <p className="text-foreground break-words">{result}</p>
           </div>
         </div>

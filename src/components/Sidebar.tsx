@@ -466,7 +466,7 @@ function SidebarGroupAction({
       {
         type: type ?? (render ? undefined : "button"),
         className: cn(
-          "absolute top-panel end-panel flex aspect-square w-control-xs items-center justify-center rounded-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-colors motion-reduce:transition-none group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-1 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+          "absolute end-[calc(var(--ag-panel-padding)+0.25rem)] top-[calc(var(--ag-panel-padding)+var(--ag-control-h)/2)] flex -translate-y-1/2 aspect-square w-control-xs items-center justify-center rounded-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-colors motion-reduce:transition-none group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-1 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
           className,
         ),
       },
@@ -689,12 +689,19 @@ function SidebarMenuSkeleton({
       data-density={density}
       data-slot="sidebar-menu-skeleton"
       data-sidebar="menu-skeleton"
-      className={cn("flex h-control items-center gap-control-gap rounded-sm px-2", className)}
+      className={cn(
+        "flex h-control min-h-(--ag-target-min) items-center gap-control-gap rounded-sm px-control-x group-data-[collapsible=icon]:w-control group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0",
+        className,
+      )}
       {...props}
     >
-      {showIcon && <Skeleton className="size-4 rounded-sm" data-sidebar="menu-skeleton-icon" />}
+      {/* The icon rail shows one block where the row's icon will be, also for rows that load without one. */}
       <Skeleton
-        className="h-4 max-w-(--skeleton-width) flex-1"
+        className={cn("size-4 shrink-0 rounded-sm", !showIcon && "hidden group-data-[collapsible=icon]:block")}
+        data-sidebar="menu-skeleton-icon"
+      />
+      <Skeleton
+        className="h-4 max-w-(--skeleton-width) flex-1 group-data-[collapsible=icon]:hidden"
         data-sidebar="menu-skeleton-text"
         style={skeletonStyle}
       />
@@ -709,7 +716,8 @@ function SidebarMenuSub({ density, className, ...props }: ComponentProps<"ul"> &
       data-slot="sidebar-menu-sub"
       data-sidebar="menu-sub"
       className={cn(
-        "mx-3.5 flex min-w-0 flex-col gap-1 border-s border-sidebar-border px-2.5 py-0.5 group-data-[collapsible=icon]:hidden",
+        // The line hangs from the centre of the parent's icon, and the labels start 8px past the parent's label.
+        "ms-[calc(var(--ag-control-x)+0.5rem)] flex min-w-0 flex-col gap-1 border-s border-sidebar-border py-0.5 ps-[calc(var(--ag-control-gap)+7px)] group-data-[collapsible=icon]:hidden",
         className,
       )}
       {...props}

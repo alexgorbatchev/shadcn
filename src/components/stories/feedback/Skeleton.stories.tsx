@@ -1,3 +1,4 @@
+import { CheckIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, userEvent, within } from "storybook/test";
@@ -68,6 +69,7 @@ export const LoadingTransition: Story = {
           )}
         </section>
         <Button onClick={() => setIsLoading(false)} disabled={!isLoading}>
+          <CheckIcon data-icon="inline-start" />
           Finish loading
         </Button>
       </div>

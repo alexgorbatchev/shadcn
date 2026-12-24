@@ -8,6 +8,9 @@ const KEY_WORDS: Readonly<Record<string, string>> = {
   PageDown: "Page Down",
 };
 
+/** The font sign for this key is too small to read in a keycap, so a Mac's gets the word too. */
+const MAC_KEY_WORDS: Readonly<Record<string, string>> = { ...KEY_WORDS, Delete: "Del" };
+
 /** Other keyboards print words on these keys, where a Mac's prints symbols. */
 const PC_KEY_WORDS: Readonly<Record<string, string>> = {
   ...KEY_WORDS,
@@ -31,7 +34,7 @@ export function formatShortcut(shortcut: string, platform: ShortcutPlatform): IS
   const keycaps: FormatDisplayOptions & { parts: true } = {
     platform,
     parts: true,
-    keyLabels: platform === "mac" ? KEY_WORDS : PC_KEY_WORDS,
+    keyLabels: platform === "mac" ? MAC_KEY_WORDS : PC_KEY_WORDS,
   };
   const words: FormatDisplayOptions & { parts: true } = {
     platform,

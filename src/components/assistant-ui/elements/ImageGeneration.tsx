@@ -1,7 +1,7 @@
 import { useState, type ComponentProps, type JSX } from "react";
 import { RefreshCwIcon } from "lucide-react";
 import { Button } from "../../Button.js";
-import { ShimmerLabel } from "./ShimmerLabel.js";
+import { ImageGeneratingLabel } from "./ImageGeneratingLabel.js";
 import { cn } from "../../../utils/cn.js";
 import { paper } from "./constants.js";
 interface IImageGenerationProps extends Omit<ComponentProps<"div">, "children" | "className" | "style"> {
@@ -30,7 +30,7 @@ export function ImageGeneration({
     <div data-testid="ImageGeneration" data-slot="image-generation" className="flex w-52 flex-col gap-2" {...props}>
       <div className={cn(paper, "relative flex aspect-square items-center justify-center overflow-hidden rounded-md")}>
         {generating ? (
-          <ShimmerLabel role="status">Generating image</ShimmerLabel>
+          <ImageGeneratingLabel />
         ) : image ? (
           <img
             src={image}

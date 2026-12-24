@@ -20,28 +20,11 @@
 [data-slot="assistant-map"] .leaflet-tooltip-right::before {
   border-right-color: var(--popover);
 }
-[data-slot="assistant-map"] .leaflet-bar a.leaflet-disabled {
-  color: var(--faint-foreground);
-  background: var(--muted);
-  cursor: not-allowed;
-}
 /* Leaflet owns these generated native controls; rules stay within its map container in each UI root. */
 [data-slot="assistant-map"] {
   background: var(--secondary);
   font-family: inherit;
   font-size: var(--ag-text-xs);
-}
-[data-slot="assistant-map"] .leaflet-bar {
-  border: 1px solid var(--border);
-  box-shadow: none;
-}
-[data-slot="assistant-map"] .leaflet-bar a {
-  border-color: var(--border);
-  background: var(--background);
-  color: var(--foreground);
-}
-[data-slot="assistant-map"] .leaflet-bar a:hover {
-  background: var(--accent);
 }
 [data-slot="assistant-map"] .leaflet-control-attribution {
   background: var(--background);

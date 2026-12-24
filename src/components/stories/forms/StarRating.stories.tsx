@@ -174,7 +174,7 @@ export const ConfirmInRowDisabled: Story = {
 };
 
 function ratingOpacities(canvas: ReturnType<typeof within>): string[] {
-  return ["1 star", "2 stars", "3 stars", "Unrated"].map(
+  return ["1 star", "2 stars", "3 stars", "5 stars"].map(
     (name) => getComputedStyle(canvas.getByRole("radio", { name })).opacity,
   );
 }
@@ -185,6 +185,7 @@ export const ReadOnly: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("radiogroup", { name: "Track rating" })).toHaveAttribute("aria-readonly", "true");
     await expect(ratingOpacities(canvas)).toEqual(["1", "1", "1", "1"]);
+    await expect(canvas.queryByRole("radio", { name: "Unrated" })).toBeNull();
     await userEvent.click(canvas.getByRole("radio", { name: "4 stars" }));
     await expect(canvas.getByRole("radio", { name: "2 stars" })).toBeChecked();
     await expect(args.onValueChange).not.toHaveBeenCalled();

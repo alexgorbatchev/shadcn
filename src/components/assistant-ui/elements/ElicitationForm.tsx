@@ -1,5 +1,5 @@
 import { useId, type ComponentProps, type JSX } from "react";
-import { ArrowUpIcon, CheckIcon, PlugIcon, XIcon } from "lucide-react";
+import { ArrowUpIcon, PlugIcon, XIcon } from "lucide-react";
 import { Button } from "../../Button.js";
 import { IconText } from "../../IconText.js";
 import { Input } from "../../Input.js";
@@ -8,6 +8,7 @@ import { RadioGroup, RadioGroupItem } from "../../RadioGroup.js";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "../../Card.js";
 import { Switch } from "../../Switch.js";
 import { RowIcon } from "./RowIcon.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 export type ElicitationState = "request" | "accepted" | "declined";
 export interface IElicitationField {
@@ -109,7 +110,7 @@ export function ElicitationForm({
       <CardFooter className="justify-end gap-control-gap">
         {state === "request" ? (
           <>
-            <Button variant="ghost" onClick={onDecline} disabled={!onDecline}>
+            <Button variant="outline" onClick={onDecline} disabled={!onDecline}>
               <XIcon aria-hidden="true" data-icon="inline-start" />
               Decline
             </Button>
@@ -123,14 +124,10 @@ export function ElicitationForm({
             ref={receiptRef}
             role="status"
             tabIndex={-1}
-            className="flex items-start gap-1 text-sm text-muted-foreground"
+            className="flex items-start gap-2 text-sm text-muted-foreground outline-none"
           >
             <RowIcon>
-              {state === "accepted" ? (
-                <CheckIcon aria-hidden="true" className="size-4" />
-              ) : (
-                <XIcon aria-hidden="true" className="size-4" />
-              )}
+              {state === "accepted" ? <TaskStateIcon state="done" /> : <XIcon aria-hidden="true" className="size-4" />}
             </RowIcon>
             <span className="min-w-0 break-words">{state === "accepted" ? `Sent to ${server}` : "Declined"}</span>
           </span>

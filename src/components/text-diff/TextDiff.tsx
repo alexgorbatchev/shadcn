@@ -114,10 +114,10 @@ export function TextDiff({
       <div
         data-testid="TextDiff--legend"
         className={cn(
-          "flex min-h-control-lg items-center border-b border-frame-edge text-xs font-medium tracking-wide text-muted-foreground",
+          "flex min-h-control-lg items-center border-b border-frame-edge font-sans text-xs font-medium tracking-wide text-muted-foreground",
           isSplit
             ? "[&>*]:w-1/2 [&>*:first-child]:border-e [&>*:first-child]:border-frame-edge [&>*:first-child]:ps-control-x [&>*:first-child]:pe-control-x [&>*:last-child]:px-control-x"
-            : "gap-control-gap px-control-x",
+            : "gap-4 px-control-x",
         )}
       >
         <SignLabel sign="-" label={beforeLabel} />

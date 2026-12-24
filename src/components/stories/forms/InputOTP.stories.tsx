@@ -81,7 +81,10 @@ export const Placeholder: Story = {
     await userEvent.type(input, "1");
     await expect(canvasElement.querySelector('[data-slot="input-otp-group"]')).toHaveTextContent("1");
     await userEvent.clear(input);
-    await expect(canvasElement.querySelector('[data-slot="input-otp-group"]')).toHaveTextContent("000");
+    // The caret stands in the first slot, where a placeholder would show through it.
+    await expect(canvasElement.querySelector('[data-slot="input-otp-group"]')).toHaveTextContent(/^00$/);
+    await userEvent.tab();
+    await expect(canvasElement.querySelector('[data-slot="input-otp-group"]')).toHaveTextContent(/^000$/);
   },
 };
 /** A copied code fills every slot, with or without the separators it was written with. */

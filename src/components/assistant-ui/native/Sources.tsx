@@ -98,11 +98,7 @@ export function Source({
     <AnalyticsLink
       component="Source"
       data-slot="source"
-      className={cn(
-        sourceVariants({ variant, size }),
-        "focus-visible:border-ring focus-visible:ring-ring/50 cursor-pointer outline-none focus-visible:ring-1",
-        className,
-      )}
+      className={cn(sourceVariants({ variant, size }), "cursor-pointer", className)}
       target={target}
       rel={rel}
       {...props}
@@ -131,10 +127,7 @@ export const Sources = Object.assign(
     }
     if (part.sourceType === "document") {
       return (
-        <Badge
-          variant="default"
-          className="focus-visible:border-ring focus-visible:ring-ring/50 outline-none focus-visible:ring-1"
-        >
+        <Badge variant="default">
           <span data-slot="source" className="inline-flex items-center gap-1.5">
             <DocumentSourceIcon />
             <SourceTitle>{part.title}</SourceTitle>

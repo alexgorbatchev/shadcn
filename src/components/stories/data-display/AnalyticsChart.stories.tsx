@@ -23,6 +23,24 @@ const meta: Meta<typeof AnalyticsChart> = {
 };
 export default meta;
 type Story = StoryObj<typeof AnalyticsChart>;
+
+function centreY(element: Element): number {
+  const { top, bottom } = element.getBoundingClientRect();
+  return (top + bottom) / 2;
+}
+
+/** Every value label is centred on its gridline, the highest one included. */
+async function expectLabelsOnGridlines(canvasElement: HTMLElement): Promise<void> {
+  const lines = [...canvasElement.querySelectorAll(".recharts-cartesian-grid-horizontal line")].map(centreY);
+  const labels = [
+    ...canvasElement.querySelectorAll(".recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value"),
+  ].map(centreY);
+  await expect(labels.length).toBeGreaterThan(2);
+  for (const label of labels) {
+    await expect(Math.min(...lines.map((line) => Math.abs(line - label)))).toBeLessThanOrEqual(1.5);
+  }
+}
+
 export const Default: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const c = within(canvasElement);
@@ -41,6 +59,7 @@ export const Default: Story = {
     await expect(seriesPaint.length).toBeGreaterThanOrEqual(3);
     for (const paint of seriesPaint) await expect(paint).toMatch(/^(rgb|color|oklch)\(/);
     await expect(new Set(seriesPaint).size).toBe(3);
+    await expectLabelsOnGridlines(canvasElement);
     const chart = c.getByRole("application");
     chart.focus();
     await userEvent.keyboard("{ArrowRight}");
@@ -180,7 +199,10 @@ export const DatedSeries: Story = {
       <AnalyticsChart {...args} />
     </div>
   ),
-  play: async ({ canvasElement }) => expectReadableDatedChart(canvasElement),
+  play: async ({ canvasElement }) => {
+    await expectReadableDatedChart(canvasElement);
+    await expectLabelsOnGridlines(canvasElement);
+  },
 };
 
 /** The same chart in a phone's card, 358 px wide inside 16 px gutters. */

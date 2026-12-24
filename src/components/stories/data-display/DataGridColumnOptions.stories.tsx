@@ -30,8 +30,8 @@ export const Default: Story = {
       within(list)
         .getAllByRole("listitem")
         .map((item) => item.textContent),
-    ).toEqual(["Kind", "owner", "Size"]);
-    await userEvent.click(within(list).getByRole("checkbox", { name: "owner" }));
+    ).toEqual(["Kind", "Owner", "Size"]);
+    await userEvent.click(within(list).getByRole("checkbox", { name: "Owner" }));
     await waitFor(() => expect(headerNames(canvasElement)).toEqual(["", "Name", "Kind", "Owner", "Size"]));
     await userEvent.click(within(list).getByRole("checkbox", { name: "Kind" }));
     await waitFor(() => expect(canvas.queryByRole("columnheader", { name: "Kind" })).not.toBeInTheDocument());
@@ -42,7 +42,7 @@ export const Default: Story = {
     await expect(within(list).getByRole("button", { name: "Move Size earlier" })).toBeDisabled();
     await userEvent.click(within(list).getByRole("checkbox", { name: "Kind" }));
     await waitFor(() => expect(headerNames(canvasElement)).toEqual(["", "Name", "Size", "Kind", "Owner"]));
-    await expect(within(list).getByRole("button", { name: "Move owner later" })).toBeDisabled();
+    await expect(within(list).getByRole("button", { name: "Move Owner later" })).toBeDisabled();
     await userEvent.click(within(list).getByRole("button", { name: "Move Kind later" }));
     await waitFor(() => expect(headerNames(canvasElement)).toEqual(["", "Name", "Size", "Owner", "Kind"]));
     await expect(within(list).getByRole("button", { name: "Move Kind later" })).toBeDisabled();

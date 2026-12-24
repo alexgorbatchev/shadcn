@@ -219,9 +219,9 @@ export const RefusedChoiceUnselected: Story = {
     await expect(getComputedStyle(homepage).backgroundColor).toBe("rgba(0, 0, 0, 0)");
     const dimmedLabel = homepage.querySelector<HTMLElement>("[data-slot=tree-item-description]");
     await expect(dimmedLabel).not.toBeNull();
-    const labelText = within(homepage).getByText("Homepage").parentElement;
-    await expect(labelText).not.toBeNull();
-    await expect(Number.parseFloat(getComputedStyle(labelText!).opacity)).toBeLessThan(0.9);
+    // The refused place reads as quietly as the reason beside it.
+    const labelText = within(homepage).getByText("Homepage");
+    await expect(getComputedStyle(labelText).color).toBe(getComputedStyle(dimmedLabel!).color);
     const currentDescription = canvas
       .getByRole("treeitem", { name: "Navigation" })
       .querySelector<HTMLElement>("[data-slot=tree-item-description]");

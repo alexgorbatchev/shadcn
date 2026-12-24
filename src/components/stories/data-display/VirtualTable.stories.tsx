@@ -164,7 +164,8 @@ export const HiddenKeepsRowSizes: Story = {
     container.hidden = false;
     // Measuring again can replace the row between finding it and checking it.
     await waitFor(() => expect(canvas.getByRole("cell", { name: "Item 0" })).toBeVisible());
-    await expect(viewport.scrollHeight).toBe(height);
+    // The size observer reports the shown table after a frame or more, and only then are the rows mounted again.
+    await waitFor(() => expect(viewport.scrollHeight).toBe(height));
     await expect(canvas.getAllByRole("row").length).toBeLessThan(30);
     await expectNoWindowErrors(errors);
   },

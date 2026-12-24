@@ -2,7 +2,16 @@ import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { useState } from "react";
-import { FileIcon, SaveIcon, TrashIcon } from "lucide-react";
+import {
+  CheckIcon,
+  CopyIcon,
+  ExternalLinkIcon,
+  FileIcon,
+  PlusIcon,
+  SaveIcon,
+  Trash2Icon,
+  TrashIcon,
+} from "lucide-react";
 import { Button } from "../../Button";
 import { DirectionProvider } from "../../DirectionProvider";
 import { Toggle } from "../../Toggle";
@@ -50,7 +59,10 @@ function SideMenu({ side }: SideMenuProps): ReactElement {
   const [action, setAction] = useState("No action");
   return (
     <div className="flex flex-col items-center gap-4 p-32">
-      <Button onClick={() => setAction("Opened")}>Open project</Button>
+      <Button onClick={() => setAction("Opened")}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open project
+      </Button>
       <ContextMenu>
         <ContextMenuTrigger className="w-64 border p-panel">Right click for side menu</ContextMenuTrigger>
         <ContextMenuContent side={side} align="start" alignOffset={0} aria-label="Side actions">
@@ -90,9 +102,18 @@ export const Default: Story = {
     const [sort, setSort] = useState("name");
     return (
       <div className="flex flex-col gap-4">
-        <Button onClick={() => setAction("Opened")}>Open project</Button>
-        <Button onClick={() => setAction("Link copied")}>Copy project link</Button>
-        <Button disabled>Delete project</Button>
+        <Button onClick={() => setAction("Opened")}>
+          <ExternalLinkIcon data-icon="inline-start" />
+          Open project
+        </Button>
+        <Button onClick={() => setAction("Link copied")}>
+          <CopyIcon data-icon="inline-start" />
+          Copy project link
+        </Button>
+        <Button disabled>
+          <Trash2Icon data-icon="inline-start" />
+          Delete project
+        </Button>
         <Toggle aria-label="Show details" pressed={checked} onPressedChange={setChecked}>
           Show details
         </Toggle>
@@ -197,8 +218,14 @@ export const NativePartCallbacks: Story = {
     const [action, setAction] = useState("No action");
     return (
       <div className="flex flex-col gap-4">
-        <Button onClick={() => setAction("Opened")}>Open project</Button>
-        <Button onClick={() => setAction("Link copied")}>Copy project link</Button>
+        <Button onClick={() => setAction("Opened")}>
+          <ExternalLinkIcon data-icon="inline-start" />
+          Open project
+        </Button>
+        <Button onClick={() => setAction("Link copied")}>
+          <CopyIcon data-icon="inline-start" />
+          Copy project link
+        </Button>
         <Toggle aria-label="Show details" pressed={checked} onPressedChange={setChecked}>
           Show details
         </Toggle>
@@ -365,7 +392,10 @@ export const BottomAligned: Story = {
     const [action, setAction] = useState("No action");
     return (
       <div className="flex flex-col items-center gap-4 p-12">
-        <Button onClick={() => setAction("Opened")}>Open project</Button>
+        <Button onClick={() => setAction("Opened")}>
+          <ExternalLinkIcon data-icon="inline-start" />
+          Open project
+        </Button>
         <ContextMenu {...args}>
           <ContextMenuTrigger className="w-64 border p-panel">Right click for bottom menu</ContextMenuTrigger>
           <ContextMenuContent side="bottom" align="start" alignOffset={0} aria-label="Bottom actions">
@@ -420,8 +450,14 @@ export const Icons: Story = {
     const [action, setAction] = useState("No action");
     return (
       <div className="flex flex-col gap-4">
-        <Button onClick={() => setAction("Created")}>New project file</Button>
-        <Button onClick={() => setAction("Saved")}>Save project</Button>
+        <Button onClick={() => setAction("Created")}>
+          <PlusIcon data-icon="inline-start" />
+          New project file
+        </Button>
+        <Button onClick={() => setAction("Saved")}>
+          <CheckIcon data-icon="inline-start" />
+          Save project
+        </Button>
         <ContextMenu {...args}>
           <ContextMenuTrigger className="w-64 border p-panel">Right click for file actions</ContextMenuTrigger>
           <ContextMenuContent aria-label="File actions">
@@ -468,6 +504,7 @@ export const Destructive: Story = {
     return (
       <div className="flex flex-col gap-4">
         <Button variant="destructive" disabled={!isPresent} onClick={() => setIsPresent(false)}>
+          <Trash2Icon data-icon="inline-start" />
           Discard project draft
         </Button>
         <ContextMenu {...args}>

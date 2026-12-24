@@ -222,7 +222,11 @@ export function JsonFieldLabel({ field, id, htmlFor }: IJsonFieldLabelProps): Re
       className={field.isLabelHidden && !isTagged ? "sr-only" : "flex min-w-0 flex-wrap items-center gap-2"}
     >
       {field.label && (
-        <Label id={id} htmlFor={htmlFor} className={cn(field.isLabelHidden && "sr-only")}>
+        <Label
+          id={id}
+          htmlFor={htmlFor}
+          className={cn(field.isLabelHidden && "sr-only", field.mode !== "edit" && "text-muted-foreground")}
+        >
           {field.label}
         </Label>
       )}
@@ -277,7 +281,7 @@ export function JsonFieldValue({
       ) : (
         <JsonFieldLabel field={field} id={labelId} />
       )}
-      <p className={text ? "text-sm wrap-break-word whitespace-pre-wrap" : "text-sm text-muted-foreground"}>
+      <p className={text ? "text-sm wrap-break-word whitespace-pre-wrap" : "text-sm text-muted-foreground italic"}>
         {text || "No answer"}
       </p>
     </div>

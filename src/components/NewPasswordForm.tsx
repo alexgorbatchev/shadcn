@@ -93,7 +93,7 @@ function NewPasswordForm({
   return (
     <form id={idPrefix} name={idPrefix} method="post" onSubmit={submit} aria-label={formLabel} aria-busy={pending}>
       <FieldGroup density={density}>
-        <Field>
+        <Field data-disabled={isBusy}>
           <FieldLabel htmlFor={ids.username}>Email</FieldLabel>
           <Input
             id={ids.username}
@@ -106,7 +106,7 @@ function NewPasswordForm({
           />
         </Field>
         {requireCurrentPassword && (
-          <Field>
+          <Field data-disabled={isBusy}>
             <FieldLabel htmlFor={ids.currentPassword}>Current password</FieldLabel>
             <Input
               id={ids.currentPassword}
@@ -118,12 +118,12 @@ function NewPasswordForm({
             />
           </Field>
         )}
-        <Field>
+        <Field data-disabled={isBusy}>
           <FieldLabel htmlFor={ids.password}>New password</FieldLabel>
           <Input id={ids.password} name={ids.password} aria-describedby={ids.hint} {...newPasswordProps} />
           <FieldDescription id={ids.hint}>Use at least {minLength} characters.</FieldDescription>
         </Field>
-        <Field data-invalid={isMismatched || undefined}>
+        <Field data-disabled={isBusy} data-invalid={isMismatched || undefined}>
           <FieldLabel htmlFor={ids.confirmation}>Repeat the password</FieldLabel>
           <Input
             id={ids.confirmation}

@@ -1,8 +1,7 @@
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
-import { paper } from "./constants.js";
+import { card, mono } from "./constants.js";
 import { announced, pct } from "../utils/range.js";
 import { ShareMeter } from "./ShareMeter.js";
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -32,16 +31,14 @@ export function ContextBreakdown({
       data-testid="ContextBreakdown"
       data-slot="context-breakdown"
       className={cn(
-        "flex w-full flex-col gap-2",
-        variant === "default" ? cn(paper, "max-w-sm rounded-md p-2") : "text-popover-foreground",
+        "gap-2",
+        variant === "default" ? cn(card, "max-w-sm") : "flex w-full flex-col text-popover-foreground",
       )}
       {...props}
     >
       <div className="flex items-baseline justify-between">
         <span className="text-base font-medium">Context</span>
-        <span
-          className={cn(mono, "tabular-nums", pressure > 0.85 ? "text-warning text-warning" : "text-muted-foreground")}
-        >
+        <span className={cn(mono, "tabular-nums", pressure > 0.85 ? "text-warning" : "text-muted-foreground")}>
           {fmt(used)} / {fmt(limit)}
         </span>
       </div>
@@ -74,10 +71,7 @@ export function ContextBreakdown({
           </div>
         ))}
         <div className="flex items-center gap-2">
-          <span
-            aria-hidden
-            className="bg-foreground/[0.08] inset-ring-border size-2 shrink-0 rounded-full inset-ring forced-colors:border"
-          />
+          <span aria-hidden className="size-2 shrink-0 rounded-full border border-muted-foreground" />
           <span className="text-muted-foreground min-w-0 flex-1 truncate text-base">Headroom</span>
           <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>
             {fmt(Math.max(0, limit - used))}

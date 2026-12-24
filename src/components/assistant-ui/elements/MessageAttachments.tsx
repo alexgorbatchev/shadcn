@@ -3,7 +3,7 @@ import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { FileTextIcon, ImageIcon, PaperclipIcon, type LucideIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono } from "./constants.js";
+import { field } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 export interface IMessageAttachmentItem {
   id: string;
@@ -47,7 +47,7 @@ export function MessageAttachments({ attachments, onOpen, ...props }: IMessageAt
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
               <span className="truncate text-base text-foreground">{item.name}</span>
-              <span className={cn(mono, "truncate font-normal text-muted-foreground")}>
+              <span className="text-sm truncate font-normal text-muted-foreground">
                 {item.size}
                 {item.pages !== undefined && ` · ${item.pages} pages`}
               </span>

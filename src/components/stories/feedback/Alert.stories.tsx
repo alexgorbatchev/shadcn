@@ -1,9 +1,21 @@
 import type { ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CircleAlertIcon, DownloadIcon, TriangleAlertIcon } from "lucide-react";
+import {
+  CheckIcon,
+  CircleAlertIcon,
+  DownloadIcon,
+  EyeIcon,
+  RotateCcwIcon,
+  SearchIcon,
+  Trash2Icon,
+  TriangleAlertIcon,
+  Undo2Icon,
+  XIcon,
+} from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Alert, AlertAction, AlertActions, AlertDescription, AlertTitle } from "../../Alert";
 import { Button } from "../../Button";
+import { getOffsetFromFirstLine } from "../geometry";
 
 const meta: Meta<typeof Alert> = {
   title: "@alexgorbatchev/shadcn/components/feedback/Alert",
@@ -50,6 +62,7 @@ export const WithAction: Story = {
       <AlertTitle>Message archived</AlertTitle>
       <AlertAction>
         <Button size="xs" onClick={onUndo}>
+          <Undo2Icon data-icon="inline-start" />
           Undo
         </Button>
       </AlertAction>
@@ -113,6 +126,7 @@ export const RightToLeftAction: Story = {
 
 const variants = ["default", "destructive", "success", "warning", "info"] as const;
 const densities = ["comfortable", "compact"] as const;
+const allDensities = ["compact", "comfortable", "desktop", "touch"] as const;
 const appearances = ["tint", "outline"] as const;
 
 /** A computed CSS colour as 0-255 red, green and blue with a 0-1 alpha, whatever syntax the browser serialises it in. */
@@ -224,33 +238,28 @@ function getBaseline(element: HTMLElement): number {
   return range.getBoundingClientRect().top + context.measureText(text.textContent ?? "").fontBoundingBoxAscent;
 }
 
-function getCentre(rect: DOMRect): number {
-  return rect.top + rect.height / 2;
-}
-
 function getSlot(alert: HTMLElement, slot: string): HTMLElement {
   const element = alert.querySelector<HTMLElement>(`[data-slot=${slot}]`);
   if (!element) throw new Error(`The alert has no ${slot}`);
   return element;
 }
 
-/** The vertical span of the alert's text: its title's top to its description's bottom, whichever are present. */
-function getTextBlock(alert: HTMLElement): DOMRect {
-  const parts = [...alert.querySelectorAll<HTMLElement>("[data-slot=alert-title], [data-slot=alert-description]")];
-  const rects = parts.map((part) => part.getBoundingClientRect());
-  const top = Math.min(...rects.map((rect) => rect.top));
-  const bottom = Math.max(...rects.map((rect) => rect.bottom));
-  return new DOMRect(0, top, 0, bottom - top);
+/** How far the icon is from the first line of the alert's own text: of its title, or of its description without one. */
+function getIconOffset(alert: HTMLElement): number {
+  const icon = alert.querySelector(":scope > svg");
+  const text = getChild(alert, "alert-title") ?? getChild(alert, "alert-description");
+  if (!icon || !text) throw new Error("The alert has no icon or no text");
+  return getOffsetFromFirstLine(icon, text);
 }
 
 /**
- * The icon is centred on the whole text block, title and description together, with a title only, a one-line
- * description and a wrapping one, in every variant and density.
+ * The icon is centred on the first line of the text, whatever follows it: with a title only, a one-line description and
+ * a wrapping one, in every variant and density.
  */
 export const IconCentredOnText: Story = {
   render: () => (
     <div className="flex w-80 flex-col gap-2">
-      {densities.map((density) =>
+      {allDensities.map((density) =>
         variants.map((variant) => (
           <div key={`${density}-${variant}`} className="flex flex-col gap-2">
             <Alert variant={variant} density={density} data-case="title">
@@ -274,15 +283,12 @@ export const IconCentredOnText: Story = {
   ),
   play: async ({ canvasElement }) => {
     const alerts = within(canvasElement).getAllByRole("alert");
-    await expect(alerts).toHaveLength(densities.length * variants.length * 3);
+    await expect(alerts).toHaveLength(allDensities.length * variants.length * 3);
     for (const alert of alerts) {
-      const icon = alert.querySelector("svg");
-      if (!icon) throw new Error("The alert has no icon");
-      const text = getTextBlock(alert);
-      // The wrapping case really wraps, so the check covers a block taller than the icon's own line.
+      // The wrapping case really wraps, so the check covers a text taller than the icon's own line.
       if (alert.dataset.case === "wrapping")
         await expect(getSlot(alert, "alert-description").getBoundingClientRect().height).toBeGreaterThan(30);
-      await expect(Math.abs(getCentre(icon.getBoundingClientRect()) - getCentre(text))).toBeLessThanOrEqual(1);
+      await expect(getIconOffset(alert), `${alert.dataset.density}, ${alert.dataset.case}`).toBeLessThanOrEqual(1);
     }
   },
 };
@@ -301,7 +307,10 @@ export const ActionOnTitleBaseline: Story = {
               <AlertTitle>Message archived</AlertTitle>
               {hasAction && (
                 <AlertAction>
-                  <Button size="xs">Undo</Button>
+                  <Button size="xs">
+                    <Undo2Icon data-icon="inline-start" />
+                    Undo
+                  </Button>
                 </AlertAction>
               )}
             </Alert>
@@ -310,7 +319,10 @@ export const ActionOnTitleBaseline: Story = {
               <AlertDescription>It moved to the archive.</AlertDescription>
               {hasAction && (
                 <AlertAction>
-                  <Button size="xs">Undo</Button>
+                  <Button size="xs">
+                    <Undo2Icon data-icon="inline-start" />
+                    Undo
+                  </Button>
                 </AlertAction>
               )}
             </Alert>
@@ -319,7 +331,10 @@ export const ActionOnTitleBaseline: Story = {
               <AlertDescription>{wrappingDescription}</AlertDescription>
               {hasAction && (
                 <AlertAction>
-                  <Button size="xs">Undo</Button>
+                  <Button size="xs">
+                    <Undo2Icon data-icon="inline-start" />
+                    Undo
+                  </Button>
                 </AlertAction>
               )}
             </Alert>
@@ -359,8 +374,6 @@ export const ActionOnTitleBaseline: Story = {
     }
   },
 };
-
-const allDensities = ["compact", "comfortable", "desktop", "touch"] as const;
 
 /**
  * On a phone, an action taller than the title's line never covers the text beside or below it, at every density, with
@@ -413,8 +426,8 @@ export const ActionClearOfText: Story = {
       }
     }
     for (const alert of alerts) {
-      const icon = alert.querySelector(":scope > svg")?.getBoundingClientRect();
-      if (icon) await expect(Math.abs(getCentre(icon) - getCentre(getTextBlock(alert)))).toBeLessThanOrEqual(1);
+      if (alert.querySelector(":scope > svg"))
+        await expect(getIconOffset(alert), alert.dataset.case).toBeLessThanOrEqual(1);
     }
   },
 };
@@ -446,7 +459,7 @@ function getOwnText(alert: HTMLElement): DOMRect[] {
 }
 
 /**
- * The icon is centred on the alert's own title and description and 8px from them, and the actions stand below the text,
+ * The icon is centred on the first line of the alert's own text and 8px from the text, and the actions stand below it,
  * from the text's start to the alert's inside edge.
  */
 async function expectActionsBelowText(alert: HTMLElement): Promise<void> {
@@ -455,9 +468,8 @@ async function expectActionsBelowText(alert: HTMLElement): Promise<void> {
   const actions = getChild(alert, "alert-actions")?.getBoundingClientRect();
   if (!icon || !actions) throw new Error(`The alert has no icon or no actions: ${name}`);
   const text = getOwnText(alert);
-  const top = Math.min(...text.map((rect) => rect.top));
   const bottom = Math.max(...text.map((rect) => rect.bottom));
-  await expect(Math.abs(getCentre(icon) - (top + bottom) / 2), name).toBeLessThanOrEqual(1);
+  await expect(getIconOffset(alert), name).toBeLessThanOrEqual(1);
   await expect(actions.top, name).toBeGreaterThan(bottom);
   const isRtl = getComputedStyle(alert).direction === "rtl";
   const bounds = alert.getBoundingClientRect();
@@ -487,9 +499,11 @@ export const WithActions: Story = {
       <AlertDescription>The server did not answer. Check the connection, then save again.</AlertDescription>
       <AlertActions>
         <Button size="sm" variant="outline" onClick={onRetry}>
+          <CheckIcon data-icon="inline-start" />
           Save again
         </Button>
         <Button size="sm" variant="ghost">
+          <Trash2Icon data-icon="inline-start" />
           Discard changes
         </Button>
       </AlertActions>
@@ -504,8 +518,7 @@ export const WithActions: Story = {
 };
 
 /**
- * With an `AlertActions` row the icon stays centred on the title and the description, for one, two and three lines, with
- * a title or without, with an `AlertAction` or without, in both directions and densities.
+ * With an `AlertActions` row the icon stays on the first line of the text, for one, two and three lines, with a title or without, with an `AlertAction` or without, in both directions and densities.
  */
 export const ActionsBelowText: Story = {
   render: () => (
@@ -523,11 +536,17 @@ export const ActionsBelowText: Story = {
                     <AlertDescription data-lines={lines}>{renderLines(lines)}</AlertDescription>
                     {hasAction && (
                       <AlertAction>
-                        <Button size="xs">Dismiss</Button>
+                        <Button size="xs">
+                          <XIcon data-icon="inline-start" />
+                          Dismiss
+                        </Button>
                       </AlertAction>
                     )}
                     <AlertActions>
-                      <Button>Retry</Button>
+                      <Button>
+                        <RotateCcwIcon data-icon="inline-start" />
+                        Retry
+                      </Button>
                     </AlertActions>
                   </Alert>
                 );
@@ -572,7 +591,10 @@ export const ActionsInEveryVariant: Story = {
                 <AlertDescription>{wrappingDescription}</AlertDescription>
                 {hasActions && (
                   <AlertActions>
-                    <Button variant="outline">Show changes</Button>
+                    <Button variant="outline">
+                      <EyeIcon data-icon="inline-start" />
+                      Show changes
+                    </Button>
                   </AlertActions>
                 )}
               </Alert>
@@ -605,7 +627,7 @@ export const ActionsInEveryVariant: Story = {
   },
 };
 
-/** In a 240px column the message and the actions wrap, and the icon stays centred on the message. */
+/** In a 240px column the message and the actions wrap, and the icon stays on the first line of the message. */
 export const ActionsInNarrowAlert: Story = {
   render: () => (
     <div className="flex w-60 flex-col gap-2">
@@ -621,8 +643,14 @@ export const ActionsInNarrowAlert: Story = {
             {hasTitle && <AlertTitle>Update failed</AlertTitle>}
             <AlertDescription>{wrappingDescription}</AlertDescription>
             <AlertActions>
-              <Button>Check again</Button>
-              <Button variant="outline">Show all changes</Button>
+              <Button>
+                <RotateCcwIcon data-icon="inline-start" />
+                Check again
+              </Button>
+              <Button variant="outline">
+                <EyeIcon data-icon="inline-start" />
+                Show all changes
+              </Button>
             </AlertActions>
           </Alert>
         )),
@@ -657,12 +685,18 @@ export const ActionsInNestedAlerts: Story = {
             <AlertTitle>Two files are missing</AlertTitle>
             <AlertDescription>They moved after the import started.</AlertDescription>
             <AlertAction>
-              <Button size="xs">Show</Button>
+              <Button size="xs">
+                <EyeIcon data-icon="inline-start" />
+                Show
+              </Button>
             </AlertAction>
           </Alert>
         </AlertDescription>
         <AlertActions>
-          <Button>Import again</Button>
+          <Button>
+            <RotateCcwIcon data-icon="inline-start" />
+            Import again
+          </Button>
         </AlertActions>
       </Alert>
       <Alert variant="warning" data-case="outer text">
@@ -674,7 +708,10 @@ export const ActionsInNestedAlerts: Story = {
             <AlertTitle>Two files are missing</AlertTitle>
             <AlertDescription>They moved after the import started.</AlertDescription>
             <AlertActions>
-              <Button>Find files</Button>
+              <Button>
+                <SearchIcon data-icon="inline-start" />
+                Find files
+              </Button>
             </AlertActions>
           </Alert>
         </AlertDescription>
@@ -687,12 +724,18 @@ export const ActionsInNestedAlerts: Story = {
             <AlertTitle>Two files are missing</AlertTitle>
             <AlertDescription>They moved after the import started.</AlertDescription>
             <AlertActions>
-              <Button>Find files</Button>
+              <Button>
+                <SearchIcon data-icon="inline-start" />
+                Find files
+              </Button>
             </AlertActions>
           </Alert>
         </AlertDescription>
         <AlertActions>
-          <Button>Import again</Button>
+          <Button>
+            <RotateCcwIcon data-icon="inline-start" />
+            Import again
+          </Button>
         </AlertActions>
       </Alert>
     </div>
@@ -717,11 +760,9 @@ export const ActionsInNestedAlerts: Story = {
       await expect(rect.left - bounds.left).toBeCloseTo(inset, 0);
       await expect(bounds.right - rect.right).toBeCloseTo(inset, 0);
     }
-    // The outer alert without actions keeps its icon centred on its own text.
+    // The outer alert without actions keeps its icon on the first line of its own text.
     const outer = getCase("outer text");
-    const icon = (outer.querySelector(":scope > svg") as SVGElement).getBoundingClientRect();
-    const [text] = getOwnText(outer);
-    await expect(Math.abs(getCentre(icon) - getCentre(text))).toBeLessThanOrEqual(1.5);
+    await expect(getIconOffset(outer)).toBeLessThanOrEqual(1);
   },
 };
 

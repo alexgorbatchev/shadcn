@@ -1,12 +1,46 @@
 "use client";
 
 import type { ReactElement } from "react";
-import { CommandIcon } from "lucide-react";
+import {
+  ArrowBigUpIcon,
+  ArrowDownIcon,
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ArrowRightToLineIcon,
+  ArrowUpIcon,
+  ChevronUpIcon,
+  CommandIcon,
+  CornerDownLeftIcon,
+  DeleteIcon,
+  OptionIcon,
+  type LucideIcon,
+} from "lucide-react";
 import { formatShortcut } from "../command-core/formatShortcut.js";
 import type { IDensityProps } from "../../density/types.js";
 import { Kbd, KbdGroup } from "../Kbd.js";
 import { useCommand } from "./hooks/useCommand.js";
 import { useCommandRegistry } from "./hooks/useCommandRegistry.js";
+
+/** Drawn, because the interface fonts lack most of these signs and fallback fonts draw them at other sizes and weights. */
+const KEY_ICONS: Readonly<Record<string, LucideIcon>> = {
+  "⌘": CommandIcon,
+  "⌥": OptionIcon,
+  "⇧": ArrowBigUpIcon,
+  "⌃": ChevronUpIcon,
+  "⌫": DeleteIcon,
+  "↵": CornerDownLeftIcon,
+  "⇥": ArrowRightToLineIcon,
+  "↑": ArrowUpIcon,
+  "↓": ArrowDownIcon,
+  "←": ArrowLeftIcon,
+  "→": ArrowRightIcon,
+};
+
+/** A key's sign as an icon, or its name with its capitals centred in the keycap, level with the label beside it. */
+function KeyName({ name }: { name: string }): ReactElement {
+  const Icon = KEY_ICONS[name];
+  return Icon ? <Icon /> : <span className="text-trim-cap">{name}</span>;
+}
 
 interface IShortcutKeysProps extends IDensityProps {
   /** A shortcut as commands write it, such as `Mod+K`. */
@@ -31,10 +65,11 @@ export function ShortcutKeys({ shortcut, isDecorative = false, density }: IShort
     >
       {steps.map((keys, index) => (
         <span key={index} aria-hidden className="inline-flex items-center gap-1">
-          {index > 0 && <span className="text-xs font-normal text-muted-foreground">then</span>}
+          {index > 0 && <span className="font-sans text-xs font-normal text-muted-foreground">then</span>}
           {keys.map((key) => (
-            // JetBrains Mono has no ⌘, and the fallback font draws it at another size and weight.
-            <Kbd key={key}>{key === "⌘" ? <CommandIcon /> : key}</Kbd>
+            <Kbd key={key}>
+              <KeyName name={key} />
+            </Kbd>
           ))}
         </span>
       ))}

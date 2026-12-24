@@ -9,7 +9,6 @@ type StoppedRunProps = Omit<ComponentProps<"div">, "children" | "words" | "reaso
 import type { ComponentProps } from "react";
 import { ArrowRightIcon, SquareIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 export function StoppedRun({
   words,
@@ -38,7 +37,7 @@ export function StoppedRun({
         <span
           className={cn(
             "bg-secondary",
-            mono,
+            "text-sm",
             "text-muted-foreground inline-flex max-w-full items-start gap-1.5 rounded-sm px-2 py-1",
           )}
         >

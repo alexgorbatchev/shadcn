@@ -3,10 +3,11 @@ import { expect, fn, spyOn, userEvent, waitFor, within } from "storybook/test";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible";
 import { Button } from "../../Button";
 import { useId, useState } from "react";
-import { ChevronDownIcon, FolderIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronsUpDownIcon, FolderIcon, InfoIcon } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../Card";
 import { Field, FieldGroup, FieldLabel } from "../../Field";
 import { Input } from "../../Input";
+import { getFirstLine } from "../geometry";
 
 const meta: Meta<typeof Collapsible> = {
   title: "@alexgorbatchev/shadcn/components/layout/Collapsible",
@@ -15,7 +16,10 @@ const meta: Meta<typeof Collapsible> = {
   args: { onOpenChange: fn() },
   render: (args) => (
     <Collapsible {...args}>
-      <CollapsibleTrigger render={<Button variant="outline" />}>Shipping details</CollapsibleTrigger>
+      <CollapsibleTrigger render={<Button variant="outline" />}>
+        <InfoIcon data-icon="inline-start" />
+        Shipping details
+      </CollapsibleTrigger>
       <CollapsibleContent>Delivery takes 3–5 business days.</CollapsibleContent>
     </Collapsible>
   ),
@@ -80,7 +84,10 @@ export const Basic: Story = {
           </CollapsibleTrigger>
           <CollapsibleContent className="flex flex-col items-start gap-2 py-2">
             <p>Delivery includes installation.</p>
-            <Button variant="outline">Learn more</Button>
+            <Button variant="outline">
+              <InfoIcon data-icon="inline-start" />
+              Learn more
+            </Button>
           </CollapsibleContent>
         </Collapsible>
       </CardContent>
@@ -101,14 +108,40 @@ export const Basic: Story = {
     await expect(trigger).toHaveFocus();
   },
 };
+/** `section` draws a full-width header like an accordion's, and its content starts under the title. */
+export const Section: Story = {
+  render: (args) => (
+    <Collapsible {...args} className="w-80">
+      <CollapsibleTrigger variant="section">Shipping details</CollapsibleTrigger>
+      <CollapsibleContent variant="section">Delivery takes 3–5 business days.</CollapsibleContent>
+    </Collapsible>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole("button", { name: "Shipping details" });
+    await userEvent.click(trigger);
+    const content = await canvas.findByText("Delivery takes 3–5 business days.");
+    await waitFor(() => expect(content).toBeVisible());
+    await expect(trigger.getBoundingClientRect().width).toBeCloseTo(320, 0);
+    await expect(getFirstLine(content).left).toBeCloseTo(getFirstLine(trigger).left, 0);
+    await userEvent.click(trigger);
+    await waitFor(() => expect(canvas.queryByText("Delivery takes 3–5 business days.")).not.toBeInTheDocument());
+  },
+};
 export const Controlled: Story = {
   render: function Render(args) {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <div className="flex flex-col gap-2">
-        <Button onClick={() => setIsOpen(!isOpen)}>Change disclosure state</Button>
+        <Button onClick={() => setIsOpen(!isOpen)}>
+          <ChevronsUpDownIcon data-icon="inline-start" />
+          Change disclosure state
+        </Button>
         <Collapsible {...args} open={isOpen} onOpenChange={setIsOpen}>
-          <CollapsibleTrigger render={<Button variant="outline" />}>Shipping details</CollapsibleTrigger>
+          <CollapsibleTrigger render={<Button variant="outline" />}>
+            <InfoIcon data-icon="inline-start" />
+            Shipping details
+          </CollapsibleTrigger>
           <CollapsibleContent>Delivery takes 3–5 business days.</CollapsibleContent>
         </Collapsible>
         <output aria-label="Disclosure state">{String(isOpen)}</output>

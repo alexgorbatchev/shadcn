@@ -1,3 +1,4 @@
+import { XIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Spinner } from "../../Spinner";
@@ -91,6 +92,7 @@ export const InEmpty: Story = {
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" onClick={onCancel}>
+          <XIcon data-icon="inline-start" />
           Cancel
         </Button>
       </EmptyContent>

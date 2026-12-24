@@ -73,7 +73,8 @@ function PopoverContent({
             data-scroll="none"
             className={(state) =>
               cn(
-                "flex origin-(--transform-origin) flex-col gap-2.5 rounded-md bg-popover text-sm text-popover-foreground shadow-frame border border-frame-edge shadow-frame outline-hidden duration-120 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
+                // Clipped, so content with its own background, such as a calendar, never covers the frame's round corners.
+                "flex origin-(--transform-origin) flex-col overflow-clip gap-2.5 rounded-md bg-popover text-sm text-popover-foreground border border-frame-edge shadow-frame outline-hidden duration-120 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
                 fit === "panel" ? "w-72 p-2.5" : "w-max max-w-(--available-width)",
                 typeof className === "function" ? className(state) : className,
               )

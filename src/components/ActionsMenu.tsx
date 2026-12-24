@@ -53,7 +53,15 @@ function ActionsMenuTrigger({ children, render, ...props }: ActionsMenuTriggerPr
         {...props}
         render={render ?? menu.trigger ?? <Button variant={menu.variant ?? "ghost"} size={menu.size ?? "icon-xs"} />}
       >
-        {children ?? (menu.size === "sm" ? menu.label : <EllipsisIcon />)}
+        {children ??
+          (menu.size === "sm" ? (
+            <>
+              <EllipsisIcon data-icon="inline-start" />
+              {menu.label}
+            </>
+          ) : (
+            <EllipsisIcon className="size-4" />
+          ))}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">{menu.items}</DropdownMenuContent>
     </DropdownMenu>

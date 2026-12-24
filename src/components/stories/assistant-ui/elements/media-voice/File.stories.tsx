@@ -57,7 +57,8 @@ export const UnnamedText: Story = {
 export const NonMediaPlayer: Story = {
   render: () => (
     <FileRoot>
-      <FileIconDisplay>Attachment</FileIconDisplay>
+      <FileIconDisplay mimeType="text/plain" />
+      <FileName>Attachment</FileName>
       <FilePlayer data="YQ==" mimeType="text/plain" />
       <FilePlayer data="reference" mimeType="audio/wav" sourceType="id" />
     </FileRoot>

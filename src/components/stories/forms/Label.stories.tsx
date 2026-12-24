@@ -59,7 +59,7 @@ export const Disabled: Story = {
     const input = canvas.getByRole("textbox", { name: "Email address" });
     const label = canvas.getByText("Email address");
     await expect(input).toBeDisabled();
-    await expect(Number.parseFloat(getComputedStyle(label).opacity)).toBeLessThan(1);
+    await expect(getComputedStyle(label).color).not.toBe(getComputedStyle(canvasElement).color);
     await expect(getComputedStyle(label).pointerEvents).toBe("none");
     await userEvent.tab();
     await expect(input).not.toHaveFocus();
@@ -133,7 +133,7 @@ export const DisabledPeer: Story = {
     const input = canvas.getByRole("textbox", { name: "Email address" });
     const label = canvas.getByText("Email address");
     await expect(input).toBeDisabled();
-    await expect(Number.parseFloat(getComputedStyle(label).opacity)).toBeLessThan(1);
+    await expect(getComputedStyle(label).color).not.toBe(getComputedStyle(canvasElement).color);
     await expect(getComputedStyle(label).cursor).toBe("not-allowed");
     await userEvent.tab();
     await expect(canvas.getByRole("button", { name: "Next field" })).toHaveFocus();

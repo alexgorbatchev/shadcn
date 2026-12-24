@@ -7,6 +7,8 @@ import { cn } from "../../../utils/cn.js";
 import { AgentStatus as AgentStatusBase } from "../elements/AgentStatus.js";
 import type { AgentStatus } from "./AgentStatus.js";
 import { mono } from "../elements/constants.js";
+import { RowIcon } from "../elements/RowIcon.js";
+import { TaskName } from "../elements/TaskName.js";
 import { TriggerChevron } from "../elements/TriggerChevron.js";
 import { TaskStateIcon } from "../elements/TaskStateIcon.js";
 import { formatElapsed, TASK_PAGE_SIZE, taskLabel, taskMeta, taskStateOf } from "../utils/taskUtils.js";
@@ -24,15 +26,14 @@ const TaskTrayItem: FC<TaskTrayItemContract> = ({ task }) => {
     <li
       data-slot="aui_task-tray-item"
       data-state={state}
-      className="flex items-center gap-2.5 rounded-md py-2 pe-2.5 text-sm"
+      className="flex items-baseline gap-2.5 py-2 pe-2.5 text-sm"
       style={{ paddingInlineStart: `${0.625 + task.depth * 0.75}rem` }}
     >
-      <TaskStateIcon state={state} />
+      <RowIcon>
+        <TaskStateIcon state={state} />
+      </RowIcon>
       <span className="sr-only">{state}</span>
-      <span className="min-w-0 flex-1 truncate">{taskLabel(task.toolName, task.args)}</span>
-      {meta !== undefined && (
-        <span className={cn(mono, "text-muted-foreground max-w-24 shrink-0 truncate")}>{meta}</span>
-      )}
+      <TaskName label={taskLabel(task.toolName, task.args)} meta={meta} />
       {elapsedMs !== undefined && (
         <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>{formatElapsed(elapsedMs)}</span>
       )}
@@ -69,7 +70,7 @@ export function TaskTray({ className }: ComponentProps<typeof AgentStatus>): Rea
       <PopoverTrigger
         aria-label={summaryLabel(summary)}
         className={cn(
-          "group/trigger focus-visible:ring-ring/50 cursor-pointer appearance-none rounded-md border-0 bg-transparent p-0 text-start focus-visible:ring-[3px] focus-visible:outline-none",
+          "group/trigger focus-visible:ring-ring max-w-full cursor-pointer appearance-none rounded-md border-0 bg-transparent p-0 text-start focus-visible:ring-1 focus-visible:outline-none",
           className,
         )}
       >

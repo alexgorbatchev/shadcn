@@ -45,7 +45,7 @@ export const JsonRadio = ({ props, bindings, emit }: BaseComponentProps<JsonProp
         }}
       >
         {options.map((opt, idx) => (
-          <Field key={`${idx}-${opt}`} orientation="horizontal">
+          <Field key={`${idx}-${opt}`} orientation="horizontal" data-disabled={field.mode === "locked"}>
             <RadioGroupItem value={opt || `option-${idx}`} id={`${id}-${idx}`} />
             <FieldLabel htmlFor={`${id}-${idx}`}>{opt}</FieldLabel>
           </Field>

@@ -57,14 +57,19 @@ type Gesture =
   | { kind: "pan"; pointerId: number; startX: number; startY: number; left: number; top: number; moved: boolean }
   | { kind: "pinch"; distance: number; scale: number };
 
-interface IScrollHints {
-  left: boolean;
-  right: boolean;
-  top: boolean;
-  bottom: boolean;
-}
+type ScrollEdge = "left" | "right" | "top" | "bottom";
+type ScrollHints = Record<ScrollEdge, boolean>;
 
-const NO_SCROLL_HINTS: IScrollHints = { left: false, right: false, top: false, bottom: false };
+const NO_SCROLL_HINTS: ScrollHints = { left: false, right: false, top: false, bottom: false };
+
+const SCROLL_EDGES: readonly ScrollEdge[] = ["left", "right", "top", "bottom"];
+// The hint is a few pixels of a mid grey, which shows on light and dark pictures and leaves the picture itself untinted.
+const SCROLL_HINT_CLASSES: Record<ScrollEdge, string> = {
+  left: "inset-y-0 left-0 w-1 bg-linear-to-r",
+  right: "inset-y-0 right-0 w-1 bg-linear-to-l",
+  top: "inset-x-0 top-0 h-1 bg-linear-to-b",
+  bottom: "inset-x-0 bottom-0 h-1 bg-linear-to-t",
+};
 
 /** Pointer travel, in CSS pixels, before a press becomes a pan rather than a click. */
 const PAN_THRESHOLD = 4;
@@ -125,7 +130,7 @@ export function ImageViewport({
   const stageRef = useRef<HTMLDivElement>(null);
   const ref = useMergedRefs(elementRef, viewportRef);
   const viewportSize = useElementSize(elementRef);
-  const [scrollHints, setScrollHints] = useState<IScrollHints>(NO_SCROLL_HINTS);
+  const [scrollHints, setScrollHints] = useState<ScrollHints>(NO_SCROLL_HINTS);
   const pointers = useRef(new Map<number, Pick<MouseEvent, "clientX" | "clientY">>());
   const gesture = useRef<Gesture | null>(null);
   const suppressClick = useRef(false);
@@ -137,7 +142,7 @@ export function ImageViewport({
   const canPanY = viewportSize !== undefined && stageHeight > viewportSize.height + 0.5;
 
   const updateScrollHints = useStableCallback((viewport: HTMLDivElement): void => {
-    const next: IScrollHints =
+    const next: ScrollHints =
       zoom === "fit"
         ? NO_SCROLL_HINTS
         : {
@@ -364,38 +369,15 @@ export function ImageViewport({
           </div>
         )}
       </div>
-      {scrollHints.left && (
+      {SCROLL_EDGES.filter((edge) => scrollHints[edge]).map((edge) => (
         <div
+          key={edge}
           data-slot="image-viewport-scroll-hint"
-          data-edge="left"
+          data-edge={edge}
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-black/45 via-black/15 to-transparent dark:from-black/75 dark:via-black/30 dark:shadow-[inset_1px_0_0_rgba(255,255,255,0.22),inset_10px_0_14px_-8px_rgba(255,255,255,0.38)]"
+          className={cn("pointer-events-none absolute from-input/80 to-transparent", SCROLL_HINT_CLASSES[edge])}
         />
-      )}
-      {scrollHints.right && (
-        <div
-          data-slot="image-viewport-scroll-hint"
-          data-edge="right"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-5 bg-gradient-to-l from-black/45 via-black/15 to-transparent dark:from-black/75 dark:via-black/30 dark:shadow-[inset_-1px_0_0_rgba(255,255,255,0.22),inset_-10px_0_14px_-8px_rgba(255,255,255,0.38)]"
-        />
-      )}
-      {scrollHints.top && (
-        <div
-          data-slot="image-viewport-scroll-hint"
-          data-edge="top"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-black/45 via-black/15 to-transparent dark:from-black/75 dark:via-black/30 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_0_10px_14px_-8px_rgba(255,255,255,0.38)]"
-        />
-      )}
-      {scrollHints.bottom && (
-        <div
-          data-slot="image-viewport-scroll-hint"
-          data-edge="bottom"
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-black/45 via-black/15 to-transparent dark:from-black/75 dark:via-black/30 dark:shadow-[inset_0_-1px_0_rgba(255,255,255,0.22),inset_0_-10px_14px_-8px_rgba(255,255,255,0.38)]"
-        />
-      )}
+      ))}
     </div>
   );
 }

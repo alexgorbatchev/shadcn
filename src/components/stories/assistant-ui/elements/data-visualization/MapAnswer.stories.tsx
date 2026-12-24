@@ -50,6 +50,9 @@ export const Empty: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
     await expect(canvas.queryByRole("img")).not.toBeInTheDocument();
-    await expect(canvas.getByTestId("MapAnswer")).toBeVisible();
+    const root = canvas.getByTestId("MapAnswer");
+    // The map is all there is, so nothing is left below it but the frame's own border.
+    const map = root.querySelector("svg")!.getBoundingClientRect();
+    await expect(root.getBoundingClientRect().bottom - map.bottom).toBeLessThanOrEqual(1.5);
   },
 };

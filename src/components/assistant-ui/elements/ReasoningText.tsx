@@ -50,21 +50,7 @@ export function ReasoningText({ children, className, ...props }: ReasoningTextPr
       ref={scrollRef}
       data-slot="reasoning-text"
       className={cn(
-        cn(
-          "aui-reasoning-text relative z-0 max-h-64 overflow-y-auto ps-6 pt-2 pb-2 leading-relaxed text-pretty",
-          "transform-gpu transition-[transform,opacity] ease-[cubic-bezier(0.32,0.72,0,1)]",
-          "motion-reduce:animate-none",
-          "group-data-open/collapsible-content:animate-in",
-          "group-data-closed/collapsible-content:animate-out",
-          "group-data-open/collapsible-content:fade-in-0",
-          "group-data-closed/collapsible-content:fade-out-0",
-          "group-data-open/collapsible-content:slide-in-from-top-4",
-          "group-data-closed/collapsible-content:slide-out-to-top-4",
-          "group-data-open/collapsible-content:blur-in-[2px]",
-          "group-data-closed/collapsible-content:blur-out-[2px]",
-          "group-data-open/collapsible-content:animation-duration-(--animation-duration)",
-          "group-data-closed/collapsible-content:animation-duration-(--animation-duration)",
-        ),
+        "aui-reasoning-text scroll-fade-y max-h-64 overflow-y-auto ps-7 pe-1 pt-2 pb-2 leading-relaxed text-pretty",
         className,
       )}
       {...props}

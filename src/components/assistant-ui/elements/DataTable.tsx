@@ -11,7 +11,8 @@ import {
   isNumeric,
 } from "../utils/dataTableUtils.js";
 import { DataTableValueCell } from "./DataTableValueCell.js";
-import { Card } from "../../Card.js";
+import { cn } from "../../../utils/cn.js";
+import { paper } from "./constants.js";
 import { TableSortButton } from "../../TableSortButton.js";
 import { Table, TableCaption, TableHeader, TableBody, TableRow, TableHead, TableCell } from "../../Table.js";
 export type {
@@ -84,7 +85,13 @@ export function DataTable({
     onSortChange?.(next);
   };
   return (
-    <Card data-testid="DataTable" className="@container w-full gap-0" {...props}>
+    <div
+      data-testid="DataTable"
+      data-slot="data-table"
+      data-scroll="none"
+      className={cn(paper, "@container w-full overflow-clip rounded-md text-sm")}
+      {...props}
+    >
       <Table className="hidden w-full border-collapse @md:table">
         {caption ? <TableCaption className="sr-only">{caption}</TableCaption> : null}
         <TableHeader>
@@ -140,9 +147,9 @@ export function DataTable({
           )}
         </TableBody>
       </Table>
-      <ul aria-label="Rows" className="space-y-control-gap p-panel @md:hidden">
+      <ul aria-label="Rows" className="space-y-control-gap p-panel-sm @md:hidden">
         {sortedRows.length === 0 ? (
-          <li className="px-panel py-control-y text-center text-sm text-muted-foreground">
+          <li className="p-control-y text-center text-sm text-muted-foreground">
             <span role="status">{emptyMessage}</span>
           </li>
         ) : (
@@ -182,6 +189,6 @@ export function DataTable({
       <p aria-live="polite" className="sr-only">
         {announcement}
       </p>
-    </Card>
+    </div>
   );
 }

@@ -5,7 +5,6 @@ type SpeakerIdentityProps = Omit<ComponentProps<"div">, "children" | "turns"> & 
 import type { ComponentProps } from "react";
 import { BotIcon, UserIcon, WrenchIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 export type SpeakerKind = "user" | "agent" | "subagent" | "tool";
 export interface ISpeakerTurn {
@@ -40,11 +39,11 @@ export function SpeakerIdentity({ turns, className, ...props }: SpeakerIdentityP
               )}
             >
               {turn.kind === "user" ? (
-                <UserIcon aria-hidden="true" className={cn("size-4")} />
+                <UserIcon aria-hidden="true" className="size-4" />
               ) : turn.kind === "tool" ? (
-                <WrenchIcon aria-hidden="true" className={cn("size-4")} />
+                <WrenchIcon aria-hidden="true" className="size-4" />
               ) : (
-                <BotIcon aria-hidden="true" className={cn("size-4")} />
+                <BotIcon aria-hidden="true" className="size-4" />
               )}
             </span>
           </RowIcon>
@@ -52,7 +51,7 @@ export function SpeakerIdentity({ turns, className, ...props }: SpeakerIdentityP
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="flex items-baseline gap-1.5">
               <span className="text-base font-medium">{turn.name}</span>
-              {turn.detail && <span className={cn(mono, "text-muted-foreground")}>{turn.detail}</span>}
+              {turn.detail && <span className="text-sm text-muted-foreground">{turn.detail}</span>}
             </span>
             <span className="text-muted-foreground text-sm leading-relaxed break-words">{turn.text}</span>
           </div>

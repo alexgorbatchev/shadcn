@@ -40,6 +40,15 @@ interface IDataGridRangeFilterControlProps<T extends RowData> {
   disabledReason?: string;
 }
 
+/** Names a bound inside its field, where it stays once a number is entered. The input's own label says the same. */
+function DataGridRangeBound({ children }: { children: string }): ReactElement {
+  return (
+    <span aria-hidden="true" className="flex shrink-0 items-center ps-control-x text-sm text-muted-foreground">
+      {children}
+    </span>
+  );
+}
+
 function DataGridRangeFilterControl<T extends RowData>({
   column,
   filter,
@@ -90,10 +99,11 @@ function DataGridRangeFilterControl<T extends RowData>({
           onValueChange={(value) => update([value, max])}
         >
           <NumberFieldGroup>
+            <DataGridRangeBound>Min</DataGridRangeBound>
             <NumberFieldInput
               aria-label={`Minimum ${label}`}
               aria-describedby={describedBy}
-              placeholder={available ? formatter.format(available[0]) : "Min"}
+              placeholder={available ? formatter.format(available[0]) : undefined}
             />
           </NumberFieldGroup>
         </NumberField>
@@ -105,10 +115,11 @@ function DataGridRangeFilterControl<T extends RowData>({
           onValueChange={(value) => update([min, value])}
         >
           <NumberFieldGroup>
+            <DataGridRangeBound>Max</DataGridRangeBound>
             <NumberFieldInput
               aria-label={`Maximum ${label}`}
               aria-describedby={describedBy}
-              placeholder={available ? formatter.format(available[1]) : "Max"}
+              placeholder={available ? formatter.format(available[1]) : undefined}
             />
           </NumberFieldGroup>
         </NumberField>

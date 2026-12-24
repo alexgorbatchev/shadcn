@@ -47,6 +47,7 @@ function AuthForm({
   const isSignUp = mode === "sign-up";
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+  const isDisabled = disabled || pending;
   const SubmitIcon = SUBMIT_ICONS[mode];
   const title =
     mode === "sign-up" ? "Create an account" : mode === "reset-password" ? "Reset your password" : "Sign in";
@@ -81,12 +82,12 @@ function AuthForm({
         <form id={id} name={id} method="post" onSubmit={submit} aria-label={title} aria-busy={pending}>
           <FieldGroup>
             {isSignUp && (
-              <Field>
+              <Field data-disabled={isDisabled}>
                 <FieldLabel htmlFor={names.name}>Name</FieldLabel>
-                <Input id={names.name} name={names.name} autoComplete="name" required disabled={disabled || pending} />
+                <Input id={names.name} name={names.name} autoComplete="name" required disabled={isDisabled} />
               </Field>
             )}
-            <Field>
+            <Field data-disabled={isDisabled}>
               <FieldLabel htmlFor={names.email}>Email</FieldLabel>
               <Input
                 id={names.email}
@@ -94,11 +95,11 @@ function AuthForm({
                 type="email"
                 autoComplete="username"
                 required
-                disabled={disabled || pending}
+                disabled={isDisabled}
               />
             </Field>
             {mode !== "reset-password" && (
-              <Field>
+              <Field data-disabled={isDisabled}>
                 <FieldLabel htmlFor={names.password}>Password</FieldLabel>
                 <Input
                   id={names.password}
@@ -108,7 +109,7 @@ function AuthForm({
                   minLength={isSignUp ? passwordMinLength : undefined}
                   maxLength={isSignUp ? passwordMaxLength : undefined}
                   required
-                  disabled={disabled || pending}
+                  disabled={isDisabled}
                   {...(isSignUp ? passwordRules(passwordMinLength, passwordMaxLength) : {})}
                 />
                 {isSignUp && <FieldDescription>Use at least {passwordMinLength} characters.</FieldDescription>}

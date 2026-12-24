@@ -1,3 +1,4 @@
+import { CheckIcon, Maximize2Icon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { useState, type ReactElement } from "react";
@@ -34,7 +35,10 @@ function GalleryInShell({ items, onIndexChange, onChoose, ...props }: IGalleryDe
   const item = items[index];
   return (
     <>
-      <Button onClick={() => setIsOpen(true)}>Open options</Button>
+      <Button onClick={() => setIsOpen(true)}>
+        <Maximize2Icon aria-hidden="true" data-icon="inline-start" />
+        Open options
+      </Button>
       <MediaShell
         open={isOpen}
         onOpenChange={setIsOpen}
@@ -61,6 +65,7 @@ function GalleryInShell({ items, onIndexChange, onChoose, ...props }: IGalleryDe
                   onChoose?.(item.key);
                 }}
               >
+                <CheckIcon aria-hidden="true" data-icon="inline-start" />
                 {chosen === item.key ? `${item.label} chosen` : `Choose ${item.label}`}
               </Button>
             )
@@ -74,6 +79,7 @@ function GalleryInShell({ items, onIndexChange, onChoose, ...props }: IGalleryDe
                 onChoose?.(entry.key);
               }}
             >
+              <CheckIcon aria-hidden="true" data-icon="inline-start" />
               {chosen === entry.key ? `${entry.label} chosen` : `Choose ${entry.label}`}
             </Button>
           )}

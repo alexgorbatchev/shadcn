@@ -5,6 +5,7 @@ import type { IDensityProps } from "../../density/types.js";
 import { Field, FieldLabel, FieldGroup } from "../Field.js";
 import { Input } from "../Input.js";
 import { Button } from "../Button.js";
+import { ErrorAlert } from "../ErrorAlert.js";
 import { Checkbox } from "../Checkbox.js";
 type EventDraft = {
   title: string;
@@ -57,7 +58,7 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density }:
             <FieldLabel htmlFor={`${id}-title`}>Title</FieldLabel>
             <Input id={`${id}-title`} name="title" required defaultValue={initialValue.title} />
           </Field>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-x-3 gap-y-field-gap sm:grid-cols-2">
             <Field data-disabled={isLocked}>
               <FieldLabel htmlFor={`${id}-start`}>Start</FieldLabel>
               <Input
@@ -85,11 +86,7 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density }:
             <Checkbox id={`${id}-all-day`} name="allDay" defaultChecked={initialValue.allDay} />
             <FieldLabel htmlFor={`${id}-all-day`}>All day</FieldLabel>
           </Field>
-          {error && (
-            <p role="alert" className="text-sm text-destructive">
-              {error}
-            </p>
-          )}
+          {error && <ErrorAlert title="Event not saved">{error}</ErrorAlert>}
           <div className="flex flex-wrap justify-end gap-2">
             {onCancel && (
               <Button type="button" variant="outline" disabled={isLocked} onClick={onCancel}>

@@ -1,3 +1,13 @@
+import {
+  ArrowLeftIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  InfoIcon,
+  PencilIcon,
+  PlayIcon,
+  RotateCcwIcon,
+  XIcon,
+} from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps, ReactElement } from "react";
 import { useId, useRef, useState } from "react";
@@ -24,7 +34,10 @@ const meta: Meta<typeof Popover> = {
   args: { onOpenChange: fn(), onOpenChangeComplete: fn() },
   render: (args) => (
     <Popover {...args}>
-      <PopoverTrigger render={<Button variant="outline" />}>Project details</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="outline" />}>
+        <InfoIcon data-icon="inline-start" />
+        Project details
+      </PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>Local workspace</PopoverTitle>
@@ -59,12 +72,42 @@ export const Open: Story = {
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
   },
 };
+/** Content that fills the popup is cut to the popup's rounded corners, not the corners to the content. */
+export const FilledToTheCorners: Story = {
+  globals: { preset: "shadcn" },
+  render: (args) => (
+    <Popover {...args} defaultOpen>
+      <PopoverTrigger render={<Button variant="outline" />}>
+        <InfoIcon data-icon="inline-start" />
+        Workspace colour
+      </PopoverTrigger>
+      <PopoverContent fit="content" align="start">
+        <PopoverTitle className="sr-only">Workspace colour</PopoverTitle>
+        <div data-testid="fill" className="h-24 w-40 bg-muted" />
+      </PopoverContent>
+    </Popover>
+  ),
+  play: async ({ canvasElement }) => {
+    const document = canvasElement.ownerDocument;
+    const popup = await within(document.body).findByRole("dialog", { name: "Workspace colour" });
+    const fill = within(popup).getByTestId("fill");
+    await waitFor(() => expect(popup).toBeVisible());
+    await Promise.all(document.getAnimations().map((animation) => animation.finished));
+    const { left, top, right, bottom } = popup.getBoundingClientRect();
+    await expect(document.elementFromPoint((left + right) / 2, bottom - 3)).toBe(fill);
+    for (const x of [left + 1.5, right - 1.5])
+      for (const y of [top + 1.5, bottom - 1.5]) await expect(document.elementFromPoint(x, y)).not.toBe(fill);
+  },
+};
 export const Modal: Story = { ...Default, args: { modal: true } };
 
 export const NativeCallbacks: Story = {
   render: (args) => (
     <Popover {...args}>
-      <PopoverTrigger render={<Button />}>Callback popup</PopoverTrigger>
+      <PopoverTrigger render={<Button />}>
+        <InfoIcon data-icon="inline-start" />
+        Callback popup
+      </PopoverTrigger>
       <PopoverContent className={(state) => (state.open ? "min-w-80" : "min-w-0")}>
         <PopoverTitle className={() => "h-12"}>Callback title</PopoverTitle>
         <PopoverDescription className={() => "min-h-10"}>Callback description</PopoverDescription>
@@ -100,7 +143,10 @@ export const RightToLeftStartAligned: Story = {
     <DirectionProvider direction="rtl">
       <div dir="rtl" className="flex justify-center py-32">
         <Popover {...args}>
-          <PopoverTrigger render={<Button />}>RTL placement</PopoverTrigger>
+          <PopoverTrigger render={<Button />}>
+            <InfoIcon data-icon="inline-start" />
+            RTL placement
+          </PopoverTrigger>
           <PopoverContent align="start">
             <PopoverTitle>RTL details</PopoverTitle>
           </PopoverContent>
@@ -131,9 +177,11 @@ export const Payload: Story = {
       {({ payload }) => (
         <>
           <PopoverTrigger<string> payload="Alex" render={<Button />}>
+            <ExternalLinkIcon data-icon="inline-start" />
             View Alex
           </PopoverTrigger>
           <PopoverTrigger<string> payload="Blair" render={<Button />}>
+            <ExternalLinkIcon data-icon="inline-start" />
             View Blair
           </PopoverTrigger>
           <PopoverContent>
@@ -166,7 +214,10 @@ function PlacementExample({
     <DirectionProvider direction={direction}>
       <div dir={direction} className="flex justify-center py-32">
         <Popover {...args}>
-          <PopoverTrigger render={<Button variant="outline" />}>Placement details</PopoverTrigger>
+          <PopoverTrigger render={<Button variant="outline" />}>
+            <InfoIcon data-icon="inline-start" />
+            Placement details
+          </PopoverTrigger>
           <PopoverContent align={align} side={side} sideOffset={8}>
             <PopoverTitle>Aligned popup</PopoverTitle>
             <PopoverDescription>Native popup positioning.</PopoverDescription>
@@ -296,7 +347,10 @@ function DimensionsFormExample({ direction = "ltr", onOpenChange, ...args }: Dim
             if (!details.isCanceled) setIsOpen(open);
           }}
         >
-          <PopoverTrigger render={<Button variant="outline" />}>Edit dimensions</PopoverTrigger>
+          <PopoverTrigger render={<Button variant="outline" />}>
+            <PencilIcon data-icon="inline-start" />
+            Edit dimensions
+          </PopoverTrigger>
           <PopoverContent align="start">
             <PopoverHeader>
               <PopoverTitle>Dimensions</PopoverTitle>
@@ -324,9 +378,13 @@ function DimensionsFormExample({ direction = "ltr", onOpenChange, ...args }: Dim
               </FieldGroup>
               <div className="flex gap-2">
                 <Button type="reset" variant="outline">
+                  <RotateCcwIcon data-icon="inline-start" />
                   Reset dimensions
                 </Button>
-                <Button type="submit">Save dimensions</Button>
+                <Button type="submit">
+                  <CheckIcon data-icon="inline-start" />
+                  Save dimensions
+                </Button>
               </div>
             </form>
           </PopoverContent>
@@ -395,7 +453,10 @@ export const CompactPortal: Story = {
     return (
       <DensityProvider density="compact">
         <Popover {...args}>
-          <PopoverTrigger render={<Button />}>Placement details</PopoverTrigger>
+          <PopoverTrigger render={<Button />}>
+            <InfoIcon data-icon="inline-start" />
+            Placement details
+          </PopoverTrigger>
           <PopoverContent>
             <PopoverTitle>Aligned popup</PopoverTitle>
             <Field>
@@ -421,16 +482,25 @@ export const CustomFocusAndNativeRender: Story = {
     const id = useId();
     return (
       <>
-        <Button ref={finalRef}>Return destination</Button>
+        <Button ref={finalRef}>
+          <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
+          Return destination
+        </Button>
         <Popover {...args}>
-          <PopoverTrigger render={<Button />}>Custom focus popup</PopoverTrigger>
+          <PopoverTrigger render={<Button />}>
+            <PencilIcon data-icon="inline-start" />
+            Custom focus popup
+          </PopoverTrigger>
           <PopoverContent initialFocus={inputRef} finalFocus={finalRef} ref={popupRef} render={<section />}>
             <PopoverTitle>Custom focus details</PopoverTitle>
             <Field>
               <FieldLabel htmlFor={id}>Project name</FieldLabel>
               <Input id={id} ref={inputRef} defaultValue="Alex" />
             </Field>
-            <PopoverPrimitive.Close render={<Button variant="outline" />}>Done</PopoverPrimitive.Close>
+            <PopoverPrimitive.Close render={<Button variant="outline" />}>
+              <CheckIcon data-icon="inline-start" />
+              Done
+            </PopoverPrimitive.Close>
           </PopoverContent>
         </Popover>
       </>
@@ -453,11 +523,20 @@ const popupRef = fn();
 export const ModalFocusTrap: Story = {
   render: (args) => (
     <Popover {...args} modal>
-      <PopoverTrigger render={<Button />}>Open modal popup</PopoverTrigger>
+      <PopoverTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open modal popup
+      </PopoverTrigger>
       <PopoverContent>
         <PopoverTitle>Modal details</PopoverTitle>
-        <Button>First action</Button>
-        <PopoverPrimitive.Close render={<Button />}>Close popup</PopoverPrimitive.Close>
+        <Button>
+          <PlayIcon data-icon="inline-start" />
+          First action
+        </Button>
+        <PopoverPrimitive.Close render={<Button />}>
+          <XIcon data-icon="inline-start" />
+          Close popup
+        </PopoverPrimitive.Close>
       </PopoverContent>
     </Popover>
   ),

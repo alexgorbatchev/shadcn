@@ -50,7 +50,12 @@ function Roadmap<T extends RoadmapItem>({
           columns={columns}
           onItemsChange={onItemsChange}
           renderItem={(item) => (
-            <Button type="button" variant="link" className="h-auto px-0" onClick={() => onItemSelect(item)}>
+            <Button
+              type="button"
+              variant="link"
+              className="-mx-1 h-auto px-[calc(0.25rem-1px)] in-data-[theme-preset=shadcn]:underline"
+              onClick={() => onItemSelect(item)}
+            >
               {item.title}
             </Button>
           )}
@@ -81,7 +86,12 @@ function Roadmap<T extends RoadmapItem>({
             {items.map((item) => (
               <TableRow key={item.id}>
                 <TableCell>
-                  <Button type="button" variant="link" className="px-0" onClick={() => onItemSelect(item)}>
+                  <Button
+                    type="button"
+                    variant="link"
+                    className="-mx-1 px-[calc(0.25rem-1px)] in-data-[theme-preset=shadcn]:underline"
+                    onClick={() => onItemSelect(item)}
+                  >
                     {item.title}
                   </Button>
                 </TableCell>

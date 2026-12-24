@@ -1,3 +1,4 @@
+import { PlusIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState, type ReactElement } from "react";
 import { expect, within } from "storybook/test";
@@ -6,16 +7,19 @@ import { Button } from "../../Button";
 function StorageExample(): ReactElement {
   const [value, setValue] = useState(25);
   return (
-    <>
-      <Meter value={value}>
+    <div className="flex flex-col items-start gap-5">
+      <Meter value={value} className="w-full">
         <MeterLabel>Storage used</MeterLabel>
         <MeterValue />
         <MeterTrack>
           <MeterIndicator />
         </MeterTrack>
       </Meter>
-      <Button onClick={() => setValue(75)}>Add files</Button>
-    </>
+      <Button onClick={() => setValue(75)}>
+        <PlusIcon aria-hidden="true" data-icon="inline-start" />
+        Add files
+      </Button>
+    </div>
   );
 }
 const meta: Meta<typeof Meter> = {

@@ -42,9 +42,17 @@ export function LinkPreview({
     <div
       data-testid="LinkPreview--image"
       data-slot="link-preview-image"
-      className={cn(field, "relative shrink-0 overflow-hidden", layout === "card" ? "aspect-video w-full" : "size-16")}
+      className={cn(
+        "relative shrink-0 overflow-hidden border-border bg-secondary",
+        layout === "card" ? "aspect-video w-full border-b" : "min-h-16 w-20 self-stretch border-e",
+      )}
     >
-      <img src={image} alt={imageAlt ?? ""} className="size-full object-cover" onError={() => setFailedImage(image)} />
+      <img
+        src={image}
+        alt={imageAlt ?? ""}
+        className="absolute inset-0 size-full object-cover"
+        onError={() => setFailedImage(image)}
+      />
     </div>
   ) : null;
   return (
@@ -54,7 +62,7 @@ export function LinkPreview({
       data-layout={layout}
       className={cn(
         paper,
-        "focus-within:ring-foreground/20 relative flex w-full max-w-sm overflow-hidden rounded-md transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] outline-none focus-within:ring-1 hover:-translate-y-px motion-reduce:transition-none",
+        "relative flex w-full max-w-sm overflow-hidden rounded-md transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] has-focus-visible:border-ring has-focus-visible:ring-1 has-focus-visible:ring-ring hover:-translate-y-px motion-reduce:transition-none",
         layout === "card" ? "flex-col" : "items-stretch",
       )}
       {...props}
@@ -90,13 +98,13 @@ export function LinkPreview({
             href={safeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-foreground/90 line-clamp-2 text-base leading-5 font-medium after:absolute after:inset-0 after:z-10"
+            className="line-clamp-2 text-base leading-5 font-medium text-foreground outline-none after:absolute after:inset-0 after:z-10"
           >
             {label}
             <span className="sr-only">(opens in a new tab)</span>
           </AnalyticsLink>
         ) : (
-          <span className="text-foreground/90 line-clamp-2 text-base leading-5 font-medium">{label}</span>
+          <span className="text-foreground line-clamp-2 text-base leading-5 font-medium">{label}</span>
         )}
         {description ? (
           <span className="text-muted-foreground line-clamp-2 text-sm leading-relaxed">{description}</span>

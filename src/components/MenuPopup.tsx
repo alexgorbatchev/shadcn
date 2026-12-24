@@ -9,6 +9,10 @@ import { useMemo, type ReactElement } from "react";
 import { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { cn } from "../utils/cn.js";
 
+/** The frame of a menu. A menu on another primitive, such as an assistant-ui one, takes it to match. */
+const menuPopupClassName =
+  "min-w-32 rounded-md border border-frame-edge bg-popover p-1 text-popover-foreground shadow-frame";
+
 function MenuPortal({ container, ref, children, ...props }: MenuPrimitive.Portal.Props): ReactElement {
   const resolvedContainer = usePortalContainer(container);
   const portal = usePortalNode(ref);
@@ -68,7 +72,8 @@ function MenuPopup({
           data-scroll="none"
           className={(state) =>
             cn(
-              "max-h-(--available-height) max-w-(--available-width) min-w-32 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover p-1 text-popover-foreground shadow-frame border border-frame-edge shadow-frame duration-120 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0",
+              menuPopupClassName,
+              "max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto duration-120 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0",
               width === "anchor" ? "w-(--anchor-width)" : "w-max",
               typeof className === "function" ? className(state) : className,
             )
@@ -80,4 +85,4 @@ function MenuPopup({
   );
 }
 
-export { MenuPortal, MenuPopup };
+export { MenuPortal, MenuPopup, menuPopupClassName };

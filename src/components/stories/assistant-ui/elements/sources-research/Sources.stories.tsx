@@ -100,6 +100,7 @@ export const InvalidLocale: Story = {
     sources: [{ title: "Dated source", author: "Maintainers", publishedAt: "2026-01-15T12:00:00Z" }],
   },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByText("Maintainers · Jan 2026")).toBeVisible();
+    const card = within(canvasElement).getByText("Dated source").closest("[data-slot='source-card']");
+    await expect(card).toHaveTextContent("Maintainers · Jan 2026");
   },
 };

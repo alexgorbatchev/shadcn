@@ -2,7 +2,8 @@ import { Button } from "../../Button.js";
 import { useLayoutEffect, useRef, type ComponentProps, type JSX } from "react";
 import { ArrowDownIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, paper } from "./constants.js";
+import { paper } from "./constants.js";
+import { UserBubble } from "./UserBubble.js";
 export interface IScrollAnchorMessage {
   role: "user" | "assistant";
   text: string;
@@ -62,22 +63,18 @@ export function ScrollAnchor({
           isFollowingRef.current = isAtLatest;
           if (isAtLatest !== isFollowing) onFollowingChange(isAtLatest);
         }}
-        className="h-full overflow-y-auto p-4 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+        className="h-full overflow-y-auto p-panel focus-visible:-outline-offset-2"
       >
         <div ref={contentRef} className="flex flex-col gap-2.5">
-          {messages.map((message, index) => (
-            <div
-              key={index}
-              className={cn(
-                "max-w-[85%] text-sm leading-relaxed",
-                message.role === "user"
-                  ? cn(field, "self-end rounded-md px-3 py-1.5")
-                  : "self-start text-muted-foreground",
-              )}
-            >
-              {message.text}
-            </div>
-          ))}
+          {messages.map((message, index) =>
+            message.role === "user" ? (
+              <UserBubble key={index}>{message.text}</UserBubble>
+            ) : (
+              <p key={index} className="max-w-[85%] self-start text-sm leading-relaxed">
+                {message.text}
+              </p>
+            ),
+          )}
         </div>
       </div>
       {!isFollowing && unreadCount > 0 ? (

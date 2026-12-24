@@ -146,7 +146,7 @@ export const FittedColumns: Story = {
     const page = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole("button", { name: "Columns" }));
     const choices = within(await page.findByRole("list", { name: "Columns" }));
-    await userEvent.click(choices.getByRole("checkbox", { name: "owner" }));
+    await userEvent.click(choices.getByRole("checkbox", { name: "Owner" }));
     const name = canvas.getByRole("columnheader", { name: "Name" });
     await waitFor(() => expect(name.getBoundingClientRect().width).toBeGreaterThanOrEqual(160));
     await expect(canvas.queryByRole("columnheader", { name: "Size" })).not.toBeInTheDocument();
@@ -168,13 +168,13 @@ export const FittedColumns: Story = {
     await userEvent.click(reordered.getByRole("button", { name: "Move Size earlier" }));
     await expect(canvas.getByRole("columnheader", { name: "Size" })).toBeVisible();
     await expect(canvas.queryByRole("columnheader", { name: "Owner" })).not.toBeInTheDocument();
-    await expect(canvas.getByText("Hidden to fit: owner.", { exact: true })).toBeVisible();
+    await expect(canvas.getByText("Hidden to fit: Owner.", { exact: true })).toBeVisible();
     const grid = canvas.getByTestId("VirtualDataGrid");
     const container = grid.parentElement;
     if (!container) throw new Error("Grid example needs a width container");
     container.style.width = "720px";
-    await waitFor(() => expect(canvas.queryByText("Hidden to fit: owner.", { exact: true })).not.toBeInTheDocument());
-    await expect(reordered.getByRole("checkbox", { name: "owner" })).toBeChecked();
+    await waitFor(() => expect(canvas.queryByText("Hidden to fit: Owner.", { exact: true })).not.toBeInTheDocument());
+    await expect(reordered.getByRole("checkbox", { name: "Owner" })).toBeChecked();
     await expect(canvas.getByRole("columnheader", { name: "Owner" })).toBeVisible();
     await expect(canvas.getByRole("separator", { name: "Resize Kind" })).toHaveAttribute("aria-valuenow", "114");
     container.style.width = "300px";

@@ -42,7 +42,7 @@ export function WebPreview({
           <RotateCwIcon aria-hidden="true" className={cn(loading && "animate-spin motion-reduce:animate-none")} />
         </Button>
 
-        <span className={cn(field, "flex min-w-0 flex-1 items-center gap-1.5 rounded-sm px-2.5 py-1")}>
+        <span className={cn(field, "flex min-w-0 flex-1 h-control items-center gap-1.5 rounded-sm px-2.5")}>
           <span className={cn(mono, "text-muted-foreground min-w-0 truncate")}>{origin}</span>
         </span>
 
@@ -57,7 +57,7 @@ export function WebPreview({
         </Button>
       </div>
 
-      <div className="border-foreground/[0.07] relative min-h-[144px] border-t">
+      <div className="border-border relative min-h-[144px] border-t">
         <div
           aria-hidden={loading}
           className={cn(

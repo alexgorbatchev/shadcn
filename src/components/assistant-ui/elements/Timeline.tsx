@@ -1,6 +1,6 @@
 import type { ComponentProps, JSX, ReactNode } from "react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { paper } from "./constants.js";
 import { take } from "../utils/range.js";
 export type TimelineWhen = "past" | "now" | "future";
 export interface ITimelineEvent {
@@ -39,7 +39,7 @@ export function Timeline({
       data-slot="timeline"
       className={cn(
         paper,
-        "grid w-full gap-x-2 rounded-md p-4",
+        "grid w-full gap-x-2 rounded-md p-panel-sm",
         hasTime ? "grid-cols-[auto_1rem_minmax(0,1fr)]" : "grid-cols-[1rem_minmax(0,1fr)]",
         !fullWidth && "max-w-sm",
         className,
@@ -56,7 +56,7 @@ export function Timeline({
           >
             {hasTime && (
               <span className="text-end text-base whitespace-nowrap">
-                <span className={cn(mono, "text-muted-foreground tabular-nums")}>{event.time}</span>
+                <span className="text-sm text-muted-foreground tabular-nums">{event.time}</span>
               </span>
             )}
 

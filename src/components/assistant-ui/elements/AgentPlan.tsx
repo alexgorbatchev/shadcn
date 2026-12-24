@@ -1,11 +1,9 @@
 import { Progress } from "../../Progress.js";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
-import { CheckIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 import { pct, progressOf } from "../utils/range.js";
 export interface IAgentPlanStep {
   id?: string | undefined;
@@ -26,7 +24,7 @@ export function AgentPlan({ steps, activeIndex, title = "Plan", ...props }: IAge
     >
       <div className="flex items-center justify-between">
         <span className="text-base font-medium">{title}</span>
-        <span className={cn(mono, "text-muted-foreground tabular-nums")}>
+        <span className={"text-sm text-muted-foreground tabular-nums"}>
           {completed} of {total}
         </span>
       </div>
@@ -40,13 +38,7 @@ export function AgentPlan({ steps, activeIndex, title = "Plan", ...props }: IAge
           return (
             <li key={typeof step === "string" ? i : (step.id ?? i)} className="flex items-start gap-2.5 text-base">
               <RowIcon>
-                {done ? (
-                  <CheckIcon aria-hidden="true" className={cn("size-4")} />
-                ) : active ? (
-                  <DecorativeSpinner />
-                ) : (
-                  <span aria-hidden className="size-2 rounded-full border border-muted-foreground" />
-                )}
+                <TaskStateIcon state={done ? "done" : active ? "working" : "waiting"} />
               </RowIcon>
               <span className="min-w-0 wrap-anywhere">
                 <span className={done ? "text-foreground/85" : "text-foreground"}>{item.label}</span>

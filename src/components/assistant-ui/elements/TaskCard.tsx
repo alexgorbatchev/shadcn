@@ -1,3 +1,5 @@
+import { RowIcon } from "./RowIcon.js";
+import { TaskName } from "./TaskName.js";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 import { PanelHeader } from "./PanelHeader.js";
 import { TriggerChevron } from "./TriggerChevron.js";
@@ -18,7 +20,7 @@ type TaskCardProps = Omit<
 };
 import { Children, type ComponentProps, type ReactNode, useState } from "react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { cardBand, cardDivider, mono, paper } from "./constants.js";
 export type TaskCardState = "working" | "waiting" | "done" | "failed" | "cancelled";
 const isRenderable = (node: ReactNode) => node !== undefined && node !== null && node !== false && node !== true;
 export function TaskCard({
@@ -53,31 +55,36 @@ export function TaskCard({
       {...props}
     >
       <PanelHeader component="TaskCard" isOpen={isOpen} onToggle={canToggle ? toggle : undefined}>
-        <TaskStateIcon state={state} />
-        <span className="sr-only">{state}</span>
-        <span className="min-w-0 flex-1 truncate font-medium">{label}</span>
-        {meta !== undefined && (
-          <span className={cn(mono, "text-muted-foreground max-w-24 shrink-0 truncate")}>{meta}</span>
-        )}
-        {elapsed !== undefined && (
-          <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>{elapsed}</span>
-        )}
-        {canToggle && <TriggerChevron />}
+        <span className="flex min-w-0 flex-1 items-baseline gap-2.5">
+          <RowIcon>
+            <TaskStateIcon state={state} />
+          </RowIcon>
+          <span className="sr-only">{state}</span>
+          <TaskName label={label} meta={meta} />
+          {elapsed !== undefined && (
+            <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>{elapsed}</span>
+          )}
+          {canToggle && (
+            <RowIcon>
+              <TriggerChevron />
+            </RowIcon>
+          )}
+        </span>
       </PanelHeader>
       {isRenderable(actions) && (
-        <div data-slot="task-card-actions" className="border-border/60 border-t px-3.5 py-2.5">
+        <div data-slot="task-card-actions" className={cn(cardDivider, "p-panel-sm")}>
           {actions}
         </div>
       )}
       {hasTranscript && isOpen && (
-        <div data-slot="task-card-transcript" className="border-border/60 flex flex-col gap-2 border-t px-3.5 py-2.5">
+        <div data-slot="task-card-transcript" className={cn(cardBand, cardDivider, "flex flex-col gap-2")}>
           {children}
         </div>
       )}
       {isRenderable(result) && (
         <div
           data-slot="task-card-result"
-          className="border-border/60 text-muted-foreground border-t px-3.5 py-2 text-sm leading-relaxed"
+          className={cn(cardBand, cardDivider, "text-sm leading-relaxed text-muted-foreground")}
         >
           {result}
         </div>

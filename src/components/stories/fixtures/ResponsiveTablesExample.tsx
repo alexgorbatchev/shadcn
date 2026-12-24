@@ -1,3 +1,4 @@
+import { MoveHorizontalIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 import { createColumnHelper, useTable } from "@tanstack/react-table";
 import { Button } from "../../Button";
@@ -32,6 +33,7 @@ export function ResponsiveTablesExample(): ReactElement {
       <div className="flex flex-wrap gap-2">
         {[399, 400, 479, 480, 639, 640, 641].map((size) => (
           <Button key={size} onClick={() => setWidth(size)}>
+            <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start" />
             Width {size}
           </Button>
         ))}

@@ -1,3 +1,4 @@
+import { Columns3Icon } from "lucide-react";
 import type { Meta, ReactRenderer } from "@storybook/react-vite";
 import type { StoryAnnotations } from "storybook/internal/types";
 import { expect, within } from "storybook/test";
@@ -62,7 +63,10 @@ function Example({
       toolbar={
         <div className="flex gap-2">
           <DataGridFilter table={table} columnId="name" label="Filter names" />
-          <Button onClick={() => table.getColumn("email")?.toggleVisibility()}>Toggle email</Button>
+          <Button onClick={() => table.getColumn("email")?.toggleVisibility()}>
+            <Columns3Icon aria-hidden="true" data-icon="inline-start" />
+            Toggle email
+          </Button>
         </div>
       }
     />

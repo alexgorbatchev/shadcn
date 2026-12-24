@@ -42,7 +42,7 @@ interface ILayout {
 
 const LIST: ILayout = {
   item: "flex min-w-0 flex-col gap-2",
-  children: "ms-3 flex min-w-0 flex-col gap-2 border-s ps-3",
+  children: "ms-3 flex min-w-0 flex-col gap-2 border-s border-input ps-3",
   node: "w-full",
 };
 // Lines run at the height of a node's first line of text: out of the parent, down past the children, into each child.
@@ -51,9 +51,9 @@ const TREE_UP_TO_3: ILayout = {
   children: cn(
     LIST.children,
     "relative @xl/tree:ms-0 @xl/tree:border-s-0 @xl/tree:ps-6",
-    "@xl/tree:before:absolute @xl/tree:before:start-0 @xl/tree:before:top-4 @xl/tree:before:w-3 @xl/tree:before:border-t @xl/tree:before:border-border",
-    "@xl/tree:*:relative @xl/tree:*:before:absolute @xl/tree:*:before:-start-3 @xl/tree:*:before:top-4 @xl/tree:*:before:w-3 @xl/tree:*:before:border-t @xl/tree:*:before:border-border",
-    "@xl/tree:*:after:absolute @xl/tree:*:after:-start-3 @xl/tree:*:after:-top-2 @xl/tree:*:after:bottom-0 @xl/tree:*:after:border-s @xl/tree:*:after:border-border",
+    "@xl/tree:before:absolute @xl/tree:before:start-0 @xl/tree:before:top-4 @xl/tree:before:w-3 @xl/tree:before:border-t @xl/tree:before:border-input",
+    "@xl/tree:*:relative @xl/tree:*:before:absolute @xl/tree:*:before:-start-3 @xl/tree:*:before:top-4 @xl/tree:*:before:w-3 @xl/tree:*:before:border-t @xl/tree:*:before:border-input",
+    "@xl/tree:*:after:absolute @xl/tree:*:after:-start-3 @xl/tree:*:after:-top-2 @xl/tree:*:after:bottom-0 @xl/tree:*:after:border-s @xl/tree:*:after:border-input",
     "@xl/tree:*:first:after:top-4 @xl/tree:*:last:after:bottom-auto @xl/tree:*:last:after:h-6 @xl/tree:*:only:after:hidden",
   ),
   node: "w-full @xl/tree:w-40 @xl/tree:shrink-0",
@@ -63,9 +63,9 @@ const TREE_OF_4: ILayout = {
   children: cn(
     LIST.children,
     "relative @3xl/tree:ms-0 @3xl/tree:border-s-0 @3xl/tree:ps-6",
-    "@3xl/tree:before:absolute @3xl/tree:before:start-0 @3xl/tree:before:top-4 @3xl/tree:before:w-3 @3xl/tree:before:border-t @3xl/tree:before:border-border",
-    "@3xl/tree:*:relative @3xl/tree:*:before:absolute @3xl/tree:*:before:-start-3 @3xl/tree:*:before:top-4 @3xl/tree:*:before:w-3 @3xl/tree:*:before:border-t @3xl/tree:*:before:border-border",
-    "@3xl/tree:*:after:absolute @3xl/tree:*:after:-start-3 @3xl/tree:*:after:-top-2 @3xl/tree:*:after:bottom-0 @3xl/tree:*:after:border-s @3xl/tree:*:after:border-border",
+    "@3xl/tree:before:absolute @3xl/tree:before:start-0 @3xl/tree:before:top-4 @3xl/tree:before:w-3 @3xl/tree:before:border-t @3xl/tree:before:border-input",
+    "@3xl/tree:*:relative @3xl/tree:*:before:absolute @3xl/tree:*:before:-start-3 @3xl/tree:*:before:top-4 @3xl/tree:*:before:w-3 @3xl/tree:*:before:border-t @3xl/tree:*:before:border-input",
+    "@3xl/tree:*:after:absolute @3xl/tree:*:after:-start-3 @3xl/tree:*:after:-top-2 @3xl/tree:*:after:bottom-0 @3xl/tree:*:after:border-s @3xl/tree:*:after:border-input",
     "@3xl/tree:*:first:after:top-4 @3xl/tree:*:last:after:bottom-auto @3xl/tree:*:last:after:h-6 @3xl/tree:*:only:after:hidden",
   ),
   node: "w-full @3xl/tree:w-40 @3xl/tree:shrink-0",
@@ -83,14 +83,14 @@ function getLayout(nodes: readonly ITreeDiagramNode[]): ILayout {
 }
 
 const NODE_CLASSES: Record<TreeDiagramState, string> = {
-  done: "text-muted-foreground",
+  done: "border-input",
   current: "border-foreground font-semibold",
   attention: "border-warning",
-  planned: "border-dashed text-muted-foreground",
+  planned: "border-dashed border-input",
 };
 const STATE_ICONS: Partial<Record<TreeDiagramState, ReactElement>> = {
-  done: <CheckIcon aria-hidden className="mt-0.5 size-3.5 shrink-0" />,
-  attention: <TriangleAlertIcon aria-hidden className="mt-0.5 size-3.5 shrink-0" />,
+  done: <CheckIcon aria-hidden className="mt-0.5 size-3.5 shrink-0 text-success" />,
+  attention: <TriangleAlertIcon aria-hidden className="mt-0.5 size-3.5 shrink-0 text-warning" />,
 };
 
 function Node({ node, className }: { node: ITreeDiagramNode; className: string }): ReactElement {
@@ -101,7 +101,7 @@ function Node({ node, className }: { node: ITreeDiagramNode; className: string }
       {STATE_ICONS[state]}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="break-words">{label}</span>
-        <span className="line-clamp-3 text-xs font-normal break-words">
+        <span className="line-clamp-3 text-xs font-normal break-words text-muted-foreground">
           {/* The check mark says "done" already; any other state is worth its words. */}
           <span className={cn(state === "done" && detail != null && "sr-only")}>{stateLabel}</span>
           {detail != null && (
@@ -111,14 +111,14 @@ function Node({ node, className }: { node: ITreeDiagramNode; className: string }
             </>
           )}
         </span>
-        {note != null && <span className="text-xs font-normal break-words">{note}</span>}
+        {note != null && <span className="text-xs font-normal break-words text-muted-foreground">{note}</span>}
       </span>
       {action && (
         <>
           <span id={actionId} hidden>
             {action.label}
           </span>
-          <span aria-hidden className="mt-0.5 shrink-0 [&_svg]:size-3.5">
+          <span aria-hidden className="mt-0.5 shrink-0 text-muted-foreground [&_svg]:size-3.5">
             {action.icon}
           </span>
         </>
@@ -142,10 +142,7 @@ function Node({ node, className }: { node: ITreeDiagramNode; className: string }
       data-slot="tree-diagram-node"
       data-state={state}
       aria-describedby={actionId}
-      className={cn(
-        classes,
-        "outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring",
-      )}
+      className={cn(classes, "hover:bg-accent hover:text-accent-foreground")}
       onClick={action.onSelect}
     >
       {content}

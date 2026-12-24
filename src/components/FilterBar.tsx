@@ -1,10 +1,10 @@
 import type { ILabelValue } from "../options/types.js";
 import type { ReactElement } from "react";
-import { SearchIcon, XIcon } from "lucide-react";
+import { XIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "./InputGroup.js";
 import { OptionSelect } from "./OptionSelect.js";
 import { Button } from "./Button.js";
+import { SearchField } from "./SearchField.js";
 type FilterDefinition = {
   id: string;
   label: string;
@@ -41,18 +41,13 @@ function FilterBar({
       data-density={density}
       className="flex min-w-0 flex-wrap items-center gap-2"
     >
-      <InputGroup className="w-auto min-w-48 flex-1">
-        <InputGroupAddon>
-          <SearchIcon aria-hidden="true" />
-        </InputGroupAddon>
-        <InputGroupInput
-          aria-label={`Search ${label}`}
-          type="search"
-          placeholder={searchPlaceholder}
-          value={search}
-          onChange={(event) => onSearchChange(event.target.value)}
-        />
-      </InputGroup>
+      <SearchField
+        className="w-auto min-w-48 flex-1"
+        label={`Search ${label}`}
+        placeholder={searchPlaceholder}
+        value={search}
+        onValueChange={onSearchChange}
+      />
       {filters.map((filter) => (
         <OptionSelect
           key={filter.id}

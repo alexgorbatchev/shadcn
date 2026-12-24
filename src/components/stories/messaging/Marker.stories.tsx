@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { MouseEvent } from "react";
 import { useState } from "react";
-import { GitBranchIcon } from "lucide-react";
+import { CheckIcon, GitBranchIcon } from "lucide-react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Marker, MarkerContent, MarkerIcon } from "../../Marker";
 import { Button } from "../../Button";
 import { Spinner } from "../../Spinner";
+import { getFirstLine, getOffsetFromFirstLine } from "../geometry";
 
 const meta: Meta<typeof Marker> = {
   title: "@alexgorbatchev/shadcn/components/messaging/Marker",
@@ -34,7 +35,10 @@ export const Shimmer: Story = {
             {isRunning ? "Preparing response…" : "Response ready"}
           </MarkerContent>
         </Marker>
-        <Button onClick={() => setRunning(false)}>Finish response</Button>
+        <Button onClick={() => setRunning(false)}>
+          <CheckIcon data-icon="inline-start" />
+          Finish response
+        </Button>
       </div>
     );
   },
@@ -156,6 +160,24 @@ export const LongSeparator: Story = {
     await expect(bounds.height).toBeGreaterThan(Number.parseFloat(getComputedStyle(content).lineHeight));
   },
 };
+/** Text of several lines keeps the icon on its first line. */
+export const WrappingText: Story = {
+  args: { className: "w-48", "aria-label": "Branch activity" },
+  render: (args) => (
+    <Marker {...args}>
+      <MarkerIcon>
+        <GitBranchIcon />
+      </MarkerIcon>
+      <MarkerContent>Switched to a new branch and moved the open changes there</MarkerContent>
+    </Marker>
+  ),
+  play: async ({ canvasElement }) => {
+    const marker = within(canvasElement).getByLabelText("Branch activity");
+    const content = within(marker).getByText(/^Switched to a new branch/);
+    await expect(content.getBoundingClientRect().height).toBeGreaterThan(getFirstLine(content).height * 1.5);
+    await expect(getOffsetFromFirstLine(marker.querySelector("svg") as SVGElement, content)).toBeLessThanOrEqual(1);
+  },
+};
 export const RightToLeftSeparatorWithIcon: Story = {
   ...SeparatorWithIcon,
   args: { ...SeparatorWithIcon.args, dir: "rtl" },
@@ -178,7 +200,10 @@ function StatusExample() {
         </MarkerIcon>
         <MarkerContent>{isRunning ? "Checking the logs…" : "Logs checked"}</MarkerContent>
       </Marker>
-      <Button onClick={() => setIsRunning(false)}>Finish check</Button>
+      <Button onClick={() => setIsRunning(false)}>
+        <CheckIcon data-icon="inline-start" />
+        Finish check
+      </Button>
     </div>
   );
 }

@@ -6,7 +6,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { MessageContext } from "../message/MessageContext.js";
 import { cn } from "../utils/cn.js";
 import { ChevronRightIcon } from "lucide-react";
-import { buttonVariants } from "./Button.js";
+import { IconText } from "./IconText.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "./Collapsible.js";
 
 type MessageGroupProps = ComponentProps<"div"> & IDensityProps;
@@ -157,17 +157,23 @@ function MessageThreadSummary({ density, className, children, ...props }: Messag
       data-density={density}
       data-slot="message-thread-summary"
       className={cn(
-        buttonVariants({ variant: "link", size: "inline" }),
-        "group/message-thread-summary w-fit max-w-full justify-start text-xs whitespace-normal text-muted-foreground",
+        // The row keeps the density's list-row height, so it is easy to press; its padding clears the focus outline.
+        "group/message-thread-summary -mx-1.5 inline-flex min-h-(--ag-item-min-h) w-fit max-w-[calc(100%+var(--spacing)*3)] items-center rounded-sm px-1.5 py-1 text-start text-xs font-medium text-muted-foreground underline-offset-4 -outline-offset-2 hover:text-foreground hover:underline",
         className,
       )}
       {...props}
     >
-      <ChevronRightIcon
-        aria-hidden="true"
-        className="size-3 shrink-0 group-aria-expanded/message-thread-summary:rotate-90 motion-reduce:transition-none"
-      />
-      {children}
+      <IconText
+        gap="xs"
+        startEnhancer={
+          <ChevronRightIcon
+            aria-hidden="true"
+            className="size-3 group-aria-expanded/message-thread-summary:rotate-90 rtl:not-group-aria-expanded/message-thread-summary:rotate-180"
+          />
+        }
+      >
+        {children}
+      </IconText>
     </CollapsibleTrigger>
   );
 }

@@ -4,7 +4,7 @@ import { AnalyticsLink } from "../../analytics/AnalyticsLink.js";
 import { OptionSelect } from "../../OptionSelect.js";
 import type { PropsWithChildren, ReactElement } from "react";
 import { type ComponentProps, type ReactNode } from "react";
-import { type FC, useId, isValidElement } from "react";
+import { type FC, useId, useLayoutEffect, useState, isValidElement } from "react";
 import { useAuiState } from "@assistant-ui/store";
 import {
   McpAddFormPrimitive,
@@ -90,7 +90,6 @@ export function McpConfigDialog({ children }: McpConfigDialog.Props): ReactEleme
         <McpManagerPrimitive.Root>
           <div className="flex flex-col gap-4">
             <ConnectorsSection />
-            <Separator />
             <CustomServersSection />
           </div>
         </McpManagerPrimitive.Root>
@@ -124,14 +123,43 @@ function McpAuthSelect({ id, value, onChange }: McpAuthSelectProps): ReactElemen
   );
 }
 
-const ConnectorsSection: FC = () => {
+type McpTextFieldProps = ComponentProps<typeof Input> & {
+  /** Called while this field shows the form's error, and again when it stops. */
+  onInvalidChange: (isInvalid: boolean) => void;
+};
+
+/**
+ * The control inside a form primitive's `asChild` slot. The primitive marks the field its error belongs to with
+ * `aria-invalid` and points `aria-describedby` at the message, so the message is drawn under that field.
+ */
+function McpTextField({ onInvalidChange, ...props }: McpTextFieldProps): ReactElement {
+  const isInvalid = props["aria-invalid"] === true || props["aria-invalid"] === "true";
+  useLayoutEffect(() => {
+    if (!isInvalid) return undefined;
+    onInvalidChange(true);
+    return () => onInvalidChange(false);
+  }, [isInvalid, onInvalidChange]);
   return (
-    <section className="aui-mcp-connectors flex flex-col gap-2">
-      <SectionTitle>Connectors</SectionTitle>
-      <div className="flex flex-col gap-2">
-        <McpManagerPrimitive.Connectors>{() => <ServerCard />}</McpManagerPrimitive.Connectors>
-      </div>
-    </section>
+    <>
+      <Input {...props} />
+      {isInvalid && <McpAddFormPrimitive.Error className="text-sm text-destructive" />}
+    </>
+  );
+}
+
+const ConnectorsSection: FC = () => {
+  const hasConnectors = useAuiState((s) => s.mcp.connectors.length > 0);
+  if (!hasConnectors) return null;
+  return (
+    <>
+      <section className="aui-mcp-connectors flex flex-col gap-2">
+        <SectionTitle>Connectors</SectionTitle>
+        <div className="flex flex-col gap-2">
+          <McpManagerPrimitive.Connectors>{() => <ServerCard />}</McpManagerPrimitive.Connectors>
+        </div>
+      </section>
+      <Separator />
+    </>
   );
 };
 const CustomServersSection: FC = () => {
@@ -272,6 +300,7 @@ const ServerActions: FC = () => {
 };
 const AddServerForm: FC<AddServerFormContract> = ({ onClose }) => {
   const formId = useId();
+  const [hasFieldError, setHasFieldError] = useState(false);
   const fieldIds = {
     name: `${formId}-name`,
     url: `${formId}-url`,
@@ -292,12 +321,12 @@ const AddServerForm: FC<AddServerFormContract> = ({ onClose }) => {
         </div>
         <FormRow label="Name" htmlFor={fieldIds.name}>
           <McpAddFormPrimitive.NameField autoFocus id={fieldIds.name} asChild>
-            <Input placeholder="My MCP server" />
+            <McpTextField placeholder="My MCP server" onInvalidChange={setHasFieldError} />
           </McpAddFormPrimitive.NameField>
         </FormRow>
         <FormRow label="URL" htmlFor={fieldIds.url}>
           <McpAddFormPrimitive.UrlField id={fieldIds.url} asChild>
-            <Input placeholder="https://example.com/mcp" />
+            <McpTextField placeholder="https://example.com/mcp" onInvalidChange={setHasFieldError} />
           </McpAddFormPrimitive.UrlField>
         </FormRow>
         <FormRow label="Auth" htmlFor={fieldIds.auth}>
@@ -310,7 +339,7 @@ const AddServerForm: FC<AddServerFormContract> = ({ onClose }) => {
             authType === "bearer" ? (
               <FormRow label="Bearer token" htmlFor={fieldIds.bearerToken}>
                 <McpAddFormPrimitive.BearerTokenField id={fieldIds.bearerToken} asChild>
-                  <Input />
+                  <McpTextField onInvalidChange={setHasFieldError} />
                 </McpAddFormPrimitive.BearerTokenField>
               </FormRow>
             ) : authType === "oauth" ? (
@@ -322,10 +351,10 @@ const AddServerForm: FC<AddServerFormContract> = ({ onClose }) => {
             ) : null
           }
         </McpAddFormPrimitive.AuthFields>
-        <McpAddFormPrimitive.Error className="text-destructive text-sm" />
+        {!hasFieldError && <McpAddFormPrimitive.Error className="text-destructive text-sm" />}
         <div className="flex justify-end gap-2">
           <McpAddFormPrimitive.Cancel asChild>
-            <Button type="button" variant="ghost">
+            <Button type="button" variant="outline">
               <XIcon aria-hidden="true" data-icon="inline-start" />
               Cancel
             </Button>

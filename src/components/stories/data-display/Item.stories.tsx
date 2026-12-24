@@ -2,7 +2,16 @@ import type { Separator } from "@base-ui/react/separator";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { useState, type MouseEvent } from "react";
-import { ChevronRightIcon, FileIcon } from "lucide-react";
+import {
+  CheckIcon,
+  ChevronRightIcon,
+  ExternalLinkIcon,
+  FileIcon,
+  PlayIcon,
+  RotateCwIcon,
+  UserIcon,
+  UserPlusIcon,
+} from "lucide-react";
 import { Button } from "../../Button";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../../Avatar";
 import {
@@ -54,7 +63,10 @@ export const Default: Story = {
             <ItemDescription>Shared notes for the team.</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button onClick={() => setSaved(true)}>Save notes</Button>
+            <Button onClick={() => setSaved(true)}>
+              <CheckIcon aria-hidden="true" data-icon="inline-start" />
+              Save notes
+            </Button>
           </ItemActions>
           <ItemFooter>
             <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
@@ -267,6 +279,7 @@ export const NativeSeparatorCallback: Story = {
           </ItemContent>
           <ItemActions>
             <Button onClick={() => setOrientation(orientation === "horizontal" ? "vertical" : "horizontal")}>
+              <RotateCwIcon aria-hidden="true" data-icon="inline-start" />
               Change separator orientation
             </Button>
           </ItemActions>
@@ -336,6 +349,7 @@ export const WithAvatar: Story = {
       </ItemContent>
       <ItemActions>
         <Button variant="outline" onClick={onOpenProfile}>
+          <ExternalLinkIcon aria-hidden="true" data-icon="inline-start" />
           Open profile
         </Button>
       </ItemActions>
@@ -374,6 +388,7 @@ export const WithAvatarGroup: Story = {
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm" onClick={() => setInvited(true)}>
+            <UserPlusIcon aria-hidden="true" data-icon="inline-start" />
             Invite team
           </Button>
         </ItemActions>
@@ -539,6 +554,7 @@ export const StretchedLink: Story = {
       </ItemContent>
       <ItemActions>
         <Button variant="outline" onClick={stretchedLinkPlay}>
+          <PlayIcon aria-hidden="true" data-icon="inline-start" />
           Play sample
         </Button>
       </ItemActions>
@@ -638,7 +654,10 @@ export const InDropdown: Story = {
     return (
       <div>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline" />}>Choose owner</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>
+            <UserIcon aria-hidden="true" data-icon="inline-start" />
+            Choose owner
+          </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuGroup>
               <DropdownMenuItem onClick={() => setOwner("Alex")}>

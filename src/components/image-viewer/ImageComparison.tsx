@@ -385,7 +385,7 @@ export function ImageComparison({
     content = (
       <div
         data-slot="image-comparison-panes"
-        className={cn("flex min-h-0 min-w-0 flex-1", orientation === "vertical" ? "flex-col gap-2" : "flex-row gap-3")}
+        className={cn("flex min-h-0 min-w-0 flex-1", orientation === "vertical" ? "flex-col" : "flex-row")}
       >
         <ComparisonPane header={<span>{beforeLabel}</span>}>
           <ImageViewport

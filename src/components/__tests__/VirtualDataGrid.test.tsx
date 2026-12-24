@@ -233,3 +233,14 @@ test("fill grid consumes remaining space and keeps headers visible while scrolli
     )
     .toBeLessThanOrEqual(1);
 });
+
+test("a resize line stands on its column's edge, the last one on the table's", async () => {
+  const screen = await render(<VirtualDataGridExample files={fixture_gridFiles} width={720} />);
+  for (const name of ["Kind", "Size"]) {
+    const handle = screen.getByRole("separator", { name: `Resize ${name}` }).element();
+    const header = screen.getByRole("columnheader", { name }).element().getBoundingClientRect();
+    // The line is the handle's ::after, laid out at the end of its box.
+    expect(getComputedStyle(handle).justifyContent).toMatch(/end$/);
+    expect(handle.getBoundingClientRect().right).toBeCloseTo(header.right, 0);
+  }
+});

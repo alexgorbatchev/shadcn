@@ -134,7 +134,7 @@ function EmailCodeAuthForm({
             aria-busy={pending !== null}
           >
             <FieldGroup>
-              <Field>
+              <Field data-disabled={isBusy}>
                 <FieldLabel htmlFor={`${idPrefix}-email`}>Email</FieldLabel>
                 <Input
                   id={`${idPrefix}-email`}
@@ -168,7 +168,7 @@ function EmailCodeAuthForm({
             aria-busy={pending !== null}
           >
             <FieldGroup>
-              <Field>
+              <Field data-disabled={isBusy}>
                 <FieldLabel htmlFor={`${idPrefix}-code`}>Verification code</FieldLabel>
                 <InputOTP
                   id={`${idPrefix}-code`}

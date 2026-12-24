@@ -1,17 +1,10 @@
 import { useEffect, useMemo, useReducer, useRef, useState, type FC, type JSX } from "react";
 import { useShikiHighlighter, type ShikiHighlighterProps as ReactShikiHighlighterProps } from "react-shiki/core";
-import {
-  createHighlighterCore,
-  createCssVariablesTheme,
-  guessEmbeddedLanguages,
-  type HighlighterCore,
-  type LanguageInput,
-  type ThemeInput,
-} from "shiki/core";
-import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
+import { guessEmbeddedLanguages, type HighlighterCore, type LanguageInput, type ThemeInput } from "shiki/core";
 import { bundledLanguages } from "shiki/langs";
 import { bundledThemes } from "shiki/themes";
 import { cn } from "../../../utils/cn.js";
+import { findBundled, getHighlighter, semanticCodeTheme, type CodeEngine } from "../utils/codeHighlighter.js";
 /**
  * Props for the ShikiHighlighter component
  */
@@ -24,7 +17,7 @@ export type ShikiHighlighterProps = Omit<ReactShikiHighlighterProps, "children" 
 };
 const containerClassName = "aui-shiki-base";
 const codeClassName =
-  "overflow-x-auto rounded-b-md border border-t-0 border-border/50 p-2 font-mono text-base leading-relaxed";
+  "overflow-x-auto rounded-md border border-border/50 p-2 font-mono text-base leading-relaxed focus-visible:-outline-offset-2 in-[.aui-code-header-root+*]:rounded-t-none in-[.aui-code-header-root+*]:border-t-0";
 const assistantUiCodeTransformer: NonNullable<ReactShikiHighlighterProps["transformers"]>[number] = {
   name: "assistant-ui:code-surface",
   pre(node) {
@@ -32,39 +25,6 @@ const assistantUiCodeTransformer: NonNullable<ReactShikiHighlighterProps["transf
     return node;
   },
 };
-const semanticCodeTheme = createCssVariablesTheme({
-  name: "assistant-ui-semantic",
-  variablePrefix: "--assistant-code-",
-  variableDefaults: {
-    foreground: "var(--foreground)",
-    background: "var(--secondary)",
-    "token-constant": "var(--warning)",
-    "token-string": "var(--success)",
-    "token-comment": "var(--muted-foreground)",
-    "token-keyword": "var(--primary)",
-    "token-parameter": "var(--foreground)",
-    "token-function": "var(--primary)",
-    "token-string-expression": "var(--success)",
-    "token-punctuation": "var(--muted-foreground)",
-    "token-link": "var(--primary)",
-    "ansi-black": "var(--foreground)",
-    "ansi-red": "var(--destructive)",
-    "ansi-green": "var(--success)",
-    "ansi-yellow": "var(--warning)",
-    "ansi-blue": "var(--primary)",
-    "ansi-magenta": "var(--primary)",
-    "ansi-cyan": "var(--foreground)",
-    "ansi-white": "var(--foreground)",
-    "ansi-bright-black": "var(--muted-foreground)",
-    "ansi-bright-red": "var(--destructive)",
-    "ansi-bright-green": "var(--success)",
-    "ansi-bright-yellow": "var(--warning)",
-    "ansi-bright-blue": "var(--primary)",
-    "ansi-bright-magenta": "var(--primary)",
-    "ansi-bright-cyan": "var(--foreground)",
-    "ansi-bright-white": "var(--foreground)",
-  },
-});
 type PlainCodeProps = {
   code: string;
 };
@@ -89,33 +49,13 @@ const createHighlightedLinesTransformer = (
   };
 };
 type HighlighterOptions = Omit<ReactShikiHighlighterProps, "children" | "language" | "theme">;
-type Engine = NonNullable<ReactShikiHighlighterProps["engine"]>;
 type CodeProps = {
   code: string;
   language: ShikiHighlighterProps["language"];
   theme: NonNullable<ShikiHighlighterProps["theme"]>;
   options: HighlighterOptions;
 };
-const namedEngines = {
-  javascript: () => createJavaScriptRegexEngine(),
-  oniguruma: () =>
-    import("shiki/engine/oniguruma").then(({ createOnigurumaEngine }) => createOnigurumaEngine(import("shiki/wasm"))),
-};
-const namedEngineKeys = { javascript: {}, oniguruma: {} };
-const highlighters = new WeakMap<object, Promise<HighlighterCore>>();
 const attemptedLoads = new WeakMap<HighlighterCore, Set<unknown>>();
-const getHighlighter = (engine: Engine) => {
-  const key = typeof engine === "string" ? namedEngineKeys[engine] : engine;
-  const cached = highlighters.get(key);
-  if (cached) return cached;
-  const highlighter = createHighlighterCore({
-    engine: typeof engine === "string" ? namedEngines[engine]() : engine,
-  });
-  highlighters.set(key, highlighter);
-  highlighter.catch(() => highlighters.delete(key));
-  return highlighter;
-};
-const findBundled = <T,>(bundle: Record<string, T>, id: string) => (Object.hasOwn(bundle, id) ? bundle[id] : undefined);
 type PendingLoad = {
   key: string;
   inputs: unknown[];
@@ -174,17 +114,11 @@ const findPendingLoad = (highlighter: HighlighterCore, { code, language, theme, 
   }
   return pending;
 };
-/**
- * Keeps one Shiki highlighter per RegExp engine, unlike react-shiki's page-wide
- * singleton, so an explicit `engine` is honored. The JavaScript engine is the
- * default because the Oniguruma engine compiles WebAssembly, which a Content
- * Security Policy without 'wasm-unsafe-eval' blocks.
- */
 type ResolvedHighlighter = {
-  engine: Engine;
+  engine: CodeEngine;
   highlighter: HighlighterCore;
 };
-const useEngineHighlighter = (engine: Engine, props: CodeProps) => {
+const useEngineHighlighter = (engine: CodeEngine, props: CodeProps) => {
   const [resolved, setResolved] = useState<ResolvedHighlighter>();
   const [, rerender] = useReducer((count: number) => count + 1, 0);
   const [failedKey, setFailedKey] = useState<string>();
@@ -232,7 +166,7 @@ const ShikiCode: FC<CodeProps> = ({ code, language, theme, options }) => {
   return <>{highlighted ?? <PlainCode code={code} />}</>;
 };
 type EngineCodeProps = CodeProps & {
-  engine: Engine;
+  engine: CodeEngine;
 };
 const EngineCode: FC<EngineCodeProps> = ({ engine, ...props }) => {
   const highlighter = useEngineHighlighter(engine, props);

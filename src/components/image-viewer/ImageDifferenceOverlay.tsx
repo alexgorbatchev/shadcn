@@ -10,8 +10,17 @@ interface IImageDifferenceOverlayProps {
 
 const REGION_PADDING_PX = 8;
 
-function toPercent(value: number, total: number): string {
-  return `${(value / total) * 100}%`;
+/** What an outline draws outside its region: a 1px gap, a 3px line and the start of its halo. */
+const OUTLINE_REACH = "5px";
+
+/**
+ * Where a region starts and how long it runs along one axis. At the image's edge the region draws in by the width of
+ * its outline, so a stage that ends there never cuts a side off.
+ */
+function getSpan(start: number, length: number, total: number): { start: string; length: string } {
+  const [from, to] = [(start / total) * 100, ((start + length) / total) * 100];
+  const startEdge = `max(${OUTLINE_REACH}, ${from}%)`;
+  return { start: startEdge, length: `calc(min(100% - ${OUTLINE_REACH}, ${to}%) - ${startEdge})` };
 }
 
 /** Expands a diff bounding box outward so dashed strokes stay clear of changed text glyphs at low zoom. */
@@ -32,6 +41,8 @@ export function ImageDifferenceOverlay({ diff, activeIndex }: IImageDifferenceOv
     <div data-slot="image-difference-overlay" aria-hidden="true" className="pointer-events-none absolute inset-0">
       {diff.regions.map((region, index) => {
         const padded = padRegion(region, diff);
+        const horizontal = getSpan(padded.x, padded.width, diff.width);
+        const vertical = getSpan(padded.y, padded.height, diff.height);
         return (
           <ImageRegionMarker
             key={`${region.x}:${region.y}:${region.width}:${region.height}`}
@@ -39,10 +50,10 @@ export function ImageDifferenceOverlay({ diff, activeIndex }: IImageDifferenceOv
             variant="difference"
             active={index === activeIndex}
             region={{
-              left: toPercent(padded.x, diff.width),
-              top: toPercent(padded.y, diff.height),
-              width: toPercent(padded.width, diff.width),
-              height: toPercent(padded.height, diff.height),
+              left: horizontal.start,
+              top: vertical.start,
+              width: horizontal.length,
+              height: vertical.length,
             }}
           />
         );

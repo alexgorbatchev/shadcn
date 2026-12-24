@@ -1,3 +1,4 @@
+import { createColumnHelper, useTable } from "@tanstack/react-table";
 import type { ReactElement } from "react";
 import { expect, onTestFinished, test } from "vitest";
 import { render } from "vitest-browser-react";
@@ -6,8 +7,11 @@ import { contrast, minimumBoundaryContrast, paint, surfaceBehind } from "../../.
 import type { Density } from "../../density/types";
 import type { ThemePreset } from "../../theme/types";
 import { Button } from "../Button";
+import { ChoiceTable } from "../ChoiceTable";
+import { DataGrid, DataGridSelectCell, DataGridSelectHeader, dataGridFeatures } from "../data-grid";
 import { DensityProvider } from "../DensityProvider";
-import { Table, TableBody, TableCell, TableRow } from "../Table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../Table";
+import { TableSortButton } from "../TableSortButton";
 import { ThemeProvider } from "../ThemeProvider";
 import { VirtualDataGridExample, fixture_gridFiles } from "../stories/fixtures";
 import "../../../.storybook/preview.css";
@@ -143,29 +147,170 @@ test("Tab into a scrolled data grid shows the cursor row's whole ring below the 
   expect(row.getBoundingClientRect().bottom).toBeLessThanOrEqual(viewport.getBoundingClientRect().bottom);
 });
 
-/** The horizontal offset of an element's first visible inset shadow; its sign names the side the edge is drawn on. */
-function edgeOffset(element: Element): number {
-  const offset = /(-?[1-9]\d*)px 0px 0px 0px inset/.exec(getComputedStyle(element).boxShadow)?.[1];
-  if (offset === undefined) throw new Error("Expected an inset shadow");
-  return Number(offset);
+/** How far an element's visible inset shadows reach; the sign names the side the marks are drawn on. */
+function edgeReach(element: Element): number {
+  const offsets = [...getComputedStyle(element).boxShadow.matchAll(/(-?[1-9]\d*)px 0px 0px 0px inset/g)].map(
+    ([, offset]) => Number(offset),
+  );
+  const reach = Math.max(...offsets.map((offset) => Math.abs(offset)));
+  if (!Number.isFinite(reach)) throw new Error("Expected an inset shadow");
+  return reach * Math.sign(offsets[0] ?? 0);
+}
+
+interface IMarkedRowsProps {
+  dir: "ltr" | "rtl";
+  density?: Density;
+}
+
+function MarkedRows({ dir, density = "comfortable" }: IMarkedRowsProps): ReactElement {
+  return (
+    <DensityProvider density={density}>
+      <Table aria-label="Deployments" dir={dir} className="[&_tr]:transition-none">
+        <TableHeader>
+          <TableRow stripe={undefined}>
+            <TableHead>Name</TableHead>
+            <TableHead>State</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          <TableRow stripe={undefined}>
+            <TableCell>Plain</TableCell>
+            <TableCell>Ready</TableCell>
+          </TableRow>
+          <TableRow aria-selected stripe={undefined}>
+            <TableCell>Selected</TableCell>
+            <TableCell>Ready</TableCell>
+          </TableRow>
+          <TableRow stripe="rgb(0, 144, 255)">
+            <TableCell>Striped</TableCell>
+            <TableCell>Ready</TableCell>
+          </TableRow>
+          <TableRow aria-selected stripe="rgb(0, 144, 255)">
+            <TableCell>Both</TableCell>
+            <TableCell>Ready</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </DensityProvider>
+  );
 }
 
 test.each([
   ["ltr", 1],
   ["rtl", -1],
-] as const)("the selection edge and the stripe are drawn at the leading edge in %s", async (dir, side) => {
+] as const)(
+  "the selection edge and the stripe are drawn at the leading edge in %s on an English page",
+  async (dir, side) => {
+    document.documentElement.lang = "en";
+    onTestFinished(() => document.documentElement.removeAttribute("lang"));
+    const screen = await render(<MarkedRows dir={dir} />);
+    expect(edgeReach(screen.getByRole("row", { name: "Selected" }).element())).toBe(3 * side);
+    expect(edgeReach(screen.getByRole("cell", { name: "Striped" }).element())).toBe(4 * side);
+    expect(edgeReach(screen.getByRole("row", { name: "Both" }).element())).toBe(3 * side);
+    expect(edgeReach(screen.getByRole("cell", { name: "Both" }).element())).toBe(7 * side);
+  },
+);
+
+test("a choice table draws its selection edge on the right in a right-to-left table on an English page", async () => {
+  document.documentElement.lang = "en";
+  onTestFinished(() => document.documentElement.removeAttribute("lang"));
   const screen = await render(
-    <Table aria-label="Deployments" dir={dir} className="[&_tr]:transition-none">
-      <TableBody>
-        <TableRow aria-selected>
-          <TableCell>Selected</TableCell>
+    <div dir="rtl">
+      <ChoiceTable
+        label="Plans"
+        columns={[{ id: "name", header: "Name" }]}
+        rows={[{ id: "team", label: "Team", cells: ["Team"] }]}
+        value="team"
+        onValueChange={() => undefined}
+      />
+    </div>,
+  );
+  expect(edgeReach(screen.getByRole("row", { name: "Team" }).element())).toBe(-3);
+});
+
+function textBox(element: Element): DOMRect {
+  const range = document.createRange();
+  range.selectNodeContents(element);
+  return range.getBoundingClientRect();
+}
+
+test.each(densities)(
+  "a stripe and a selection edge leave a gap before the text without moving a column at %s density",
+  async (density) => {
+    const screen = await render(<MarkedRows dir="ltr" density={density} />);
+    const both = screen.getByRole("cell", { name: "Both" }).element();
+    expect(textBox(both).left - both.getBoundingClientRect().left - edgeReach(both)).toBeGreaterThanOrEqual(4);
+    const starts = ["Name", "Plain", "Selected", "Striped", "Both"].map(
+      (text) => textBox(screen.getByText(text, { exact: true }).element()).left,
+    );
+    for (const start of starts) expect(start).toBeCloseTo(starts[0] ?? 0, 1);
+  },
+);
+
+test("an end-aligned sortable header's icon ends on the same edge as the numbers below it", async () => {
+  const screen = await render(
+    <Table aria-label="Files">
+      <TableHeader>
+        <TableRow>
+          <TableHead textAlign="end">
+            <TableSortButton>Size</TableSortButton>
+          </TableHead>
         </TableRow>
-        <TableRow stripe="rgb(0, 144, 255)">
-          <TableCell>Striped</TableCell>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell textAlign="end">1,204</TableCell>
         </TableRow>
       </TableBody>
     </Table>,
   );
-  expect(edgeOffset(screen.getByRole("row", { name: "Selected" }).element())).toBe(3 * side);
-  expect(edgeOffset(screen.getByRole("cell", { name: "Striped" }).element())).toBe(4 * side);
+  // The drawing inside the icon, not the icon's box, is what lines up.
+  const strokes = [...screen.getByRole("button", { name: "Size" }).element().querySelectorAll("svg path")];
+  expect(strokes.length).toBeGreaterThan(0);
+  const drawingRight = Math.max(...strokes.map((stroke) => stroke.getBoundingClientRect().right));
+  const numberRight = textBox(screen.getByRole("cell", { name: "1,204" }).element()).right;
+  expect(Math.abs(drawingRight - numberRight)).toBeLessThanOrEqual(1);
+});
+
+interface IPerson {
+  id: string;
+  name: string;
+  email: string;
+}
+
+const people: IPerson[] = [
+  { id: "alex", name: "Alex", email: "alex@example.com" },
+  { id: "zoe", name: "Zoe", email: "zoe@example.com" },
+];
+const helper = createColumnHelper<typeof dataGridFeatures, IPerson>();
+const personColumns = helper.columns([
+  helper.display({
+    id: "select",
+    header: ({ table }) => <DataGridSelectHeader table={table} />,
+    cell: ({ row, table }) => <DataGridSelectCell table={table} row={row} label={`Select ${row.original.name}`} />,
+  }),
+  helper.accessor("name", { header: "Name" }),
+  helper.accessor("email", { header: "Email" }),
+]);
+
+function PeopleGrid({ data, loading }: { data: IPerson[]; loading: boolean }): ReactElement {
+  const table = useTable({ features: dataGridFeatures, columns: personColumns, data, getRowId: (row) => row.id });
+  return (
+    <div className="w-160">
+      <DataGrid table={table} label="People" loading={loading} pagination={false} />
+    </div>
+  );
+}
+
+test("the column after the checkboxes starts at the same place with rows, while loading and with no results", async () => {
+  const noPeople: IPerson[] = [];
+  const screen = await render(<PeopleGrid data={people} loading={false} />);
+  const nameLeft = () => screen.getByRole("columnheader", { name: "Name" }).element().getBoundingClientRect().left;
+  const withRows = nameLeft();
+  await screen.rerender(<PeopleGrid data={people} loading />);
+  await expect.element(screen.getByText("Loading People…")).toBeInTheDocument();
+  expect(nameLeft()).toBeCloseTo(withRows, 0);
+  await screen.rerender(<PeopleGrid data={noPeople} loading={false} />);
+  await expect.element(screen.getByText("No results.")).toBeVisible();
+  expect(nameLeft()).toBeCloseTo(withRows, 0);
 });

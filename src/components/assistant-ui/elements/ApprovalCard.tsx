@@ -1,11 +1,13 @@
 import { useId, type ComponentProps, type JSX, type ReactNode } from "react";
-import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import { CheckCheckIcon, CheckIcon, TerminalIcon, XIcon } from "lucide-react";
 
 import { Button } from "../../Button.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 import type { ILabelValue } from "../../../options/types.js";
+import { cn } from "../../../utils/cn.js";
+import { card } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 
 export type ApprovalState = "request" | "running" | "done" | "denied";
 
@@ -66,10 +68,10 @@ export function ApprovalCard({
       data-variant={variant}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
-      className="flex w-full max-w-sm flex-col gap-2 rounded-md border border-frame-edge bg-card p-2 text-card-foreground shadow-frame"
+      className={cn(card, "max-w-sm gap-3")}
     >
       <div className="flex items-start gap-2">
-        <RowIcon text="lg">
+        <RowIcon text="base">
           {icon ?? (
             <TerminalIcon
               aria-hidden="true"
@@ -78,19 +80,19 @@ export function ApprovalCard({
           )}
         </RowIcon>
         <div className="flex min-w-0 flex-col">
-          <p id={titleId} className="text-lg font-medium">
+          <p id={titleId} className="text-base font-medium">
             {title}
           </p>
           <p className="text-sm text-muted-foreground">{subtitle}</p>
         </div>
       </div>
       {description ? (
-        <p id={descriptionId} className="text-base">
+        <p id={descriptionId} className="text-sm">
           {description}
         </p>
       ) : null}
       {command ? (
-        <pre className="rounded-sm border border-border bg-secondary p-2 text-base whitespace-pre-wrap break-words">
+        <pre className="rounded-sm border border-border bg-secondary p-2 text-sm whitespace-pre-wrap break-words">
           {command}
         </pre>
       ) : null}
@@ -99,7 +101,7 @@ export function ApprovalCard({
           {details.map((detail, index) => (
             <div
               key={`${detail.label}-${index}`}
-              className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-2 text-base"
+              className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-2 text-sm"
             >
               <dt className="text-muted-foreground">{detail.label}</dt>
               <dd className="break-words">{detail.value}</dd>
@@ -111,7 +113,7 @@ export function ApprovalCard({
         {state === "request" ? (
           <>
             {onDeny ? (
-              <Button variant="ghost" onClick={onDeny}>
+              <Button variant="outline" onClick={onDeny}>
                 <XIcon aria-hidden="true" data-icon="inline-start" />
                 {denyLabel}
               </Button>
@@ -135,15 +137,13 @@ export function ApprovalCard({
             ref={receiptRef}
             tabIndex={-1}
             role="status"
-            className="flex items-start gap-1 text-base text-muted-foreground"
+            className="flex items-start gap-2 text-sm text-muted-foreground outline-none"
           >
             <RowIcon>
-              {state === "running" ? (
-                <DecorativeSpinner />
-              ) : state === "denied" ? (
+              {state === "denied" ? (
                 <XIcon aria-hidden="true" className="size-4" />
               ) : (
-                <CheckIcon aria-hidden="true" className="size-4 text-success" />
+                <TaskStateIcon state={state === "running" ? "working" : "done"} />
               )}
             </RowIcon>
             <span className="min-w-0 break-words">{statusLabel ?? receiptText[state]}</span>

@@ -17,9 +17,11 @@ export function ReasoningPreviewFixture({
   const [count, setCount] = useState(30);
   return (
     <>
-      <Button onClick={() => setStreaming(true)}>Start reasoning</Button>
-      <Button onClick={() => setStreaming(false)}>Finish reasoning</Button>
-      <Button onClick={() => setCount((current) => current + 10)}>Append reasoning</Button>
+      <div className="mb-4 flex flex-wrap gap-2">
+        <Button onClick={() => setStreaming(true)}>Start reasoning</Button>
+        <Button onClick={() => setStreaming(false)}>Finish reasoning</Button>
+        <Button onClick={() => setCount((current) => current + 10)}>Append reasoning</Button>
+      </div>
       <ReasoningRoot streaming={streaming} defaultOpen={defaultOpen} onAnimationStart={onAnimationStart}>
         <ReasoningTrigger active={streaming} />
         <ReasoningContent>

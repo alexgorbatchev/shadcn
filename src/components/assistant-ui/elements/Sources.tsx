@@ -1,6 +1,7 @@
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { AnalyticsLink } from "../../analytics/AnalyticsLink.js";
 import { collapsePanel, fieldInteractive } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 import { SourceGlyph } from "./SourceGlyph.js";
 import type { JSX } from "react";
 import { TriggerChevron } from "./TriggerChevron.js";
@@ -93,42 +94,49 @@ export function Sources({
           <TriggerChevron closed="down" />
         </CollapsibleTrigger>
       )}
-      <CollapsibleContent render={<div className={cn(collapsePanel, "outline-none")} />}>
-        <div className={layout === "list" ? "flex flex-col pt-2.5" : "grid grid-cols-2 gap-2 pt-2.5"}>
+      <CollapsibleContent render={<div className={cn(collapsePanel, "@container outline-none")} />}>
+        <div className={layout === "list" ? "flex flex-col pt-2.5" : "grid grid-cols-1 gap-2 pt-2.5 @sm:grid-cols-2"}>
           {sources.map((source, index) => {
             const domain = displayDomain(source);
             const href = safeHref(source.url);
-            const meta = [source.author, formatPublishedAt(source.publishedAt, locale)]
-              .filter((value): value is string => Boolean(value))
-              .join(" · ");
+            const publishedAt = formatPublishedAt(source.publishedAt, locale);
+            const hasMeta = Boolean(source.author) || publishedAt !== undefined;
             const cardClassName =
               layout === "list"
-                ? "focus-visible:ring-foreground/20 hover:bg-foreground/[0.03] flex flex-col gap-1 rounded-md px-2.5 py-1.5 transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-inset motion-reduce:transition-none"
+                ? "focus-visible:ring-ring hover:bg-foreground/[0.03] flex flex-col gap-1 rounded-md px-2.5 py-1.5 transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-inset motion-reduce:transition-none"
                 : cn(
                     paper,
-                    "focus-visible:ring-foreground/20 flex flex-col gap-1.5 rounded-md p-3 transition-transform duration-150 outline-none hover:-translate-y-px focus-visible:ring-1 focus-visible:ring-inset motion-reduce:transition-none",
+                    "focus-visible:ring-ring flex flex-col gap-1.5 rounded-md p-3 transition-transform duration-150 outline-none hover:-translate-y-px focus-visible:ring-1 focus-visible:ring-inset motion-reduce:transition-none",
                   );
-            const glyph = domain ? <SourceGlyph domain={domain} /> : null;
+            const glyph = <SourceGlyph domain={domain ?? source.title} />;
             const details = (
               <>
                 {source.snippet ? (
                   <span className="text-muted-foreground line-clamp-2 text-sm leading-relaxed">{source.snippet}</span>
                 ) : null}
-                {meta ? <span className="text-muted-foreground truncate text-sm">{meta}</span> : null}
+                {hasMeta ? (
+                  <span className="text-muted-foreground text-sm wrap-anywhere">
+                    {source.author}
+                    {source.author && publishedAt ? "\u00a0· " : null}
+                    {publishedAt ? <span className="whitespace-nowrap">{publishedAt}</span> : null}
+                  </span>
+                ) : null}
               </>
             );
             const content =
               layout === "list" ? (
                 <>
-                  <div className="flex min-w-0 items-center gap-2.5">
-                    {glyph}
-                    <span className="text-foreground min-w-0 flex-1 truncate text-base">{source.title}</span>
-                    {domain ? (
-                      <span className={cn(mono, "text-muted-foreground max-w-[40%] min-w-0 truncate")}>{domain}</span>
-                    ) : null}
+                  <div className="flex min-w-0 items-start gap-2.5">
+                    <RowIcon text="base">{glyph}</RowIcon>
+                    <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2.5">
+                      <span className="text-foreground min-w-0 grow truncate text-base">{source.title}</span>
+                      {domain ? (
+                        <span className={cn(mono, "text-muted-foreground min-w-0 truncate")}>{domain}</span>
+                      ) : null}
+                    </span>
                   </div>
-                  {source.snippet || meta ? (
-                    <div className={cn("flex min-w-0 flex-col gap-1", domain && "ps-6.5")}>{details}</div>
+                  {source.snippet || hasMeta ? (
+                    <div className="flex min-w-0 flex-col gap-1 ps-6.5">{details}</div>
                   ) : null}
                 </>
               ) : (

@@ -1,3 +1,4 @@
+import { PlusIcon, XIcon } from "lucide-react";
 import type { Meta, ReactRenderer } from "@storybook/react-vite";
 import type { StoryAnnotations } from "storybook/internal/types";
 import { expect, fireEvent, waitFor, within } from "storybook/test";
@@ -650,9 +651,11 @@ function FlashExample({ moveControls }: { moveControls?: boolean }) {
             setFlashed([id]);
           }}
         >
+          <PlusIcon data-icon="inline-start" />
           Add a card
         </Button>
         <Button variant="outline" onClick={() => setFlashed([])}>
+          <XIcon data-icon="inline-start" />
           Clear highlights
         </Button>
       </div>

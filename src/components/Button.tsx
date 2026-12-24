@@ -30,7 +30,7 @@ const buttonVariants = cva(
           // A link to the current page in a set of outline links, such as a view switch, reads as selected, as a pressed Toggle does.
           "border-input bg-background text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground aria-[current=page]:border-primary aria-[current=page]:bg-primary/15",
         secondary:
-          "bg-secondary text-secondary-foreground hover:bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)] aria-expanded:bg-secondary aria-expanded:text-secondary-foreground",
+          "border-input bg-muted text-foreground hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_10%)]",
         ghost: "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground ",
         destructive:
           "border-destructive bg-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground focus-visible:border-destructive/40 focus-visible:ring-destructive",
@@ -60,11 +60,12 @@ const buttonVariants = cva(
     },
     compoundVariants: [
       // A borderless icon button that cannot be used stays borderless: a dashed box would make it stand out more than the
-      // usable icon buttons beside it.
+      // usable icon buttons beside it. It fades instead, but not while it is busy, when its spinner has to read as active.
       {
         variant: "ghost",
         size: ["icon", "icon-xs", "icon-sm", "icon-lg"],
-        className: "data-disabled:border-transparent data-disabled:opacity-50",
+        className:
+          "data-disabled:border-transparent data-disabled:text-foreground not-aria-busy:data-disabled:opacity-50",
       },
       // Borderless is reserved for icon buttons, whose icon identifies them as controls. A ghost button sized for text
       // keeps a visible 3:1 boundary at rest, and an inline one takes the link colour, so no text action reads as a label.

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { FolderIcon, SearchIcon } from "lucide-react";
+import { FolderIcon, MessageSquareIcon, PlusIcon, SearchIcon, UploadIcon, UserPlusIcon } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../../Empty";
 import { Button } from "../../Button";
@@ -22,7 +22,10 @@ const meta: Meta<typeof Empty> = {
         <EmptyDescription>Create your first project to get started.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button onClick={onCreate}>Create project</Button>
+        <Button onClick={onCreate}>
+          <PlusIcon data-icon="inline-start" />
+          Create project
+        </Button>
       </EmptyContent>
     </Empty>
   ),
@@ -91,7 +94,10 @@ export const WithAvatar: Story = {
         <EmptyDescription>Leave a message for Alex.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button onClick={onCreate}>Leave message</Button>
+        <Button onClick={onCreate}>
+          <MessageSquareIcon data-icon="inline-start" />
+          Leave message
+        </Button>
       </EmptyContent>
     </Empty>
   ),
@@ -120,14 +126,19 @@ export const WithAvatarGroup: Story = {
         <EmptyDescription>Invite your team to collaborate.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button onClick={onCreate}>Invite members</Button>
+        <Button onClick={onCreate}>
+          <UserPlusIcon data-icon="inline-start" />
+          Invite members
+        </Button>
       </EmptyContent>
     </Empty>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const first = (await canvas.findByText("AG")).getBoundingClientRect();
-    const second = (await canvas.findByText("JD")).getBoundingClientRect();
+    const avatar = (initials: string): DOMRect =>
+      canvas.getByText(initials).closest("[data-slot=avatar]")!.getBoundingClientRect();
+    const first = avatar("AG");
+    const second = avatar("JD");
     await expect(second.left).toBeLessThan(first.right);
     await expect(second.left).toBeGreaterThan(first.left);
     await userEvent.click(canvas.getByRole("button", { name: "Invite members" }));
@@ -190,8 +201,12 @@ export const RightToLeft: Story = {
       </EmptyHeader>
       <EmptyContent>
         <div className="flex gap-2">
-          <Button onClick={onCreate}>Create project</Button>
+          <Button onClick={onCreate}>
+            <PlusIcon data-icon="inline-start" />
+            Create project
+          </Button>
           <Button variant="outline" onClick={onImport}>
+            <UploadIcon data-icon="inline-start" />
             Import project
           </Button>
         </div>

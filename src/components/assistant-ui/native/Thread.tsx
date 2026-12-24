@@ -308,9 +308,11 @@ const SpokenMessage: FC = () => {
       {opensExchange && (
         <div
           data-slot="aui_spoken-exchange-header"
-          className="text-muted-foreground mb-1.5 flex items-center gap-1.5 text-sm"
+          className="text-muted-foreground mb-1.5 flex items-start gap-2 text-sm"
         >
-          <PhoneIcon aria-hidden="true" className="size-3.5 shrink-0" />
+          <RowIcon>
+            <PhoneIcon aria-hidden="true" className="size-3.5 shrink-0" />
+          </RowIcon>
           <span>Voice conversation</span>
         </div>
       )}

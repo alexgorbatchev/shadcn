@@ -68,7 +68,7 @@ function ComboboxClear({ density, className, ...props }: ComboboxClearProps): Re
       className={(state) => cn(typeof className === "function" ? className(state) : className)}
       {...props}
     >
-      <XIcon className="pointer-events-none" />
+      <XIcon className="pointer-events-none size-4" />
     </ComboboxPrimitive.Clear>
   );
 }
@@ -94,15 +94,12 @@ function ComboboxInput({
   ...props
 }: ComboboxInputProps): ReactElement {
   return (
-    <ComboboxPrimitive.InputGroup
-      render={
-        <InputGroup density={density} className={cn("w-auto bg-transparent dark:bg-transparent", frameClassName)} />
-      }
-    >
+    <ComboboxPrimitive.InputGroup render={<InputGroup density={density} className={cn("w-auto", frameClassName)} />}>
       <ComboboxPrimitive.Input disabled={disabled} className={className} render={<InputGroupInput />} {...props} />
       <InputGroupAddon
         align="inline-end"
-        className="has-[>button]:me-0 has-[>button]:pe-[calc(--theme(--spacing-control-icon-x)+10px-var(--ag-control-h)/2)]"
+        // The arrow and the cross stand where a Select's arrow does.
+        className="has-[>button]:pe-[calc(--theme(--spacing-control-icon-x)+8px-var(--inner)/2)]"
       >
         {showTrigger && (
           <InputGroupButton
@@ -181,7 +178,7 @@ function ComboboxList({ density, className, ...props }: ComboboxListProps): Reac
       data-slot="combobox-list"
       className={(state) =>
         cn(
-          "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
+          "no-scrollbar scroll-fade-b max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -297,7 +294,7 @@ function ComboboxChips({ density, className, ...props }: ComboboxChipsProps): Re
       data-slot="combobox-chips"
       className={(state) =>
         cn(
-          "flex min-h-control flex-wrap items-center gap-1 rounded-sm border border-input bg-transparent bg-clip-padding pe-control-icon-x ps-control-x py-px text-sm transition-colors focus-within:border-ring focus-within:ring-1 focus-within:ring-ring has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive has-data-[slot=combobox-chip]:ps-1 has-[[data-slot=combobox-chip-input]:disabled]:cursor-not-allowed has-[[data-slot=combobox-chip-input]:disabled]:border-dashed has-[[data-slot=combobox-chip-input]:disabled]:border-muted-foreground has-[[data-slot=combobox-chip-input][readonly]]:bg-muted",
+          "flex min-h-control flex-wrap items-center gap-1 rounded-sm border border-input bg-field bg-clip-padding pe-control-icon-x ps-control-x py-px text-sm transition-colors focus-within:border-ring focus-within:ring-1 focus-within:ring-ring has-aria-invalid:border-destructive has-aria-invalid:ring-3 has-aria-invalid:ring-destructive has-data-[slot=combobox-chip]:ps-1 has-[[data-slot=combobox-chip-input]:disabled]:cursor-not-allowed has-[[data-slot=combobox-chip-input]:disabled]:border-dashed has-[[data-slot=combobox-chip-input]:disabled]:border-muted-foreground has-[[data-slot=combobox-chip-input]:disabled]:bg-transparent has-[[data-slot=combobox-chip-input][readonly]:not(:disabled)]:bg-muted has-[[data-slot=combobox-chip-input][readonly]:not(:disabled,:focus-visible)]:border-border",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -335,7 +332,7 @@ function ComboboxChip({
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
           render={<Button variant="ghost" size="icon-xs" />}
-          className="size-tag opacity-70 hover:opacity-100 data-disabled:opacity-70"
+          className="size-tag text-muted-foreground"
           data-slot="combobox-chip-remove"
           aria-label={removeLabel}
         >

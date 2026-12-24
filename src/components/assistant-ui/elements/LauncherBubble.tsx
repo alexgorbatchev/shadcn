@@ -3,7 +3,7 @@ import { MessageCircleIcon, XIcon } from "lucide-react";
 import { Button } from "../../Button.js";
 import { Badge } from "../../Badge.js";
 import { cn } from "../../../utils/cn.js";
-import { field, floating } from "./constants.js";
+import { floating } from "./constants.js";
 interface ILauncherBubbleProps extends Omit<ComponentProps<"div">, "children" | "className" | "style"> {
   open: boolean;
   unread: number;
@@ -39,7 +39,7 @@ export function LauncherBubble({
         <section
           id={panelId}
           aria-label="Assistant welcome"
-          className={cn(floating, "flex w-full flex-col gap-2 rounded-md p-2")}
+          className={cn(floating, "flex w-full flex-col gap-2 rounded-md p-panel-sm")}
         >
           <h2 className="text-base font-medium">{greeting}</h2>
           {replyExpectation ? <p className="text-sm text-muted-foreground">{replyExpectation}</p> : null}
@@ -57,7 +57,7 @@ export function LauncherBubble({
                   {prompt}
                 </Button>
               ) : (
-                <span key={prompt} className={cn(field, "rounded-sm p-1.5 text-sm")}>
+                <span key={prompt} className="px-control-x py-1 text-sm">
                   {prompt}
                 </span>
               ),

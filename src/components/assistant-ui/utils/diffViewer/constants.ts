@@ -4,7 +4,7 @@ export const diffViewerVariants = cva(
   {
     variants: {
       variant: {
-        default: "border border-frame-edge bg-card text-card-foreground",
+        default: "border border-frame-edge bg-card text-card-foreground shadow-frame",
         ghost: "bg-transparent",
         muted: "border border-frame-edge bg-muted text-foreground",
       },

@@ -73,12 +73,11 @@ export const Default: Story = {
     // No letters: the radio mark alone leads each card, so nothing reads as numbering the author wrote.
     for (const marker of canvasElement.querySelectorAll<HTMLElement>("[data-slot=option-card-marker]"))
       await expect(marker.textContent).toBe("");
-    // Each card leads with a radio mark beside its letter, so the choice shows by shape, not only by colour.
+    // Only the chosen card's mark holds a dot, so the choice shows by shape, not only by colour.
     const marks = canvasElement.querySelectorAll<HTMLElement>("[data-slot=option-card-radio]");
     await expect(marks).toHaveLength(3);
-    const dot = (mark: HTMLElement | undefined) => mark?.firstElementChild ?? null;
-    await expect(getComputedStyle(dot(marks[0]) ?? rolling).display).not.toBe("none");
-    await expect(getComputedStyle(dot(marks[1]) ?? rolling).display).toBe("none");
+    await expect(marks[0]).not.toBeEmptyDOMElement();
+    await expect(marks[1]).toBeEmptyDOMElement();
     await assertLayoutContained(canvasElement);
   },
 };

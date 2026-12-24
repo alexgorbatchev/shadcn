@@ -12,10 +12,11 @@ type ScheduleCardProps = Omit<
   onToggle?: () => void;
 };
 import type { ComponentProps } from "react";
-import { CheckIcon, ClockIcon, XIcon } from "lucide-react";
+import { ClockIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono, paper } from "./constants.js";
+import { card, field } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
+import { TaskStateIcon } from "./TaskStateIcon.js";
 export interface IScheduleRun {
   id: string;
   at: string;
@@ -36,7 +37,7 @@ export function ScheduleCard({
       data-testid="ScheduleCard"
       data-slot="schedule-card"
       data-scroll="none"
-      className={cn(cn(paper, "flex w-full max-w-sm flex-col gap-3 rounded-md p-4"), className)}
+      className={cn(card, "max-w-sm gap-3", className)}
       {...props}
     >
       <div className="flex items-center gap-2.5">
@@ -46,7 +47,7 @@ export function ScheduleCard({
           </RowIcon>
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-base font-medium">{name}</span>
-            <span className={cn(mono, "text-muted-foreground")}>{cadence}</span>
+            <span className={"text-sm text-muted-foreground"}>{cadence}</span>
           </div>
         </div>
         <Switch
@@ -58,21 +59,17 @@ export function ScheduleCard({
       </div>
 
       <div className={cn(field, "flex items-baseline gap-2 rounded-md px-3 py-2", !enabled && "border-dashed")}>
-        <span className={cn(mono, "text-muted-foreground")}>next</span>
+        <span className={"text-sm text-muted-foreground"}>next</span>
         <span className="text-foreground text-base">{enabled ? nextRun : "paused"}</span>
       </div>
 
       <div className="flex flex-col gap-1">
-        <span className={cn(mono, "text-muted-foreground")}>recent runs</span>
+        <span className={"text-sm text-muted-foreground"}>recent runs</span>
         {history.map((run) => (
           <div key={run.id} className="flex items-center gap-2">
-            {run.ok ? (
-              <CheckIcon aria-hidden="true" className="size-4 shrink-0" />
-            ) : (
-              <XIcon aria-hidden="true" className="size-4 shrink-0 text-destructive" />
-            )}
+            <TaskStateIcon state={run.ok ? "done" : "failed"} />
             <span className="text-muted-foreground min-w-0 flex-1 truncate text-sm">{run.at}</span>
-            <span className={cn(mono, "text-muted-foreground shrink-0")}>{run.ok ? "ok" : "failed"}</span>
+            <span className={"shrink-0 text-sm text-muted-foreground"}>{run.ok ? "ok" : "failed"}</span>
           </div>
         ))}
       </div>

@@ -12,11 +12,13 @@ PrismAsyncLight.registerLanguage("python", python);
 const syntaxHighlighterCustomStyle = {
   background: "var(--secondary)",
   color: "var(--foreground)",
-  border: "1px solid var(--border)",
-  borderRadius: "var(--radius-sm)",
+  border: 0,
+  borderRadius: 0,
   margin: 0,
   width: "100%",
-  padding: "6px",
+  padding: "8px",
+  // The frame around the block clips anything drawn outside it.
+  outlineOffset: "-2px",
 };
 const semanticPrismTheme: Record<string, CSSProperties> = {
   'code[class*="language-"]': { color: "var(--foreground)", background: "var(--secondary)" },
@@ -57,7 +59,10 @@ const SemanticSyntaxHighlighter = makePrismAsyncLightSyntaxHighlighter({
 });
 export function SyntaxHighlighter(props: SyntaxHighlighterProps): JSX.Element {
   return (
-    <div data-testid="SyntaxHighlighter">
+    <div
+      data-testid="SyntaxHighlighter"
+      className="overflow-hidden rounded-md border border-border/50 [.aui-code-header-root+&]:rounded-t-none [.aui-code-header-root+&]:border-t-0"
+    >
       <SemanticSyntaxHighlighter {...props} />
     </div>
   );

@@ -139,14 +139,7 @@ function ToolbarButton({
     isPressed: pressed === undefined ? undefined : pressed === true || pressed === "true",
     isDisabled,
   });
-  const classes = cn(
-    buttonVariants({ variant, size }),
-    pressedClasses,
-    size === "default" && verticalClasses,
-    // A borderless icon button stays borderless when disabled, as `Button` does.
-    !(variant === "ghost" && size === "icon") &&
-      "data-disabled:border-dashed data-disabled:border-border data-disabled:bg-transparent data-disabled:text-faint-foreground data-disabled:font-normal",
-  );
+  const classes = cn(buttonVariants({ variant, size }), pressedClasses, size === "default" && verticalClasses);
   const attributes = { "data-density": density, "data-slot": "toolbar-button", "data-variant": variant };
 
   if (part.isMoved) {

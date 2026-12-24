@@ -3,8 +3,8 @@ import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { CopyIcon, RefreshCwIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { paper } from "./constants.js";
 import { take } from "../utils/range.js";
+import { UserBubble } from "./UserBubble.js";
 export interface IMessagePairProps extends Omit<
   Omit<ComponentProps<"div">, "children" | "onCopy">,
   "className" | "style"
@@ -35,14 +35,11 @@ export function MessagePair({
       className={cn("flex w-full max-w-sm flex-col gap-5")}
       {...props}
     >
-      <p
-        className={cn(
-          "max-w-[85%] self-end text-sm",
-          variant === "bubble" ? cn(paper, "rounded-md px-3.5 py-2") : "text-foreground/90 text-end",
-        )}
-      >
-        {userMessage}
-      </p>
+      {variant === "bubble" ? (
+        <UserBubble>{userMessage}</UserBubble>
+      ) : (
+        <p className="max-w-[80%] self-end text-end text-sm leading-relaxed">{userMessage}</p>
+      )}
       <div className="group/message flex flex-col items-start">
         <p className="min-h-[68px] text-sm leading-relaxed">
           {shown.map((word, index) => {
@@ -55,7 +52,7 @@ export function MessagePair({
                 <span
                   className={cn(
                     "transition-colors duration-700 motion-reduce:transition-none",
-                    fresh && "text-primary text-primary",
+                    fresh && "text-primary",
                   )}
                 >
                   {word}
@@ -66,7 +63,7 @@ export function MessagePair({
           {streaming && shown.length > 0 && (
             <span
               aria-hidden
-              className="-mb-0.5 ml-0.5 inline-block h-4 w-0.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none bg-primary"
+              className="-mb-0.5 ms-0.5 inline-block h-4 w-0.5 animate-pulse rounded-full bg-primary motion-reduce:animate-none"
             />
           )}
         </p>

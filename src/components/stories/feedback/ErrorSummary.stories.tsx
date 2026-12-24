@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { ErrorSummary, ErrorSummaryItem } from "../../ErrorSummary";
+import { getFirstLine, getOffsetFromFirstLine } from "../geometry";
 
 const meta: Meta<typeof ErrorSummary> = {
   title: "@alexgorbatchev/shadcn/components/feedback/ErrorSummary",
@@ -30,6 +31,11 @@ export const Default: Story = {
     const summary = canvas.getByRole("region", { name: "2 answers needed" });
     await expect(within(summary).getByRole("heading", { level: 2, name: "2 answers needed" })).toBeVisible();
     await expect(within(summary).getAllByRole("listitem")).toHaveLength(2);
+    // The icon stands on the title's line, and the title and the answers share one start.
+    const heading = within(summary).getByRole("heading");
+    await expect(getOffsetFromFirstLine(summary.querySelector("svg") as SVGElement, heading)).toBeLessThanOrEqual(1);
+    for (const item of within(summary).getAllByRole("button"))
+      await expect(getFirstLine(item).left).toBeCloseTo(getFirstLine(heading).left, 0);
     await userEvent.click(canvas.getByRole("button", { name: "Launch deadline: Enter a deadline" }));
     await expect(goToDeadline).toHaveBeenCalledOnce();
     canvas.getByRole("button", { name: /Describe the company/ }).focus();

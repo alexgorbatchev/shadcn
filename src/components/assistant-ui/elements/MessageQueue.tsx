@@ -4,9 +4,7 @@ import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { ArrowUpIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field } from "./constants.js";
-import { mono } from "./constants.js";
-import { paper } from "./constants.js";
+import { card, field, mono } from "./constants.js";
 export interface IQueuedMessage {
   id: string;
   text: string;
@@ -19,19 +17,19 @@ export function MessageQueue({ running, queued, onCancel, ...props }: IMessageQu
       className={cn("flex w-full max-w-sm flex-col gap-2")}
       {...props}
     >
-      <div className={cn(paper, "flex items-center gap-2.5 rounded-md p-3")}>
+      <div className={cn(card, "flex-row items-center gap-2.5")}>
         <span className="relative flex size-2 shrink-0">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/60 motion-reduce:hidden" />
           <StatusDot className="relative" />
         </span>
         <span className="text-foreground/90 min-w-0 flex-1 truncate text-base">{running}</span>
-        <span className={cn(mono, "text-muted-foreground shrink-0")}>running</span>
+        <span className={"shrink-0 text-sm text-muted-foreground"}>running</span>
       </div>
 
       {queued.length > 0 && (
         <div className="flex items-baseline justify-between px-1">
-          <span className={cn(mono, "text-muted-foreground")}>{queued.length} queued</span>
-          <span className={cn(mono, "text-muted-foreground")}>sends when this finishes</span>
+          <span className={"text-sm text-muted-foreground"}>{queued.length} queued</span>
+          <span className={"text-sm text-muted-foreground"}>sends when this finishes</span>
         </div>
       )}
 
@@ -41,7 +39,7 @@ export function MessageQueue({ running, queued, onCancel, ...props }: IMessageQu
             key={message.id}
             className={cn(
               field,
-              "fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex items-center gap-2.5 rounded-md py-2 pr-2 pl-3 duration-300",
+              "fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex items-center gap-2.5 rounded-md py-1 ps-panel-sm pe-1 duration-300",
             )}
           >
             <span className={cn(mono, "text-muted-foreground w-3 shrink-0 tabular-nums")}>{index + 1}</span>

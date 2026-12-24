@@ -17,7 +17,7 @@ type ReadAloudProps = Omit<
 import type { ComponentProps } from "react";
 import { PauseIcon, PlayIcon, Volume2Icon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { card, mono } from "./constants.js";
 import { announced, pct } from "../utils/range.js";
 export function ReadAloud({
   words,
@@ -33,12 +33,7 @@ export function ReadAloud({
 }: ReadAloudProps): JSX.Element {
   const progress = pct(spokenIndex, words.length);
   return (
-    <div
-      data-testid="ReadAloud"
-      data-slot="read-aloud"
-      className={cn(cn(paper, "flex w-full max-w-sm flex-col gap-3 rounded-md p-3.5"), className)}
-      {...props}
-    >
+    <div data-testid="ReadAloud" data-slot="read-aloud" className={cn(card, "max-w-sm gap-3", className)} {...props}>
       <p className="text-base leading-relaxed">
         {words.map((word, i) => (
           <span

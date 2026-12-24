@@ -5,7 +5,18 @@ import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useRef, useState } from "react";
 import { expect, fn, waitFor, within } from "storybook/test";
-import { FileIcon, HomeIcon, PlusIcon, SettingsIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  BanIcon,
+  CheckIcon,
+  FileIcon,
+  HomeIcon,
+  Maximize2Icon,
+  Minimize2Icon,
+  PanelLeftOpenIcon,
+  PlusIcon,
+  SettingsIcon,
+} from "lucide-react";
 import {
   Sidebar,
   SidebarContent,
@@ -43,6 +54,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "../../DropdownMenu";
+import { getFirstLine, getOffsetFromFirstLine } from "../geometry";
 
 type LayoutProps = ComponentProps<typeof Sidebar>;
 
@@ -51,9 +63,18 @@ function Toolbar(): ReactElement {
   return (
     <>
       <SidebarTrigger />
-      <Button onClick={() => setOpen(false)}>Collapse desktop</Button>
-      <Button onClick={() => setOpen(true)}>Expand desktop</Button>
-      <Button onClick={() => setOpenMobile(true)}>Open mobile</Button>
+      <Button onClick={() => setOpen(false)}>
+        <Minimize2Icon data-icon="inline-start" />
+        Collapse desktop
+      </Button>
+      <Button onClick={() => setOpen(true)}>
+        <Maximize2Icon data-icon="inline-start" />
+        Expand desktop
+      </Button>
+      <Button onClick={() => setOpenMobile(true)}>
+        <PanelLeftOpenIcon data-icon="inline-start" />
+        Open mobile
+      </Button>
       <output aria-label="Sidebar state">{JSON.stringify({ state, openMobile, isMobile })}</output>
     </>
   );
@@ -291,7 +312,10 @@ function RenderContracts(): ReactElement {
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
-        <Button onClick={() => linkRef.current?.focus()}>Focus destination</Button>
+        <Button onClick={() => linkRef.current?.focus()}>
+          <ArrowRightIcon data-icon="inline-start" className="rtl:rotate-180" />
+          Focus destination
+        </Button>
         <form
           onSubmit={(event) => {
             event.preventDefault();
@@ -399,6 +423,35 @@ export const NonCollapsible: Story = {
     await expect(panel.getBoundingClientRect().width).toBe(width);
   },
 };
+
+const expectAlignedRows: Story["play"] = async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  const panel = canvas.getByRole("complementary", { name: "Project navigation" });
+  const documents = within(panel).getByRole("link", { name: "Documents" });
+  // A nested destination starts further in than its parent's label.
+  const nested = within(panel).getByRole("link", { name: "Recent documents" });
+  await expect(getFirstLine(nested).left).toBeGreaterThan(getFirstLine(documents).left);
+  // The count and the actions end their rows in one column, each level with its own row's text.
+  const count = within(panel).getByText("3");
+  const add = within(panel).getByRole("button", { name: "Add project" });
+  const actions = within(panel).getByRole("button", { name: "Document actions" });
+  await expect(getOffsetFromFirstLine(add, within(panel).getByText("Projects"))).toBeLessThanOrEqual(1);
+  await expect(getOffsetFromFirstLine(actions, documents)).toBeLessThanOrEqual(1);
+  await expect(getOffsetFromFirstLine(count, within(panel).getByRole("link", { name: "Home" }))).toBeLessThanOrEqual(1);
+  const centre = (element: Element): number => {
+    const { left, width } = element.getBoundingClientRect();
+    return left + width / 2;
+  };
+  await expect(Math.abs(centre(add) - centre(actions))).toBeLessThanOrEqual(1);
+  await expect(Math.abs(centre(count) - centre(actions))).toBeLessThanOrEqual(1);
+};
+export const AlignedRowsCompact: Story = {
+  args: { collapsible: "none" },
+  globals: { density: "compact" },
+  play: expectAlignedRows,
+};
+export const AlignedRowsComfortable: Story = { ...AlignedRowsCompact, globals: { density: "comfortable" } };
+export const AlignedRowsTouch: Story = { ...AlignedRowsCompact, globals: { density: "touch" } };
 
 export const NestedTheme: Story = {
   args: { collapsible: "none" },
@@ -619,14 +672,16 @@ export const Loading: Story = {
           </SidebarMenu>
         </SidebarHeader>
         <SidebarContent>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuSkeleton showIcon role="status" aria-label="Loading navigation" />
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuSkeleton role="status" aria-label="Loading another item" />
-            </SidebarMenuItem>
-          </SidebarMenu>
+          <SidebarGroup>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuSkeleton showIcon role="status" aria-label="Loading navigation" />
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuSkeleton role="status" aria-label="Loading another item" />
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
@@ -703,7 +758,10 @@ export const NativeInputCallback: Story = {
           </SidebarHeader>
         </Sidebar>
         <SidebarInset>
-          <Button onClick={() => setIsDisabled(!isDisabled)}>{isDisabled ? "Enable search" : "Disable search"}</Button>
+          <Button onClick={() => setIsDisabled(!isDisabled)}>
+            {isDisabled ? <CheckIcon data-icon="inline-start" /> : <BanIcon data-icon="inline-start" />}
+            {isDisabled ? "Enable search" : "Disable search"}
+          </Button>
         </SidebarInset>
       </SidebarProvider>
     );

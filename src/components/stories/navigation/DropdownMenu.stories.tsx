@@ -23,26 +23,31 @@ import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/tes
 import { useState, type KeyboardEvent, type ReactElement } from "react";
 import {
   BellIcon,
-  MailIcon,
-  MessageSquareIcon,
-  CreditCardIcon,
-  WalletIcon,
   Building2Icon,
+  CreditCardIcon,
   FileIcon,
-  SaveIcon,
-  TrashIcon,
-  SettingsIcon,
   LogOutIcon,
+  MailIcon,
+  MenuIcon,
+  MessageSquareIcon,
+  SaveIcon,
+  SettingsIcon,
+  TrashIcon,
+  WalletIcon,
 } from "lucide-react";
 import { Avatar, AvatarImage, AvatarFallback } from "../../Avatar";
 import { fixture_avatarImage } from "../fixtures";
+import { getFirstLine } from "../geometry";
 
 type IconMenuProps = { hasIcons?: boolean };
 
 export const AnchorWidth: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>Choose a workspace action</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        <MenuIcon data-icon="inline-start" />
+        Choose a workspace action
+      </DropdownMenuTrigger>
       <DropdownMenuContent width="anchor">
         <DropdownMenuGroup>
           <DropdownMenuItem>Open</DropdownMenuItem>
@@ -96,7 +101,10 @@ function NotificationMenu({ hasIcons = false }: IconMenuProps): ReactElement {
   return (
     <div className="flex flex-col items-start gap-4">
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" />}>Notification preferences</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={<Button variant="outline" />}>
+          <SettingsIcon data-icon="inline-start" />
+          Notification preferences
+        </DropdownMenuTrigger>
         <DropdownMenuContent className="min-w-64">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Notifications</DropdownMenuLabel>
@@ -124,7 +132,10 @@ function PaymentMenu({ hasIcons = false }: IconMenuProps): ReactElement {
   return (
     <div className="flex flex-col items-start gap-4">
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" />}>Payment method</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={<Button variant="outline" />}>
+          <CreditCardIcon data-icon="inline-start" />
+          Payment method
+        </DropdownMenuTrigger>
         <DropdownMenuContent className="min-w-64">
           <DropdownMenuGroup>
             <DropdownMenuLabel>Payment</DropdownMenuLabel>
@@ -205,7 +216,10 @@ const meta: Meta<typeof DropdownMenu> = {
   tags: ["autodocs", "test"],
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>Project menu</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        <MenuIcon data-icon="inline-start" />
+        Project menu
+      </DropdownMenuTrigger>
       <DropdownMenuContent className={contentClassName}>
         <DropdownMenuGroup>
           <DropdownMenuLabel className={labelClassName}>Project</DropdownMenuLabel>
@@ -359,7 +373,10 @@ export const RightToLeftInset: Story = {
   decorators: RightToLeft.decorators,
   render: (args) => (
     <DropdownMenu {...args}>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>Inset menu</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        <MenuIcon data-icon="inline-start" />
+        Inset menu
+      </DropdownMenuTrigger>
       <DropdownMenuContent className="min-w-56">
         <DropdownMenuGroup>
           <DropdownMenuLabel inset>Document actions</DropdownMenuLabel>
@@ -404,6 +421,7 @@ export const Payload: Story = {
       {({ payload }) => (
         <>
           <DropdownMenuTrigger<string> payload="Project alpha" render={<Button variant="outline" />}>
+            <MenuIcon data-icon="inline-start" />
             Alpha actions
           </DropdownMenuTrigger>
           <DropdownMenuContent>
@@ -483,7 +501,10 @@ export const Icons: Story = {
     return (
       <div className="flex flex-col items-start gap-4">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline" />}>File actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>
+            <MenuIcon data-icon="inline-start" />
+            File actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent className="min-w-56">
             <DropdownMenuGroup>
               <DropdownMenuLabel>File</DropdownMenuLabel>
@@ -525,7 +546,10 @@ export const Destructive: Story = {
     return (
       <div className="flex flex-col items-start gap-4">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline" />}>Draft actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>
+            <MenuIcon data-icon="inline-start" />
+            Draft actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuGroup>
               <DropdownMenuLabel>Discard draft</DropdownMenuLabel>
@@ -562,7 +586,7 @@ export const AvatarAccount: Story = {
       <div className="flex flex-col items-start gap-4">
         <DropdownMenu>
           <DropdownMenuTrigger aria-label="Account menu" render={<Button variant="ghost" size="icon" />}>
-            <Avatar>
+            <Avatar size="control">
               <AvatarImage src={fixture_avatarImage} alt="Alex" />
               <AvatarFallback>AG</AvatarFallback>
             </Avatar>
@@ -592,6 +616,9 @@ export const AvatarAccount: Story = {
     const canvas = within(canvasElement),
       body = within(canvasElement.ownerDocument.body);
     const trigger = canvas.getByRole("button", { name: "Account menu" });
+    const avatar = trigger.querySelector("[data-slot=avatar]")!.getBoundingClientRect();
+    await expect(avatar.width).toBeLessThan(trigger.getBoundingClientRect().width);
+    await expect(avatar.height).toBeLessThan(trigger.getBoundingClientRect().height);
     await waitFor(() => expect(canvas.getByRole("img", { name: "Alex" })).toBeVisible());
     trigger.focus();
     await userEvent.keyboard("{ArrowDown}");
@@ -614,7 +641,10 @@ export const Complex: Story = {
     return (
       <div className="flex flex-col items-start gap-4">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline" />}>Workspace actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>
+            <MenuIcon data-icon="inline-start" />
+            Workspace actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent className="min-w-56">
             <DropdownMenuGroup>
               <DropdownMenuLabel>File</DropdownMenuLabel>
@@ -736,7 +766,10 @@ export const DisabledReasons: Story = {
     return (
       <>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline" />}>Track actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>
+            <MenuIcon data-icon="inline-start" />
+            Track actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuGroup>
               <DropdownMenuItem onClick={() => setAction("Edit")}>
@@ -799,7 +832,10 @@ export const Descriptions: Story = {
     return (
       <>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline" />}>Track actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline" />}>
+            <MenuIcon data-icon="inline-start" />
+            Track actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuGroup>
               <DropdownMenuItem description="writes into the files" onClick={() => setAction("File tags")}>
@@ -824,6 +860,9 @@ export const Descriptions: Story = {
     const menu = within(await within(canvasElement.ownerDocument.body).findByRole("menu"));
     const fileTags = menu.getByRole("menuitem", { name: "File tags…" });
     await waitFor(() => expect(menu.getByText("writes into the files")).toBeVisible());
+    // A description starts under the label, past the icon.
+    const descriptionStart = getFirstLine(menu.getByText("writes into the files")).left;
+    await expect(descriptionStart).toBeCloseTo(getFirstLine(fileTags).left, 0);
     await expect(fileTags).toHaveAccessibleDescription("writes into the files");
     await expect(fileTags).not.toHaveAccessibleName(/writes into the files/);
     await expect(menu.getByRole("menuitem", { name: "Analyze…" })).toHaveAccessibleDescription("reads the audio again");
@@ -964,7 +1003,10 @@ const PLAYLISTS = ["Warm up", "Peak time", "Closing", "Deep house", "Disco edits
 export const FilterableSubmenu: Story = {
   render: () => (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" />}>Track actions</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        <MenuIcon data-icon="inline-start" />
+        Track actions
+      </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
           <MenuFilterProvider>

@@ -6,7 +6,7 @@ type TraceWaterfallProps = Omit<ComponentProps<"div">, "children" | "spans" | "t
 };
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { card, mono } from "./constants.js";
 import { pct, take } from "../utils/range.js";
 export type SpanStatus = "running" | "completed" | "failed";
 export interface ITraceSpan {
@@ -34,7 +34,7 @@ export function TraceWaterfall({
     <div
       data-testid="TraceWaterfall"
       data-slot="trace-waterfall"
-      className={cn(cn(paper, "flex w-full max-w-md flex-col gap-2 rounded-md p-4"), className)}
+      className={cn(card, "max-w-md gap-2", className)}
       {...props}
     >
       <div className="flex items-baseline justify-between">
@@ -42,14 +42,14 @@ export function TraceWaterfall({
         <span className={cn(mono, "text-muted-foreground tabular-nums")}>{totalMs}ms</span>
       </div>
 
-      <div className="flex flex-col gap-1">
+      <div className="grid grid-cols-[7.5rem_minmax(0,1fr)_auto] gap-x-2 gap-y-1">
         {take(spans, visibleCount).map((item) => {
           const left = pct(item.startMs, span);
           const width = Math.max(1.5, pct(item.durationMs, span));
           return (
             <div
               key={item.id}
-              className="fade-in slide-in-from-left-1 animate-in fill-mode-both grid grid-cols-[7.5rem_1fr_28px] items-center gap-2 duration-300"
+              className="fade-in slide-in-from-left-1 animate-in fill-mode-both col-span-full grid grid-cols-subgrid items-center duration-300"
             >
               <span
                 className="text-muted-foreground min-w-0 truncate text-sm"
@@ -64,14 +64,14 @@ export function TraceWaterfall({
               >
                 <span
                   className={cn(
-                    "absolute h-[7px] rounded-full transition-[width] duration-500 ease-out motion-reduce:transition-none",
+                    "absolute h-[7px] rounded-mark transition-[width] duration-500 ease-out motion-reduce:transition-none",
                     TONE[item.status],
                     item.status === "running" && "animate-pulse",
                   )}
                   style={{ insetInlineStart: `${left}%`, width: `${width}%` }}
                 />
               </span>
-              <span className={cn(mono, "text-muted-foreground text-end tabular-nums")}>{item.durationMs}</span>
+              <span className={cn(mono, "text-muted-foreground text-end tabular-nums")}>{item.durationMs}ms</span>
             </div>
           );
         })}

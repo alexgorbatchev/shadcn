@@ -116,7 +116,10 @@ export const TargetEmphasis: Story = {
     const canvas = within(canvasElement);
     const style = getComputedStyle(canvas.getByRole("img", { name: "Dark chart" }));
     await expect(style.outlineWidth).toBe("2px");
-    await expect(style.outlineOffset).toBe("2px");
-    await expect(style.boxShadow).toContain("2px");
+    // The mark leaves a gap to what it surrounds: the light line starts outside the page-coloured one.
+    const spreads = [...style.boxShadow.matchAll(/0px 0px 0px (\d+)px/g)].map(([, spread]) => Number(spread));
+    await expect(spreads[0]).toBeGreaterThanOrEqual(2);
+    await expect(spreads[1]).toBeGreaterThan(spreads[0] ?? 0);
+    await expect(Number.parseFloat(style.outlineOffset)).toBe(spreads[1]);
   },
 };

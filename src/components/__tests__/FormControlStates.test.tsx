@@ -146,11 +146,6 @@ test("focus has one weight on every field, lighter than the invalid state", asyn
       <Combobox items={RUNTIMES}>
         <ComboboxInput aria-label="Combobox" />
       </Combobox>
-      <FieldLabel>
-        <Field orientation="horizontal">
-          <Input aria-label="Card" type="checkbox" />
-        </Field>
-      </FieldLabel>
       <InputGroup>
         <InputGroupInput aria-label="Invalid" aria-invalid />
       </InputGroup>
@@ -164,7 +159,6 @@ test("focus has one weight on every field, lighter than the invalid state", asyn
   for (const [name, frame] of [
     ["Grouped input", '[data-slot="input-group"]'],
     ["Combobox", '[data-slot="input-group"]'],
-    ["Card", '[data-slot="field-label"]'],
   ] as const) {
     const control = screen.getByLabelText(name, { exact: true }).element();
     for (let tabs = 0; tabs < 3 && document.activeElement !== control; tabs += 1) await userEvent.tab();

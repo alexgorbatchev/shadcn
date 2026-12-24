@@ -58,7 +58,7 @@ export const ReadOnlyModel: Story = {
   ...Default,
   args: { ...Default.args, onModelChange: undefined, onSystemPromptChange: undefined },
   play: async ({ canvasElement }) => {
-    const models = within(within(canvasElement).getByRole("group", { name: "model" }));
+    const models = within(within(canvasElement).getByRole("group", { name: "Model" }));
     await expect(models.getByText("Fast")).toHaveAttribute("aria-current", "true");
     await expect(models.getByText("Deep")).not.toHaveAttribute("aria-current");
     await expect(models.queryByRole("button")).not.toBeInTheDocument();

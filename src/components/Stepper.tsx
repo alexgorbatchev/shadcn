@@ -53,7 +53,7 @@ function StepperTrigger({
       data-slot="stepper-trigger"
       className={(state) =>
         cn(
-          "group/step relative touch-target flex min-h-control items-center gap-control-gap rounded-sm text-sm text-muted-foreground outline-none focus-visible:ring-1 focus-visible:ring-ring data-active:text-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:opacity-50 control-text-trim",
+          "group/step relative touch-target -me-1 flex min-h-control items-center gap-control-gap rounded-sm pe-1 text-sm text-muted-foreground data-active:text-foreground data-disabled:pointer-events-none data-disabled:text-muted-foreground control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -71,7 +71,7 @@ function StepperIndicator({ completed = false, children, className, ...props }: 
       data-slot="stepper-indicator"
       data-completed={completed || undefined}
       className={cn(
-        "flex size-control shrink-0 items-center justify-center rounded-sm border border-input bg-secondary text-sm tabular-nums group-data-active/step:border-primary group-data-active/step:bg-primary group-data-active/step:text-primary-foreground data-completed:border-primary data-completed:text-primary group-data-active/step:data-completed:text-primary-foreground [&_svg]:size-3.5",
+        "flex size-control shrink-0 items-center justify-center rounded-sm border border-input bg-secondary text-sm tabular-nums group-data-active/step:border-primary group-data-active/step:bg-primary group-data-active/step:text-primary-foreground data-completed:border-primary data-completed:text-primary group-data-active/step:data-completed:text-primary-foreground group-data-disabled/step:border-dashed group-data-disabled/step:border-muted-foreground group-data-disabled/step:bg-transparent group-data-disabled/step:text-muted-foreground [&_svg]:size-3.5",
         className,
       )}
       {...props}
@@ -86,10 +86,7 @@ function StepperContent({ density, className, ...props }: TabsPrimitive.Panel.Pr
       data-density={density}
       data-slot="stepper-content"
       className={(state) =>
-        cn(
-          "min-w-0 flex-1 outline-none focus-visible:ring-1 focus-visible:ring-ring",
-          typeof className === "function" ? className(state) : className,
-        )
+        cn("min-w-0 flex-1 rounded-sm outline-offset-4", typeof className === "function" ? className(state) : className)
       }
       {...props}
     />

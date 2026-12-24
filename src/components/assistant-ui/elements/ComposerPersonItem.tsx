@@ -1,7 +1,5 @@
 import type { JSX } from "react";
 import { type ComponentProps } from "react";
-import { cn } from "../../../utils/cn.js";
-import { mono } from "./constants.js";
 import type { IComposerPerson } from "./composer/types.js";
 import { ComposerMenuItem } from "./ComposerMenuItem.js";
 export function ComposerPersonItem({ person, active, ...props }: IComposerPersonItemProps): JSX.Element {
@@ -14,7 +12,7 @@ export function ComposerPersonItem({ person, active, ...props }: IComposerPerson
         {person.name[0]}
       </span>
       <span className="flex-1 truncate text-start">{person.name}</span>
-      <span className={cn(mono, "text-muted-foreground")}>{person.role}</span>
+      <span className="text-sm text-muted-foreground">{person.role}</span>
     </ComposerMenuItem>
   );
 }

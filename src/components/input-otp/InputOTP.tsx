@@ -37,7 +37,7 @@ function InputOTP({
       data-slot="input-otp"
       data-density={density}
       dir={dir}
-      className="inline-flex max-w-full min-w-0 [&:has(input:disabled)]:opacity-50 [&:has(input[readonly])_[data-slot=input-otp-slot]]:bg-muted [&:has(input[aria-invalid=true])_[data-slot=input-otp-slot]]:border-destructive [&:has(input[aria-invalid=true])_[data-active=true]]:ring-destructive"
+      className="inline-flex max-w-full min-w-0 [&:has(input:disabled)_[data-slot=input-otp-slot]]:border-dashed [&:has(input:disabled)_[data-slot=input-otp-slot]]:border-muted-foreground [&:has(input:disabled)_[data-slot=input-otp-slot]]:bg-transparent [&:has(input:disabled)_[data-slot=input-otp-slot]]:text-muted-foreground [&:has(input[readonly]:not(:disabled))_[data-slot=input-otp-slot]]:bg-muted [&:has(input[readonly]:not(:disabled))_[data-slot=input-otp-slot]:not([data-active=true])]:border-border [&:has(input[aria-invalid=true])_[data-slot=input-otp-slot]]:border-destructive [&:has(input[aria-invalid=true])_[data-slot=input-otp-slot]]:[--slot-ring:var(--destructive)]"
     >
       <OTPInput
         dir={dir}
@@ -69,14 +69,15 @@ function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps): ReactE
       className={cn(
         // 12px above a control at every density, and the digit follows. Slots give up width, never height, so a long
         // code still fits a narrow form.
-        "relative flex h-[calc(var(--ag-control-h)+12px)] w-[calc(var(--ag-control-h)+12px)] min-w-0 items-center justify-center border-y border-e border-input bg-background text-[length:calc((var(--ag-control-h)+12px)*0.45)] leading-none first:rounded-s-sm first:border-s last:rounded-e-sm data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-1 data-[active=true]:ring-ring dark:bg-secondary",
+        "[--slot-ring:var(--ring)] relative flex h-[calc(var(--ag-control-h)+12px)] w-[calc(var(--ag-control-h)+12px)] min-w-0 items-center justify-center border-y border-e border-input bg-field text-[length:calc((var(--ag-control-h)+12px)*0.45)] leading-none first:rounded-s-sm first:border-s last:rounded-e-sm data-[active=true]:z-10 data-[active=true]:border-(--slot-ring) data-[active=true]:ring-1 data-[active=true]:ring-(--slot-ring)",
         // A slot after the first borrows its neighbour's border, so its ring is a pixel wider on that side.
-        "data-[active=true]:not-first:shadow-[-1px_0_0_1px_var(--ring)] rtl:data-[active=true]:not-first:shadow-[1px_0_0_1px_var(--ring)]",
+        "data-[active=true]:not-first:shadow-[-1px_0_0_1px_var(--slot-ring)] rtl:data-[active=true]:not-first:shadow-[1px_0_0_1px_var(--slot-ring)]",
         className,
       )}
       {...props}
     >
-      {char ?? <span className="text-muted-foreground">{placeholderChar}</span>}
+      {/* The caret takes the place of the placeholder it would otherwise be drawn through. */}
+      {char ?? (hasFakeCaret ? null : <span className="text-muted-foreground">{placeholderChar}</span>)}
       {hasFakeCaret && (
         <div className="pointer-events-none absolute h-1/2 w-px animate-caret-blink bg-foreground motion-reduce:animate-none" />
       )}

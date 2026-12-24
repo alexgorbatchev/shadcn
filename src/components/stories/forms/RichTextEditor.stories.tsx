@@ -114,5 +114,8 @@ export const Loading: Story = {
   play: async ({ canvasElement }) => {
     for (const button of within(canvasElement).getAllByRole("button"))
       await expect(button).toHaveAttribute("aria-disabled", "true");
+    const busy = canvasElement.querySelector("[aria-busy=true]");
+    // The text area is already as tall as the shortest document, so nothing below it moves when the editor arrives.
+    await expect(busy?.getBoundingClientRect().height).toBeGreaterThanOrEqual(128);
   },
 };

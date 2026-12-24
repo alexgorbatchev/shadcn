@@ -3,9 +3,11 @@ import type { ComponentProps, ReactElement } from "react";
 
 import { Avatar as AvatarPrimitive } from "@base-ui/react/avatar";
 import { cn } from "../utils/cn.js";
+import { wrapControlText } from "../utils/wrapControlText.js";
 
 type AvatarProps = AvatarPrimitive.Root.Props & {
-  size?: "default" | "sm" | "lg" | "preview" | "full";
+  /** `control` follows the density and stays clear of the border of the button it is in. */
+  size?: "default" | "sm" | "lg" | "control" | "preview" | "full";
   shape?: "circle" | "square";
 } & IDensityProps;
 
@@ -18,7 +20,7 @@ function Avatar({ density, className, size = "default", shape = "circle", ...pro
       data-shape={shape}
       className={(state) =>
         cn(
-          "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border  data-[size=lg]:size-10 data-[size=sm]:size-6 ",
+          "group/avatar relative flex size-8 shrink-0 rounded-full select-none after:absolute after:inset-0 after:rounded-full after:border after:border-border  data-[size=lg]:size-10 data-[size=sm]:size-6 data-[size=control]:size-[calc(var(--ag-control-h)-6px)]",
           "data-[shape=square]:rounded-none data-[shape=square]:after:rounded-none",
           "data-[size=preview]:size-64",
           "data-[size=full]:aspect-square data-[size=full]:h-auto data-[size=full]:w-full",
@@ -50,19 +52,21 @@ function AvatarImage({ density, className, ...props }: AvatarImageProps): ReactE
 
 type AvatarFallbackProps = AvatarPrimitive.Fallback.Props & IDensityProps;
 
-function AvatarFallback({ density, className, ...props }: AvatarFallbackProps): ReactElement {
+function AvatarFallback({ density, className, children, ...props }: AvatarFallbackProps): ReactElement {
   return (
     <AvatarPrimitive.Fallback
       data-density={density}
       data-slot="avatar-fallback"
       className={(state) =>
         cn(
-          "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs group-data-[shape=square]/avatar:rounded-none",
+          "flex size-full items-center justify-center rounded-full bg-muted text-sm text-muted-foreground group-data-[size=sm]/avatar:text-xs group-data-[size=control]/avatar:text-[max(8px,calc((var(--ag-control-h)-6px)*0.45))] group-data-[shape=square]/avatar:rounded-none control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
       {...props}
-    />
+    >
+      {wrapControlText(children)}
+    </AvatarPrimitive.Fallback>
   );
 }
 

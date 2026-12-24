@@ -1,6 +1,19 @@
+import type { ComponentProps, JSX } from "react";
+import { PencilIcon, Trash2Icon } from "lucide-react";
+import { cn } from "../../../utils/cn.js";
+import { ActionsMenu } from "../../ActionsMenu.js";
 import { Button } from "../../Button.js";
+import { DropdownMenuItem } from "../../DropdownMenu.js";
 import { StatusDot } from "../../StatusDot.js";
-import type { JSX } from "react";
+import { field } from "./constants.js";
+
+export interface IThreadItem {
+  id: string;
+  title: string;
+  time: string;
+  unread?: boolean;
+}
+
 type ThreadListProps = Omit<
   ComponentProps<"div">,
   "children" | "threads" | "activeIndex" | "onActiveIndexChange" | "onRename" | "onDelete"
@@ -11,22 +24,65 @@ type ThreadListProps = Omit<
   onRename?: (index: number) => void;
   onDelete?: (index: number) => void;
 };
-import type { ComponentProps } from "react";
-import { PencilIcon, Trash2Icon } from "lucide-react";
-import { cn } from "../../../utils/cn.js";
-import { field, mono } from "./constants.js";
-export interface IThreadItem {
-  id: string;
+
+interface IThreadActionsProps {
   title: string;
-  time: string;
-  unread?: boolean;
+  onRename: (() => void) | undefined;
+  onDelete: (() => void) | undefined;
 }
+
+/** Rename and delete as buttons, or as one menu while the list is too narrow for both beside a readable title. */
+function ThreadActions({ title, onRename, onDelete }: IThreadActionsProps): JSX.Element {
+  const hasBoth = onRename !== undefined && onDelete !== undefined;
+  return (
+    <>
+      <div className={cn("items-center gap-control-gap", hasBoth ? "hidden @sm/thread-list:flex" : "flex")}>
+        {onRename && (
+          <Button type="button" aria-label={`Rename ${title}`} onClick={onRename} variant="ghost" size="icon-sm">
+            <PencilIcon aria-hidden="true" />
+          </Button>
+        )}
+        {onDelete && (
+          <Button type="button" aria-label={`Delete ${title}`} onClick={onDelete} variant="ghost" size="icon-sm">
+            <Trash2Icon aria-hidden="true" />
+          </Button>
+        )}
+      </div>
+      {hasBoth && (
+        <div className="flex @sm/thread-list:hidden">
+          <ActionsMenu
+            label={`Actions for ${title}`}
+            size="icon-sm"
+            items={
+              <>
+                <DropdownMenuItem onClick={onRename}>
+                  <PencilIcon aria-hidden="true" />
+                  Rename
+                </DropdownMenuItem>
+                <DropdownMenuItem variant="destructive" onClick={onDelete}>
+                  <Trash2Icon aria-hidden="true" />
+                  Delete
+                </DropdownMenuItem>
+              </>
+            }
+          />
+        </div>
+      )}
+    </>
+  );
+}
+
 // The actions lie over the end of a selectable row, so its text gives up their width while they show. The width follows
 // the density: each action is 2px narrower than one control height, and a control gap separates them.
-const ACTION_SPACE: Record<number, string | undefined> = {
-  1: "group-focus-within:pe-[calc(var(--ag-control-h)+4px)] group-hover:pe-[calc(var(--ag-control-h)+4px)] [@media(hover:none)]:pe-[calc(var(--ag-control-h)+4px)]",
-  2: "group-focus-within:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)] group-hover:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)] [@media(hover:none)]:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)]",
-};
+const ONE_ACTION_SPACE =
+  "group-focus-within:pe-[calc(var(--ag-control-h)+4px)] group-hover:pe-[calc(var(--ag-control-h)+4px)] group-has-aria-expanded:pe-[calc(var(--ag-control-h)+4px)] [@media(hover:none)]:pe-[calc(var(--ag-control-h)+4px)]";
+const TWO_ACTIONS_SPACE =
+  "@sm/thread-list:group-focus-within:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)] @sm/thread-list:group-hover:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)] @sm/thread-list:[@media(hover:none)]:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)]";
+
+/**
+ * Conversations with their dates. The title comes first: in a list narrower than 24rem the date moves under it, and
+ * rename and delete share one menu.
+ */
 export function ThreadList({
   threads,
   activeIndex,
@@ -36,68 +92,44 @@ export function ThreadList({
   className,
   ...props
 }: ThreadListProps): JSX.Element {
+  const hasActions = onRename !== undefined || onDelete !== undefined;
+  const hasBothActions = onRename !== undefined && onDelete !== undefined;
   return (
     <div
       data-testid="ThreadList"
       data-slot="thread-list"
-      className={cn(cn("flex w-full max-w-[240px] flex-col gap-0.5"), className)}
+      className={cn("@container/thread-list flex w-full max-w-sm flex-col gap-0.5", className)}
       {...props}
     >
-      <div className={cn(mono, "text-muted-foreground px-control-x pb-1.5")}>Today</div>
+      <div className="px-control-x pb-1.5 text-sm text-muted-foreground">Today</div>
       {threads.map((thread, i) => {
         const active = i === activeIndex;
-        const actionCount = Number(onRename !== undefined) + Number(onDelete !== undefined);
-        const time = (
+        const text = (
           <span
             className={cn(
-              mono,
-              "flex shrink-0 items-center gap-1.5 font-normal text-muted-foreground tabular-nums",
-              actionCount > 0 && onActiveIndexChange && "group-focus-within:hidden group-hover:hidden",
+              "flex w-full min-w-0 flex-1 flex-col gap-0.5 @sm/thread-list:flex-row @sm/thread-list:items-baseline @sm/thread-list:gap-2",
+              hasActions && onActiveIndexChange && ONE_ACTION_SPACE,
+              hasBothActions && onActiveIndexChange && TWO_ACTIONS_SPACE,
             )}
           >
-            {thread.unread && !active && (
-              <>
-                <StatusDot />
-                <span className="sr-only">unread</span>
-              </>
-            )}
-            {/* Without hover the actions stay on show, so the time gives its width to the title. */}
-            <span className={cn(actionCount > 0 && onActiveIndexChange && "[@media(hover:none)]:hidden")}>
+            <span className="min-w-0 flex-1 truncate text-base">{thread.title}</span>
+            <span className="flex shrink-0 items-center gap-1.5 text-sm font-normal text-muted-foreground tabular-nums">
+              {thread.unread && !active && (
+                <>
+                  <StatusDot />
+                  <span className="sr-only">unread</span>
+                </>
+              )}
               {thread.time}
             </span>
           </span>
         );
-        const actions = actionCount > 0 && (
-          <div
-            className={cn(
-              "flex shrink-0 items-center gap-control-gap",
-              onActiveIndexChange &&
-                "absolute end-1 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100",
-            )}
-          >
-            {onRename && (
-              <Button
-                type="button"
-                aria-label={`Rename ${thread.title}`}
-                onClick={() => onRename(i)}
-                variant="ghost"
-                size="icon-sm"
-              >
-                <PencilIcon aria-hidden="true" />
-              </Button>
-            )}
-            {onDelete && (
-              <Button
-                type="button"
-                aria-label={`Delete ${thread.title}`}
-                onClick={() => onDelete(i)}
-                variant="ghost"
-                size="icon-sm"
-              >
-                <Trash2Icon aria-hidden="true" />
-              </Button>
-            )}
-          </div>
+        const actions = hasActions && (
+          <ThreadActions
+            title={thread.title}
+            onRename={onRename && (() => onRename(i))}
+            onDelete={onDelete && (() => onDelete(i))}
+          />
         );
         return onActiveIndexChange ? (
           <div key={thread.id} className="group relative flex items-center">
@@ -111,25 +143,25 @@ export function ThreadList({
               fullWidth
               className={active ? "bg-secondary" : undefined}
             >
-              <span className={cn("flex w-full min-w-0 items-center gap-2", ACTION_SPACE[actionCount])}>
-                <span className="min-w-0 flex-1 truncate text-base">{thread.title}</span>
-                {time}
-              </span>
+              {text}
             </Button>
-            {actions}
+            {actions && (
+              <div className="absolute end-1 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 has-aria-expanded:opacity-100 [@media(hover:none)]:opacity-100">
+                {actions}
+              </div>
+            )}
           </div>
         ) : (
           <div
             key={thread.id}
             aria-current={active || undefined}
             className={cn(
-              "flex min-h-control items-center gap-2 rounded-sm border px-control-x text-base",
-              actionCount > 0 ? "py-1 pe-1" : "py-2",
+              "flex min-h-control items-center gap-2 rounded-sm border px-control-x",
+              hasActions ? "py-1 pe-1" : "py-2",
               active ? field : "border-transparent",
             )}
           >
-            <span className="min-w-0 flex-1 truncate">{thread.title}</span>
-            {time}
+            {text}
             {actions}
           </div>
         );

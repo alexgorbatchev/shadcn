@@ -4,7 +4,6 @@ import { Button } from "../../Button.js";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
 import { field } from "./constants.js";
-import { mono } from "./constants.js";
 import { paper } from "./constants.js";
 export interface IMapPin {
   id: string;
@@ -22,20 +21,39 @@ export function MapAnswer({ pins, activeId, route, onSelect, ...props }: IMapAns
       className={cn(paper, "flex w-full max-w-sm flex-col overflow-hidden rounded-md")}
       {...props}
     >
-      <div className={cn(field, "relative h-40")}>
+      <div className={cn("relative h-40 bg-secondary", pins.length > 0 && "border-b border-frame-edge")}>
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden className="absolute inset-0 size-full">
           {[18, 42, 66, 88].map((y) => (
-            <line key={`h${y}`} x1="0" x2="100" y1={y} y2={y} className="stroke-foreground/[0.06]" strokeWidth="0.6" />
+            <line
+              key={`h${y}`}
+              x1="0"
+              x2="100"
+              y1={y}
+              y2={y}
+              className="stroke-foreground/[0.06]"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
           ))}
           {[22, 50, 74].map((x) => (
-            <line key={`v${x}`} x1={x} x2={x} y1="0" y2="100" className="stroke-foreground/[0.06]" strokeWidth="0.6" />
+            <line
+              key={`v${x}`}
+              x1={x}
+              x2={x}
+              y1="0"
+              y2="100"
+              className="stroke-foreground/[0.06]"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+            />
           ))}
           {route && pins.length > 1 && (
             <polyline
               points={path}
               fill="none"
-              strokeWidth="1.2"
-              strokeDasharray="3 2"
+              strokeWidth="2"
+              strokeDasharray="6 5"
+              vectorEffect="non-scaling-stroke"
               strokeLinecap="round"
               className="stroke-primary/60"
             />
@@ -44,7 +62,7 @@ export function MapAnswer({ pins, activeId, route, onSelect, ...props }: IMapAns
 
         {pins.map((pin) => {
           const className =
-            "focus-visible:ring-foreground/30 absolute flex size-6 touch-target -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full outline-none focus-visible:ring-1";
+            "absolute flex size-6 touch-target -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full";
           const content = (
             <span
               className={cn(
@@ -83,40 +101,42 @@ export function MapAnswer({ pins, activeId, route, onSelect, ...props }: IMapAns
         })}
       </div>
 
-      <div className="flex flex-col gap-1 p-2">
-        {pins.map((pin) => {
-          const active = pin.id === activeId;
-          const content = (
-            <span className="flex w-full min-w-0 items-baseline gap-2">
-              <span className="min-w-0 flex-1 truncate text-base text-foreground">{pin.label}</span>
-              <span className={cn(mono, "shrink-0 font-normal text-muted-foreground")}>{pin.detail}</span>
-            </span>
-          );
-          return onSelect ? (
-            <Button
-              key={pin.id}
-              type="button"
-              variant="ghost"
-              align="start"
-              size="content"
-              fullWidth
-              className={active ? "bg-secondary" : undefined}
-              aria-current={active || undefined}
-              onClick={() => onSelect(pin.id)}
-            >
-              {content}
-            </Button>
-          ) : (
-            <div
-              key={pin.id}
-              aria-current={active || undefined}
-              className={cn("rounded-sm border px-control-x py-2", active ? field : "border-transparent")}
-            >
-              {content}
-            </div>
-          );
-        })}
-      </div>
+      {pins.length > 0 && (
+        <div className="flex flex-col gap-1 p-panel-sm">
+          {pins.map((pin) => {
+            const active = pin.id === activeId;
+            const content = (
+              <span className="flex w-full min-w-0 items-baseline gap-2">
+                <span className="min-w-0 flex-1 truncate text-base text-foreground">{pin.label}</span>
+                <span className="shrink-0 text-sm font-normal text-muted-foreground tabular-nums">{pin.detail}</span>
+              </span>
+            );
+            return onSelect ? (
+              <Button
+                key={pin.id}
+                type="button"
+                variant="ghost"
+                align="start"
+                size="content"
+                fullWidth
+                className={active ? "bg-secondary" : undefined}
+                aria-current={active || undefined}
+                onClick={() => onSelect(pin.id)}
+              >
+                {content}
+              </Button>
+            ) : (
+              <div
+                key={pin.id}
+                aria-current={active || undefined}
+                className={cn("rounded-sm border px-control-x py-2", active ? field : "border-transparent")}
+              >
+                {content}
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

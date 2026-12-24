@@ -32,7 +32,7 @@ export function Onboarding({ steps, index, onNext, onSkip, className, ...props }
         <span className={cn(mono, "text-muted-foreground tabular-nums")}>
           {current + 1} of {steps.length}
         </span>
-        <span className="text-[15px] font-medium tracking-tight">{step.title}</span>
+        <span className="text-lg font-medium">{step.title}</span>
         <p className="text-muted-foreground text-base leading-relaxed break-words">{step.body}</p>
         <span className={cn(field, "text-muted-foreground rounded-md px-3 py-2 text-base leading-relaxed")}>
           {step.example}

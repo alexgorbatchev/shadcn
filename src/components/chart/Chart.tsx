@@ -1,5 +1,5 @@
 import { AnalyticsButton } from "../analytics/AnalyticsButton.js";
-import type { ReactElement } from "react";
+import type { ComponentType, ReactElement } from "react";
 import type { ChartProps, ChartTooltipContentProps, ChartLegendContentProps, ChartIndicatorStyle } from "./types.js";
 import { useId, useMemo } from "react";
 import { ResponsiveContainer, Tooltip, Legend } from "recharts";
@@ -49,6 +49,27 @@ function Chart({
         <ResponsiveContainer initialDimension={initialDimension}>{children}</ResponsiveContainer>
       </div>
     </ChartContext.Provider>
+  );
+}
+
+interface ISeriesMarkProps {
+  /** The series' icon from the chart config, drawn in its colour in place of the swatch. */
+  icon?: ComponentType;
+  color: string | undefined;
+  children: ReactElement | null | false;
+}
+
+/** One width for a series' icon or swatch, so the names beside them line up. */
+function SeriesMark({ icon: Icon, color, children }: ISeriesMarkProps): ReactElement {
+  return (
+    <span
+      aria-hidden="true"
+      data-slot="chart-series-mark"
+      className="flex w-3 shrink-0 items-center justify-center self-stretch [&>svg]:size-3"
+      style={{ color }}
+    >
+      {Icon ? <Icon /> : children}
+    </span>
   );
 }
 
@@ -135,7 +156,7 @@ function ChartTooltipContent({
               <div
                 key={index}
                 className={cn(
-                  "flex w-full flex-wrap items-stretch gap-control-gap [&>svg]:size-3 [&>svg]:text-muted-foreground",
+                  "flex w-full flex-wrap items-stretch gap-control-gap",
                   indicator === "dot" && "items-center",
                 )}
                 style={itemStyle}
@@ -144,21 +165,18 @@ function ChartTooltipContent({
                   formatter(item.value, item.name, item, index, payload)
                 ) : (
                   <>
-                    {itemConfig?.icon ? (
-                      <itemConfig.icon />
-                    ) : (
-                      !hideIndicator && (
-                        <div
-                          aria-hidden="true"
-                          className={cn("shrink-0 rounded-sm border-(--color-border) bg-(--color-bg)", {
+                    {(itemConfig?.icon || !hideIndicator) && (
+                      <SeriesMark icon={itemConfig?.icon} color={indicatorColor}>
+                        <span
+                          className={cn("shrink-0 rounded-mark border-(--color-border) bg-(--color-bg)", {
                             "size-2.5": indicator === "dot",
-                            "w-1": indicator === "line",
-                            "w-0 border-[1.5px] border-dashed bg-transparent": indicator === "dashed",
+                            "w-1 self-stretch": indicator === "line",
+                            "w-0 self-stretch border-[1.5px] border-dashed bg-transparent": indicator === "dashed",
                             "my-0.5": nestLabel && indicator === "dashed",
                           })}
                           style={indicatorStyle}
                         />
-                      )
+                      </SeriesMark>
                     )}
                     <div
                       className={cn(
@@ -224,25 +242,20 @@ function ChartLegendContent({
         .map((item, index) => {
           const key = `${nameKey ?? item.dataKey ?? "value"}`;
           const itemConfig = getPayloadConfigFromPayload(config, item, key);
+          const markColor = item.inactive ? inactiveColor : item.color;
           const content = (
             <>
-              {itemConfig?.icon && !hideIcon ? (
-                <itemConfig.icon />
-              ) : (
-                <span
-                  aria-hidden="true"
-                  className="size-2 shrink-0 rounded-sm"
-                  style={{ backgroundColor: item.inactive ? inactiveColor : item.color }}
-                />
-              )}
-              <span style={labelStyle}>
+              <SeriesMark icon={hideIcon ? undefined : itemConfig?.icon} color={markColor}>
+                <span className="size-2 rounded-mark" style={{ backgroundColor: markColor }} />
+              </SeriesMark>
+              <span className="text-trim-cap" style={labelStyle}>
                 {formatter
                   ? formatter(itemConfig?.label ?? item.value, item, index)
                   : (itemConfig?.label ?? item.value)}
               </span>
             </>
           );
-          const classes = "flex items-center gap-control-gap [&>svg]:size-3 [&>svg]:text-muted-foreground";
+          const classes = "flex items-center gap-control-gap";
           return onClick ? (
             <AnalyticsButton
               component="ChartLegendContent"

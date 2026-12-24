@@ -1,5 +1,5 @@
 import type { Meta, ReactRenderer } from "@storybook/react-vite";
-import { EllipsisIcon } from "lucide-react";
+import { EllipsisIcon, InfoIcon, PencilIcon, ScanSearchIcon } from "lucide-react";
 import type { StoryAnnotations } from "storybook/internal/types";
 import { expect, within, waitFor, fn } from "storybook/test";
 import {
@@ -56,7 +56,10 @@ function LinkExample() {
   });
   return (
     <>
-      <Button onClick={() => setHintOpen((open) => !open)}>Toggle drop hint</Button>
+      <Button onClick={() => setHintOpen((open) => !open)}>
+        <InfoIcon aria-hidden="true" data-icon="inline-start" />
+        Toggle drop hint
+      </Button>
       <Tree
         tree={tree}
         label="Linked files"
@@ -78,7 +81,12 @@ function LinkExample() {
                 },
               }}
               dropHint={{ content: "Move to folder", open: hintOpen && item.getId() === "src" }}
-              endEnhancer={<Button onClick={action}>Inspect {item.getItemName()}</Button>}
+              endEnhancer={
+                <Button onClick={action}>
+                  <ScanSearchIcon aria-hidden="true" data-icon="inline-start" />
+                  Inspect {item.getItemName()}
+                </Button>
+              }
             />
             <ContextMenuContent>
               <ContextMenuGroup>
@@ -134,6 +142,7 @@ function Example({ isComposed = false, isConstrained = false }: { isComposed?: b
                         : {
                             endEnhancer: (
                               <Button size="sm" variant="ghost" onClick={action}>
+                                <EllipsisIcon data-icon="inline-start" />
                                 Actions for {item.getItemName()}
                               </Button>
                             ),
@@ -143,7 +152,10 @@ function Example({ isComposed = false, isConstrained = false }: { isComposed?: b
                 />
                 <ContextMenuContent>
                   <ContextMenuGroup>
-                    <ContextMenuItem onClick={action}>Inspect {item.getItemName()}</ContextMenuItem>
+                    <ContextMenuItem onClick={action}>
+                      <ScanSearchIcon aria-hidden="true" />
+                      Inspect {item.getItemName()}
+                    </ContextMenuItem>
                   </ContextMenuGroup>
                 </ContextMenuContent>
               </ContextMenu>
@@ -363,6 +375,7 @@ function EditableExample() {
           startEnhancer={<span>F</span>}
           endEnhancer={
             <Button size="sm" variant="ghost" onClick={() => setEditing(true)}>
+              <PencilIcon aria-hidden="true" data-icon="inline-start" />
               Rename {item.getItemName()}
             </Button>
           }
@@ -447,10 +460,16 @@ function DimmedExample() {
   );
 }
 
-/** The opacity of a row's label, the part a dimmed row fades; the row itself stays opaque. */
-function labelOpacity(row: HTMLElement): string {
-  const label = row.querySelector(":scope > div.flex-1");
-  return label ? getComputedStyle(label).opacity : "missing label";
+/** The colour of a row's label, which a dimmed row turns to the muted text colour. */
+function labelColor(row: HTMLElement): string {
+  const label = row.querySelector("[data-slot='tree-item-label']");
+  return label ? getComputedStyle(label).color : "missing label";
+}
+
+/** The opacity of a row's kind icon, which a dimmed row fades; the row itself stays opaque. */
+function iconOpacity(row: HTMLElement): string {
+  const icon = row.querySelector("[data-slot='tree-item-label']")?.previousElementSibling;
+  return icon ? getComputedStyle(icon).opacity : "missing icon";
 }
 
 export const DimmedRows: Story = {
@@ -462,20 +481,24 @@ export const DimmedRows: Story = {
     const input = () => canvas.getByRole("treeitem", { name: "Input.tsx" });
     await expect(readme).toHaveAttribute("data-dimmed");
     await expect(source).not.toHaveAttribute("data-dimmed");
-    await expect(labelOpacity(readme)).toBe("0.7");
+    const full = labelColor(source);
+    const quiet = labelColor(readme);
+    await expect(quiet).not.toBe(full);
+    await expect(iconOpacity(readme)).toBe("0.7");
     await expect(getComputedStyle(readme).opacity).toBe("1");
-    await expect(labelOpacity(input())).toBe("0.7");
+    await expect(labelColor(input())).toBe(quiet);
     await expect(getComputedStyle(source).opacity).toBe("1");
     await userEvent.click(canvas.getByRole("treeitem", { name: "Button.tsx" }));
     await userEvent.keyboard("{ArrowDown}");
     await waitFor(() => expect(input()).toHaveFocus());
-    await waitFor(() => expect(labelOpacity(input())).toBe("1"));
+    await waitFor(() => expect(labelColor(input())).toBe(full));
     await userEvent.keyboard("{Enter}");
     await expect(input()).toHaveAttribute("aria-selected", "true");
     await userEvent.keyboard("{ArrowDown}");
     await waitFor(() => expect(readme).toHaveFocus());
-    await waitFor(() => expect(labelOpacity(input())).toBe("0.7"));
-    await expect(labelOpacity(readme)).toBe("1");
+    await waitFor(() => expect(labelColor(input())).toBe(quiet));
+    await expect(labelColor(readme)).toBe(full);
+    await expect(iconOpacity(readme)).toBe("1");
   },
 };
 
@@ -530,8 +553,8 @@ export const NewActivity: Story = {
     const readme = canvas.getByRole("treeitem", { name: "README.md" });
     const source = canvas.getByRole("treeitem", { name: "Source" });
     const marker = (row: HTMLElement) => row.querySelector<HTMLElement>("[data-slot='tree-item-marker']");
-    // A settled row keeps its fade while its new-activity dot stays at full opacity.
-    await expect(labelOpacity(readme)).toBe("0.7");
+    // A settled row stays quiet while its new-activity dot keeps its full colour.
+    await expect(labelColor(readme)).not.toBe(labelColor(source));
     await expect(marker(readme)).not.toBeNull();
     await expect(getComputedStyle(marker(readme) ?? readme).opacity).toBe("1");
     await expect(readme).toHaveAccessibleDescription("Done · Reply");

@@ -7,6 +7,8 @@ import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionn
 import { cn } from "../../utils/cn.js";
 
 import { buttonVariants, type Button } from "../Button.js";
+import { ChoiceMark } from "../ChoiceMark.js";
+import { choiceCardClasses, markBaselineClasses } from "../choiceClasses.js";
 import { Input } from "../Input.js";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, SkipForwardIcon } from "lucide-react";
 
@@ -45,7 +47,7 @@ function QuestionnaireProgress({
     <QuestionnairePrimitive.Progress
       data-density={density}
       data-slot="questionnaire-progress"
-      className={cn("min-h-[1lh] w-fit min-w-[14ch] text-xs font-medium text-muted-foreground tabular-nums", className)}
+      className={cn("min-h-[1lh] w-fit text-xs font-medium text-muted-foreground tabular-nums", className)}
       {...props}
     />
   );
@@ -114,7 +116,7 @@ function QuestionnaireChoices({
     <QuestionnairePrimitive.Choices
       data-density={density}
       data-slot="questionnaire-choices"
-      className={cn("group/questionnaire-choices grid min-w-0 gap-control-gap", className)}
+      className={cn("group/questionnaire-choices grid min-w-0 gap-[max(6px,var(--ag-control-gap))]", className)}
       {...props}
     />
   );
@@ -139,8 +141,10 @@ function QuestionnaireChoice({
       data-density={density}
       data-slot="questionnaire-choice"
       className={cn(
-        "group/questionnaire-choice relative flex min-h-control cursor-pointer items-start gap-control-gap rounded-sm border border-input bg-transparent px-control-x py-[calc((var(--ag-control-h)-1lh)/2-1px)] has-data-[slot=questionnaire-choice-description]:py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-1 has-[>input:focus-visible]:ring-ring data-invalid:border-destructive data-checked:border-primary/40 data-checked:bg-muted motion-reduce:transition-none",
-        "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        // A 16px mark keeps 3px above and below it, so the row is taller than a compact control.
+        "group/questionnaire-choice relative flex min-h-control cursor-pointer items-baseline gap-control-gap px-control-x py-[calc((max(var(--ag-control-h),24px)-1lh)/2-1px)] has-data-[slot=questionnaire-choice-description]:py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug select-none has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-ring data-disabled:pointer-events-none motion-reduce:transition-none",
+        choiceCardClasses,
+        "data-invalid:not-data-checked:border-destructive",
         className,
       )}
       {...props}
@@ -150,24 +154,13 @@ function QuestionnaireChoice({
         data-density={density}
         data-slot="questionnaire-choice-input"
         className="absolute inset-0 z-10 size-full cursor-pointer opacity-0"
+        render={(inputProps, state) => (
+          <>
+            <input {...inputProps} />
+            <ChoiceMark kind={state.type} state={state} data-slot="questionnaire-choice-indicator" />
+          </>
+        )}
       />
-      <span
-        aria-hidden="true"
-        data-density={density}
-        data-slot="questionnaire-choice-indicator"
-        className="pointer-events-none relative flex mt-[calc((1.375*var(--ag-control-text)-1rem)/2)] size-4 shrink-0 items-center justify-center rounded-sm border border-input group-data-[type=radio]/questionnaire-choice:rounded-full group-data-checked/questionnaire-choice:border-primary group-data-checked/questionnaire-choice:bg-primary group-data-checked/questionnaire-choice:text-primary-foreground"
-      >
-        <span
-          data-density={density}
-          data-slot="questionnaire-choice-indicator-dot"
-          className="hidden size-2 rounded-full bg-primary-foreground group-data-[type=radio]/questionnaire-choice:group-data-checked/questionnaire-choice:block"
-        />
-        <CheckIcon
-          data-density={density}
-          data-slot="questionnaire-choice-indicator-check"
-          className="hidden size-3.5 group-data-[type=checkbox]/questionnaire-choice:group-data-checked/questionnaire-choice:block"
-        />
-      </span>
       <QuestionnairePrimitive.ChoiceLabel
         data-density={density}
         data-slot="questionnaire-choice-label"
@@ -178,7 +171,10 @@ function QuestionnaireChoice({
       <QuestionnairePrimitive.ChoiceShortcut
         data-density={density}
         data-slot="questionnaire-choice-shortcut"
-        className="pointer-events-none ms-auto hidden [--shortcut-size:min(1.25rem,calc(var(--ag-control-h)-6px))] my-[calc((1.375*var(--ag-control-text)-var(--shortcut-size))/2)] size-(--shortcut-size) shrink-0 items-center justify-center rounded-sm border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-data-[shortcut]/questionnaire-choice:inline-flex"
+        className={cn(
+          markBaselineClasses,
+          "pointer-events-none ms-auto hidden [--shortcut-size:min(1.25rem,calc(var(--ag-control-h)-6px))] size-(--shortcut-size) shrink-0 items-center justify-center rounded-sm border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-data-[shortcut]/questionnaire-choice:inline-flex",
+        )}
       />
     </QuestionnairePrimitive.Choice>
   );

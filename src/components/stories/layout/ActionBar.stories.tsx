@@ -1,3 +1,4 @@
+import { ArrowRightIcon, CheckIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 import { ActionBar, ActionBarRow } from "../../ActionBar";
@@ -19,7 +20,10 @@ function Rows() {
         <span className="text-muted-foreground">Saved 10:41</span>
       </ActionBarRow>
       <ActionBarRow justify="end">
-        <Button type="button">I’m done</Button>
+        <Button type="button">
+          <CheckIcon data-icon="inline-start" />
+          I’m done
+        </Button>
       </ActionBarRow>
     </>
   );
@@ -46,7 +50,10 @@ export const OneRowWithoutWrapping: Story = {
     children: (
       <ActionBarRow justify="between" align="end" wrap={false}>
         <span>7 of 11</span>
-        <Button type="button">I’m done</Button>
+        <Button type="button">
+          <CheckIcon data-icon="inline-start" />
+          I’m done
+        </Button>
       </ActionBarRow>
     ),
   },
@@ -68,10 +75,14 @@ export const ActionOnFirstRowOfWrappedStatus: Story = {
             7 of 11
           </Button>
           <Button type="button" variant="outline">
+            <ArrowRightIcon data-icon="inline-start" className="rtl:rotate-180" />
             Next unanswered
           </Button>
         </div>
-        <Button type="button">I’m done</Button>
+        <Button type="button">
+          <CheckIcon data-icon="inline-start" />
+          I’m done
+        </Button>
       </ActionBarRow>
     ),
   },
@@ -90,7 +101,7 @@ export const StuckToTheBottom: Story = {
   args: { sticky: true, stuck: true, surface: "card", progress: 2, children: <Rows /> },
   decorators: [
     (Story) => (
-      <div data-testid="scroller" className="h-48 overflow-auto bg-card" data-scroll="intentional">
+      <div data-testid="scroller" className="h-48 overflow-auto bg-card px-panel" data-scroll="intentional">
         <div className="h-96">Content above the bar</div>
         <Story />
       </div>
@@ -105,6 +116,9 @@ export const StuckToTheBottom: Story = {
     // Sticky: the bar sits at the bottom of the visible area while the content continues below.
     const scrollerBounds = scroller.getBoundingClientRect();
     await expect(Math.abs(bar.getBoundingClientRect().bottom - scrollerBounds.bottom)).toBeLessThan(2);
+    // The scroller clips its content, so the button at the end leaves room for its focus ring.
+    const done = canvas.getByRole("button", { name: "I’m done" }).getBoundingClientRect();
+    await expect(scrollerBounds.right - done.right).toBeGreaterThanOrEqual(3);
   },
 };
 

@@ -1,3 +1,4 @@
+import { EyeIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
@@ -403,7 +404,10 @@ export const Controlled: Story = {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <>
-        <Button onClick={() => setIsOpen(!isOpen)}>Toggle preview</Button>
+        <Button onClick={() => setIsOpen(!isOpen)}>
+          <EyeIcon data-icon="inline-start" />
+          Toggle preview
+        </Button>
         <HoverCard
           {...args}
           triggerId="controlled-profile"

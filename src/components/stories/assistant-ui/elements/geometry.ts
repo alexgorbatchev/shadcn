@@ -35,3 +35,9 @@ export async function expectCentredOn(icon: Element, line: Element): Promise<voi
   const text = line.getBoundingClientRect();
   await expect(Math.abs(box.top + box.height / 2 - (text.top + text.height / 2))).toBeLessThanOrEqual(1);
 }
+
+/** Fails unless every element ends at the same x position. */
+export async function expectSameEnd(...elements: readonly Element[]): Promise<void> {
+  const [first, ...rest] = elements.map((element) => element.getBoundingClientRect().right);
+  for (const right of rest) await expect(Math.abs(right - (first ?? 0))).toBeLessThanOrEqual(TOLERANCE);
+}

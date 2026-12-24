@@ -5,8 +5,9 @@ import { Bar, BarChart, CartesianGrid, LabelList, Pie, PieChart, XAxis } from "r
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "../../chart/Chart";
 import { Button } from "../../Button";
+import { ToggleGroup, ToggleGroupItem } from "../../ToggleGroup";
 import { useTheme } from "../../../hooks/useTheme";
-import { LaptopIcon } from "lucide-react";
+import { LaptopIcon, MoveHorizontalIcon, PaletteIcon } from "lucide-react";
 import { DirectionProvider } from "../../DirectionProvider";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../../Card";
 import { fixture_chartBrowsers } from "../fixtures";
@@ -133,7 +134,10 @@ export const Responsive: Story = {
     const [isWide, setWide] = useState(false);
     return (
       <>
-        <Button onClick={() => setWide(!isWide)}>Resize chart</Button>
+        <Button onClick={() => setWide(!isWide)}>
+          <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start" />
+          Resize chart
+        </Button>
         <div className={isWide ? "w-96" : "w-64"}>
           <ChartContainer {...args} className="h-64 w-full">
             <BarChart accessibilityLayer data={data}>
@@ -158,7 +162,10 @@ export const FixedHeight: Story = {
     const [isWide, setWide] = useState(false);
     return (
       <>
-        <Button onClick={() => setWide(!isWide)}>Resize chart</Button>
+        <Button onClick={() => setWide(!isWide)}>
+          <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start" />
+          Resize chart
+        </Button>
         <div className={isWide ? "w-96" : "w-64"}>
           <ChartContainer {...args}>
             <BarChart accessibilityLayer data={data}>
@@ -214,6 +221,7 @@ export const ThemeColors: Story = {
           variant={resolvedTheme === "dark" ? "success" : "default"}
           onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
         >
+          <PaletteIcon aria-hidden="true" data-icon="inline-start" />
           Switch chart palette
         </Button>
         <ChartContainer {...args}>
@@ -296,6 +304,30 @@ export const DashedIndicator: Story = {
 export const IconLegend: Story = {
   ...Default,
   args: { config: { desktop: { label: "Desktop", icon: LaptopIcon, color: "var(--primary)" }, mobile: config.mobile } },
+  play: async ({ canvasElement }) => {
+    await waitFor(() => expect(canvasElement.querySelector("[data-slot=chart-legend] svg")).not.toBeNull());
+    const legend = canvasElement.querySelector("[data-slot=chart-legend]");
+    const marks = [...(legend?.querySelectorAll("[data-slot=chart-series-mark]") ?? [])];
+    await expect(marks).toHaveLength(2);
+    // An icon and a swatch take the same room, so the labels start at the same distance from their entry's edge.
+    const [first, second] = marks.map((mark) => mark.getBoundingClientRect());
+    await expect(first?.width).toBe(second?.width);
+    for (const mark of marks) {
+      const [slot, label] = [mark.firstElementChild, mark.nextElementSibling];
+      if (!slot || !label) throw new Error("Expected a mark and a label");
+      await expect(slot.getBoundingClientRect().width).toBeLessThanOrEqual(mark.getBoundingClientRect().width);
+      const centre = (element: Element): number => {
+        const { top, bottom } = element.getBoundingClientRect();
+        return (top + bottom) / 2;
+      };
+      await expect(Math.abs(centre(slot) - centre(label))).toBeLessThanOrEqual(1);
+    }
+    // The icon wears its series' colour.
+    const icon = legend?.querySelector("svg");
+    const bar = canvasElement.querySelector(".recharts-bar-rectangle path");
+    if (!icon || !bar) throw new Error("Expected an icon and a bar");
+    await expect(getComputedStyle(icon).color).toBe(getComputedStyle(bar).fill);
+  },
 };
 export const LabelOnly: Story = {
   args: { config: { desktop: { label: "Desktop" } } },
@@ -405,9 +437,9 @@ export const CustomKeys: Story = {
     await expect(chrome).toBeDefined();
     await expect(safari).toBeDefined();
     await expect(getComputedStyle(chrome!).fill).not.toBe(getComputedStyle(safari!).fill);
-    await expect(getComputedStyle(tooltip.querySelector<HTMLElement>('[aria-hidden="true"]')!).backgroundColor).toBe(
-      getComputedStyle(chrome!).fill,
-    );
+    await expect(
+      getComputedStyle(tooltip.querySelector<HTMLElement>("[data-slot='chart-series-mark'] > span")!).backgroundColor,
+    ).toBe(getComputedStyle(chrome!).fill);
   },
 };
 export const CustomKeysRtl: Story = { ...CustomKeys, args: { ...CustomKeys.args, dir: "rtl" } };
@@ -455,14 +487,20 @@ export const InteractiveSeries: Story = {
         <CardHeader>
           <CardTitle>Visitor overview</CardTitle>
           <CardDescription>Choose a series to inspect monthly visitors.</CardDescription>
-          <div className="flex gap-control-gap">
-            <Button aria-pressed={activeSeries === "desktop"} onClick={() => setActiveSeries("desktop")}>
+          <ToggleGroup
+            aria-label="Series"
+            required
+            variant="outline"
+            value={[activeSeries]}
+            onValueChange={([next]) => setActiveSeries(next === "mobile" ? "mobile" : "desktop")}
+          >
+            <ToggleGroupItem value="desktop">
               Desktop {data.reduce((total, item) => total + item.desktop, 0)}
-            </Button>
-            <Button aria-pressed={activeSeries === "mobile"} onClick={() => setActiveSeries("mobile")}>
+            </ToggleGroupItem>
+            <ToggleGroupItem value="mobile">
               Mobile {data.reduce((total, item) => total + item.mobile, 0)}
-            </Button>
-          </div>
+            </ToggleGroupItem>
+          </ToggleGroup>
         </CardHeader>
         <CardContent>
           <ChartContainer {...args}>
@@ -512,7 +550,7 @@ export const PortalDirection: Story = {
       within(tooltip).getByText("186").getBoundingClientRect().x,
     );
     const bar = canvasElement.querySelector<SVGElement>(".recharts-bar-rectangle path");
-    const indicator = tooltip.querySelector<HTMLElement>('[aria-hidden="true"]');
+    const indicator = tooltip.querySelector<HTMLElement>("[data-slot='chart-series-mark'] > span");
     await expect(getComputedStyle(indicator!).backgroundColor).toBe(getComputedStyle(bar!).fill);
   },
 };
@@ -562,7 +600,7 @@ export const PortalLegendDirection: Story = {
     await expect(getComputedStyle(desktop).direction).toBe("rtl");
     await expect(canvasElement.contains(desktop)).toBe(false);
     const bar = canvasElement.querySelector<SVGElement>(".recharts-bar-rectangle path");
-    const indicator = desktop.querySelector<HTMLElement>('[aria-hidden="true"]');
+    const indicator = desktop.querySelector<HTMLElement>("[data-slot='chart-series-mark'] > span");
     await expect(getComputedStyle(indicator!).backgroundColor).toBe(getComputedStyle(bar!).fill);
     await userEvent.click(desktop);
     await expect(canvas.getByLabelText("Selected series")).toHaveTextContent("desktop");
@@ -632,7 +670,7 @@ export const HiddenLabel: Story = {
     await expect(within(tooltip).getByText("Desktop")).toBeVisible();
     await expect(within(tooltip).getByText("186")).toBeVisible();
     await expect(within(tooltip).queryByText("January")).toBeNull();
-    const indicator = tooltip.querySelector<HTMLElement>('[aria-hidden="true"]');
+    const indicator = tooltip.querySelector<HTMLElement>("[data-slot='chart-series-mark'] > span");
     await expect(indicator).not.toBeNull();
     await expect(indicator!).toBeVisible();
   },

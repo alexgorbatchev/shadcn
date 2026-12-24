@@ -1,3 +1,4 @@
+import { Maximize2Icon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { useState, type ReactElement } from "react";
@@ -65,6 +66,7 @@ function FullscreenDiagramExample(): ReactElement {
     <div className="flex flex-col gap-3">
       <div className="flex justify-end">
         <Button type="button" variant="outline" size="sm" onClick={() => setOpen(true)}>
+          <Maximize2Icon aria-hidden="true" data-icon="inline-start" />
           Full screen: Payments failure sequence
         </Button>
       </div>

@@ -1,4 +1,9 @@
+import type { ThemedToken } from "shiki/core";
+
 export type DiffLineType = "add" | "del" | "normal" | "marker";
+/** Syntax colours of diff lines, keyed by the line itself. A line without an entry renders as plain text. */
+export type DiffTokens = ReadonlyMap<IParsedDiffLine, readonly ThemedToken[]>;
+
 export interface IDiffViewerInputFile {
   content: string;
   name?: string;

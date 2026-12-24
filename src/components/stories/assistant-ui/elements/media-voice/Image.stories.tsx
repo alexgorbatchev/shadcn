@@ -44,7 +44,7 @@ export const Generating: Story = {
   args: { status: { type: "running" } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("Generating image…")).toBeInTheDocument();
+    await expect(canvas.getByRole("status")).toHaveTextContent("Generating image");
     await expect(canvas.queryByRole("button", { name: "Zoom image" })).not.toBeInTheDocument();
     await expect(canvas.getByText("preview.svg")).toBeVisible();
   },

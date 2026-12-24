@@ -1,3 +1,4 @@
+import { CheckIcon, DownloadIcon, RefreshCwIcon, UserPlusIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Badge } from "../../Badge";
@@ -76,8 +77,14 @@ export const HeaderWithTrailingActions: Story = {
     <Stack {...args} render={<section aria-label="Section header" />}>
       <Heading level={2}>Members</Heading>
       <Stack direction="horizontal" gap="control">
-        <Button variant="outline">Export</Button>
-        <Button>Invite</Button>
+        <Button variant="outline">
+          <DownloadIcon data-icon="inline-start" />
+          Export
+        </Button>
+        <Button>
+          <UserPlusIcon data-icon="inline-start" />
+          Invite
+        </Button>
       </Stack>
     </Stack>
   ),
@@ -165,7 +172,10 @@ export const FullHeightRegion: Story = {
         </Stack>
       </ScrollArea>
       <Stack padding="panel-sm" direction="horizontal" justify="end">
-        <Button>Refresh</Button>
+        <Button>
+          <RefreshCwIcon data-icon="inline-start" />
+          Refresh
+        </Button>
       </Stack>
     </Stack>
   ),
@@ -214,7 +224,10 @@ export const FormElement: Story = {
   render: (args) => (
     <Stack {...args} render={<form aria-label="Rename" onSubmit={submitForm} />}>
       <Text>Rename the workspace.</Text>
-      <Button type="submit">Save</Button>
+      <Button type="submit">
+        <CheckIcon data-icon="inline-start" />
+        Save
+      </Button>
     </Stack>
   ),
   play: async ({ canvasElement }) => {

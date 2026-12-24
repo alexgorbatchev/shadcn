@@ -21,9 +21,12 @@ import {
 import { ArrowLeftIcon, ArrowRightIcon, CalendarDaysIcon } from "lucide-react";
 import type { IDensityProps } from "../../density/types.js";
 import { Button } from "../Button.js";
+import { ToggleGroup, ToggleGroupItem } from "../ToggleGroup.js";
 import { cn } from "../../utils/cn.js";
 
 const eventCalendarLocalizer = dateFnsLocalizer({ format, parse, startOfWeek, getDay, locales: { "en-US": enUS } });
+const VIEWS = ["month", "week", "work_week", "day", "agenda"] as const;
+
 /** Scrolls a week too wide for its container so today, when the week holds it, follows the hours column. */
 function revealToday(calendar: Element | null | undefined): void {
   const days = calendar?.querySelector(".rbc-time-content");
@@ -45,7 +48,7 @@ function EventCalendarToolbar<T extends object, R extends object>({
 }: ToolbarProps<T, R>): ReactElement {
   const toolbarRef = useRef<HTMLDivElement>(null);
   useEffect(() => revealToday(toolbarRef.current?.closest(".ag-event-calendar")), [view, label]);
-  const names = Array.isArray(views) ? views : Object.keys(views ?? {});
+  const names: readonly string[] = Array.isArray(views) ? views : Object.keys(views ?? {});
   return (
     <div ref={toolbarRef} className="@container/toolbar mb-3 flex flex-wrap items-center justify-between gap-2">
       <div className="flex flex-wrap gap-1">
@@ -65,25 +68,26 @@ function EventCalendarToolbar<T extends object, R extends object>({
       <h2 aria-live="polite" className="text-sm font-semibold">
         {label}
       </h2>
-      <div className="flex flex-wrap gap-1 @max-md/toolbar:w-full" aria-label="Calendar views" role="group">
-        {names.map((name) => {
-          if (name !== "month" && name !== "week" && name !== "work_week" && name !== "day" && name !== "agenda")
-            return null;
-          return (
-            <Button
-              key={name}
-              type="button"
-              size="sm"
-              variant={view === name ? "default" : "outline"}
-              className="@max-md/toolbar:flex-1 @max-md/toolbar:px-2"
-              aria-pressed={view === name}
-              onClick={() => onView(name)}
-            >
-              {localizer.messages[name] ?? name}
-            </Button>
-          );
-        })}
-      </div>
+      <ToggleGroup
+        required
+        analytics={false}
+        variant="outline"
+        size="sm"
+        spacing={1}
+        value={[view]}
+        aria-label="Calendar views"
+        className="@max-md/toolbar:w-full"
+        onValueChange={([name]) => {
+          const next = VIEWS.find((candidate) => candidate === name);
+          if (next) onView(next);
+        }}
+      >
+        {VIEWS.filter((name) => names.includes(name)).map((name) => (
+          <ToggleGroupItem key={name} value={name} className="@max-md/toolbar:flex-1 @max-md/toolbar:px-2">
+            {localizer.messages[name] ?? name}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
     </div>
   );
 }

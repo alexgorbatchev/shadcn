@@ -56,12 +56,12 @@ export function RetrievalChunks({
             key={chunk.id}
             className={cn(
               paper,
-              "fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex flex-col gap-1.5 rounded-md px-3.5 py-2.5 duration-300",
+              "fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex flex-col gap-1.5 rounded-md p-panel-sm duration-300",
             )}
           >
             <div className="flex items-baseline gap-2">
               <span className="text-foreground min-w-0 flex-1 truncate text-base font-medium">{chunk.source}</span>
-              <span className={cn(mono, "text-muted-foreground shrink-0")}>{chunk.locator}</span>
+              <span className="text-sm text-muted-foreground shrink-0">{chunk.locator}</span>
               <span
                 className={cn(
                   mono,

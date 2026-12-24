@@ -202,7 +202,7 @@ export const Dropdown: Story = {
         <BreadcrumbSeparator />
         <BreadcrumbItem>
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" size="xs" aria-label="Show ancestors" />}>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="Show ancestors" />}>
               <BreadcrumbEllipsis />
             </DropdownMenuTrigger>
             <DropdownMenuContent>
@@ -235,6 +235,7 @@ export const Dropdown: Story = {
     await expect(canvas.getByRole("link", { name: "Home" })).toHaveFocus();
     await userEvent.tab();
     await expect(trigger).toHaveFocus();
+    await expect(trigger.getBoundingClientRect().width).toBe(trigger.getBoundingClientRect().height);
     await userEvent.keyboard("{ArrowDown}");
     const item = await body.findByRole("menuitem", { name: "Projects" });
     await expect(item.tagName).toBe("A");
@@ -297,6 +298,12 @@ export const Truncated: Story = {
     await expect(folder.getBoundingClientRect().top).toBe(project.getBoundingClientRect().top);
     await expect(page.getBoundingClientRect().top).toBe(project.getBoundingClientRect().top);
     await expect(list.scrollWidth).toBeLessThanOrEqual(list.clientWidth);
+    // The list clips what overflows it, and leaves room for the 2px focus ring of the first link.
+    const clip = list.getBoundingClientRect();
+    const link = project.getBoundingClientRect();
+    await expect(
+      Math.min(link.left - clip.left, link.top - clip.top, clip.bottom - link.bottom),
+    ).toBeGreaterThanOrEqual(2);
     // The long item gives up its width and ends in an ellipsis; separators keep their size.
     await expect(project.scrollWidth).toBeGreaterThan(project.clientWidth);
     await expect(getComputedStyle(project).textOverflow).toBe("ellipsis");

@@ -23,7 +23,7 @@ export function FeedbackDialog({
       {/* Keep the live region mounted so assistive technology announces completion. */}
       <div role="status" className={sent ? "px-panel" : "sr-only"}>
         {sent && (
-          <IconText startEnhancer={<CheckIcon aria-hidden="true" className="size-4 text-success" />}>
+          <IconText inline={false} startEnhancer={<CheckIcon aria-hidden="true" className="size-4 text-success" />}>
             Thanks. That helps us tune the model.
           </IconText>
         )}

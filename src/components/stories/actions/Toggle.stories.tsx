@@ -10,7 +10,7 @@ const meta: Meta<typeof Toggle> = {
   args: { children: "Bold", "aria-label": "Bold", onPressedChange: fn() },
   argTypes: {
     variant: { control: "select", options: ["default", "outline"] },
-    size: { control: "select", options: ["default", "sm", "lg"] },
+    size: { control: "select", options: ["default", "sm", "lg", "icon", "icon-sm"] },
     density: { control: "select", options: ["compact", "comfortable"] },
   },
 };
@@ -31,6 +31,18 @@ export const Default: Story = {
 export const Outline: Story = { ...Default, args: { variant: "outline" } };
 export const Small: Story = { ...Default, args: { size: "sm" } };
 export const Large: Story = { ...Default, args: { size: "lg" } };
+/** The icon alone, as wide as it is tall, named by `aria-label`. */
+export const Icon: Story = {
+  args: { size: "icon", "aria-label": "Bookmark", children: <BookmarkIcon aria-hidden="true" /> },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole("button", { name: "Bookmark" });
+    const { width, height } = button.getBoundingClientRect();
+    await expect(width).toBe(height);
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+  },
+};
+export const SmallIcon: Story = { ...Icon, args: { ...Icon.args, size: "icon-sm" } };
 export const Compact: Story = { ...Default, args: { density: "compact" } };
 export const Pressed: Story = {
   args: { defaultPressed: true },

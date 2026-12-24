@@ -15,7 +15,7 @@ type QuotaBannerProps = Omit<
 import type { ComponentProps } from "react";
 import { CircleArrowUpIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { mono, paper } from "./constants.js";
+import { card } from "./constants.js";
 import { announced, pct } from "../utils/range.js";
 export function QuotaBanner({
   used,
@@ -35,14 +35,14 @@ export function QuotaBanner({
     <div
       data-testid="QuotaBanner"
       data-slot="quota-banner"
-      className={cn(cn(paper, "flex w-full max-w-sm flex-col gap-2.5 rounded-md p-3.5"), className)}
+      className={cn(card, "max-w-sm gap-2.5", className)}
       {...props}
     >
       <div className="flex items-baseline gap-2">
         <span className={cn("text-base font-medium", exhausted && "text-destructive", tight && "text-warning")}>
           {left} {unit} left
         </span>
-        <span className={cn(mono, "text-muted-foreground ms-auto tabular-nums")}>resets in {resetsIn}</span>
+        <span className={"ms-auto text-sm text-muted-foreground tabular-nums"}>resets in {resetsIn}</span>
       </div>
 
       <ShareMeter
@@ -53,7 +53,7 @@ export function QuotaBanner({
       />
 
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className={cn(mono, "text-muted-foreground tabular-nums")}>
+        <span className={"text-sm text-muted-foreground tabular-nums"}>
           {used} of {limit} used
         </span>
         <Button type="button" onClick={onUpgrade} variant="default">

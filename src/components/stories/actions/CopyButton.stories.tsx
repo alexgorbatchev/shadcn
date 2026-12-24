@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { RotateCcwIcon } from "lucide-react";
 import { expect, fn, spyOn, userEvent, waitFor, within } from "storybook/test";
 import { CopyButton } from "../../CopyButton";
 
@@ -50,6 +51,12 @@ export const Refused: Story = {
     await expect(canvas.getByRole("status")).toHaveTextContent(/^Copy failed$/);
     await expect(args.onCopy).toHaveBeenCalledWith(false);
   },
+};
+
+/** `failedIcon` replaces the alert icon where the button should offer another try. */
+export const RefusedWithRetryIcon: Story = {
+  ...Refused,
+  args: { ...Refused.args, failedIcon: RotateCcwIcon },
 };
 
 /** The icon alone, named by its tooltip, for a value shown beside it. */

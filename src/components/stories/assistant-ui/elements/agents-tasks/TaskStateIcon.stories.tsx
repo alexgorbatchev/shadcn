@@ -49,5 +49,13 @@ export const Cancelled: Story = {
     await expect(canvas.getByTestId("TaskStateIcon")).toBeVisible();
   },
 };
+/** A finished job that did only part of its work. */
+export const Partial: Story = {
+  ...Default,
+  args: { state: "partial" },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByTestId("TaskStateIcon")).toHaveAttribute("data-state", "partial");
+  },
+};
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };
 export const DarkTheme: Story = { ...Default, globals: { theme: "dark" }, play: Default.play };

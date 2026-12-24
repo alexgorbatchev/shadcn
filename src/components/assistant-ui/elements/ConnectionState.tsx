@@ -1,3 +1,5 @@
+import { cn } from "../../../utils/cn.js";
+import { card } from "./constants.js";
 import type { ComponentProps, JSX } from "react";
 import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import { CheckIcon, CloudOffIcon, RotateCcwIcon } from "lucide-react";
@@ -24,7 +26,7 @@ export function ConnectionState({
       role="status"
       data-testid="ConnectionState"
       data-slot="connection-state"
-      className="flex w-full max-w-sm items-center gap-2 rounded-md border border-frame-edge bg-card p-2 text-sm text-card-foreground shadow-frame"
+      className={cn(card, "max-w-sm flex-row items-center gap-2 text-sm")}
     >
       {phase === "dropped" ? (
         <>
@@ -48,7 +50,7 @@ export function ConnectionState({
             Reconnecting
           </IconText>
           {attempt !== undefined ? (
-            <span className="shrink-0 font-mono text-sm text-muted-foreground tabular-nums">attempt {attempt}</span>
+            <span className="shrink-0 text-sm text-muted-foreground tabular-nums">attempt {attempt}</span>
           ) : null}
         </>
       ) : null}
@@ -63,9 +65,7 @@ export function ConnectionState({
             Picked the stream back up.
           </IconText>
           {resumedTokens !== undefined ? (
-            <span className="shrink-0 font-mono text-sm text-muted-foreground tabular-nums">
-              +{resumedTokens} tokens
-            </span>
+            <span className="shrink-0 text-sm text-muted-foreground tabular-nums">+{resumedTokens} tokens</span>
           ) : null}
         </>
       ) : null}

@@ -17,6 +17,14 @@ const meta: Meta<typeof McpConfigDialog> = {
 };
 export default meta;
 type Story = StoryObj<typeof McpConfigDialog>;
+
+/** Expects an element to sit below one control and above the next. */
+async function expectBetween(element: Element, above: Element, below: Element): Promise<void> {
+  const box = element.getBoundingClientRect();
+  await expect(box.top).toBeGreaterThanOrEqual(above.getBoundingClientRect().bottom);
+  await expect(box.bottom).toBeLessThanOrEqual(below.getBoundingClientRect().top);
+}
+
 export const CancelForm: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
@@ -49,8 +57,23 @@ export const Validation: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "MCP servers" }));
     await userEvent.click(await canvas.findByRole("button", { name: "Add server" }));
     await userEvent.click(canvas.getByRole("button", { name: "Add server" }));
-    await expect(await canvas.findByRole("alert")).toHaveTextContent("Name is required");
-    await expect(canvas.getByRole("textbox", { name: "Name" })).toHaveAttribute("aria-invalid", "true");
+    const name = canvas.getByRole("textbox", { name: "Name" });
+    const url = canvas.getByRole("textbox", { name: "URL" });
+    const nameError = await canvas.findByRole("alert");
+    await expect(nameError).toHaveTextContent("Name is required");
+    await expect(name).toHaveAttribute("aria-invalid", "true");
+    await expect(name).toHaveAccessibleDescription("Name is required");
+    await expectBetween(nameError, name, url);
+
+    await userEvent.type(name, "Local inspection");
+    await userEvent.type(url, "http://example.com/mcp");
+    await userEvent.click(canvas.getByRole("button", { name: "Add server" }));
+    await waitFor(() => expect(url).toHaveAttribute("aria-invalid", "true"));
+    const urlError = canvas.getByRole("alert");
+    await expect(url).toHaveAccessibleDescription(urlError.textContent ?? "");
+    await expectBetween(urlError, url, canvas.getByRole("combobox", { name: "Auth" }));
+    await expect(name).not.toHaveAttribute("aria-invalid", "true");
+    await expect(canvas.queryByText("Connectors")).not.toBeInTheDocument();
   },
 };
 export const AddAndRemove: Story = {

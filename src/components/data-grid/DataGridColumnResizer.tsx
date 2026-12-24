@@ -73,7 +73,7 @@ export function DataGridColumnResizer<T extends RowData>({
           onTouchStart={resize}
           onDoubleClick={() => column.resetSize()}
           onKeyDown={onKeyDown}
-          className="absolute inset-y-0 end-0 flex w-2 cursor-col-resize touch-none justify-center outline-none select-none after:w-px after:bg-border hover:after:bg-ring focus-visible:after:w-0.5 focus-visible:after:bg-ring data-resizing:after:bg-ring"
+          className="absolute inset-y-0 end-0 flex w-2 cursor-col-resize touch-none justify-end outline-none select-none after:w-px after:bg-border hover:after:bg-ring focus-visible:after:w-0.5 focus-visible:after:bg-ring data-resizing:after:bg-ring"
         />
       )}
     </Subscribe>

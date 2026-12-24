@@ -1,5 +1,5 @@
 import { useRef, useState, type ReactElement, type ReactNode } from "react";
-import { CheckIcon, Share2Icon } from "lucide-react";
+import { CheckIcon, RotateCcwIcon, Share2Icon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import { Button } from "./Button.js";
 import { CopyButton } from "./CopyButton.js";
@@ -83,6 +83,7 @@ export function LinkDialog({
             value={url}
             label="Copy link"
             failedLabel="Try copying again"
+            failedIcon={RotateCcwIcon}
             onCopy={(isCopied) => {
               setProblem(isCopied ? null : "copy");
               if (!isCopied) field.current?.focus();
