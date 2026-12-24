@@ -133,7 +133,7 @@ export const WrappedTitle: Story = {
         <ItemContent>
           <dt>
             <ItemTitle wrap>
-              <ItemMedia>
+              <ItemMedia variant="icon">
                 <FileIcon aria-hidden="true" />
               </ItemMedia>
               A long saved title with repeated details and a verylongunbrokenmarkertitlethatmustremainreadable
