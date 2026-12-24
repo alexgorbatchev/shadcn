@@ -263,7 +263,7 @@ An independent production Vite consumer installed from the archive verifies RTL 
 | `ThemeProvider.defaultTheme`    | `"light" \| "dark" \| "system"`                      | `"system"`                      | Initial preference when storage has no saved value.                      |
 | `ThemeProvider.storageKey`      | `string`                                             | `"shadcn-alexgorbatchev-theme"` | Local storage key for the preference.                                    |
 | `ThemeProvider.forcedTheme`     | `"light" \| "dark"`                                  | unset                           | Overrides the displayed palette without changing the saved preference.   |
-| `ThemeProvider.preset`          | `"devhost" \| "shadcn"`                              | `"devhost"`                     | Document-wide design preset, independent of color mode and density.      |
+| `ThemeProvider.preset`          | `ThemePreset`, one of the names below                | `"devhost"`                     | Document-wide design preset, independent of color mode and density.      |
 | `DensityProvider.density`       | `"compact" \| "comfortable" \| "desktop" \| "touch"` | `"comfortable"`                 | Density for descendants and their portals.                               |
 | `DensityProvider.touchOnMobile` | `boolean`                                            | `false`                         | Selects touch density below 48rem or when the primary pointer is coarse. |
 | Component `density`             | `"compact" \| "comfortable" \| "desktop" \| "touch"` | inherited                       | Local override on styled components that expose the prop.                |
@@ -274,9 +274,52 @@ Use `<DensityProvider density="desktop" touchOnMobile>` for 17px base text, 15px
 
 `useTheme()` returns `theme`, `resolvedTheme`, `setTheme`, and `preset`. Call `setTheme("light")`, `setTheme("dark")`, or `setTheme("system")` from a component inside the provider. `ThemeToggle` is a ready control for it: a light, dark and system choice shown as icons, or as text with `display="label"`; `size`, `layout` and `spacing` work as on `ToggleGroup`.
 
-Use `<ThemeProvider preset="shadcn" defaultTheme="system">` for the [default shadcn Neutral palette](https://ui.shadcn.com/docs/theming), system sans-serif text, and its rounded corner scale. The default `devhost` preset uses the package's monospace design and sharp corners. Both presets support light, dark, and system modes, including portaled content. The Neutral preset follows upstream's token values with one exception: its light focus ring is `oklch(0.556 0 0)` instead of upstream's `oklch(0.708 0 0)`, because upstream's measures about 2.6:1 on white and a focus indicator needs at least 3:1 (WCAG 2.2 SC 1.4.11). Code retains the monospace font. Density, component composition, and package-specific status colors remain independent of the preset.
+Choose a theme by name with the `preset` prop. Every preset ships in `theme.css`, so switching needs no other import, and every one supports light, dark, and system modes, including portaled content:
 
-The preset is controlled by the prop; changing it updates the document without changing the saved color-mode preference. Persist that prop in your application if needed. Storybook exposes the same choice in its **Design** toolbar. For a page styled before React mounts, set `data-theme-preset="shadcn"` and `data-theme="light"` or `"dark"` on `<html>` to match the provider. The existing stylesheet setup covers both presets.
+```tsx
+<ThemeProvider preset="tokyo-night" defaultTheme="system">
+  <App />
+</ThemeProvider>
+```
+
+| Preset        | Look                                                                                         |
+| :------------ | :------------------------------------------------------------------------------------------- |
+| `devhost`     | The default: neutral blue-gray with a magenta accent, monospace text, sharp corners          |
+| `shadcn`      | shadcn Neutral, with system sans-serif text and rounded corners                              |
+| `blueprint`   | Navy or pale blue with a sky-blue accent                                                     |
+| `bottle`      | Bottle green or pale green with a copper accent                                              |
+| `aubergine`   | Deep or pale purple with a lime accent                                                       |
+| `walnut`      | Dark brown or cream with a teal accent                                                       |
+| `signal`      | Black or white with a yellow accent                                                          |
+| `tokyo-night` | [Tokyo Night](https://github.com/tokyo-night/tokyo-night-vscode-theme) and its light variant |
+| `monokai`     | Monokai, with a light variant made for this package                                          |
+| `nord`        | [Nord](https://www.nordtheme.com), dark and light                                            |
+
+Presets other than `shadcn` change colors only and keep the default font and corners. A few Tokyo Night, Monokai, and Nord colors are lighter or darker than the originals, because text needs 4.5:1 contrast and control borders need 3:1.
+
+`THEME_PRESETS` lists the presets as `{ value, label }` options for a picker, and `ThemePreset` is the type of their names:
+
+```tsx
+import { OptionSelect, THEME_PRESETS, ThemeProvider, type ThemePreset } from "@alexgorbatchev/shadcn";
+
+const [preset, setPreset] = useState<ThemePreset>("nord");
+
+<ThemeProvider preset={preset}>
+  <OptionSelect
+    aria-label="Theme"
+    options={THEME_PRESETS}
+    value={preset}
+    onValueChange={(value) => {
+      const next = THEME_PRESETS.find((option) => option.value === value);
+      if (next) setPreset(next.value);
+    }}
+  />
+</ThemeProvider>;
+```
+
+Use `<ThemeProvider preset="shadcn" defaultTheme="system">` for the [default shadcn Neutral palette](https://ui.shadcn.com/docs/theming), system sans-serif text, and its rounded corner scale. The default `devhost` preset uses the package's monospace design and sharp corners. The Neutral preset follows upstream's token values with one exception: its light focus ring is `oklch(0.556 0 0)` instead of upstream's `oklch(0.708 0 0)`, because upstream's measures about 2.6:1 on white and a focus indicator needs at least 3:1 (WCAG 2.2 SC 1.4.11). Code retains the monospace font. Density, component composition, and package-specific status colors do not change with the `shadcn` preset.
+
+The preset is controlled by the prop; changing it updates the document without changing the saved color-mode preference. Persist that prop in your application if needed. Storybook exposes the same choice in its **Design** toolbar. For a page styled before React mounts, set `data-theme-preset` to the preset's name and `data-theme="light"` or `"dark"` on `<html>` to match the provider.
 
 Override tokens after the theme imports. This example uses the existing success palette as the primary accent:
 
