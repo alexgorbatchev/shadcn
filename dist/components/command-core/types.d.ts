@@ -182,7 +182,10 @@ export interface ICommands<TContext = unknown> {
     addChooser(chooser: (id: string) => void): () => void;
     /** Hears every refusal, to tell people why nothing happened. Returns the function that stops. */
     addRefusalListener(listener: (refusal: ICommandRefusal) => void): () => void;
-    /** Every command on offer, options excluded. The list changes only when something people can see does. */
+    /**
+     * Every command on offer, options excluded. The list changes only when something people can see does. Without a
+     * subscriber, the commands are first read here.
+     */
     getEntries(): readonly ICommandEntry[];
     /** One command or option, whether or not an exclusive layer hides it. */
     getEntry(id: string): ICommandEntry | undefined;

@@ -151,7 +151,7 @@ function Document() {
 - **An app's own content:** `useCommandSource` adds a search of pages, files or records to the palette.
 - **Command IDs** are saved with people's own shortcuts, so keep them stable.
 
-`/command-core` works without React. `createCommands` returns a registry with `add`, `run`, `getEntries`, `subscribe` and `listen(window)`, and `createPaletteModel` holds what a palette shows, for an application that draws its own.
+`/command-core` works without React. `createCommands` returns a registry with `add`, `run`, `getEntries`, `subscribe` and `listen(window)`, and `createPaletteModel` holds what a palette shows, for an application that draws its own. Nothing reads the application's state until the first key press, run or list, so commands can be added while the application is still starting. A dialog opened with `show()` shares the page's shortcuts; one opened with `showModal()`, or any other modal dialog, keeps them from running.
 
 ## Configurable analytics
 

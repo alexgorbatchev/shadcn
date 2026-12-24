@@ -3,17 +3,17 @@ import {
   flattenEntries,
   formatShortcut2,
   rankEntries2
-} from "../../chunk-ne3zr91b.js";
+} from "../../chunk-3ys6d5wj.js";
 import {
   SEQUENCE_TIMEOUT_MS,
   isCharacterStep,
   isCharacterShortcut2,
   isReservedShortcut2,
   recordShortcut2
-} from "../../chunk-zjwmvskz.js";
+} from "../../chunk-13exzzb0.js";
 import {
   createPaletteModel2
-} from "../../chunk-cg3x88t1.js";
+} from "../../chunk-16r83avq.js";
 
 // src/components/command-core/createCommands.ts
 import { detectPlatform } from "@tanstack/hotkeys";
@@ -82,15 +82,24 @@ function isTextKey(step, platform) {
     return !step.alt && MAC_CONTROL_KEYS.has(name);
   return !step.meta && (platform === "mac" || !step.alt);
 }
+function isNonModal(element) {
+  if (element.localName !== "dialog")
+    return false;
+  try {
+    return !element.matches(":modal");
+  } catch {
+    return false;
+  }
+}
 function isOpen(element) {
   return !element.hasAttribute("data-closed") && !element.closest("[hidden], [inert], [aria-hidden='true']");
 }
 function findOverlay({ path, document }) {
-  const around = path.find((element) => element.matches(OVERLAY));
+  const around = path.find((element) => element.matches(OVERLAY) && !isNonModal(element));
   if (around)
     return around;
   const isFocusLost = path.every((element) => element === document.body || element === document.documentElement);
-  return isFocusLost ? [...document.querySelectorAll(DIALOG)].filter(isOpen).at(-1) : undefined;
+  return isFocusLost ? [...document.querySelectorAll(DIALOG)].filter((dialog) => isOpen(dialog) && !isNonModal(dialog)).at(-1) : undefined;
 }
 function isKeyKept({ path, document, step, area, inText, platform }) {
   const isOwn = (element) => area !== null && element.contains(area);
@@ -253,6 +262,7 @@ function createCommands({
   let entries = [];
   let hiddenEntries = [];
   let signature = "";
+  let isStale = false;
   const getRules = () => ({
     platform,
     settings,
@@ -277,7 +287,8 @@ function createCommands({
     }
     return [...found.values()];
   };
-  const refresh = () => {
+  const readEntries = () => {
+    isStale = false;
     const context = readContext();
     const next = resolveLayers(getOpenLayers(), context);
     const nextHidden = [...layers].some((layer) => layer.isExclusive) ? resolveLayers([...layers].reverse(), context) : [];
@@ -289,6 +300,16 @@ function createCommands({
     hiddenEntries = nextHidden;
     for (const listener of listeners)
       listener();
+  };
+  const refresh = () => {
+    isStale = true;
+    if (listeners.size > 0)
+      readEntries();
+  };
+  const getEntries = () => {
+    if (isStale)
+      readEntries();
+    return entries;
   };
   const findCommand = (id, context) => {
     let hidden;
@@ -418,8 +439,8 @@ function createCommands({
       refusalListeners.add(listener);
       return () => void refusalListeners.delete(listener);
     },
-    getEntries: () => entries,
-    getEntry: (id) => flattenEntries([...entries, ...hiddenEntries]).find(({ entry }) => entry.id === id)?.entry,
+    getEntries,
+    getEntry: (id) => flattenEntries([...getEntries(), ...hiddenEntries]).find(({ entry }) => entry.id === id)?.entry,
     run: (id, trigger = "script") => runById(id, readContext(), trigger),
     capture,
     refresh,
