@@ -68,6 +68,26 @@ describe("commands", () => {
     expect(read(model)).toEqual([]);
   });
 
+  test.each(["linux", "mac"] as const)(
+    "are found by their shortcut with its modifiers in any order on %s",
+    (platform) => {
+      const commands = factory_commands({ platform });
+      commands.add([
+        factory_command("undo", "Mod+Z", { label: "Undo" }),
+        factory_command("redo", "Mod+Shift+Z", { label: "Redo" }),
+        factory_command("larger", "Mod++", { label: "Larger" }),
+      ]);
+      const model = createPaletteModel(commands);
+      const mod = platform === "mac" ? "Cmd" : "Ctrl";
+      for (const query of [`${mod}+Shift+Z`, `shift+${mod}+z`]) {
+        model.setQuery(query);
+        expect(read(model)).toEqual([[undefined, ["Redo"]]]);
+      }
+      model.setQuery(`${mod}++`);
+      expect(read(model)).toEqual([[undefined, ["Larger"]]]);
+    },
+  );
+
   test("put a keyword that starts with what was typed before one that only contains it", () => {
     const commands = factory_commands();
     commands.add([

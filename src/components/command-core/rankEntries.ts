@@ -23,6 +23,19 @@ function splitWords(text: string): readonly string[] {
   return text.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 }
 
+/** A shortcut as typed or as shown, with each step's keys in one order, so "Cmd+Shift+Z" is also "Shift+Cmd+Z". */
+function sortKeys(shortcut: string): string {
+  return foldText(shortcut)
+    .split(/\s+/)
+    .map((step) =>
+      step
+        .split(/\+(?=.)/)
+        .sort()
+        .join("+"),
+    )
+    .join(" ");
+}
+
 /** Whether each word typed starts a word of its own, so "color co" means "Set color: Coral" and not any color. */
 function startsWords(labelWords: readonly string[], words: readonly string[]): boolean {
   const unused = [...labelWords];
@@ -45,7 +58,7 @@ function rankEntry(
   const match = (rank: number, matchedKeyword?: string): IRankedEntry => ({ entry, rank, parentLabel, matchedKeyword });
   const isShortcut = entry.activeShortcuts.some((shortcut) => {
     const { steps, text } = formatShortcut(shortcut, platform);
-    return [text, steps.map((step) => step.join("+")).join(" ")].some((name) => foldText(name) === query);
+    return [text, steps.map((step) => step.join("+")).join(" ")].some((name) => sortKeys(name) === sortKeys(query));
   });
   if (isShortcut) return match(RANKS.shortcut);
   if (label.startsWith(query)) return match(RANKS.start);
