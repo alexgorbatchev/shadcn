@@ -96,12 +96,15 @@ function formatSize(size: IImageSize): string {
 
 // On a phone a segmented control fills its line, sharing the extra width so its longest option still fits.
 const segmentClasses = "w-full *:grow @md:w-fit @md:*:grow-0";
-// Touch density pads controls too widely for the modes and the zoom pair to share a phone's line, so they are padded
-// less there. With icons the modes then need 322px; on a narrower stage the labels keep the line.
+// Touch density pads controls too widely for a segmented control to fit a phone's line, so it is padded less there.
 const tightSegmentClasses = cn(
   segmentClasses,
   "in-data-[density=touch]:@max-md:[--ag-control-gap:6px] in-data-[density=touch]:@max-md:[--ag-control-x:10px]",
-  "@max-[20.25rem]:[&_svg]:hidden",
+);
+// The modes need 322px with their icons and the zoom pair nearly as much; on a narrower stage their labels keep the line.
+const iconSegmentClasses = cn(
+  tightSegmentClasses,
+  "@max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden",
 );
 
 /** Comparison controls above the stage, so images get the full width: one line when wide, two below that. */
@@ -169,7 +172,7 @@ export function ImageComparisonToolbar({
             size="sm"
             spacing={0}
             density={density}
-            className={tightSegmentClasses}
+            className={iconSegmentClasses}
           >
             <ToggleGroupItem value="toggle">
               <ArrowLeftRightIcon data-icon="inline-start" />
@@ -285,12 +288,7 @@ export function ImageComparisonToolbar({
               density={density}
             />
           ) : (
-            <ImageZoomToggle
-              zoom={zoom}
-              onZoomChange={onZoomChange}
-              density={density}
-              className={tightSegmentClasses}
-            />
+            <ImageZoomToggle zoom={zoom} onZoomChange={onZoomChange} density={density} className={iconSegmentClasses} />
           )}
         </ToolbarSection>
         <div className="flex min-w-0 flex-col gap-x-4 gap-y-2 @md:flex-row @md:flex-wrap @md:items-center">
