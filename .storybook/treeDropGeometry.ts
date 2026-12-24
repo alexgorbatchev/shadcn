@@ -23,13 +23,31 @@ export const treeDropGeometry: BrowserCommand<
   try {
     await context.page.mouse.move(start.x + start.width / 2 + 8, start.y + start.height / 2, { steps: 2 });
     await context.page.mouse.move(end.x + 4, end.y + end.height - 2, { steps: 5 });
-    await context.page.mouse.move(end.x + 4, end.y + end.height - 2);
     const indicator = context.iframe.locator('[data-slot="tree-drop-indicator"]');
-    await indicator.waitFor({ state: "visible", timeout: 5000 });
-    const line = await indicator.boundingBox();
-    const row = await expected.boundingBox();
-    if (!line || !row) throw new Error("Tree drop indicator requires visible geometry.");
-    return { lineCenter: line.y + line.height / 2, lineLeft: line.x, expectedTop: row.y, expectedLeft: row.x };
+    // Browsers repeat dragover while the pointer is held still. Playwright sends one event per move, so repeat the
+    // move until two readings agree; a single event can be lost, or measured at an earlier row, on a slow machine.
+    const deadline = Date.now() + 10_000;
+    let previous: ITreeDropGeometry | undefined;
+    while (Date.now() < deadline) {
+      await context.page.mouse.move(end.x + 4, end.y + end.height - 2);
+      await context.page.waitForTimeout(100);
+      const line =
+        (await indicator.count()) > 0 ? await indicator.boundingBox({ timeout: 500 }).catch(() => null) : null;
+      const row = await expected.boundingBox();
+      if (!line || !row) {
+        previous = undefined;
+        continue;
+      }
+      const geometry = {
+        lineCenter: line.y + line.height / 2,
+        lineLeft: line.x,
+        expectedTop: row.y,
+        expectedLeft: row.x,
+      };
+      if (previous?.lineCenter === geometry.lineCenter && previous.lineLeft === geometry.lineLeft) return geometry;
+      previous = geometry;
+    }
+    throw new Error("Tree drop indicator requires visible geometry.");
   } finally {
     await context.page.mouse.up();
   }
