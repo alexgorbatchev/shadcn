@@ -84,7 +84,7 @@ function NavigationMenuItem({ density, className, ...props }: NavigationMenuItem
 }
 
 const navigationMenuTriggerStyle = cva(
-  "group/navigation-menu-trigger relative touch-target inline-flex h-control-lg w-max items-center justify-center rounded-sm px-control-x py-1.5 text-sm font-medium transition-colors outline-none hover:bg-muted focus:bg-muted focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1 disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted control-text-trim",
+  "group/navigation-menu-trigger relative touch-target inline-flex h-control-lg w-max items-center justify-center rounded-sm px-control-x py-1.5 text-sm font-medium transition-colors outline-none hover:bg-muted focus:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted data-open:bg-muted/50 data-open:hover:bg-muted data-open:focus:bg-muted control-text-trim",
 );
 
 type NavigationMenuTriggerProps = NavigationMenuPrimitive.Trigger.Props & IDensityProps;
@@ -184,7 +184,7 @@ function NavigationMenuLink({
       data-slot="navigation-menu-link"
       className={(state) =>
         cn(
-          "flex min-h-control-lg items-center gap-2 rounded-sm px-control-x py-1.5 text-sm font-medium transition-colors outline-none hover:bg-muted focus:bg-muted focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1 in-data-[slot=navigation-menu-content]:min-h-(--ag-item-min-h) in-data-[slot=navigation-menu-content]:rounded-md in-data-[slot=navigation-menu-content]:font-normal in-data-[slot=navigation-menu-content]:p-2 data-active:bg-muted/50 data-active:hover:bg-muted data-active:focus:bg-muted [&_svg:not([class*='size-'])]:size-4 control-text-trim",
+          "flex min-h-control-lg items-center gap-2 rounded-sm px-control-x py-1.5 text-sm font-medium transition-colors outline-none hover:bg-muted focus:bg-muted focus-visible:ring-2 focus-visible:ring-ring in-data-[slot=navigation-menu-content]:min-h-(--ag-item-min-h) in-data-[slot=navigation-menu-content]:rounded-md in-data-[slot=navigation-menu-content]:font-normal in-data-[slot=navigation-menu-content]:p-2 data-active:bg-muted/50 data-active:hover:bg-muted data-active:focus:bg-muted [&_svg:not([class*='size-'])]:size-4 control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }

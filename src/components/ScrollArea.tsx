@@ -41,7 +41,7 @@ function ScrollArea({
       <ScrollAreaPrimitive.Viewport
         ref={setViewport}
         data-slot="scroll-area-viewport"
-        className="relative size-full min-h-0 flex-1 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:outline-1 group-data-has-overflow-x/scroll-area:group-has-[>[data-slot=scroll-area-scrollbar][data-orientation=horizontal]]/scroll-area:pb-2.5"
+        className="relative size-full min-h-0 flex-1 rounded-[inherit] transition-[color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-ring group-data-has-overflow-x/scroll-area:group-has-[>[data-slot=scroll-area-scrollbar][data-orientation=horizontal]]/scroll-area:pb-2.5"
       >
         <ScrollViewportContext value={viewport}>{children}</ScrollViewportContext>
       </ScrollAreaPrimitive.Viewport>

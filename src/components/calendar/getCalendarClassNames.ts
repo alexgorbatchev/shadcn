@@ -32,7 +32,7 @@ function getCalendarClassNames({
       "flex h-(--cell-size) items-center justify-center gap-control-gap text-sm font-medium",
       defaultClassNames.dropdowns,
     ),
-    dropdown_root: cn("relative focus-within:ring-1 focus-within:ring-ring", defaultClassNames.dropdown_root),
+    dropdown_root: cn("relative focus-within:ring-2 focus-within:ring-ring", defaultClassNames.dropdown_root),
     dropdown: cn("absolute inset-0 w-full cursor-pointer bg-popover opacity-0", defaultClassNames.dropdown),
     caption_label: cn("flex items-center gap-1 text-sm font-medium select-none", defaultClassNames.caption_label),
     // Table layout never goes below the width its cells ask for. As blocks, the rows are as wide as their cells when there
