@@ -15,7 +15,21 @@ import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, Dialog
 
 ```tsx
 import { useId, useRef, useState } from "react";
-import { CheckIcon, XIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  EyeIcon,
+  FocusIcon,
+  Maximize2Icon,
+  PencilIcon,
+  PlayIcon,
+  PlusIcon,
+  RotateCcwIcon,
+  Share2Icon,
+  UserIcon,
+  XIcon,
+} from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import type { DialogRootChangeEventDetails } from "@base-ui/react/dialog";
@@ -39,7 +53,10 @@ Dialog
 function Render(args) {
     const storyId = useId();
     return (<Dialog {...args}>
-        <DialogTrigger render={<Button variant="outline"/>}>Edit profile</DialogTrigger>
+        <DialogTrigger render={<Button variant="outline"/>}>
+          <PencilIcon data-icon="inline-start"/>
+          Edit profile
+        </DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
@@ -73,7 +90,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Dialog {...args}>
-      <DialogTrigger render={<Button />}>Expand diagram</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <Maximize2Icon data-icon="inline-start"/>
+        Expand diagram
+      </DialogTrigger>
       <DialogContent size="fullscreen">
         <DialogTitle>Diagram canvas</DialogTitle>
         <DialogDescription>Explore the diagram in the full viewport.</DialogDescription>
@@ -99,6 +119,53 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### WrappingTitleBesideClose
+
+```tsx
+{
+    render: (args) => (<Dialog {...args} defaultOpen>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Move every part of the workshop archive to the new storage building</DialogTitle>
+          <DialogDescription>The parts keep their labels.</DialogDescription>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>)
+}
+```
+
+### WrappingTitleBesideCloseCompact
+
+```tsx
+{
+    render: (args) => (<Dialog {...args} defaultOpen>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Move every part of the workshop archive to the new storage building</DialogTitle>
+          <DialogDescription>The parts keep their labels.</DialogDescription>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>),
+    globals: { density: "compact" }
+}
+```
+
+### WrappingTitleBesideCloseTouch
+
+```tsx
+{
+    render: (args) => (<Dialog {...args} defaultOpen>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>Move every part of the workshop archive to the new storage building</DialogTitle>
+          <DialogDescription>The parts keep their labels.</DialogDescription>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>),
+    globals: { density: "touch" }
+}
+```
+
 ### Default
 
 ```tsx
@@ -110,7 +177,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Dialog {...args}>
-      <DialogTrigger render={<Button />}>Edit metadata</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <PencilIcon data-icon="inline-start"/>
+        Edit metadata
+      </DialogTrigger>
       <DialogContent size="wide">
         <DialogHeader>
           <DialogTitle>Metadata</DialogTitle>
@@ -136,7 +206,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Dialog {...args}>
-      <DialogTrigger render={<Button />}>Review fields</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <EyeIcon data-icon="inline-start"/>
+        Review fields
+      </DialogTrigger>
       <DialogContent size="wide">
         <DialogHeader>
           <DialogTitle>Review fields</DialogTitle>
@@ -156,7 +229,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <XIcon />
               Cancel
             </DialogClose>
-            <Button type="submit">Apply</Button>
+            <Button type="submit">
+              <CheckIcon data-icon="inline-start"/>
+              Apply
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -169,7 +245,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Dialog {...args}>
-      <DialogTrigger render={<Button />}>Review fields</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <EyeIcon data-icon="inline-start"/>
+        Review fields
+      </DialogTrigger>
       <DialogContent size="wide">
         <DialogHeader>
           <DialogTitle>Review fields</DialogTitle>
@@ -189,7 +268,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <XIcon />
               Cancel
             </DialogClose>
-            <Button type="submit">Apply</Button>
+            <Button type="submit">
+              <CheckIcon data-icon="inline-start"/>
+              Apply
+            </Button>
           </DialogFooter>
         </form>
       </DialogContent>
@@ -212,9 +294,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: { modal: false },
     render: (args) => (<>
-      <Button>Outside action</Button>
+      <Button>
+        <PlayIcon data-icon="inline-start"/>
+        Outside action
+      </Button>
       <Dialog {...args}>
-        <DialogTrigger render={<Button />}>Open nonmodal</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open nonmodal
+        </DialogTrigger>
         <DialogContent>
           <DialogTitle>Nonmodal profile</DialogTitle>
           <DialogDescription>Outside controls remain available.</DialogDescription>
@@ -237,6 +325,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => (<Dialog {...args}>
       <DialogTrigger disabled render={<Button />}>
+        <PencilIcon data-icon="inline-start"/>
         Unavailable editor
       </DialogTrigger>
       <DialogContent>
@@ -274,7 +363,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [isOpen, setIsOpen] = useState(false);
         return (<>
-        <Button onClick={() => setIsOpen(true)}>Show controlled editor</Button>
+        <Button onClick={() => setIsOpen(true)}>
+          <PencilIcon data-icon="inline-start"/>
+          Show controlled editor
+        </Button>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogContent showCloseButton={false}>
             <DialogTitle>Controlled profile</DialogTitle>
@@ -292,7 +384,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Dialog {...args}>
-      <DialogTrigger render={<Button />}>Open dismissible editor</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <PencilIcon data-icon="inline-start"/>
+        Open dismissible editor
+      </DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogTitle>Dismissible profile</DialogTitle>
         <DialogClose render={<Button />}>
@@ -317,11 +412,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Dialog {...args}>
-      <DialogTrigger className={(state) => (state.open ? "w-64" : "w-48")}>Callback editor</DialogTrigger>
+      <DialogTrigger render={<Button />} className={(state) => (state.open ? "w-64" : "w-48")}>
+        <PencilIcon data-icon="inline-start"/>
+        Callback editor
+      </DialogTrigger>
       <DialogContent className={(state) => (state.open ? "w-64" : "w-48")}>
         <DialogTitle className={() => "h-12"}>Callback profile</DialogTitle>
         <DialogDescription className={() => "h-10"}>Callback description</DialogDescription>
-        <DialogClose className={(state) => (state.disabled ? "h-12" : "h-8")}>Done</DialogClose>
+        <DialogClose render={<Button />} className={(state) => (state.disabled ? "h-12" : "h-8")}>
+          <CheckIcon data-icon="inline-start"/>
+          Done
+        </DialogClose>
       </DialogContent>
     </Dialog>)
 }
@@ -332,7 +433,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Dialog {...args}>
-      <DialogTrigger render={<Button />}>Open backdrop example</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start"/>
+        Open backdrop example
+      </DialogTrigger>
       <DialogPortal>
         <DialogOverlay data-testid="Dialog--overlay" className={(state) => (state.open ? "opacity-50" : "opacity-0")}/>
         <DialogPrimitive.Popup className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-popover p-panel">
@@ -353,7 +457,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => (<DensityProvider density="compact">
       <Dialog {...args}>
-        <DialogTrigger render={<Button />}>Open compact editor</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <PencilIcon data-icon="inline-start"/>
+          Open compact editor
+        </DialogTrigger>
         <DialogContent showCloseButton={false}>
           <DialogTitle>Compact profile</DialogTitle>
           <DialogDescription>Compact portal content.</DialogDescription>
@@ -371,7 +478,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => (<DirectionProvider direction="rtl">
       <section dir="rtl">
         <Dialog {...args}>
-          <DialogTrigger render={<Button />}>Open RTL editor</DialogTrigger>
+          <DialogTrigger render={<Button />}>
+            <PencilIcon data-icon="inline-start"/>
+            Open RTL editor
+          </DialogTrigger>
           <DialogContent>
             <DialogTitle>RTL profile</DialogTitle>
             <DialogDescription>Direction follows the portal.</DialogDescription>
@@ -391,7 +501,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const finalRef = useRef<HTMLButtonElement>(null);
         const popupRef = useRef<HTMLDivElement>(null);
         return (<>
-        <Button ref={finalRef}>Return target</Button>
+        <Button ref={finalRef}>
+          <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180"/>
+          Return target
+        </Button>
         <Dialog {...args}>
           <DialogTrigger render={<button type="button"/>}>Custom focus editor</DialogTrigger>
           <DialogContent render={<section />} ref={popupRef} initialFocus={inputRef} finalFocus={finalRef}>
@@ -401,7 +514,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <CheckIcon />
               Done
             </DialogClose>
-            <Button onClick={() => popupRef.current?.focus()}>Focus surface</Button>
+            <Button onClick={() => popupRef.current?.focus()}>
+              <FocusIcon data-icon="inline-start"/>
+              Focus surface
+            </Button>
           </DialogContent>
         </Dialog>
       </>);
@@ -414,7 +530,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Dialog {...args}>
-      <DialogTrigger render={<Button />}>Open footer example</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start"/>
+        Open footer example
+      </DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogTitle>Footer example</DialogTitle>
         <DialogFooter showCloseButton/>
@@ -428,14 +547,23 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Dialog {...args}>
-      <DialogTrigger render={<Button />}>Open parent</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start"/>
+        Open parent
+      </DialogTrigger>
       <DialogContent>
         <DialogTitle>Parent editor</DialogTitle>
         <Dialog>
-          <DialogTrigger render={<Button />}>Open child</DialogTrigger>
+          <DialogTrigger render={<Button />}>
+            <ExternalLinkIcon data-icon="inline-start"/>
+            Open child
+          </DialogTrigger>
           <DialogContent>
             <DialogTitle>Child editor</DialogTitle>
-            <DialogClose render={<Button />}>Finish child</DialogClose>
+            <DialogClose render={<Button />}>
+              <CheckIcon data-icon="inline-start"/>
+              Finish child
+            </DialogClose>
           </DialogContent>
         </Dialog>
       </DialogContent>
@@ -470,10 +598,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [count, setCount] = useState(0);
         return (<>
-        <Button onClick={() => setCount(count + 1)}>Outside counter</Button>
+        <Button onClick={() => setCount(count + 1)}>
+          <PlusIcon data-icon="inline-start"/>
+          Outside counter
+        </Button>
         <output aria-label="Outside count">{count}</output>
         <Dialog {...args} modal="trap-focus" disablePointerDismissal>
-          <DialogTrigger render={<Button />}>Open focus trap</DialogTrigger>
+          <DialogTrigger render={<Button />}>
+            <ExternalLinkIcon data-icon="inline-start"/>
+            Open focus trap
+          </DialogTrigger>
           <DialogContent>
             <DialogTitle>Focus trap</DialogTitle>
             <Input aria-label="Trapped field"/>
@@ -491,10 +625,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const actionsRef = useRef<DialogPrimitive.Root.Actions>(null);
         return (<Dialog {...args} actionsRef={actionsRef}>
-        <DialogTrigger render={<Button />}>Open imperative editor</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <PencilIcon data-icon="inline-start"/>
+          Open imperative editor
+        </DialogTrigger>
         <DialogContent>
           <DialogTitle>Imperative editor</DialogTitle>
-          <Button onClick={() => actionsRef.current?.close()}>Finish imperatively</Button>
+          <Button onClick={() => actionsRef.current?.close()}>
+            <CheckIcon data-icon="inline-start"/>
+            Finish imperatively
+          </Button>
         </DialogContent>
       </Dialog>);
     }
@@ -510,7 +650,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const id = useId();
         return (<>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-          <DialogTrigger render={<Button />}>Open profile form</DialogTrigger>
+          <DialogTrigger render={<Button />}>
+            <ExternalLinkIcon data-icon="inline-start"/>
+            Open profile form
+          </DialogTrigger>
           <DialogContent>
             <DialogTitle>Profile form</DialogTitle>
             <form aria-label="Profile form" onSubmit={(event) => {
@@ -522,8 +665,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 <FieldLabel htmlFor={id}>Name</FieldLabel>
                 <Input id={id} name="name" required defaultValue="Alex"/>
               </Field>
-              <Button type="reset">Reset name</Button>
-              <Button type="submit">Save profile</Button>
+              <Button type="reset">
+                <RotateCcwIcon data-icon="inline-start"/>
+                Reset name
+              </Button>
+              <Button type="submit">
+                <CheckIcon data-icon="inline-start"/>
+                Save profile
+              </Button>
             </form>
           </DialogContent>
         </Dialog>
@@ -541,9 +690,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [handle] = useState(() => DialogPrimitive.createHandle<string>());
         return (<>
         <DialogTrigger handle={handle} payload="Alex" render={<Button />}>
+          <UserIcon data-icon="inline-start"/>
           Detached Alex
         </DialogTrigger>
         <DialogTrigger handle={handle} payload="Blair" render={<Button />}>
+          <UserIcon data-icon="inline-start"/>
           Detached Blair
         </DialogTrigger>
         <Dialog handle={handle}>
@@ -599,7 +750,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const id = useId();
         return (<Dialog {...args}>
-        <DialogTrigger render={<Button />}>Share project</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <Share2Icon data-icon="inline-start"/>
+          Share project
+        </DialogTrigger>
         <DialogContent showCloseButton={false}>
           <DialogHeader>
             <DialogTitle>Share link</DialogTitle>
@@ -610,7 +764,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <Input id={id} readOnly defaultValue="https://example.com/project"/>
           </Field>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline"/>}>Done sharing</DialogClose>
+            <DialogClose render={<Button variant="outline"/>}>
+              <CheckIcon data-icon="inline-start"/>
+              Done sharing
+            </DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>);
@@ -623,7 +780,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Dialog {...args}>
-      <DialogTrigger render={<Button />}>Read information</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <EyeIcon data-icon="inline-start"/>
+        Read information
+      </DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogHeader>
           <DialogTitle>Information</DialogTitle>

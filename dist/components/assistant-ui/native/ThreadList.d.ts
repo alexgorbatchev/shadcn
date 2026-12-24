@@ -1,14 +1,12 @@
 import type { ReactElement } from "react";
+import { type SearchFieldProps } from "../../SearchField.js";
 import { ThreadListPrimitive } from "@assistant-ui/react";
 import { type ComponentPropsWithoutRef } from "react";
 type ThreadListItemsProps = ComponentPropsWithoutRef<"div"> & {
     searchQuery?: string;
 };
 export declare function ThreadList(): ReactElement;
-export declare const ThreadListSearch: import("react").ForwardRefExoticComponent<Omit<Omit<import("../../analytics/index.js").IAnalyticsProps & import("@base-ui/react").InputProps & import("../../../index.js").IDensityProps, "ref">, "onChange" | "value"> & {
-    value: string;
-    onValueChange: (value: string) => void;
-} & import("react").RefAttributes<HTMLInputElement>>;
+export declare const ThreadListSearch: import("react").ForwardRefExoticComponent<Omit<SearchFieldProps, "ref" | "label"> & Partial<Pick<SearchFieldProps, "label">> & import("react").RefAttributes<HTMLInputElement>>;
 export declare function ThreadListRoot({ className, ...props }: ComponentPropsWithoutRef<typeof ThreadListPrimitive.Root>): ReactElement;
 export declare function ThreadListItems({ className, searchQuery, ...props }: ThreadListItemsProps): ReactElement;
 export declare const ThreadListNew: import("react").ForwardRefExoticComponent<Omit<import("../../analytics/index.js").IAnalyticsProps & import("@base-ui/react").ButtonProps & import("class-variance-authority").VariantProps<(props?: ({

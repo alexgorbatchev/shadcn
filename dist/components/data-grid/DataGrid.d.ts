@@ -40,7 +40,10 @@ interface IDataGridOptionsFilter {
 type DataGridColumnFilter = IDataGridRangeFilter | IDataGridOptionsFilter;
 /** Presentation settings a column definition carries in its `meta`. */
 interface IDataGridColumnMeta {
-    /** Name in the column picker and resize handle; defaults to a string header, then the column ID. */
+    /**
+     * Name in the column picker and resize handle; defaults to a string header, then the column ID as words, such as
+     * "Release year" for `releaseYear`. Set it when a rendered header reads differently.
+     */
     label?: string;
     textAlign?: TableTextAlign;
     truncate?: boolean;

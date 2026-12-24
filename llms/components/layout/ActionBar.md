@@ -11,6 +11,12 @@ Source: src/components/stories/layout/ActionBar.stories.tsx
 import { ActionBar, ActionBarRow, Button } from "@alexgorbatchev/shadcn";
 ```
 
+## Supporting imports
+
+```tsx
+import { ArrowRightIcon, CheckIcon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -36,7 +42,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: {
         children: (<ActionBarRow justify="between" align="end" wrap={false}>
         <span>7 of 11</span>
-        <Button type="button">I’m done</Button>
+        <Button type="button">
+          <CheckIcon data-icon="inline-start"/>
+          I’m done
+        </Button>
       </ActionBarRow>),
     }
 }
@@ -53,10 +62,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             7 of 11
           </Button>
           <Button type="button" variant="outline">
+            <ArrowRightIcon data-icon="inline-start" className="rtl:rotate-180"/>
             Next unanswered
           </Button>
         </div>
-        <Button type="button">I’m done</Button>
+        <Button type="button">
+          <CheckIcon data-icon="inline-start"/>
+          I’m done
+        </Button>
       </ActionBarRow>),
     }
 }
@@ -68,7 +81,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: { sticky: true, stuck: true, surface: "card", progress: 2, children: <Rows /> },
     decorators: [
-        (Story) => (<div data-testid="scroller" className="h-48 overflow-auto bg-card" data-scroll="intentional">
+        (Story) => (<div data-testid="scroller" className="h-48 overflow-auto bg-card px-panel" data-scroll="intentional">
         <div className="h-96">Content above the bar</div>
         <Story />
       </div>),

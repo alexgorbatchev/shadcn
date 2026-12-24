@@ -13,4 +13,4 @@ export interface ICitationProps extends Omit<ComponentProps<"button">, "aria-lab
     open?: boolean;
     onOpenChange?: ComponentProps<typeof HoverCard>["onOpenChange"];
 }
-export declare function Citation({ index, source, open, onOpenChange, ...props }: ICitationProps): JSX.Element;
+export declare function Citation({ index, source, open, onOpenChange, className, ...props }: ICitationProps): JSX.Element;

@@ -6,7 +6,7 @@ type ReviewableDiffProps = Omit<ComponentProps<"div">, "children" | "filename" |
     onDiscard?: (id: string) => void;
     onApply?: () => void;
 };
-import type { ComponentProps } from "react";
+import { type ComponentProps } from "react";
 import type { IDiffLine } from "./CodeDiff.js";
 export type HunkDecision = "pending" | "kept" | "discarded";
 export interface IDiffHunk {

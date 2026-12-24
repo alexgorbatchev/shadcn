@@ -14,6 +14,7 @@ import { Button, LinkDialog } from "@alexgorbatchev/shadcn";
 ## Supporting imports
 
 ```tsx
+import { UserPlusIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 ```
 
@@ -42,7 +43,10 @@ LinkDialog
 function Example(args): ReactElement {
     const [open, setOpen] = useState(false);
     return (<>
-        <Button onClick={() => setOpen(true)}>Invite</Button>
+        <Button onClick={() => setOpen(true)}>
+          <UserPlusIcon data-icon="inline-start"/>
+          Invite
+        </Button>
         <LinkDialog {...args} open={open} onOpenChange={(next) => {
             args.onOpenChange(next);
             setOpen(next);

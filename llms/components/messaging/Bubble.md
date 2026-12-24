@@ -14,6 +14,7 @@ import { Bubble, BubbleContent, BubbleGroup, BubbleReactions, Button, Collapsibl
 ## Supporting imports
 
 ```tsx
+import { EyeIcon, ThumbsUpIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import { useState } from "react";
 ```
@@ -277,7 +278,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <BubbleContent>
         <Collapsible>
           <p>The review found two focus states to update.</p>
-          <CollapsibleTrigger render={<Button variant="link"/>}>Read details</CollapsibleTrigger>
+          <CollapsibleTrigger render={<Button variant="link"/>}>
+            <EyeIcon data-icon="inline-start"/>
+            Read details
+          </CollapsibleTrigger>
           <CollapsibleContent>The menu needs separate hover and keyboard focus styling.</CollapsibleContent>
         </Collapsible>
       </BubbleContent>
@@ -294,6 +298,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <BubbleContent>The review is ready.</BubbleContent>
         <BubbleReactions>
           <Button size="xs" variant="secondary">
+            <ThumbsUpIcon data-icon="inline-start"/>
             Like review
           </Button>
         </BubbleReactions>

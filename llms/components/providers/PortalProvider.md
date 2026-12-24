@@ -14,6 +14,7 @@ import { PortalProvider, Popover, PopoverTrigger, PopoverContent, PopoverTitle, 
 ## Supporting imports
 
 ```tsx
+import { CheckIcon, ExternalLinkIcon, EyeIcon, InfoIcon, PanelLeftOpenIcon, Trash2Icon, XIcon } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 import { useState } from "react";
 ```
@@ -46,7 +47,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<ScopedOverlay>
       <Dialog>
-        <DialogTrigger render={<Button />}>Open dialog</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open dialog
+        </DialogTrigger>
         <DialogContent>
           <DialogTitle>Scoped dialog</DialogTitle>
         </DialogContent>
@@ -61,7 +65,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<ScopedOverlay>
       <Sheet>
-        <SheetTrigger render={<Button />}>Open sheet</SheetTrigger>
+        <SheetTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open sheet
+        </SheetTrigger>
         <SheetContent>
           <SheetTitle>Scoped sheet</SheetTitle>
         </SheetContent>
@@ -77,7 +84,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: () => (<ScopedOverlay>
       <TooltipProvider delay={0}>
         <Tooltip>
-          <TooltipTrigger render={<Button />}>Hover tooltip</TooltipTrigger>
+          <TooltipTrigger render={<Button />}>
+            <EyeIcon data-icon="inline-start"/>
+            Hover tooltip
+          </TooltipTrigger>
           <TooltipContent>Scoped tooltip</TooltipContent>
         </Tooltip>
       </TooltipProvider>
@@ -92,6 +102,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: () => (<ScopedOverlay>
       <HoverCard>
         <HoverCardTrigger render={<Button />} delay={0}>
+          <EyeIcon data-icon="inline-start"/>
           Hover preview
         </HoverCardTrigger>
         <HoverCardContent>Scoped preview</HoverCardContent>
@@ -127,7 +138,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<ScopedOverlay>
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button />}>Open menu</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={<Button />}>
+          <PanelLeftOpenIcon data-icon="inline-start"/>
+          Open menu
+        </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuItem>Inspect context</DropdownMenuItem>
         </DropdownMenuContent>
@@ -142,10 +156,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<ScopedOverlay>
       <AlertDialog>
-        <AlertDialogTrigger render={<Button />}>Review removal</AlertDialogTrigger>
+        <AlertDialogTrigger render={<Button />}>
+          <Trash2Icon data-icon="inline-start"/>
+          Review removal
+        </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogTitle>Remove workspace?</AlertDialogTitle>
-          <AlertDialogCancel>Keep workspace</AlertDialogCancel>
+          <AlertDialogCancel>
+            <XIcon data-icon="inline-start"/>
+            Keep workspace
+          </AlertDialogCancel>
         </AlertDialogContent>
       </AlertDialog>
     </ScopedOverlay>)
@@ -158,10 +178,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<ScopedOverlay>
       <Drawer>
-        <DrawerTrigger render={<Button />}>Open workspace drawer</DrawerTrigger>
+        <DrawerTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open workspace drawer
+        </DrawerTrigger>
         <DrawerContent>
           <DrawerTitle>Workspace drawer</DrawerTitle>
-          <DrawerClose render={<Button />}>Close drawer</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <XIcon data-icon="inline-start"/>
+            Close drawer
+          </DrawerClose>
         </DrawerContent>
       </Drawer>
     </ScopedOverlay>)
@@ -229,7 +255,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [manager] = useState(() => createToastManager());
         return (<ScopedOverlay>
         <ToastToaster toastManager={manager} timeout={0}>
-          <Button onClick={() => manager.add({ title: "Workspace saved" })}>Save workspace</Button>
+          <Button onClick={() => manager.add({ title: "Workspace saved" })}>
+            <CheckIcon data-icon="inline-start"/>
+            Save workspace
+          </Button>
         </ToastToaster>
       </ScopedOverlay>);
     }
@@ -242,7 +271,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<ScopedOverlay>
       <Dialog>
-        <DialogTrigger render={<Button />}>Open settings</DialogTrigger>
+        <DialogTrigger render={<Button />}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open settings
+        </DialogTrigger>
         <DialogContent>
           <DialogTitle>Workspace settings</DialogTitle>
           <Select items={[

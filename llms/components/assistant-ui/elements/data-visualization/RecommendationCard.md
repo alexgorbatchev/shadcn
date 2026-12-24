@@ -11,6 +11,7 @@ Source: src/components/stories/assistant-ui/elements/data-visualization/Recommen
 
 ```tsx
 import { RecommendationCard } from "@alexgorbatchev/shadcn/assistant-ui";
+import { DensityProvider } from "@alexgorbatchev/shadcn";
 ```
 
 ## Default component
@@ -74,9 +75,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: CustomActions.args,
     decorators: [
-        (Story) => (<div className="w-76">
-        <Story />
-      </div>),
+        (Story) => (
+        // The width at which the two buttons no longer share a line depends on the text size.
+        <DensityProvider density="comfortable">
+        <div className="w-76">
+          <Story />
+        </div>
+      </DensityProvider>),
     ]
 }
 ```

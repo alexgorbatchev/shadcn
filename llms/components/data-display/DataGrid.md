@@ -15,6 +15,7 @@ import { Button } from "@alexgorbatchev/shadcn";
 ## Supporting imports
 
 ```tsx
+import { Columns3Icon } from "lucide-react";
 import { createColumnHelper, useTable } from "@tanstack/react-table";
 ```
 

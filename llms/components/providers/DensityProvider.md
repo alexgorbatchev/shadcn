@@ -14,6 +14,7 @@ import { DensityProvider, Badge, Button, Field, FieldLabel, Input, Popover, Popo
 ## Supporting imports
 
 ```tsx
+import { ArrowRightIcon, CheckIcon, InfoIcon, Rows3Icon } from "lucide-react";
 import { useId, useState } from "react";
 ```
 
@@ -41,13 +42,22 @@ DensityProvider
           <Input id={storyId} placeholder="Your name"/>
         </Field>
         <div className="mt-4 flex gap-2">
-          <Button>Save</Button>
+          <Button>
+            <CheckIcon data-icon="inline-start"/>
+            Save
+          </Button>
           <Popover>
-            <PopoverTrigger render={<Button variant="outline"/>}>Details</PopoverTrigger>
+            <PopoverTrigger render={<Button variant="outline"/>}>
+              <InfoIcon data-icon="inline-start"/>
+              Details
+            </PopoverTrigger>
             <PopoverContent>
               <PopoverTitle>Density follows the provider through portals.</PopoverTitle>
               <DensityValueExample />
-              <Button>Continue</Button>
+              <Button>
+                <ArrowRightIcon data-icon="inline-start" className="rtl:rotate-180"/>
+                Continue
+              </Button>
             </PopoverContent>
           </Popover>
         </div>
@@ -103,14 +113,26 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<DensityProvider density="comfortable">
       <div className="flex flex-col gap-4">
-        <Button>Comfortable provider</Button>
-        <Button density="compact">Compact override</Button>
+        <Button>
+          <Rows3Icon data-icon="inline-start"/>
+          Comfortable provider
+        </Button>
+        <Button density="compact">
+          <Rows3Icon data-icon="inline-start"/>
+          Compact override
+        </Button>
         <DensityProvider density="compact">
-          <Button>Nested compact provider</Button>
+          <Button>
+            <Rows3Icon data-icon="inline-start"/>
+            Nested compact provider
+          </Button>
           <DensityValueExample />
           <DensityValueExample density="comfortable" label="Explicit density"/>
         </DensityProvider>
-        <Button>After nested provider</Button>
+        <Button>
+          <Rows3Icon data-icon="inline-start"/>
+          After nested provider
+        </Button>
       </div>
     </DensityProvider>)
 }
@@ -126,12 +148,21 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <DensityValueExample />
         <Input aria-label="Persistent name"/>
         <Popover>
-          <PopoverTrigger render={<Button />}>Density details</PopoverTrigger>
+          <PopoverTrigger render={<Button />}>
+            <InfoIcon data-icon="inline-start"/>
+            Density details
+          </PopoverTrigger>
           <PopoverContent>
             <PopoverTitle>Live density</PopoverTitle>
             <DensityValueExample />
-            <Button onClick={() => setDensity("compact")}>Use compact</Button>
-            <Button onClick={() => setDensity("comfortable")}>Use comfortable</Button>
+            <Button onClick={() => setDensity("compact")}>
+              <Rows3Icon data-icon="inline-start"/>
+              Use compact
+            </Button>
+            <Button onClick={() => setDensity("comfortable")}>
+              <Rows3Icon data-icon="inline-start"/>
+              Use comfortable
+            </Button>
           </PopoverContent>
         </Popover>
       </DensityProvider>);
@@ -144,12 +175,21 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<DensityProvider density="compact">
-      <Button>Compact control</Button>
+      <Button>
+        <Rows3Icon data-icon="inline-start"/>
+        Compact control
+      </Button>
       <Popover>
-        <PopoverTrigger render={<Button />}>Override details</PopoverTrigger>
+        <PopoverTrigger render={<Button />}>
+          <InfoIcon data-icon="inline-start"/>
+          Override details
+        </PopoverTrigger>
         <PopoverContent density="comfortable">
           <PopoverTitle>Explicit portal density</PopoverTitle>
-          <Button>Comfortable control</Button>
+          <Button>
+            <Rows3Icon data-icon="inline-start"/>
+            Comfortable control
+          </Button>
         </PopoverContent>
       </Popover>
     </DensityProvider>)
@@ -162,12 +202,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<div className="flex flex-col gap-4">
       <DensityProvider density="compact">
-        <Button>Reference control</Button>
+        <Button>
+          <Rows3Icon data-icon="inline-start"/>
+          Reference control
+        </Button>
         <Badge>Reference tag</Badge>
       </DensityProvider>
       <div className="[--ag-control-text:30px] [--ag-text-xs:30px]">
         <DensityProvider density="compact">
-          <Button>Isolated control</Button>
+          <Button>
+            <Rows3Icon data-icon="inline-start"/>
+            Isolated control
+          </Button>
           <Badge>Isolated tag</Badge>
         </DensityProvider>
       </div>
@@ -180,8 +226,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<DensityProvider density="compact" render={<section aria-label="Compact toolbar" className="flex gap-2"/>}>
-      <Button>Rendered control</Button>
-      <Button>Second control</Button>
+      <Button>
+        <Rows3Icon data-icon="inline-start"/>
+        Rendered control
+      </Button>
+      <Button>
+        <Rows3Icon data-icon="inline-start"/>
+        Second control
+      </Button>
     </DensityProvider>)
 }
 ```

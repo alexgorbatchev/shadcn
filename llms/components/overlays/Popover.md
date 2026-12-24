@@ -14,6 +14,16 @@ import { Popover, PopoverTrigger, PopoverContent, PopoverHeader, PopoverTitle, P
 ## Supporting imports
 
 ```tsx
+import {
+  ArrowLeftIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  InfoIcon,
+  PencilIcon,
+  PlayIcon,
+  RotateCcwIcon,
+  XIcon,
+} from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
 import { useId, useRef, useState } from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
@@ -35,7 +45,10 @@ Popover
 
 ```tsx
 (args) => (<Popover {...args}>
-      <PopoverTrigger render={<Button variant="outline"/>}>Project details</PopoverTrigger>
+      <PopoverTrigger render={<Button variant="outline"/>}>
+        <InfoIcon data-icon="inline-start"/>
+        Project details
+      </PopoverTrigger>
       <PopoverContent>
         <PopoverHeader>
           <PopoverTitle>Local workspace</PopoverTitle>
@@ -63,6 +76,24 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### FilledToTheCorners
+
+```tsx
+{
+    globals: { preset: "shadcn" },
+    render: (args) => (<Popover {...args} defaultOpen>
+      <PopoverTrigger render={<Button variant="outline"/>}>
+        <InfoIcon data-icon="inline-start"/>
+        Workspace colour
+      </PopoverTrigger>
+      <PopoverContent fit="content" align="start">
+        <PopoverTitle className="sr-only">Workspace colour</PopoverTitle>
+        <div data-testid="fill" className="h-24 w-40 bg-muted"/>
+      </PopoverContent>
+    </Popover>)
+}
+```
+
 ### Modal
 
 ```tsx
@@ -76,7 +107,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Popover {...args}>
-      <PopoverTrigger render={<Button />}>Callback popup</PopoverTrigger>
+      <PopoverTrigger render={<Button />}>
+        <InfoIcon data-icon="inline-start"/>
+        Callback popup
+      </PopoverTrigger>
       <PopoverContent className={(state) => (state.open ? "min-w-80" : "min-w-0")}>
         <PopoverTitle className={() => "h-12"}>Callback title</PopoverTitle>
         <PopoverDescription className={() => "min-h-10"}>Callback description</PopoverDescription>
@@ -98,7 +132,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => (<DirectionProvider direction="rtl">
       <div dir="rtl" className="flex justify-center py-32">
         <Popover {...args}>
-          <PopoverTrigger render={<Button />}>RTL placement</PopoverTrigger>
+          <PopoverTrigger render={<Button />}>
+            <InfoIcon data-icon="inline-start"/>
+            RTL placement
+          </PopoverTrigger>
           <PopoverContent align="start">
             <PopoverTitle>RTL details</PopoverTitle>
           </PopoverContent>
@@ -115,9 +152,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: () => (<Popover<string>>
       {({ payload }) => (<>
           <PopoverTrigger<string> payload="Alex" render={<Button />}>
+            <ExternalLinkIcon data-icon="inline-start"/>
             View Alex
           </PopoverTrigger>
           <PopoverTrigger<string> payload="Blair" render={<Button />}>
+            <ExternalLinkIcon data-icon="inline-start"/>
             View Blair
           </PopoverTrigger>
           <PopoverContent>
@@ -230,7 +269,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const id = useId();
         return (<DensityProvider density="compact">
         <Popover {...args}>
-          <PopoverTrigger render={<Button />}>Placement details</PopoverTrigger>
+          <PopoverTrigger render={<Button />}>
+            <InfoIcon data-icon="inline-start"/>
+            Placement details
+          </PopoverTrigger>
           <PopoverContent>
             <PopoverTitle>Aligned popup</PopoverTitle>
             <Field>
@@ -253,16 +295,25 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const finalRef = useRef<HTMLButtonElement>(null);
         const id = useId();
         return (<>
-        <Button ref={finalRef}>Return destination</Button>
+        <Button ref={finalRef}>
+          <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180"/>
+          Return destination
+        </Button>
         <Popover {...args}>
-          <PopoverTrigger render={<Button />}>Custom focus popup</PopoverTrigger>
+          <PopoverTrigger render={<Button />}>
+            <PencilIcon data-icon="inline-start"/>
+            Custom focus popup
+          </PopoverTrigger>
           <PopoverContent initialFocus={inputRef} finalFocus={finalRef} ref={popupRef} render={<section />}>
             <PopoverTitle>Custom focus details</PopoverTitle>
             <Field>
               <FieldLabel htmlFor={id}>Project name</FieldLabel>
               <Input id={id} ref={inputRef} defaultValue="Alex"/>
             </Field>
-            <PopoverPrimitive.Close render={<Button variant="outline"/>}>Done</PopoverPrimitive.Close>
+            <PopoverPrimitive.Close render={<Button variant="outline"/>}>
+              <CheckIcon data-icon="inline-start"/>
+              Done
+            </PopoverPrimitive.Close>
           </PopoverContent>
         </Popover>
       </>);
@@ -275,11 +326,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Popover {...args} modal>
-      <PopoverTrigger render={<Button />}>Open modal popup</PopoverTrigger>
+      <PopoverTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start"/>
+        Open modal popup
+      </PopoverTrigger>
       <PopoverContent>
         <PopoverTitle>Modal details</PopoverTitle>
-        <Button>First action</Button>
-        <PopoverPrimitive.Close render={<Button />}>Close popup</PopoverPrimitive.Close>
+        <Button>
+          <PlayIcon data-icon="inline-start"/>
+          First action
+        </Button>
+        <PopoverPrimitive.Close render={<Button />}>
+          <XIcon data-icon="inline-start"/>
+          Close popup
+        </PopoverPrimitive.Close>
       </PopoverContent>
     </Popover>)
 }

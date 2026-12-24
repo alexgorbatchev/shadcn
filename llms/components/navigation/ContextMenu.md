@@ -16,7 +16,16 @@ import { Button, DirectionProvider, Toggle, OptionSelect, ContextMenu, ContextMe
 ```tsx
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
-import { FileIcon, SaveIcon, TrashIcon } from "lucide-react";
+import {
+  CheckIcon,
+  CopyIcon,
+  ExternalLinkIcon,
+  FileIcon,
+  PlusIcon,
+  SaveIcon,
+  Trash2Icon,
+  TrashIcon,
+} from "lucide-react";
 ```
 
 ## Default component
@@ -38,9 +47,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [checked, setChecked] = useState(false);
         const [sort, setSort] = useState("name");
         return (<div className="flex flex-col gap-4">
-        <Button onClick={() => setAction("Opened")}>Open project</Button>
-        <Button onClick={() => setAction("Link copied")}>Copy project link</Button>
-        <Button disabled>Delete project</Button>
+        <Button onClick={() => setAction("Opened")}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open project
+        </Button>
+        <Button onClick={() => setAction("Link copied")}>
+          <CopyIcon data-icon="inline-start"/>
+          Copy project link
+        </Button>
+        <Button disabled>
+          <Trash2Icon data-icon="inline-start"/>
+          Delete project
+        </Button>
         <Toggle aria-label="Show details" pressed={checked} onPressedChange={setChecked}>
           Show details
         </Toggle>
@@ -93,9 +111,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [checked, setChecked] = useState(false);
         const [sort, setSort] = useState("name");
         return (<div className="flex flex-col gap-4">
-        <Button onClick={() => setAction("Opened")}>Open project</Button>
-        <Button onClick={() => setAction("Link copied")}>Copy project link</Button>
-        <Button disabled>Delete project</Button>
+        <Button onClick={() => setAction("Opened")}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open project
+        </Button>
+        <Button onClick={() => setAction("Link copied")}>
+          <CopyIcon data-icon="inline-start"/>
+          Copy project link
+        </Button>
+        <Button disabled>
+          <Trash2Icon data-icon="inline-start"/>
+          Delete project
+        </Button>
         <Toggle aria-label="Show details" pressed={checked} onPressedChange={setChecked}>
           Show details
         </Toggle>
@@ -149,9 +176,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [checked, setChecked] = useState(false);
         const [sort, setSort] = useState("name");
         return (<div className="flex flex-col gap-4">
-        <Button onClick={() => setAction("Opened")}>Open project</Button>
-        <Button onClick={() => setAction("Link copied")}>Copy project link</Button>
-        <Button disabled>Delete project</Button>
+        <Button onClick={() => setAction("Opened")}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open project
+        </Button>
+        <Button onClick={() => setAction("Link copied")}>
+          <CopyIcon data-icon="inline-start"/>
+          Copy project link
+        </Button>
+        <Button disabled>
+          <Trash2Icon data-icon="inline-start"/>
+          Delete project
+        </Button>
         <Toggle aria-label="Show details" pressed={checked} onPressedChange={setChecked}>
           Show details
         </Toggle>
@@ -215,8 +251,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [sort, setSort] = useState("name");
         const [action, setAction] = useState("No action");
         return (<div className="flex flex-col gap-4">
-        <Button onClick={() => setAction("Opened")}>Open project</Button>
-        <Button onClick={() => setAction("Link copied")}>Copy project link</Button>
+        <Button onClick={() => setAction("Opened")}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open project
+        </Button>
+        <Button onClick={() => setAction("Link copied")}>
+          <CopyIcon data-icon="inline-start"/>
+          Copy project link
+        </Button>
         <Toggle aria-label="Show details" pressed={checked} onPressedChange={setChecked}>
           Show details
         </Toggle>
@@ -270,9 +312,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [checked, setChecked] = useState(false);
         const [sort, setSort] = useState("name");
         return (<div className="flex flex-col gap-4">
-        <Button onClick={() => setAction("Opened")}>Open project</Button>
-        <Button onClick={() => setAction("Link copied")}>Copy project link</Button>
-        <Button disabled>Delete project</Button>
+        <Button onClick={() => setAction("Opened")}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open project
+        </Button>
+        <Button onClick={() => setAction("Link copied")}>
+          <CopyIcon data-icon="inline-start"/>
+          Copy project link
+        </Button>
+        <Button disabled>
+          <Trash2Icon data-icon="inline-start"/>
+          Delete project
+        </Button>
         <Toggle aria-label="Show details" pressed={checked} onPressedChange={setChecked}>
           Show details
         </Toggle>
@@ -333,9 +384,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [checked, setChecked] = useState(false);
         const [sort, setSort] = useState("name");
         return (<div className="flex flex-col gap-4">
-        <Button onClick={() => setAction("Opened")}>Open project</Button>
-        <Button onClick={() => setAction("Link copied")}>Copy project link</Button>
-        <Button disabled>Delete project</Button>
+        <Button onClick={() => setAction("Opened")}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open project
+        </Button>
+        <Button onClick={() => setAction("Link copied")}>
+          <CopyIcon data-icon="inline-start"/>
+          Copy project link
+        </Button>
+        <Button disabled>
+          <Trash2Icon data-icon="inline-start"/>
+          Delete project
+        </Button>
         <Toggle aria-label="Show details" pressed={checked} onPressedChange={setChecked}>
           Show details
         </Toggle>
@@ -386,7 +446,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [action, setAction] = useState("No action");
         return (<div className="flex flex-col items-center gap-4 p-12">
-        <Button onClick={() => setAction("Opened")}>Open project</Button>
+        <Button onClick={() => setAction("Opened")}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open project
+        </Button>
         <ContextMenu {...args}>
           <ContextMenuTrigger className="w-64 border p-panel">Right click for bottom menu</ContextMenuTrigger>
           <ContextMenuContent side="bottom" align="start" alignOffset={0} aria-label="Bottom actions">
@@ -408,7 +471,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [action, setAction] = useState("No action");
         return (<div className="flex flex-col items-center gap-4 p-12">
-        <Button onClick={() => setAction("Opened")}>Open project</Button>
+        <Button onClick={() => setAction("Opened")}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open project
+        </Button>
         <ContextMenu {...args}>
           <ContextMenuTrigger className="w-64 border p-panel">Right click for bottom menu</ContextMenuTrigger>
           <ContextMenuContent side="bottom" align="start" alignOffset={0} aria-label="Bottom actions">
@@ -431,8 +497,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [action, setAction] = useState("No action");
         return (<div className="flex flex-col gap-4">
-        <Button onClick={() => setAction("Created")}>New project file</Button>
-        <Button onClick={() => setAction("Saved")}>Save project</Button>
+        <Button onClick={() => setAction("Created")}>
+          <PlusIcon data-icon="inline-start"/>
+          New project file
+        </Button>
+        <Button onClick={() => setAction("Saved")}>
+          <CheckIcon data-icon="inline-start"/>
+          Save project
+        </Button>
         <ContextMenu {...args}>
           <ContextMenuTrigger className="w-64 border p-panel">Right click for file actions</ContextMenuTrigger>
           <ContextMenuContent aria-label="File actions">
@@ -463,8 +535,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [action, setAction] = useState("No action");
         return (<div className="flex flex-col gap-4">
-        <Button onClick={() => setAction("Created")}>New project file</Button>
-        <Button onClick={() => setAction("Saved")}>Save project</Button>
+        <Button onClick={() => setAction("Created")}>
+          <PlusIcon data-icon="inline-start"/>
+          New project file
+        </Button>
+        <Button onClick={() => setAction("Saved")}>
+          <CheckIcon data-icon="inline-start"/>
+          Save project
+        </Button>
         <ContextMenu {...args}>
           <ContextMenuTrigger className="w-64 border p-panel">Right click for file actions</ContextMenuTrigger>
           <ContextMenuContent aria-label="File actions">
@@ -497,6 +575,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [isPresent, setIsPresent] = useState(true);
         return (<div className="flex flex-col gap-4">
         <Button variant="destructive" disabled={!isPresent} onClick={() => setIsPresent(false)}>
+          <Trash2Icon data-icon="inline-start"/>
           Discard project draft
         </Button>
         <ContextMenu {...args}>
@@ -524,6 +603,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [isPresent, setIsPresent] = useState(true);
         return (<div className="flex flex-col gap-4">
         <Button variant="destructive" disabled={!isPresent} onClick={() => setIsPresent(false)}>
+          <Trash2Icon data-icon="inline-start"/>
           Discard project draft
         </Button>
         <ContextMenu {...args}>

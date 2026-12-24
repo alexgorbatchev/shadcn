@@ -15,7 +15,7 @@ import { Alert, AlertDescription, FormDialog, Input, Button } from "@alexgorbatc
 
 ```tsx
 import { useState, type ComponentProps, type ReactElement } from "react";
-import { CheckIcon, CircleAlertIcon, PlusIcon } from "lucide-react";
+import { ArrowRightIcon, CheckIcon, CircleAlertIcon, EyeIcon, PencilIcon, PlusIcon, RefreshCwIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -44,7 +44,10 @@ FormDialog
 function Example(args): ReactElement {
     const [open, setOpen] = useState(false);
     return (<>
-        <Button onClick={() => setOpen(true)}>Edit project</Button>
+        <Button onClick={() => setOpen(true)}>
+          <PencilIcon data-icon="inline-start"/>
+          Edit project
+        </Button>
         <FormDialog {...args} open={open} onOpenChange={(next) => {
             args.onOpenChange(next);
             setOpen(next);
@@ -78,7 +81,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: {
         onSubmit: undefined,
         submitLabel: undefined,
-        primaryAction: <Button onClick={fixture_formDialogAction}>Review changes</Button>,
+        primaryAction: (<Button onClick={fixture_formDialogAction}>
+        <EyeIcon data-icon="inline-start"/>
+        Review changes
+      </Button>),
     }
 }
 ```
@@ -155,7 +161,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: {
         error: renderErrorLines(1),
         errorAction: (<>
-        <Button onClick={onReload}>Reload project</Button>
+        <Button onClick={onReload}>
+          <RefreshCwIcon data-icon="inline-start"/>
+          Reload project
+        </Button>
         <button type="button" onClick={onReload}>
           Reload settings
         </button>
@@ -176,7 +185,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { errorAction: <Button>Reload project</Button> }
+    args: {
+        errorAction: (<Button>
+        <RefreshCwIcon data-icon="inline-start"/>
+        Reload project
+      </Button>),
+    }
 }
 ```
 
@@ -187,7 +201,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: {
         children: Array.from({ length: 60 }, (_, index) => <p key={index}>Project detail {index + 1}</p>),
         error: renderErrorLines(2),
-        errorAction: <Button>Reload project</Button>,
+        errorAction: (<Button>
+        <RefreshCwIcon data-icon="inline-start"/>
+        Reload project
+      </Button>),
     }
 }
 ```

@@ -48,6 +48,10 @@
 .ag-event-calendar .rbc-event:focus-visible:not(.rbc-selected) {
   box-shadow: none;
 }
+/* The library stops the day backgrounds 1px short of the grid, which shifts them from the header above. */
+.ag-event-calendar .rbc-row-bg {
+  right: 0;
+}
 .ag-event-calendar .rbc-off-range {
   color: var(--muted-foreground);
 }
@@ -120,6 +124,39 @@
 .ag-event-calendar .rbc-button-link {
   border-radius: var(--radius-sm);
 }
+/* A week clips what lies outside it, so the ring of a date or of "more" stays inside its button. */
 .ag-event-calendar .rbc-button-link:focus-visible {
   outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+.ag-event-calendar .rbc-date-cell {
+  padding-inline: 1px;
+}
+.ag-event-calendar :is(.rbc-date-cell, .rbc-header) .rbc-button-link {
+  padding: 1px 5px;
+}
+/* An event in the week and day views shows its title on one line with an ellipsis. One tall enough for more wraps it,
+   and lines that do not fit whole move to a second column outside the box, so no line is cut through its letters. */
+.ag-event-calendar .rbc-day-slot .rbc-event {
+  container-type: size;
+  flex-wrap: nowrap;
+}
+.ag-event-calendar .rbc-day-slot :is(.rbc-event-label, .rbc-event-content) {
+  flex: none;
+  max-width: 100%;
+  min-height: 0;
+  height: auto;
+  overflow: hidden;
+  padding: 0;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@container (min-height: 4rem) {
+  .ag-event-calendar .rbc-day-slot .rbc-event-content {
+    flex: 1 1 0;
+    columns: 1;
+    column-fill: auto;
+    white-space: normal;
+  }
 }

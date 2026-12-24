@@ -15,6 +15,7 @@ import { components, componentDefinitions, JsonFieldValue, JsonFormProvider, str
 ## Supporting imports
 
 ```tsx
+import { ArrowRightIcon } from "lucide-react";
 import { useEffect, useState, type ReactElement } from "react";
 import { createStateStore, defineCatalog, type Spec } from "@json-render/core";
 import { JSONUIProvider, Renderer, defineRegistry } from "@json-render/react";

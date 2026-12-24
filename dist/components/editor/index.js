@@ -1,27 +1,30 @@
 import {
   useAnalytics2
-} from "../../chunk-r4m2rwnx.js";
+} from "../../chunk-7ny0vyek.js";
 import {
   useAnalyticsEnabled
-} from "../../chunk-sngtcwn2.js";
-import"../../chunk-gthhk560.js";
+} from "../../chunk-8ssktt4b.js";
+import"../../chunk-sz57pn6b.js";
+import {
+  Skeleton2
+} from "../../chunk-503dszkb.js";
+import"../../chunk-7jpsybag.js";
 import {
   Toolbar2,
   ToolbarButton2,
   ToolbarGroup2,
   ToolbarSeparator2
-} from "../../chunk-4jfey5cf.js";
-import"../../chunk-hfz4zr92.js";
+} from "../../chunk-mbd9kbkw.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
-import"../../chunk-j96rq7kq.js";
-import"../../chunk-7r2fk8zh.js";
-import"../../chunk-t6mtjy35.js";
-import"../../chunk-7gsyfj80.js";
-import"../../chunk-v70wndn1.js";
-import"../../chunk-7rgee5rs.js";
+import"../../chunk-fm5bxy14.js";
+import"../../chunk-g3ss3wf8.js";
+import"../../chunk-np94mjw0.js";
+import"../../chunk-4eaqtbtd.js";
+import"../../chunk-k9921w4y.js";
+import"../../chunk-5mydsjp3.js";
 
 // src/components/editor/RichTextEditor.tsx
 import { Fragment, useEffect, useEffectEvent } from "react";
@@ -119,7 +122,8 @@ function RichTextEditor({ editor, label, density, analytics }) {
   return /* @__PURE__ */ jsxs("div", {
     "data-density": density,
     "data-scroll": "none",
-    className: "min-w-0 rounded-sm border border-input bg-background",
+    "aria-busy": editor ? undefined : true,
+    className: "min-w-0 rounded-sm border border-input bg-field",
     children: [
       /* @__PURE__ */ jsx(Toolbar2, {
         density,
@@ -144,10 +148,24 @@ function RichTextEditor({ editor, label, density, analytics }) {
           ]
         }, group[0]?.label))
       }),
-      /* @__PURE__ */ jsx(EditorContent, {
+      editor ? /* @__PURE__ */ jsx(EditorContent, {
         editor,
         "aria-label": label,
-        className: "max-h-96 overflow-auto p-3 [&_.tiptap]:min-h-32 [&_.tiptap]:outline-none [&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_blockquote]:border-s-2 [&_blockquote]:border-border [&_blockquote]:ps-3"
+        className: "max-h-96 overflow-auto p-3 [&_.tiptap]:min-h-32 [&_.tiptap]:outline-none [&_ul]:list-disc [&_ul]:ps-[4ch] [&_ol]:list-decimal [&_ol]:ps-[4ch] [&_blockquote]:border-s-2 [&_blockquote]:border-border [&_blockquote]:ps-3"
+      }) : /* @__PURE__ */ jsx("div", {
+        "data-slot": "rich-text-editor-placeholder",
+        className: "p-3",
+        children: /* @__PURE__ */ jsxs("div", {
+          className: "flex min-h-32 flex-col gap-2",
+          children: [
+            /* @__PURE__ */ jsx(Skeleton2, {
+              className: "h-4 w-3/4"
+            }),
+            /* @__PURE__ */ jsx(Skeleton2, {
+              className: "h-4 w-1/2"
+            })
+          ]
+        })
       })
     ]
   });

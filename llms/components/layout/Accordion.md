@@ -8,12 +8,13 @@ Source: src/components/stories/layout/Accordion.stories.tsx
 ## Public imports
 
 ```tsx
-import { Button, DirectionProvider, Card, CardContent, CardDescription, CardHeader, CardTitle, Accordion, AccordionItem, AccordionTrigger, AccordionContent } from "@alexgorbatchev/shadcn";
+import { Button, DirectionProvider, Card, CardContent, CardDescription, CardHeader, CardTitle, Accordion, AccordionItem, AccordionTrigger, AccordionContent, Collapsible, CollapsibleContent, CollapsibleTrigger, DensityProvider } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
+import { EyeIcon } from "lucide-react";
 import { useState } from "react";
 ```
 
@@ -175,7 +176,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <AccordionItem value="details">
           <AccordionTrigger>Details</AccordionTrigger>
           <AccordionContent>
-            <Button onClick={() => setHasMore(true)}>Show more details</Button>
+            <Button onClick={() => setHasMore(true)}>
+              <EyeIcon data-icon="inline-start"/>
+              Show more details
+            </Button>
             {hasMore && (<p>
                 Additional details.
                 <br />
@@ -245,6 +249,33 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       </CardHeader>
       <CardContent>{meta.render?.(args, context)}</CardContent>
     </Card>)
+}
+```
+
+### HeaderDensities
+
+```tsx
+{
+    render: () => (<div className="flex w-72 flex-col gap-4">
+      {DENSITIES.map((density) => (<DensityProvider key={density} density={density}>
+          <div data-density={density} data-testid={density} className="flex flex-col gap-2">
+            <Accordion>
+              <AccordionItem value="short">
+                <AccordionTrigger>Shipping</AccordionTrigger>
+                <AccordionContent>Three to five days.</AccordionContent>
+              </AccordionItem>
+              <AccordionItem value="long">
+                <AccordionTrigger>Which countries can the workshop send a repaired bicycle to?</AccordionTrigger>
+                <AccordionContent>Every country with a depot.</AccordionContent>
+              </AccordionItem>
+            </Accordion>
+            <Collapsible>
+              <CollapsibleTrigger variant="section">Shipping details</CollapsibleTrigger>
+              <CollapsibleContent variant="section">Three to five days.</CollapsibleContent>
+            </Collapsible>
+          </div>
+        </DensityProvider>))}
+    </div>)
 }
 ```
 

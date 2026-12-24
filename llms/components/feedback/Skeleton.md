@@ -14,6 +14,7 @@ import { Button, Skeleton, Card, CardContent, CardHeader } from "@alexgorbatchev
 ## Supporting imports
 
 ```tsx
+import { CheckIcon } from "lucide-react";
 import { useState } from "react";
 ```
 
@@ -68,6 +69,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </div>) : (<p>Project ready</p>)}
         </section>
         <Button onClick={() => setIsLoading(false)} disabled={!isLoading}>
+          <CheckIcon data-icon="inline-start"/>
           Finish loading
         </Button>
       </div>);

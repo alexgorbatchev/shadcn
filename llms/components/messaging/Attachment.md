@@ -17,7 +17,7 @@ import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, Att
 import type { ComponentProps, FormEvent, MouseEvent, ReactElement } from "react";
 import type { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { useState } from "react";
-import { FileIcon, XIcon } from "lucide-react";
+import { CheckIcon, FileIcon, PlayIcon, RotateCcwIcon, XIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -106,6 +106,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       </AttachmentContent>
       <AttachmentActions>
         <AttachmentAction size="sm" onClick={retryClick}>
+          <RotateCcwIcon data-icon="inline-start"/>
           Retry
         </AttachmentAction>
       </AttachmentActions>

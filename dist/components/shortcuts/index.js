@@ -1,21 +1,21 @@
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
-import"../../chunk-hfz4zr92.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
+import"../../chunk-sz57pn6b.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Tooltip2,
   TooltipTrigger2,
   TooltipContent2,
   Button2
-} from "../../chunk-j96rq7kq.js";
+} from "../../chunk-fm5bxy14.js";
 import {
   formatShortcut2,
   foldText,
   rankEntries2
-} from "../../chunk-dmdveak3.js";
+} from "../../chunk-b0bhek2g.js";
 import {
   SHOW_SHORTCUTS_ID,
   EDIT_SHORTCUTS_ID,
@@ -28,9 +28,9 @@ import {
   useCommand2,
   ShortcutKeys2,
   ShortcutHint2
-} from "../../chunk-6h0dfhbd.js";
-import"../../chunk-sxtd0s9r.js";
-import"../../chunk-t6mtjy35.js";
+} from "../../chunk-wndzyq89.js";
+import"../../chunk-9rbfjqwf.js";
+import"../../chunk-np94mjw0.js";
 import {
   MenuItem2,
   MenuSub2,
@@ -42,22 +42,22 @@ import {
   MenuEmpty2,
   MenuSeparator2,
   MenuShortcut2
-} from "../../chunk-7gsyfj80.js";
+} from "../../chunk-4eaqtbtd.js";
 import {
   Text2
-} from "../../chunk-m51xw4qz.js";
+} from "../../chunk-e6b0shs6.js";
 import {
   DescriptionList2,
   DescriptionListItem2,
   DescriptionTerm2,
   DescriptionDetails2,
   ConfirmationDialog2
-} from "../../chunk-fe45ava1.js";
-import"../../chunk-q7ar6bwz.js";
+} from "../../chunk-ww0sjvd9.js";
+import"../../chunk-yqdcvk8k.js";
 import {
   ScrollArea2
-} from "../../chunk-dgy2ejg8.js";
-import"../../chunk-xdwqkkqd.js";
+} from "../../chunk-e8hyzwry.js";
+import"../../chunk-57kv1tft.js";
 import {
   Dialog2,
   DialogClose2,
@@ -66,31 +66,36 @@ import {
   DialogFooter2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-0d4p7et5.js";
-import"../../chunk-0nf6pg52.js";
-import"../../chunk-z4kmra1d.js";
+} from "../../chunk-bzb2rqda.js";
+import"../../chunk-n6edmbfq.js";
+import"../../chunk-ee38q7yp.js";
 import {
   Field2,
   FieldContent2,
   FieldLabel2,
   FieldDescription2
-} from "../../chunk-jpk2fme8.js";
-import"../../chunk-gthhk560.js";
+} from "../../chunk-zqrp9r1n.js";
+import"../../chunk-7jpsybag.js";
 import {
   Input2
-} from "../../chunk-7r2fk8zh.js";
+} from "../../chunk-g3ss3wf8.js";
+import"../../chunk-7pg736ez.js";
+import"../../chunk-7b2twqj6.js";
+import {
+  SearchField2
+} from "../../chunk-593zwfkb.js";
 import {
   OptionSelect2
-} from "../../chunk-2g2v43rm.js";
+} from "../../chunk-twez9psk.js";
 import {
   isCharacterShortcut2,
   isReservedShortcut2,
   recordShortcut2
-} from "../../chunk-ap98xc54.js";
+} from "../../chunk-7xhda2h9.js";
 import {
   Switch2
-} from "../../chunk-q2fb44gj.js";
-import"../../chunk-7rgee5rs.js";
+} from "../../chunk-9e9k8e6n.js";
+import"../../chunk-5mydsjp3.js";
 
 // src/components/shortcuts/CommandButton.tsx
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
@@ -557,20 +562,19 @@ function ShortcutEditorPanel() {
           })
         ]
       }),
-      /* @__PURE__ */ jsx5(Input2, {
+      /* @__PURE__ */ jsx5(SearchField2, {
         ref: search,
-        type: "search",
         className: "shrink-0",
-        "aria-label": "Filter commands",
+        label: "Filter commands",
         placeholder: "Filter by name or shortcut…",
         value: query,
-        onChange: (event) => setQuery(event.currentTarget.value)
+        onValueChange: setQuery
       }),
       /* @__PURE__ */ jsx5(ScrollArea2, {
         ref: list,
-        className: "-mx-1 min-h-0 flex-1",
+        className: "-ms-1 -me-[min(0.625rem,var(--ag-panel-padding))] min-h-0 flex-1",
         children: /* @__PURE__ */ jsxs4("div", {
-          className: "flex flex-col gap-panel ps-1 pe-4",
+          className: "flex flex-col gap-panel ps-1 pe-[min(0.625rem,var(--ag-panel-padding))]",
           children: [
             groups.map(({ heading, rows }) => /* @__PURE__ */ jsxs4("section", {
               "aria-label": heading,

@@ -17,11 +17,12 @@ declare function TableFooter({ density, className, ...props }: TableFooterProps)
 type TableRowProps = ComponentProps<"tr"> & IDensityProps & {
     /**
      * A CSS color drawn as a 4 px stripe at the row's leading edge, such as a track's label color. A selected row
-     * keeps its selection edge and draws the stripe just inside it.
+     * keeps its selection edge and draws the stripe just inside it. Where some rows have no color, pass `undefined` on
+     * those: a table with a `stripe` on any row, set or not, keeps room for it in every row, so its columns never move.
      */
     stripe?: string;
 };
-declare function TableRow({ density, className, stripe, style, ...props }: TableRowProps): ReactElement;
+declare function TableRow(rowProps: TableRowProps): ReactElement;
 type TableTextAlign = TextAlign;
 /** Viewport breakpoints, or table-container breakpoints at 400, 480, and 640 pixels. */
 type TableVisibility = "sm" | "lg" | "container-sm" | "container-md" | "container-lg";

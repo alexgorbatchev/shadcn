@@ -40,6 +40,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### Touch
+
+```tsx
+{
+    globals: { density: "touch" }
+}
+```
+
 ### Existing
 
 ```tsx

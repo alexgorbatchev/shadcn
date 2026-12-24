@@ -1,7 +1,7 @@
 import {
   EmptyStateSuggestions2
-} from "../../../chunk-0p1ykf0a.js";
-import"../../../chunk-hfz4zr92.js";
+} from "../../../chunk-3t7qmv20.js";
+import"../../../chunk-sz57pn6b.js";
 export {
   EmptyStateSuggestions2 as EmptyStateSuggestions
 };

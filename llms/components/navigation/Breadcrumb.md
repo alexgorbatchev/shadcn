@@ -148,7 +148,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <BreadcrumbSeparator />
         <BreadcrumbItem>
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" size="xs" aria-label="Show ancestors"/>}>
+            <DropdownMenuTrigger render={<Button variant="ghost" size="icon" aria-label="Show ancestors"/>}>
               <BreadcrumbEllipsis />
             </DropdownMenuTrigger>
             <DropdownMenuContent>

@@ -11,6 +11,12 @@ Source: src/components/stories/feedback/EmptyState.stories.tsx
 import { EmptyState, Button } from "@alexgorbatchev/shadcn";
 ```
 
+## Supporting imports
+
+```tsx
+import { PlusIcon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -33,6 +39,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { ...Default.args, children: <Button>Add music</Button> }
+    args: {
+        ...Default.args,
+        children: (<Button>
+        <PlusIcon data-icon="inline-start"/>
+        Add music
+      </Button>),
+    }
 }
 ```

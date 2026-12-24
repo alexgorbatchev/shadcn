@@ -12,6 +12,12 @@ import { DashboardLayout, Card, CardHeader, CardTitle, CardContent, Button, BarL
 import { AnalyticsChart } from "@alexgorbatchev/shadcn/chart";
 ```
 
+## Supporting imports
+
+```tsx
+import { DownloadIcon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -24,7 +30,10 @@ DashboardLayout
 {
     title: "Overview",
     description: "Your workspace at a glance.",
-    actions: <Button onClick={exportReport}>Export report</Button>,
+    actions: (<Button onClick={exportReport}>
+        <DownloadIcon data-icon="inline-start"/>
+        Export report
+      </Button>),
     stats: [
         { id: "revenue", label: "Revenue", value: "$24,580", change: "+12%", changeIntent: "positive" },
         { id: "customers", label: "Customers", value: "1,240", change: "+8%", changeIntent: "positive" },

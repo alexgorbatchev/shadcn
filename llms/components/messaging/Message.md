@@ -16,7 +16,7 @@ import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, Me
 ```tsx
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
-import { FileTextIcon } from "lucide-react";
+import { ChevronsUpDownIcon, ExternalLinkIcon, EyeIcon, FileTextIcon, Rows3Icon, ThumbsUpIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -146,7 +146,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </Bubble>
           <MessageFooter className="flex-col items-start gap-2">
             <p>Delivered to the review queue.</p>
-            <Button size="lg">Open review</Button>
+            <Button size="lg">
+              <ExternalLinkIcon data-icon="inline-start"/>
+              Open review
+            </Button>
           </MessageFooter>
         </MessageContent>
       </Message>
@@ -225,7 +228,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <BubbleContent>The component review is ready.</BubbleContent>
           </Bubble>
           <MessageFooter density="comfortable">
-            <Button size="lg">Review details</Button>
+            <Button size="lg">
+              <EyeIcon data-icon="inline-start"/>
+              Review details
+            </Button>
           </MessageFooter>
         </MessageContent>
       </Message>
@@ -238,7 +244,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<MessageFooter role="group" aria-label="Reply actions">
-      <Button onClick={standaloneClick}>Review details</Button>
+      <Button onClick={standaloneClick}>
+        <EyeIcon data-icon="inline-start"/>
+        Review details
+      </Button>
     </MessageFooter>)
 }
 ```
@@ -259,7 +268,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <BubbleContent>The component review is ready.</BubbleContent>
           </Bubble>
           <MessageFooter className="mt-4">
-            <Button>Review details</Button>
+            <Button>
+              <EyeIcon data-icon="inline-start"/>
+              Review details
+            </Button>
           </MessageFooter>
         </MessageContent>
       </Message>

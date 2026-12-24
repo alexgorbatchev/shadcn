@@ -13,6 +13,12 @@ Source: src/components/stories/layout/Stack.stories.tsx
 import { Badge, Button, Heading, ScrollArea, Stack, Text } from "@alexgorbatchev/shadcn";
 ```
 
+## Supporting imports
+
+```tsx
+import { CheckIcon, DownloadIcon, RefreshCwIcon, UserPlusIcon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -74,8 +80,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => (<Stack {...args} render={<section aria-label="Section header"/>}>
       <Heading level={2}>Members</Heading>
       <Stack direction="horizontal" gap="control">
-        <Button variant="outline">Export</Button>
-        <Button>Invite</Button>
+        <Button variant="outline">
+          <DownloadIcon data-icon="inline-start"/>
+          Export
+        </Button>
+        <Button>
+          <UserPlusIcon data-icon="inline-start"/>
+          Invite
+        </Button>
       </Stack>
     </Stack>)
 }
@@ -133,7 +145,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </Stack>
       </ScrollArea>
       <Stack padding="panel-sm" direction="horizontal" justify="end">
-        <Button>Refresh</Button>
+        <Button>
+          <RefreshCwIcon data-icon="inline-start"/>
+          Refresh
+        </Button>
       </Stack>
     </Stack>)
 }
@@ -164,7 +179,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => (<Stack {...args} render={<form aria-label="Rename" onSubmit={submitForm}/>}>
       <Text>Rename the workspace.</Text>
-      <Button type="submit">Save</Button>
+      <Button type="submit">
+        <CheckIcon data-icon="inline-start"/>
+        Save
+      </Button>
     </Stack>)
 }
 ```

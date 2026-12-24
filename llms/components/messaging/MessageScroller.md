@@ -15,6 +15,15 @@ import { MessageScroller, MessageScrollerProvider, MessageScrollerViewport, Mess
 ## Supporting imports
 
 ```tsx
+import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  ExternalLinkIcon,
+  HistoryIcon,
+  PlayIcon,
+  PlusIcon,
+  SearchIcon,
+} from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
 ```

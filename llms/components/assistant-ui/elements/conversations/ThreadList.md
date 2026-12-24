@@ -130,3 +130,43 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { ...RenameOnly.args, onActiveIndexChange: fn() }
 }
 ```
+
+### NarrowColumn
+
+```tsx
+{
+    args: { threads: Default.args?.threads, activeIndex: 0, onRename: fn(), onDelete: fn() },
+    decorators: [
+        (Story) => (<div className="w-[280px]">
+        <Story />
+      </div>),
+    ]
+}
+```
+
+### PhoneWidth
+
+```tsx
+{
+    args: { ...LongTitle.args, onActiveIndexChange: undefined },
+    globals: { density: "touch" },
+    decorators: [
+        (Story) => (<div className="w-[342px]">
+        <Story />
+      </div>),
+    ]
+}
+```
+
+### NarrowSelectable
+
+```tsx
+{
+    args: { ...LongTitle.args },
+    decorators: [
+        (Story) => (<div className="w-[280px]">
+        <Story />
+      </div>),
+    ]
+}
+```

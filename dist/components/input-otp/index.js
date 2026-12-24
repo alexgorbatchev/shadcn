@@ -1,20 +1,20 @@
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import {
   cn2
-} from "../../chunk-hfz4zr92.js";
+} from "../../chunk-sz57pn6b.js";
 import {
   Alert2,
   AlertTitle2,
   AlertDescription2
-} from "../../chunk-q7ar6bwz.js";
+} from "../../chunk-yqdcvk8k.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-j96rq7kq.js";
+} from "../../chunk-fm5bxy14.js";
 import {
   Card2,
   CardHeader2,
@@ -22,22 +22,22 @@ import {
   CardDescription2,
   CardContent2,
   CardFooter2
-} from "../../chunk-7r7g1s26.js";
-import"../../chunk-0nf6pg52.js";
-import"../../chunk-z4kmra1d.js";
+} from "../../chunk-a4cm7qay.js";
+import"../../chunk-n6edmbfq.js";
+import"../../chunk-ee38q7yp.js";
 import {
   FieldGroup2,
   Field2,
   FieldLabel2,
   FieldDescription2
-} from "../../chunk-jpk2fme8.js";
-import"../../chunk-gthhk560.js";
+} from "../../chunk-zqrp9r1n.js";
+import"../../chunk-7jpsybag.js";
 import {
   Input2
-} from "../../chunk-7r2fk8zh.js";
+} from "../../chunk-g3ss3wf8.js";
 import {
   useAnalyticsCallback
-} from "../../chunk-7rgee5rs.js";
+} from "../../chunk-5mydsjp3.js";
 
 // src/components/input-otp/InputOTP.tsx
 import { useContext } from "react";
@@ -299,7 +299,7 @@ function InputOTP({
     "data-slot": "input-otp",
     "data-density": density,
     dir,
-    className: "inline-flex max-w-full min-w-0 [&:has(input:disabled)]:opacity-50 [&:has(input[readonly])_[data-slot=input-otp-slot]]:bg-muted [&:has(input[aria-invalid=true])_[data-slot=input-otp-slot]]:border-destructive [&:has(input[aria-invalid=true])_[data-active=true]]:ring-destructive",
+    className: "inline-flex max-w-full min-w-0 [&:has(input:disabled)_[data-slot=input-otp-slot]]:border-dashed [&:has(input:disabled)_[data-slot=input-otp-slot]]:border-muted-foreground [&:has(input:disabled)_[data-slot=input-otp-slot]]:bg-transparent [&:has(input:disabled)_[data-slot=input-otp-slot]]:text-muted-foreground [&:has(input[readonly]:not(:disabled))_[data-slot=input-otp-slot]]:bg-muted [&:has(input[readonly]:not(:disabled))_[data-slot=input-otp-slot]:not([data-active=true])]:border-border [&:has(input[aria-invalid=true])_[data-slot=input-otp-slot]]:border-destructive [&:has(input[aria-invalid=true])_[data-slot=input-otp-slot]]:[--slot-ring:var(--destructive)]",
     children: /* @__PURE__ */ jsx($t, {
       dir,
       "data-slot": "input-otp-control",
@@ -325,13 +325,13 @@ function InputOTPSlot({ index, className, ...props }) {
     "data-slot": "input-otp-slot",
     "data-active": isActive,
     "aria-hidden": "true",
-    className: cn2("relative flex h-[calc(var(--ag-control-h)+12px)] w-[calc(var(--ag-control-h)+12px)] min-w-0 items-center justify-center border-y border-e border-input bg-background text-[length:calc((var(--ag-control-h)+12px)*0.45)] leading-none first:rounded-s-sm first:border-s last:rounded-e-sm data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-1 data-[active=true]:ring-ring dark:bg-secondary", "data-[active=true]:not-first:shadow-[-1px_0_0_1px_var(--ring)] rtl:data-[active=true]:not-first:shadow-[1px_0_0_1px_var(--ring)]", className),
+    className: cn2("[--slot-ring:var(--ring)] relative flex h-[calc(var(--ag-control-h)+12px)] w-[calc(var(--ag-control-h)+12px)] min-w-0 items-center justify-center border-y border-e border-input bg-field text-[length:calc((var(--ag-control-h)+12px)*0.45)] leading-none first:rounded-s-sm first:border-s last:rounded-e-sm data-[active=true]:z-10 data-[active=true]:border-(--slot-ring) data-[active=true]:ring-1 data-[active=true]:ring-(--slot-ring)", "data-[active=true]:not-first:shadow-[-1px_0_0_1px_var(--slot-ring)] rtl:data-[active=true]:not-first:shadow-[1px_0_0_1px_var(--slot-ring)]", className),
     ...props,
     children: [
-      char ?? /* @__PURE__ */ jsx("span", {
+      char ?? (hasFakeCaret ? null : /* @__PURE__ */ jsx("span", {
         className: "text-muted-foreground",
         children: placeholderChar
-      }),
+      })),
       hasFakeCaret && /* @__PURE__ */ jsx("div", {
         className: "pointer-events-none absolute h-1/2 w-px animate-caret-blink bg-foreground motion-reduce:animate-none"
       })
@@ -454,6 +454,7 @@ function EmailCodeAuthForm({
           children: /* @__PURE__ */ jsxs2(FieldGroup2, {
             children: [
               /* @__PURE__ */ jsxs2(Field2, {
+                "data-disabled": isBusy,
                 children: [
                   /* @__PURE__ */ jsx2(FieldLabel2, {
                     htmlFor: `${idPrefix}-email`,
@@ -499,6 +500,7 @@ function EmailCodeAuthForm({
           children: /* @__PURE__ */ jsxs2(FieldGroup2, {
             children: [
               /* @__PURE__ */ jsxs2(Field2, {
+                "data-disabled": isBusy,
                 children: [
                   /* @__PURE__ */ jsx2(FieldLabel2, {
                     htmlFor: `${idPrefix}-code`,

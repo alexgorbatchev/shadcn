@@ -17,6 +17,7 @@ import { Button } from "@alexgorbatchev/shadcn";
 ## Supporting imports
 
 ```tsx
+import { CheckIcon, Maximize2Icon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 ```
 

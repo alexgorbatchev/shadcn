@@ -15,6 +15,7 @@ import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@alexg
 ## Supporting imports
 
 ```tsx
+import { CheckIcon, PencilIcon, RotateCcwIcon, Undo2Icon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useId, useRef, useState } from "react";
 import { z } from "zod";
@@ -134,7 +135,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </InputOTPGroup>
         </InputOTP>
         <output aria-label="Current code">{value}</output>
-        <Button onClick={() => setValue("")}>Reset code</Button>
+        <Button onClick={() => setValue("")}>
+          <Undo2Icon data-icon="inline-start"/>
+          Reset code
+        </Button>
       </div>);
     }
 }
@@ -153,7 +157,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             {Array.from({ length: 6 }, (_, index) => (<InputOTPSlot key={index} index={index}/>))}
           </InputOTPGroup>
         </InputOTP>
-        <Button onClick={() => setDefaultValue("654321")}>Change initial code</Button>
+        <Button onClick={() => setDefaultValue("654321")}>
+          <PencilIcon data-icon="inline-start"/>
+          Change initial code
+        </Button>
       </div>);
     }
 }
@@ -296,8 +303,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </FieldGroup>
           </CardContent>
           <CardFooter>
-            <Button type="submit">Verify code</Button>
+            <Button type="submit">
+              <CheckIcon data-icon="inline-start"/>
+              Verify code
+            </Button>
             <Button type="reset" variant="outline">
+              <Undo2Icon data-icon="inline-start"/>
               Reset
             </Button>
             <Button type="button" variant="ghost" onClick={() => {
@@ -305,6 +316,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 setInvalid(false);
                 setResult("Code resent");
             }}>
+              <RotateCcwIcon data-icon="inline-start"/>
               Resend code
             </Button>
           </CardFooter>
@@ -382,8 +394,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </FieldGroup>
           </CardContent>
           <CardFooter>
-            <Button type="submit">Verify code</Button>
+            <Button type="submit">
+              <CheckIcon data-icon="inline-start"/>
+              Verify code
+            </Button>
             <Button type="reset" variant="outline">
+              <Undo2Icon data-icon="inline-start"/>
               Reset
             </Button>
             <Button type="button" variant="ghost" onClick={() => {
@@ -391,6 +407,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 setInvalid(false);
                 setResult("Code resent");
             }}>
+              <RotateCcwIcon data-icon="inline-start"/>
               Resend code
             </Button>
           </CardFooter>

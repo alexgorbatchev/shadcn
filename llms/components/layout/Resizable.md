@@ -15,6 +15,7 @@ import { Resizable, ResizableHandle, ResizablePanel } from "@alexgorbatchev/shad
 ## Supporting imports
 
 ```tsx
+import { Maximize2Icon, Minimize2Icon, MoveHorizontalIcon } from "lucide-react";
 import { useState } from "react";
 import { usePanelRef } from "react-resizable-panels";
 ```
@@ -184,9 +185,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [size, setSize] = useState(50);
         return (<div className="flex flex-col items-start gap-panel">
         <div className="flex gap-control-gap">
-          <Button onClick={() => panelRef.current?.collapse()}>Collapse navigation</Button>
-          <Button onClick={() => panelRef.current?.expand()}>Expand navigation</Button>
-          <Button onClick={() => panelRef.current?.resize("60%")}>Resize to sixty</Button>
+          <Button onClick={() => panelRef.current?.collapse()}>
+            <Minimize2Icon data-icon="inline-start"/>
+            Collapse navigation
+          </Button>
+          <Button onClick={() => panelRef.current?.expand()}>
+            <Maximize2Icon data-icon="inline-start"/>
+            Expand navigation
+          </Button>
+          <Button onClick={() => panelRef.current?.resize("60%")}>
+            <MoveHorizontalIcon data-icon="inline-start"/>
+            Resize to sixty
+          </Button>
         </div>
         <div className="h-64 w-96 border border-border">
           <Resizable orientation="horizontal">
@@ -214,9 +224,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [size, setSize] = useState(50);
         return (<div className="flex flex-col items-start gap-panel">
         <div className="flex gap-control-gap">
-          <Button onClick={() => panelRef.current?.collapse()}>Collapse navigation</Button>
-          <Button onClick={() => panelRef.current?.expand()}>Expand navigation</Button>
-          <Button onClick={() => panelRef.current?.resize("60%")}>Resize to sixty</Button>
+          <Button onClick={() => panelRef.current?.collapse()}>
+            <Minimize2Icon data-icon="inline-start"/>
+            Collapse navigation
+          </Button>
+          <Button onClick={() => panelRef.current?.expand()}>
+            <Maximize2Icon data-icon="inline-start"/>
+            Expand navigation
+          </Button>
+          <Button onClick={() => panelRef.current?.resize("60%")}>
+            <MoveHorizontalIcon data-icon="inline-start"/>
+            Resize to sixty
+          </Button>
         </div>
         <div className="h-64 w-96 border border-border">
           <Resizable orientation="horizontal">
@@ -245,9 +264,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [size, setSize] = useState(50);
         return (<div className="flex flex-col items-start gap-panel">
         <div className="flex gap-control-gap">
-          <Button onClick={() => panelRef.current?.collapse()}>Collapse navigation</Button>
-          <Button onClick={() => panelRef.current?.expand()}>Expand navigation</Button>
-          <Button onClick={() => panelRef.current?.resize("60%")}>Resize to sixty</Button>
+          <Button onClick={() => panelRef.current?.collapse()}>
+            <Minimize2Icon data-icon="inline-start"/>
+            Collapse navigation
+          </Button>
+          <Button onClick={() => panelRef.current?.expand()}>
+            <Maximize2Icon data-icon="inline-start"/>
+            Expand navigation
+          </Button>
+          <Button onClick={() => panelRef.current?.resize("60%")}>
+            <MoveHorizontalIcon data-icon="inline-start"/>
+            Resize to sixty
+          </Button>
         </div>
         <div className="h-64 w-96 border border-border">
           <Resizable orientation="horizontal">

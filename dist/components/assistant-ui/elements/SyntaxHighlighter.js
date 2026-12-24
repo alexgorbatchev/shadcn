@@ -1,6 +1,6 @@
 import {
   SyntaxHighlighter2
-} from "../../../chunk-k3hjzpvz.js";
+} from "../../../chunk-0pdsc7jy.js";
 export {
   SyntaxHighlighter2 as SyntaxHighlighter
 };

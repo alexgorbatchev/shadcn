@@ -56,7 +56,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<FileRoot>
-      <FileIconDisplay>Attachment</FileIconDisplay>
+      <FileIconDisplay mimeType="text/plain"/>
+      <FileName>Attachment</FileName>
       <FilePlayer data="YQ==" mimeType="text/plain"/>
       <FilePlayer data="reference" mimeType="audio/wav" sourceType="id"/>
     </FileRoot>)

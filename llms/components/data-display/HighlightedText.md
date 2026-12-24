@@ -65,6 +65,19 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### WrappedMatch
+
+```tsx
+{
+    args: { text: "Call the dental plan today.", terms: ["dental plan"] },
+    decorators: [
+        (Story) => (<div style={{ width: "8ch" }}>
+        <Story />
+      </div>),
+    ]
+}
+```
+
 ### NoTerms
 
 ```tsx

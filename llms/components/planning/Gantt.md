@@ -33,6 +33,21 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### LongNames
+
+```tsx
+{
+    render: () => (<Gantt label="Delivery plan" tasks={[
+            {
+                id: "survey",
+                title: "Survey every depot and record the condition of its loading ramps",
+                start: new Date("2026-10-20T00:00:00Z"),
+                end: new Date("2026-10-23T00:00:00Z"),
+            },
+        ]} startDate={new Date("2026-10-20T00:00:00Z")} days={14} timeZone="UTC" onTaskSelect={select}/>)
+}
+```
+
 ### ReadOnly
 
 ```tsx

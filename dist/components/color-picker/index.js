@@ -1,17 +1,22 @@
 import {
   useAnalytics2
-} from "../../chunk-r4m2rwnx.js";
+} from "../../chunk-7ny0vyek.js";
 import {
   useAnalyticsEnabled
-} from "../../chunk-sngtcwn2.js";
+} from "../../chunk-8ssktt4b.js";
 import {
   cn2
-} from "../../chunk-hfz4zr92.js";
+} from "../../chunk-sz57pn6b.js";
+import"../../chunk-7jpsybag.js";
+import {
+  inputClasses
+} from "../../chunk-g3ss3wf8.js";
 
 // src/components/color-picker/ColorPicker.tsx
 import { useLayoutEffect, useRef, useState } from "react";
 import { HexAlphaColorPicker, HexColorInput, HexColorPicker } from "react-colorful";
 import { jsx, jsxs } from "react/jsx-runtime";
+var pickerClasses = cn2("!h-48 !w-full [&>:first-child]:!rounded-t-sm [&>:last-child]:!rounded-b-sm", "[&_[class*=interactive]]:!inset-x-2.5 [&>:first-child>[class*=interactive]]:!top-2.5 [&_[class*=interactive]]:before:absolute [&_[class*=interactive]]:before:-inset-x-2.5 [&_[class*=interactive]]:before:inset-y-0 [&>:first-child>[class*=interactive]]:before:-top-2.5", "[&_[class*=interactive]>*]:!size-5 [&_[class*=interactive]>*]:!transform-[translate(-50%,-50%)] [&_[class*=interactive]:focus-visible>*]:outline-2 [&_[class*=interactive]:focus-visible>*]:outline-ring", "[&>:nth-child(2)]:!bg-[red] [&>:nth-child(2)]:!bg-[linear-gradient(90deg,red,#ff0_17%,#0f0_33%,#0ff_50%,#00f_67%,#f0f_83%,red)] [&>:nth-child(2)]:!bg-no-repeat [&>:nth-child(2)]:!bg-origin-content [&>:nth-child(2)]:!px-2.5");
 function ColorPicker(props) {
   const track = useAnalytics2("ColorPicker", props.analytics);
   const dirty = useRef(false);
@@ -44,7 +49,7 @@ function ColorPicker(props) {
     },
     "data-density": density,
     disabled,
-    className: cn2("grid w-56 gap-3", disabled && "pointer-events-none opacity-50"),
+    className: cn2("grid w-56 gap-3", disabled && "pointer-events-none text-muted-foreground"),
     children: [
       /* @__PURE__ */ jsx("legend", {
         className: "mb-2 text-sm font-medium",
@@ -52,11 +57,12 @@ function ColorPicker(props) {
       }),
       /* @__PURE__ */ jsx("div", {
         inert: disabled,
+        className: cn2(disabled && "opacity-50"),
         children: /* @__PURE__ */ jsx(Picker, {
           color,
           onChange: change,
           "aria-label": label,
-          className: "!h-48 !w-full [&_.react-colorful__saturation]:!rounded-t-sm [&_.react-colorful__last-control]:!rounded-b-sm"
+          className: pickerClasses
         })
       }),
       /* @__PURE__ */ jsx(HexColorInput, {
@@ -67,7 +73,7 @@ function ColorPicker(props) {
         "aria-label": `${label} hex`,
         name,
         disabled,
-        className: "h-control w-full rounded-sm border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className: inputClasses
       })
     ]
   });

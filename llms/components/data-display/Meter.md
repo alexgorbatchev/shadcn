@@ -14,6 +14,7 @@ import { Meter, MeterLabel, MeterValue, MeterTrack, MeterIndicator, Button } fro
 ## Supporting imports
 
 ```tsx
+import { PlusIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 ```
 

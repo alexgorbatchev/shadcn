@@ -7,23 +7,23 @@ import {
   DragSource2,
   DropTarget2,
   Kanban2
-} from "../../chunk-qtckset0.js";
+} from "../../chunk-a7mrqjje.js";
 import {
   cn2
-} from "../../chunk-hfz4zr92.js";
+} from "../../chunk-sz57pn6b.js";
 import"../../chunk-311evavt.js";
-import"../../chunk-ytcgx7r8.js";
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-zx239exx.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-j96rq7kq.js";
+} from "../../chunk-fm5bxy14.js";
 import {
   OptionSelect2
-} from "../../chunk-2g2v43rm.js";
+} from "../../chunk-twez9psk.js";
 import {
   Table2,
   TableHeader2,
@@ -33,8 +33,8 @@ import {
   TableCell2,
   TableColumnGroup2,
   TableColumn2
-} from "../../chunk-jpk6h5hz.js";
-import"../../chunk-7rgee5rs.js";
+} from "../../chunk-73ywqgs0.js";
+import"../../chunk-5mydsjp3.js";
 
 // src/components/gantt/Gantt.tsx
 import { useId, useState } from "react";
@@ -43,12 +43,23 @@ import { addDays, differenceInCalendarDays, format, startOfDay } from "date-fns"
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { jsx, jsxs } from "react/jsx-runtime";
 var TASK_COLUMN_WIDTH = 224;
-var DAY_SCALE = { dayWidth: 56, tickDays: 1, tickFormat: "EEE d", minLabelDays: 1 };
+var LABEL_INSET = 8;
+var DAY_SCALE = { dayWidth: 56, tickDays: 1, tickFormat: "EEE d" };
 var TIMELINE_SCALES = {
   day: DAY_SCALE,
-  week: { dayWidth: 24, tickDays: 1, tickFormat: "d", minLabelDays: 1 },
-  month: { dayWidth: 12, tickDays: 7, tickFormat: "MMM d", minLabelDays: 5 }
+  week: { dayWidth: 24, tickDays: 1, tickFormat: "d" },
+  month: { dayWidth: 12, tickDays: 7, tickFormat: "MMM d" }
 };
+function TickLabel({ date, format: pattern }) {
+  return /* @__PURE__ */ jsx("span", {
+    className: "@container block",
+    children: /* @__PURE__ */ jsx("abbr", {
+      title: format(date, "PPP"),
+      className: "sr-only no-underline @min-[3rem]:not-sr-only",
+      children: format(date, pattern)
+    })
+  });
+}
 function Gantt({
   label,
   tasks,
@@ -62,13 +73,15 @@ function Gantt({
   const id = useId();
   const type = `application/x-gantt-${id.replaceAll(":", "").toLowerCase()}`;
   const [zoom, setZoom] = useState("day");
-  const { dayWidth: width, tickDays, tickFormat, minLabelDays } = TIMELINE_SCALES[zoom] ?? DAY_SCALE;
+  const { dayWidth: width, tickDays, tickFormat } = TIMELINE_SCALES[zoom] ?? DAY_SCALE;
   const start = startOfDay(new TZDate(startDate, timeZone));
   const dates = Array.from({ length: days }, (_, index) => addDays(start, index));
   const ticks = Array.from({ length: Math.ceil(days / tickDays) }, (_, index) => ({
     date: addDays(start, index * tickDays),
     span: Math.min(tickDays, days - index * tickDays)
   }));
+  const hasWeeks = tickDays > 1;
+  const isLastTickCut = hasWeeks && days % tickDays !== 0;
   const shift = (task, delta) => {
     onTaskChange?.({
       ...task,
@@ -132,22 +145,27 @@ function Gantt({
                       className: "sticky start-0 z-20 bg-card",
                       children: "Task"
                     }),
-                    ticks.map(({ date, span }) => /* @__PURE__ */ jsx(TableHead2, {
+                    ticks.map(({ date }, index) => /* @__PURE__ */ jsx(TableHead2, {
                       scope: "col",
-                      textAlign: tickDays === 1 ? "center" : "start",
-                      className: cn2("border-s border-border text-xs", tickDays === 1 ? "px-0" : "px-1"),
-                      children: /* @__PURE__ */ jsx("abbr", {
+                      colSpan: isLastTickCut && index === ticks.length - 1 ? 2 : undefined,
+                      textAlign: hasWeeks ? "start" : "center",
+                      className: cn2("border-s border-border text-xs", hasWeeks ? "px-1" : "px-0"),
+                      children: hasWeeks ? /* @__PURE__ */ jsx(TickLabel, {
+                        date,
+                        format: tickFormat
+                      }) : /* @__PURE__ */ jsx("abbr", {
                         title: format(date, "PPP"),
                         className: "no-underline",
-                        children: /* @__PURE__ */ jsx("span", {
-                          className: span < minLabelDays ? "sr-only" : undefined,
-                          children: format(date, tickFormat)
-                        })
+                        children: format(date, tickFormat)
                       })
                     }, date.toISOString())),
-                    /* @__PURE__ */ jsx(TableCell2, {
+                    !isLastTickCut && /* @__PURE__ */ jsx(TableCell2, {
                       "aria-hidden": "true",
-                      className: "border-s border-border p-0"
+                      className: "border-s border-border px-1 py-0 text-xs font-medium text-muted-foreground",
+                      children: hasWeeks && /* @__PURE__ */ jsx(TickLabel, {
+                        date: addDays(start, days),
+                        format: tickFormat
+                      })
                     })
                   ]
                 })
@@ -174,7 +192,7 @@ function Gantt({
                                 align: "start",
                                 truncate: true,
                                 title: task.title,
-                                className: "flex-1 px-0",
+                                className: "-ms-1 flex-1 px-[calc(0.25rem-1px)]",
                                 onClick: () => onTaskSelect(task),
                                 children: task.title
                               }),
@@ -233,10 +251,12 @@ function Gantt({
                                 render: /* @__PURE__ */ jsx(Button2, {
                                   type: "button",
                                   variant: "secondary",
+                                  align: "start",
+                                  title: task.title,
                                   onClick: () => onTaskSelect(task)
                                 }),
                                 "aria-label": `${task.title}: ${format(new TZDate(task.start, timeZone), "PPP")} to ${format(new TZDate(task.end, timeZone), "PPP")}${task.progress === undefined ? "" : `, ${task.progress}% complete`}`,
-                                className: "absolute inset-y-0 my-auto overflow-hidden border border-input px-1 text-xs data-dragging:opacity-50",
+                                className: "absolute inset-y-0 my-auto overflow-clip border border-input px-1.5 text-xs data-dragging:opacity-50",
                                 style: { insetInlineStart: left * width + 2, width: (right - left) * width - 4 },
                                 children: [
                                   task.progress !== undefined && /* @__PURE__ */ jsx("span", {
@@ -245,7 +265,8 @@ function Gantt({
                                     style: { width: `${Math.max(0, Math.min(100, task.progress))}%` }
                                   }),
                                   /* @__PURE__ */ jsx("span", {
-                                    className: "relative truncate",
+                                    className: "sticky min-w-0 truncate",
+                                    style: { insetInlineStart: TASK_COLUMN_WIDTH + LABEL_INSET },
                                     children: task.title
                                   })
                                 ]
@@ -255,7 +276,7 @@ function Gantt({
                         }),
                         /* @__PURE__ */ jsx(TableCell2, {
                           "aria-hidden": "true",
-                          className: "border-s border-border p-0"
+                          className: cn2("border-border p-0", !isLastTickCut && "border-s")
                         })
                       ]
                     }, task.id);
@@ -327,7 +348,7 @@ function Roadmap({
           renderItem: (item) => /* @__PURE__ */ jsx2(Button2, {
             type: "button",
             variant: "link",
-            className: "h-auto px-0",
+            className: "-mx-1 h-auto px-[calc(0.25rem-1px)]",
             onClick: () => onItemSelect(item),
             children: item.title
           })
@@ -375,7 +396,7 @@ function Roadmap({
                     children: /* @__PURE__ */ jsx2(Button2, {
                       type: "button",
                       variant: "link",
-                      className: "px-0",
+                      className: "-mx-1 px-[calc(0.25rem-1px)]",
                       onClick: () => onItemSelect(item),
                       children: item.title
                     })

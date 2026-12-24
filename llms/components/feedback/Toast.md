@@ -14,6 +14,20 @@ import { Button, DirectionProvider, Toast, ToastContent, ToastTitle, ToastDescri
 ## Supporting imports
 
 ```tsx
+import {
+  BellIcon,
+  CheckIcon,
+  CircleAlertIcon,
+  CircleCheckIcon,
+  DownloadIcon,
+  InfoIcon,
+  LoaderIcon,
+  PlusIcon,
+  Trash2Icon,
+  TriangleAlertIcon,
+  UploadIcon,
+  XIcon,
+} from "lucide-react";
 import type { ComponentProps } from "react";
 import { useState } from "react";
 ```
@@ -48,7 +62,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [manager] = useState(() => createToastManager());
         return (<DirectionProvider direction="rtl">
         <ToastProvider toastManager={manager} timeout={0}>
-          <Button onClick={() => manager.add({ title: "Explicit direction" })}>Create toast</Button>
+          <Button onClick={() => manager.add({ title: "Explicit direction" })}>
+            <PlusIcon data-icon="inline-start"/>
+            Create toast
+          </Button>
           <ToastPortal>
             <ToastViewport dir="ltr">
               <CallbackList />
@@ -78,10 +95,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [manager] = useState(() => createToastManager());
         return (<ToastToaster toastManager={manager} timeout={0}>
         <div className="flex flex-wrap gap-control-gap">
-          {["Default", "Success", "Info", "Warning", "Error", "Loading"].map((label) => (<Button key={label} variant="outline" onClick={() => manager.add({
+          {TOAST_TYPES.map(({ label, Icon }) => (<Button key={label} variant="outline" onClick={() => manager.add({
                     title: `${label} notification`,
                     type: label === "Default" ? undefined : label.toLowerCase(),
                 })}>
+              <Icon data-icon="inline-start"/>
               {label}
             </Button>))}
         </div>
@@ -100,6 +118,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         return (<ToastToaster toastManager={manager} timeout={0}>
         <div className="flex gap-control-gap">
           <Button onClick={() => setId(manager.add({ id: "export-progress", title: "Preparing export", type: "loading" }))}>
+            <DownloadIcon data-icon="inline-start"/>
             Start export
           </Button>
           <Button disabled={!id} onClick={() => id &&
@@ -108,9 +127,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                     description: `${previous.title}: report.csv`,
                     type: "success",
                 }))}>
+            <CheckIcon data-icon="inline-start"/>
             Complete export
           </Button>
           <Button disabled={!id} onClick={() => manager.add({ id, title: "Export downloaded", description: "report.csv", type: "info" })}>
+            <DownloadIcon data-icon="inline-start"/>
             Download export
           </Button>
         </div>
@@ -133,6 +154,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 onClose: () => setEvents((previous) => [...previous, "Closed"]),
                 onRemove: () => setEvents((previous) => [...previous, "Removed"]),
             })}>
+          <PlusIcon data-icon="inline-start"/>
           Create temporary notification
         </Button>
         <output aria-label="Lifecycle events">{events.join(", ") || "Waiting"}</output>
@@ -152,6 +174,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 for (const title of ["First notification", "Second notification", "Latest notification"])
                     manager.add({ title });
             }}>
+          <PlusIcon data-icon="inline-start"/>
           Create limited stack
         </Button>
       </ToastToaster>);
@@ -180,6 +203,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                     },
                 });
             }}>
+          <Trash2Icon data-icon="inline-start"/>
           Delete file
         </Button>
         <output aria-label="Result">{isUndone ? "Restored" : "Deleted"}</output>
@@ -199,6 +223,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 manager.add({ title: "First", description: "First notification", type: "info" });
                 manager.add({ title: "Second", description: "Second notification", type: "error" });
             }}>
+          <PlusIcon data-icon="inline-start"/>
           Create stack
         </Button>
       </ToastToaster>);
@@ -214,7 +239,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [manager] = useState(() => createToastManager());
         return (<ToastProvider toastManager={manager} timeout={0}>
-        <Button onClick={() => manager.add({ title: "Callback toast", type: "info" })}>Create toast</Button>
+        <Button onClick={() => manager.add({ title: "Callback toast", type: "info" })}>
+          <PlusIcon data-icon="inline-start"/>
+          Create toast
+        </Button>
         <ToastPortal>
           <ToastViewport>
             <CallbackList className={args.className}/>

@@ -14,7 +14,7 @@ import { PageIntro, Button } from "@alexgorbatchev/shadcn";
 ## Supporting imports
 
 ```tsx
-import { BookmarkIcon, CalendarIcon, HeartIcon, SparklesIcon } from "lucide-react";
+import { BookmarkIcon, CalendarIcon, HeartIcon, PlusIcon, SparklesIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -30,7 +30,10 @@ PageIntro
     icon: <BookmarkIcon />,
     title: "Projects",
     description: "Everything your team is working on, in one place you will actually want to open.",
-    actions: <Button onClick={action}>New project</Button>,
+    actions: (<Button onClick={action}>
+        <PlusIcon data-icon="inline-start"/>
+        New project
+      </Button>),
     highlights,
 }
 ```

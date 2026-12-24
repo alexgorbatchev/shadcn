@@ -1,6 +1,6 @@
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
-import"../../chunk-5fcqm47c.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
+import"../../chunk-tcefvfr8.js";
 import {
   useChart2,
   ChartStyle2,
@@ -9,16 +9,17 @@ import {
   ChartLegendContent2,
   ChartTooltip2,
   ChartLegend2
-} from "../../chunk-shvvthfp.js";
+} from "../../chunk-emakyaa9.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-hfz4zr92.js";
+import"../../chunk-sz57pn6b.js";
 import"../../chunk-jpvw9xqy.js";
-import"../../chunk-7rgee5rs.js";
+import"../../chunk-5mydsjp3.js";
 // src/components/chart/AnalyticsChart.tsx
 import { Area, Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis, usePlotArea } from "recharts";
 import { jsx, jsxs } from "react/jsx-runtime";
 var INDEX_TICK_MARGIN = 10;
 var INDEX_TICK_GAP = 16;
+var PLOT_MARGIN = { top: 10, right: 5, bottom: 5, left: 5 };
 function niceStep(rough) {
   const power = 10 ** Math.floor(Math.log10(rough));
   return ([1, 2, 5, 10].find((multiple) => multiple * power >= rough) ?? 10) * power;
@@ -38,10 +39,12 @@ function usePointSpacing(count) {
   const area = usePlotArea();
   return area && count > 1 ? area.width / (count - 1) : Number.POSITIVE_INFINITY;
 }
+var AREA_LAYER = 350;
 function SeriesMarks({ item, color, showDots, count }) {
   const spacing = usePointSpacing(count);
   const dot = showDots && { r: Math.min(3, Math.max(1.5, spacing / 4)) };
   return item.type === "area" ? /* @__PURE__ */ jsx(Area, {
+    zIndex: AREA_LAYER,
     dataKey: item.key,
     stroke: color,
     fill: color,
@@ -79,6 +82,7 @@ function AnalyticsChart({
     className: "h-72 w-full aspect-auto",
     children: /* @__PURE__ */ jsxs(ComposedChart, {
       data,
+      margin: PLOT_MARGIN,
       accessibilityLayer: true,
       children: [
         /* @__PURE__ */ jsx(CartesianGrid, {

@@ -1,32 +1,40 @@
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import {
   cn2
-} from "../../chunk-hfz4zr92.js";
+} from "../../chunk-sz57pn6b.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-j96rq7kq.js";
-import"../../chunk-0nf6pg52.js";
-import"../../chunk-z4kmra1d.js";
+} from "../../chunk-fm5bxy14.js";
+import {
+  ToggleGroup2,
+  ToggleGroupItem2
+} from "../../chunk-ram91m40.js";
+import"../../chunk-n6edmbfq.js";
+import"../../chunk-ee38q7yp.js";
 import {
   FieldGroup2,
   Field2,
   FieldLabel2
-} from "../../chunk-jpk2fme8.js";
-import"../../chunk-gthhk560.js";
+} from "../../chunk-zqrp9r1n.js";
+import"../../chunk-7jpsybag.js";
 import {
   Input2
-} from "../../chunk-7r2fk8zh.js";
+} from "../../chunk-g3ss3wf8.js";
+import"../../chunk-yqdcvk8k.js";
+import {
+  ErrorAlert2
+} from "../../chunk-9j8bk6x5.js";
 import {
   Checkbox2
-} from "../../chunk-vea1v20p.js";
+} from "../../chunk-q1dv8q0e.js";
 import {
   useAnalyticsCallback
-} from "../../chunk-7rgee5rs.js";
+} from "../../chunk-5mydsjp3.js";
 var __create = Object.create;
 var __getProtoOf = Object.getPrototypeOf;
 var __defProp = Object.defineProperty;
@@ -4452,36 +4460,6 @@ var require_isLeapYear = __commonJS(function(exports, module) {
   });
 });
 
-// node_modules/date-arithmetic/index.js
-var exports_date_arithmetic = {};
-__export(exports_date_arithmetic, {
-  add: () => add,
-  century: () => century,
-  date: () => date,
-  day: () => day,
-  decade: () => decade,
-  diff: () => diff,
-  endOf: () => endOf,
-  eq: () => eq,
-  gt: () => gt,
-  gte: () => gte,
-  hours: () => hours,
-  inRange: () => inRange,
-  lt: () => lt,
-  lte: () => lte,
-  max: () => max,
-  milliseconds: () => milliseconds,
-  min: () => min,
-  minutes: () => minutes,
-  month: () => month,
-  neq: () => neq,
-  seconds: () => seconds,
-  startOf: () => startOf,
-  subtract: () => subtract,
-  weekday: () => weekday,
-  year: () => year
-});
-
 // node_modules/@babel/runtime/helpers/esm/extends.js
 function _extends() {
   return _extends = Object.assign ? Object.assign.bind() : function(n) {
@@ -4953,6 +4931,34 @@ function uncontrollable(Component, controlledValues, methods) {
 var import_invariant3 = __toESM(require_browser());
 
 // node_modules/date-arithmetic/index.js
+var exports_date_arithmetic = {};
+__export(exports_date_arithmetic, {
+  add: () => add,
+  century: () => century,
+  date: () => date,
+  day: () => day,
+  decade: () => decade,
+  diff: () => diff,
+  endOf: () => endOf,
+  eq: () => eq,
+  gt: () => gt,
+  gte: () => gte,
+  hours: () => hours,
+  inRange: () => inRange,
+  lt: () => lt,
+  lte: () => lte,
+  max: () => max,
+  milliseconds: () => milliseconds,
+  min: () => min,
+  minutes: () => minutes,
+  month: () => month,
+  neq: () => neq,
+  seconds: () => seconds,
+  startOf: () => startOf,
+  subtract: () => subtract,
+  weekday: () => weekday,
+  year: () => year
+});
 var MILI = "milliseconds";
 var SECONDS = "seconds";
 var MINUTES = "minutes";
@@ -12650,6 +12656,7 @@ import {
 import { ArrowLeftIcon, ArrowRightIcon, CalendarDaysIcon } from "lucide-react";
 import { jsx, jsxs } from "react/jsx-runtime";
 var eventCalendarLocalizer = dateFnsLocalizer({ format, parse, startOfWeek, getDay, locales: { "en-US": enUS } });
+var VIEWS2 = ["month", "week", "work_week", "day", "agenda"];
 function revealToday(calendar) {
   const days = calendar?.querySelector(".rbc-time-content");
   const today = days?.querySelector(":scope > .rbc-day-slot.rbc-today")?.getBoundingClientRect();
@@ -12729,23 +12736,25 @@ function EventCalendarToolbar({
         className: "text-sm font-semibold",
         children: label
       }),
-      /* @__PURE__ */ jsx("div", {
-        className: "flex flex-wrap gap-1 @max-md/toolbar:w-full",
+      /* @__PURE__ */ jsx(ToggleGroup2, {
+        required: true,
+        analytics: false,
+        variant: "outline",
+        size: "sm",
+        spacing: 1,
+        value: [view],
         "aria-label": "Calendar views",
-        role: "group",
-        children: names.map((name) => {
-          if (name !== "month" && name !== "week" && name !== "work_week" && name !== "day" && name !== "agenda")
-            return null;
-          return /* @__PURE__ */ jsx(Button2, {
-            type: "button",
-            size: "sm",
-            variant: view === name ? "default" : "outline",
-            className: "@max-md/toolbar:flex-1 @max-md/toolbar:px-2",
-            "aria-pressed": view === name,
-            onClick: () => onView(name),
-            children: localizer.messages[name] ?? name
-          }, name);
-        })
+        className: "@max-md/toolbar:w-full",
+        onValueChange: ([name]) => {
+          const next = VIEWS2.find((candidate) => candidate === name);
+          if (next)
+            onView(next);
+        },
+        children: VIEWS2.filter((name) => names.includes(name)).map((name) => /* @__PURE__ */ jsx(ToggleGroupItem2, {
+          value: name,
+          className: "@max-md/toolbar:flex-1 @max-md/toolbar:px-2",
+          children: localizer.messages[name] ?? name
+        }, name))
       })
     ]
   });
@@ -12845,7 +12854,7 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density })
               ]
             }),
             /* @__PURE__ */ jsxs2("div", {
-              className: "grid gap-3 sm:grid-cols-2",
+              className: "grid gap-x-3 gap-y-field-gap sm:grid-cols-2",
               children: [
                 /* @__PURE__ */ jsxs2(Field2, {
                   "data-disabled": isLocked,
@@ -12898,9 +12907,8 @@ function EventForm({ label, initialValue, onSave, onCancel, disabled, density })
                 })
               ]
             }),
-            error && /* @__PURE__ */ jsx2("p", {
-              role: "alert",
-              className: "text-sm text-destructive",
+            error && /* @__PURE__ */ jsx2(ErrorAlert2, {
+              title: "Event not saved",
               children: error
             }),
             /* @__PURE__ */ jsxs2("div", {

@@ -11,6 +11,12 @@ Source: src/components/stories/feedback/PageMessage.stories.tsx
 import { Button, PageMessage } from "@alexgorbatchev/shadcn";
 ```
 
+## Supporting imports
+
+```tsx
+import { RotateCcwIcon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -36,7 +42,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { ...Default.args, children: <Button onClick={retry}>Retry</Button> }
+    args: {
+        ...Default.args,
+        children: (<Button onClick={retry}>
+        <RotateCcwIcon data-icon="inline-start"/>
+        Retry
+      </Button>),
+    }
 }
 ```
 

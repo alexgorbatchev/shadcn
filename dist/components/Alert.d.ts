@@ -16,8 +16,7 @@ declare function AlertAction({ density, className, ...props }: AlertActionProps)
 type AlertActionsProps = ComponentProps<"div"> & IDensityProps;
 /**
  * Actions in a row of their own below the alert's title and description. Place it after them. Use it, rather than the
- * description, for buttons that follow the message: the icon stays centred on the title and the description. Without
- * content it takes up no space.
+ * description, for buttons that follow the message. Without content it takes up no space.
  */
 declare function AlertActions({ density, className, ...props }: AlertActionsProps): ReactElement;
 export { Alert, AlertTitle, AlertDescription, AlertAction, AlertActions };

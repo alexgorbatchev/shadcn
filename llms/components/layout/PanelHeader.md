@@ -14,7 +14,7 @@ import { PanelHeader, Button, Tooltip, TooltipContent, TooltipTrigger, Kbd } fro
 ## Supporting imports
 
 ```tsx
-import { XIcon } from "lucide-react";
+import { MessageSquareIcon, SquareDashedIcon, XIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -39,9 +39,11 @@ PanelHeader
       </Tooltip>),
     toolbar: (<>
         <Button size="sm" onClick={commentOnPage}>
+          <MessageSquareIcon data-icon="inline-start"/>
           Comment on page
         </Button>
         <Button size="sm" variant="outline">
+          <SquareDashedIcon data-icon="inline-start"/>
           Select a region
         </Button>
       </>),

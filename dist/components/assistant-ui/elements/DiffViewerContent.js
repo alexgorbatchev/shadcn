@@ -1,7 +1,7 @@
 import {
   DiffViewerContent2
-} from "../../../chunk-rbmrrreh.js";
-import"../../../chunk-hfz4zr92.js";
+} from "../../../chunk-wzarjett.js";
+import"../../../chunk-sz57pn6b.js";
 export {
   DiffViewerContent2 as DiffViewerContent
 };

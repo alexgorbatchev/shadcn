@@ -28,7 +28,7 @@ Toggle
 ```tsx
 {
     variant: { control: "select", options: ["default", "outline"] },
-    size: { control: "select", options: ["default", "sm", "lg"] },
+    size: { control: "select", options: ["default", "sm", "lg", "icon", "icon-sm"] },
     density: { control: "select", options: ["compact", "comfortable"] },
 }
 ```
@@ -70,6 +70,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { size: "lg" }
+}
+```
+
+### Icon
+
+```tsx
+{
+    args: { size: "icon", "aria-label": "Bookmark", children: <BookmarkIcon aria-hidden="true"/> }
+}
+```
+
+### SmallIcon
+
+```tsx
+{
+    args: { ...Icon.args, size: "icon-sm" }
 }
 ```
 

@@ -34,9 +34,9 @@ type TreeItemProps<T> = useRender.ComponentProps<"div", TreeItemState> & IDensit
     isEditing?: boolean;
     isDropTarget?: boolean;
     /**
-     * Fades a settled row, such as completed work, to 70% opacity; hover and keyboard focus restore full opacity. The
-     * `marker` and the `endEnhancer`'s tags stay at full opacity, so new activity on a settled row stands out without
-     * un-fading it, and muted tag text keeps 4.5:1.
+     * Quiets a settled row, such as completed work: its label turns the muted colour of its `description` and its icons
+     * fade to 70% opacity, until hover or keyboard focus restores both. Plain text in `endEnhancer` turns muted too, never
+     * fainter, while the `marker` keeps its colour, so new activity on a settled row stands out.
      */
     isDimmed?: boolean;
     /** Marks a row with activity its reader has not seen yet: the label turns bold. Pair it with a `marker`. */

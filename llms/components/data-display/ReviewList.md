@@ -14,6 +14,7 @@ import { ReviewList, type IReviewListRow, Button } from "@alexgorbatchev/shadcn"
 ## Supporting imports
 
 ```tsx
+import { InfoIcon, PlayIcon, SquareIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 ```
 
@@ -43,6 +44,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {}
+```
+
+### Comfortable
+
+```tsx
+{
+    globals: { density: "comfortable" }
+}
+```
+
+### Compact
+
+```tsx
+{
+    globals: { density: "compact" }
+}
 ```
 
 ### KeyboardGestures

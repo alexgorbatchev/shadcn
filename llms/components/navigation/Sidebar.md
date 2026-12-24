@@ -17,7 +17,18 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupActio
 import type { Input } from "@base-ui/react/input";
 import type { ComponentProps, ReactElement } from "react";
 import { useRef, useState } from "react";
-import { FileIcon, HomeIcon, PlusIcon, SettingsIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  BanIcon,
+  CheckIcon,
+  FileIcon,
+  HomeIcon,
+  Maximize2Icon,
+  Minimize2Icon,
+  PanelLeftOpenIcon,
+  PlusIcon,
+  SettingsIcon,
+} from "lucide-react";
 ```
 
 ## Default component
@@ -79,6 +90,33 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { collapsible: "none" }
+}
+```
+
+### AlignedRowsCompact
+
+```tsx
+{
+    args: { collapsible: "none" },
+    globals: { density: "compact" }
+}
+```
+
+### AlignedRowsComfortable
+
+```tsx
+{
+    args: { collapsible: "none" },
+    globals: { density: "comfortable" }
+}
+```
+
+### AlignedRowsTouch
+
+```tsx
+{
+    args: { collapsible: "none" },
+    globals: { density: "touch" }
 }
 ```
 
@@ -231,14 +269,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </SidebarMenu>
         </SidebarHeader>
         <SidebarContent>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuSkeleton showIcon role="status" aria-label="Loading navigation"/>
-            </SidebarMenuItem>
-            <SidebarMenuItem>
-              <SidebarMenuSkeleton role="status" aria-label="Loading another item"/>
-            </SidebarMenuItem>
-          </SidebarMenu>
+          <SidebarGroup>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuSkeleton showIcon role="status" aria-label="Loading navigation"/>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuSkeleton role="status" aria-label="Loading another item"/>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
@@ -294,7 +334,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </SidebarHeader>
         </Sidebar>
         <SidebarInset>
-          <Button onClick={() => setIsDisabled(!isDisabled)}>{isDisabled ? "Enable search" : "Disable search"}</Button>
+          <Button onClick={() => setIsDisabled(!isDisabled)}>
+            {isDisabled ? <CheckIcon data-icon="inline-start"/> : <BanIcon data-icon="inline-start"/>}
+            {isDisabled ? "Enable search" : "Disable search"}
+          </Button>
         </SidebarInset>
       </SidebarProvider>);
     }
@@ -369,5 +412,36 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: { side: "right" },
     globals: { density: "comfortable", theme: "light" }
+}
+```
+
+### RowEndAlignment
+
+```tsx
+{
+    render: () => (<SidebarProvider>
+      <div className="flex w-64 flex-col gap-section">
+        {menuRowDensities.map((density) => (<DensityProvider key={density} density={density}>
+            <SidebarMenu aria-label={`${density} rows`}>
+              {menuRowSizes.map((size) => (<SidebarMenuItem key={size}>
+                  <SidebarMenuButton size={size}>
+                    <FileIcon aria-hidden/>
+                    <span>{`Count, ${size}`}</span>
+                  </SidebarMenuButton>
+                  <SidebarMenuBadge>3</SidebarMenuBadge>
+                </SidebarMenuItem>))}
+              {menuRowSizes.map((size) => (<SidebarMenuItem key={size}>
+                  <SidebarMenuButton size={size}>
+                    <FileIcon aria-hidden/>
+                    <span>{`Action, ${size}`}</span>
+                  </SidebarMenuButton>
+                  <SidebarMenuAction aria-label={`Add to ${size}, ${density}`} onClick={fn()}>
+                    <PlusIcon />
+                  </SidebarMenuAction>
+                </SidebarMenuItem>))}
+            </SidebarMenu>
+          </DensityProvider>))}
+      </div>
+    </SidebarProvider>)
 }
 ```

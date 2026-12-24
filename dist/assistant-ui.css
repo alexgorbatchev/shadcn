@@ -38,19 +38,20 @@
   gap: 8px;
 }
 [data-slot="assistant-heat-days"] {
-  display: flex;
+  /* The same seven rows and gap as the cell grid, so each label is centred on its row at every cell size. */
+  display: grid;
   width: 32px;
   flex-shrink: 0;
-  flex-direction: column;
-  justify-content: space-between;
-  padding-block: 2px;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 3px;
 }
 [data-slot="assistant-heat-day"] {
   display: flex;
+  min-height: 0;
   align-items: center;
-  height: 13px;
   color: var(--muted-foreground);
   font-size: var(--ag-text-xs);
+  line-height: 1;
 }
 [data-slot="assistant-heat-grid"] {
   flex: 1;
@@ -60,7 +61,9 @@
   aspect-ratio: 1;
   min-width: 9px;
   width: 100%;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-mark);
+  /* Outlines the grid, so a day without activity still shows. */
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 16%, transparent);
   forced-color-adjust: none;
 }
 [data-slot="assistant-heat-legend"] {
@@ -74,7 +77,8 @@
 [data-slot="assistant-heat-legend-level"] {
   width: 13px;
   height: 13px;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-mark);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 16%, transparent);
   forced-color-adjust: none;
 }
 [data-slot="assistant-heat-tooltip"] {
@@ -93,9 +97,6 @@
 [data-slot="assistant-heat-root"][data-density="compact"] [data-slot="assistant-heat-cell"],
 [data-slot="assistant-heat-root"][data-density="compact"] [data-slot="assistant-heat-legend-level"] {
   width: 9px;
-  height: 9px;
-}
-[data-slot="assistant-heat-root"][data-density="compact"] [data-slot="assistant-heat-day"] {
   height: 9px;
 }
 

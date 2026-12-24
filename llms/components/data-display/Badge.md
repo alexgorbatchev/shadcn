@@ -15,7 +15,7 @@ import { Badge, Spinner, Button } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import type { MouseEvent } from "react";
-import { CheckIcon, BookmarkIcon } from "lucide-react";
+import { BookmarkIcon, CheckIcon, ClockIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -75,7 +75,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<div className="flex items-center gap-2">
       <Badge variant="outline">Required</Badge>
-      <Button variant="outline">Later</Button>
+      <Button variant="outline">
+        <ClockIcon aria-hidden="true" data-icon="inline-start"/>
+        Later
+      </Button>
     </div>)
 }
 ```

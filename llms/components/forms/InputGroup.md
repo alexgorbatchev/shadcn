@@ -382,7 +382,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { dir: "rtl" }
+    args: { dir: "rtl", density: "comfortable" }
 }
 ```
 
@@ -411,7 +411,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <InputGroup {...args} aria-label="Small action group">
         <InputGroupInput aria-label="Small action input"/>
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="sm">Small action</InputGroupButton>
+          <InputGroupButton size="sm">
+            <SearchIcon aria-hidden data-icon="inline-start"/>
+            Small action
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup {...args} aria-label="Small icon group">
@@ -425,7 +428,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <InputGroup {...args} aria-label="Extra small action group">
         <InputGroupInput aria-label="Extra small action input"/>
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="xs">Extra small action</InputGroupButton>
+          <InputGroupButton size="xs">
+            <SearchIcon aria-hidden data-icon="inline-start"/>
+            Extra small action
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup {...args} aria-label="Extra small icon group">
@@ -449,7 +455,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <InputGroup {...args} aria-label="Small action group">
         <InputGroupInput aria-label="Small action input"/>
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="sm">Small action</InputGroupButton>
+          <InputGroupButton size="sm">
+            <SearchIcon aria-hidden data-icon="inline-start"/>
+            Small action
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup {...args} aria-label="Small icon group">
@@ -463,7 +472,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <InputGroup {...args} aria-label="Extra small action group">
         <InputGroupInput aria-label="Extra small action input"/>
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="xs">Extra small action</InputGroupButton>
+          <InputGroupButton size="xs">
+            <SearchIcon aria-hidden data-icon="inline-start"/>
+            Extra small action
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup {...args} aria-label="Extra small icon group">

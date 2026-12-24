@@ -8,7 +8,13 @@ Source: src/components/stories/assistant-ui/elements/text-formatting/DirectiveTe
 ## Public imports
 
 ```tsx
-import { DirectiveText, type IDirectiveTextFormatter, GitHubIcon, ClaudeLogo } from "@alexgorbatchev/shadcn/assistant-ui";
+import { DirectiveText, type IDirectiveTextFormatter, GitHubIcon } from "@alexgorbatchev/shadcn/assistant-ui";
+```
+
+## Supporting imports
+
+```tsx
+import { FileIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -70,7 +76,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: {
         text: "@Layout",
-        options: { fallbackIcon: ClaudeLogo },
+        options: { fallbackIcon: FileIcon },
         formatter: {
             parse: fn<IDirectiveTextFormatter["parse"]>(() => [
                 { kind: "mention", type: "file", label: "Layout.tsx", id: "src/Layout.tsx" },

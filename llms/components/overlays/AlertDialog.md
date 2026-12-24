@@ -18,7 +18,21 @@ import { useRef, useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 import type { AlertDialogRootChangeEventDetails } from "@base-ui/react/alert-dialog";
-import { BellIcon, CheckIcon } from "lucide-react";
+import {
+  ArrowLeftIcon,
+  BanIcon,
+  BellIcon,
+  CheckIcon,
+  ExternalLinkIcon,
+  EyeIcon,
+  FocusIcon,
+  InfoIcon,
+  PlayIcon,
+  Rows3Icon,
+  ShieldCheckIcon,
+  UserIcon,
+  XIcon,
+} from "lucide-react";
 ```
 
 ## Default component
@@ -129,11 +143,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => (<AlertDialog {...args}>
       <AlertDialogTrigger disabled render={<Button />}>
+        <CheckIcon data-icon="inline-start"/>
         Unavailable confirmation
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogTitle>Unavailable confirmation</AlertDialogTitle>
-        <AlertDialogCancel>Cancel</AlertDialogCancel>
+        <AlertDialogCancel>
+          <XIcon data-icon="inline-start"/>
+          Cancel
+        </AlertDialogCancel>
       </AlertDialogContent>
     </AlertDialog>)
 }
@@ -165,14 +183,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<AlertDialog {...args}>
-      <AlertDialogTrigger className={(state) => (state.open ? "w-64" : "w-48")}>
+      <AlertDialogTrigger render={<Button />} className={(state) => (state.open ? "w-64" : "w-48")}>
+        <ShieldCheckIcon data-icon="inline-start"/>
         Callback confirmation
       </AlertDialogTrigger>
       <AlertDialogContent className={(state) => (state.open ? "w-64" : "w-48")}>
         <AlertDialogTitle className={() => "h-12"}>Callback confirmation title</AlertDialogTitle>
         <AlertDialogDescription className={() => "h-10"}>Callback description</AlertDialogDescription>
         <AlertDialogFooter>
-          <AlertDialogCancel className={(state) => (state.disabled ? "h-12" : "h-8")}>Cancel</AlertDialogCancel>
+          <AlertDialogCancel className={(state) => (state.disabled ? "h-12" : "h-8")}>
+            <XIcon data-icon="inline-start"/>
+            Cancel
+          </AlertDialogCancel>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>)
@@ -187,15 +209,25 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [isDisabled, setIsDisabled] = useState(false);
         const [count, setCount] = useState(0);
         return (<AlertDialog {...args}>
-        <AlertDialogTrigger render={<Button />}>Action example</AlertDialogTrigger>
+        <AlertDialogTrigger render={<Button />}>
+          <PlayIcon data-icon="inline-start"/>
+          Action example
+        </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogTitle>Action stays open</AlertDialogTitle>
           <AlertDialogAction disabled={isDisabled} className={(state) => (state.disabled ? "h-12" : "h-8")} onClick={() => setCount(count + 1)}>
+            <PlayIcon data-icon="inline-start"/>
             Run action
           </AlertDialogAction>
-          <Button onClick={() => setIsDisabled(true)}>Disable action</Button>
+          <Button onClick={() => setIsDisabled(true)}>
+            <BanIcon data-icon="inline-start"/>
+            Disable action
+          </Button>
           <output aria-label="Action count">{count}</output>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>
+            <XIcon data-icon="inline-start"/>
+            Cancel
+          </AlertDialogCancel>
         </AlertDialogContent>
       </AlertDialog>);
     }
@@ -207,12 +239,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<AlertDialog {...args}>
-      <AlertDialogTrigger render={<Button />}>Open backdrop example</AlertDialogTrigger>
+      <AlertDialogTrigger render={<Button />}>
+        <ExternalLinkIcon data-icon="inline-start"/>
+        Open backdrop example
+      </AlertDialogTrigger>
       <AlertDialogPortal>
         <AlertDialogOverlay data-testid="AlertDialog--overlay" className={(state) => (state.open ? "opacity-50" : "opacity-0")}/>
         <AlertDialogPrimitive.Popup className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-popover p-panel">
           <AlertDialogTitle>Backdrop example</AlertDialogTitle>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>
+            <XIcon data-icon="inline-start"/>
+            Cancel
+          </AlertDialogCancel>
         </AlertDialogPrimitive.Popup>
       </AlertDialogPortal>
     </AlertDialog>)
@@ -225,11 +263,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => (<DensityProvider density="compact">
       <AlertDialog {...args}>
-        <AlertDialogTrigger render={<Button />}>Compact confirmation</AlertDialogTrigger>
+        <AlertDialogTrigger render={<Button />}>
+          <Rows3Icon data-icon="inline-start"/>
+          Compact confirmation
+        </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogTitle>Compact alert</AlertDialogTitle>
           <AlertDialogDescription>Compact portal content.</AlertDialogDescription>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>
+            <XIcon data-icon="inline-start"/>
+            Cancel
+          </AlertDialogCancel>
         </AlertDialogContent>
       </AlertDialog>
     </DensityProvider>)
@@ -243,14 +287,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => (<DirectionProvider direction="rtl">
       <section dir="rtl">
         <AlertDialog {...args}>
-          <AlertDialogTrigger render={<Button />}>RTL confirmation</AlertDialogTrigger>
+          <AlertDialogTrigger render={<Button />}>
+            <InfoIcon data-icon="inline-start"/>
+            RTL confirmation
+          </AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogHeader>
               <AlertDialogTitle>RTL alert</AlertDialogTitle>
               <AlertDialogDescription>Direction follows the portal.</AlertDialogDescription>
             </AlertDialogHeader>
             <AlertDialogFooter>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>
+                <XIcon data-icon="inline-start"/>
+                Cancel
+              </AlertDialogCancel>
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
@@ -266,14 +316,26 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const cancelRef = useRef<HTMLButtonElement>(null), finalRef = useRef<HTMLButtonElement>(null), popupRef = useRef<HTMLDivElement>(null);
         return (<>
-        <Button ref={finalRef}>Return target</Button>
+        <Button ref={finalRef}>
+          <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180"/>
+          Return target
+        </Button>
         <AlertDialog {...args}>
           <AlertDialogTrigger render={<button type="button"/>}>Custom confirmation</AlertDialogTrigger>
           <AlertDialogContent render={<section />} ref={popupRef} initialFocus={cancelRef} finalFocus={finalRef}>
             <AlertDialogTitle>Custom confirmation title</AlertDialogTitle>
-            <AlertDialogAction>Action</AlertDialogAction>
-            <AlertDialogCancel ref={cancelRef}>Cancel</AlertDialogCancel>
-            <Button onClick={() => popupRef.current?.focus()}>Focus surface</Button>
+            <AlertDialogAction>
+              <PlayIcon data-icon="inline-start"/>
+              Action
+            </AlertDialogAction>
+            <AlertDialogCancel ref={cancelRef}>
+              <XIcon data-icon="inline-start"/>
+              Cancel
+            </AlertDialogCancel>
+            <Button onClick={() => popupRef.current?.focus()}>
+              <FocusIcon data-icon="inline-start"/>
+              Focus surface
+            </Button>
           </AlertDialogContent>
         </AlertDialog>
       </>);
@@ -291,7 +353,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <AlertDialogTrigger<string> payload="Blair">Remove Blair</AlertDialogTrigger>
           <AlertDialogContent>
             <AlertDialogTitle>Remove {payload}?</AlertDialogTitle>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>
+              <XIcon data-icon="inline-start"/>
+              Cancel
+            </AlertDialogCancel>
           </AlertDialogContent>
         </>)}
     </AlertDialog>)
@@ -305,11 +370,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [isOpen, setIsOpen] = useState(false);
         return (<>
-        <Button onClick={() => setIsOpen(true)}>Open controlled confirmation</Button>
+        <Button onClick={() => setIsOpen(true)}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open controlled confirmation
+        </Button>
         <AlertDialog open={isOpen} onOpenChange={setIsOpen}>
           <AlertDialogContent>
             <AlertDialogTitle>Controlled confirmation</AlertDialogTitle>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>
+              <XIcon data-icon="inline-start"/>
+              Cancel
+            </AlertDialogCancel>
           </AlertDialogContent>
         </AlertDialog>
         <output aria-label="Confirmation state">{String(isOpen)}</output>
@@ -323,7 +394,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<AlertDialog {...args}>
-      <AlertDialogTrigger render={<Button />}>Review media confirmation</AlertDialogTrigger>
+      <AlertDialogTrigger render={<Button />}>
+        <EyeIcon data-icon="inline-start"/>
+        Review media confirmation
+      </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogMedia data-testid="AlertDialog--media">
@@ -333,7 +407,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <AlertDialogDescription>Confirm workspace notification settings.</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>
+            <XIcon data-icon="inline-start"/>
+            Cancel
+          </AlertDialogCancel>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>)
@@ -348,15 +425,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [handle] = useState(() => AlertDialogPrimitive.createHandle<string>());
         return (<>
         <AlertDialogTrigger handle={handle} payload="Alex" render={<Button />}>
+          <UserIcon data-icon="inline-start"/>
           Detached Alex
         </AlertDialogTrigger>
         <AlertDialogTrigger handle={handle} payload="Blair" render={<Button />}>
+          <UserIcon data-icon="inline-start"/>
           Detached Blair
         </AlertDialogTrigger>
         <AlertDialog handle={handle}>
           {({ payload }) => (<AlertDialogContent>
               <AlertDialogTitle>Remove detached {payload}?</AlertDialogTitle>
-              <AlertDialogCancel>Cancel</AlertDialogCancel>
+              <AlertDialogCancel>
+                <XIcon data-icon="inline-start"/>
+                Cancel
+              </AlertDialogCancel>
             </AlertDialogContent>)}
         </AlertDialog>
       </>);

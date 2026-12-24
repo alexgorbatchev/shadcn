@@ -1,29 +1,32 @@
 import {
   useAnalytics2
-} from "../../chunk-r4m2rwnx.js";
+} from "../../chunk-7ny0vyek.js";
 import {
   cn2
-} from "../../chunk-hfz4zr92.js";
+} from "../../chunk-sz57pn6b.js";
 import {
   StatusDot2
-} from "../../chunk-e55es2dm.js";
-import"../../chunk-sngtcwn2.js";
+} from "../../chunk-1z72hr07.js";
+import"../../chunk-8ssktt4b.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Tooltip2,
   TooltipContent2,
   Button2
-} from "../../chunk-j96rq7kq.js";
-import"../../chunk-gthhk560.js";
+} from "../../chunk-fm5bxy14.js";
+import"../../chunk-7jpsybag.js";
+import"../../chunk-g3ss3wf8.js";
+import"../../chunk-7pg736ez.js";
+import"../../chunk-7b2twqj6.js";
 import {
-  Input2
-} from "../../chunk-7r2fk8zh.js";
+  SearchField2
+} from "../../chunk-593zwfkb.js";
 import {
   useAnalyticsCallback
-} from "../../chunk-7rgee5rs.js";
+} from "../../chunk-5mydsjp3.js";
 
 // src/components/tree/TreeItem.tsx
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -179,16 +182,17 @@ function TreeItem({
     item.primaryAction();
   };
   const isAriaDisabled = props["aria-disabled"] === true || props["aria-disabled"] === "true";
-  const faded = isDimmed && (isAriaDisabled ? "text-muted-foreground opacity-80" : "opacity-70 group-hover/tree-item:opacity-100 group-focus-within/tree-item:opacity-100");
+  const faded = isDimmed && (isAriaDisabled ? "opacity-70" : "opacity-70 group-hover/tree-item:opacity-100 group-focus-within/tree-item:opacity-100");
   const label = /* @__PURE__ */ jsxs(Fragment, {
     children: [
       (hasIcon || startEnhancer) && /* @__PURE__ */ jsx("span", {
         "aria-hidden": "true",
-        className: cn2("flex shrink-0 [&>svg]:size-4", tone === "warning" && "text-warning"),
+        className: cn2("flex shrink-0 [&>svg]:size-4", tone === "warning" && "text-warning", faded),
         children: startEnhancer ?? (item.isFolder() ? isExpanded ? /* @__PURE__ */ jsx(FolderOpenIcon, {}) : /* @__PURE__ */ jsx(FolderIcon, {}) : /* @__PURE__ */ jsx(FileIcon, {}))
       }),
       /* @__PURE__ */ jsx("div", {
-        className: cn2("min-w-0 flex-1 truncate", isUnread && "font-semibold"),
+        "data-slot": "tree-item-label",
+        className: cn2("min-w-0 flex-1 truncate", !isEditing && "text-trim-cap", isUnread && "font-semibold"),
         children: children ?? item.getItemName()
       })
     ]
@@ -200,7 +204,7 @@ function TreeItem({
     props: mergeProps({
       ...nativeProps,
       ref: undefined,
-      className: cn2("flex min-w-0 flex-1 items-center gap-2 self-stretch -my-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", faded),
+      className: cn2("-mx-1 -my-1 flex min-w-0 flex-1 items-center gap-2 self-stretch rounded-sm px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"),
       children: label,
       onFocus: () => item.setFocused(),
       onClick: (event) => {
@@ -256,7 +260,7 @@ function TreeItem({
       style: {
         paddingInlineStart: `${item.getItemMeta().level * (item.getTree().getConfig().indent ?? DEFAULT_INDENT) + 8}px`
       },
-      className: cn2("relative flex min-h-control min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11", isAriaDisabled ? "cursor-not-allowed focus-visible:outline-1 focus-visible:-outline-offset-1 focus-visible:outline-ring focus-visible:outline-solid" : "hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", (isSelected || isDropTarget || isInsideTarget) && (selectionStyle === "accent" && isSelected ? "border-primary bg-muted/60 font-medium text-foreground" : "bg-accent text-accent-foreground"), isSelected && "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none forced-colors:[&_*]:text-[HighlightText]", tone === "warning" && "before:pointer-events-none before:absolute before:inset-y-1 before:start-0 before:w-0.5 before:rounded-full before:bg-warning", isDimmed && "group/tree-item"),
+      className: cn2("relative flex min-h-control min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11", isAriaDisabled ? "cursor-not-allowed focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid" : "hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", (isSelected || isDropTarget || isInsideTarget) && (selectionStyle === "accent" && isSelected ? "border-primary bg-muted/60 font-medium text-foreground" : "bg-accent text-accent-foreground"), isSelected && "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none forced-colors:[&_*]:text-[HighlightText]", tone === "warning" && "before:pointer-events-none before:absolute before:inset-y-1 before:start-0 before:w-0.5 before:rounded-full before:bg-warning", isDimmed && cn2("group/tree-item text-muted-foreground", !isAriaDisabled && "hover:text-foreground focus-within:text-foreground")),
       children: /* @__PURE__ */ jsxs(Fragment, {
         children: [
           item.isFolder() && expandOn === "disclosure" ? /* @__PURE__ */ jsx(Button2, {
@@ -293,10 +297,7 @@ function TreeItem({
             onKeyDown: (event) => event.stopPropagation(),
             children: leading
           }),
-          linkProps && !isEditing ? link : isDimmed ? /* @__PURE__ */ jsx("div", {
-            className: cn2("flex min-w-0 flex-1 items-center gap-2", faded),
-            children: label
-          }) : label,
+          linkProps && !isEditing ? link : label,
           endEnhancer && /* @__PURE__ */ jsx("div", {
             "data-slot": "tree-item-end",
             className: "flex shrink-0 items-center gap-1 text-xs tabular-nums",
@@ -308,7 +309,7 @@ function TreeItem({
           marker !== undefined && marker !== null && marker !== false && /* @__PURE__ */ jsx("div", {
             "aria-hidden": "true",
             "data-slot": "tree-item-marker",
-            className: "flex shrink-0 items-center",
+            className: cn2("flex shrink-0 items-center", isDimmed && "text-foreground"),
             children: marker
           }),
           descriptionLabel && /* @__PURE__ */ jsx("span", {
@@ -323,7 +324,7 @@ function TreeItem({
                 "aria-hidden": "true",
                 id: descriptionLabel ? undefined : descriptionId,
                 "data-slot": "tree-item-description",
-                className: "text-muted-foreground",
+                className: "text-muted-foreground text-trim-cap",
                 children: description
               }),
               actions && /* @__PURE__ */ jsx("div", {
@@ -2780,15 +2781,15 @@ function TreeSelect({
     "data-slot": "tree-select",
     className: cn2("flex min-w-0 flex-col gap-2", grow && "min-h-0 flex-1"),
     children: [
-      /* @__PURE__ */ jsx3(Input2, {
+      /* @__PURE__ */ jsx3(SearchField2, {
         id: filterId,
-        type: "search",
-        "aria-label": filterLabel,
+        label: filterLabel,
+        clearLabel: "Clear filter",
         placeholder: filterPlaceholder,
         value: filter,
         disabled: isDisabled,
         autoComplete: "off",
-        onChange: (event) => setFilter(event.target.value),
+        onValueChange: setFilter,
         onKeyDown: (event) => {
           if (event.key !== "ArrowDown")
             return;

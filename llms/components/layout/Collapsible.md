@@ -15,7 +15,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger, Button, Card, Card
 
 ```tsx
 import { useId, useState } from "react";
-import { ChevronDownIcon, FolderIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronsUpDownIcon, FolderIcon, InfoIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -34,7 +34,10 @@ Collapsible
 
 ```tsx
 (args) => (<Collapsible {...args}>
-      <CollapsibleTrigger render={<Button variant="outline"/>}>Shipping details</CollapsibleTrigger>
+      <CollapsibleTrigger render={<Button variant="outline"/>}>
+        <InfoIcon data-icon="inline-start"/>
+        Shipping details
+      </CollapsibleTrigger>
       <CollapsibleContent>Delivery takes 3–5 business days.</CollapsibleContent>
     </Collapsible>)
 ```
@@ -86,11 +89,25 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </CollapsibleTrigger>
           <CollapsibleContent className="flex flex-col items-start gap-2 py-2">
             <p>Delivery includes installation.</p>
-            <Button variant="outline">Learn more</Button>
+            <Button variant="outline">
+              <InfoIcon data-icon="inline-start"/>
+              Learn more
+            </Button>
           </CollapsibleContent>
         </Collapsible>
       </CardContent>
     </Card>)
+}
+```
+
+### Section
+
+```tsx
+{
+    render: (args) => (<Collapsible {...args} className="w-80">
+      <CollapsibleTrigger variant="section">Shipping details</CollapsibleTrigger>
+      <CollapsibleContent variant="section">Delivery takes 3–5 business days.</CollapsibleContent>
+    </Collapsible>)
 }
 ```
 
@@ -101,9 +118,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [isOpen, setIsOpen] = useState(false);
         return (<div className="flex flex-col gap-2">
-        <Button onClick={() => setIsOpen(!isOpen)}>Change disclosure state</Button>
+        <Button onClick={() => setIsOpen(!isOpen)}>
+          <ChevronsUpDownIcon data-icon="inline-start"/>
+          Change disclosure state
+        </Button>
         <Collapsible {...args} open={isOpen} onOpenChange={setIsOpen}>
-          <CollapsibleTrigger render={<Button variant="outline"/>}>Shipping details</CollapsibleTrigger>
+          <CollapsibleTrigger render={<Button variant="outline"/>}>
+            <InfoIcon data-icon="inline-start"/>
+            Shipping details
+          </CollapsibleTrigger>
           <CollapsibleContent>Delivery takes 3–5 business days.</CollapsibleContent>
         </Collapsible>
         <output aria-label="Disclosure state">{String(isOpen)}</output>
@@ -217,7 +240,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </CollapsibleTrigger>
           <CollapsibleContent className="flex flex-col items-start gap-2 py-2">
             <p>Delivery includes installation.</p>
-            <Button variant="outline">Learn more</Button>
+            <Button variant="outline">
+              <InfoIcon data-icon="inline-start"/>
+              Learn more
+            </Button>
           </CollapsibleContent>
         </Collapsible>
       </CardContent>

@@ -17,7 +17,7 @@ import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, Comma
 ```tsx
 import { useState } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import { CalendarIcon, SettingsIcon, UserIcon } from "lucide-react";
+import { CalendarIcon, ExternalLinkIcon, SettingsIcon, UserIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -99,7 +99,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [isOpen, setOpen] = useState(false);
         return (<>
-        <Button onClick={() => setOpen(true)}>Open command palette</Button>
+        <Button onClick={() => setOpen(true)}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open command palette
+        </Button>
         <CommandDialog open={isOpen} onOpenChange={setOpen} density="compact" showCloseButton>
           <Command label="Search commands">
             <CommandInput />
@@ -192,7 +195,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [isOpen, setOpen] = useState(false);
         const [action, setAction] = useState("None");
         return (<>
-        <Button onClick={() => setOpen(true)}>Open account commands</Button>
+        <Button onClick={() => setOpen(true)}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open account commands
+        </Button>
         <CommandDialog open={isOpen} onOpenChange={setOpen} title="Account commands" description="Choose an account action." showCloseButton>
           <Command label="Account actions">
             <CommandInput />
@@ -233,7 +239,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [isOpen, setOpen] = useState(false);
         const [action, setAction] = useState("None");
         return (<>
-        <Button onClick={() => setOpen(true)}>Open account commands</Button>
+        <Button onClick={() => setOpen(true)}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open account commands
+        </Button>
         <CommandDialog open={isOpen} onOpenChange={setOpen} title="Account commands" description="Choose an account action." showCloseButton>
           <Command label="Account actions">
             <CommandInput />
@@ -274,7 +283,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [isOpen, setOpen] = useState(false), [action, setAction] = useState("None");
         return (<>
-        <Button onClick={() => setOpen(true)}>Open grouped commands</Button>
+        <Button onClick={() => setOpen(true)}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open grouped commands
+        </Button>
         <CommandDialog open={isOpen} onOpenChange={setOpen} title="Grouped commands">
           <Command label="Grouped actions">
             <CommandInput />
@@ -309,7 +321,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [isOpen, setOpen] = useState(false), [action, setAction] = useState("None");
         return (<>
-        <Button onClick={() => setOpen(true)}>Open grouped commands</Button>
+        <Button onClick={() => setOpen(true)}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open grouped commands
+        </Button>
         <CommandDialog open={isOpen} onOpenChange={setOpen} title="Grouped commands">
           <Command label="Grouped actions">
             <CommandInput />
@@ -345,7 +360,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [isOpen, setOpen] = useState(false), [action, setAction] = useState("None");
         return (<>
-        <Button onClick={() => setOpen(true)}>Open project commands</Button>
+        <Button onClick={() => setOpen(true)}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open project commands
+        </Button>
         <CommandDialog open={isOpen} onOpenChange={setOpen} title="Project commands">
           <Command label="Project actions">
             <CommandInput />
@@ -372,7 +390,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [isOpen, setOpen] = useState(false), [action, setAction] = useState("None");
         return (<>
-        <Button onClick={() => setOpen(true)}>Open project commands</Button>
+        <Button onClick={() => setOpen(true)}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open project commands
+        </Button>
         <CommandDialog open={isOpen} onOpenChange={setOpen} title="Project commands">
           <Command label="Project actions">
             <CommandInput />
@@ -403,12 +424,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         return (<>
         <div className="flex gap-control-gap">
           <DialogTrigger handle={handle} payload="Alex" render={<Button />}>
+            <UserIcon data-icon="inline-start"/>
             Commands for Alex
           </DialogTrigger>
           <DialogTrigger handle={handle} payload="Blair" render={<Button />}>
+            <UserIcon data-icon="inline-start"/>
             Commands for Blair
           </DialogTrigger>
-          <Button onClick={() => handle.openWithPayload("Casey")}>Commands for Casey</Button>
+          <Button onClick={() => handle.openWithPayload("Casey")}>
+            <UserIcon data-icon="inline-start"/>
+            Commands for Casey
+          </Button>
         </div>
         <CommandDialog handle={handle} title="Account commands" showCloseButton>
           {({ payload }) => (<Command label="Payload actions">
@@ -441,12 +467,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         return (<>
         <div className="flex gap-control-gap">
           <DialogTrigger handle={handle} payload="Alex" render={<Button />}>
+            <UserIcon data-icon="inline-start"/>
             Commands for Alex
           </DialogTrigger>
           <DialogTrigger handle={handle} payload="Blair" render={<Button />}>
+            <UserIcon data-icon="inline-start"/>
             Commands for Blair
           </DialogTrigger>
-          <Button onClick={() => handle.openWithPayload("Casey")}>Commands for Casey</Button>
+          <Button onClick={() => handle.openWithPayload("Casey")}>
+            <UserIcon data-icon="inline-start"/>
+            Commands for Casey
+          </Button>
         </div>
         <CommandDialog handle={handle} title="Account commands" showCloseButton>
           {({ payload }) => (<Command label="Payload actions">
@@ -549,7 +580,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [isOpen, setOpen] = useState(false);
         return (<>
-        <Button onClick={() => setOpen(true)}>Open wide palette</Button>
+        <Button onClick={() => setOpen(true)}>
+          <ExternalLinkIcon data-icon="inline-start"/>
+          Open wide palette
+        </Button>
         <CommandDialog open={isOpen} onOpenChange={setOpen} size="wide" title="Wide palette">
           <Command label="Wide commands">
             <CommandInput placeholder="Find a page…" aria-label="Find a page…"/>

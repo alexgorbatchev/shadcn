@@ -1,11 +1,11 @@
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import {
   cn2
-} from "../../chunk-hfz4zr92.js";
+} from "../../chunk-sz57pn6b.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   TooltipProvider2,
@@ -13,13 +13,16 @@ import {
   TooltipTrigger2,
   TooltipContent2,
   Button2
-} from "../../chunk-j96rq7kq.js";
+} from "../../chunk-fm5bxy14.js";
 import {
   ButtonLink2,
   Accordion2,
   AccordionItem2,
   AccordionTrigger2,
   AccordionContent2,
+  Avatar2,
+  AvatarImage2,
+  AvatarFallback2,
   Pagination2,
   PaginationContent2,
   PaginationItem2,
@@ -27,127 +30,122 @@ import {
   PaginationPrevious2,
   PaginationNext2,
   PaginationEllipsis2
-} from "../../chunk-hwxxyew9.js";
-import"../../chunk-y8ps83y0.js";
-import"../../chunk-t6mtjy35.js";
+} from "../../chunk-fpb50wfg.js";
+import"../../chunk-ha2we1hw.js";
+import"../../chunk-np94mjw0.js";
 import {
   MenuPopup,
   MenuItem2,
   MenuRadioGroup2,
   MenuRadioItem2
-} from "../../chunk-7gsyfj80.js";
+} from "../../chunk-4eaqtbtd.js";
 import {
   DropdownMenu2,
   DropdownMenuTrigger2
-} from "../../chunk-v70wndn1.js";
+} from "../../chunk-k9921w4y.js";
+import"../../chunk-p7vs9r6p.js";
 import {
   Alert2,
   AlertTitle2,
   AlertDescription2
-} from "../../chunk-q7ar6bwz.js";
+} from "../../chunk-yqdcvk8k.js";
 import {
   Dialog2,
   DialogContent2,
   DialogHeader2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-0d4p7et5.js";
-import"../../chunk-dgy2ejg8.js";
+} from "../../chunk-bzb2rqda.js";
+import"../../chunk-e8hyzwry.js";
 import {
   Label2
-} from "../../chunk-0nf6pg52.js";
+} from "../../chunk-n6edmbfq.js";
 import {
   Separator2
-} from "../../chunk-z4kmra1d.js";
+} from "../../chunk-ee38q7yp.js";
 import {
   Field2,
   FieldLabel2
-} from "../../chunk-jpk2fme8.js";
-import"../../chunk-gthhk560.js";
+} from "../../chunk-zqrp9r1n.js";
+import"../../chunk-7jpsybag.js";
 import {
   Textarea2
-} from "../../chunk-6j4s8xze.js";
+} from "../../chunk-7pg736ez.js";
+import {
+  Collapsible2,
+  CollapsibleTrigger2,
+  CollapsibleContent2
+} from "../../chunk-fq7t0w2f.js";
 import {
   Popover2,
   PopoverTrigger2,
   PopoverContent2
-} from "../../chunk-hv45cmc9.js";
+} from "../../chunk-h9p7zgmt.js";
 import {
   Skeleton2
-} from "../../chunk-bvpntrrt.js";
+} from "../../chunk-503dszkb.js";
 import {
   Input2
-} from "../../chunk-7r2fk8zh.js";
+} from "../../chunk-g3ss3wf8.js";
 import {
   Slider2
-} from "../../chunk-n8yy8bqy.js";
+} from "../../chunk-7cw1m0k0.js";
 import {
   Switch2
-} from "../../chunk-q2fb44gj.js";
+} from "../../chunk-9e9k8e6n.js";
+import"../../chunk-613ka4j2.js";
 import {
   RadioGroup2,
   RadioGroupItem2
-} from "../../chunk-wnjvxzt1.js";
+} from "../../chunk-qhk9m9d2.js";
 import {
   Badge2
-} from "../../chunk-ytcgx7r8.js";
+} from "../../chunk-zx239exx.js";
 import {
   Card2,
   CardHeader2,
   CardTitle2,
   CardDescription2,
   CardContent2
-} from "../../chunk-7r7g1s26.js";
-import"../../chunk-pcny9ks1.js";
-import"../../chunk-3nd77dsd.js";
+} from "../../chunk-a4cm7qay.js";
+import"../../chunk-7b2twqj6.js";
+import"../../chunk-ef9w8508.js";
 import {
   Tabs2,
   TabsList2,
   TabsTrigger2,
   TabsContent2
-} from "../../chunk-qtckset0.js";
-import"../../chunk-stx0tj4g.js";
-import"../../chunk-fe45ava1.js";
+} from "../../chunk-a7mrqjje.js";
+import"../../chunk-1n9ja3gc.js";
+import"../../chunk-7rb1cjs0.js";
+import"../../chunk-ymm9xgtr.js";
+import"../../chunk-ww0sjvd9.js";
 import {
   Checkbox2
-} from "../../chunk-vea1v20p.js";
+} from "../../chunk-q1dv8q0e.js";
 import {
   Select2,
   SelectValue2,
   SelectTrigger2,
   SelectContent2,
   SelectItem2
-} from "../../chunk-2g2v43rm.js";
-import {
-  Drawer2,
-  DrawerContent2,
-  DrawerHeader2,
-  DrawerTitle2,
-  DrawerDescription2
-} from "../../chunk-qa3nc6cy.js";
+} from "../../chunk-twez9psk.js";
+import"../../chunk-6a7mjjx1.js";
 import"../../chunk-dpedhp0c.js";
 import"../../chunk-3kb1gkke.js";
 import {
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "../../chunk-ada3e0s1.js";
+} from "../../chunk-ram91m40.js";
+import"../../chunk-9j8bk6x5.js";
 import {
   Spinner2
-} from "../../chunk-xdwqkkqd.js";
-import {
-  Avatar2,
-  AvatarImage2,
-  AvatarFallback2
-} from "../../chunk-wvpy2zgs.js";
+} from "../../chunk-57kv1tft.js";
+import"../../chunk-bmv1nz0k.js";
 import {
   Progress2
-} from "../../chunk-0yvjztrv.js";
-import {
-  Collapsible2,
-  CollapsibleTrigger2,
-  CollapsibleContent2
-} from "../../chunk-wqn3yppj.js";
+} from "../../chunk-3k7zcfa2.js";
 import {
   Table2,
   TableHeader2,
@@ -156,21 +154,30 @@ import {
   TableHead2,
   TableCell2,
   TableCaption2
-} from "../../chunk-jpk6h5hz.js";
-import"../../chunk-sxtd0s9r.js";
-import"../../chunk-fx9a02f4.js";
-import"../../chunk-5epqdyzm.js";
-import"../../chunk-gdhsshwy.js";
-import"../../chunk-5fcqm47c.js";
-import"../../chunk-63c3hcp2.js";
-import"../../chunk-g3byjx00.js";
-import"../../chunk-r81e178y.js";
-import"../../chunk-4jfey5cf.js";
-import"../../chunk-m51xw4qz.js";
-import"../../chunk-jnxwxgys.js";
+} from "../../chunk-73ywqgs0.js";
+import"../../chunk-9rbfjqwf.js";
+import"../../chunk-m4geb1s5.js";
+import"../../chunk-6j3yk164.js";
+import"../../chunk-grgdez2r.js";
+import {
+  Drawer2,
+  DrawerContent2,
+  DrawerHeader2,
+  DrawerTitle2,
+  DrawerDescription2
+} from "../../chunk-4jkvr9mt.js";
+import"../../chunk-tn5xkfd5.js";
+import"../../chunk-myx0vqft.js";
+import"../../chunk-tcefvfr8.js";
+import"../../chunk-8je3w775.js";
+import"../../chunk-xbe8w087.js";
+import"../../chunk-rqp755mn.js";
+import"../../chunk-mbd9kbkw.js";
+import"../../chunk-e6b0shs6.js";
 import"../../chunk-paeyt5gz.js";
-import"../../chunk-p7mqzx9j.js";
-import"../../chunk-e55es2dm.js";
+import"../../chunk-r6jp8d4b.js";
+import"../../chunk-1z72hr07.js";
+import"../../chunk-593zwfkb.js";
 import {
   Carousel2,
   CarouselContent2,
@@ -178,14 +185,14 @@ import {
   CarouselControls2,
   CarouselPrevious2,
   CarouselNext2
-} from "../../chunk-wxpjsb64.js";
+} from "../../chunk-7g5a9wwy.js";
 import {
   FramedImage2
-} from "../../chunk-kvf1exqm.js";
+} from "../../chunk-pbrnzbzh.js";
 import {
   componentDefinitions2
 } from "../../chunk-vqamn9rm.js";
-import"../../chunk-7rgee5rs.js";
+import"../../chunk-5mydsjp3.js";
 
 // src/components/json-render/JsonCard.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -382,7 +389,7 @@ function JsonFieldLabel({ field, id, htmlFor }) {
       field.label && /* @__PURE__ */ jsx5(Label2, {
         id,
         htmlFor,
-        className: cn2(field.isLabelHidden && "sr-only"),
+        className: cn2(field.isLabelHidden && "sr-only", field.mode !== "edit" && "text-muted-foreground"),
         children: field.label
       }),
       /* @__PURE__ */ jsx5(JsonFieldTags, {
@@ -427,7 +434,7 @@ function JsonFieldValue({
         id: labelId
       }),
       /* @__PURE__ */ jsx5("p", {
-        className: text ? "text-sm wrap-break-word whitespace-pre-wrap" : "text-sm text-muted-foreground",
+        className: text ? "text-sm wrap-break-word whitespace-pre-wrap" : "text-sm text-muted-foreground italic",
         children: text || "No answer"
       })
     ]
@@ -524,30 +531,12 @@ var JsonCollapsible = ({ props, children }) => {
     onOpenChange: setOpen,
     className: "w-full",
     children: [
-      /* @__PURE__ */ jsxs5(CollapsibleTrigger2, {
-        render: /* @__PURE__ */ jsx8(Button2, {
-          variant: "outline",
-          fullWidth: true,
-          align: "start"
-        }),
-        children: [
-          props.title,
-          /* @__PURE__ */ jsx8("svg", {
-            className: `h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`,
-            fill: "none",
-            viewBox: "0 0 24 24",
-            stroke: "currentColor",
-            strokeWidth: 2,
-            children: /* @__PURE__ */ jsx8("path", {
-              strokeLinecap: "round",
-              strokeLinejoin: "round",
-              d: "M19 9l-7 7-7-7"
-            })
-          })
-        ]
+      /* @__PURE__ */ jsx8(CollapsibleTrigger2, {
+        variant: "section",
+        children: props.title
       }),
       /* @__PURE__ */ jsx8(CollapsibleContent2, {
-        className: "pt-2",
+        variant: "section",
         keepMounted: true,
         children: /* @__PURE__ */ jsx8(JsonRevealScope, {
           onReveal: reveal,
@@ -734,7 +723,7 @@ var JsonImage = ({ props }) => {
     });
   }
   return /* @__PURE__ */ jsx15("div", {
-    className: "bg-muted border border-border rounded flex items-center justify-center text-xs text-muted-foreground",
+    className: "bg-muted border border-border rounded flex items-center justify-center p-2 text-center text-xs text-muted-foreground",
     style: { width: props.width ?? 80, height: props.height ?? 60 },
     children: props.alt || "img"
   });
@@ -851,15 +840,22 @@ var JsonTooltip = ({ props }) => {
 };
 
 // src/components/json-render/JsonPopover.tsx
+import { ChevronDownIcon } from "lucide-react";
 import { jsx as jsx23, jsxs as jsxs14 } from "react/jsx-runtime";
 var JsonPopover = ({ props }) => {
   return /* @__PURE__ */ jsxs14(Popover2, {
     children: [
-      /* @__PURE__ */ jsx23(PopoverTrigger2, {
+      /* @__PURE__ */ jsxs14(PopoverTrigger2, {
         render: /* @__PURE__ */ jsx23(Button2, {
           variant: "outline"
         }),
-        children: props.trigger
+        children: [
+          props.trigger,
+          /* @__PURE__ */ jsx23(ChevronDownIcon, {
+            "data-icon": "inline-end",
+            "aria-hidden": "true"
+          })
+        ]
       }),
       /* @__PURE__ */ jsx23(PopoverContent2, {
         className: "w-64",
@@ -1077,6 +1073,7 @@ var JsonCheckbox = ({ props, bindings, emit }) => {
     children: [
       /* @__PURE__ */ jsxs18(Field2, {
         orientation: "horizontal",
+        "data-disabled": field.mode === "locked",
         children: [
           /* @__PURE__ */ jsx27(Checkbox2, {
             id,
@@ -1156,6 +1153,7 @@ var JsonRadio = ({ props, bindings, emit }) => {
         },
         children: options.map((opt, idx) => /* @__PURE__ */ jsxs19(Field2, {
           orientation: "horizontal",
+          "data-disabled": field.mode === "locked",
           children: [
             /* @__PURE__ */ jsx28(RadioGroupItem2, {
               value: opt || `option-${idx}`,
@@ -1205,6 +1203,7 @@ var JsonSwitch = ({ props, bindings, emit }) => {
     children: [
       /* @__PURE__ */ jsxs20(Field2, {
         orientation: "horizontal",
+        "data-disabled": field.mode === "locked",
         children: [
           /* @__PURE__ */ jsx29(Switch2, {
             id,
@@ -1277,7 +1276,7 @@ var JsonSlider = ({ props, bindings, emit }) => {
             children: [
               field.label && /* @__PURE__ */ jsx30(Label2, {
                 id,
-                className: "text-sm",
+                className: cn2("text-sm", field.mode === "locked" && "text-muted-foreground"),
                 children: field.label
               }),
               /* @__PURE__ */ jsx30(JsonFieldTags, {
@@ -1342,6 +1341,7 @@ var JsonLink = ({ props, on }) => {
 // src/components/json-render/JsonDropdownMenu.tsx
 import { useId as useId9 } from "react";
 import { useBoundProp as useBoundProp9 } from "@json-render/react";
+import { ChevronDownIcon as ChevronDownIcon2 } from "lucide-react";
 import { jsx as jsx33, jsxs as jsxs22 } from "react/jsx-runtime";
 var JsonDropdownMenu = ({ props, bindings, emit }) => {
   const labelId = useId9();
@@ -1351,11 +1351,17 @@ var JsonDropdownMenu = ({ props, bindings, emit }) => {
   if (!bindings?.value)
     return /* @__PURE__ */ jsxs22(DropdownMenu2, {
       children: [
-        /* @__PURE__ */ jsx33(DropdownMenuTrigger2, {
+        /* @__PURE__ */ jsxs22(DropdownMenuTrigger2, {
           render: /* @__PURE__ */ jsx33(Button2, {
             variant: "outline"
           }),
-          children: props.label
+          children: [
+            props.label,
+            /* @__PURE__ */ jsx33(ChevronDownIcon2, {
+              "data-icon": "inline-end",
+              "aria-hidden": "true"
+            })
+          ]
         }),
         /* @__PURE__ */ jsx33(MenuPopup, {
           children: items.map((item) => /* @__PURE__ */ jsx33(MenuItem2, {
@@ -1383,16 +1389,22 @@ var JsonDropdownMenu = ({ props, bindings, emit }) => {
       }),
       /* @__PURE__ */ jsxs22(DropdownMenu2, {
         children: [
-          /* @__PURE__ */ jsx33(DropdownMenuTrigger2, {
+          /* @__PURE__ */ jsxs22(DropdownMenuTrigger2, {
             render: /* @__PURE__ */ jsx33(Button2, {
               variant: "outline"
             }),
             disabled: field.mode === "locked",
             "aria-labelledby": field.label ? `${labelId} ${labelId}-value` : undefined,
-            children: /* @__PURE__ */ jsx33("span", {
-              id: `${labelId}-value`,
-              children: chosen?.label ?? "Choose…"
-            })
+            children: [
+              /* @__PURE__ */ jsx33("span", {
+                id: `${labelId}-value`,
+                children: chosen?.label ?? "Choose…"
+              }),
+              /* @__PURE__ */ jsx33(ChevronDownIcon2, {
+                "data-icon": "inline-end",
+                "aria-hidden": "true"
+              })
+            ]
           }),
           /* @__PURE__ */ jsx33(MenuPopup, {
             children: /* @__PURE__ */ jsx33(MenuRadioGroup2, {

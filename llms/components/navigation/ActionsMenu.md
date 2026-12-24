@@ -15,6 +15,7 @@ import { Tree, TreeItem, useTree, syncDataLoaderFeature, hotkeysCoreFeature, sel
 ## Supporting imports
 
 ```tsx
+import { EllipsisIcon } from "lucide-react";
 import type { ReactElement } from "react";
 ```
 
@@ -119,7 +120,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       </>),
     },
     render: (args) => (<ActionsMenu {...args}>
-      <ActionsMenuTrigger>Track options</ActionsMenuTrigger>
+      <ActionsMenuTrigger>
+        <EllipsisIcon data-icon="inline-start"/>
+        Track options
+      </ActionsMenuTrigger>
     </ActionsMenu>)
 }
 ```

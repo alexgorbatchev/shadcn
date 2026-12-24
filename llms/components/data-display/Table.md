@@ -16,7 +16,7 @@ import { Dialog, DialogContent, DialogTitle, DialogDescription, DropdownMenu, Dr
 ```tsx
 import type { ComponentProps, ReactElement } from "react";
 import { useId, useRef, useState } from "react";
-import { MoreHorizontalIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon, MoreHorizontalIcon, MoveHorizontalIcon } from "lucide-react";
 import {
   columnFilteringFeature,
   columnVisibilityFeature,
@@ -237,7 +237,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function ResponsiveColumns() {
         const [isWide, setWide] = useState(false);
         return (<>
-        <Button onClick={() => setWide(!isWide)}>Resize table</Button>
+        <Button onClick={() => setWide(!isWide)}>
+          <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start"/>
+          Resize table
+        </Button>
         <div className={isWide ? "w-[600px]" : "w-[350px]"}>
           <Table>
             <TableHeader>
@@ -268,7 +271,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function ResponsiveColumnWidths() {
         const [isWide, setWide] = useState(false);
         return (<>
-        <Button onClick={() => setWide(!isWide)}>Resize table</Button>
+        <Button onClick={() => setWide(!isWide)}>
+          <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start"/>
+          Resize table
+        </Button>
         {/* The outer width differs from the table container, as when a scroll viewport narrows the table. */}
         <div className={isWide ? "w-[420px]" : "w-[390px]"}>
           <Table layout="fixed">

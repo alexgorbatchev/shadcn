@@ -15,7 +15,18 @@ import { Alert, AlertAction, AlertActions, AlertDescription, AlertTitle, Button 
 
 ```tsx
 import type { ReactElement } from "react";
-import { CircleAlertIcon, DownloadIcon, TriangleAlertIcon } from "lucide-react";
+import {
+  CheckIcon,
+  CircleAlertIcon,
+  DownloadIcon,
+  EyeIcon,
+  RotateCcwIcon,
+  SearchIcon,
+  Trash2Icon,
+  TriangleAlertIcon,
+  Undo2Icon,
+  XIcon,
+} from "lucide-react";
 ```
 
 ## Default component
@@ -93,6 +104,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <AlertTitle>Message archived</AlertTitle>
       <AlertAction>
         <Button size="xs" onClick={onUndo}>
+          <Undo2Icon data-icon="inline-start"/>
           Undo
         </Button>
       </AlertAction>
@@ -128,6 +140,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <AlertTitle>Message archived</AlertTitle>
       <AlertAction>
         <Button size="xs" onClick={onUndo}>
+          <Undo2Icon data-icon="inline-start"/>
           Undo
         </Button>
       </AlertAction>
@@ -163,7 +176,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<div className="flex w-80 flex-col gap-2">
-      {densities.map((density) => variants.map((variant) => (<div key={`${density}-${variant}`} className="flex flex-col gap-2">
+      {allDensities.map((density) => variants.map((variant) => (<div key={`${density}-${variant}`} className="flex flex-col gap-2">
             <Alert variant={variant} density={density} data-case="title">
               <CircleAlertIcon />
               <AlertTitle>Changes saved</AlertTitle>
@@ -192,21 +205,30 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <Alert density={density} data-case="title" data-action={hasAction}>
               <AlertTitle>Message archived</AlertTitle>
               {hasAction && (<AlertAction>
-                  <Button size="xs">Undo</Button>
+                  <Button size="xs">
+                    <Undo2Icon data-icon="inline-start"/>
+                    Undo
+                  </Button>
                 </AlertAction>)}
             </Alert>
             <Alert density={density} data-case="description" data-action={hasAction}>
               <AlertTitle>Message archived</AlertTitle>
               <AlertDescription>It moved to the archive.</AlertDescription>
               {hasAction && (<AlertAction>
-                  <Button size="xs">Undo</Button>
+                  <Button size="xs">
+                    <Undo2Icon data-icon="inline-start"/>
+                    Undo
+                  </Button>
                 </AlertAction>)}
             </Alert>
             <Alert density={density} data-case="wrapping" data-action={hasAction}>
               <AlertTitle>Message archived</AlertTitle>
               <AlertDescription>{wrappingDescription}</AlertDescription>
               {hasAction && (<AlertAction>
-                  <Button size="xs">Undo</Button>
+                  <Button size="xs">
+                    <Undo2Icon data-icon="inline-start"/>
+                    Undo
+                  </Button>
                 </AlertAction>)}
             </Alert>
           </div>)))}
@@ -245,9 +267,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <AlertDescription>The server did not answer. Check the connection, then save again.</AlertDescription>
       <AlertActions>
         <Button size="sm" variant="outline" onClick={onRetry}>
+          <CheckIcon data-icon="inline-start"/>
           Save again
         </Button>
         <Button size="sm" variant="ghost">
+          <Trash2Icon data-icon="inline-start"/>
           Discard changes
         </Button>
       </AlertActions>
@@ -267,10 +291,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                     {hasTitle && <AlertTitle>Update failed</AlertTitle>}
                     <AlertDescription data-lines={lines}>{renderLines(lines)}</AlertDescription>
                     {hasAction && (<AlertAction>
-                        <Button size="xs">Dismiss</Button>
+                        <Button size="xs">
+                          <XIcon data-icon="inline-start"/>
+                          Dismiss
+                        </Button>
                       </AlertAction>)}
                     <AlertActions>
-                      <Button>Retry</Button>
+                      <Button>
+                        <RotateCcwIcon data-icon="inline-start"/>
+                        Retry
+                      </Button>
                     </AlertActions>
                   </Alert>);
         })))))}
@@ -288,7 +318,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 {hasTitle && <AlertTitle>Changes saved</AlertTitle>}
                 <AlertDescription>{wrappingDescription}</AlertDescription>
                 {hasActions && (<AlertActions>
-                    <Button variant="outline">Show changes</Button>
+                    <Button variant="outline">
+                      <EyeIcon data-icon="inline-start"/>
+                      Show changes
+                    </Button>
                   </AlertActions>)}
               </Alert>)))))}
     </div>)
@@ -305,8 +338,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             {hasTitle && <AlertTitle>Update failed</AlertTitle>}
             <AlertDescription>{wrappingDescription}</AlertDescription>
             <AlertActions>
-              <Button>Check again</Button>
-              <Button variant="outline">Show all changes</Button>
+              <Button>
+                <RotateCcwIcon data-icon="inline-start"/>
+                Check again
+              </Button>
+              <Button variant="outline">
+                <EyeIcon data-icon="inline-start"/>
+                Show all changes
+              </Button>
             </AlertActions>
           </Alert>)))}
     </div>)
@@ -327,12 +366,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <AlertTitle>Two files are missing</AlertTitle>
             <AlertDescription>They moved after the import started.</AlertDescription>
             <AlertAction>
-              <Button size="xs">Show</Button>
+              <Button size="xs">
+                <EyeIcon data-icon="inline-start"/>
+                Show
+              </Button>
             </AlertAction>
           </Alert>
         </AlertDescription>
         <AlertActions>
-          <Button>Import again</Button>
+          <Button>
+            <RotateCcwIcon data-icon="inline-start"/>
+            Import again
+          </Button>
         </AlertActions>
       </Alert>
       <Alert variant="warning" data-case="outer text">
@@ -344,7 +389,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <AlertTitle>Two files are missing</AlertTitle>
             <AlertDescription>They moved after the import started.</AlertDescription>
             <AlertActions>
-              <Button>Find files</Button>
+              <Button>
+                <SearchIcon data-icon="inline-start"/>
+                Find files
+              </Button>
             </AlertActions>
           </Alert>
         </AlertDescription>
@@ -357,12 +405,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <AlertTitle>Two files are missing</AlertTitle>
             <AlertDescription>They moved after the import started.</AlertDescription>
             <AlertActions>
-              <Button>Find files</Button>
+              <Button>
+                <SearchIcon data-icon="inline-start"/>
+                Find files
+              </Button>
             </AlertActions>
           </Alert>
         </AlertDescription>
         <AlertActions>
-          <Button>Import again</Button>
+          <Button>
+            <RotateCcwIcon data-icon="inline-start"/>
+            Import again
+          </Button>
         </AlertActions>
       </Alert>
     </div>)

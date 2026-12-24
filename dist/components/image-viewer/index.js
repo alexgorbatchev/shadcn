@@ -1,56 +1,58 @@
 import {
   cn2
-} from "../../chunk-hfz4zr92.js";
+} from "../../chunk-sz57pn6b.js";
 import {
   useElementSize
 } from "../../chunk-fecmzpgx.js";
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-j96rq7kq.js";
+} from "../../chunk-fm5bxy14.js";
 import {
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "../../chunk-ada3e0s1.js";
+} from "../../chunk-ram91m40.js";
 import {
   ThemeContext
 } from "../../chunk-dpedhp0c.js";
-import"../../chunk-0nf6pg52.js";
+import {
+  Label2
+} from "../../chunk-n6edmbfq.js";
 import {
   Separator2
-} from "../../chunk-z4kmra1d.js";
+} from "../../chunk-ee38q7yp.js";
 import {
   Field2,
   FieldLabel2
-} from "../../chunk-jpk2fme8.js";
+} from "../../chunk-zqrp9r1n.js";
 import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-g3byjx00.js";
+} from "../../chunk-xbe8w087.js";
 import {
   FramedImage2
-} from "../../chunk-kvf1exqm.js";
+} from "../../chunk-pbrnzbzh.js";
 import {
   Badge2
-} from "../../chunk-ytcgx7r8.js";
+} from "../../chunk-zx239exx.js";
 import {
   Dialog2,
   DialogContent2,
   DialogHeader2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-0d4p7et5.js";
+} from "../../chunk-bzb2rqda.js";
 import {
   Switch2
-} from "../../chunk-q2fb44gj.js";
-import"../../chunk-7rgee5rs.js";
+} from "../../chunk-9e9k8e6n.js";
+import"../../chunk-5mydsjp3.js";
 
 // src/components/image-viewer/ImageViewer.tsx
 import { useControlled } from "@base-ui/utils/useControlled";
@@ -129,7 +131,14 @@ function getImageStageSize(natural, viewport, zoom) {
 
 // src/components/image-viewer/ImageViewport.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
+var SCROLL_EDGES = ["left", "right", "top", "bottom"];
 var NO_SCROLL_HINTS = { left: false, right: false, top: false, bottom: false };
+var SCROLL_HINT_CLASSES = {
+  left: "inset-y-0 left-0 w-1 bg-linear-to-r",
+  right: "inset-y-0 right-0 w-1 bg-linear-to-l",
+  top: "inset-x-0 top-0 h-1 bg-linear-to-b",
+  bottom: "inset-x-0 bottom-0 h-1 bg-linear-to-t"
+};
 var PAN_THRESHOLD = 4;
 var KEY_PAN_FRACTION = 0.1;
 var KEY_PAN_MINIMUM = 40;
@@ -397,7 +406,7 @@ function ImageViewport({
         onPointerUp: handlePointerEnd,
         onPointerCancel: handlePointerEnd,
         onClickCapture: handleClickCapture,
-        className: cn2("flex min-h-0 min-w-0 flex-1 overscroll-contain outline-none select-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset data-pannable:cursor-grab data-panning:cursor-grabbing", allowVerticalScroll && zoom === "fit" ? "touch-pan-y" : "touch-none", zoom === "fit" ? "overflow-hidden" : "overflow-auto"),
+        className: cn2("flex min-h-0 min-w-0 flex-1 overscroll-contain outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-pannable:cursor-grab data-panning:cursor-grabbing", allowVerticalScroll && zoom === "fit" ? "touch-pan-y" : "touch-none", zoom === "fit" ? "overflow-hidden" : "overflow-auto"),
         children: fallback ?? /* @__PURE__ */ jsx("div", {
           ref: stageRef,
           "data-slot": "image-stage",
@@ -406,30 +415,12 @@ function ImageViewport({
           children
         })
       }),
-      scrollHints.left && /* @__PURE__ */ jsx("div", {
+      SCROLL_EDGES.filter((edge) => scrollHints[edge]).map((edge) => /* @__PURE__ */ jsx("div", {
         "data-slot": "image-viewport-scroll-hint",
-        "data-edge": "left",
+        "data-edge": edge,
         "aria-hidden": "true",
-        className: "pointer-events-none absolute inset-y-0 left-0 w-5 bg-gradient-to-r from-black/45 via-black/15 to-transparent dark:from-black/75 dark:via-black/30 dark:shadow-[inset_1px_0_0_rgba(255,255,255,0.22),inset_10px_0_14px_-8px_rgba(255,255,255,0.38)]"
-      }),
-      scrollHints.right && /* @__PURE__ */ jsx("div", {
-        "data-slot": "image-viewport-scroll-hint",
-        "data-edge": "right",
-        "aria-hidden": "true",
-        className: "pointer-events-none absolute inset-y-0 right-0 w-5 bg-gradient-to-l from-black/45 via-black/15 to-transparent dark:from-black/75 dark:via-black/30 dark:shadow-[inset_-1px_0_0_rgba(255,255,255,0.22),inset_-10px_0_14px_-8px_rgba(255,255,255,0.38)]"
-      }),
-      scrollHints.top && /* @__PURE__ */ jsx("div", {
-        "data-slot": "image-viewport-scroll-hint",
-        "data-edge": "top",
-        "aria-hidden": "true",
-        className: "pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-black/45 via-black/15 to-transparent dark:from-black/75 dark:via-black/30 dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.22),inset_0_10px_14px_-8px_rgba(255,255,255,0.38)]"
-      }),
-      scrollHints.bottom && /* @__PURE__ */ jsx("div", {
-        "data-slot": "image-viewport-scroll-hint",
-        "data-edge": "bottom",
-        "aria-hidden": "true",
-        className: "pointer-events-none absolute inset-x-0 bottom-0 h-5 bg-gradient-to-t from-black/45 via-black/15 to-transparent dark:from-black/75 dark:via-black/30 dark:shadow-[inset_0_-1px_0_rgba(255,255,255,0.22),inset_0_-10px_14px_-8px_rgba(255,255,255,0.38)]"
-      })
+        className: cn2("pointer-events-none absolute from-input/80 to-transparent", SCROLL_HINT_CLASSES[edge])
+      }, edge))
     ]
   });
 }
@@ -1352,9 +1343,9 @@ import { jsx as jsx7 } from "react/jsx-runtime";
 var imageRegionMarkerVariants = cva("pointer-events-none absolute rounded-xs shadow-[0_0_0_4px_var(--background)] ring-1 ring-background outline-2 outline-offset-1 forced-colors:outline-[Highlight]", {
   variants: {
     variant: {
-      comment: "bg-primary/10 outline-primary",
-      draft: "bg-primary/10 outline-dashed outline-primary",
-      difference: "bg-warning/5 outline-dashed outline-warning/80"
+      comment: "bg-primary/10 outline-primary [--region-edge:var(--primary)]",
+      draft: "bg-primary/10 outline-dashed outline-primary [--region-edge:var(--primary)]",
+      difference: "bg-warning/5 outline-dashed outline-warning/80 [--region-edge:var(--warning)]"
     }
   },
   defaultVariants: { variant: "comment" }
@@ -1386,7 +1377,7 @@ function ImageRegionMarkerBadge({
   return /* @__PURE__ */ jsx7("div", {
     "data-slot": "image-region-marker-badge",
     "data-interactive": interactive,
-    className: cn2("absolute z-10 rounded-sm shadow-[0_0_0_4px_var(--background)] outline-2 outline-primary forced-colors:outline-[Highlight]", interactive ? "pointer-events-auto" : "pointer-events-none", className),
+    className: cn2("absolute z-10 rounded-sm shadow-[0_0_0_4px_var(--background)] outline-2 outline-(--region-edge,var(--primary)) forced-colors:outline-[Highlight]", interactive ? "pointer-events-auto" : "pointer-events-none", className),
     style: position ? { ...style, ...position } : style,
     ...props
   });
@@ -1966,9 +1957,10 @@ function describeDifferences(differences, showDifferences) {
 function formatSize(size) {
   return `${size.width} × ${size.height}`;
 }
-var segmentClasses = "w-full *:grow @md:w-fit @md:*:grow-0";
-var tightSegmentClasses = cn2(segmentClasses, "in-data-[density=touch]:@max-md:[--ag-control-gap:6px] in-data-[density=touch]:@max-md:[--ag-control-x:10px]");
-var iconSegmentClasses = cn2(tightSegmentClasses, "@max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden");
+var tightControlClasses = "in-data-[density=touch]:@max-md:[--ag-control-gap:6px] in-data-[density=touch]:@max-md:[--ag-control-x:10px]";
+var segmentClasses = cn2("w-full *:grow @md:w-fit @md:*:grow-0", tightControlClasses);
+var iconSegmentClasses = cn2(segmentClasses, "@max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden");
+var buttonClasses = cn2("grow gap-control-gap @md:grow-0", tightControlClasses);
 function ImageComparisonToolbar({
   mode,
   onModeChange,
@@ -2101,7 +2093,7 @@ function ImageComparisonToolbar({
                 variant: "outline",
                 size: "sm",
                 density,
-                className: "grow touch-none @md:grow-0",
+                className: cn2("touch-none", buttonClasses),
                 "aria-label": holdLabel,
                 title: holdLabel,
                 onPointerDown: (event) => {
@@ -2150,7 +2142,7 @@ function ImageComparisonToolbar({
               size: "sm",
               spacing: 0,
               density,
-              className: tightSegmentClasses,
+              className: segmentClasses,
               children: [
                 /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
                   value: "horizontal",
@@ -2217,11 +2209,15 @@ function ImageComparisonToolbar({
                   /* @__PURE__ */ jsxs10("div", {
                     className: "flex min-w-0 flex-wrap items-center gap-x-2",
                     children: [
-                      /* @__PURE__ */ jsx12("label", {
-                        id: `${id}-differences-label`,
-                        htmlFor: `${id}-differences`,
-                        className: "flex h-(--ag-switch-h) cursor-pointer items-center text-sm font-medium whitespace-nowrap select-none",
-                        children: "Highlight differences"
+                      /* @__PURE__ */ jsx12("div", {
+                        className: "group flex h-(--ag-switch-h) items-center",
+                        "data-disabled": isUnavailable,
+                        children: /* @__PURE__ */ jsx12(Label2, {
+                          id: `${id}-differences-label`,
+                          htmlFor: `${id}-differences`,
+                          className: "cursor-pointer whitespace-nowrap",
+                          children: "Highlight differences"
+                        })
                       }),
                       /* @__PURE__ */ jsx12("p", {
                         id: `${id}-differences-status`,
@@ -2297,7 +2293,7 @@ function ImageComparisonToolbar({
                   }),
                   onCommentActiveDifference && /* @__PURE__ */ jsxs10(Button2, {
                     variant: "outline",
-                    className: "grow @md:grow-0",
+                    className: buttonClasses,
                     size: "sm",
                     density,
                     "aria-label": `Comment on change ${activeRegionIndex + 1} of ${regionCount}`,
@@ -2327,8 +2323,11 @@ function ImageComparisonToolbar({
 // src/components/image-viewer/ImageDifferenceOverlay.tsx
 import { jsx as jsx13 } from "react/jsx-runtime";
 var REGION_PADDING_PX = 8;
-function toPercent2(value, total) {
-  return `${value / total * 100}%`;
+var OUTLINE_REACH = "5px";
+function getSpan(start, length, total) {
+  const [from, to] = [start / total * 100, (start + length) / total * 100];
+  const startEdge = `max(${OUTLINE_REACH}, ${from}%)`;
+  return { start: startEdge, length: `calc(min(100% - ${OUTLINE_REACH}, ${to}%) - ${startEdge})` };
 }
 function padRegion(region, diff) {
   const left = Math.max(0, region.x - REGION_PADDING_PX);
@@ -2344,15 +2343,17 @@ function ImageDifferenceOverlay({ diff, activeIndex }) {
     className: "pointer-events-none absolute inset-0",
     children: diff.regions.map((region, index) => {
       const padded = padRegion(region, diff);
+      const horizontal = getSpan(padded.x, padded.width, diff.width);
+      const vertical = getSpan(padded.y, padded.height, diff.height);
       return /* @__PURE__ */ jsx13(ImageRegionMarker, {
         "data-slot": "image-difference-region",
         variant: "difference",
         active: index === activeIndex,
         region: {
-          left: toPercent2(padded.x, diff.width),
-          top: toPercent2(padded.y, diff.height),
-          width: toPercent2(padded.width, diff.width),
-          height: toPercent2(padded.height, diff.height)
+          left: horizontal.start,
+          top: vertical.start,
+          width: horizontal.length,
+          height: vertical.length
         }
       }, `${region.x}:${region.y}:${region.width}:${region.height}`);
     })
@@ -2936,7 +2937,7 @@ ${after.src}`;
   if (mode === "side-by-side") {
     content = /* @__PURE__ */ jsxs12("div", {
       "data-slot": "image-comparison-panes",
-      className: cn2("flex min-h-0 min-w-0 flex-1", orientation === "vertical" ? "flex-col gap-2" : "flex-row gap-3"),
+      className: cn2("flex min-h-0 min-w-0 flex-1", orientation === "vertical" ? "flex-col" : "flex-row"),
       children: [
         /* @__PURE__ */ jsx15(ComparisonPane, {
           header: /* @__PURE__ */ jsx15("span", {

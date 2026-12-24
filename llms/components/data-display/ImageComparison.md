@@ -17,6 +17,7 @@ import { Button, Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger
 ## Supporting imports
 
 ```tsx
+import { Maximize2Icon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 ```
 

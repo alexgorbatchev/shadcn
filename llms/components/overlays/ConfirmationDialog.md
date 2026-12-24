@@ -44,7 +44,10 @@ ConfirmationDialog
 function Example(args): ReactElement {
     const [open, setOpen] = useState(false);
     return (<>
-        <Button onClick={() => setOpen(true)}>Remove</Button>
+        <Button onClick={() => setOpen(true)}>
+          <Trash2Icon data-icon="inline-start"/>
+          Remove
+        </Button>
         <ConfirmationDialog {...args} open={open} onOpenChange={setOpen}/>
       </>);
 }

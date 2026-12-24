@@ -16,7 +16,16 @@ import { Button, Avatar, AvatarFallback, AvatarGroup, AvatarImage, DropdownMenu,
 ```tsx
 import type { Separator } from "@base-ui/react/separator";
 import { useState, type MouseEvent } from "react";
-import { ChevronRightIcon, FileIcon } from "lucide-react";
+import {
+  CheckIcon,
+  ChevronRightIcon,
+  ExternalLinkIcon,
+  FileIcon,
+  PlayIcon,
+  RotateCwIcon,
+  UserIcon,
+  UserPlusIcon,
+} from "lucide-react";
 ```
 
 ## Default component
@@ -56,7 +65,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <ItemDescription>Shared notes for the team.</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button onClick={() => setSaved(true)}>Save notes</Button>
+            <Button onClick={() => setSaved(true)}>
+              <CheckIcon aria-hidden="true" data-icon="inline-start"/>
+              Save notes
+            </Button>
           </ItemActions>
           <ItemFooter>
             <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
@@ -93,7 +105,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <ItemDescription>Shared notes for the team.</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button onClick={() => setSaved(true)}>Save notes</Button>
+            <Button onClick={() => setSaved(true)}>
+              <CheckIcon aria-hidden="true" data-icon="inline-start"/>
+              Save notes
+            </Button>
           </ItemActions>
           <ItemFooter>
             <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
@@ -131,7 +146,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <ItemDescription>Shared notes for the team.</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button onClick={() => setSaved(true)}>Save notes</Button>
+            <Button onClick={() => setSaved(true)}>
+              <CheckIcon aria-hidden="true" data-icon="inline-start"/>
+              Save notes
+            </Button>
           </ItemActions>
           <ItemFooter>
             <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
@@ -169,7 +187,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <ItemDescription>Shared notes for the team.</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button onClick={() => setSaved(true)}>Save notes</Button>
+            <Button onClick={() => setSaved(true)}>
+              <CheckIcon aria-hidden="true" data-icon="inline-start"/>
+              Save notes
+            </Button>
           </ItemActions>
           <ItemFooter>
             <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
@@ -216,13 +237,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <ItemContent>
           <dt>
             <ItemTitle wrap>
-              <ItemMedia>
+              <ItemMedia variant="icon">
                 <FileIcon aria-hidden="true"/>
               </ItemMedia>
               A long saved title with repeated details and a verylongunbrokenmarkertitlethatmustremainreadable
             </ItemTitle>
           </dt>
-          <dd>Saved item details</dd>
+          <dd className="ps-6 text-sm text-muted-foreground">Saved item details</dd>
         </ItemContent>
       </Item>
     </div>)
@@ -302,6 +323,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </ItemContent>
           <ItemActions>
             <Button onClick={() => setOrientation(orientation === "horizontal" ? "vertical" : "horizontal")}>
+              <RotateCwIcon aria-hidden="true" data-icon="inline-start"/>
               Change separator orientation
             </Button>
           </ItemActions>
@@ -335,7 +357,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <ItemDescription>Shared notes for the team.</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button onClick={() => setSaved(true)}>Save notes</Button>
+            <Button onClick={() => setSaved(true)}>
+              <CheckIcon aria-hidden="true" data-icon="inline-start"/>
+              Save notes
+            </Button>
           </ItemActions>
           <ItemFooter>
             <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
@@ -377,6 +402,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       </ItemContent>
       <ItemActions>
         <Button variant="outline" onClick={onOpenProfile}>
+          <ExternalLinkIcon aria-hidden="true" data-icon="inline-start"/>
           Open profile
         </Button>
       </ItemActions>
@@ -405,6 +431,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm" onClick={() => setInvited(true)}>
+            <UserPlusIcon aria-hidden="true" data-icon="inline-start"/>
             Invite team
           </Button>
         </ItemActions>
@@ -437,6 +464,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </ItemContent>
         <ItemActions>
           <Button variant="outline" size="sm" onClick={() => setInvited(true)}>
+            <UserPlusIcon aria-hidden="true" data-icon="inline-start"/>
             Invite team
           </Button>
         </ItemActions>
@@ -571,6 +599,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       </ItemContent>
       <ItemActions>
         <Button variant="outline" onClick={stretchedLinkPlay}>
+          <PlayIcon aria-hidden="true" data-icon="inline-start"/>
           Play sample
         </Button>
       </ItemActions>
@@ -622,7 +651,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [owner, setOwner] = useState("");
         return (<div>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline"/>}>Choose owner</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline"/>}>
+            <UserIcon aria-hidden="true" data-icon="inline-start"/>
+            Choose owner
+          </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuGroup>
               <DropdownMenuItem onClick={() => setOwner("Alex")}>

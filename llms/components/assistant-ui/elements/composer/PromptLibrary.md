@@ -42,6 +42,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### Touch
+
+```tsx
+{
+    args: {
+        prompts: [{ id: "review", name: "Source review", body: "Review {{file}} for correctness", variables: ["file"] }],
+        query: "",
+        selectedId: "review",
+        onQueryChange: fn(),
+        onSelect: fn(),
+        onInsert: fn(),
+    },
+    globals: { density: "touch" }
+}
+```
+
 ### LightTheme
 
 ```tsx

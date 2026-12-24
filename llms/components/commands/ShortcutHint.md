@@ -51,6 +51,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### MacDeleteKeys
+
+```tsx
+{
+    render: () => (<CommandStory platform="mac">
+      <ShortcutHint commandId="delete"/>
+    </CommandStory>)
+}
+```
+
 ### Sequence
 
 ```tsx

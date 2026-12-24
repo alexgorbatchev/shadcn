@@ -15,6 +15,7 @@ import { Button } from "@alexgorbatchev/shadcn";
 ## Supporting imports
 
 ```tsx
+import { XIcon } from "lucide-react";
 import { fr } from "@daypicker/react/locale/fr";
 import { useState, type ReactElement } from "react";
 ```

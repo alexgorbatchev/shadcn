@@ -14,6 +14,7 @@ import { HoverCard, HoverCardContent, HoverCardTrigger, DirectionProvider, Densi
 ## Supporting imports
 
 ```tsx
+import { EyeIcon } from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
 ```
@@ -259,7 +260,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [isOpen, setIsOpen] = useState(false);
         return (<>
-        <Button onClick={() => setIsOpen(!isOpen)}>Toggle preview</Button>
+        <Button onClick={() => setIsOpen(!isOpen)}>
+          <EyeIcon data-icon="inline-start"/>
+          Toggle preview
+        </Button>
         <HoverCard {...args} triggerId="controlled-profile" open={isOpen} onOpenChange={(open, details) => {
                 args.onOpenChange?.(open, details);
                 setIsOpen(open);

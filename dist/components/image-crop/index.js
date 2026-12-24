@@ -1,12 +1,12 @@
 import {
   useAnalytics2
-} from "../../chunk-r4m2rwnx.js";
+} from "../../chunk-7ny0vyek.js";
 import {
   useAnalyticsEnabled
-} from "../../chunk-sngtcwn2.js";
+} from "../../chunk-8ssktt4b.js";
 import {
   cn2
-} from "../../chunk-hfz4zr92.js";
+} from "../../chunk-sz57pn6b.js";
 
 // src/components/image-crop/ImageCrop.tsx
 import { ReactCrop } from "react-image-crop";
@@ -46,7 +46,7 @@ function ImageCrop({ analytics, className, density, ...props }) {
       ...props,
       onChange,
       onComplete,
-      className: cn2("max-w-full [&_.ReactCrop__drag-handle]:border-foreground [&_.ReactCrop__drag-handle]:bg-background", className)
+      className: cn2("block w-fit max-w-full [--rc-border-color:var(--foreground)] [--rc-drag-handle-bg-colour:var(--background)] [--rc-focus-color:var(--ring)] [&_[class*=drag-handle]]:rounded-mark", className)
     })
   });
 }

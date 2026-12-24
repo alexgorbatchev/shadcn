@@ -9,7 +9,7 @@ Source: src/components/stories/data-display/Chart.stories.tsx
 
 ```tsx
 import { type ChartConfig, ChartContainer, ChartLegend, ChartLegendContent, ChartTooltip, ChartTooltipContent } from "@alexgorbatchev/shadcn/chart";
-import { Button, useTheme, DirectionProvider, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@alexgorbatchev/shadcn";
+import { Button, ToggleGroup, ToggleGroupItem, useTheme, DirectionProvider, Card, CardContent, CardDescription, CardHeader, CardTitle } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -17,7 +17,7 @@ import { Button, useTheme, DirectionProvider, Card, CardContent, CardDescription
 ```tsx
 import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, LabelList, Pie, PieChart, XAxis } from "recharts";
-import { LaptopIcon } from "lucide-react";
+import { LaptopIcon, MoveHorizontalIcon, PaletteIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -100,7 +100,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [isWide, setWide] = useState(false);
         return (<>
-        <Button onClick={() => setWide(!isWide)}>Resize chart</Button>
+        <Button onClick={() => setWide(!isWide)}>
+          <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start"/>
+          Resize chart
+        </Button>
         <div className={isWide ? "w-96" : "w-64"}>
           <ChartContainer {...args} className="h-64 w-full">
             <BarChart accessibilityLayer data={data}>
@@ -121,7 +124,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [isWide, setWide] = useState(false);
         return (<>
-        <Button onClick={() => setWide(!isWide)}>Resize chart</Button>
+        <Button onClick={() => setWide(!isWide)}>
+          <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start"/>
+          Resize chart
+        </Button>
         <div className={isWide ? "w-96" : "w-64"}>
           <ChartContainer {...args}>
             <BarChart accessibilityLayer data={data}>
@@ -176,6 +182,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const { resolvedTheme, setTheme } = useTheme();
         return (<>
         <Button variant={resolvedTheme === "dark" ? "success" : "default"} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+          <PaletteIcon aria-hidden="true" data-icon="inline-start"/>
           Switch chart palette
         </Button>
         <ChartContainer {...args}>
@@ -204,6 +211,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const { resolvedTheme, setTheme } = useTheme();
         return (<>
         <Button variant={resolvedTheme === "dark" ? "success" : "default"} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+          <PaletteIcon aria-hidden="true" data-icon="inline-start"/>
           Switch chart palette
         </Button>
         <ChartContainer {...args}>
@@ -384,14 +392,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <CardHeader>
           <CardTitle>Visitor overview</CardTitle>
           <CardDescription>Choose a series to inspect monthly visitors.</CardDescription>
-          <div className="flex gap-control-gap">
-            <Button aria-pressed={activeSeries === "desktop"} onClick={() => setActiveSeries("desktop")}>
+          <ToggleGroup aria-label="Series" required variant="outline" value={[activeSeries]} onValueChange={([next]) => setActiveSeries(next === "mobile" ? "mobile" : "desktop")}>
+            <ToggleGroupItem value="desktop">
               Desktop {data.reduce((total, item) => total + item.desktop, 0)}
-            </Button>
-            <Button aria-pressed={activeSeries === "mobile"} onClick={() => setActiveSeries("mobile")}>
+            </ToggleGroupItem>
+            <ToggleGroupItem value="mobile">
               Mobile {data.reduce((total, item) => total + item.mobile, 0)}
-            </Button>
-          </div>
+            </ToggleGroupItem>
+          </ToggleGroup>
         </CardHeader>
         <CardContent>
           <ChartContainer {...args}>
@@ -419,14 +427,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <CardHeader>
           <CardTitle>Visitor overview</CardTitle>
           <CardDescription>Choose a series to inspect monthly visitors.</CardDescription>
-          <div className="flex gap-control-gap">
-            <Button aria-pressed={activeSeries === "desktop"} onClick={() => setActiveSeries("desktop")}>
+          <ToggleGroup aria-label="Series" required variant="outline" value={[activeSeries]} onValueChange={([next]) => setActiveSeries(next === "mobile" ? "mobile" : "desktop")}>
+            <ToggleGroupItem value="desktop">
               Desktop {data.reduce((total, item) => total + item.desktop, 0)}
-            </Button>
-            <Button aria-pressed={activeSeries === "mobile"} onClick={() => setActiveSeries("mobile")}>
+            </ToggleGroupItem>
+            <ToggleGroupItem value="mobile">
               Mobile {data.reduce((total, item) => total + item.mobile, 0)}
-            </Button>
-          </div>
+            </ToggleGroupItem>
+          </ToggleGroup>
         </CardHeader>
         <CardContent>
           <ChartContainer {...args}>

@@ -60,6 +60,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### Compact
+
+```tsx
+{
+    globals: { density: "compact" }
+}
+```
+
 ### Typing
 
 ```tsx

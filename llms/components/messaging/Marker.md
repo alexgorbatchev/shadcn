@@ -16,7 +16,7 @@ import { Marker, MarkerContent, MarkerIcon, Button, Spinner } from "@alexgorbatc
 ```tsx
 import type { MouseEvent } from "react";
 import { useState } from "react";
-import { GitBranchIcon } from "lucide-react";
+import { CheckIcon, GitBranchIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -58,7 +58,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             {isRunning ? "Preparing response…" : "Response ready"}
           </MarkerContent>
         </Marker>
-        <Button onClick={() => setRunning(false)}>Finish response</Button>
+        <Button onClick={() => setRunning(false)}>
+          <CheckIcon data-icon="inline-start"/>
+          Finish response
+        </Button>
       </div>);
     }
 }
@@ -121,6 +124,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <GitBranchIcon />
       </MarkerIcon>
       <MarkerContent>workspaceSynchronizationResultsAndDeploymentValidation.json</MarkerContent>
+    </Marker>)
+}
+```
+
+### WrappingText
+
+```tsx
+{
+    args: { className: "w-48", "aria-label": "Branch activity" },
+    render: (args) => (<Marker {...args}>
+      <MarkerIcon>
+        <GitBranchIcon />
+      </MarkerIcon>
+      <MarkerContent>Switched to a new branch and moved the open changes there</MarkerContent>
     </Marker>)
 }
 ```

@@ -33,6 +33,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### Densities
+
+```tsx
+{
+    render: (args) => (<div className="flex flex-col items-start gap-2">
+      <AccountMenu {...args} name="Alex" density="compact"/>
+      <AccountMenu {...args} name="Blair" density="comfortable"/>
+      <AccountMenu {...args} name="Casey" density="touch"/>
+    </div>)
+}
+```
+
 ### NameOnly
 
 ```tsx

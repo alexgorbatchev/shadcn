@@ -15,7 +15,7 @@ import { AppShell, AppShellDock, AppShellStickyColumn, Button, Grid, PageHeader,
 ## Supporting imports
 
 ```tsx
-import { HomeIcon, SearchIcon, SettingsIcon, ActivityIcon, UserIcon } from "lucide-react";
+import { ActivityIcon, HomeIcon, PlayIcon, SearchIcon, SettingsIcon, UserIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -126,7 +126,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <Text>08:12 Conversation</Text>
         <AppShellDock aria-label="Player">
           <Stack direction="horizontal" align="center" gap="control">
-            <Button size="sm">Play</Button>
+            <Button size="sm">
+              <PlayIcon data-icon="inline-start"/>
+              Play
+            </Button>
             <Text tabular>08:12:00</Text>
           </Stack>
         </AppShellDock>
@@ -151,7 +154,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </Stack>
         </Grid>
         <AppShellDock aria-label="Player">
-          <Button size="sm">Play</Button>
+          <Button size="sm">
+            <PlayIcon data-icon="inline-start"/>
+            Play
+          </Button>
         </AppShellDock>
       </Stack>),
     }

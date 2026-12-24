@@ -17,6 +17,7 @@ import { Button, Toggle, Dialog, DialogContent, DialogHeader, DialogTitle, Dialo
 ## Supporting imports
 
 ```tsx
+import { Maximize2Icon, MessageSquarePlusIcon, SquareDashedMousePointerIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 ```
 
@@ -112,9 +113,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     <div className="flex h-96 w-72 flex-col border border-border">
       <ImageViewer {...args} toolbar={<>
             <Toggle variant="outline" size="sm">
+              <SquareDashedMousePointerIcon aria-hidden="true" data-icon="inline-start"/>
               Comment on a region
             </Toggle>
             <Button variant="outline" size="sm">
+              <MessageSquarePlusIcon aria-hidden="true" data-icon="inline-start"/>
               Comment on image
             </Button>
           </>}/>

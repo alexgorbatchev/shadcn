@@ -15,7 +15,7 @@ import { Button, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMen
 ## Supporting imports
 
 ```tsx
-import { EllipsisIcon } from "lucide-react";
+import { EllipsisIcon, InfoIcon, PencilIcon, ScanSearchIcon } from "lucide-react";
 import { useState } from "react";
 ```
 

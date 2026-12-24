@@ -14,6 +14,7 @@ import { Button, Kanban, type KanbanItem, Text } from "@alexgorbatchev/shadcn";
 ## Supporting imports
 
 ```tsx
+import { PlusIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 ```
 

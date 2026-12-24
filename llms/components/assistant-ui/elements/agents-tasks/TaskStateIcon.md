@@ -67,6 +67,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### Partial
+
+```tsx
+{
+    args: { state: "partial" }
+}
+```
+
 ### LightTheme
 
 ```tsx

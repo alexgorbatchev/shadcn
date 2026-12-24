@@ -245,7 +245,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => (<Survey {...args} progress={<QuestionnaireProgress className="w-full" render={(props, state) => (<div {...props}>
               <div aria-hidden="true" className="flex gap-2">
-                {Array.from({ length: state.total }, (_, index) => (<span key={index} className={cn("h-1 flex-1", index < state.current ? "bg-primary" : "bg-muted")}/>))}
+                {Array.from({ length: state.total }, (_, index) => (<span key={index} className={cn("h-1 flex-1", index < state.current ? "bg-primary" : "bg-track")}/>))}
               </div>
               <span>
                 Checkpoint {state.current} of {state.total}

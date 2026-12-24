@@ -12,6 +12,12 @@ import { AnalyticsProvider, AnalyticsScope } from "@alexgorbatchev/shadcn/analyt
 import { Button, Input } from "@alexgorbatchev/shadcn";
 ```
 
+## Supporting imports
+
+```tsx
+import { CheckIcon, PlayIcon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -31,8 +37,12 @@ AnalyticsProvider
       <AnalyticsScope name="preferences" properties={{ surface: "settings" }}>
         <div className="grid max-w-sm gap-3">
           <Input aria-label="Display name" analytics={{ id: "display-name" }}/>
-          <Button analytics={{ id: "save-preferences" }}>Save preferences</Button>
+          <Button analytics={{ id: "save-preferences" }}>
+            <CheckIcon data-icon="inline-start"/>
+            Save preferences
+          </Button>
           <Button analytics={false} variant="outline">
+            <PlayIcon data-icon="inline-start"/>
             Untracked action
           </Button>
         </div>

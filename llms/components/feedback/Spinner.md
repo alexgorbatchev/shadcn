@@ -11,6 +11,12 @@ Source: src/components/stories/feedback/Spinner.stories.tsx
 import { Spinner, Button, Badge, InputGroup, InputGroupAddon, InputGroupInput, Empty, EmptyHeader, EmptyMedia, EmptyTitle, EmptyDescription, EmptyContent } from "@alexgorbatchev/shadcn";
 ```
 
+## Supporting imports
+
+```tsx
+import { XIcon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -89,6 +95,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       </EmptyHeader>
       <EmptyContent>
         <Button variant="outline" onClick={onCancel}>
+          <XIcon data-icon="inline-start"/>
           Cancel
         </Button>
       </EmptyContent>

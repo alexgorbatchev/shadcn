@@ -17,16 +17,17 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGro
 import { useState, type KeyboardEvent, type ReactElement } from "react";
 import {
   BellIcon,
-  MailIcon,
-  MessageSquareIcon,
-  CreditCardIcon,
-  WalletIcon,
   Building2Icon,
+  CreditCardIcon,
   FileIcon,
-  SaveIcon,
-  TrashIcon,
-  SettingsIcon,
   LogOutIcon,
+  MailIcon,
+  MenuIcon,
+  MessageSquareIcon,
+  SaveIcon,
+  SettingsIcon,
+  TrashIcon,
+  WalletIcon,
 } from "lucide-react";
 ```
 
@@ -40,7 +41,10 @@ DropdownMenu
 
 ```tsx
 (args) => (<DropdownMenu {...args}>
-      <DropdownMenuTrigger render={<Button variant="outline"/>}>Project menu</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline"/>}>
+        <MenuIcon data-icon="inline-start"/>
+        Project menu
+      </DropdownMenuTrigger>
       <DropdownMenuContent className={contentClassName}>
         <DropdownMenuGroup>
           <DropdownMenuLabel className={labelClassName}>Project</DropdownMenuLabel>
@@ -89,7 +93,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline"/>}>Choose a workspace action</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline"/>}>
+        <MenuIcon data-icon="inline-start"/>
+        Choose a workspace action
+      </DropdownMenuTrigger>
       <DropdownMenuContent width="anchor">
         <DropdownMenuGroup>
           <DropdownMenuItem>Open</DropdownMenuItem>
@@ -158,7 +165,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     decorators: RightToLeft.decorators,
     render: (args) => (<DropdownMenu {...args}>
-      <DropdownMenuTrigger render={<Button variant="outline"/>}>Inset menu</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline"/>}>
+        <MenuIcon data-icon="inline-start"/>
+        Inset menu
+      </DropdownMenuTrigger>
       <DropdownMenuContent className="min-w-56">
         <DropdownMenuGroup>
           <DropdownMenuLabel inset>Document actions</DropdownMenuLabel>
@@ -186,6 +196,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: () => (<DropdownMenu<string>>
       {({ payload }) => (<>
           <DropdownMenuTrigger<string> payload="Project alpha" render={<Button variant="outline"/>}>
+            <MenuIcon data-icon="inline-start"/>
             Alpha actions
           </DropdownMenuTrigger>
           <DropdownMenuContent>
@@ -257,7 +268,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [action, setAction] = useState("No action");
         return (<div className="flex flex-col items-start gap-4">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline"/>}>File actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline"/>}>
+            <MenuIcon data-icon="inline-start"/>
+            File actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent className="min-w-56">
             <DropdownMenuGroup>
               <DropdownMenuLabel>File</DropdownMenuLabel>
@@ -286,7 +300,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [action, setAction] = useState("No action");
         return (<div className="flex flex-col items-start gap-4">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline"/>}>File actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline"/>}>
+            <MenuIcon data-icon="inline-start"/>
+            File actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent className="min-w-56">
             <DropdownMenuGroup>
               <DropdownMenuLabel>File</DropdownMenuLabel>
@@ -316,7 +333,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [isPresent, setIsPresent] = useState(true);
         return (<div className="flex flex-col items-start gap-4">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline"/>}>Draft actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline"/>}>
+            <MenuIcon data-icon="inline-start"/>
+            Draft actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuGroup>
               <DropdownMenuLabel>Discard draft</DropdownMenuLabel>
@@ -342,7 +362,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         return (<div className="flex flex-col items-start gap-4">
         <DropdownMenu>
           <DropdownMenuTrigger aria-label="Account menu" render={<Button variant="ghost" size="icon"/>}>
-            <Avatar>
+            <Avatar size="control">
               <AvatarImage src={fixture_avatarImage} alt="Alex"/>
               <AvatarFallback>AG</AvatarFallback>
             </Avatar>
@@ -379,7 +399,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         return (<div className="flex flex-col items-start gap-4">
         <DropdownMenu>
           <DropdownMenuTrigger aria-label="Account menu" render={<Button variant="ghost" size="icon"/>}>
-            <Avatar>
+            <Avatar size="control">
               <AvatarImage src={fixture_avatarImage} alt="Alex"/>
               <AvatarFallback>AG</AvatarFallback>
             </Avatar>
@@ -419,7 +439,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [push, setPush] = useState(false);
         return (<div className="flex flex-col items-start gap-4">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline"/>}>Workspace actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline"/>}>
+            <MenuIcon data-icon="inline-start"/>
+            Workspace actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent className="min-w-56">
             <DropdownMenuGroup>
               <DropdownMenuLabel>File</DropdownMenuLabel>
@@ -515,7 +538,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [push, setPush] = useState(false);
         return (<div className="flex flex-col items-start gap-4">
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline"/>}>Workspace actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline"/>}>
+            <MenuIcon data-icon="inline-start"/>
+            Workspace actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent className="min-w-56">
             <DropdownMenuGroup>
               <DropdownMenuLabel>File</DropdownMenuLabel>
@@ -610,7 +636,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [announcements, setAnnouncements] = useState<string[]>([]);
         return (<>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline"/>}>Track actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline"/>}>
+            <MenuIcon data-icon="inline-start"/>
+            Track actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuGroup>
               <DropdownMenuItem onClick={() => setAction("Edit")}>
@@ -640,7 +669,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [action, setAction] = useState("None");
         return (<>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline"/>}>Track actions</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline"/>}>
+            <MenuIcon data-icon="inline-start"/>
+            Track actions
+          </DropdownMenuTrigger>
           <DropdownMenuContent>
             <DropdownMenuGroup>
               <DropdownMenuItem description="writes into the files" onClick={() => setAction("File tags")}>
@@ -736,7 +768,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline"/>}>Track actions</DropdownMenuTrigger>
+      <DropdownMenuTrigger render={<Button variant="outline"/>}>
+        <MenuIcon data-icon="inline-start"/>
+        Track actions
+      </DropdownMenuTrigger>
       <DropdownMenuContent>
         <DropdownMenuGroup>
           <MenuFilterProvider>

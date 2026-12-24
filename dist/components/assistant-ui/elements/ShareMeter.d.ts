@@ -11,7 +11,7 @@ declare const TONE_CLASSES: {
     readonly success: "bg-success";
     readonly warning: "bg-warning";
     readonly destructive: "bg-destructive";
-    readonly muted: "bg-muted-foreground";
+    readonly muted: "bg-foreground";
 };
 export declare function ShareMeter({ label, percentage, valueText, tone, size, }: IShareMeterProps): JSX.Element;
 export {};

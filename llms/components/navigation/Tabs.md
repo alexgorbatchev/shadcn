@@ -15,7 +15,7 @@ import { DirectionProvider, Button, Input, Card, CardHeader, CardTitle, CardDesc
 
 ```tsx
 import { useState } from "react";
-import { AppWindowIcon, CodeIcon } from "lucide-react";
+import { AppWindowIcon, BanIcon, CodeIcon, Trash2Icon } from "lucide-react";
 ```
 
 ## Default component
@@ -156,22 +156,6 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: Outlined.render,
     globals: { theme: "dark" }
-}
-```
-
-### LineBorderOverride
-
-```tsx
-{
-    render: (args) => (<Tabs {...args}>
-      <TabsList variant="line" aria-label="Project sections">
-        <TabsTrigger value="overview" className="data-active:border-transparent">
-          Overview
-        </TabsTrigger>
-        <TabsTrigger value="settings">Settings</TabsTrigger>
-      </TabsList>
-      <TabsContent value="overview">Project overview.</TabsContent>
-    </Tabs>)
 }
 ```
 
@@ -329,7 +313,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </TabsList>
         <TabsContent value="overview">Project overview.</TabsContent>
         <TabsContent value="settings">Project settings.</TabsContent>
-        <Button onClick={() => setHasOverview(false)}>Remove overview</Button>
+        <Button onClick={() => setHasOverview(false)}>
+          <Trash2Icon data-icon="inline-start"/>
+          Remove overview
+        </Button>
       </Tabs>);
     }
 }
@@ -350,7 +337,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </TabsList>
         <TabsContent value="overview">Project overview.</TabsContent>
         <TabsContent value="settings">Project settings.</TabsContent>
-        <Button onClick={() => setIsDisabled(true)}>Disable overview</Button>
+        <Button onClick={() => setIsDisabled(true)}>
+          <BanIcon data-icon="inline-start"/>
+          Disable overview
+        </Button>
       </Tabs>);
     }
 }

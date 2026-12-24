@@ -191,6 +191,8 @@ export { TagInput } from "./components/TagInput.js";
 export type { TagInputProps } from "./components/TagInput.js";
 export { FilterChip } from "./components/FilterChip.js";
 export type { FilterChipProps } from "./components/FilterChip.js";
+export { SearchField } from "./components/SearchField.js";
+export type { SearchFieldProps } from "./components/SearchField.js";
 export { FilterBar } from "./components/FilterBar.js";
 export type { FilterBarProps, FilterDefinition } from "./components/FilterBar.js";
 export { Kanban } from "./components/Kanban.js";

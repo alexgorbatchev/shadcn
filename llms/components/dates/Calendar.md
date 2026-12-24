@@ -9,7 +9,7 @@ Source: src/components/stories/dates/Calendar.stories.tsx
 
 ```tsx
 import { Calendar, CalendarDayButton } from "@alexgorbatchev/shadcn/calendar";
-import { DirectionProvider, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, InputGroup, InputGroupAddon, InputGroupInput, Button, Field, FieldGroup, FieldLabel, Input, Popover, PopoverContent, PopoverTitle, PopoverTrigger, ToggleGroup, ToggleGroupItem, cn } from "@alexgorbatchev/shadcn";
+import { DirectionProvider, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Button, Field, FieldGroup, FieldLabel, Input, Popover, PopoverContent, PopoverTitle, PopoverTrigger, ToggleGroup, ToggleGroupItem, cn } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -19,7 +19,7 @@ import type { ComponentProps, ReactElement } from "react";
 import type { DateRange } from "@daypicker/react";
 import { TZDate } from "@daypicker/react";
 import { useId, useState } from "react";
-import { CalendarIcon, Clock2Icon } from "lucide-react";
+import { CalendarIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -181,6 +181,19 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### WeekNumbersInNarrowContainer
+
+```tsx
+{
+    args: { showWeekNumber: true, density: "touch" },
+    decorators: [
+        (Story) => (<div className="w-80" data-testid="narrow">
+        <Story />
+      </div>),
+    ]
+}
+```
+
 ### TimeZone
 
 ```tsx
@@ -223,12 +236,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [date, setDate] = useState<Date | undefined>(new Date(2026, 9, 8));
         const [month, setMonth] = useState(new Date(2026, 9, 1));
-        return (<Card className="w-fit">
+        return (<Card className="w-fit max-w-full">
         <CardHeader>
           <CardTitle>Schedule a reminder</CardTitle>
           <CardDescription>Choose a date or a preset.</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex justify-center">
           <Calendar {...args} mode="single" month={month} onMonthChange={setMonth} selected={date} onSelect={setDate} fixedWeeks/>
         </CardContent>
         <CardFooter className="flex-col items-start gap-control-gap">
@@ -259,12 +272,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [date, setDate] = useState<Date | undefined>(new Date(2026, 9, 8));
         const [month, setMonth] = useState(new Date(2026, 9, 1));
-        return (<Card className="w-fit">
+        return (<Card className="w-fit max-w-full">
         <CardHeader>
           <CardTitle>Schedule a reminder</CardTitle>
           <CardDescription>Choose a date or a preset.</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex justify-center">
           <Calendar {...args} mode="single" month={month} onMonthChange={setMonth} selected={date} onSelect={setDate} fixedWeeks/>
         </CardContent>
         <CardFooter className="flex-col items-start gap-control-gap">
@@ -297,33 +310,23 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const id = useId();
         const [date, setDate] = useState<Date | undefined>(new Date(2026, 9, 8));
         const [start, setStart] = useState("10:30:00"), [end, setEnd] = useState("12:30:00");
-        return (<Card className="w-fit">
+        return (<Card className="w-fit max-w-full">
         <CardHeader>
           <CardTitle>Book a session</CardTitle>
           <CardDescription>Choose a date and time interval.</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex justify-center">
           <Calendar {...args} mode="single" selected={date} onSelect={setDate}/>
         </CardContent>
         <CardFooter className="flex-col items-start gap-panel">
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor={id + "-start"}>Start time</FieldLabel>
-              <InputGroup>
-                <InputGroupInput id={id + "-start"} type="time" step="1" value={start} onChange={(event) => setStart(event.target.value)}/>
-                <InputGroupAddon>
-                  <Clock2Icon aria-hidden="true"/>
-                </InputGroupAddon>
-              </InputGroup>
+              <Input id={id + "-start"} type="time" step="1" value={start} onChange={(event) => setStart(event.target.value)}/>
             </Field>
             <Field>
               <FieldLabel htmlFor={id + "-end"}>End time</FieldLabel>
-              <InputGroup>
-                <InputGroupInput id={id + "-end"} type="time" step="1" value={end} onChange={(event) => setEnd(event.target.value)}/>
-                <InputGroupAddon>
-                  <Clock2Icon aria-hidden="true"/>
-                </InputGroupAddon>
-              </InputGroup>
+              <Input id={id + "-end"} type="time" step="1" value={end} onChange={(event) => setEnd(event.target.value)}/>
             </Field>
           </FieldGroup>
           <output aria-label="Session interval">
@@ -343,33 +346,23 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const id = useId();
         const [date, setDate] = useState<Date | undefined>(new Date(2026, 9, 8));
         const [start, setStart] = useState("10:30:00"), [end, setEnd] = useState("12:30:00");
-        return (<Card className="w-fit">
+        return (<Card className="w-fit max-w-full">
         <CardHeader>
           <CardTitle>Book a session</CardTitle>
           <CardDescription>Choose a date and time interval.</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="flex justify-center">
           <Calendar {...args} mode="single" selected={date} onSelect={setDate}/>
         </CardContent>
         <CardFooter className="flex-col items-start gap-panel">
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor={id + "-start"}>Start time</FieldLabel>
-              <InputGroup>
-                <InputGroupInput id={id + "-start"} type="time" step="1" value={start} onChange={(event) => setStart(event.target.value)}/>
-                <InputGroupAddon>
-                  <Clock2Icon aria-hidden="true"/>
-                </InputGroupAddon>
-              </InputGroup>
+              <Input id={id + "-start"} type="time" step="1" value={start} onChange={(event) => setStart(event.target.value)}/>
             </Field>
             <Field>
               <FieldLabel htmlFor={id + "-end"}>End time</FieldLabel>
-              <InputGroup>
-                <InputGroupInput id={id + "-end"} type="time" step="1" value={end} onChange={(event) => setEnd(event.target.value)}/>
-                <InputGroupAddon>
-                  <Clock2Icon aria-hidden="true"/>
-                </InputGroupAddon>
-              </InputGroup>
+              <Input id={id + "-end"} type="time" step="1" value={end} onChange={(event) => setEnd(event.target.value)}/>
             </Field>
           </FieldGroup>
           <output aria-label="Session interval">

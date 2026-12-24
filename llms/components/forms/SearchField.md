@@ -1,0 +1,76 @@
+# SearchField
+
+Story: @alexgorbatchev/shadcn/components/forms/SearchField
+Source: src/components/stories/forms/SearchField.stories.tsx
+
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/SearchField.stories.tsx)
+
+## Public imports
+
+```tsx
+import { SearchField } from "@alexgorbatchev/shadcn";
+```
+
+## Supporting imports
+
+```tsx
+import { useState } from "react";
+```
+
+## Default component
+
+```tsx
+SearchField
+```
+
+## Default args
+
+```tsx
+{ label: "Search threads", placeholder: "Search threads", value: "", className: "w-72" }
+```
+
+## Default render
+
+```tsx
+function Render({ value: initialValue, ...args }) {
+    const [value, setValue] = useState(initialValue);
+    return (<>
+        <SearchField {...args} value={value} onValueChange={setValue}/>
+        <output aria-label="Query">{value}</output>
+      </>);
+}
+```
+
+## Examples
+
+Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### Default
+
+```tsx
+{}
+```
+
+### Filled
+
+```tsx
+{
+    args: { value: "roadmap", clearLabel: "Clear filter" }
+}
+```
+
+### Disabled
+
+```tsx
+{
+    args: { value: "roadmap", disabled: true }
+}
+```
+
+### ReadOnly
+
+```tsx
+{
+    args: { value: "roadmap", readOnly: true }
+}
+```

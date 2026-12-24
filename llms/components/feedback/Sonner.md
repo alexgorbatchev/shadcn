@@ -15,6 +15,16 @@ import { Sonner, toast } from "@alexgorbatchev/shadcn/sonner";
 ## Supporting imports
 
 ```tsx
+import {
+  ArchiveIcon,
+  CheckIcon,
+  DownloadIcon,
+  ExternalLinkIcon,
+  PlusIcon,
+  Trash2Icon,
+  UploadIcon,
+  XIcon,
+} from "lucide-react";
 import { useState } from "react";
 ```
 
@@ -42,6 +52,7 @@ function Render(args) {
             description: "Your changes are saved.",
             action: { label: "Undo", onClick: () => setUndone(true) },
         })}>
+          <CheckIcon data-icon="inline-start"/>
           Save changes
         </Button>
         <output aria-label="Result">{isUndone ? "Undone" : "Saved"}</output>
@@ -78,9 +89,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             toast.warning("Warning", { toasterId: args.id });
             toast.error("Error", { toasterId: args.id });
         }}>
+        <PlusIcon data-icon="inline-start"/>
         Create notifications
       </Button>
-      <Button onClick={() => toast.dismiss()}>Dismiss notifications</Button>
+      <Button onClick={() => toast.dismiss()}>
+        <XIcon data-icon="inline-start"/>
+        Dismiss notifications
+      </Button>
     </>)
 }
 ```
@@ -99,10 +114,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 success: (name) => `Uploaded ${name}`,
                 error: "Upload failed",
             })}>
+          <UploadIcon data-icon="inline-start"/>
           Start upload
         </Button>
-        <Button onClick={() => upload.resolve("report.csv")}>Complete upload</Button>
-        <Button onClick={() => upload.reject(new Error("Upload failed"))}>Fail upload</Button>
+        <Button onClick={() => upload.resolve("report.csv")}>
+          <CheckIcon data-icon="inline-start"/>
+          Complete upload
+        </Button>
+        <Button onClick={() => upload.reject(new Error("Upload failed"))}>
+          <XIcon data-icon="inline-start"/>
+          Fail upload
+        </Button>
       </>);
     }
 }
@@ -122,10 +144,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 success: (name) => `Uploaded ${name}`,
                 error: "Upload failed",
             })}>
+          <UploadIcon data-icon="inline-start"/>
           Start upload
         </Button>
-        <Button onClick={() => upload.resolve("report.csv")}>Complete upload</Button>
-        <Button onClick={() => upload.reject(new Error("Upload failed"))}>Fail upload</Button>
+        <Button onClick={() => upload.resolve("report.csv")}>
+          <CheckIcon data-icon="inline-start"/>
+          Complete upload
+        </Button>
+        <Button onClick={() => upload.reject(new Error("Upload failed"))}>
+          <XIcon data-icon="inline-start"/>
+          Fail upload
+        </Button>
       </>);
     }
 }
@@ -143,6 +172,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 toasterId: args.id,
                 cancel: { label: "Keep report", onClick: () => setCancelled(true) },
             })}>
+          <Trash2Icon data-icon="inline-start"/>
           Request deletion
         </Button>
         <output aria-label="Deletion result">{isCancelled ? "Report kept" : "Awaiting decision"}</output>
@@ -160,12 +190,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         return (<>
         <Sonner {...args}/>
         <Button onClick={() => setUploadId(toast.loading("Uploading report", { toasterId: args.id }))}>
+          <UploadIcon data-icon="inline-start"/>
           Start upload
         </Button>
         <Button disabled={uploadId === undefined} onClick={() => toast.success("Uploaded report.csv", {
                 id: uploadId,
                 toasterId: args.id,
             })}>
+          <CheckIcon data-icon="inline-start"/>
           Complete upload
         </Button>
       </>);
@@ -206,9 +238,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             toast("Second notification", { toasterId: args.id });
             toast("Latest notification", { toasterId: args.id });
         }}>
+        <PlusIcon data-icon="inline-start"/>
         Create stack
       </Button>
-      <Button onClick={() => toast.dismiss()}>Dismiss stack</Button>
+      <Button onClick={() => toast.dismiss()}>
+        <XIcon data-icon="inline-start"/>
+        Dismiss stack
+      </Button>
     </>)
 }
 ```
@@ -229,6 +265,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 onAutoClose: (notification) => setAutoClosedId(notification.id),
                 onDismiss: (notification) => setDismissedId(notification.id),
             })}>
+          <PlusIcon data-icon="inline-start"/>
           Create notification
         </Button>
         <output aria-label="Automatic close result">{autoClosedId ?? "Not closed automatically"}</output>
@@ -254,6 +291,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 onAutoClose: (notification) => setAutoClosedId(notification.id),
                 onDismiss: (notification) => setDismissedId(notification.id),
             })}>
+          <PlusIcon data-icon="inline-start"/>
           Create notification
         </Button>
         <output aria-label="Automatic close result">{autoClosedId ?? "Not closed automatically"}</output>
@@ -281,10 +319,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                     setReportOpen(true);
                     toast.dismiss(id);
                 }}>
+                      <ExternalLinkIcon data-icon="inline-start"/>
                       Open report
                     </Button>
                   </ItemActions>
                 </Item>), { toasterId: args.id })}>
+          <DownloadIcon data-icon="inline-start"/>
           Export report
         </Button>
         <output aria-label="Report result">{isReportOpen ? "Report opened" : "Report closed"}</output>
@@ -313,6 +353,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                     onAutoClose: () => setBackgroundClosed(true),
                 });
             }}>
+          <PlusIcon data-icon="inline-start"/>
           Create notifications
         </Button>
         <output aria-label="Upload close result">{isUploadClosed ? "Upload closed" : "Upload open"}</output>
@@ -340,6 +381,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 toast("Archived Pricing", { toasterId: args.id, action: { label: "Undo", onClick() { } } });
                 setAnnouncement("Archived Pricing. Undo is in Notifications.");
             }}>
+          <ArchiveIcon data-icon="inline-start"/>
           Archive page
         </Button>
       </>);

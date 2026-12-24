@@ -7,31 +7,32 @@ import {
   DataGridColumnHeader2,
   DataGridFilter2,
   DataGridPagination2
-} from "../../chunk-9wfd7fms.js";
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
-import"../../chunk-hfz4zr92.js";
+} from "../../chunk-bg7cyy9x.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
+import"../../chunk-sz57pn6b.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-j96rq7kq.js";
-import"../../chunk-zyjq4m7q.js";
-import"../../chunk-jpk6h5hz.js";
-import"../../chunk-2g2v43rm.js";
-import"../../chunk-gthhk560.js";
-import"../../chunk-7r2fk8zh.js";
+} from "../../chunk-fm5bxy14.js";
+import"../../chunk-ymm9xgtr.js";
+import"../../chunk-vg2z0snb.js";
+import"../../chunk-73ywqgs0.js";
+import"../../chunk-twez9psk.js";
+import"../../chunk-7jpsybag.js";
+import"../../chunk-g3ss3wf8.js";
 import {
   Badge2
-} from "../../chunk-ytcgx7r8.js";
+} from "../../chunk-zx239exx.js";
 import {
   Checkbox2
-} from "../../chunk-vea1v20p.js";
+} from "../../chunk-q1dv8q0e.js";
 import {
   Label2
-} from "../../chunk-0nf6pg52.js";
+} from "../../chunk-n6edmbfq.js";
 import {
   Popover2,
   PopoverTrigger2,
@@ -39,7 +40,7 @@ import {
   PopoverHeader2,
   PopoverTitle2,
   PopoverDescription2
-} from "../../chunk-hv45cmc9.js";
+} from "../../chunk-h9p7zgmt.js";
 import {
   Sheet2,
   SheetTrigger2,
@@ -47,7 +48,7 @@ import {
   SheetHeader2,
   SheetTitle2,
   SheetDescription2
-} from "../../chunk-gdhsshwy.js";
+} from "../../chunk-grgdez2r.js";
 import {
   Combobox2,
   ComboboxValue2,
@@ -61,18 +62,18 @@ import {
   ComboboxChip2,
   ComboboxChipsInput2,
   useComboboxAnchor2
-} from "../../chunk-3nd77dsd.js";
-import"../../chunk-6j4s8xze.js";
-import"../../chunk-pcny9ks1.js";
+} from "../../chunk-ef9w8508.js";
+import"../../chunk-7pg736ez.js";
+import"../../chunk-7b2twqj6.js";
 import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-g3byjx00.js";
+} from "../../chunk-xbe8w087.js";
 import {
   ScrollArea2
-} from "../../chunk-dgy2ejg8.js";
-import"../../chunk-7rgee5rs.js";
+} from "../../chunk-e8hyzwry.js";
+import"../../chunk-5mydsjp3.js";
 // src/components/data-grid/DataGridColumnOptions.tsx
 import { Subscribe } from "@tanstack/react-table";
 import { ArrowDownIcon, ArrowUpIcon, Columns3Icon, Undo2Icon } from "lucide-react";
@@ -311,6 +312,13 @@ function readDataGridRange(value) {
 
 // src/components/data-grid/DataGridFilters.tsx
 import { jsx as jsx2, jsxs as jsxs2, Fragment as Fragment2 } from "react/jsx-runtime";
+function DataGridRangeBound({ children }) {
+  return /* @__PURE__ */ jsx2("span", {
+    "aria-hidden": "true",
+    className: "flex shrink-0 items-center ps-control-x text-sm text-muted-foreground",
+    children
+  });
+}
 function DataGridRangeFilterControl({
   column,
   filter,
@@ -360,12 +368,17 @@ function DataGridRangeFilterControl({
             step: filter.step,
             format: filter.format,
             onValueChange: (value) => update([value, max]),
-            children: /* @__PURE__ */ jsx2(NumberFieldGroup2, {
-              children: /* @__PURE__ */ jsx2(NumberFieldInput2, {
-                "aria-label": `Minimum ${label}`,
-                "aria-describedby": describedBy,
-                placeholder: available ? formatter.format(available[0]) : "Min"
-              })
+            children: /* @__PURE__ */ jsxs2(NumberFieldGroup2, {
+              children: [
+                /* @__PURE__ */ jsx2(DataGridRangeBound, {
+                  children: "Min"
+                }),
+                /* @__PURE__ */ jsx2(NumberFieldInput2, {
+                  "aria-label": `Minimum ${label}`,
+                  "aria-describedby": describedBy,
+                  placeholder: available ? formatter.format(available[0]) : undefined
+                })
+              ]
             })
           }),
           /* @__PURE__ */ jsx2(NumberField2, {
@@ -374,12 +387,17 @@ function DataGridRangeFilterControl({
             step: filter.step,
             format: filter.format,
             onValueChange: (value) => update([min, value]),
-            children: /* @__PURE__ */ jsx2(NumberFieldGroup2, {
-              children: /* @__PURE__ */ jsx2(NumberFieldInput2, {
-                "aria-label": `Maximum ${label}`,
-                "aria-describedby": describedBy,
-                placeholder: available ? formatter.format(available[1]) : "Max"
-              })
+            children: /* @__PURE__ */ jsxs2(NumberFieldGroup2, {
+              children: [
+                /* @__PURE__ */ jsx2(DataGridRangeBound, {
+                  children: "Max"
+                }),
+                /* @__PURE__ */ jsx2(NumberFieldInput2, {
+                  "aria-label": `Maximum ${label}`,
+                  "aria-describedby": describedBy,
+                  placeholder: available ? formatter.format(available[1]) : undefined
+                })
+              ]
             })
           })
         ]

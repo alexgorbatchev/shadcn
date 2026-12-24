@@ -1,5 +1,4 @@
-import type { JSX } from "react";
-import type { ComponentProps } from "react";
+import { type ComponentProps, type JSX } from "react";
 export type DiffKind = "context" | "added" | "removed";
 export interface IDiffLine {
     kind: DiffKind;

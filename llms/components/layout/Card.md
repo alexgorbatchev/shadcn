@@ -14,6 +14,7 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, 
 ## Supporting imports
 
 ```tsx
+import { CheckIcon, ExternalLinkIcon, EyeIcon, PlusIcon, XIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useId, useState } from "react";
 ```
@@ -60,6 +61,7 @@ Card
         </CardContent>
         <CardFooter ref={footerRef} aria-label="Project actions">
           <Button onClick={() => setIsOpen(true)} disabled={isOpen}>
+            <ExternalLinkIcon data-icon="inline-start"/>
             Open project
           </Button>
         </CardFooter>
@@ -229,7 +231,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </CardHeader>
         <CardContent>Project ready</CardContent>
         <CardFooter>
-          <Button onClick={() => setSpacing(32)}>Increase spacing</Button>
+          <Button onClick={() => setSpacing(32)}>
+            <PlusIcon data-icon="inline-start"/>
+            Increase spacing
+          </Button>
         </CardFooter>
       </Card>);
     }
@@ -262,6 +267,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <CardDescription>Asked by your agent</CardDescription>
             <CardAction>
               <Button variant="outline" size="sm">
+                <EyeIcon data-icon="inline-start"/>
                 Show decision
               </Button>
             </CardAction>
@@ -308,6 +314,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </CardContent>
         <CardFooter className="flex-col gap-2">
           <Button type="submit" form={`${id}-login`} className="w-full">
+            <CheckIcon data-icon="inline-start"/>
             Submit account details
           </Button>
           <output aria-label="Submitted email">{email}</output>
@@ -353,6 +360,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </CardContent>
         <CardFooter className="flex-col gap-2">
           <Button type="submit" form={`${id}-login`} className="w-full">
+            <CheckIcon data-icon="inline-start"/>
             Submit account details
           </Button>
           <output aria-label="Submitted email">{email}</output>
@@ -388,10 +396,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <CardFooter className="flex-col items-start gap-2">
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => setChoice("Declined")}>
+              <XIcon data-icon="inline-start"/>
               Decline
             </Button>
-            <Button onClick={() => setChoice("Accepted")}>Accept</Button>
+            <Button onClick={() => setChoice("Accepted")}>
+              <CheckIcon data-icon="inline-start"/>
+              Accept
+            </Button>
             <Button variant="ghost" onClick={() => setSpacing(32)}>
+              <PlusIcon data-icon="inline-start"/>
               Increase inset
             </Button>
           </div>
@@ -423,10 +436,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <CardFooter className="flex-col items-start gap-2">
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" onClick={() => setChoice("Declined")}>
+              <XIcon data-icon="inline-start"/>
               Decline
             </Button>
-            <Button onClick={() => setChoice("Accepted")}>Accept</Button>
+            <Button onClick={() => setChoice("Accepted")}>
+              <CheckIcon data-icon="inline-start"/>
+              Accept
+            </Button>
             <Button variant="ghost" onClick={() => setSpacing(32)}>
+              <PlusIcon data-icon="inline-start"/>
               Increase inset
             </Button>
           </div>

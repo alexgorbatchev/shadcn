@@ -11,6 +11,12 @@ Source: src/components/stories/actions/CopyButton.stories.tsx
 import { CopyButton } from "@alexgorbatchev/shadcn";
 ```
 
+## Supporting imports
+
+```tsx
+import { RotateCcwIcon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -49,6 +55,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { label: "Copy command", onCopy: fn() },
+    beforeEach: () => {
+        const write = spyOn(navigator.clipboard, "writeText").mockRejectedValue(new DOMException("Write permission denied.", "NotAllowedError"));
+        return () => write.mockRestore();
+    }
+}
+```
+
+### RefusedWithRetryIcon
+
+```tsx
+{
+    args: { ...Refused.args, failedIcon: RotateCcwIcon },
     beforeEach: () => {
         const write = spyOn(navigator.clipboard, "writeText").mockRejectedValue(new DOMException("Write permission denied.", "NotAllowedError"));
         return () => write.mockRestore();

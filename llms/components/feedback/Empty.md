@@ -14,7 +14,7 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 ## Supporting imports
 
 ```tsx
-import { FolderIcon, SearchIcon } from "lucide-react";
+import { FolderIcon, MessageSquareIcon, PlusIcon, SearchIcon, UploadIcon, UserPlusIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -35,7 +35,10 @@ Empty
         <EmptyDescription>Create your first project to get started.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button onClick={onCreate}>Create project</Button>
+        <Button onClick={onCreate}>
+          <PlusIcon data-icon="inline-start"/>
+          Create project
+        </Button>
       </EmptyContent>
     </Empty>)
 ```
@@ -103,7 +106,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <EmptyDescription>Leave a message for Alex.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button onClick={onCreate}>Leave message</Button>
+        <Button onClick={onCreate}>
+          <MessageSquareIcon data-icon="inline-start"/>
+          Leave message
+        </Button>
       </EmptyContent>
     </Empty>)
 }
@@ -129,7 +135,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <EmptyDescription>Invite your team to collaborate.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <Button onClick={onCreate}>Invite members</Button>
+        <Button onClick={onCreate}>
+          <UserPlusIcon data-icon="inline-start"/>
+          Invite members
+        </Button>
       </EmptyContent>
     </Empty>)
 }
@@ -182,8 +191,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       </EmptyHeader>
       <EmptyContent>
         <div className="flex gap-2">
-          <Button onClick={onCreate}>Create project</Button>
+          <Button onClick={onCreate}>
+            <PlusIcon data-icon="inline-start"/>
+            Create project
+          </Button>
           <Button variant="outline" onClick={onImport}>
+            <UploadIcon data-icon="inline-start"/>
             Import project
           </Button>
         </div>

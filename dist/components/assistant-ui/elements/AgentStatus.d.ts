@@ -6,6 +6,7 @@ interface IAgentStatusProps extends Omit<ComponentProps<"output">, "children" | 
     state: AgentState;
     label: string;
     elapsed?: string | undefined;
+    /** Decoration at the end, such as the chevron of a popover that this status opens. */
     endEnhancer?: ReactNode | undefined;
 }
 export {};

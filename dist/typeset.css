@@ -7,7 +7,7 @@
   .typeset:not(:where(.not-typeset, [data-not-typeset], .not-typeset *, [data-not-typeset] *)) {
     --typeset-font-body: inherit;
     --typeset-font-heading: var(--ag-font);
-    --typeset-font-mono: var(--ag-font);
+    --typeset-font-mono: var(--ag-font-mono);
     --typeset-size: 1em;
     --typeset-leading: var(--ag-leading);
     --typeset-flow: 1.25em;
@@ -224,7 +224,7 @@
     &:where(ul.contains-task-list:not(:has(> li:not(.task-list-item)))) {
       padding-inline-start: 0.25em;
     }
-    &:where(li.task-list-item > input[type="checkbox"]) {
+    &:where(li.task-list-item > input[type="checkbox"], li.task-list-item > p > input[type="checkbox"]) {
       margin-inline-end: 0.5em;
       vertical-align: -0.1em;
       accent-color: var(--color-primary, currentColor);
@@ -361,7 +361,7 @@
     &:where(figcaption, caption) {
       color: var(--typeset-muted);
       font-size: 0.875em;
-      text-align: center;
+      text-align: start;
       margin-block-start: calc(0.75em / 0.875);
     }
     &:where(caption) {

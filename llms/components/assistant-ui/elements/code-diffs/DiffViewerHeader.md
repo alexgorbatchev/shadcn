@@ -40,6 +40,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### ShadcnPreset
+
+```tsx
+{
+    globals: { preset: "shadcn" }
+}
+```
+
+### ExtraContent
+
+```tsx
+{
+    args: { children: <span>2 kept</span> }
+}
+```
+
 ### CompactDark
 
 ```tsx

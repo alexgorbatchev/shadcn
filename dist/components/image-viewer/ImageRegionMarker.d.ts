@@ -42,8 +42,8 @@ export interface IImageRegionMarkerBadgeProps extends ComponentProps<"div"> {
     interactive?: boolean;
 }
 /**
- * Holds an interactive control, such as a comment-count button, beside an `ImageRegionMarker`. It carries the
- * marker's outline and halo, so its edge stays visible on light and dark screenshots. Position it with `position`
+ * Holds an interactive control, such as a comment-count button, beside an `ImageRegionMarker`. Inside a marker it
+ * carries that marker's outline colour and halo, so its edge stays visible on light and dark screenshots. Position it with `position`
  * relative to the marker's box; it receives pointer events although the marker does not, unless `interactive` is
  * `false`.
  */

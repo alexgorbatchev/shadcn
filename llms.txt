@@ -124,6 +124,7 @@ Generated from the public package exports and Storybook sources.
 - [SharedConversation](./llms/components/assistant-ui/elements/conversations/SharedConversation.md)
 - [ThreadList](./llms/components/assistant-ui/elements/conversations/ThreadList.md)
 - [ThreadSearch](./llms/components/assistant-ui/elements/conversations/ThreadSearch.md)
+- [UserBubble](./llms/components/assistant-ui/elements/conversations/UserBubble.md)
 
 ## assistant-ui/elements/data-visualization
 
@@ -440,6 +441,7 @@ Generated from the public package exports and Storybook sources.
 - [Questionnaire](./llms/components/forms/Questionnaire.md)
 - [RadioGroup](./llms/components/forms/RadioGroup.md)
 - [RichTextEditor](./llms/components/forms/RichTextEditor.md)
+- [SearchField](./llms/components/forms/SearchField.md)
 - [Select](./llms/components/forms/Select.md)
 - [SettingsSection](./llms/components/forms/SettingsSection.md)
 - [Slider](./llms/components/forms/Slider.md)

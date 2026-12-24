@@ -16,7 +16,7 @@ import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, Button, Direc
 ```tsx
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
-import { SaveIcon } from "lucide-react";
+import { CheckIcon, EyeIcon, InfoIcon, SaveIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -29,7 +29,10 @@ Tooltip
 
 ```tsx
 (args) => (<Tooltip {...args}>
-      <TooltipTrigger render={<Button variant="outline"/>}>Hover or focus</TooltipTrigger>
+      <TooltipTrigger render={<Button variant="outline"/>}>
+        <EyeIcon data-icon="inline-start"/>
+        Hover or focus
+      </TooltipTrigger>
       <TooltipContent>Save your changes.</TooltipContent>
     </Tooltip>)
 ```
@@ -57,7 +60,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Tooltip {...args}>
-      <TooltipTrigger render={<Button variant="outline"/>}>Below</TooltipTrigger>
+      <TooltipTrigger render={<Button variant="outline"/>}>
+        <InfoIcon data-icon="inline-start"/>
+        Below
+      </TooltipTrigger>
       <TooltipContent side="bottom">Additional information.</TooltipContent>
     </Tooltip>)
 }
@@ -68,7 +74,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Tooltip {...args}>
-      <TooltipTrigger render={<Button />}>Callback hint</TooltipTrigger>
+      <TooltipTrigger render={<Button />}>
+        <InfoIcon data-icon="inline-start"/>
+        Callback hint
+      </TooltipTrigger>
       <TooltipContent className={(state) => (state.open ? "min-w-80" : "min-w-0")}>
         Native callback hint.
       </TooltipContent>
@@ -89,7 +98,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     ],
     render: () => (<div className="p-32">
       <Tooltip>
-        <TooltipTrigger render={<Button variant="outline"/>}>RTL hint</TooltipTrigger>
+        <TooltipTrigger render={<Button variant="outline"/>}>
+          <InfoIcon data-icon="inline-start"/>
+          RTL hint
+        </TooltipTrigger>
         <TooltipContent side="bottom" align="start">
           معلومات إضافية عن المشروع
         </TooltipContent>
@@ -105,9 +117,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: () => (<Tooltip<string>>
       {({ payload }) => (<div className="flex gap-4 p-32">
           <TooltipTrigger<string> payload="Alpha" render={<Button />}>
+            <EyeIcon data-icon="inline-start"/>
             Preview Alpha
           </TooltipTrigger>
           <TooltipTrigger<string> payload="Beta" render={<Button />}>
+            <EyeIcon data-icon="inline-start"/>
             Preview Beta
           </TooltipTrigger>
           <TooltipContent>Project: {payload?.toUpperCase()}</TooltipContent>
@@ -269,6 +283,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <Tooltip>
         <TooltipTrigger render={<span tabIndex={0} aria-label="Feature availability" className="inline-block w-fit"/>}>
           <Button variant="outline" disabled>
+            <CheckIcon data-icon="inline-start"/>
             Unavailable save
           </Button>
         </TooltipTrigger>
@@ -286,6 +301,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <Tooltip>
         <TooltipTrigger render={<span tabIndex={0} aria-label="Feature availability" className="inline-block w-fit"/>}>
           <Button variant="outline" disabled>
+            <CheckIcon data-icon="inline-start"/>
             Unavailable save
           </Button>
         </TooltipTrigger>
@@ -310,7 +326,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => (<TooltipProvider delay={150}>
       <Tooltip {...args}>
-        <TooltipTrigger render={<Button />}>Delayed hint</TooltipTrigger>
+        <TooltipTrigger render={<Button />}>
+          <InfoIcon data-icon="inline-start"/>
+          Delayed hint
+        </TooltipTrigger>
         <TooltipContent>Delay completed.</TooltipContent>
       </Tooltip>
     </TooltipProvider>)

@@ -1,10 +1,10 @@
 import {
   VoiceOrb3
-} from "../../../chunk-6ah8y5w4.js";
+} from "../../../chunk-0nwdz5sh.js";
 import"../../../chunk-jy57625a.js";
 import"../../../chunk-3kb1gkke.js";
 import"../../../chunk-dpedhp0c.js";
-import"../../../chunk-hfz4zr92.js";
+import"../../../chunk-sz57pn6b.js";
 export {
   VoiceOrb3 as VoiceOrb
 };
