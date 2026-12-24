@@ -18,6 +18,9 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
     await expect(canvas.getByTestId("SyntaxHighlighter")).toHaveTextContent("const ready = true;");
+    // The first block on a page renders before its language loads, so the colours must arrive afterwards.
+    const keyword = await canvas.findByText("const", { selector: "span" });
+    await expect(getComputedStyle(keyword).color).not.toBe(getComputedStyle(canvasElement).color);
   },
 };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };

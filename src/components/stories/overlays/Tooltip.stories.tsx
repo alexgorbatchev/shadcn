@@ -172,7 +172,7 @@ export const Payload: Story = {
 };
 
 type HintSide = NonNullable<ComponentProps<typeof TooltipContent>["side"]>;
-type PhysicalSide = "top" | "bottom" | "left" | "right";
+type PhysicalSide = Exclude<HintSide, "inline-start" | "inline-end">;
 interface PlacementHintProps {
   side: HintSide;
 }

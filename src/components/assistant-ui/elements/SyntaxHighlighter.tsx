@@ -1,4 +1,4 @@
-import type { CSSProperties, JSX } from "react";
+import { useMemo, type CSSProperties, type JSX } from "react";
 import { PrismAsyncLight } from "react-syntax-highlighter";
 import { makePrismAsyncLightSyntaxHighlighter } from "@assistant-ui/react-syntax-highlighter";
 import type { SyntaxHighlighterProps } from "@assistant-ui/react-markdown";
@@ -57,13 +57,27 @@ const SemanticSyntaxHighlighter = makePrismAsyncLightSyntaxHighlighter({
   style: semanticPrismTheme,
   customStyle: syntaxHighlighterCustomStyle,
 });
-export function SyntaxHighlighter(props: SyntaxHighlighterProps): JSX.Element {
+type HighlighterComponents = SyntaxHighlighterProps["components"];
+
+/**
+ * Markdown memoizes its `pre` and `code` by their source node alone. The node stays the same when the tokens arrive
+ * after the first render, so leaving it out is what lets the coloured code replace the plain code.
+ */
+function withoutSourceNode({ Pre, Code }: HighlighterComponents): HighlighterComponents {
+  return {
+    Pre: (props) => <Pre {...props} node={undefined} />,
+    Code: (props) => <Code {...props} node={undefined} />,
+  };
+}
+
+export function SyntaxHighlighter({ components, ...props }: SyntaxHighlighterProps): JSX.Element {
+  const tokenComponents = useMemo(() => withoutSourceNode(components), [components]);
   return (
     <div
       data-testid="SyntaxHighlighter"
       className="overflow-hidden rounded-md border border-border/50 [.aui-code-header-root+&]:rounded-t-none [.aui-code-header-root+&]:border-t-0"
     >
-      <SemanticSyntaxHighlighter {...props} />
+      <SemanticSyntaxHighlighter {...props} components={tokenComponents} />
     </div>
   );
 }
