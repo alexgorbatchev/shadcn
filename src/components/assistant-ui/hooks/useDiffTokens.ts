@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import type { ThemedToken } from "shiki/core";
 import { bundledLanguages } from "shiki/langs";
 import { findBundled, getHighlighter, semanticCodeTheme } from "../utils/codeHighlighter.js";
-import type { DiffTokens, IParsedDiffLine } from "../utils/diffViewer/types.js";
+import type { DiffTokens, IDiffToken, IParsedDiffLine } from "../utils/diffViewer/types.js";
 
 const NO_TOKENS: DiffTokens = new Map();
 /** Tokenizing runs on the main thread, so a longer diff stays plain. */
@@ -20,7 +19,7 @@ async function tokenizeDiff(hunks: readonly (readonly IParsedDiffLine[])[], lang
   if (!input) return NO_TOKENS;
   const highlighter = await getHighlighter("javascript");
   await highlighter.loadLanguage(input);
-  const tokens = new Map<IParsedDiffLine, readonly ThemedToken[]>();
+  const tokens = new Map<IParsedDiffLine, readonly IDiffToken[]>();
   for (const hunk of hunks) {
     for (const changed of ["del", "add"] as const) {
       const side = hunk.filter((line) => line.type === "normal" || line.type === changed);
