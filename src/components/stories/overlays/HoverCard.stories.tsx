@@ -93,6 +93,11 @@ function ProfilePreview({
   );
 }
 
+/** A popup sits on whole pixels and its trigger, as wide as its text, may not, so they can be half a pixel apart. */
+function expectWithinHalfPixel(actual: number, expected: number) {
+  expect(Math.abs(actual - expected)).toBeLessThanOrEqual(0.5);
+}
+
 async function openProfilePreview(canvasElement: HTMLElement) {
   const trigger = within(canvasElement).getByRole("link", { name: "Alex's profile" });
   await userEvent.hover(trigger);
@@ -123,7 +128,7 @@ export const RightToLeftEndAligned: Story = {
     const { trigger, popup } = await openProfilePreview(canvasElement);
     await expect(getComputedStyle(popup).direction).toBe("rtl");
     await waitFor(() =>
-      expect(popup.getBoundingClientRect().left).toBeCloseTo(trigger.getBoundingClientRect().left, 0),
+      expectWithinHalfPixel(popup.getBoundingClientRect().left, trigger.getBoundingClientRect().left),
     );
     await closeProfilePreview(trigger, popup);
   },
@@ -134,7 +139,7 @@ export const RightToLeftInlineStart: Story = {
     const { trigger, popup } = await openProfilePreview(canvasElement);
     await expect(getComputedStyle(popup).direction).toBe("rtl");
     await waitFor(() =>
-      expect(popup.getBoundingClientRect().left - trigger.getBoundingClientRect().right).toBeCloseTo(8, 0),
+      expectWithinHalfPixel(popup.getBoundingClientRect().left - trigger.getBoundingClientRect().right, 8),
     );
     await closeProfilePreview(trigger, popup);
   },
@@ -145,7 +150,7 @@ export const RightToLeftInlineEnd: Story = {
     const { trigger, popup } = await openProfilePreview(canvasElement);
     await expect(getComputedStyle(popup).direction).toBe("rtl");
     await waitFor(() =>
-      expect(trigger.getBoundingClientRect().left - popup.getBoundingClientRect().right).toBeCloseTo(8, 0),
+      expectWithinHalfPixel(trigger.getBoundingClientRect().left - popup.getBoundingClientRect().right, 8),
     );
     await closeProfilePreview(trigger, popup);
   },
@@ -156,9 +161,9 @@ export const Bottom: Story = {
   play: async ({ canvasElement }) => {
     const { trigger, popup } = await openProfilePreview(canvasElement);
     await waitFor(() =>
-      expect(popup.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom).toBeCloseTo(8, 0),
+      expectWithinHalfPixel(popup.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom, 8),
     );
-    await expect(popup.getBoundingClientRect().left).toBeCloseTo(trigger.getBoundingClientRect().left, 0);
+    expectWithinHalfPixel(popup.getBoundingClientRect().left, trigger.getBoundingClientRect().left);
     await expect(await within(popup).findByRole("img", { name: "Alex" })).toBeVisible();
     await closeProfilePreview(trigger, popup);
   },
@@ -168,7 +173,7 @@ export const Top: Story = {
   play: async ({ canvasElement }) => {
     const { trigger, popup } = await openProfilePreview(canvasElement);
     await waitFor(() =>
-      expect(trigger.getBoundingClientRect().top - popup.getBoundingClientRect().bottom).toBeCloseTo(8, 0),
+      expectWithinHalfPixel(trigger.getBoundingClientRect().top - popup.getBoundingClientRect().bottom, 8),
     );
     await closeProfilePreview(trigger, popup);
   },
@@ -178,7 +183,7 @@ export const Left: Story = {
   play: async ({ canvasElement }) => {
     const { trigger, popup } = await openProfilePreview(canvasElement);
     await waitFor(() =>
-      expect(trigger.getBoundingClientRect().left - popup.getBoundingClientRect().right).toBeCloseTo(8, 0),
+      expectWithinHalfPixel(trigger.getBoundingClientRect().left - popup.getBoundingClientRect().right, 8),
     );
     await closeProfilePreview(trigger, popup);
   },
@@ -188,7 +193,7 @@ export const Right: Story = {
   play: async ({ canvasElement }) => {
     const { trigger, popup } = await openProfilePreview(canvasElement);
     await waitFor(() =>
-      expect(popup.getBoundingClientRect().left - trigger.getBoundingClientRect().right).toBeCloseTo(8, 0),
+      expectWithinHalfPixel(popup.getBoundingClientRect().left - trigger.getBoundingClientRect().right, 8),
     );
     await closeProfilePreview(trigger, popup);
   },
@@ -198,7 +203,7 @@ export const EndAligned: Story = {
   play: async ({ canvasElement }) => {
     const { trigger, popup } = await openProfilePreview(canvasElement);
     await waitFor(() =>
-      expect(popup.getBoundingClientRect().right).toBeCloseTo(trigger.getBoundingClientRect().right, 0),
+      expectWithinHalfPixel(popup.getBoundingClientRect().right, trigger.getBoundingClientRect().right),
     );
     await closeProfilePreview(trigger, popup);
   },
@@ -293,7 +298,7 @@ export const RightToLeft: Story = {
     await waitFor(() => expect(text).toBeVisible());
     await expect(getComputedStyle(text).direction).toBe("rtl");
     await waitFor(() =>
-      expect(text.parentElement!.getBoundingClientRect().right).toBeCloseTo(trigger.getBoundingClientRect().right, 0),
+      expectWithinHalfPixel(text.parentElement!.getBoundingClientRect().right, trigger.getBoundingClientRect().right),
     );
     await userEvent.unhover(trigger);
     await waitFor(() => expect(text).not.toBeInTheDocument());
