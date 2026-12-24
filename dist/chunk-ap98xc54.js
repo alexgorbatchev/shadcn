@@ -1,6 +1,6 @@
 import {
   parseShortcut
-} from "./chunk-3ys6d5wj.js";
+} from "./chunk-dmdveak3.js";
 
 // src/components/command-core/constants.ts
 var SEQUENCE_TIMEOUT_MS = 1500;

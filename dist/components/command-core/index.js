@@ -3,17 +3,17 @@ import {
   flattenEntries,
   formatShortcut2,
   rankEntries2
-} from "../../chunk-3ys6d5wj.js";
+} from "../../chunk-dmdveak3.js";
 import {
   SEQUENCE_TIMEOUT_MS,
   isCharacterStep,
   isCharacterShortcut2,
   isReservedShortcut2,
   recordShortcut2
-} from "../../chunk-13exzzb0.js";
+} from "../../chunk-ap98xc54.js";
 import {
   createPaletteModel2
-} from "../../chunk-16r83avq.js";
+} from "../../chunk-3tytyh05.js";
 
 // src/components/command-core/createCommands.ts
 import { detectPlatform } from "@tanstack/hotkeys";

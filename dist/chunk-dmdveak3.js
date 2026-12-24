@@ -71,6 +71,9 @@ function foldText(text) {
 function splitWords(text) {
   return text.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 }
+function sortKeys(shortcut) {
+  return foldText(shortcut).split(/\s+/).map((step) => step.split(/\+(?=.)/).sort().join("+")).join(" ");
+}
 function startsWords(labelWords, words) {
   const unused = [...labelWords];
   return words.every((word) => {
@@ -87,7 +90,7 @@ function rankEntry(entry, query, platform, parentLabel) {
   const match = (rank, matchedKeyword) => ({ entry, rank, parentLabel, matchedKeyword });
   const isShortcut = entry.activeShortcuts.some((shortcut) => {
     const { steps, text } = formatShortcut2(shortcut, platform);
-    return [text, steps.map((step) => step.join("+")).join(" ")].some((name) => foldText(name) === query);
+    return [text, steps.map((step) => step.join("+")).join(" ")].some((name) => sortKeys(name) === sortKeys(query));
   });
   if (isShortcut)
     return match(RANKS.shortcut);

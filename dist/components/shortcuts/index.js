@@ -15,7 +15,7 @@ import {
   formatShortcut2,
   foldText,
   rankEntries2
-} from "../../chunk-3ys6d5wj.js";
+} from "../../chunk-dmdveak3.js";
 import {
   SHOW_SHORTCUTS_ID,
   EDIT_SHORTCUTS_ID,
@@ -28,7 +28,7 @@ import {
   useCommand2,
   ShortcutKeys2,
   ShortcutHint2
-} from "../../chunk-wh712b29.js";
+} from "../../chunk-6h0dfhbd.js";
 import"../../chunk-sxtd0s9r.js";
 import"../../chunk-t6mtjy35.js";
 import {
@@ -86,7 +86,7 @@ import {
   isCharacterShortcut2,
   isReservedShortcut2,
   recordShortcut2
-} from "../../chunk-13exzzb0.js";
+} from "../../chunk-ap98xc54.js";
 import {
   Switch2
 } from "../../chunk-q2fb44gj.js";

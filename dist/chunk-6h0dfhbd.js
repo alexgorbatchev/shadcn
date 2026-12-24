@@ -1,6 +1,6 @@
 import {
   formatShortcut2
-} from "./chunk-3ys6d5wj.js";
+} from "./chunk-dmdveak3.js";
 import {
   Kbd2,
   KbdGroup2

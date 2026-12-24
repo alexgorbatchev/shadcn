@@ -1,7 +1,7 @@
 import {
   flattenEntries,
   rankEntries2
-} from "./chunk-3ys6d5wj.js";
+} from "./chunk-dmdveak3.js";
 
 // src/components/command-core/createPaletteModel.ts
 function groupItems(items, limit) {
