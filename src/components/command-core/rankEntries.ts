@@ -12,7 +12,7 @@ export interface IRankedEntry {
   matchedKeyword?: string;
 }
 
-const RANKS = { shortcut: 0, start: 1, wordStarts: 2, label: 3, keyword: 4, detail: 5 } as const;
+const RANKS = { shortcut: 0, start: 1, wordStarts: 2, label: 3, keywordStart: 4, keyword: 5, detail: 6 } as const;
 
 /** Text without case or accents, so "resume" finds "Résumé". */
 export function foldText(text: string): string {
@@ -57,8 +57,13 @@ function rankEntry(
     (word) => label.includes(word) || keywords.some(({ text }) => text.includes(word)),
   );
   if (isKeywordMatch) {
-    const unseen = words.find((word) => !label.includes(word)) ?? "";
-    return match(RANKS.keyword, keywords.find(({ text }) => text.includes(unseen))?.keyword);
+    const unseen = words.filter((word) => !label.includes(word));
+    const startsKeyword = (word: string) =>
+      keywords.find(({ text }) => splitWords(text).some((part) => part.startsWith(word)));
+    const [first = ""] = unseen;
+    // "wall" is a better answer to "wal" than "drywall" is.
+    if (unseen.every(startsKeyword)) return match(RANKS.keywordStart, startsKeyword(first)?.keyword);
+    return match(RANKS.keyword, keywords.find(({ text }) => text.includes(first))?.keyword);
   }
   const detail = foldText(
     [label, ...entry.keywords, entry.description, entry.group].filter((part) => part !== undefined).join(" "),

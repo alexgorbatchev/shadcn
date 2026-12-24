@@ -420,6 +420,30 @@ describe("dialogs", () => {
     expect(ran).toEqual(["delete"]);
   });
 
+  test("opened beside the page share its shortcuts, and opened over it do not", () => {
+    mount('<dialog id="dialog"><button>OK</button><input /></dialog>');
+    const dialog = getElement("dialog");
+    if (!(dialog instanceof HTMLDialogElement)) throw new TypeError("The fixture has no dialog");
+    const [button, field] = [...dialog.children];
+    if (!button || !field) throw new TypeError("The fixture's dialog is empty");
+    const commands = start();
+    commands.add([factory_command("next", "J"), factory_command("save", "Mod+S")]);
+    const pressBoth = (target: Element): readonly string[] => {
+      ran = [];
+      press("j", { code: "KeyJ" }, target);
+      press("s", { code: "KeyS", ctrlKey: true }, target);
+      return ran;
+    };
+    dialog.show();
+    expect(pressBoth(button)).toEqual(["next", "save"]);
+    expect(pressBoth(document.body)).toEqual(["next", "save"]);
+    expect(pressBoth(field)).toEqual(["save"]);
+    dialog.close();
+    dialog.showModal();
+    expect(pressBoth(button)).toEqual([]);
+    expect(pressBoth(document.body)).toEqual([]);
+  });
+
   test("leave the page its shortcuts while focus is on it", () => {
     mount('<div role="dialog"></div><div id="target" tabindex="0"></div>');
     const commands = start();
@@ -574,6 +598,24 @@ describe("changes", () => {
     count = 3;
     commands.refresh();
     expect(listener).toHaveBeenCalledTimes(2);
+  });
+
+  test("wait to be read until someone asks, so commands can be added before the state they need exists", () => {
+    let selection: readonly string[] | undefined;
+    const commands = factory_commands({
+      context: () => {
+        if (!selection) throw new TypeError("The app has not started");
+        return { selection };
+      },
+    });
+    commands.add([factory_command("delete", "Delete", { label: (context) => `Delete ${context.selection.length}` })]);
+    commands.refresh();
+    selection = ["one"];
+    expect(commands.getEntry("delete")?.label).toBe("Delete 1");
+    expect(commands.getEntries()).toBe(commands.getEntries());
+    selection = ["one", "two"];
+    commands.refresh();
+    expect(commands.getEntries()[0]?.label).toBe("Delete 2");
   });
 });
 

@@ -62,6 +62,17 @@ export function isTextKey(step: ParsedHotkeyChord, platform: ShortcutPlatform): 
   return !step.meta && (platform === "mac" || !step.alt);
 }
 
+/** Whether a dialog leaves the page behind it usable, as a panel opened with `show()` does. */
+function isNonModal(element: Element): boolean {
+  if (element.localName !== "dialog") return false;
+  try {
+    return !element.matches(":modal");
+  } catch {
+    // A DOM without `:modal`, such as a test's, cannot tell; the dialog keeps its keys.
+    return false;
+  }
+}
+
 function isOpen(element: Element): boolean {
   return !element.hasAttribute("data-closed") && !element.closest("[hidden], [inert], [aria-hidden='true']");
 }
@@ -71,10 +82,12 @@ function isOpen(element: Element): boolean {
  * still has the keyboard then. A dialog that leaves focus on the page behind it does not.
  */
 export function findOverlay({ path, document }: IKeyPlace): Element | undefined {
-  const around = path.find((element) => element.matches(OVERLAY));
+  const around = path.find((element) => element.matches(OVERLAY) && !isNonModal(element));
   if (around) return around;
   const isFocusLost = path.every((element) => element === document.body || element === document.documentElement);
-  return isFocusLost ? [...document.querySelectorAll(DIALOG)].filter(isOpen).at(-1) : undefined;
+  return isFocusLost
+    ? [...document.querySelectorAll(DIALOG)].filter((dialog) => isOpen(dialog) && !isNonModal(dialog)).at(-1)
+    : undefined;
 }
 
 /** Whether the key belongs to what has focus, so the shortcut must not take it. */

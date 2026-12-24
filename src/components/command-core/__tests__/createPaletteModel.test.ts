@@ -68,6 +68,20 @@ describe("commands", () => {
     expect(read(model)).toEqual([]);
   });
 
+  test("put a keyword that starts with what was typed before one that only contains it", () => {
+    const commands = factory_commands();
+    commands.add([
+      factory_command("inside", "F1", { label: "Ceiling", keywords: ["add", "drywall"] }),
+      factory_command("start", "F2", { label: "Parallel", keywords: ["add", "align walls"] }),
+    ]);
+    const model = createPaletteModel(commands);
+    model.setQuery("wal");
+    expect(read(model)).toEqual([[undefined, ["Parallel", "Ceiling"]]]);
+    expect(find(model, "Parallel").matchedKeyword).toBe("align walls");
+    model.setQuery("add wal");
+    expect(read(model)).toEqual([[undefined, ["Parallel", "Ceiling"]]]);
+  });
+
   test("show as many as fit in a group and count the rest", () => {
     const commands = factory_commands();
     commands.add(["A", "B", "C"].map((label) => factory_command(label, "F1", { label })));

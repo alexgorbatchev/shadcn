@@ -68,6 +68,8 @@ export function createCommands<TContext>({
   let entries: readonly ICommandEntry[] = [];
   let hiddenEntries: readonly ICommandEntry[] = [];
   let signature = "";
+  /** Whether the entries are older than the last change; they are read again when someone asks for them. */
+  let isStale = false;
 
   const getRules = (): IShortcutRules => ({
     platform,
@@ -97,7 +99,8 @@ export function createCommands<TContext>({
     return [...found.values()];
   };
 
-  const refresh = (): void => {
+  const readEntries = (): void => {
+    isStale = false;
     const context = readContext();
     const next = resolveLayers(getOpenLayers(), context);
     const nextHidden = [...layers].some((layer) => layer.isExclusive)
@@ -109,6 +112,17 @@ export function createCommands<TContext>({
     entries = next;
     hiddenEntries = nextHidden;
     for (const listener of listeners) listener();
+  };
+
+  // An app adds its commands while it starts, before the state they depend on exists, so nothing is read until then.
+  const refresh = (): void => {
+    isStale = true;
+    if (listeners.size > 0) readEntries();
+  };
+
+  const getEntries = (): readonly ICommandEntry[] => {
+    if (isStale) readEntries();
+    return entries;
   };
 
   const findCommand = (id: string, context: TContext): ICommand<TContext> | undefined => {
@@ -258,8 +272,8 @@ export function createCommands<TContext>({
       refusalListeners.add(listener);
       return () => void refusalListeners.delete(listener);
     },
-    getEntries: () => entries,
-    getEntry: (id) => flattenEntries([...entries, ...hiddenEntries]).find(({ entry }) => entry.id === id)?.entry,
+    getEntries,
+    getEntry: (id) => flattenEntries([...getEntries(), ...hiddenEntries]).find(({ entry }) => entry.id === id)?.entry,
     run: (id, trigger = "script") => runById(id, readContext(), trigger),
     capture,
     refresh,
