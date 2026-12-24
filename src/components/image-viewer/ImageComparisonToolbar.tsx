@@ -336,8 +336,9 @@ export function ImageComparisonToolbar({
                   aria-hidden="true"
                   className="mx-[3px] size-2.5 shrink-0 rounded-xs bg-warning/10 ring-1 ring-background outline-2 outline-offset-1 outline-warning"
                 />
-                <span className="hidden @md:inline">Changed region</span>
-                <span aria-hidden="true" className="hidden @md:inline">
+                {/* On a wide stage this text would push the bar onto a second line, and the count beside it says the same. */}
+                <span className="hidden @md:inline @5xl:hidden @7xl:inline">Changed region</span>
+                <span aria-hidden="true" className="hidden @md:inline @5xl:hidden @7xl:inline">
                   ·
                 </span>
               </span>
