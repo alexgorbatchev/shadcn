@@ -438,7 +438,7 @@ function ImageViewport({
 import { MinusIcon, MoveHorizontalIcon, PlusIcon, ScanIcon } from "lucide-react";
 
 // src/components/image-viewer/phoneControlClasses.ts
-var phoneControlClasses = cn2("in-data-[density=touch]:max-sm:[--ag-control-gap:6px] in-data-[density=touch]:max-sm:[--ag-control-x:10px]", "in-data-[density=touch]:max-[22.5rem]:[--ag-control-gap:4px]", "max-[23.25rem]:[&_[data-icon]]:hidden");
+var phoneControlClasses = cn2("in-data-[density=touch]:max-sm:[--ag-control-gap:6px] in-data-[density=touch]:max-sm:[--ag-control-x:10px]", "in-data-[density=touch]:max-[22.5rem]:[--ag-control-gap:4px]", "max-[21rem]:[&_[data-icon]]:hidden in-data-[density=touch]:max-[23.25rem]:[&_[data-icon]]:hidden");
 
 // src/components/image-viewer/ImageZoomControl.tsx
 import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
@@ -1957,7 +1957,8 @@ function formatSize(size) {
   return `${size.width} × ${size.height}`;
 }
 var segmentClasses = "w-full *:grow @md:w-fit @md:*:grow-0";
-var tightSegmentClasses = cn2(segmentClasses, "in-data-[density=touch]:@max-md:[--ag-control-gap:6px] in-data-[density=touch]:@max-md:[--ag-control-x:10px]", "@max-[20.25rem]:[&_svg]:hidden");
+var tightSegmentClasses = cn2(segmentClasses, "in-data-[density=touch]:@max-md:[--ag-control-gap:6px] in-data-[density=touch]:@max-md:[--ag-control-x:10px]");
+var iconSegmentClasses = cn2(tightSegmentClasses, "@max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden");
 function ImageComparisonToolbar({
   mode,
   onModeChange,
@@ -2015,7 +2016,7 @@ function ImageComparisonToolbar({
               size: "sm",
               spacing: 0,
               density,
-              className: tightSegmentClasses,
+              className: iconSegmentClasses,
               children: [
                 /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
                   value: "toggle",
@@ -2186,7 +2187,7 @@ function ImageComparisonToolbar({
               zoom,
               onZoomChange,
               density,
-              className: tightSegmentClasses
+              className: iconSegmentClasses
             })
           }),
           /* @__PURE__ */ jsxs10("div", {
