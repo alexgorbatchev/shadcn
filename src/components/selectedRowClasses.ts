@@ -5,4 +5,4 @@
  * below 4.5:1.
  */
 export const selectedRowClasses =
-  "[--row-lead:1px] [&:dir(rtl)]:[--row-lead:-1px] [&:is([aria-selected=true],[data-state=selected])]:bg-primary/10 [&:is([aria-selected=true],[data-state=selected])]:shadow-[inset_calc(3*var(--row-lead))_0_0_var(--primary)] [&:is([aria-selected=true],[data-state=selected])]:hover:bg-primary/10";
+  "[--row-lead:1px] rtl:[--row-lead:-1px] [&:is([aria-selected=true],[data-state=selected])]:bg-primary/10 [&:is([aria-selected=true],[data-state=selected])]:shadow-[inset_calc(3*var(--row-lead))_0_0_var(--primary)] [&:is([aria-selected=true],[data-state=selected])]:hover:bg-primary/10";

@@ -4,6 +4,7 @@ import { extendTailwindMerge } from "tailwind-merge";
 const mergeClasses = extendTailwindMerge({
   extend: {
     theme: {
+      radius: ["mark"],
       spacing: [
         "control",
         "control-xs",

@@ -1563,7 +1563,7 @@ ol[data-aui="map"] {
   color: color-mix(in oklab, var(--destructive) 55%, currentColor);
 }
 
-[data-aui="checkbox"][data-aui-variant="switch"]:dir(rtl) input:checked::before {
+[data-aui="checkbox"][data-aui-variant="switch"]:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) input:checked::before {
   transform: translateX(-1rem);
 }
 @media (prefers-reduced-motion: reduce) {

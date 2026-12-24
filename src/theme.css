@@ -32,6 +32,7 @@
   --color-warning-foreground: var(--warning-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
+  --color-track: var(--track);
   --color-ring: var(--ring);
   --color-frame-edge: var(--frame-edge);
   --color-frame-halo: var(--frame-halo);
@@ -52,6 +53,8 @@
   --text-sm: var(--ag-control-text);
   --text-base: var(--ag-text);
   --text-lg: var(--ag-heading);
+  /* Marks of 12px and less, such as a legend square or a heat cell: a larger corner would turn them into dots. */
+  --radius-mark: 2px;
   --radius-xs: var(--ag-radius-xs);
   --radius-sm: var(--ag-radius-sm);
   --radius-md: var(--ag-radius-md);
@@ -64,8 +67,8 @@
   --spacing-control-lg: calc(var(--ag-control-h) + 4px);
   --spacing-control-x: var(--ag-control-x);
   /* An icon looks lighter than text, so its side of a control sits slightly closer to the edge in every density. */
-  --spacing-control-icon-x: max(8px, calc(var(--ag-control-x) - 2px));
-  --spacing-control-sm-icon-x: max(6px, calc(var(--ag-control-x) - 4px));
+  --spacing-control-icon-x: max(5px, calc(var(--ag-control-x) - 2px));
+  --spacing-control-sm-icon-x: max(4px, calc(var(--ag-control-x) - 4px));
   --spacing-control-y: var(--ag-control-y);
   --spacing-control-gap: var(--ag-control-gap);
   --spacing-tag: var(--ag-tag-h);
@@ -147,6 +150,7 @@
     --chart-5: #d55181;
     --border: #353b44;
     --input: #6f7783;
+    --track: #626a76;
     --ring: #ff5cd6;
     --frame-edge: rgb(255 255 255 / 0.34);
     --media-edge: var(--input);
@@ -187,6 +191,7 @@
     --chart-5: #d55181;
     --border: #353b44;
     --input: #6f7783;
+    --track: #626a76;
     --ring: #ff5cd6;
     --frame-edge: rgb(255 255 255 / 0.34);
     --media-edge: var(--input);
@@ -227,6 +232,7 @@
     --chart-5: #e87ba4;
     --border: #c7ccd4;
     --input: #747c88;
+    --track: #8d95a1;
     --ring: #b8168c;
     --frame-edge: rgb(0 0 0 / 0.42);
     --media-edge: var(--input);
@@ -270,6 +276,7 @@
       --chart-5: #e87ba4;
       --border: #c7ccd4;
       --input: #747c88;
+      --track: #8d95a1;
       --ring: #b8168c;
       --frame-edge: rgb(0 0 0 / 0.42);
       --media-edge: var(--input);
@@ -317,6 +324,7 @@
     --destructive-foreground: oklch(0.145 0 0);
     --border: oklch(1 0 0 / 10%);
     --input: oklch(1 0 0 / 40%);
+    --track: oklch(1 0 0 / 36%);
     --ring: oklch(0.556 0 0);
     --chart-1: oklch(0.488 0.243 264.376);
     --chart-2: oklch(0.696 0.17 162.48);
@@ -356,6 +364,7 @@
     /* Upstream draws control outlines at 1.26:1 on white, which leaves an empty checkbox or field barely visible; a
        control's boundary needs 3:1 (WCAG 2.2 SC 1.4.11). Dividers keep the upstream colour in --border. */
     --input: oklch(0.64 0 0);
+    --track: oklch(0.66 0 0);
     /* Upstream uses oklch(0.708 0 0), about 2.6:1 on white; a focus indicator needs 3:1 (WCAG 2.2 SC 1.4.11), so this
        takes the darkest upstream neutral step that clears it, about 4.7:1 (README, design presets). */
     --ring: oklch(0.556 0 0);
@@ -436,7 +445,7 @@
     --ag-tag-x: 4px;
     --ag-panel-padding: 8px;
     --ag-panel-padding-sm: 6px;
-    --ag-field-gap: 8px;
+    --ag-field-gap: 14px;
     --ag-section-gap: 16px;
     /* A list row never shrinks below one carrying a 16px icon, so a trimmed text-only label keeps the same row
        height as its icon-bearing neighbours. */
@@ -501,6 +510,12 @@
 
   * {
     @apply border-border;
+  }
+  /* Every focusable element shows the theme's ring, never the browser's own black or white outline. A component that
+     draws its focus another way sets outline-none. */
+  :where(:focus-visible) {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
   }
   body {
     position: relative;
@@ -615,7 +630,7 @@
     #000 calc(100% - var(--scroll-fade-e, 0px)),
     transparent 100%
   );
-  &:dir(rtl) {
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
     --scroll-fade-inline: linear-gradient(
       to left,
       transparent 0,
@@ -697,7 +712,7 @@
   -webkit-text-fill-color: var(--shimmer-text-fill, transparent);
   animation: tw-shimmer var(--shimmer-duration, 2s) linear infinite;
 
-  &:dir(rtl) {
+  &:where(:dir(rtl), [dir="rtl"], [dir="rtl"] *) {
     animation-direction: reverse;
   }
 
@@ -933,13 +948,15 @@
   }
 }
 
-/* Marks the target a jump went to: a light 2px line against the element, then a dark 2px line outside it. Against any
+/* Marks the target a jump went to: a 2px gap, a light 2px line, then a dark 2px line outside it. Against any
    colour one of the two keeps at least 3:1. Forced colours drop the shadow, so both lines become one Highlight
    outline. */
 @utility target-emphasis {
   outline: 2px solid var(--target-emphasis);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 2px var(--target-emphasis-contrast);
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 2px var(--background),
+    0 0 0 4px var(--target-emphasis-contrast);
 
   @media (forced-colors: active) {
     outline: 4px solid Highlight;
