@@ -809,6 +809,49 @@ function GridReflowExample(): ReactElement {
  * Grid stacks by its own width, not the viewport's: `columns` is a maximum, and the grid shows only as many columns as
  * fit at 240 px each, so cards never squeeze into unreadable slivers or clip their badges on a phone.
  */
+/** Tabs wider than a phone scroll within the page, and a tab reached by keyboard comes into view. */
+export const WideTabsOnPhone: Story = {
+  args: {
+    spec: {
+      root: "tabs",
+      elements: {
+        tabs: {
+          type: "Tabs",
+          props: {
+            defaultValue: "summary",
+            tabs: [
+              { label: "Summary", value: "summary" },
+              { label: "Architecture", value: "architecture" },
+              { label: "Task lifecycle", value: "lifecycle" },
+              { label: "Phases and open questions", value: "phases" },
+            ],
+          },
+        },
+      },
+    },
+  },
+  decorators: [
+    (Story) => (
+      <div data-testid="phone" className="w-80">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const phone = canvas.getByTestId("phone");
+    await expect(phone.scrollWidth).toBeLessThanOrEqual(phone.clientWidth + 4);
+    const last = canvas.getByRole("tab", { name: "Phases and open questions" });
+    await expect(last.getBoundingClientRect().right).toBeGreaterThan(phone.getBoundingClientRect().right);
+    await userEvent.click(canvas.getByRole("tab", { name: "Summary" }));
+    await userEvent.keyboard("{End}");
+    await waitFor(() => expect(last).toHaveFocus());
+    await waitFor(() =>
+      expect(last.getBoundingClientRect().right).toBeLessThanOrEqual(phone.getBoundingClientRect().right + 4),
+    );
+  },
+};
+
 export const GridReflow: Story = {
   render: () => <GridReflowExample />,
   play: async ({ canvasElement }) => {

@@ -32,13 +32,23 @@ export const JsonTabs = ({ props, children, bindings, emit }: BaseComponentProps
         emit("change");
       }}
     >
-      <TabsList>
-        {tabs.map((tab) => (
-          <TabsTrigger key={tab.value} value={tab.value}>
-            {tab.label}
-          </TabsTrigger>
-        ))}
-      </TabsList>
+      {/* Tabs wider than the page scroll sideways here instead of widening it; the padding leaves room for focus rings. */}
+      <div
+        data-slot="json-tabs-scroller"
+        className="-m-1 flex scroll-fade-x no-scrollbar overflow-x-auto overscroll-x-contain p-1"
+      >
+        <TabsList
+          className="shrink-0"
+          // Moving focus between tabs does not scroll, so a tab reached by keyboard would stay out of sight.
+          onFocus={(event) => event.target.scrollIntoView({ block: "nearest", inline: "nearest" })}
+        >
+          {tabs.map((tab) => (
+            <TabsTrigger key={tab.value} value={tab.value}>
+              {tab.label}
+            </TabsTrigger>
+          ))}
+        </TabsList>
+      </div>
       {hasPanels &&
         tabs.map((tab, index) => (
           <TabsContent key={tab.value} value={tab.value} keepMounted>
