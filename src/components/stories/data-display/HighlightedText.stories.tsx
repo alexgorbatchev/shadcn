@@ -65,7 +65,7 @@ export const WrappedMatch: Story = {
   args: { text: "Call the dental plan today.", terms: ["dental plan"] },
   decorators: [
     (Story) => (
-      <div style={{ width: "17ch" }}>
+      <div style={{ width: "8ch" }}>
         <Story />
       </div>
     ),

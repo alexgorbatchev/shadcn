@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { RecommendationCard } from "../../../../assistant-ui/elements/RecommendationCard.js";
+import { DensityProvider } from "../../../../DensityProvider.js";
 const meta: Meta<typeof RecommendationCard> = {
   component: RecommendationCard,
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/RecommendationCard",
@@ -73,9 +74,12 @@ export const NarrowActions: Story = {
   args: CustomActions.args,
   decorators: [
     (Story) => (
-      <div className="w-76">
-        <Story />
-      </div>
+      // The width at which the two buttons no longer share a line depends on the text size.
+      <DensityProvider density="comfortable">
+        <div className="w-76">
+          <Story />
+        </div>
+      </DensityProvider>
     ),
   ],
   play: async ({ canvasElement }) => {

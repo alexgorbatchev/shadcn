@@ -479,7 +479,7 @@ export const ReadOnly: Story = {
   },
 };
 export const RTL: Story = {
-  args: { dir: "rtl" },
+  args: { dir: "rtl", density: "comfortable" },
   play: async (context) => {
     await Search.play?.(context);
     const canvas = within(context.canvasElement);
