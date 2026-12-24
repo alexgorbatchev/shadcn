@@ -553,7 +553,9 @@
     *,
     *::before,
     *::after {
-      animation-duration: 0s !important;
+      /* Not 0s: a zero duration also freezes scroll-driven animations at their end, so scroll fades mark the wrong
+         edge. Those follow the user's own scrolling and must keep working. */
+      animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0s !important;
       scroll-behavior: auto !important;

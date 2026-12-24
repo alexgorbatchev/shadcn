@@ -213,8 +213,9 @@ export const CompactPortal: Story = {
     const { trigger, popup } = await openProfilePreview(canvasElement);
     await expect(getComputedStyle(popup).fontSize).toBe("12px");
     await expect(getComputedStyle(popup).paddingTop).toBe("8px");
-    await expect(Number.parseFloat(getComputedStyle(popup).animationDuration)).toBe(
+    await expect(Number.parseFloat(getComputedStyle(popup).animationDuration)).toBeCloseTo(
       0.1 * Number(!canvasElement.ownerDocument.defaultView!.matchMedia("(prefers-reduced-motion: reduce)").matches),
+      3,
     );
     await closeProfilePreview(trigger, popup);
   },

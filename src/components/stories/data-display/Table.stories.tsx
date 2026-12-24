@@ -125,6 +125,7 @@ export const Compact: Story = {
 };
 export const ComfortableLines: Story = {
   ...Default,
+  globals: { density: "comfortable" },
   play: async (context) => {
     await Default.play?.(context);
     const cell = within(context.canvasElement).getByRole("cell", { name: "INV-001" });

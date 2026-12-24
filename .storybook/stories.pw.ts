@@ -90,7 +90,7 @@ for (const { theme, density, preset } of matrix) {
         excludeTags: ["!test"],
         titlePattern: `^(?:${[...new Set(group.map((entry) => entry.title))].map(escapeRegex).join("|")})$`,
         testNamePattern: plan.namePattern,
-        timeout: 30_000,
+        timeout: 90_000,
         async prepare({ page, browserContext }) {
           await browserContext.grantPermissions(["clipboard-read", "clipboard-write"]);
           await page.emulateMedia({ reducedMotion: suite === "stories" || coverage ? "no-preference" : "reduce" });

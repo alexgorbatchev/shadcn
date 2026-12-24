@@ -186,6 +186,8 @@ function SiblingHeightDetection(): ReactElement {
 
 /** Sibling buttons of different heights on one row are reported until they share a size (visual QA "sizing"). */
 export const SiblingHeightsAreReported: Story = {
+  // The reported heights are the ones of this density.
+  globals: { density: "comfortable" },
   render: () => <SiblingHeightDetection />,
   play: async ({ canvasElement, userEvent }) => {
     await expect(findMismatchedSiblingHeights(canvasElement)).toEqual([

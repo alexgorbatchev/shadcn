@@ -252,6 +252,12 @@ function PhoneTabs({ items, tabs, moreLabel, moreContent }: PhoneTabsProps): Rea
   );
 }
 
+/** Plain text has no icon to shrink to, so it hides, still read by screen readers, while the sidebar shows only icons. */
+function hideTextWhenCollapsed(content: ReactNode): ReactNode {
+  if (typeof content !== "string") return content;
+  return <span className="min-w-0 truncate group-data-[collapsible=icon]:sr-only">{content}</span>;
+}
+
 type SidebarNavigationProps = {
   groups: readonly AppShellNavigationGroup[];
 };
@@ -407,12 +413,12 @@ function AppShell({
       data-scroll="none"
     >
       <Sidebar collapsible="icon" position="container">
-        <SidebarHeader>{brand}</SidebarHeader>
+        <SidebarHeader>{hideTextWhenCollapsed(brand)}</SidebarHeader>
         <SidebarContent>
           <SidebarNavigation groups={groups} />
         </SidebarContent>
         {topBar ? (
-          sidebarFooter && <SidebarFooter>{sidebarFooter}</SidebarFooter>
+          sidebarFooter && <SidebarFooter>{hideTextWhenCollapsed(sidebarFooter)}</SidebarFooter>
         ) : (
           <SidebarFooter>
             {/* A row on wide screens; stacked with the toggle last when the sidebar collapses to icons. */}
@@ -420,7 +426,7 @@ function AppShell({
               data-slot="app-shell-sidebar-footer"
               className="flex min-w-0 items-center gap-control-gap group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch"
             >
-              {sidebarFooter && <div className="flex min-w-0 items-center">{sidebarFooter}</div>}
+              {sidebarFooter && <div className="flex min-w-0 items-center">{hideTextWhenCollapsed(sidebarFooter)}</div>}
               <SidebarTrigger className="ms-auto group-data-[collapsible=icon]:ms-0 max-md:hidden" />
             </div>
           </SidebarFooter>

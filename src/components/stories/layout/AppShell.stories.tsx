@@ -51,6 +51,12 @@ export const Default: Story = {
     const toggle = canvas.getByRole("button", { name: "Toggle Sidebar" });
     await userEvent.click(toggle);
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    // Collapsed to icons, plain text in the header and footer hides instead of spilling over the content.
+    const sidebar = canvas.getByRole("complementary");
+    await waitFor(() => expect(sidebar.getBoundingClientRect().width).toBe(48));
+    for (const text of ["Acme", "Your account"]) {
+      await expect(within(sidebar).getByText(text).getBoundingClientRect().width).toBeLessThanOrEqual(1);
+    }
     await userEvent.click(toggle);
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
   },

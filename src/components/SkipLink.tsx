@@ -22,7 +22,7 @@ function SkipLink({ targetId, className, children = "Skip to content", ...props 
       // Pinned to the top start corner and moved above the viewport until it has keyboard focus. Screen readers still
       // reach it; button padding would defeat a 1px visually-hidden box.
       className={cn(
-        "fixed start-2 top-2 z-50 not-focus-visible:-translate-y-[calc(100%+1rem)] motion-safe:transition-transform",
+        "fixed start-2 top-2 z-50 min-h-6 not-focus-visible:-translate-y-[calc(100%+1rem)] motion-safe:transition-transform",
         className,
       )}
       {...props}

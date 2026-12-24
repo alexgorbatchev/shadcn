@@ -162,7 +162,8 @@ export const HiddenKeepsRowSizes: Story = {
     await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     await expect(container.querySelectorAll("tr").length).toBeLessThan(30);
     container.hidden = false;
-    await expect(await canvas.findByRole("cell", { name: "Item 0" })).toBeVisible();
+    // Measuring again can replace the row between finding it and checking it.
+    await waitFor(() => expect(canvas.getByRole("cell", { name: "Item 0" })).toBeVisible());
     await expect(viewport.scrollHeight).toBe(height);
     await expect(canvas.getAllByRole("row").length).toBeLessThan(30);
     await expectNoWindowErrors(errors);
