@@ -81,10 +81,12 @@ Standalone Bun/TypeScript React component package with a local Storybook preview
 - Read-only fields look read-only and cannot be resized.
 - Open a field's popup at the full width of the field by default.
 - When a toolbar does not fit, use `Toolbar`, which moves its last controls into an overflow menu; never clip or scroll them.
-- Build each control on this package's own component when one does the job, such as `Select`, `Command`, `Progress`, `Meter`, `Spinner`, `Badge` or `CopyButton`. Extend that component when it falls short instead of rebuilding its behavior or look.
+- Build each control on this package's own component when one does the job, such as `Select`, `Command`, `SearchField`, `Progress`, `Meter`, `Spinner`, `Badge` or `CopyButton`. Extend that component when it falls short instead of rebuilding its behavior or look.
 - Draw icons with `lucide-react`, never with unicode characters or emoji.
 - Put text that shares a line, such as a menu label and its keyboard shortcut, on one baseline with a clear gap between the two.
 - Give a control that stands alone, such as a carousel arrow or a Close button, the large hit area (`hitArea="large"` on `Button`). A scroll container clips focus rings and hit areas, so leave room for them inside it.
+- Show keyboard focus as one complete 2px ring everywhere: a control with a border colours it and adds `ring-1`, anything without a border takes `ring-2` or the theme's default outline.
+- Paint field surfaces with `bg-field` and the empty part of a meter, slider or switch with `bg-track`, so both keep their contrast in each preset.
 - Keep control boundaries at 3:1 contrast or more and text at 4.5:1 in both presets; `just test-contrast` covers text in both.
 - Drive pointer-following effects, such as the Card `hero` spotlight (`useCardSpotlight` with the `card-spotlight` theme utility), by writing CSS variables to the element once per animation frame; never store pointer positions in React state. While the pointer is inside, recompute on scroll, viewport resize, and element resize; browsers send no pointer events when content moves under a stationary pointer. Leave forced colors to the browser, which drops gradient backgrounds and restores the native border; never opt out with `forced-color-adjust`.
 
