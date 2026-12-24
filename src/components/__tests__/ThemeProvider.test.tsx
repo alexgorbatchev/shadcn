@@ -6,6 +6,8 @@ import { ThemeProvider, type IThemeProviderProps } from "../ThemeProvider";
 import { Button } from "../Button";
 import { DensityProvider } from "../DensityProvider";
 import { Dialog, DialogContent, DialogTitle, DialogTrigger } from "../Dialog";
+import { THEME_PRESETS } from "../../theme/constants";
+import { contrast, minimumBoundaryContrast, paint } from "../../../.storybook/controlBoundary";
 import { useTheme } from "../../hooks/useTheme";
 import type { Density } from "../../density/types";
 import "../../../.storybook/preview.css";
@@ -100,3 +102,74 @@ test("keeps the shadcn preset when controlled mode and density change", async ()
   );
   expect(document.documentElement.dataset.themePreset).toBe("shadcn");
 });
+
+const colorPresets = THEME_PRESETS.map(({ value }) => value).filter(
+  (value) => value !== "devhost" && value !== "shadcn",
+);
+
+function Swatches(): ReactElement {
+  return (
+    <div data-testid="page" className="bg-background">
+      {["bg-chart-1", "bg-chart-2", "bg-chart-3", "bg-chart-4", "bg-chart-5", "bg-track", "bg-input", "bg-ring"].map(
+        (color) => (
+          <i key={color} data-swatch={color} className={color} />
+        ),
+      )}
+    </div>
+  );
+}
+
+test.each(["light", "dark"] as const)("every preset paints a palette of its own in %s mode", async (theme) => {
+  const screen = await render(<ThemeExample forcedTheme={theme} />);
+  const button = screen.getByRole("button", { name: "Sample action" }).element();
+  const { fontFamily, borderRadius } = getComputedStyle(button);
+  const palettes = new Set<string>();
+  for (const { value } of THEME_PRESETS) {
+    await screen.rerender(<ThemeExample forcedTheme={theme} preset={value} />);
+    await expect.element(screen.getByRole("status")).toHaveTextContent(`${value} / ${theme}`);
+    const root = getComputedStyle(document.documentElement);
+    palettes.add(`${root.getPropertyValue("--background")} ${root.getPropertyValue("--primary")}`);
+    if (value === "shadcn") continue;
+    expect(getComputedStyle(button).fontFamily, value).toBe(fontFamily);
+    expect(getComputedStyle(button).borderRadius, value).toBe(borderRadius);
+  }
+  expect(palettes.size).toBe(THEME_PRESETS.length);
+});
+
+test.each(colorPresets.flatMap((preset) => (["light", "dark"] as const).map((theme) => [preset, theme] as const)))(
+  "chart marks, tracks, field borders and the focus ring stand out at 3:1 in %s, %s",
+  async (preset, theme) => {
+    const screen = await render(
+      <ThemeProvider forcedTheme={theme} preset={preset}>
+        <Swatches />
+      </ThemeProvider>,
+    );
+    const container = screen.getByTestId("page").element();
+    const surface = paint(getComputedStyle(container).backgroundColor, [255, 255, 255]);
+    const failures = [...container.querySelectorAll<HTMLElement>("[data-swatch]")]
+      .map((swatch) => {
+        const ratio = contrast(paint(getComputedStyle(swatch).backgroundColor, surface), surface);
+        return [swatch.dataset["swatch"], Number(ratio.toFixed(2))] as const;
+      })
+      .filter(([, ratio]) => ratio < minimumBoundaryContrast);
+    expect(failures).toEqual([]);
+  },
+);
+
+test.each(["shadcn", "signal"] as const)(
+  "a link button is underlined at rest in %s, whose primary colour can match the text",
+  async (preset) => {
+    const screen = await render(
+      <ThemeProvider forcedTheme="light" preset={preset}>
+        <Button variant="link">Read more</Button>
+        <Button variant="ghost" size="inline">
+          Show all
+        </Button>
+      </ThemeProvider>,
+    );
+    for (const name of ["Read more", "Show all"])
+      expect(getComputedStyle(screen.getByRole("button", { name }).element()).textDecorationLine, name).toBe(
+        "underline",
+      );
+  },
+);

@@ -76,7 +76,7 @@ export function ConversationSearch({
         {active && (
           <div className={cn(field, "fade-in animate-in rounded-md px-3 py-2 text-sm leading-relaxed duration-200")}>
             <span className="text-muted-foreground">{active.before}</span>
-            <mark className="rounded-sm bg-warning/35 px-0.5 text-foreground">{active.match}</mark>
+            <mark className="rounded-sm bg-warning/25 px-0.5 text-foreground">{active.match}</mark>
             <span className="text-muted-foreground">{active.after}</span>
           </div>
         )}

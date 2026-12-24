@@ -66,7 +66,7 @@ export function ContextBreakdown({
               aria-hidden
               className={cn("size-2 shrink-0 rounded-full forced-color-adjust-none", segmentTones[segment.tone])}
             />
-            <span className="text-foreground/70 min-w-0 flex-1 truncate text-base">{segment.label}</span>
+            <span className="text-muted-foreground min-w-0 flex-1 truncate text-base">{segment.label}</span>
             <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>{fmt(segment.tokens)}</span>
           </div>
         ))}

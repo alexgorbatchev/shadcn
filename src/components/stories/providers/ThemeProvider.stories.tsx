@@ -1,9 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import { Field, FieldLabel } from "../../Field";
+import { OptionSelect } from "../../OptionSelect";
 import { ThemeProvider } from "../../ThemeProvider";
 import { ThemeControlsExample } from "../helpers";
 import { useState } from "react";
-import type { ThemeMode } from "../../../theme/types";
+import { useTheme } from "../../../hooks/useTheme";
+import { THEME_PRESETS } from "../../../theme/constants";
+import type { ThemeMode, ThemePreset } from "../../../theme/types";
 
 const meta: Meta<typeof ThemeProvider> = {
   title: "@alexgorbatchev/shadcn/components/providers/ThemeProvider",
@@ -102,5 +106,41 @@ export const Controlled: Story = {
     await expect(canvas.getByRole("status")).toHaveTextContent(
       "Preference: system. Resolved palette: " + canvasElement.ownerDocument.documentElement.dataset.theme + ".",
     );
+  },
+};
+
+/** `THEME_PRESETS` lists every design by name, so an app can offer the choice and pass it to `preset`. */
+export const PresetPicker: Story = {
+  globals: { preset: "tokyo-night", theme: "dark" },
+  render: function Example() {
+    const { resolvedTheme } = useTheme();
+    const [preset, setPreset] = useState<ThemePreset>("tokyo-night");
+    return (
+      <ThemeProvider preset={preset} forcedTheme={resolvedTheme}>
+        <Field className="max-w-64 p-4">
+          <FieldLabel htmlFor="preset">Theme</FieldLabel>
+          <OptionSelect
+            id="preset"
+            width="full"
+            options={THEME_PRESETS}
+            value={preset}
+            onValueChange={(value) => {
+              const next = THEME_PRESETS.find((option) => option.value === value);
+              if (next) setPreset(next.value);
+            }}
+          />
+        </Field>
+      </ThemeProvider>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const root = canvasElement.ownerDocument.documentElement;
+    await waitFor(() => expect(root).toHaveAttribute("data-theme-preset", "tokyo-night"));
+    const background = getComputedStyle(root).getPropertyValue("--background");
+    await userEvent.click(canvas.getByRole("combobox", { name: "Theme" }));
+    await userEvent.click(await within(canvasElement.ownerDocument.body).findByRole("option", { name: "Nord" }));
+    await waitFor(() => expect(root).toHaveAttribute("data-theme-preset", "nord"));
+    await expect(getComputedStyle(root).getPropertyValue("--background")).not.toBe(background);
   },
 };

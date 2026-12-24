@@ -39,6 +39,21 @@ test("remeasures ANSI contrast after the actual theme commits", async () => {
   );
 });
 
+test("remeasures ANSI contrast when a page sets only the preset attribute", async () => {
+  render(
+    <ThemeProvider forcedTheme="dark">
+      <TerminalBlock command="review" variant="ink" lines={["\u001b[31mred\u001b[0m"]} visibleCount={1} done />
+    </ThemeProvider>,
+  );
+  const ratio = () =>
+    new Color(getComputedStyle(screen.getByText("red")).color).contrastWCAG21(
+      getComputedStyle(screen.getByTestId("TerminalBlock")).backgroundColor,
+    );
+  await waitFor(() => expect(ratio()).toBeGreaterThanOrEqual(4.5));
+  document.documentElement.dataset.themePreset = "nord";
+  await waitFor(() => expect(ratio()).toBeGreaterThanOrEqual(4.5));
+});
+
 test("disconnects native theme observers when terminal fragments unmount", () => {
   const disconnect = vi.spyOn(MutationObserver.prototype, "disconnect");
   const observe = vi.spyOn(MutationObserver.prototype, "observe");

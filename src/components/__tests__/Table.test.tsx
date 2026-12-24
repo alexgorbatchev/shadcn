@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { expect, onTestFinished, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { commands, userEvent } from "vitest/browser";
+import { THEME_PRESETS } from "../../theme/constants";
 import { contrast, minimumBoundaryContrast, paint, surfaceBehind } from "../../../.storybook/controlBoundary";
 import type { Density } from "../../density/types";
 import type { ThemePreset } from "../../theme/types";
@@ -66,7 +67,7 @@ function ringOutset(row: HTMLElement): number {
   return Number.parseFloat(outlineOffset) + Number.parseFloat(outlineWidth);
 }
 
-const presets = ["devhost", "shadcn"] as const;
+const presets = THEME_PRESETS.map(({ value }) => value);
 const themes = ["light", "dark"] as const;
 const densities = ["compact", "comfortable", "desktop", "touch"] as const;
 const appearances = presets.flatMap((preset) =>

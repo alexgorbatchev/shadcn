@@ -2,6 +2,7 @@ import type { ReactElement } from "react";
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
+import { THEME_PRESETS } from "../../theme/constants";
 import type { Density } from "../../density/types";
 import { Badge } from "../Badge";
 import { Alert, AlertDescription, AlertTitle } from "../Alert";
@@ -31,7 +32,7 @@ import "../../../.storybook/preview.css";
 
 const DENSITIES: readonly Density[] = ["compact", "comfortable", "desktop", "touch"];
 const THEMES = ["light", "dark"] as const;
-const PRESETS = ["devhost", "shadcn"] as const;
+const PRESETS = THEME_PRESETS.map(({ value }) => value);
 const OPTIONS = [
   { value: "bun", label: "Bun" },
   { value: "node", label: "Node.js" },

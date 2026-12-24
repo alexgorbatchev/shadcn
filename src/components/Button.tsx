@@ -38,8 +38,9 @@ const buttonVariants = cva(
           "bg-success text-success-foreground hover:bg-success/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         warning:
           "bg-warning text-warning-foreground hover:bg-warning/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        // The shadcn preset has a black or white primary colour, which alone does not tell a link from text.
-        link: "text-primary underline-offset-4 hover:underline in-data-[theme-preset=shadcn]:underline",
+        // The shadcn and signal presets have a near-black or white primary colour in at least one mode, which alone does
+        // not tell a link from text.
+        link: "text-primary underline-offset-4 hover:underline in-data-[theme-preset=shadcn]:underline in-data-[theme-preset=signal]:underline",
       },
       hitArea: { control: "", large: "relative touch-target-large" },
       size: {
@@ -75,7 +76,8 @@ const buttonVariants = cva(
       {
         variant: "ghost",
         size: "inline",
-        className: "text-primary underline-offset-4 hover:bg-transparent hover:underline",
+        className:
+          "text-primary underline-offset-4 hover:bg-transparent hover:underline in-data-[theme-preset=shadcn]:underline in-data-[theme-preset=signal]:underline",
       },
     ],
     defaultVariants: {

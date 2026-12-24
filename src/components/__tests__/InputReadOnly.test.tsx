@@ -1,15 +1,13 @@
 import { render } from "vitest-browser-react";
 import { expect, test } from "vitest";
 import "../../../.storybook/preview.css";
+import { THEME_PRESETS } from "../../theme/constants.js";
 import { Input } from "../Input.js";
 import { ThemeProvider } from "../ThemeProvider.js";
 
-const APPEARANCES = [
-  ["devhost", "light"],
-  ["devhost", "dark"],
-  ["shadcn", "light"],
-  ["shadcn", "dark"],
-] as const;
+const APPEARANCES = THEME_PRESETS.flatMap(({ value }) =>
+  (["light", "dark"] as const).map((theme) => [value, theme] as const),
+);
 
 test.each(APPEARANCES)("mutes a read-only field but not a file picker in %s %s", async (preset, theme) => {
   const screen = await render(

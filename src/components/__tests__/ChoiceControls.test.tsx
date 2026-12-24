@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
+import { THEME_PRESETS } from "../../theme/constants";
 import type { Density } from "../../density/types";
 import { Checkbox } from "../Checkbox";
 import { DensityProvider } from "../DensityProvider";
@@ -17,7 +18,7 @@ import { Toggle } from "../Toggle";
 import "../../../.storybook/preview.css";
 
 const DENSITIES: readonly Density[] = ["compact", "comfortable", "desktop", "touch"];
-const PRESETS = ["devhost", "shadcn"] as const;
+const PRESETS = THEME_PRESETS.map(({ value }) => value);
 const APPEARANCES = PRESETS.flatMap((preset) => (["light", "dark"] as const).map((theme) => [preset, theme] as const));
 const LONG_LABEL = "Hold the rollout until every instance reports that it is healthy again";
 

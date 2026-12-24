@@ -3,6 +3,7 @@ import type { ReactElement } from "react";
 import { expect, test } from "vitest";
 import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
+import { THEME_PRESETS } from "../../theme/constants";
 import { contrast, minimumBoundaryContrast, paint, surfaceBehind } from "../../../.storybook/controlBoundary";
 import { ChoiceTable } from "../ChoiceTable";
 import { DensityProvider } from "../DensityProvider";
@@ -76,7 +77,7 @@ function look(row: Element): { background: string; edge: string } {
   return { background: backgroundColor, edge: boxShadow };
 }
 
-const appearances = (["devhost", "shadcn"] as const).flatMap((preset) =>
+const appearances = THEME_PRESETS.flatMap(({ value: preset }) =>
   (["light", "dark"] as const).map((theme) => ({ preset, theme })),
 );
 

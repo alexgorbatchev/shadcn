@@ -160,7 +160,7 @@ export function CanvasSplitLine({ heading, ...props }: ICanvasSplitLineProps): J
       data-slot="canvas-split-line"
       className={cn(
         "fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-base leading-relaxed duration-300",
-        heading ? "text-foreground/95 font-medium" : "text-foreground/65",
+        heading ? "text-foreground/95 font-medium" : "text-muted-foreground",
       )}
       {...props}
     />

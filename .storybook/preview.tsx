@@ -2,6 +2,7 @@ import type { Preview } from "@storybook/react-vite";
 import { PreviewFrame } from "./PreviewFrame";
 import { ThemedDocsContainer } from "./components/ThemedDocsContainer";
 import { expect } from "storybook/test";
+import { THEME_PRESETS } from "../src/theme/constants";
 import { findBorderlessTextButtons } from "./controlBoundary";
 import { findMismatchedSiblingHeights } from "./controlHeights";
 import "./preview.css";
@@ -20,10 +21,7 @@ const preview: Preview = {
         title: "Design",
         icon: "paintbrush",
         dynamicTitle: true,
-        items: [
-          { value: "devhost", title: "Devhost" },
-          { value: "shadcn", title: "shadcn (Neutral)" },
-        ],
+        items: THEME_PRESETS.map(({ value, label }) => ({ value, title: label })),
       },
     },
     theme: {
@@ -67,7 +65,7 @@ const preview: Preview = {
   decorators: [
     (Story, context) => (
       <PreviewFrame
-        preset={context.globals.preset === "shadcn" ? "shadcn" : "devhost"}
+        preset={THEME_PRESETS.find(({ value }) => value === context.globals.preset)?.value}
         theme={context.globals.theme === "light" ? "light" : context.globals.theme === "system" ? "system" : "dark"}
         density={
           context.globals.density === "compact" || context.globals.density === "touch"

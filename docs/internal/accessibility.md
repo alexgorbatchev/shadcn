@@ -1,6 +1,6 @@
 ---
 created_on: 2026-10-09 11:00
-last_modified: 2026-12-23 11:30
+last_modified: 2026-12-24 11:10
 status: current
 ---
 
@@ -14,7 +14,7 @@ For contributors checking the component catalog, Storybook runs axe-core's `colo
 just test-contrast
 ```
 
-The command uses headless Chromium through `@alexgorbatchev/storybook-test-runner-bun`, with native reduced-motion preference to measure settled content. It runs all stories tagged `test` in light and dark themes, each at comfortable and compact density with the default `devhost` preset, and at comfortable density with the `shadcn` preset. Story-specific globals and component density overrides still apply. The command starts and stops its own Storybook server with a separate dependency cache. Each configuration uses four workers with a fresh browser context per component, then runs InputGroup and Table serially because they use Chromium's shared native clipboard. The regular and reduced-motion interaction suites retain their existing browser preferences. Axe runs after each play and fails the command on contrast violations; the Accessibility panel retains its own audit.
+The command uses headless Chromium through `@alexgorbatchev/storybook-test-runner-bun`, with native reduced-motion preference to measure settled content. It runs all stories tagged `test` in light and dark themes, each at comfortable and compact density with the default `devhost` preset, and at comfortable density with the `shadcn` preset. The remaining presets change color variables alone, so the comfortable `devhost` visit to each story switches through them and repeats the scan for each instead of rendering the story again. Story-specific globals and component density overrides still apply. The command starts and stops its own Storybook server with a separate dependency cache. Each configuration uses four workers with a fresh browser context per component, then runs InputGroup and Table serially because they use Chromium's shared native clipboard. The regular and reduced-motion interaction suites retain their existing browser preferences. Axe runs after each play and fails the command on contrast violations; the Accessibility panel retains its own audit.
 
 For a focused run:
 

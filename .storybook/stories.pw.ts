@@ -6,6 +6,7 @@ import type axe from "axe-core";
 import type { PreviewWeb } from "storybook/preview-api";
 import type { Renderer } from "storybook/internal/types";
 import { z } from "zod";
+import { THEME_PRESETS } from "../src/theme/constants";
 import { selectStoryFiles } from "../scripts/planStorybookTests";
 import { reportBrowserCoverage } from "./reportBrowserCoverage";
 import { createCoverageMap, type CoverageMapData } from "istanbul-lib-coverage";
@@ -30,10 +31,14 @@ const matrix =
         ["comfortable", "compact"].map((density) => ({ theme, density, preset: "devhost" })),
       )
     : [{ theme: "dark", density: "comfortable", preset: "devhost" }];
-// The shadcn preset changes colours, not sizes, so its text contrast is measured at one density.
+// The shadcn preset also changes the font and corners, so it renders every story itself, at one density.
 if (suite === "contrast") {
   matrix.push(...["light", "dark"].map((theme) => ({ theme, density: "comfortable", preset: "shadcn" })));
 }
+// The remaining presets change colour variables alone, so one comfortable visit to a story measures all of them.
+const colorPresets = THEME_PRESETS.map(({ value }) => value).filter(
+  (value) => value !== "devhost" && value !== "shadcn",
+);
 
 for (const { theme, density, preset } of matrix) {
   test(`${suite}: ${theme} ${density}${preset === "devhost" ? "" : ` ${preset}`}`, async ({
@@ -143,6 +148,28 @@ for (const { theme, density, preset } of matrix) {
               ).violations,
           );
           expect(violations, `${story.title}: ${story.name}: color contrast`).toEqual([]);
+          if (suite === "contrast" && preset === "devhost" && density === "comfortable") {
+            const failures = await page.evaluate(async (presets) => {
+              const root = document.documentElement;
+              const original = root.dataset.themePreset;
+              const found: string[] = [];
+              for (const value of presets) {
+                root.dataset.themePreset = value;
+                // Components that measure the theme, such as terminal text, react to the attribute and render again.
+                await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+                for (const animation of document.getAnimations())
+                  if (animation instanceof CSSTransition) animation.finish();
+                const result = await window.axe.run(document.body, {
+                  runOnly: { type: "rule", values: ["color-contrast"] },
+                });
+                for (const { nodes } of result.violations)
+                  for (const node of nodes) found.push(`${value}: ${node.html}: ${node.any[0]?.message ?? ""}`);
+              }
+              root.dataset.themePreset = original;
+              return found;
+            }, colorPresets);
+            expect(failures, `${story.title}: ${story.name}: color contrast in the colour presets`).toEqual([]);
+          }
           if (suite === "visual") {
             await page.evaluate(() => document.fonts.ready);
             const source = files.get(story.id);

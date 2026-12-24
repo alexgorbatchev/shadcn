@@ -32,11 +32,14 @@ export function TerminalAnsiFragment({ fragment }: ITerminalAnsiFragmentProps): 
     const observer = new MutationObserver(measure);
     observer.observe(element.ownerDocument.documentElement, {
       attributes: true,
-      attributeFilter: ["class", "style", "data-theme"],
+      attributeFilter: ["class", "style", "data-theme", "data-theme-preset"],
     });
     const root = element.getRootNode();
     if (root instanceof ShadowRoot)
-      observer.observe(root.host, { attributes: true, attributeFilter: ["class", "style", "data-theme"] });
+      observer.observe(root.host, {
+        attributes: true,
+        attributeFilter: ["class", "style", "data-theme", "data-theme-preset"],
+      });
     return () => observer.disconnect();
   }, [foreground, background, fragment.isDim]);
   return (
