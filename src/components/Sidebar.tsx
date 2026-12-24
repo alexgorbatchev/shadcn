@@ -608,6 +608,11 @@ function SidebarMenuButton({
   );
 }
 
+// Centres a part at the end of a menu row on the row's button: half of what the button's height leaves over around the
+// part's own `--row-end-size`. The button is as tall as its size and the density make it, and never below the target.
+const menuRowEndClassName =
+  "[--row-h:var(--ag-control-h)] peer-data-[size=lg]/menu-button:[--row-h:calc(var(--ag-control-h)_+_4px)] peer-data-[size=sm]/menu-button:[--row-h:calc(var(--ag-control-h)_-_2px)] [--row-end-top:calc((max(var(--row-h),var(--ag-target-min))_-_var(--row-end-size))_/_2)]";
+
 function SidebarMenuAction({
   analytics,
   density,
@@ -629,7 +634,9 @@ function SidebarMenuAction({
       {
         type: type ?? (render ? undefined : "button"),
         className: cn(
-          "absolute top-0.5 end-1 flex aspect-square w-control-xs items-center justify-center rounded-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-colors motion-reduce:transition-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground top-0.5 peer-data-[size=lg]/menu-button:top-1.5 peer-data-[size=sm]/menu-button:top-0 after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-1 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+          menuRowEndClassName,
+          "[--row-end-size:calc(var(--ag-control-h)_-_4px)]",
+          "absolute top-(--row-end-top) end-1 flex aspect-square w-control-xs items-center justify-center rounded-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-colors motion-reduce:transition-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-1 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
           showOnHover &&
             "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0",
           className,
@@ -653,7 +660,9 @@ function SidebarMenuBadge({ density, className, ...props }: ComponentProps<"div"
       data-slot="sidebar-menu-badge"
       data-sidebar="menu-badge"
       className={cn(
-        "pointer-events-none absolute end-1 flex h-5 min-w-control-xs items-center justify-center rounded-sm px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground top-0.5 peer-data-[size=lg]/menu-button:top-1.5 peer-data-[size=sm]/menu-button:top-0 peer-data-active/menu-button:text-sidebar-accent-foreground",
+        menuRowEndClassName,
+        "[--row-end-size:1.25rem]",
+        "pointer-events-none absolute top-(--row-end-top) end-1 flex h-5 min-w-control-xs items-center justify-center rounded-sm px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground",
         className,
       )}
       {...props}

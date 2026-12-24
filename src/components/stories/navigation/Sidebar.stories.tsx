@@ -826,3 +826,57 @@ export const RightComfortableDensity: Story = {
   args: { side: "right" },
   globals: { density: "comfortable", theme: "light" },
 };
+
+const menuRowSizes = ["sm", "default", "lg"] as const;
+const menuRowDensities = ["compact", "comfortable", "touch"] as const;
+
+// A count or an action at the end of a row shares the row's vertical centre at every button size and density.
+export const RowEndAlignment: Story = {
+  render: () => (
+    <SidebarProvider>
+      <div className="flex w-64 flex-col gap-section">
+        {menuRowDensities.map((density) => (
+          <DensityProvider key={density} density={density}>
+            <SidebarMenu aria-label={`${density} rows`}>
+              {menuRowSizes.map((size) => (
+                <SidebarMenuItem key={size}>
+                  <SidebarMenuButton size={size}>
+                    <FileIcon aria-hidden />
+                    <span>{`Count, ${size}`}</span>
+                  </SidebarMenuButton>
+                  <SidebarMenuBadge>3</SidebarMenuBadge>
+                </SidebarMenuItem>
+              ))}
+              {menuRowSizes.map((size) => (
+                <SidebarMenuItem key={size}>
+                  <SidebarMenuButton size={size}>
+                    <FileIcon aria-hidden />
+                    <span>{`Action, ${size}`}</span>
+                  </SidebarMenuButton>
+                  <SidebarMenuAction aria-label={`Add to ${size}, ${density}`} onClick={fn()}>
+                    <PlusIcon />
+                  </SidebarMenuAction>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </DensityProvider>
+        ))}
+      </div>
+    </SidebarProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    const middleOf = (element: Element): number => {
+      const { top, height } = element.getBoundingClientRect();
+      return top + height / 2;
+    };
+    const canvas = within(canvasElement);
+    const offsets: Record<string, number> = {};
+    for (const density of menuRowDensities) {
+      for (const item of within(canvas.getByRole("list", { name: `${density} rows` })).getAllByRole("listitem")) {
+        const [row, end] = [item.firstElementChild!, item.lastElementChild!];
+        offsets[`${density}: ${row.textContent}`] = Math.round(Math.abs(middleOf(end) - middleOf(row)) * 10) / 10;
+      }
+    }
+    await expect(Object.entries(offsets).filter(([, offset]) => offset > 0.5)).toEqual([]);
+  },
+};
