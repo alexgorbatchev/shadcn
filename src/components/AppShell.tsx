@@ -252,10 +252,17 @@ function PhoneTabs({ items, tabs, moreLabel, moreContent }: PhoneTabsProps): Rea
   );
 }
 
-/** Plain text has no icon to shrink to, so it hides, still read by screen readers, while the sidebar shows only icons. */
+/**
+ * Plain text has no icon to shrink to. While the sidebar shows only icons, it turns invisible on one clipped line: screen
+ * readers still read it, and the navigation below keeps its place.
+ */
 function hideTextWhenCollapsed(content: ReactNode): ReactNode {
   if (typeof content !== "string") return content;
-  return <span className="min-w-0 truncate group-data-[collapsible=icon]:sr-only">{content}</span>;
+  return (
+    <span className="block min-w-0 group-data-[collapsible=icon]:truncate group-data-[collapsible=icon]:opacity-0">
+      {content}
+    </span>
+  );
 }
 
 type SidebarNavigationProps = {

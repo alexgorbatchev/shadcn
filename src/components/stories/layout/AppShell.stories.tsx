@@ -49,14 +49,19 @@ export const Default: Story = {
     );
     await expect(canvas.getByRole("link", { name: "Overview" })).toHaveAttribute("aria-current", "page");
     const toggle = canvas.getByRole("button", { name: "Toggle Sidebar" });
+    const sidebar = canvas.getByRole("complementary");
+    const top = canvas.getByRole("link", { name: "Overview" }).getBoundingClientRect().top;
     await userEvent.click(toggle);
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    // Collapsed to icons, plain text in the header and footer hides instead of spilling over the content.
-    const sidebar = canvas.getByRole("complementary");
+    // Collapsed to icons, plain text in the header and footer turns invisible inside the rail instead of spilling over the
+    // content, and the navigation stays in place.
     await waitFor(() => expect(sidebar.getBoundingClientRect().width).toBe(48));
     for (const text of ["Acme", "Your account"]) {
-      await expect(within(sidebar).getByText(text).getBoundingClientRect().width).toBeLessThanOrEqual(1);
+      const label = within(sidebar).getByText(text);
+      await expect(label).not.toBeVisible();
+      await expect(label.getBoundingClientRect().right).toBeLessThanOrEqual(sidebar.getBoundingClientRect().right);
     }
+    await expect(canvas.getByRole("link", { name: "Overview" }).getBoundingClientRect().top).toBeCloseTo(top, 0);
     await userEvent.click(toggle);
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
   },
