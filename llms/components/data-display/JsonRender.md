@@ -572,6 +572,37 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### WideTabsOnPhone
+
+```tsx
+{
+    args: {
+        spec: {
+            root: "tabs",
+            elements: {
+                tabs: {
+                    type: "Tabs",
+                    props: {
+                        defaultValue: "summary",
+                        tabs: [
+                            { label: "Summary", value: "summary" },
+                            { label: "Architecture", value: "architecture" },
+                            { label: "Task lifecycle", value: "lifecycle" },
+                            { label: "Phases and open questions", value: "phases" },
+                        ],
+                    },
+                },
+            },
+        },
+    },
+    decorators: [
+        (Story) => (<div data-testid="phone" className="w-80">
+        <Story />
+      </div>),
+    ]
+}
+```
+
 ### GridReflow
 
 ```tsx

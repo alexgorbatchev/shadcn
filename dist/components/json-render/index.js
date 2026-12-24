@@ -455,11 +455,17 @@ var JsonTabs = ({ props, children, bindings, emit }) => {
       emit("change");
     },
     children: [
-      /* @__PURE__ */ jsx6(TabsList2, {
-        children: tabs.map((tab) => /* @__PURE__ */ jsx6(TabsTrigger2, {
-          value: tab.value,
-          children: tab.label
-        }, tab.value))
+      /* @__PURE__ */ jsx6("div", {
+        "data-slot": "json-tabs-scroller",
+        className: "-m-1 flex scroll-fade-x no-scrollbar overflow-x-auto overscroll-x-contain p-1",
+        children: /* @__PURE__ */ jsx6(TabsList2, {
+          className: "shrink-0",
+          onFocus: (event) => event.target.scrollIntoView({ block: "nearest", inline: "nearest" }),
+          children: tabs.map((tab) => /* @__PURE__ */ jsx6(TabsTrigger2, {
+            value: tab.value,
+            children: tab.label
+          }, tab.value))
+        })
       }),
       hasPanels && tabs.map((tab, index) => /* @__PURE__ */ jsx6(TabsContent2, {
         value: tab.value,
