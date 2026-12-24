@@ -516,7 +516,10 @@ export const ButtonSizes: Story = {
       <InputGroup {...args} aria-label="Small action group">
         <InputGroupInput aria-label="Small action input" />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="sm">Small action</InputGroupButton>
+          <InputGroupButton size="sm">
+            <SearchIcon aria-hidden data-icon="inline-start" />
+            Small action
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup {...args} aria-label="Small icon group">
@@ -530,7 +533,10 @@ export const ButtonSizes: Story = {
       <InputGroup {...args} aria-label="Extra small action group">
         <InputGroupInput aria-label="Extra small action input" />
         <InputGroupAddon align="inline-end">
-          <InputGroupButton size="xs">Extra small action</InputGroupButton>
+          <InputGroupButton size="xs">
+            <SearchIcon aria-hidden data-icon="inline-start" />
+            Extra small action
+          </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
       <InputGroup {...args} aria-label="Extra small icon group">

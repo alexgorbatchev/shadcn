@@ -15,7 +15,7 @@ const segmentTones: Record<ContextSegmentTone, string> = {
   primary: "bg-primary",
   success: "bg-success",
   warning: "bg-warning",
-  muted: "bg-muted-foreground",
+  muted: "bg-foreground",
 };
 export function ContextBreakdown({
   segments,

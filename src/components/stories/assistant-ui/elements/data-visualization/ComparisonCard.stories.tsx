@@ -20,7 +20,7 @@ type Story = StoryObj<typeof ComparisonCard>;
 export const Recommendation: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText("pick").parentElement).toHaveTextContent("Local");
+    await expect(canvas.getByText("pick").closest("[data-slot=badge]")?.parentElement).toHaveTextContent("Local");
     const pick = canvas.getByText("Local").getBoundingClientRect();
     await expect(Math.abs(pick.top - canvas.getByText("Fast").getBoundingClientRect().top)).toBeLessThanOrEqual(0.5);
     await expect(canvas.getByText("Offline")).toBeVisible();

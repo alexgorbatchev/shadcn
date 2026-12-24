@@ -61,22 +61,26 @@ type LayoutProps = ComponentProps<typeof Sidebar>;
 function Toolbar(): ReactElement {
   const { state, openMobile, isMobile, setOpen, setOpenMobile } = useSidebar();
   return (
-    <>
+    <div className="flex min-w-0 flex-col items-start gap-2 p-2">
       <SidebarTrigger />
-      <Button onClick={() => setOpen(false)}>
-        <Minimize2Icon data-icon="inline-start" />
-        Collapse desktop
-      </Button>
-      <Button onClick={() => setOpen(true)}>
-        <Maximize2Icon data-icon="inline-start" />
-        Expand desktop
-      </Button>
-      <Button onClick={() => setOpenMobile(true)}>
-        <PanelLeftOpenIcon data-icon="inline-start" />
-        Open mobile
-      </Button>
-      <output aria-label="Sidebar state">{JSON.stringify({ state, openMobile, isMobile })}</output>
-    </>
+      <div className="flex flex-wrap gap-2">
+        <Button onClick={() => setOpen(false)}>
+          <Minimize2Icon data-icon="inline-start" />
+          Collapse desktop
+        </Button>
+        <Button onClick={() => setOpen(true)}>
+          <Maximize2Icon data-icon="inline-start" />
+          Expand desktop
+        </Button>
+        <Button onClick={() => setOpenMobile(true)}>
+          <PanelLeftOpenIcon data-icon="inline-start" />
+          Open mobile
+        </Button>
+      </div>
+      <output aria-label="Sidebar state" className="min-w-0 wrap-anywhere">
+        {JSON.stringify({ state, openMobile, isMobile })}
+      </output>
+    </div>
   );
 }
 

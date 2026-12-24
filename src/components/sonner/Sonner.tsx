@@ -98,7 +98,7 @@ function Sonner({
           classNames: {
             ...toastOptions?.classNames,
             toast: cn(
-              "flex w-full items-center gap-control-gap rounded-md border border-frame-edge bg-popover p-panel text-sm text-popover-foreground shadow-frame outline-none focus-visible:ring-1 focus-visible:ring-ring",
+              "flex w-full items-center gap-control-gap rounded-md border border-frame-edge bg-popover p-panel text-sm text-popover-foreground shadow-frame outline-none focus-visible:ring-2 focus-visible:ring-ring",
               "data-[expanded=false]:data-[front=false]:[&>*]:opacity-0 data-[expanded=false]:data-[front=false]:[--y:translateY(calc(var(--lift-amount)*var(--toasts-before)))]!",
               toastOptions?.classNames?.toast,
             ),

@@ -239,7 +239,7 @@ export function GeoMap({
     for (const route of validRoutes) {
       const polyline = leaflet
         .polyline(route.points, {
-          color: "var(--muted-foreground)",
+          color: "var(--primary)",
           weight: 2,
         })
         .addTo(layer);

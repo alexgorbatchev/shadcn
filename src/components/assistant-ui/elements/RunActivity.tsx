@@ -41,8 +41,13 @@ export function RunActivity({
   const latestActivity = status === "running" ? entries.findLast((entry) => entry.label.trim())?.label : undefined;
   const summary = (
     <span className="min-w-0 text-start wrap-anywhere tabular-nums">
-      {statusLabel}
-      {durationLabel !== null && durationLabel !== undefined && <> {durationLabel}</>}
+      <span className="font-medium text-foreground">{statusLabel}</span>
+      {durationLabel !== null && durationLabel !== undefined && (
+        <>
+          {" "}
+          <span className="ms-1 font-normal text-muted-foreground">{durationLabel}</span>
+        </>
+      )}
     </span>
   );
   return (

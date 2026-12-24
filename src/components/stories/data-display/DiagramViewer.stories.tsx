@@ -45,7 +45,7 @@ function ThemedDiagramViewer(props: {
   const { config } = useMermaidTheme();
   const svg = buildThemedSequenceSvg(config.themeVariables);
   return (
-    <div className="h-96 w-full border border-border">
+    <div className="h-96 w-full border border-border p-2">
       <DiagramViewer
         svg={svg}
         label="Payments failure sequence"

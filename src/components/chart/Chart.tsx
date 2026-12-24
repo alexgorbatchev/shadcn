@@ -261,7 +261,7 @@ function ChartLegendContent({
               component="ChartLegendContent"
               key={index}
               type="button"
-              className={cn(classes, "outline-none focus-visible:ring-1 focus-visible:ring-ring")}
+              className={cn(classes, "outline-none focus-visible:ring-2 focus-visible:ring-ring")}
               onClick={(event) => onClick(item, index, event)}
               onMouseEnter={(event) => onMouseEnter?.(item, index, event)}
               onMouseLeave={(event) => onMouseLeave?.(item, index, event)}

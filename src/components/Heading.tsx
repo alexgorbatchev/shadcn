@@ -55,7 +55,7 @@ function Heading({
     props: mergeProps<"h2">(
       {
         className: cn(
-          "min-w-0 rounded-sm font-semibold outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "min-w-0 rounded-sm font-semibold outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           TONE_CLASSES[tone],
           HEADING_SIZE_CLASSES[size ?? DEFAULT_SIZES[level]],
           truncate ? "truncate" : "break-words",

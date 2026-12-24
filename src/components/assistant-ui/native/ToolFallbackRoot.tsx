@@ -245,11 +245,13 @@ export function ToolFallbackError({ status, className, ...props }: ToolFallbackE
   if (!errorText) return null;
   const isCancelled = status.reason === "cancelled";
   const headerText = isCancelled ? "Cancelled reason:" : "Error:";
+  // A stringified Error starts with the word the header already says.
+  const reasonText = isCancelled ? errorText : errorText.replace(/^Error:\s*/, "");
   return (
     <div data-slot="tool-fallback-error" className={cn("aui-tool-fallback-error", className)} {...props}>
       <p className="aui-tool-fallback-error-header text-muted-foreground font-semibold">{headerText}</p>
       <p className="aui-tool-fallback-error-reason text-muted-foreground break-words whitespace-pre-line">
-        {errorText}
+        {reasonText}
       </p>
     </div>
   );
@@ -359,8 +361,8 @@ function ToolFallbackApprovalReceipt({
           <span className="font-medium">{receipt.label}</span>
           {receipt.option !== undefined ? (
             <>
-              {"\u00a0"}
-              <span className="text-muted-foreground">· {receipt.option}</span>
+              {" "}
+              <span className="ms-1 text-muted-foreground">{receipt.option}</span>
             </>
           ) : null}
         </span>
@@ -375,13 +377,16 @@ function ToolFallbackApprovalReceipt({
           );
           if (labels.length === 0) return null;
           return (
-            <p key={question.id} className="aui-tool-fallback-approval-receipt-answer whitespace-pre-line">
+            <p key={question.id} className="aui-tool-fallback-approval-receipt-answer ps-6 whitespace-pre-line">
               <span className="text-muted-foreground">{question.header ?? question.prompt}</span> · {labels.join(", ")}
             </p>
           );
         })}
       {notes.map((text) => (
-        <p key={text} className="aui-tool-fallback-approval-receipt-note text-muted-foreground whitespace-pre-line">
+        <p
+          key={text}
+          className="aui-tool-fallback-approval-receipt-note ps-6 text-muted-foreground whitespace-pre-line"
+        >
           {text}
         </p>
       ))}

@@ -55,7 +55,7 @@ function LinkExample() {
     features: [syncDataLoaderFeature, hotkeysCoreFeature, selectionFeature],
   });
   return (
-    <>
+    <div className="flex flex-col items-start gap-2 [&>[role=tree]]:w-full">
       <Button onClick={() => setHintOpen((open) => !open)}>
         <InfoIcon aria-hidden="true" data-icon="inline-start" />
         Toggle drop hint
@@ -82,9 +82,9 @@ function LinkExample() {
               }}
               dropHint={{ content: "Move to folder", open: hintOpen && item.getId() === "src" }}
               endEnhancer={
-                <Button onClick={action}>
+                <Button aria-label={`Inspect ${item.getItemName()}`} onClick={action}>
                   <ScanSearchIcon aria-hidden="true" data-icon="inline-start" />
-                  Inspect {item.getItemName()}
+                  Inspect
                 </Button>
               }
             />
@@ -96,7 +96,7 @@ function LinkExample() {
           </ContextMenu>
         )}
       />
-    </>
+    </div>
   );
 }
 function Example({ isComposed = false, isConstrained = false }: { isComposed?: boolean; isConstrained?: boolean }) {

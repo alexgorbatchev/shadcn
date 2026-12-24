@@ -45,7 +45,7 @@ function CollapsibleTrigger({
     <CollapsiblePrimitive.Trigger
       data-slot="collapsible-trigger"
       className={(state) =>
-        cn(disclosureHeaderClassName, typeof className === "function" ? className(state) : className)
+        cn(disclosureHeaderClassName, "rounded-sm", typeof className === "function" ? className(state) : className)
       }
       {...props}
     >

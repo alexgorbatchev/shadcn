@@ -32,7 +32,7 @@ function Textarea({
       data-start-height={startHeight}
       rows={startHeight === "line" ? 1 : undefined}
       className={cn(
-        "flex field-sizing-content w-full rounded-sm border border-input bg-field px-control-x text-base transition-colors outline-none placeholder:text-faint-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:resize-none disabled:border-dashed disabled:border-muted-foreground disabled:bg-transparent disabled:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive [&[readonly]]:resize-none [&[readonly]:not(:disabled)]:not-focus-visible:border-border [&[readonly]:not(:disabled)]:bg-muted",
+        "flex field-sizing-content w-full rounded-sm border border-input bg-field px-control-x text-base transition-colors outline-none placeholder:text-faint-foreground focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:resize-none disabled:border-dashed disabled:border-muted-foreground disabled:bg-transparent disabled:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-1 aria-invalid:ring-destructive [&[readonly]]:resize-none [&[readonly]:not(:disabled)]:not-focus-visible:border-border [&[readonly]:not(:disabled)]:bg-muted",
         // One line: padding that adds up to the control height around a line of normal height.
         startHeight === "line"
           ? "min-h-control resize-none py-[max(0px,calc((var(--ag-control-h)-1lh)/2-1px))]"

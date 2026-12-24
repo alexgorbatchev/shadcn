@@ -139,7 +139,7 @@ export const WrappedTitle: Story = {
               A long saved title with repeated details and a verylongunbrokenmarkertitlethatmustremainreadable
             </ItemTitle>
           </dt>
-          <dd>Saved item details</dd>
+          <dd className="ps-6 text-sm text-muted-foreground">Saved item details</dd>
         </ItemContent>
       </Item>
     </div>

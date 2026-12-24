@@ -71,7 +71,7 @@ export function Sources({
               type="button"
               className={cn(
                 fieldInteractive,
-                "group/trigger text-muted-foreground hover:text-foreground inline-flex w-fit items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm outline-none focus-visible:ring-1 focus-visible:ring-ring",
+                "group/trigger text-muted-foreground hover:text-foreground inline-flex w-fit items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
               )}
             />
           }
@@ -103,10 +103,10 @@ export function Sources({
             const hasMeta = Boolean(source.author) || publishedAt !== undefined;
             const cardClassName =
               layout === "list"
-                ? "focus-visible:ring-ring hover:bg-foreground/[0.03] flex flex-col gap-1 rounded-md px-2.5 py-1.5 transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-inset motion-reduce:transition-none"
+                ? "focus-visible:ring-ring hover:bg-foreground/[0.03] flex flex-col gap-1 rounded-md px-2.5 py-1.5 transition-colors duration-300 outline-none focus-visible:ring-2 focus-visible:ring-inset motion-reduce:transition-none"
                 : cn(
                     paper,
-                    "focus-visible:ring-ring flex flex-col gap-1.5 rounded-md p-3 transition-transform duration-150 outline-none hover:-translate-y-px focus-visible:ring-1 focus-visible:ring-inset motion-reduce:transition-none",
+                    "focus-visible:ring-ring flex flex-col gap-1.5 rounded-md p-3 transition-transform duration-150 outline-none hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-inset motion-reduce:transition-none",
                   );
             const glyph = <SourceGlyph domain={domain ?? source.title} />;
             const details = (

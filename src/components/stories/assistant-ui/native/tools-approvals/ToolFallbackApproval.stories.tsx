@@ -59,7 +59,7 @@ export const ConfirmPersistentPermission: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Always allow" }));
     await userEvent.click(canvas.getByRole("button", { name: "Confirm" }));
     await expect(await canvas.findByText("Allowed")).toBeVisible();
-    await expect(canvas.getByText("· Always allow")).toBeVisible();
+    await expect(canvas.getByText("Always allow")).toBeVisible();
   },
 };
 export const CustomChoice: Story = {
@@ -75,7 +75,7 @@ export const CustomChoice: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(await canvas.findByRole("button", { name: "Staging" }));
     await expect(await canvas.findByText("Answered")).toBeVisible();
-    await expect(canvas.getByText("· Staging")).toBeVisible();
+    await expect(canvas.getByText("Staging")).toBeVisible();
   },
 };
 export const TextAnswer: Story = {
@@ -201,7 +201,7 @@ export const AutomaticReceipt: Story = {
     const canvas = within(canvasElement);
     await expect(await canvas.findByText("Allowed automatically")).toBeVisible();
     await expect(canvas.getAllByText("Trusted repository")).toHaveLength(1);
-    await expect(canvas.getByText("· removed-rule")).toBeVisible();
+    await expect(canvas.getByText("removed-rule")).toBeVisible();
   },
 };
 export const DeclaredDenial: Story = {
@@ -210,7 +210,7 @@ export const DeclaredDenial: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(await canvas.findByRole("button", { name: "Always deny" }));
     await expect(await canvas.findByText("Denied")).toBeVisible();
-    await expect(canvas.getByText("· Always deny")).toBeVisible();
+    await expect(canvas.getByText("Always deny")).toBeVisible();
   },
 };
 export const DefaultDenialWithCustomOption: Story = {

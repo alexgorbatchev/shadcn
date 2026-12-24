@@ -62,6 +62,9 @@ function usePointSpacing(count: number): number {
   return area && count > 1 ? area.width / (count - 1) : Number.POSITIVE_INFINITY;
 }
 
+/** Above the bars (300) and below the lines (400), so a bar never hides an area's line. */
+const AREA_LAYER = 350;
+
 interface ISeriesMarksProps {
   item: AnalyticsSeries;
   color: string;
@@ -78,6 +81,7 @@ function SeriesMarks({ item, color, showDots, count }: ISeriesMarksProps): React
   const dot = showDots && { r: Math.min(3, Math.max(1.5, spacing / 4)) };
   return item.type === "area" ? (
     <Area
+      zIndex={AREA_LAYER}
       dataKey={item.key}
       stroke={color}
       fill={color}

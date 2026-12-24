@@ -109,7 +109,7 @@ function Carousel({
         role="region"
         aria-roledescription="carousel"
         tabIndex={0}
-        className={cn("relative outline-none focus-visible:ring-1 focus-visible:ring-ring", className)}
+        className={cn("relative outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
         {...props}
         onKeyDown={handleKeyDown}
       >

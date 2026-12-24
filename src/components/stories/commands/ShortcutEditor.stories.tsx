@@ -129,7 +129,7 @@ export const Panel: Story = {
     const preset = canvas.getByRole("combobox", { name: "Shortcuts to start from" });
     await expect(preset).toHaveTextContent("Default");
     // The rows and the field above them end at one edge.
-    const edge = canvas.getByRole("searchbox").closest("[data-slot=input-group]") ?? canvas.getByRole("searchbox");
+    const edge = canvas.getByRole("searchbox").closest("[data-slot=search-field]") ?? canvas.getByRole("searchbox");
     const add = canvas.getByRole("button", { name: "Add a shortcut for Duplicate" });
     await expect(add.getBoundingClientRect().right).toBeCloseTo(edge.getBoundingClientRect().right, 0);
     await userEvent.click(preset);

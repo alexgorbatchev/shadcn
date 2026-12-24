@@ -13,6 +13,11 @@ import {
 import { Avatar, AvatarBadge, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarImage } from "../../Avatar";
 import { fixture_avatarImage } from "../fixtures";
 
+/** The disc that holds a fallback's initials. */
+function getDisc(initials: HTMLElement): HTMLElement {
+  return initials.closest<HTMLElement>("[data-slot=avatar-fallback]")!;
+}
+
 type AvatarStoryProps = ComponentProps<typeof Avatar> & {
   imageClassName?: ComponentProps<typeof AvatarImage>["className"];
   imageRef?: ComponentProps<typeof AvatarImage>["ref"];
@@ -144,7 +149,7 @@ export const FallbackCallback: Story = {
     </Avatar>
   ),
   play: async ({ canvasElement, args }) => {
-    const fallback = await within(canvasElement).findByText("AG");
+    const fallback = getDisc(await within(canvasElement).findByText("AG"));
     await expect(args.fallbackClassName).toHaveBeenCalled();
     await expect(args.fallbackRef).toHaveBeenCalledWith(fallback);
     await expect(Number.parseFloat(getComputedStyle(fallback).paddingTop)).toBeGreaterThan(0);
@@ -201,8 +206,8 @@ export const GroupWithIcon: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const first = (await canvas.findByText("AG")).getBoundingClientRect();
-    const second = (await canvas.findByText("JD")).getBoundingClientRect();
+    const first = getDisc(await canvas.findByText("AG")).getBoundingClientRect();
+    const second = getDisc(await canvas.findByText("JD")).getBoundingClientRect();
     const count = canvas.getByLabelText("Three more members");
     await expect(count).toBeVisible();
     await expect(second.left).toBeLessThan(first.right);
@@ -227,8 +232,8 @@ export const RightToLeft: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const first = (await canvas.findByText("AG")).getBoundingClientRect();
-    const second = (await canvas.findByText("JD")).getBoundingClientRect();
+    const first = getDisc(await canvas.findByText("AG")).getBoundingClientRect();
+    const second = getDisc(await canvas.findByText("JD")).getBoundingClientRect();
     const count = canvas.getByText("+3").getBoundingClientRect();
     await expect(second.right).toBeGreaterThan(first.left);
     await expect(second.right).toBeLessThan(first.right);

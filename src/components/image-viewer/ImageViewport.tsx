@@ -352,7 +352,7 @@ export function ImageViewport({
         onPointerCancel={handlePointerEnd}
         onClickCapture={handleClickCapture}
         className={cn(
-          "flex min-h-0 min-w-0 flex-1 overscroll-contain outline-none select-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset data-pannable:cursor-grab data-panning:cursor-grabbing",
+          "flex min-h-0 min-w-0 flex-1 overscroll-contain outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-pannable:cursor-grab data-panning:cursor-grabbing",
           allowVerticalScroll && zoom === "fit" ? "touch-pan-y" : "touch-none",
           zoom === "fit" ? "overflow-hidden" : "overflow-auto",
         )}

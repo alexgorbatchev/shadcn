@@ -142,7 +142,7 @@ function isPlainClick(event: MouseEvent): boolean {
 }
 
 const TAB_CLASS_NAME =
-  "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-1.5 text-xs text-muted-foreground outline-hidden transition-colors ring-inset ring-ring hover:text-foreground focus-visible:ring-1 data-active:font-medium data-active:text-primary [&_svg]:size-5 [&_svg]:shrink-0";
+  "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-1.5 text-xs text-muted-foreground outline-hidden transition-colors ring-inset ring-ring hover:text-foreground focus-visible:ring-2 data-active:font-medium data-active:text-primary [&_svg]:size-5 [&_svg]:shrink-0";
 
 function TabBadge({ count }: { count: number }): ReactElement {
   return (

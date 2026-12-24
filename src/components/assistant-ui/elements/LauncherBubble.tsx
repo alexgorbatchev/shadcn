@@ -57,7 +57,7 @@ export function LauncherBubble({
                   {prompt}
                 </Button>
               ) : (
-                <span key={prompt} className="px-control-x py-1 text-sm">
+                <span key={prompt} className="py-1 text-sm">
                   {prompt}
                 </span>
               ),

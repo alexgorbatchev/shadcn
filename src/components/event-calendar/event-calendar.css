@@ -48,6 +48,10 @@
 .ag-event-calendar .rbc-event:focus-visible:not(.rbc-selected) {
   box-shadow: none;
 }
+/* The library stops the day backgrounds 1px short of the grid, which shifts them from the header above. */
+.ag-event-calendar .rbc-row-bg {
+  right: 0;
+}
 .ag-event-calendar .rbc-off-range {
   color: var(--muted-foreground);
 }

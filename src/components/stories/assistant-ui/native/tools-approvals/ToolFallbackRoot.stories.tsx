@@ -82,7 +82,7 @@ export const Failed: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("button", { name: "Failed tool: inspect 1m 1s" })).toBeVisible();
-    await waitFor(() => expect(canvas.getByText("Error: Inspection failed")).toBeVisible());
+    await waitFor(() => expect(canvas.getByText("Inspection failed")).toBeVisible());
   },
 };
 export const Queued: Story = {

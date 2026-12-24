@@ -70,7 +70,7 @@ export function TaskTray({ className }: ComponentProps<typeof AgentStatus>): Rea
       <PopoverTrigger
         aria-label={summaryLabel(summary)}
         className={cn(
-          "group/trigger focus-visible:ring-ring max-w-full cursor-pointer appearance-none rounded-md border-0 bg-transparent p-0 text-start focus-visible:ring-1 focus-visible:outline-none",
+          "group/trigger focus-visible:ring-ring max-w-full cursor-pointer appearance-none rounded-md border-0 bg-transparent p-0 text-start focus-visible:ring-2 focus-visible:outline-none",
           className,
         )}
       >

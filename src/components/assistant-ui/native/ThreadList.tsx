@@ -185,7 +185,7 @@ export function ThreadListItem(): ReactElement {
           render={
             <AnalyticsButton
               component="ThreadListItem"
-              className="focus-visible:ring-ring focus-visible:ring-inset flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-md px-2.5 text-start text-sm outline-none focus-visible:ring-1"
+              className="focus-visible:ring-ring focus-visible:ring-inset flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-md px-2.5 text-start text-sm outline-none focus-visible:ring-2"
             />
           }
         >

@@ -43,7 +43,7 @@ function OutlineItem({ label, state, onSelect }: IOutlineItemProps): ReactElemen
     <li data-slot="outline-item">
       <button
         type="button"
-        className="flex w-full min-w-0 items-baseline justify-between gap-2 rounded-sm px-1.5 py-1 text-start outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-1 focus-visible:ring-ring"
+        className="flex w-full min-w-0 items-baseline justify-between gap-2 rounded-sm px-1.5 py-1 text-start outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-ring"
         onClick={onSelect}
       >
         <span className="min-w-0">{label}</span>

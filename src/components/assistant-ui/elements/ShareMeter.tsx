@@ -13,7 +13,8 @@ const TONE_CLASSES = {
   success: "bg-success",
   warning: "bg-warning",
   destructive: "bg-destructive",
-  muted: "bg-muted-foreground",
+  // The track is a grey of its own, so the neutral fill is the text colour.
+  muted: "bg-foreground",
 } as const;
 export function ShareMeter({
   label,

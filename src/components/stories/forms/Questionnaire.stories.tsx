@@ -450,7 +450,7 @@ export const CompactDensity: Story = {
   ),
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("textbox", { name: "Another project" }).getBoundingClientRect().height).toBe(20);
+    await expect(canvas.getByRole("textbox", { name: "Another project" }).getBoundingClientRect().height).toBe(24);
     await expect(canvas.getByRole("button", { name: "Next" }).getBoundingClientRect().height).toBe(20);
     await userEvent.click(canvas.getByRole("radio", { name: "Application" }));
     await userEvent.click(canvas.getByRole("button", { name: "Next" }));

@@ -32,7 +32,7 @@ function ImageCrop({ analytics, className, density, ...props }: ImageCropProps):
         onChange={onChange}
         onComplete={onComplete}
         className={cn(
-          "max-w-full [--rc-border-color:var(--foreground)] [--rc-drag-handle-bg-colour:var(--background)] [--rc-focus-color:var(--ring)] [&_[class*=drag-handle]]:rounded-mark",
+          "block w-fit max-w-full [--rc-border-color:var(--foreground)] [--rc-drag-handle-bg-colour:var(--background)] [--rc-focus-color:var(--ring)] [&_[class*=drag-handle]]:rounded-mark",
           className,
         )}
       />

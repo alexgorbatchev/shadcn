@@ -1,6 +1,7 @@
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { CheckIcon, MinusIcon } from "lucide-react";
+import { Badge } from "../../Badge.js";
 import { cn } from "../../../utils/cn.js";
 import { card, field } from "./constants.js";
 export interface IComparisonOption {
@@ -38,7 +39,11 @@ export function ComparisonCard({
               <div className="flex flex-col gap-0.5">
                 <span className="flex items-baseline gap-1.5">
                   <span className="truncate text-base font-medium">{option.name}</span>
-                  {recommended && <span className={"shrink-0 text-sm text-primary"}>pick</span>}
+                  {recommended && (
+                    <Badge variant="outline" className="shrink-0">
+                      pick
+                    </Badge>
+                  )}
                 </span>
                 <span className="text-muted-foreground truncate text-sm">{option.headline}</span>
               </div>

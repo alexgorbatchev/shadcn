@@ -48,8 +48,10 @@ export function ModelPicker({ models, selectedId, onSelect, ...props }: IModelPi
                             </Badge>
                           ))}
                         </div>
-                        <FieldDescription>
-                          {model.context} · {model.price}
+                        {/* Fixed columns, so contexts and prices compare down the list. */}
+                        <FieldDescription className="grid grid-cols-[6ch_1fr] gap-x-3 tabular-nums">
+                          <span>{model.context}</span>
+                          <span>{model.price}</span>
                         </FieldDescription>
                       </FieldContent>
                     </Field>
