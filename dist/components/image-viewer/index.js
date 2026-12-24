@@ -435,7 +435,12 @@ function ImageViewport({
 }
 
 // src/components/image-viewer/ImageZoomControl.tsx
-import { MinusIcon, PlusIcon } from "lucide-react";
+import { MinusIcon, MoveHorizontalIcon, PlusIcon, ScanIcon } from "lucide-react";
+
+// src/components/image-viewer/phoneControlClasses.ts
+var phoneControlClasses = cn2("in-data-[density=touch]:max-sm:[--ag-control-gap:6px] in-data-[density=touch]:max-sm:[--ag-control-x:10px]", "in-data-[density=touch]:max-[22.5rem]:[--ag-control-gap:4px]", "max-[23.25rem]:[&_[data-icon]]:hidden");
+
+// src/components/image-viewer/ImageZoomControl.tsx
 import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
 function ImageZoomControl({
   zoom,
@@ -451,23 +456,33 @@ function ImageZoomControl({
     "aria-label": label,
     "data-slot": "image-zoom-control",
     "data-density": density,
-    className: "flex shrink-0 items-center gap-control-gap",
+    className: cn2("flex shrink-0 items-center gap-control-gap", phoneControlClasses),
     children: [
-      /* @__PURE__ */ jsx2(Toggle2, {
+      /* @__PURE__ */ jsxs2(Toggle2, {
         variant: "outline",
         size: "sm",
         density,
         pressed: zoom === "fit",
         onPressedChange: () => onZoomChange("fit"),
-        children: "Fit"
+        children: [
+          /* @__PURE__ */ jsx2(ScanIcon, {
+            "data-icon": "inline-start"
+          }),
+          "Fit"
+        ]
       }),
-      /* @__PURE__ */ jsx2(Toggle2, {
+      /* @__PURE__ */ jsxs2(Toggle2, {
         variant: "outline",
         size: "sm",
         density,
         pressed: zoom === "fit-width",
         onPressedChange: () => onZoomChange("fit-width"),
-        children: "Fit width"
+        children: [
+          /* @__PURE__ */ jsx2(MoveHorizontalIcon, {
+            "data-icon": "inline-start"
+          }),
+          "Fit width"
+        ]
       }),
       /* @__PURE__ */ jsx2(Button2, {
         variant: "outline",
@@ -485,7 +500,7 @@ function ImageZoomControl({
       /* @__PURE__ */ jsx2("output", {
         "aria-label": "Zoom level",
         "data-slot": "image-zoom-level",
-        className: "min-w-12 text-center text-sm tabular-nums",
+        className: "min-w-12 text-center max-[22.5rem]:min-w-10 text-sm tabular-nums",
         children: isMeasured ? formatImageZoom(scale) : "–"
       }),
       /* @__PURE__ */ jsx2(Button2, {
@@ -1205,6 +1220,7 @@ function useMermaidTheme(element) {
   return state;
 }
 // src/components/image-viewer/ImageZoomToggle.tsx
+import { ImageIcon, ScanIcon as ScanIcon2 } from "lucide-react";
 import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
 function ImageZoomToggle({
   zoom,
@@ -1231,15 +1247,25 @@ function ImageZoomToggle({
     layout,
     disabled,
     density,
-    className,
+    className: cn2(phoneControlClasses, className),
     children: [
-      /* @__PURE__ */ jsx6(ToggleGroupItem2, {
+      /* @__PURE__ */ jsxs6(ToggleGroupItem2, {
         value: "fit",
-        children: "Fit to screen"
+        children: [
+          /* @__PURE__ */ jsx6(ScanIcon2, {
+            "data-icon": "inline-start"
+          }),
+          "Fit to screen"
+        ]
       }),
-      /* @__PURE__ */ jsx6(ToggleGroupItem2, {
+      /* @__PURE__ */ jsxs6(ToggleGroupItem2, {
         value: "original",
-        children: "Original size"
+        children: [
+          /* @__PURE__ */ jsx6(ImageIcon, {
+            "data-icon": "inline-start"
+          }),
+          "Original size"
+        ]
       })
     ]
   });
@@ -1529,7 +1555,7 @@ function ImageRegionFields({
 }
 // src/components/image-viewer/ImageGallery.tsx
 import { useControlled as useControlled3 } from "@base-ui/utils/useControlled";
-import { ChevronLeftIcon as ChevronLeftIcon2, ChevronRightIcon as ChevronRightIcon2 } from "lucide-react";
+import { ChevronLeftIcon as ChevronLeftIcon2, ChevronRightIcon as ChevronRightIcon2, LayoutGridIcon } from "lucide-react";
 import {
   useRef as useRef6,
   useState as useState7
@@ -1707,13 +1733,18 @@ function ImageGallery({
               onZoomChange: setCompareZoom,
               density
             }),
-            /* @__PURE__ */ jsx10(Toggle2, {
+            /* @__PURE__ */ jsxs8(Toggle2, {
               variant: "outline",
               size: "sm",
               density,
               pressed: true,
               onPressedChange: setCompareAll,
-              children: compareAllLabel
+              children: [
+                /* @__PURE__ */ jsx10(LayoutGridIcon, {
+                  "data-icon": "inline-start"
+                }),
+                compareAllLabel
+              ]
             })
           ]
         }),
@@ -1802,13 +1833,18 @@ function ImageGallery({
                 })
               ]
             }),
-            canCompareAll && /* @__PURE__ */ jsx10(Toggle2, {
+            canCompareAll && /* @__PURE__ */ jsxs8(Toggle2, {
               variant: "outline",
               size: "sm",
               density,
               pressed: false,
               onPressedChange: setCompareAll,
-              children: compareAllLabel
+              children: [
+                /* @__PURE__ */ jsx10(LayoutGridIcon, {
+                  "data-icon": "inline-start"
+                }),
+                compareAllLabel
+              ]
             }),
             toolbar
           ]
@@ -1871,12 +1907,17 @@ import { useRef as useRef8, useState as useState9 } from "react";
 
 // src/components/image-viewer/ImageComparisonToolbar.tsx
 import {
+  ArrowLeftRightIcon,
   ChevronLeftIcon as ChevronLeftIcon3,
   ChevronRightIcon as ChevronRightIcon3,
   Columns2Icon,
   EyeIcon,
   MessageSquarePlusIcon,
-  Rows2Icon
+  PanelLeftIcon,
+  PanelRightIcon,
+  Rows2Icon,
+  SeparatorVerticalIcon,
+  SquareSplitHorizontalIcon
 } from "lucide-react";
 import { useId as useId3 } from "react";
 import { jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
@@ -1916,6 +1957,7 @@ function formatSize(size) {
   return `${size.width} × ${size.height}`;
 }
 var segmentClasses = "w-full *:grow @md:w-fit @md:*:grow-0";
+var tightSegmentClasses = cn2(segmentClasses, "in-data-[density=touch]:@max-md:[--ag-control-gap:6px] in-data-[density=touch]:@max-md:[--ag-control-x:10px]", "@max-[20.25rem]:[&_svg]:hidden");
 function ImageComparisonToolbar({
   mode,
   onModeChange,
@@ -1973,19 +2015,34 @@ function ImageComparisonToolbar({
               size: "sm",
               spacing: 0,
               density,
-              className: segmentClasses,
+              className: tightSegmentClasses,
               children: [
-                /* @__PURE__ */ jsx12(ToggleGroupItem2, {
+                /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
                   value: "toggle",
-                  children: "Toggle"
+                  children: [
+                    /* @__PURE__ */ jsx12(ArrowLeftRightIcon, {
+                      "data-icon": "inline-start"
+                    }),
+                    "Toggle"
+                  ]
                 }),
-                /* @__PURE__ */ jsx12(ToggleGroupItem2, {
+                /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
                   value: "swipe",
-                  children: "Swipe"
+                  children: [
+                    /* @__PURE__ */ jsx12(SeparatorVerticalIcon, {
+                      "data-icon": "inline-start"
+                    }),
+                    "Swipe"
+                  ]
                 }),
-                /* @__PURE__ */ jsx12(ToggleGroupItem2, {
+                /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
                   value: "side-by-side",
-                  children: "Side by side"
+                  children: [
+                    /* @__PURE__ */ jsx12(SquareSplitHorizontalIcon, {
+                      "data-icon": "inline-start"
+                    }),
+                    "Side by side"
+                  ]
                 })
               ]
             })
@@ -2008,13 +2065,23 @@ function ImageComparisonToolbar({
                   density,
                   className: segmentClasses,
                   children: [
-                    /* @__PURE__ */ jsx12(ToggleGroupItem2, {
+                    /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
                       value: "before",
-                      children: beforeLabel
+                      children: [
+                        /* @__PURE__ */ jsx12(PanelLeftIcon, {
+                          "data-icon": "inline-start"
+                        }),
+                        beforeLabel
+                      ]
                     }),
-                    /* @__PURE__ */ jsx12(ToggleGroupItem2, {
+                    /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
                       value: "after",
-                      children: afterLabel
+                      children: [
+                        /* @__PURE__ */ jsx12(PanelRightIcon, {
+                          "data-icon": "inline-start"
+                        }),
+                        afterLabel
+                      ]
                     })
                   ]
                 })
@@ -2072,7 +2139,7 @@ function ImageComparisonToolbar({
               size: "sm",
               spacing: 0,
               density,
-              className: segmentClasses,
+              className: tightSegmentClasses,
               children: [
                 /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
                   value: "horizontal",
@@ -2119,7 +2186,7 @@ function ImageComparisonToolbar({
               zoom,
               onZoomChange,
               density,
-              className: segmentClasses
+              className: tightSegmentClasses
             })
           }),
           /* @__PURE__ */ jsxs10("div", {
@@ -2170,12 +2237,12 @@ function ImageComparisonToolbar({
                         className: "mx-[3px] size-2.5 shrink-0 rounded-xs bg-warning/10 ring-1 ring-background outline-2 outline-offset-1 outline-warning"
                       }),
                       /* @__PURE__ */ jsx12("span", {
-                        className: "hidden @md:inline",
+                        className: "hidden @md:inline @5xl:hidden @7xl:inline",
                         children: "Changed region"
                       }),
                       /* @__PURE__ */ jsx12("span", {
                         "aria-hidden": "true",
-                        className: "hidden @md:inline",
+                        className: "hidden @md:inline @5xl:hidden @7xl:inline",
                         children: "·"
                       })
                     ]

@@ -92,6 +92,19 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### SmallestPhoneToolbar
+
+```tsx
+{
+    globals: { density: "touch" },
+    decorators: [
+        (Story) => (<div className="h-150 w-72">
+        <Story />
+      </div>),
+    ]
+}
+```
+
 ### Swipe
 
 ```tsx
