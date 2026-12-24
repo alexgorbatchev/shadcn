@@ -289,6 +289,47 @@ test.each(DENSITIES)("an open select's popup lies exactly over its trigger in %s
   }
 });
 
+test.each(DENSITIES)(
+  "a list opened below a narrow select starts at the select's edge in %s density",
+  async (density) => {
+    const screen = await render(
+      <ThemeProvider forcedTheme="light">
+        <DensityProvider density={density}>
+          <div style={{ padding: "16px 160px" }}>
+            <Select items={OPTIONS} defaultValue="bun">
+              <SelectTrigger aria-label="Narrow">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent alignItemWithTrigger={false}>
+                {OPTIONS.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        </DensityProvider>
+      </ThemeProvider>,
+    );
+    const trigger = screen.getByLabelText("Narrow").element();
+    await userEvent.click(trigger);
+    const option = screen.getByRole("option", { name: "Bun" });
+    await expect.element(option).toHaveFocus();
+    const popup = option.element().closest('[data-slot="select-content"]');
+    if (!popup) throw new Error("no popup");
+    await expect
+      .poll(() => Math.abs(popup.getBoundingClientRect().left - trigger.getBoundingClientRect().left))
+      .toBeLessThanOrEqual(0.5);
+
+    // The tick stands as far from its row's end as the text from the row's start, with a small minimum.
+    const row = option.element().getBoundingClientRect();
+    const textInset = getTextRect(getSlot(option.element(), "control-label")).left - row.left;
+    const tickInset = row.right - getSlot(option.element(), "select-item-indicator").getBoundingClientRect().right;
+    expect(Math.abs(tickInset - Math.max(4, textInset))).toBeLessThanOrEqual(1);
+  },
+);
+
 test("a scrolled select's arrow covers the options under it, and a highlighted option stays clear of the arrows", async () => {
   const options = Array.from({ length: 80 }, (_, index) => `Project ${index + 1}`);
   const screen = await render(

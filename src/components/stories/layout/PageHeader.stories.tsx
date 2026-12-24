@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { PlusIcon } from "lucide-react";
 import { expect, fn, within } from "storybook/test";
 import { PageHeader } from "../../PageHeader";
 import { Button } from "../../Button";
@@ -24,7 +25,12 @@ const meta: Meta<typeof PageHeader> = {
         <a href="#home">Home</a>
       </nav>
     ),
-    actions: <Button onClick={action}>New project</Button>,
+    actions: (
+      <Button onClick={action}>
+        <PlusIcon />
+        New project
+      </Button>
+    ),
   },
 };
 export default meta;

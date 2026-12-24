@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CircleAlertIcon, TriangleAlertIcon } from "lucide-react";
+import { CircleAlertIcon, DownloadIcon, TriangleAlertIcon } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Alert, AlertAction, AlertActions, AlertDescription, AlertTitle } from "../../Alert";
 import { Button } from "../../Button";
@@ -381,7 +381,10 @@ export const ActionClearOfText: Story = {
               {hasTitle && <AlertTitle>Install the app</AlertTitle>}
               <AlertDescription>Add this page to your home screen for one-tap access.</AlertDescription>
               <AlertAction>
-                <Button size="sm">Install</Button>
+                <Button size="sm">
+                  <DownloadIcon />
+                  Install
+                </Button>
               </AlertAction>
             </Alert>
           )),

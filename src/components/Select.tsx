@@ -101,7 +101,7 @@ function SelectContent({
   children,
   side = "bottom",
   sideOffset = 4,
-  align = "center",
+  align = "start",
   alignOffset = 0,
   alignItemWithTrigger = true,
   size = "default",
@@ -179,7 +179,7 @@ function SelectItem({ density, className, children, ...props }: SelectItemProps)
       // both its edges and its text's start.
       className={(state) =>
         cn(
-          "relative flex min-h-(--ag-item-min-h) w-full cursor-default items-center gap-control-gap rounded-md py-1 pe-8 ps-[calc(var(--ag-control-x)-4px)] text-base group-data-[size=sm]/select-content:text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+          "relative flex min-h-(--ag-item-min-h) w-full cursor-default items-center gap-control-gap rounded-md py-1 pe-[calc(max(4px,var(--ag-control-x)-4px)+1.5rem)] ps-[calc(var(--ag-control-x)-4px)] text-base group-data-[size=sm]/select-content:text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -190,7 +190,9 @@ function SelectItem({ density, className, children, ...props }: SelectItemProps)
       </SelectPrimitive.ItemText>
       <SelectPrimitive.ItemIndicator
         data-slot="select-item-indicator"
-        render={<span className="pointer-events-none absolute end-2 flex size-4 items-center justify-center" />}
+        render={
+          <span className="pointer-events-none absolute end-[max(4px,calc(var(--ag-control-x)-4px))] flex size-4 items-center justify-center" />
+        }
       >
         <CheckIcon className="pointer-events-none" />
       </SelectPrimitive.ItemIndicator>

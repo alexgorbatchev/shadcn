@@ -54,6 +54,7 @@ const meta: Meta<SelectStoryProps> = {
       <SelectContent className={contentClassName}>
         <SelectGroup className={groupClassName}>
           <SelectLabel className={labelClassName}>Runtime</SelectLabel>
+          <SelectSeparator className={separatorClassName} data-testid="Select--separator" />
           {fixture_runtimes
             .filter((item) => !args.multiple || item.value !== null)
             .map((item) => (
@@ -61,7 +62,6 @@ const meta: Meta<SelectStoryProps> = {
                 {item.label}
               </SelectItem>
             ))}
-          <SelectSeparator className={separatorClassName} data-testid="Select--separator" />
         </SelectGroup>
       </SelectContent>
     </Select>

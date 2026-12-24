@@ -20,7 +20,15 @@ import {
   BreadcrumbSeparator,
 } from "../Breadcrumb";
 import { DatePicker } from "../calendar";
-import { Command, CommandGroup, CommandItem, CommandList, CommandShortcut } from "../command";
+import {
+  Command,
+  CommandDialog,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandShortcut,
+} from "../command";
 import {
   ContextMenu,
   ContextMenuContent,
@@ -415,5 +423,50 @@ test.each(["compact", "comfortable", "touch"] as const)(
     // The free answer is one more row of the list: as high as a choice and as far from it as choices from each other.
     expect(input.height).toBeCloseTo(choices[1]!.height, 0);
     expect(input.top - choices[1]!.bottom).toBeCloseTo(choices[1]!.top - choices[0]!.bottom, 0);
+  },
+);
+
+test("a menubar's popup starts at its trigger's edge", async () => {
+  await render(
+    <Menubar aria-label="Editor" className="ms-8">
+      <MenubarMenu defaultOpen>
+        <MenubarTrigger>File</MenubarTrigger>
+        <MenubarContent>
+          <MenubarItem>Open</MenubarItem>
+        </MenubarContent>
+      </MenubarMenu>
+    </Menubar>,
+  );
+  const trigger = page.getByRole("menuitem", { name: "File" });
+  const popup = page.getByRole("menu");
+  await expect.element(popup).toBeVisible();
+  await expect
+    .poll(() => Math.abs(popup.element().getBoundingClientRect().left - trigger.element().getBoundingClientRect().left))
+    .toBeLessThanOrEqual(0.5);
+});
+
+test.each<Density>(["compact", "comfortable", "touch"])(
+  "a command dialog's Close button matches the search field beside it in %s density",
+  async (density) => {
+    await render(
+      <CommandDialog defaultOpen density={density} showCloseButton>
+        <Command>
+          <CommandInput aria-label="Search" />
+          <CommandList>
+            <CommandItem>Profile</CommandItem>
+          </CommandList>
+        </Command>
+      </CommandDialog>,
+    );
+    const dialog = page.getByRole("dialog");
+    await expect.element(dialog).toBeVisible();
+    const frame = dialog.element().getBoundingClientRect();
+    const field = dialog.element().querySelector('[data-slot="input-group"]')?.getBoundingClientRect();
+    const close = page.getByRole("button", { name: "Close" }).element().getBoundingClientRect();
+    if (!field) throw new Error("no search field");
+    expect(Math.abs(close.top - field.top)).toBeLessThanOrEqual(1);
+    expect(Math.abs(close.height - field.height)).toBeLessThanOrEqual(1);
+    expect(Math.abs(frame.right - close.right - (field.left - frame.left))).toBeLessThanOrEqual(1);
+    expect(close.left).toBeGreaterThan(field.right);
   },
 );

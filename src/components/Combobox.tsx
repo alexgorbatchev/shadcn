@@ -94,11 +94,15 @@ function ComboboxInput({
   ...props
 }: ComboboxInputProps): ReactElement {
   return (
-    <ComboboxPrimitive.InputGroup render={<InputGroup density={density} className={cn("w-auto", frameClassName)} />}>
+    <ComboboxPrimitive.InputGroup
+      render={
+        <InputGroup density={density} className={cn("w-auto bg-transparent dark:bg-transparent", frameClassName)} />
+      }
+    >
       <ComboboxPrimitive.Input disabled={disabled} className={className} render={<InputGroupInput />} {...props} />
       <InputGroupAddon
         align="inline-end"
-        className="pe-[calc(--theme(--spacing-control-icon-x)+10px-var(--ag-control-h)/2)] has-[>button]:me-0"
+        className="has-[>button]:me-0 has-[>button]:pe-[calc(--theme(--spacing-control-icon-x)+10px-var(--ag-control-h)/2)]"
       >
         {showTrigger && (
           <InputGroupButton
@@ -195,7 +199,7 @@ function ComboboxItem({ density, className, children, ...props }: ComboboxItemPr
       data-slot="combobox-item"
       className={(state) =>
         cn(
-          "relative flex min-h-(--ag-item-min-h) w-full cursor-default items-center gap-2 rounded-md py-1 pe-8 ps-[calc(var(--ag-control-x)-4px)] text-base outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim",
+          "relative flex min-h-(--ag-item-min-h) w-full cursor-default items-center gap-2 rounded-md py-1 pe-[calc(max(4px,var(--ag-control-x)-4px)+1.5rem)] ps-[calc(var(--ag-control-x)-4px)] text-base outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -204,7 +208,9 @@ function ComboboxItem({ density, className, children, ...props }: ComboboxItemPr
       {wrapControlText(children)}
       <ComboboxPrimitive.ItemIndicator
         data-slot="select-item-indicator"
-        render={<span className="pointer-events-none absolute end-2 flex size-4 items-center justify-center" />}
+        render={
+          <span className="pointer-events-none absolute end-[max(4px,calc(var(--ag-control-x)-4px))] flex size-4 items-center justify-center" />
+        }
       >
         <CheckIcon className="pointer-events-none" />
       </ComboboxPrimitive.ItemIndicator>

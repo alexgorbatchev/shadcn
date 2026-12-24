@@ -19,7 +19,7 @@ const meta: Meta<typeof NumberField> = {
   tags: ["autodocs", "test"],
   args: { defaultValue: 2, min: 0, max: 5, onValueChange: fn() },
   render: (args) => (
-    <Field>
+    <Field data-disabled={args.disabled || undefined}>
       <FieldLabel htmlFor="quantity">Quantity</FieldLabel>
       <NumberField {...args} id="quantity">
         <NumberFieldGroup>

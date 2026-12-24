@@ -1,12 +1,9 @@
 import type { ComponentProps, JSX } from "react";
+import type { ILabelValue } from "../../../options/types.js";
 import { cn } from "../../../utils/cn.js";
 import { field } from "./constants.js";
-interface IReadOnlySegment {
-  value: string;
-  label: string;
-}
 interface IReadOnlySegmentsProps extends Omit<ComponentProps<"div">, "children" | "className" | "style"> {
-  segments: readonly IReadOnlySegment[];
+  segments: readonly ILabelValue[];
   value: string;
 }
 

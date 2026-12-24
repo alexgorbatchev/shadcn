@@ -102,7 +102,7 @@ function MenubarContent({
   density,
   className,
   align = "start",
-  alignOffset = -4,
+  alignOffset = 0,
   sideOffset = 8,
   ...props
 }: MenuPopupProps): ReactElement {

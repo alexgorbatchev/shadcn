@@ -800,13 +800,16 @@ function CardSurvey(args: SurveyProps): ReactElement {
       <Card>
         <QuestionnaireItem name="task" required aria-labelledby={taskTitleId}>
           <CardHeader>
-            <QuestionnaireTitle id={taskTitleId} render={<CardTitle role="heading" aria-level={2} />}>
+            <QuestionnaireTitle
+              id={taskTitleId}
+              render={<CardTitle role="heading" aria-level={2} className="self-baseline" />}
+            >
               Choose a task
             </QuestionnaireTitle>
             <QuestionnaireDescription render={<CardDescription />}>
               Choose the next task to review.
             </QuestionnaireDescription>
-            <CardAction>
+            <CardAction className="self-baseline">
               <QuestionnaireProgress />
             </CardAction>
           </CardHeader>
@@ -820,13 +823,16 @@ function CardSurvey(args: SurveyProps): ReactElement {
         </QuestionnaireItem>
         <QuestionnaireItem name="output" required aria-labelledby={outputTitleId}>
           <CardHeader>
-            <QuestionnaireTitle id={outputTitleId} render={<CardTitle role="heading" aria-level={2} />}>
+            <QuestionnaireTitle
+              id={outputTitleId}
+              render={<CardTitle role="heading" aria-level={2} className="self-baseline" />}
+            >
               Choose a handoff
             </QuestionnaireTitle>
             <QuestionnaireDescription render={<CardDescription />}>
               Pick the detail needed for review.
             </QuestionnaireDescription>
-            <CardAction>
+            <CardAction className="self-baseline">
               <QuestionnaireProgress />
             </CardAction>
           </CardHeader>

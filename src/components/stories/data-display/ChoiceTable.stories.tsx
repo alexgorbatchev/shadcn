@@ -1,4 +1,5 @@
 import { useState, type ReactElement } from "react";
+import { UndoIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 import { ChoiceTable, type IChoiceTableColumn, type IChoiceTableRow } from "../../ChoiceTable";
@@ -51,6 +52,7 @@ function ChoiceTableExample(): ReactElement {
         <span className="flex items-center justify-between gap-2">
           Fetched to Inbox
           <Button size="sm" variant="outline">
+            <UndoIcon />
             Undo
           </Button>
         </span>
