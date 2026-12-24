@@ -54,6 +54,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### InDisabledButton
+
+```tsx
+{
+    render: () => (<div className="flex flex-wrap gap-2">
+      {(["default", "success", "warning", "outline"] as const).map((variant) => (<Button key={variant} variant={variant} disabled>
+          Accept <Kbd>⏎</Kbd>
+        </Button>))}
+    </div>)
+}
+```
+
 ### InMenuItem
 
 ```tsx

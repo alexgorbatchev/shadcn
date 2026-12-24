@@ -15,6 +15,7 @@ import { ChoiceTable, type IChoiceTableColumn, type IChoiceTableRow, Badge, Butt
 
 ```tsx
 import { useState, type ReactElement } from "react";
+import { UndoIcon } from "lucide-react";
 ```
 
 ## Default component

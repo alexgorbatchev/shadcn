@@ -11,6 +11,12 @@ Source: src/components/stories/layout/PageHeader.stories.tsx
 import { PageHeader, Button, Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator, Heading } from "@alexgorbatchev/shadcn";
 ```
 
+## Supporting imports
+
+```tsx
+import { PlusIcon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -26,7 +32,10 @@ PageHeader
     breadcrumbs: (<nav aria-label="Breadcrumb">
         <a href="#home">Home</a>
       </nav>),
-    actions: <Button onClick={action}>New project</Button>,
+    actions: (<Button onClick={action}>
+        <PlusIcon />
+        New project
+      </Button>),
 }
 ```
 
@@ -38,6 +47,23 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {}
+```
+
+### TitleBesideTallerAction
+
+```tsx
+{
+    globals: { density: "touch" }
+}
+```
+
+### DisplayTitleBesideShorterAction
+
+```tsx
+{
+    globals: { density: "compact" },
+    args: { titleSize: "3xl" }
+}
 ```
 
 ### TitleOnly

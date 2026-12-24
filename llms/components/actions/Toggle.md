@@ -117,7 +117,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<div className="flex gap-4">
+    render: (args) => (<div className="flex flex-wrap gap-4">
       <Toggle {...args} dir="ltr" aria-label="Bookmark LTR">
         <BookmarkIcon data-icon="inline-start"/>
         <span>Bookmark</span>
@@ -142,7 +142,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<div className="flex gap-4">
+    render: (args) => (<div className="flex flex-wrap gap-4">
       <Toggle {...args} dir="ltr" aria-label="Bookmark LTR">
         <BookmarkIcon data-icon="inline-start"/>
         <span>Bookmark</span>
@@ -168,7 +168,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<div className="flex gap-4">
+    render: (args) => (<div className="flex flex-wrap gap-4">
       <Toggle {...args} dir="ltr" aria-label="Bookmark LTR">
         <BookmarkIcon data-icon="inline-start"/>
         <span>Bookmark</span>

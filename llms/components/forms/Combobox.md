@@ -41,13 +41,13 @@ Combobox
         <ComboboxList className={listClassName}>
           <ComboboxGroup className={groupClassName}>
             <ComboboxLabel className={labelClassName}>Technologies</ComboboxLabel>
+            <ComboboxSeparator className={separatorClassName} data-testid="Combobox--separator"/>
             <ComboboxCollection>
               {(item: string) => (<ComboboxItem key={item} value={item} className={itemClassName}>
                   <span>{item}</span>
                 </ComboboxItem>)}
             </ComboboxCollection>
           </ComboboxGroup>
-          <ComboboxSeparator className={separatorClassName} data-testid="Combobox--separator"/>
         </ComboboxList>
       </ComboboxContent>
     </Combobox>)

@@ -213,12 +213,12 @@
     --faint-foreground: #5b6470;
     --accent: #e0e4ea;
     --accent-foreground: #0c0e11;
-    --destructive: #cc1f1f;
+    --destructive: #c41c1c;
     --destructive-foreground: #ffffff;
-    --destructive-soft: rgb(204 31 31 / 0.1);
-    --success: #0a7d40;
+    --destructive-soft: rgb(196 28 28 / 0.1);
+    --success: #096f39;
     --success-foreground: #ffffff;
-    --warning: #a35400;
+    --warning: #964d00;
     --warning-foreground: #ffffff;
     --chart-1: #2a78d6;
     --chart-2: #eb6834;
@@ -256,12 +256,12 @@
       --faint-foreground: #5b6470;
       --accent: #e0e4ea;
       --accent-foreground: #0c0e11;
-      --destructive: #cc1f1f;
+      --destructive: #c41c1c;
       --destructive-foreground: #ffffff;
-      --destructive-soft: rgb(204 31 31 / 0.1);
-      --success: #0a7d40;
+      --destructive-soft: rgb(196 28 28 / 0.1);
+      --success: #096f39;
       --success-foreground: #ffffff;
-      --warning: #a35400;
+      --warning: #964d00;
       --warning-foreground: #ffffff;
       --chart-1: #2a78d6;
       --chart-2: #eb6834;
@@ -553,7 +553,9 @@
     *,
     *::before,
     *::after {
-      animation-duration: 0s !important;
+      /* Not 0s: a zero duration also freezes scroll-driven animations at their end, so scroll fades mark the wrong
+         edge. Those follow the user's own scrolling and must keep working. */
+      animation-duration: 0.01ms !important;
       animation-iteration-count: 1 !important;
       transition-duration: 0s !important;
       scroll-behavior: auto !important;

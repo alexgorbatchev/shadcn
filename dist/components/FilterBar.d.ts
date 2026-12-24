@@ -11,12 +11,14 @@ type FilterDefinition = {
 type FilterBarProps = IDensityProps & {
     label: string;
     search: string;
+    /** Hint shown in the empty search field. Defaults to the label, such as "Search plans…" for "Plans". */
+    searchPlaceholder?: string;
     onSearchChange: (value: string) => void;
     filters: readonly FilterDefinition[];
     value: Record<string, string>;
     onValueChange: (value: Record<string, string>) => void;
     disabled?: boolean;
 };
-declare function FilterBar({ label, search, onSearchChange, filters, value, onValueChange, disabled, density, }: FilterBarProps): ReactElement;
+declare function FilterBar({ label, search, searchPlaceholder, onSearchChange, filters, value, onValueChange, disabled, density, }: FilterBarProps): ReactElement;
 export { FilterBar };
 export type { FilterBarProps, FilterDefinition };

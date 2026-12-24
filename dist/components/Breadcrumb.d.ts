@@ -1,6 +1,6 @@
 import type { IAnalyticsProps } from "../analytics/types.js";
 import type { IDensityProps } from "../density/types.js";
-import type { ComponentProps, ReactElement } from "react";
+import { type ComponentProps, type ReactElement } from "react";
 import { useRender } from "@base-ui/react/use-render";
 import type { HeadingSize } from "./Heading.js";
 type BreadcrumbProps = ComponentProps<"nav"> & IDensityProps;
@@ -9,9 +9,9 @@ type BreadcrumbListProps = ComponentProps<"ol"> & IDensityProps & {
     /** Text size of the trail. Defaults to `sm`; set to match `Heading` when the final step is an inline page title. */
     size?: HeadingSize;
     /**
-     * `wrap` (the default) lets a long path break onto more lines. `truncate` keeps the path on one line: every item
-     * shrinks and ends in an ellipsis, longer items giving up more width, while separators keep their size. Give each
-     * truncated item its full text as a tooltip or accessible name.
+     * `wrap` (the default) lets a long path break onto more lines. `truncate` keeps the path on one line: the longest
+     * steps give up width first and end in an ellipsis, and the last step, the current page, is cut only when nothing else
+     * can give way. A step whose content is plain text shows it in full as its `title`; give any other step its own.
      */
     overflow?: "wrap" | "truncate";
 };

@@ -1,8 +1,8 @@
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import {
   useAnalyticsInput
-} from "../../chunk-gthhk560.js";
+} from "../../chunk-7jpsybag.js";
 import {
   S,
   d,
@@ -13,14 +13,17 @@ import {
 } from "../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   buttonVariants2
-} from "../../chunk-j96rq7kq.js";
+} from "../../chunk-9dt4nref.js";
+import {
+  Input2
+} from "../../chunk-wzva0q3g.js";
 import {
   useAnalyticsCallback
-} from "../../chunk-7rgee5rs.js";
+} from "../../chunk-5mydsjp3.js";
 
 // node_modules/@shadcn/react/dist/questionnaire/index.js
 import * as p from "react";
@@ -535,7 +538,7 @@ function QuestionnaireItem({
   return /* @__PURE__ */ jsx2(zt.Item, {
     "data-density": density,
     "data-slot": "questionnaire-item",
-    className: cn2("flex min-w-0 flex-col gap-field-gap border-0 p-0 outline-none", className),
+    className: cn2("flex min-w-0 flex-col gap-2 border-0 p-0 outline-none has-[>[data-slot=card-header]]:gap-(--card-spacing)", className),
     ...props
   });
 }
@@ -547,7 +550,7 @@ function QuestionnaireTitle({
   return /* @__PURE__ */ jsx2(zt.Title, {
     "data-density": density,
     "data-slot": "questionnaire-title",
-    className: cn2("text-base leading-snug font-medium text-pretty [&:not(:has(~[data-slot=questionnaire-description]))]:mb-4", className),
+    className: cn2("text-base leading-snug font-medium text-pretty [[data-slot=questionnaire-item]>&]:mb-2 [[data-slot=questionnaire-item]>&:has(+[data-slot=questionnaire-description])]:mb-1", className),
     ...props
   });
 }
@@ -586,7 +589,7 @@ function QuestionnaireChoice({
   return /* @__PURE__ */ jsxs(zt.Choice, {
     "data-density": density,
     "data-slot": "questionnaire-choice",
-    className: cn2("group/questionnaire-choice relative flex min-h-control cursor-pointer items-start gap-control-gap rounded-sm border border-input bg-transparent px-control-x py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-1 has-[>input:focus-visible]:ring-ring data-invalid:border-destructive data-checked:border-primary/40 data-checked:bg-muted motion-reduce:transition-none", "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50", className),
+    className: cn2("group/questionnaire-choice relative flex min-h-control cursor-pointer items-start gap-control-gap rounded-sm border border-input bg-transparent px-control-x py-[calc((var(--ag-control-h)-1lh)/2-1px)] has-data-[slot=questionnaire-choice-description]:py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-1 has-[>input:focus-visible]:ring-ring data-invalid:border-destructive data-checked:border-primary/40 data-checked:bg-muted motion-reduce:transition-none", "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50", className),
     ...props,
     onChange: trackedOnChange,
     children: [
@@ -622,7 +625,7 @@ function QuestionnaireChoice({
       /* @__PURE__ */ jsx2(zt.ChoiceShortcut, {
         "data-density": density,
         "data-slot": "questionnaire-choice-shortcut",
-        className: "pointer-events-none ms-auto hidden my-[calc((1.375*var(--ag-control-text)-1.25rem)/2)] size-5 shrink-0 items-center justify-center rounded-sm border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-data-[shortcut]/questionnaire-choice:inline-flex"
+        className: "pointer-events-none ms-auto hidden [--shortcut-size:min(1.25rem,calc(var(--ag-control-h)-6px))] my-[calc((1.375*var(--ag-control-text)-var(--shortcut-size))/2)] size-(--shortcut-size) shrink-0 items-center justify-center rounded-sm border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-data-[shortcut]/questionnaire-choice:inline-flex"
       })
     ]
   });
@@ -653,7 +656,10 @@ function QuestionnaireInput({
     children: /* @__PURE__ */ jsx2(zt.Input, {
       "data-density": density,
       "data-slot": "questionnaire-input",
-      className: cn2("h-control w-full min-w-0 rounded-sm border border-input bg-secondary px-control-x py-1 text-base text-ellipsis transition-colors outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive motion-reduce:transition-none", "selection:bg-primary selection:text-primary-foreground placeholder:text-faint-foreground", className),
+      className: cn2("aria-invalid:ring-0 aria-invalid:focus-visible:ring-1", className),
+      render: /* @__PURE__ */ jsx2(Input2, {
+        analytics: false
+      }),
       ...props,
       ...analyticsInput
     })
@@ -667,7 +673,7 @@ function QuestionnaireError({
   return /* @__PURE__ */ jsx2(zt.Error, {
     "data-density": density,
     "data-slot": "questionnaire-error",
-    className: cn2("mt-2 text-sm text-destructive", className),
+    className: cn2("mt-2 text-sm text-destructive [[data-slot=questionnaire-item]>&]:mt-0", className),
     ...props
   });
 }

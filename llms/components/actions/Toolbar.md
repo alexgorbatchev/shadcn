@@ -8,7 +8,14 @@ Source: src/components/stories/actions/Toolbar.stories.tsx
 ## Public imports
 
 ```tsx
-import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarLink, ToolbarSeparator } from "@alexgorbatchev/shadcn";
+import { Input, Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarLink, ToolbarSeparator } from "@alexgorbatchev/shadcn";
+```
+
+## Supporting imports
+
+```tsx
+import { BoldIcon, CircleHelpIcon, CopyIcon, PanelRightIcon, Redo2Icon, Undo2Icon } from "lucide-react";
+import { useState } from "react";
 ```
 
 ## Default component
@@ -28,12 +35,21 @@ Toolbar
 ```tsx
 (args) => (<Toolbar {...args}>
       <ToolbarGroup aria-label="Editing">
-        <ToolbarButton onClick={fn()}>Undo</ToolbarButton>
-        <ToolbarButton>Redo</ToolbarButton>
+        <ToolbarButton onClick={fn()}>
+          <Undo2Icon data-icon="inline-start"/>
+          Undo
+        </ToolbarButton>
+        <ToolbarButton>
+          <Redo2Icon data-icon="inline-start"/>
+          Redo
+        </ToolbarButton>
       </ToolbarGroup>
       <ToolbarSeparator />
       <ToolbarInput aria-label="Document title" defaultValue="Untitled"/>
-      <ToolbarLink href="#toolbar-help">Help</ToolbarLink>
+      <ToolbarLink href="#toolbar-help">
+        <CircleHelpIcon data-icon="inline-start"/>
+        Help
+      </ToolbarLink>
     </Toolbar>)
 ```
 
@@ -72,6 +88,50 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### Overflow
+
+```tsx
+{
+    args: { overflowLabel: "More document actions" },
+    render: function Render(args) {
+        const [isBold, setIsBold] = useState(true);
+        const [hasPreview, setHasPreview] = useState(false);
+        return (<div data-testid="column" className="w-96 max-w-full resize-x overflow-hidden p-1">
+        <Toolbar {...args}>
+          <ToolbarGroup aria-label="History">
+            <ToolbarButton size="icon" variant="ghost" aria-label="Undo" onClick={undo}>
+              <Undo2Icon />
+            </ToolbarButton>
+            <ToolbarButton size="icon" variant="ghost" aria-label="Redo" disabled>
+              <Redo2Icon />
+            </ToolbarButton>
+          </ToolbarGroup>
+          <ToolbarSeparator />
+          <ToolbarInput aria-label="Document title" defaultValue="Quarterly report"/>
+          <ToolbarSeparator />
+          <ToolbarGroup aria-label="Format">
+            <ToolbarButton size="icon" variant="ghost" aria-label="Bold" aria-pressed={isBold} onClick={() => setIsBold(!isBold)}>
+              <BoldIcon />
+            </ToolbarButton>
+            <ToolbarButton aria-pressed={hasPreview} onClick={() => setHasPreview(!hasPreview)}>
+              <PanelRightIcon data-icon="inline-start"/>
+              Preview
+            </ToolbarButton>
+          </ToolbarGroup>
+          <ToolbarButton onClick={duplicate}>
+            <CopyIcon data-icon="inline-start"/>
+            Duplicate
+          </ToolbarButton>
+          <ToolbarLink href="#toolbar-help">
+            <CircleHelpIcon data-icon="inline-start"/>
+            Help
+          </ToolbarLink>
+        </Toolbar>
+      </div>);
+    }
+}
+```
+
 ### NativeStateCallbacks
 
 ```tsx
@@ -101,6 +161,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         Unavailable
       </ToolbarButton>
       <ToolbarButton>Enabled</ToolbarButton>
+      <ToolbarInput aria-label="Locked title" defaultValue="Untitled" disabled/>
+      <Input aria-label="Input" className="w-32" defaultValue="Untitled" disabled/>
     </Toolbar>)
 }
 ```

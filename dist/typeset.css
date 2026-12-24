@@ -194,6 +194,14 @@
       margin-block-end: 0;
       padding-inline-start: 1.5em;
     }
+    /* A marker hangs outside its item, so the padding holds the widest expected one plus its trailing space: "99. " for
+       numbers and letters, "viii. " for Roman numerals. Bubbles clip what goes past the edge. */
+    &:where(ol) {
+      padding-inline-start: max(1.5em, 4ch);
+    }
+    &:where(ol[type="i" i]) {
+      padding-inline-start: max(1.5em, 6ch);
+    }
     &:where(li) {
       margin-block-start: 0.5em;
       padding-inline-start: 0.4em;

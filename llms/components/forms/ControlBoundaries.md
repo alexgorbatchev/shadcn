@@ -49,6 +49,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    globals: { density: "comfortable" },
     render: () => <SiblingHeightDetection />
 }
 ```

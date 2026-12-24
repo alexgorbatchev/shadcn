@@ -14,6 +14,7 @@ import { Button, DensityProvider, DirectionProvider, Drawer, DrawerClose, Drawer
 ## Supporting imports
 
 ```tsx
+import { CheckIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useState } from "react";
 ```
@@ -51,7 +52,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>)
@@ -71,7 +75,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>)
@@ -91,7 +98,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>),
@@ -112,7 +122,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>),
@@ -133,7 +146,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>),
@@ -154,7 +170,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>),
@@ -175,7 +194,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>),
@@ -235,7 +257,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </p>))}
         </div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Finish review</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Finish review
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>)
@@ -255,7 +280,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>),
@@ -287,7 +315,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <DrawerTitle>Review {payload?.toUpperCase()}</DrawerTitle>
             </DrawerHeader>
             <DrawerFooter>
-              <DrawerClose render={<Button />}>Done</DrawerClose>
+              <DrawerClose render={<Button />}>
+                <CheckIcon />
+                Done
+              </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </>)}
@@ -312,7 +343,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </p>))}
         </div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Finish review</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Finish review
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>),
@@ -333,7 +367,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>),
@@ -355,7 +392,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>),
@@ -377,7 +417,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>),
@@ -403,7 +446,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <DrawerDescription>The page remains interactive.</DrawerDescription>
             </DrawerHeader>
             <DrawerFooter>
-              <DrawerClose render={<Button />}>Done</DrawerClose>
+              <DrawerClose render={<Button />}>
+                <CheckIcon />
+                Done
+              </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
@@ -430,7 +476,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <DrawerDescription>The page remains interactive.</DrawerDescription>
             </DrawerHeader>
             <DrawerFooter>
-              <DrawerClose render={<Button />}>Done</DrawerClose>
+              <DrawerClose render={<Button />}>
+                <CheckIcon />
+                Done
+              </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
@@ -458,7 +507,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <DrawerDescription>The page remains interactive.</DrawerDescription>
             </DrawerHeader>
             <DrawerFooter>
-              <DrawerClose render={<Button />}>Done</DrawerClose>
+              <DrawerClose render={<Button />}>
+                <CheckIcon />
+                Done
+              </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
@@ -486,7 +538,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <output aria-label="Active snap point">{point}</output>
           </div>
           <DrawerFooter>
-            <DrawerClose render={<Button />}>Done</DrawerClose>
+            <DrawerClose render={<Button />}>
+              <CheckIcon />
+              Done
+            </DrawerClose>
           </DrawerFooter>
         </DrawerContent>
       </Drawer>);
@@ -513,7 +568,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <output aria-label="Active snap point">{point}</output>
           </div>
           <DrawerFooter>
-            <DrawerClose render={<Button />}>Done</DrawerClose>
+            <DrawerClose render={<Button />}>
+              <CheckIcon />
+              Done
+            </DrawerClose>
           </DrawerFooter>
         </DrawerContent>
       </Drawer>);
@@ -551,7 +609,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <DrawerDescription>A custom viewport-relative height.</DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>)
@@ -570,7 +631,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <DrawerDescription>A custom side-panel width.</DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>)
@@ -589,7 +653,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <DrawerDescription>Inset from the viewport edges.</DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>)
@@ -609,7 +676,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>)

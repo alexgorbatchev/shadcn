@@ -49,6 +49,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### AllBars
+
+```tsx
+{
+    args: { variant: "bars" }
+}
+```
+
+### FirstBar
+
+```tsx
+{
+    args: { variant: "bars", visibleCount: 1 }
+}
+```
+
 ### Empty
 
 ```tsx

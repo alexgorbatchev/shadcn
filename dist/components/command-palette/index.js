@@ -1,21 +1,22 @@
-import"../../chunk-tx64b4c8.js";
+import"../../chunk-ne3zr91b.js";
 import {
   cn2
 } from "../../chunk-hfz4zr92.js";
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-j96rq7kq.js";
-import"../../chunk-0d4p7et5.js";
-import"../../chunk-gthhk560.js";
-import"../../chunk-13b82acr.js";
-import"../../chunk-9zxn45y6.js";
-import"../../chunk-rk4g4kqb.js";
+} from "../../chunk-9dt4nref.js";
+import"../../chunk-qa1ebng1.js";
+import"../../chunk-t6mtjy35.js";
+import"../../chunk-7jpsybag.js";
+import"../../chunk-wzva0q3g.js";
+import"../../chunk-zfx3qykr.js";
+import"../../chunk-gv6eb8g9.js";
 import {
   Command2,
   CommandDialog2,
@@ -25,7 +26,7 @@ import {
   CommandGroup2,
   CommandItem2,
   CommandShortcut2
-} from "../../chunk-c1x01kj2.js";
+} from "../../chunk-j9r53296.js";
 import {
   Text2
 } from "../../chunk-m51xw4qz.js";
@@ -35,17 +36,17 @@ import {
   useCommandContext,
   useCommands2,
   ShortcutKeys2
-} from "../../chunk-71bhfp67.js";
-import"../../chunk-ev3xzpr4.js";
-import"../../chunk-7rgee5rs.js";
+} from "../../chunk-d4jceahx.js";
+import"../../chunk-sxtd0s9r.js";
+import"../../chunk-5mydsjp3.js";
 import {
   createPaletteModel2
-} from "../../chunk-rh5ayw5a.js";
+} from "../../chunk-cg3x88t1.js";
 
 // src/components/command-palette/CommandPalette.tsx
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { ChevronLeftIcon } from "lucide-react";
-import { jsx, jsxs } from "react/jsx-runtime";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 "use client";
 var OPEN_PALETTE_ID = "palette.open";
 var CLOSE_PALETTE_ID = "palette.close";
@@ -54,7 +55,7 @@ function PaletteItemContent({ item, icon }) {
   const { entry, parentLabel, matchedKeyword } = item;
   const note = cn2("truncate text-xs text-muted-foreground", icon && "ps-[calc(1rem+var(--ag-control-gap))]");
   return /* @__PURE__ */ jsxs("span", {
-    className: cn2("flex min-w-0 flex-1 flex-col", !entry.disabledReason && "py-1"),
+    className: "flex min-w-0 flex-1 flex-col",
     children: [
       /* @__PURE__ */ jsxs("span", {
         className: "flex min-w-0 items-center gap-control-gap",
@@ -63,11 +64,20 @@ function PaletteItemContent({ item, icon }) {
           /* @__PURE__ */ jsxs("span", {
             className: "truncate",
             children: [
-              parentLabel && /* @__PURE__ */ jsxs("span", {
-                className: "text-muted-foreground",
+              parentLabel && /* @__PURE__ */ jsxs(Fragment, {
                 children: [
-                  parentLabel,
-                  " › "
+                  /* @__PURE__ */ jsxs("span", {
+                    className: "text-muted-foreground",
+                    children: [
+                      parentLabel,
+                      " ",
+                      /* @__PURE__ */ jsx(ChevronRightIcon, {
+                        "aria-hidden": true,
+                        className: "inline-block size-4 align-[calc(0.5cap-0.5rem)] rtl:rotate-180"
+                      })
+                    ]
+                  }),
+                  " "
                 ]
               }),
               entry.label

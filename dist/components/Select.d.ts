@@ -11,8 +11,11 @@ type SelectTriggerProps = SelectPrimitive.Trigger.Props & {
     size?: "sm" | "default";
 } & IDensityProps;
 declare function SelectTrigger({ density, className, size, children, ...props }: SelectTriggerProps): ReactElement;
-type SelectContentProps = SelectPrimitive.Popup.Props & Pick<SelectPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"> & IDensityProps;
-declare function SelectContent({ density, className, children, side, sideOffset, align, alignOffset, alignItemWithTrigger, ...props }: SelectContentProps): ReactElement;
+type SelectContentProps = SelectPrimitive.Popup.Props & Pick<SelectPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"> & IDensityProps & {
+    /** The trigger's size. A popup laid over its trigger then draws the options in the same text size as the value. */
+    size?: "sm" | "default";
+};
+declare function SelectContent({ density, className, children, side, sideOffset, align, alignOffset, alignItemWithTrigger, size, ...props }: SelectContentProps): ReactElement;
 type SelectLabelProps = SelectPrimitive.GroupLabel.Props & IDensityProps;
 declare function SelectLabel({ density, className, ...props }: SelectLabelProps): ReactElement;
 type SelectItemProps = SelectPrimitive.Item.Props & IDensityProps;

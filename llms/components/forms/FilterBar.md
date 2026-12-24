@@ -32,3 +32,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {}
 ```
+
+### SearchHint
+
+```tsx
+{
+    render: () => <Example searchPlaceholder="Project or client name"/>
+}
+```

@@ -42,12 +42,12 @@ Select
       <SelectContent className={contentClassName}>
         <SelectGroup className={groupClassName}>
           <SelectLabel className={labelClassName}>Runtime</SelectLabel>
+          <SelectSeparator className={separatorClassName} data-testid="Select--separator"/>
           {fixture_runtimes
         .filter((item) => !args.multiple || item.value !== null)
         .map((item) => (<SelectItem key={item.value ?? "placeholder"} value={item.value} className={itemClassName}>
                 {item.label}
               </SelectItem>))}
-          <SelectSeparator className={separatorClassName} data-testid="Select--separator"/>
         </SelectGroup>
       </SelectContent>
     </Select>)
@@ -95,7 +95,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <SelectTrigger size="sm" aria-label="Runtime">
         <SelectValue />
       </SelectTrigger>
-      <SelectContent alignItemWithTrigger={false}>
+      <SelectContent size="sm" alignItemWithTrigger={false}>
         <SelectGroup>
           {fixture_runtimes.map((item) => (<SelectItem key={item.value ?? "placeholder"} value={item.value}>
               {item.label}

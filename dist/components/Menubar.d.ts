@@ -20,8 +20,7 @@ declare function MenubarRadioItem({ density, className, children, inset, ...prop
 declare function MenubarLabel({ density, className, inset, ...props }: MenuLabelProps): ReactElement;
 type MenubarSeparatorProps = ComponentProps<typeof DropdownMenuSeparator> & IDensityProps;
 declare function MenubarSeparator({ density, className, ...props }: MenubarSeparatorProps): ReactElement;
-type MenubarShortcutProps = ComponentProps<typeof DropdownMenuShortcut> & IDensityProps;
-declare function MenubarShortcut({ density, className, ...props }: MenubarShortcutProps): ReactElement;
+declare function MenubarShortcut(props: ComponentProps<typeof DropdownMenuShortcut>): ReactElement;
 declare function MenubarSub({ ...props }: ComponentProps<typeof DropdownMenuSub>): ReactElement;
 declare function MenubarSubTrigger({ density, className, inset, ...props }: MenuSubTriggerProps): ReactElement;
 declare function MenubarSubContent({ density, className, ...props }: MenuPopupProps): ReactElement;

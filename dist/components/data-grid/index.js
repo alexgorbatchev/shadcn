@@ -7,27 +7,28 @@ import {
   DataGridColumnHeader2,
   DataGridFilter2,
   DataGridPagination2
-} from "../../chunk-vgbffq94.js";
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+} from "../../chunk-kghb52w7.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import"../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-j96rq7kq.js";
-import"../../chunk-b75vtz64.js";
-import"../../chunk-b82zw2w1.js";
-import"../../chunk-gthhk560.js";
-import"../../chunk-13b82acr.js";
+} from "../../chunk-9dt4nref.js";
+import"../../chunk-yyvz4y22.js";
+import"../../chunk-jpk6h5hz.js";
+import"../../chunk-kqxqckpv.js";
+import"../../chunk-7jpsybag.js";
+import"../../chunk-wzva0q3g.js";
 import {
   Badge2
-} from "../../chunk-z3sms9kn.js";
+} from "../../chunk-ytcgx7r8.js";
 import {
   Checkbox2
-} from "../../chunk-vea1v20p.js";
+} from "../../chunk-4qm6c2nq.js";
 import {
   Label2
 } from "../../chunk-0nf6pg52.js";
@@ -38,7 +39,7 @@ import {
   PopoverHeader2,
   PopoverTitle2,
   PopoverDescription2
-} from "../../chunk-eb9mcgv6.js";
+} from "../../chunk-f8pcn9wc.js";
 import {
   Sheet2,
   SheetTrigger2,
@@ -46,7 +47,7 @@ import {
   SheetHeader2,
   SheetTitle2,
   SheetDescription2
-} from "../../chunk-jsdg9dtw.js";
+} from "../../chunk-0a7pypwz.js";
 import {
   Combobox2,
   ComboboxValue2,
@@ -60,18 +61,18 @@ import {
   ComboboxChip2,
   ComboboxChipsInput2,
   useComboboxAnchor2
-} from "../../chunk-ggwp5w73.js";
-import"../../chunk-9zxn45y6.js";
-import"../../chunk-rk4g4kqb.js";
+} from "../../chunk-5qtn25p4.js";
+import"../../chunk-zfx3qykr.js";
+import"../../chunk-gv6eb8g9.js";
 import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-8hzbv79s.js";
+} from "../../chunk-2p80rd5s.js";
 import {
   ScrollArea2
 } from "../../chunk-dgy2ejg8.js";
-import"../../chunk-7rgee5rs.js";
+import"../../chunk-5mydsjp3.js";
 // src/components/data-grid/DataGridColumnOptions.tsx
 import { Subscribe } from "@tanstack/react-table";
 import { ArrowDownIcon, ArrowUpIcon, Columns3Icon, Undo2Icon } from "lucide-react";
@@ -644,12 +645,12 @@ function DataGridFilterSummary({
           children: [
             /* @__PURE__ */ jsx3("ul", {
               "aria-label": label,
-              className: "flex min-w-0 flex-wrap gap-1.5",
+              className: "flex min-w-0 flex-wrap gap-x-1.5 gap-y-[max(0.375rem,calc(var(--ag-target-min)-var(--ag-tag-h)))]",
               children: active.map(({ column, description, name }) => /* @__PURE__ */ jsx3("li", {
                 className: "min-w-0",
                 children: /* @__PURE__ */ jsxs3(Badge2, {
                   variant: "outline",
-                  className: "max-w-full pe-0",
+                  className: "max-w-full overflow-visible pe-0",
                   children: [
                     /* @__PURE__ */ jsxs3("span", {
                       className: "truncate",
@@ -662,6 +663,7 @@ function DataGridFilterSummary({
                     /* @__PURE__ */ jsx3(Button2, {
                       variant: "ghost",
                       size: "icon-xs",
+                      className: "-me-px size-tag",
                       "aria-label": `Remove ${name} filter`,
                       onClick: () => column.setFilterValue(undefined),
                       children: /* @__PURE__ */ jsx3(XIcon2, {

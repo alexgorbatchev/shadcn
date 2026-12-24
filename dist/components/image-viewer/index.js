@@ -4,20 +4,20 @@ import {
 import {
   useElementSize
 } from "../../chunk-fecmzpgx.js";
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-j96rq7kq.js";
+} from "../../chunk-9dt4nref.js";
 import {
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "../../chunk-6e8myk79.js";
+} from "../../chunk-6xsewzdp.js";
 import {
   ThemeContext
 } from "../../chunk-dpedhp0c.js";
@@ -28,29 +28,29 @@ import {
 import {
   Field2,
   FieldLabel2
-} from "../../chunk-dz7fes9e.js";
+} from "../../chunk-jpk2fme8.js";
 import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-8hzbv79s.js";
+} from "../../chunk-2p80rd5s.js";
 import {
   FramedImage2
 } from "../../chunk-kvf1exqm.js";
 import {
   Badge2
-} from "../../chunk-z3sms9kn.js";
+} from "../../chunk-ytcgx7r8.js";
 import {
   Dialog2,
   DialogContent2,
   DialogHeader2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-0d4p7et5.js";
+} from "../../chunk-qa1ebng1.js";
 import {
   Switch2
-} from "../../chunk-q2fb44gj.js";
-import"../../chunk-7rgee5rs.js";
+} from "../../chunk-33sq1a50.js";
+import"../../chunk-5mydsjp3.js";
 
 // src/components/image-viewer/ImageViewer.tsx
 import { useControlled } from "@base-ui/utils/useControlled";
@@ -456,65 +456,75 @@ function ImageZoomControl({
     "aria-label": label,
     "data-slot": "image-zoom-control",
     "data-density": density,
-    className: cn2("flex shrink-0 items-center gap-control-gap", phoneControlClasses),
+    className: cn2("flex max-w-full shrink-0 flex-wrap items-center gap-control-gap", phoneControlClasses),
     children: [
-      /* @__PURE__ */ jsxs2(Toggle2, {
-        variant: "outline",
-        size: "sm",
-        density,
-        pressed: zoom === "fit",
-        onPressedChange: () => onZoomChange("fit"),
+      /* @__PURE__ */ jsxs2("div", {
+        className: "flex shrink-0 items-center gap-control-gap",
         children: [
-          /* @__PURE__ */ jsx2(ScanIcon, {
-            "data-icon": "inline-start"
+          /* @__PURE__ */ jsxs2(Toggle2, {
+            variant: "outline",
+            size: "sm",
+            density,
+            pressed: zoom === "fit",
+            onPressedChange: () => onZoomChange("fit"),
+            children: [
+              /* @__PURE__ */ jsx2(ScanIcon, {
+                "data-icon": "inline-start"
+              }),
+              "Fit"
+            ]
           }),
-          "Fit"
+          /* @__PURE__ */ jsxs2(Toggle2, {
+            variant: "outline",
+            size: "sm",
+            density,
+            pressed: zoom === "fit-width",
+            onPressedChange: () => onZoomChange("fit-width"),
+            children: [
+              /* @__PURE__ */ jsx2(MoveHorizontalIcon, {
+                "data-icon": "inline-start"
+              }),
+              "Fit width"
+            ]
+          })
         ]
       }),
-      /* @__PURE__ */ jsxs2(Toggle2, {
-        variant: "outline",
-        size: "sm",
-        density,
-        pressed: zoom === "fit-width",
-        onPressedChange: () => onZoomChange("fit-width"),
+      /* @__PURE__ */ jsxs2("div", {
+        className: "flex shrink-0 items-center gap-control-gap",
         children: [
-          /* @__PURE__ */ jsx2(MoveHorizontalIcon, {
-            "data-icon": "inline-start"
+          /* @__PURE__ */ jsx2(Button2, {
+            variant: "outline",
+            size: "icon-sm",
+            density,
+            focusableWhenDisabled: true,
+            "aria-label": "Zoom out",
+            disabled: !isMeasured || zoom === "fit" || scale <= scales.fit + 0.001,
+            onClick: () => {
+              if (isMeasured)
+                onZoomChange(getPreviousImageZoom(scale, scales));
+            },
+            children: /* @__PURE__ */ jsx2(MinusIcon, {})
           }),
-          "Fit width"
+          /* @__PURE__ */ jsx2("output", {
+            "aria-label": "Zoom level",
+            "data-slot": "image-zoom-level",
+            className: "min-w-12 text-center max-[22.5rem]:min-w-10 text-sm tabular-nums",
+            children: isMeasured ? formatImageZoom(scale) : "–"
+          }),
+          /* @__PURE__ */ jsx2(Button2, {
+            variant: "outline",
+            size: "icon-sm",
+            density,
+            focusableWhenDisabled: true,
+            "aria-label": "Zoom in",
+            disabled: !isMeasured || scale >= MAX_IMAGE_ZOOM - 0.001,
+            onClick: () => {
+              if (isMeasured)
+                onZoomChange(getNextImageZoom(scale));
+            },
+            children: /* @__PURE__ */ jsx2(PlusIcon, {})
+          })
         ]
-      }),
-      /* @__PURE__ */ jsx2(Button2, {
-        variant: "outline",
-        size: "icon-sm",
-        density,
-        focusableWhenDisabled: true,
-        "aria-label": "Zoom out",
-        disabled: !isMeasured || zoom === "fit" || scale <= scales.fit + 0.001,
-        onClick: () => {
-          if (isMeasured)
-            onZoomChange(getPreviousImageZoom(scale, scales));
-        },
-        children: /* @__PURE__ */ jsx2(MinusIcon, {})
-      }),
-      /* @__PURE__ */ jsx2("output", {
-        "aria-label": "Zoom level",
-        "data-slot": "image-zoom-level",
-        className: "min-w-12 text-center max-[22.5rem]:min-w-10 text-sm tabular-nums",
-        children: isMeasured ? formatImageZoom(scale) : "–"
-      }),
-      /* @__PURE__ */ jsx2(Button2, {
-        variant: "outline",
-        size: "icon-sm",
-        density,
-        focusableWhenDisabled: true,
-        "aria-label": "Zoom in",
-        disabled: !isMeasured || scale >= MAX_IMAGE_ZOOM - 0.001,
-        onClick: () => {
-          if (isMeasured)
-            onZoomChange(getNextImageZoom(scale));
-        },
-        children: /* @__PURE__ */ jsx2(PlusIcon, {})
       })
     ]
   });

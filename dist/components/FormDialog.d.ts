@@ -19,7 +19,10 @@ interface IFormDialogProps extends IDensityProps {
     cancelLabel?: string;
     /** The icon before `cancelLabel`, such as a check mark for "Done"; a cross by default. */
     cancelIcon?: ReactElement;
-    /** The message of an error alert below the body. The alert is a live region, so its message is announced. */
+    /**
+     * The message of an error alert between the body and the footer, which stays in view while the body scrolls. The alert
+     * is a live region, so its message is announced.
+     */
     error?: ReactNode;
     /**
      * A button that acts on the error, below its message and in the same alert. Use `Button`, or a native button with

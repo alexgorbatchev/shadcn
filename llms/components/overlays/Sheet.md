@@ -15,6 +15,7 @@ import { Button, DirectionProvider, Field, FieldGroup, FieldLabel, Input, Sheet,
 
 ```tsx
 import type { ComponentProps } from "react";
+import { CheckIcon, XIcon } from "lucide-react";
 import { useId, useState } from "react";
 ```
 
@@ -55,7 +56,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>)
@@ -74,7 +78,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>)
@@ -93,7 +100,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -113,7 +123,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -133,7 +146,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -153,7 +169,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -230,7 +249,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -250,7 +272,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -270,7 +295,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -291,7 +319,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription className={descriptionClassName}>Native sheet state and layout.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>)
@@ -310,7 +341,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -342,7 +376,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <SheetTitle>Edit {payload?.toUpperCase()}</SheetTitle>
             </SheetHeader>
             <SheetFooter>
-              <SheetClose render={<Button />}>Done</SheetClose>
+              <SheetClose render={<Button />}>
+                <CheckIcon />
+                Done
+              </SheetClose>
             </SheetFooter>
           </SheetContent>
         </>)}
@@ -362,7 +399,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -382,7 +422,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -403,7 +446,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -423,7 +469,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -444,7 +493,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),
@@ -481,7 +533,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               </FieldGroup>
               <SheetFooter>
                 <Button type="submit">Save profile</Button>
-                <SheetClose render={<Button variant="outline"/>}>Cancel</SheetClose>
+                <SheetClose render={<Button variant="outline"/>}>
+                  <XIcon />
+                  Cancel
+                </SheetClose>
               </SheetFooter>
             </form>
           </SheetContent>
@@ -520,7 +575,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               </FieldGroup>
               <SheetFooter>
                 <Button type="submit">Save profile</Button>
-                <SheetClose render={<Button variant="outline"/>}>Cancel</SheetClose>
+                <SheetClose render={<Button variant="outline"/>}>
+                  <XIcon />
+                  Cancel
+                </SheetClose>
               </SheetFooter>
             </form>
           </SheetContent>
@@ -561,7 +619,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>),

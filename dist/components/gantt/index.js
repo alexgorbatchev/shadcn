@@ -7,23 +7,23 @@ import {
   DragSource2,
   DropTarget2,
   Kanban2
-} from "../../chunk-bacpy83b.js";
+} from "../../chunk-ckb0rhsf.js";
 import {
   cn2
 } from "../../chunk-hfz4zr92.js";
 import"../../chunk-311evavt.js";
-import"../../chunk-z3sms9kn.js";
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-ytcgx7r8.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-j96rq7kq.js";
+} from "../../chunk-9dt4nref.js";
 import {
   OptionSelect2
-} from "../../chunk-b82zw2w1.js";
+} from "../../chunk-kqxqckpv.js";
 import {
   Table2,
   TableHeader2,
@@ -33,8 +33,8 @@ import {
   TableCell2,
   TableColumnGroup2,
   TableColumn2
-} from "../../chunk-b75vtz64.js";
-import"../../chunk-7rgee5rs.js";
+} from "../../chunk-jpk6h5hz.js";
+import"../../chunk-5mydsjp3.js";
 
 // src/components/gantt/Gantt.tsx
 import { useId, useState } from "react";
@@ -106,7 +106,7 @@ function Gantt({
           role: "region",
           "aria-label": `${label} timeline`,
           tabIndex: 0,
-          className: "max-h-[65vh] overflow-auto rounded-sm border border-border",
+          className: "isolate max-h-[65vh] overflow-auto rounded-sm border border-border",
           children: /* @__PURE__ */ jsxs(Table2, {
             "aria-label": label,
             layout: "fixed",

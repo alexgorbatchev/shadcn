@@ -15,7 +15,7 @@ import { Alert, AlertAction, AlertActions, AlertDescription, AlertTitle, Button 
 
 ```tsx
 import type { ReactElement } from "react";
-import { CircleAlertIcon, TriangleAlertIcon } from "lucide-react";
+import { CircleAlertIcon, DownloadIcon, TriangleAlertIcon } from "lucide-react";
 ```
 
 ## Default component
@@ -210,6 +210,26 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 </AlertAction>)}
             </Alert>
           </div>)))}
+    </div>)
+}
+```
+
+### ActionClearOfText
+
+```tsx
+{
+    render: () => (<div className="flex w-[342px] flex-col gap-2">
+      {allDensities.flatMap((density) => [true, false].flatMap((hasIcon) => [true, false].map((hasTitle) => (<Alert key={`${density}-${hasIcon}-${hasTitle}`} density={density} data-case={`${density}, icon ${hasIcon}, title ${hasTitle}`}>
+              {hasIcon && <CircleAlertIcon aria-hidden="true"/>}
+              {hasTitle && <AlertTitle>Install the app</AlertTitle>}
+              <AlertDescription>Add this page to your home screen for one-tap access.</AlertDescription>
+              <AlertAction>
+                <Button size="sm">
+                  <DownloadIcon />
+                  Install
+                </Button>
+              </AlertAction>
+            </Alert>))))}
     </div>)
 }
 ```

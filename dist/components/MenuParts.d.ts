@@ -1,4 +1,5 @@
 import type { IAnalyticsProps } from "../analytics/types.js";
+import { ItemShortcut } from "./ItemShortcut.js";
 import type { MenuLabelProps, MenuItemProps, MenuSubTriggerProps, MenuCheckboxItemProps, MenuRadioItemProps, MenuPopupProps } from "../menu/types.js";
 import type { IDensityProps } from "../density/types.js";
 import { type ComponentProps, type ReactElement } from "react";
@@ -33,6 +34,6 @@ declare function MenuRadioGroup({ analytics, ...props }: MenuPrimitive.RadioGrou
 declare function MenuRadioItem({ density, className, children, inset, ...props }: MenuRadioItemProps): ReactElement;
 type MenuSeparatorProps = MenuPrimitive.Separator.Props & IDensityProps;
 declare function MenuSeparator({ density, className, ...props }: MenuSeparatorProps): ReactElement;
-type MenuShortcutProps = ComponentProps<"span"> & IDensityProps;
-declare function MenuShortcut({ density, className, ...props }: MenuShortcutProps): ReactElement;
+type MenuShortcutProps = ComponentProps<typeof ItemShortcut>;
+declare function MenuShortcut(props: MenuShortcutProps): ReactElement;
 export { MenuGroup, MenuLabel, MenuItem, MenuLinkItem, MenuCheckboxItem, MenuRadioGroup, MenuRadioItem, MenuSeparator, MenuShortcut, MenuSub, MenuSubTrigger, MenuSubContent, MenuFilterProvider, MenuInput, MenuList, MenuEmpty, };

@@ -15,6 +15,7 @@ import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, Dialog
 
 ```tsx
 import { useId, useRef, useState } from "react";
+import { CheckIcon, XIcon } from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import type { DialogRootChangeEventDetails } from "@base-ui/react/dialog";
@@ -49,8 +50,14 @@ function Render(args) {
             <Input id={storyId} defaultValue="Alex Gorbatchev"/>
           </Field>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline"/>}>Cancel</DialogClose>
-            <DialogClose render={<Button />}>Save changes</DialogClose>
+            <DialogClose render={<Button variant="outline"/>}>
+              <XIcon />
+              Cancel
+            </DialogClose>
+            <DialogClose render={<Button />}>
+              <CheckIcon />
+              Save changes
+            </DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>);
@@ -145,7 +152,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </FieldGroup>
           </ScrollArea>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline"/>}>Cancel</DialogClose>
+            <DialogClose render={<Button variant="outline"/>}>
+              <XIcon />
+              Cancel
+            </DialogClose>
             <Button type="submit">Apply</Button>
           </DialogFooter>
         </form>
@@ -175,7 +185,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </FieldGroup>
           </ScrollArea>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline"/>}>Cancel</DialogClose>
+            <DialogClose render={<Button variant="outline"/>}>
+              <XIcon />
+              Cancel
+            </DialogClose>
             <Button type="submit">Apply</Button>
           </DialogFooter>
         </form>
@@ -282,7 +295,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <DialogTrigger render={<Button />}>Open dismissible editor</DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogTitle>Dismissible profile</DialogTitle>
-        <DialogClose render={<Button />}>Done</DialogClose>
+        <DialogClose render={<Button />}>
+          <CheckIcon />
+          Done
+        </DialogClose>
       </DialogContent>
     </Dialog>)
 }
@@ -321,7 +337,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <DialogOverlay data-testid="Dialog--overlay" className={(state) => (state.open ? "opacity-50" : "opacity-0")}/>
         <DialogPrimitive.Popup className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-popover p-panel">
           <DialogTitle>Backdrop example</DialogTitle>
-          <DialogClose render={<Button />}>Done</DialogClose>
+          <DialogClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DialogClose>
         </DialogPrimitive.Popup>
       </DialogPortal>
     </Dialog>)
@@ -378,7 +397,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <DialogContent render={<section />} ref={popupRef} initialFocus={inputRef} finalFocus={finalRef}>
             <DialogTitle>Custom focus profile</DialogTitle>
             <Input ref={inputRef} aria-label="Preferred field"/>
-            <DialogClose render={<Button />}>Done</DialogClose>
+            <DialogClose render={<Button />}>
+              <CheckIcon />
+              Done
+            </DialogClose>
             <Button onClick={() => popupRef.current?.focus()}>Focus surface</Button>
           </DialogContent>
         </Dialog>
@@ -431,7 +453,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <DialogTrigger<string> payload="Blair">Edit Blair</DialogTrigger>
           <DialogContent>
             <DialogTitle>Edit {payload}</DialogTitle>
-            <DialogClose render={<Button />}>Done</DialogClose>
+            <DialogClose render={<Button />}>
+              <CheckIcon />
+              Done
+            </DialogClose>
           </DialogContent>
         </>)}
     </Dialog>)
@@ -524,7 +549,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <Dialog handle={handle}>
           {({ payload }) => (<DialogContent>
               <DialogTitle>Detached {payload}</DialogTitle>
-              <DialogClose render={<Button />}>Done</DialogClose>
+              <DialogClose render={<Button />}>
+                <CheckIcon />
+                Done
+              </DialogClose>
             </DialogContent>)}
         </Dialog>
       </>);

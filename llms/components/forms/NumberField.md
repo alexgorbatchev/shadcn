@@ -32,7 +32,7 @@ NumberField
 ## Default render
 
 ```tsx
-(args) => (<Field>
+(args) => (<Field data-disabled={args.disabled || undefined}>
       <FieldLabel htmlFor="quantity">Quantity</FieldLabel>
       <NumberField {...args} id="quantity">
         <NumberFieldGroup>

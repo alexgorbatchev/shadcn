@@ -127,13 +127,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <ToolbarToggleChip pressed={onlyMine} onPressedChange={setOnlyMine}>
           Mine
         </ToolbarToggleChip>
-        <Select value={order} onValueChange={(next) => next && setOrder(next)}>
+        <Select items={SORT_ORDERS} value={order} onValueChange={(next) => next && setOrder(next)}>
           <SelectTrigger size="sm" aria-label="Sort order">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="page">Page order</SelectItem>
-            <SelectItem value="newest">Newest first</SelectItem>
+          <SelectContent size="sm">
+            {SORT_ORDERS.map(({ value, label }) => (<SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>))}
           </SelectContent>
         </Select>
       </Toolbar>);

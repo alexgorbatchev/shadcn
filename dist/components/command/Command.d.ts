@@ -3,6 +3,7 @@ import { type ComponentProps, type ReactElement } from "react";
 import type { IDensityProps } from "../../density/types.js";
 import { Command as CommandPrimitive } from "cmdk";
 import { Dialog, DialogContent } from "../Dialog.js";
+import { ItemShortcut } from "../ItemShortcut.js";
 type CommandProps = ComponentProps<typeof CommandPrimitive> & IDensityProps;
 declare function Command({ density, className, value: valueProp, defaultValue, onValueChange, onKeyDown, loop, ref, ...props }: CommandProps): ReactElement;
 type CommandDialogProps<Payload> = ComponentProps<typeof Dialog<Payload>> & IDensityProps & {
@@ -30,5 +31,5 @@ type CommandItemProps = ComponentProps<typeof CommandPrimitive.Item> & IAnalytic
     touchTarget?: boolean;
 };
 declare function CommandItem({ analytics, className, children, disabledReason, onDisabledSelect, ref, touchTarget, ...props }: CommandItemProps): ReactElement;
-declare function CommandShortcut({ className, ...props }: ComponentProps<"span">): ReactElement;
+declare function CommandShortcut({ className, ...props }: ComponentProps<typeof ItemShortcut>): ReactElement;
 export { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator, CommandShortcut, };
