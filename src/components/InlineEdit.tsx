@@ -75,7 +75,11 @@ export function InlineEdit({
     >
       <Tooltip
         open={Boolean(error) && isErrorOpen}
-        onOpenChange={setErrorOpen}
+        onOpenChange={(open, { reason }) => {
+          // Leaving the field saves it, and `save` closes the old error. The tooltip reports the same blur a moment
+          // later, which would hide the error of a save that has already failed.
+          if (open || reason !== "trigger-focus") setErrorOpen(open);
+        }}
         disableHoverablePopup
         triggerId={triggerId}
       >
@@ -94,6 +98,8 @@ export function InlineEdit({
               value={value}
               disabled={isDisabled || isSaving}
               onChange={(event) => onValueChange(event.target.value)}
+              // The tooltip skips one focus after Escape closed it, but returning to the field must show its error.
+              onFocus={() => setErrorOpen(true)}
               onBlur={() => {
                 if (shouldCancel.current && !isFinished.current) {
                   isFinished.current = true;

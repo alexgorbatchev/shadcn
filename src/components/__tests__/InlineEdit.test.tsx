@@ -57,6 +57,24 @@ test("Escape dismisses a blurred failed editor popup while retaining its draft a
   expect(await within(document.body).findByTestId("InlineEdit--error-popup")).toBeVisible();
 });
 
+test("a save that fails before the tooltip handles the blur still shows its error", async () => {
+  const setTimeout = window.setTimeout.bind(window);
+  // Base UI reports the blur from a zero-delay timer; a busy page runs it after the failed save has rendered.
+  const timers = vi
+    .spyOn(window, "setTimeout")
+    .mockImplementation(((handler: () => void, delay = 0) =>
+      setTimeout(handler, Math.max(delay, 100))) as typeof window.setTimeout);
+  try {
+    render(<FailedDraft onOpen={vi.fn()} />);
+    await userEvent.keyboard("{Enter}");
+    await within(document.body).findByTestId("InlineEdit--error-popup");
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    expect(within(document.body).getByTestId("InlineEdit--error-popup")).toBeVisible();
+  } finally {
+    timers.mockRestore();
+  }
+});
+
 test("native form submission commits once while the editor is pending", async () => {
   let finish: (() => void) | undefined;
   const onCommit = vi.fn(
