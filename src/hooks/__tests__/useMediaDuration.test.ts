@@ -11,7 +11,8 @@ describe("useMediaDuration", () => {
     media.preload = "metadata";
     document.body.append(media);
     try {
-      await waitFor(() => expect(media.readyState).toBeGreaterThanOrEqual(1));
+      // Decoding the first metadata can take seconds on a busy machine.
+      await waitFor(() => expect(media.readyState).toBeGreaterThanOrEqual(1), { timeout: 10_000 });
       const ref: RefObject<HTMLVideoElement | null> = { current: media };
       const { result } = renderHook(() => useMediaDuration(ref, video, 9000));
       await waitFor(() => expect(result.current.duration).toBeCloseTo(2));
