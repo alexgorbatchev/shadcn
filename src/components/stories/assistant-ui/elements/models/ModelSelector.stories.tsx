@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ModelSelector } from "../../../../assistant-ui/elements/ModelSelector.js";
 const meta: Meta<typeof ModelSelector> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/models/ModelSelector",
@@ -20,7 +20,8 @@ export const Keyboard: Story = {
     await userEvent.tab();
     await expect(within(canvasElement).getByRole("combobox")).toHaveFocus();
     await userEvent.keyboard("{ArrowDown}");
-    await expect(await within(document.body).findByRole("combobox", { name: "Model" })).toHaveFocus();
+    // The popup takes focus after it opens, not in the same frame.
+    await waitFor(() => expect(within(document.body).getByRole("combobox", { name: "Model" })).toHaveFocus());
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(args.onValueChange).toHaveBeenCalledWith("reasoning");
   },

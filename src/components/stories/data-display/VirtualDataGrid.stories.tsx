@@ -245,7 +245,8 @@ export const Fill: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const viewport = canvas.getByRole("region", { name: "Files" });
-    await expect(canvas.getByText("Hidden to fit: Size.")).toBeVisible();
+    // The columns are fitted once the grid has measured its width.
+    await expect(await canvas.findByText("Hidden to fit: Size.")).toBeVisible();
     await expect(viewport.clientHeight).toBeGreaterThan(200);
     await expect(viewport.clientHeight).toBeLessThan(400);
     await expect(canvas.getByText("Hidden to fit: Size.").getBoundingClientRect().bottom).toBeLessThanOrEqual(
