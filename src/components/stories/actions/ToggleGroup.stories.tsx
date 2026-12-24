@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ToggleGroup, ToggleGroupItem } from "../../ToggleGroup";
 import { DirectionProvider } from "../../DirectionProvider";
 import { Field, FieldLabel, FieldDescription } from "../../Field";
@@ -149,6 +149,29 @@ export const Multiple: Story = {
     await expect(args.onValueChange).toHaveBeenLastCalledWith(["bold"], expect.anything());
   },
 };
+/** The pressed segment has one border colour on all four sides, and lies over its neighbours where they share a line. */
+async function expectWholeOutline(segment: HTMLElement): Promise<void> {
+  // A focused segment lies on top anyway.
+  segment.blur();
+  const { top, left, right, bottom, width, height } = segment.getBoundingClientRect();
+  await waitFor(() => {
+    const style = getComputedStyle(segment);
+    const colors = [style.borderTopColor, style.borderRightColor, style.borderBottomColor, style.borderLeftColor];
+    expect(new Set(colors).size).toBe(1);
+    expect(colors[0]).not.toBe(getComputedStyle(segment.nextElementSibling as Element).borderTopColor);
+    for (const side of [style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth])
+      expect(Number.parseFloat(side)).toBeGreaterThan(0);
+  });
+  const edges = [
+    [left + width / 2, top + 0.5],
+    [right - 0.5, top + height / 2],
+    [left + width / 2, bottom - 0.5],
+    [left + 0.5, top + height / 2],
+  ] as const;
+  for (const [x, y] of edges)
+    await expect(segment.contains(segment.ownerDocument.elementFromPoint(x, y)), `edge at ${x}, ${y}`).toBe(true);
+}
+
 export const JoinedOutline: Story = {
   args: { spacing: 0, variant: "outline", size: "sm" },
   play: async ({ canvasElement }) => {
@@ -156,14 +179,15 @@ export const JoinedOutline: Story = {
     const first = canvas.getByRole("button", { name: "Bold" });
     const middle = canvas.getByRole("button", { name: "Italic" });
     const last = canvas.getByRole("button", { name: "Underline" });
-    await expect(first.getBoundingClientRect().right).toBeCloseTo(middle.getBoundingClientRect().left, 1);
-    await expect(Number.parseFloat(getComputedStyle(first).borderInlineStartWidth)).toBeGreaterThan(0);
-    await expect(Number.parseFloat(getComputedStyle(middle).borderInlineStartWidth)).toBe(0);
+    // Neighbours share one border line.
+    await expect(first.getBoundingClientRect().right - middle.getBoundingClientRect().left).toBeCloseTo(1, 1);
     await expect(Number.parseFloat(getComputedStyle(first).borderStartStartRadius)).toBeGreaterThan(0);
     await expect(Number.parseFloat(getComputedStyle(first).borderStartEndRadius)).toBe(0);
     await expect(Number.parseFloat(getComputedStyle(last).borderStartEndRadius)).toBeGreaterThan(0);
     await userEvent.click(middle);
     await expect(middle).toHaveAttribute("aria-pressed", "true");
+    await userEvent.unhover(middle);
+    await expectWholeOutline(middle);
   },
 };
 export const Fill: Story = {
@@ -188,7 +212,7 @@ export const Fill: Story = {
     await expect(
       Math.abs(first.getBoundingClientRect().width - last.getBoundingClientRect().width),
     ).toBeLessThanOrEqual(1);
-    await expect(first.getBoundingClientRect().right).toBeCloseTo(next.getBoundingClientRect().left, 1);
+    await expect(first.getBoundingClientRect().right - next.getBoundingClientRect().left).toBeCloseTo(1, 1);
     await expect(last.getBoundingClientRect().right).toBeCloseTo(group.getBoundingClientRect().right, 1);
     await userEvent.click(next);
     await expect(next).toHaveAttribute("aria-pressed", "true");
@@ -211,7 +235,7 @@ export const FillVertical: Story = {
     );
     await expect(first.getBoundingClientRect().width).toBeCloseTo(group.getBoundingClientRect().width, 1);
     await expect(first.getBoundingClientRect().height).toBeCloseTo(last.getBoundingClientRect().height, 1);
-    await expect(first.getBoundingClientRect().bottom).toBeCloseTo(next.getBoundingClientRect().top, 1);
+    await expect(first.getBoundingClientRect().bottom - next.getBoundingClientRect().top).toBeCloseTo(1, 1);
     await userEvent.click(first);
     await userEvent.keyboard("{ArrowDown}");
     await expect(next).toHaveFocus();
@@ -250,9 +274,7 @@ export const JoinedVertical: Story = {
     const first = canvas.getByRole("button", { name: "Bold" });
     const next = canvas.getByRole("button", { name: "Italic" });
     const last = canvas.getByRole("button", { name: "Underline" });
-    await expect(first.getBoundingClientRect().bottom).toBeCloseTo(next.getBoundingClientRect().top, 1);
-    await expect(Number.parseFloat(getComputedStyle(first).borderTopWidth)).toBeGreaterThan(0);
-    await expect(Number.parseFloat(getComputedStyle(next).borderTopWidth)).toBe(0);
+    await expect(first.getBoundingClientRect().bottom - next.getBoundingClientRect().top).toBeCloseTo(1, 1);
     await expect(Number.parseFloat(getComputedStyle(first).borderTopLeftRadius)).toBeGreaterThan(0);
     await expect(Number.parseFloat(getComputedStyle(first).borderBottomLeftRadius)).toBe(0);
     await expect(Number.parseFloat(getComputedStyle(last).borderBottomLeftRadius)).toBeGreaterThan(0);
@@ -342,8 +364,7 @@ export const RightToLeft: Story = {
     const first = canvas.getByRole("button", { name: "Bold" });
     const next = canvas.getByRole("button", { name: "Italic" });
     const last = canvas.getByRole("button", { name: "Underline" });
-    await expect(first.getBoundingClientRect().left).toBeCloseTo(next.getBoundingClientRect().right, 1);
-    await expect(Number.parseFloat(getComputedStyle(next).borderInlineStartWidth)).toBe(0);
+    await expect(next.getBoundingClientRect().right - first.getBoundingClientRect().left).toBeCloseTo(1, 1);
     await expect(Number.parseFloat(getComputedStyle(first).borderStartStartRadius)).toBeGreaterThan(0);
     await expect(Number.parseFloat(getComputedStyle(first).borderStartEndRadius)).toBe(0);
     await expect(Number.parseFloat(getComputedStyle(last).borderStartEndRadius)).toBeGreaterThan(0);
@@ -352,6 +373,7 @@ export const RightToLeft: Story = {
     await expect(next).toHaveFocus();
     await userEvent.keyboard(" ");
     await expect(next).toHaveAttribute("aria-pressed", "true");
+    await expectWholeOutline(next);
   },
 };
 

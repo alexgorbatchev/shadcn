@@ -12,7 +12,8 @@ type ReasoningEffortProps = Omit<
 };
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono } from "./constants.js";
+import { mono } from "./constants.js";
+import { ReadOnlySegments } from "./ReadOnlySegments.js";
 import { announced, pct } from "../utils/range.js";
 const fmt = (n: number) => n.toLocaleString("en-US");
 export interface IEffortLevel {
@@ -63,20 +64,11 @@ export function ReasoningEffort({
           ))}
         </ToggleGroup>
       ) : (
-        <div className={cn(field, "grid auto-cols-fr grid-flow-col gap-0.5 rounded-sm p-0.5")}>
-          {levels.map((level) => (
-            <span
-              key={level.key}
-              aria-current={level.key === selectedKey ? "true" : undefined}
-              className={cn(
-                "px-2 py-1 text-center text-sm",
-                level.key === selectedKey ? "bg-secondary text-foreground" : "text-muted-foreground",
-              )}
-            >
-              {level.label}
-            </span>
-          ))}
-        </div>
+        <ReadOnlySegments
+          aria-label="Thinking effort"
+          segments={levels.map((level) => ({ value: level.key, label: level.label }))}
+          value={selectedKey}
+        />
       )}
 
       <Progress

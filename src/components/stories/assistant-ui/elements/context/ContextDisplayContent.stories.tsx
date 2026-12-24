@@ -21,7 +21,10 @@ const Default: Story = {
     await userEvent.hover(within(canvasElement).getByRole("button", { name: "Context usage" }));
     const tooltip = await within(document.body).findByRole("dialog", { name: "Context usage" });
     await expect(tooltip).toHaveTextContent("0% full");
-    await expect(within(tooltip).getByRole("meter", { name: "Context window used" })).toHaveAttribute("value", "0");
+    await expect(within(tooltip).getByRole("meter", { name: "Context window used" })).toHaveAttribute(
+      "aria-valuenow",
+      "0",
+    );
     await expect(within(tooltip).queryByText("Input")).not.toBeInTheDocument();
   },
 };

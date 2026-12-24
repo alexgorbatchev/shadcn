@@ -57,7 +57,7 @@ function DatePicker(props: DatePickerProps): ReactElement {
           <CalendarIcon data-icon="inline-start" />
           {selected ? format.format(selected) : placeholder}
         </PopoverTrigger>
-        <PopoverContent density={density} align="start">
+        <PopoverContent density={density} align="start" fit="content">
           <PopoverTitle className="sr-only">{label}</PopoverTitle>
           <Calendar
             {...calendarProps}
@@ -109,7 +109,7 @@ function DateRangePicker(props: DateRangePickerProps): ReactElement {
           <CalendarIcon data-icon="inline-start" />
           {text}
         </PopoverTrigger>
-        <PopoverContent density={density} align="start">
+        <PopoverContent density={density} align="start" fit="content">
           <PopoverTitle className="sr-only">{label}</PopoverTitle>
           <Calendar
             {...calendarProps}

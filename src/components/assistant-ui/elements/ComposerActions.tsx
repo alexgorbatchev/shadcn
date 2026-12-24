@@ -6,7 +6,7 @@ export function ComposerActions({ ...props }: ComposerActionsProps): JSX.Element
     <div
       data-testid="ComposerActions"
       data-slot="composer-actions"
-      className={cn("flex items-center gap-1.5")}
+      className={cn("flex items-center gap-control-gap")}
       {...props}
     />
   );

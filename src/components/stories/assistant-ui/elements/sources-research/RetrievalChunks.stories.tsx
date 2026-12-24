@@ -24,7 +24,10 @@ export const Default: Story = {
     await waitFor(() => expect(canvas.getByText("README.md")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("1 passage above threshold")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("Workspace setup instructions")).toBeVisible());
-    await expect((canvas.getByRole("meter", { name: "README.md relevance score" }) as HTMLMeterElement).value).toBe(95);
+    await expect(canvas.getByRole("meter", { name: "README.md relevance score" })).toHaveAttribute(
+      "aria-valuenow",
+      "95",
+    );
   },
 };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };

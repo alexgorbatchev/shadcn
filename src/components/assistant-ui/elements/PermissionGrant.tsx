@@ -1,3 +1,4 @@
+import { Badge } from "../../Badge.js";
 import { Button } from "../../Button.js";
 import type { JSX } from "react";
 type PermissionGrantProps = Omit<
@@ -58,47 +59,31 @@ export function PermissionGrant({
       </div>
 
       <div className="flex min-h-control flex-wrap items-center justify-end gap-2">
-        {scope === "pending" ? (
-          onGrant ? (
-            <>
-              <Button type="button" onClick={() => onGrant("denied")} variant="ghost">
-                <XIcon aria-hidden="true" data-icon="inline-start" />
-                Deny
-              </Button>
-              <Button type="button" onClick={() => onGrant("session")} variant="ghost">
-                <CheckIcon aria-hidden="true" data-icon="inline-start" />
-                This session
-              </Button>
-              <Button type="button" onClick={() => onGrant("always")} variant="default">
-                <CheckIcon aria-hidden="true" data-icon="inline-start" />
-                Always
-              </Button>
-            </>
-          ) : (
-            <span
-              key={scope}
-              className={cn(
-                "bg-secondary",
-                mono,
-                "fade-in animate-in text-muted-foreground rounded-sm px-2.5 py-1.5 duration-300",
-              )}
-            >
-              pending
-            </span>
-          )
+        {scope === "pending" && onGrant ? (
+          <>
+            <Button type="button" onClick={() => onGrant("denied")} variant="ghost">
+              <XIcon aria-hidden="true" data-icon="inline-start" />
+              Deny
+            </Button>
+            <Button type="button" onClick={() => onGrant("session")} variant="ghost">
+              <CheckIcon aria-hidden="true" data-icon="inline-start" />
+              This session
+            </Button>
+            <Button type="button" onClick={() => onGrant("always")} variant="default">
+              <CheckIcon aria-hidden="true" data-icon="inline-start" />
+              Always
+            </Button>
+          </>
         ) : (
-          <span
+          <Badge
             key={scope}
-            ref={receiptRef}
-            tabIndex={-1}
-            className={cn(
-              "bg-secondary",
-              mono,
-              "fade-in animate-in text-muted-foreground rounded-sm px-2.5 py-1.5 duration-300",
-            )}
+            variant="secondary"
+            ref={scope === "pending" ? undefined : receiptRef}
+            tabIndex={scope === "pending" ? undefined : -1}
+            className="fade-in animate-in duration-300"
           >
-            {scope === "denied" ? "denied" : `granted · ${scope}`}
-          </span>
+            {scope === "pending" || scope === "denied" ? scope : `granted · ${scope}`}
+          </Badge>
         )}
       </div>
     </div>

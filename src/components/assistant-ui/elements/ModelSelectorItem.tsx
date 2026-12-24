@@ -23,11 +23,11 @@ export function ModelSelectorItem({ model, children, onSelect, ...props }: IMode
       }}
     >
       {children ?? (
-        <span className="flex min-w-0 flex-1 items-start gap-control-gap py-1">
+        <span className="flex min-w-0 flex-1 items-start gap-control-gap">
           {model.icon ? <RowIcon text="sm">{model.icon}</RowIcon> : null}
           <span className="flex min-w-0 flex-col">
-            <span className="truncate font-medium">{model.name}</span>
-            {model.description && <span className="truncate text-sm text-muted-foreground">{model.description}</span>}
+            <span className="truncate font-medium text-foreground">{model.name}</span>
+            {model.description && <span className="truncate text-xs text-muted-foreground">{model.description}</span>}
           </span>
         </span>
       )}

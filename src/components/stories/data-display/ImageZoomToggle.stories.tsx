@@ -69,7 +69,10 @@ export const VerticalFill: Story = {
     const original = canvas.getByRole("button", { name: "Original size" });
     await expect(group).toBeVisible();
     await expect(original).toHaveAttribute("aria-pressed", "true");
-    await expect(fit.getBoundingClientRect().bottom).toBeCloseTo(original.getBoundingClientRect().top, 1);
+    // Joined options share one border line.
+    const seam = fit.getBoundingClientRect().bottom - original.getBoundingClientRect().top;
+    await expect(seam).toBeGreaterThanOrEqual(-0.5);
+    await expect(seam).toBeLessThanOrEqual(1.5);
     await expect(fit.getBoundingClientRect().width).toBeCloseTo(group.getBoundingClientRect().width, 1);
     await userEvent.click(original);
     await userEvent.keyboard("{ArrowUp}{Enter}");

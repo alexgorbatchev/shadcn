@@ -54,6 +54,25 @@ export const InButton: Story = {
     await expect(onAccept).toHaveBeenCalledOnce();
   },
 };
+/** A disabled button drops its fill, so a hint inside it drops the colours it wears on the fill. */
+export const InDisabledButton: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-2">
+      {(["default", "success", "warning", "outline"] as const).map((variant) => (
+        <Button key={variant} variant={variant} disabled>
+          Accept <Kbd>⏎</Kbd>
+        </Button>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const hints = within(canvasElement).getAllByText("⏎");
+    await expect(hints).toHaveLength(4);
+    const [filled, , , outline] = hints.map((hint) => getComputedStyle(hint));
+    await expect(filled.color).toBe(outline.color);
+    await expect(filled.backgroundColor).toBe(outline.backgroundColor);
+  },
+};
 /** Every ordinary menu item has the default variant without a filled button's colours, so a hint keeps its own. */
 export const InMenuItem: Story = {
   render: () => (

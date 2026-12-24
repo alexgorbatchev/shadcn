@@ -22,7 +22,7 @@ export const Default: Story = {
     const canvas = await within(canvasElement);
     await waitFor(() => expect(canvas.getByText("Correctness")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("Checks passed")).toBeVisible());
-    await expect((canvas.getByRole("meter", { name: "Correctness score" }) as HTMLMeterElement).value).toBe(90);
+    await expect(canvas.getByRole("meter", { name: "Correctness score" })).toHaveAttribute("aria-valuenow", "90");
   },
 };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };

@@ -183,10 +183,7 @@ function DrawerHeader({ density, className, ...props }: DrawerHeaderProps): Reac
     <div
       data-density={density}
       data-slot="drawer-header"
-      className={cn(
-        "flex shrink-0 flex-col gap-0.5 p-panel pb-0 group-data-[swipe-axis=y]/drawer-popup:text-center md:gap-0.5 md:text-start md:group-data-[swipe-axis=y]/drawer-popup:text-start",
-        className,
-      )}
+      className={cn("flex shrink-0 flex-col gap-0.5 p-panel pb-0 text-start", className)}
       {...props}
     />
   );
@@ -228,7 +225,7 @@ function DrawerDescription({ density, className, ...props }: DrawerDescriptionPr
       data-density={density}
       data-slot="drawer-description"
       className={(state) =>
-        cn("text-sm text-balance text-muted-foreground", typeof className === "function" ? className(state) : className)
+        cn("text-sm text-pretty text-muted-foreground", typeof className === "function" ? className(state) : className)
       }
       {...props}
     />

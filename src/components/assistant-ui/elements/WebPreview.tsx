@@ -37,7 +37,7 @@ export function WebPreview({
       className={cn(cn(paper, "flex w-full max-w-md flex-col overflow-hidden rounded-md"), className)}
       {...props}
     >
-      <div className="flex items-center gap-1.5 px-2.5 py-2">
+      <div className="flex items-center gap-control-gap px-2.5 py-2">
         <Button type="button" aria-label="Reload the preview" onClick={onReload} variant="ghost" size="icon">
           <RotateCwIcon aria-hidden="true" className={cn(loading && "animate-spin motion-reduce:animate-none")} />
         </Button>

@@ -10,10 +10,12 @@ const alertVariants = cva(
     "has-[>svg]:grid-cols-[auto_1fr] has-data-[slot=alert-action]:grid-cols-[1fr_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_1fr_auto]",
     // The icon is centred on the whole text block: the title and the description below it, however many lines each.
     "*:[svg]:col-start-1 *:[svg]:row-start-1 *:[svg]:self-center not-has-[>[data-slot=alert-actions]]:has-data-[slot=alert-title]:has-data-[slot=alert-description]:*:[svg]:row-span-2",
+    // The description stops where the action's column starts: a button is taller than the title's line, so it would
+    // cover the end of a description that ran under it.
+    "has-[>[data-slot=alert-action]]:*:data-[slot=alert-description]:col-end-[-2]",
     // With an AlertActions row the icon spans only the rows of this alert's own title and description, so neither the
-    // row below nor an alert nested in the description moves it. An action without a title takes the row above the text.
+    // row below nor an alert nested in the description moves it.
     "has-[>[data-slot=alert-actions]]:has-[>[data-slot=alert-title]]:has-[>[data-slot=alert-description]]:*:[svg]:row-[1/3]",
-    "has-[>[data-slot=alert-actions]]:has-[>[data-slot=alert-action]]:not-has-[>[data-slot=alert-title]]:*:[svg]:row-start-2",
     // An alert without an icon keeps its text in the first column even inside an alert that has one.
     "has-[>[data-slot=alert-actions]]:not-has-[>svg]:*:data-[slot=alert-title]:col-start-1 has-[>[data-slot=alert-actions]]:not-has-[>svg]:*:data-[slot=alert-description]:col-start-1",
     "*:data-[slot=alert-actions]:col-span-full has-[>svg]:*:data-[slot=alert-actions]:col-start-2",
@@ -31,16 +33,20 @@ const alertVariants = cva(
           "text-destructive [--alert-tone:var(--color-destructive)] *:data-[slot=alert-description]:text-current",
       },
       // The appearance paints the tone. `tint` lays a pale wash of the tone behind the text, for a message that stands
-      // on its own. `outline` has no fill, only a border in the tone, for a message inside a surface that already has a
+      // on its own. The wash is mixed into the card colour, not see-through, so the text keeps one contrast on any surface. `outline` has no fill, only a border in the tone, for a message inside a surface that already has a
       // background, such as a card.
       appearance: {
-        tint: "border-(--alert-tone)/40 bg-(--alert-tone)/8",
+        tint: "border-(--alert-tone)/40 bg-[color-mix(in_srgb,var(--alert-tone)_8%,var(--card))]",
         outline: "border-(--alert-tone) bg-transparent",
       },
     },
     compoundVariants: [
       // The neutral tone keeps the ordinary border, so a default message is no louder than the surface around it.
-      { variant: "default", appearance: "tint", className: "border-border bg-(--alert-tone)/4" },
+      {
+        variant: "default",
+        appearance: "tint",
+        className: "border-border bg-[color-mix(in_srgb,var(--alert-tone)_4%,var(--card))]",
+      },
       { variant: "default", appearance: "outline", className: "border-border" },
     ],
     defaultVariants: {

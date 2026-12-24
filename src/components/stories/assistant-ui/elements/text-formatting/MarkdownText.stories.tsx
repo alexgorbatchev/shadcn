@@ -29,7 +29,7 @@ export const CopyCode: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     await userEvent.click(await canvas.findByRole("button", { name: "Copy" }));
-    await waitFor(() => expect(canvas.getByRole("button", { name: "Copied" })).toBeVisible());
+    await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("Copied"));
   },
 };
 export const CustomHeading: Story = {

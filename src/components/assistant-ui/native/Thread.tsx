@@ -1,3 +1,4 @@
+import { StatusDot } from "../../StatusDot.js";
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { AnalyticsTextarea } from "../../analytics/AnalyticsTextarea.js";
 import type { ComponentPropsWithRef, ReactElement, Ref } from "react";
@@ -331,10 +332,10 @@ const SpokenMessage: FC = () => {
             <span
               data-slot="aui_spoken-message-indicator"
               role="status"
-              className="text-muted-foreground ms-1 animate-pulse font-sans"
+              className="ms-1 animate-pulse"
               aria-label="Assistant is speaking"
             >
-              ●
+              <StatusDot tone="muted" />
             </span>
           )}
         </div>
@@ -348,7 +349,7 @@ const SpokenActionBar: FC = () => {
     <ActionBarPrimitive.Root
       hideWhenRunning
       autohide="always"
-      render={<div className="aui-spoken-action-bar text-muted-foreground flex shrink-0 gap-1" />}
+      render={<div className="aui-spoken-action-bar text-muted-foreground flex shrink-0 gap-control-gap" />}
     >
       <ActionBarPrimitive.Copy asChild>
         <TooltipIconButton tooltip="Copy">
@@ -451,16 +452,13 @@ const ThreadSuggestionItem: FC = () => {
           <AnalyticsButton
             component="ThreadSuggestionItem"
             type="button"
-            className="aui-thread-welcome-suggestion group hover:bg-foreground/[0.03] focus-visible:ring-ring/50 flex w-full items-baseline gap-2.5 rounded-md px-2 py-2 text-start text-sm transition-colors outline-none focus-visible:ring-1 motion-reduce:transition-none"
+            className="aui-thread-welcome-suggestion group hover:bg-foreground/[0.03] focus-visible:ring-ring/50 flex w-full items-start gap-2.5 rounded-md px-2 py-2 text-start text-sm transition-colors outline-none focus-visible:ring-1 motion-reduce:transition-none"
           />
         }
       >
-        <span
-          aria-hidden
-          className="text-muted-foreground group-hover:text-foreground font-mono text-sm transition-colors motion-reduce:transition-none"
-        >
-          {">"}
-        </span>
+        <RowIcon className="text-muted-foreground transition-colors group-hover:text-foreground motion-reduce:transition-none">
+          <ChevronRightIcon aria-hidden="true" className="size-4 rtl:rotate-180" />
+        </RowIcon>
         <span className="min-w-0 flex-1 truncate">
           <SuggestionPrimitive.Title
             render={<span className="aui-thread-welcome-suggestion-text-1 text-foreground" />}
@@ -516,7 +514,7 @@ const ComposerAction: FC = () => {
   return (
     <div className="aui-composer-action-wrapper relative flex items-center justify-between">
       <ComposerAddAttachment />
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-control-gap">
         {ComposerActions && <ComposerActions />}
         <AuiIf condition={(s) => s.thread.capabilities.dictation}>
           <AuiIf condition={(s) => s.composer.dictation == null}>
@@ -686,10 +684,10 @@ const AssistantMessage: FC = () => {
                 return (
                   <span
                     data-slot="aui_assistant-message-indicator"
-                    className="animate-pulse font-sans"
+                    className="animate-pulse"
                     aria-label="Assistant is working"
                   >
-                    {"●"}
+                    <StatusDot tone="muted" />
                   </span>
                 );
               default:
@@ -716,7 +714,7 @@ const AssistantActionBar: FC = () => {
       hideWhenRunning
       autohide="not-last"
       render={
-        <div className="aui-assistant-action-bar-root text-muted-foreground animate-in fade-in col-start-3 row-start-2 -ms-1 flex gap-1 duration-200" />
+        <div className="aui-assistant-action-bar-root text-muted-foreground animate-in fade-in col-start-3 row-start-2 -ms-1 flex gap-control-gap duration-200" />
       }
     >
       <ActionBarPrimitive.Copy asChild>
@@ -862,7 +860,7 @@ const EditComposer: FC = () => {
             />
           }
         />
-        <div className="aui-edit-composer-footer mx-2.5 mb-2.5 flex items-center gap-1.5 self-end">
+        <div className="aui-edit-composer-footer mx-2.5 mb-2.5 flex items-center gap-2 self-end">
           <ComposerPrimitive.Cancel asChild>
             <Button variant="ghost">
               <XIcon aria-hidden="true" data-icon="inline-start" />

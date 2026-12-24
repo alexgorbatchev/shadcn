@@ -9,9 +9,7 @@ import {
 import remarkGfm from "remark-gfm";
 import { useMemo, type ComponentProps, type JSX } from "react";
 import type { TextMessagePartProps } from "@assistant-ui/react";
-import { CheckIcon, CopyIcon } from "lucide-react";
-import { TooltipIconButton } from "./TooltipIconButton.js";
-import { useCopyToClipboard } from "../hooks/useCopyToClipboard.js";
+import { CopyButton } from "../../CopyButton.js";
 import { cn } from "../../../utils/cn.js";
 interface IMarkdownTextProps extends Partial<TextMessagePartProps> {
   components?: Parameters<typeof memoizeMarkdownComponents>[0];
@@ -40,21 +38,13 @@ export function MarkdownTextContainer(props: MarkdownTextContainerProps): JSX.El
 }
 type MarkdownTextContainerProps = Omit<ComponentProps<"div">, "className" | "style">;
 export function MarkdownTextCodeHeader({ language, code }: CodeHeaderProps): JSX.Element {
-  const { isCopied, copyToClipboard } = useCopyToClipboard();
-  const onCopy = () => {
-    if (!code || isCopied) return;
-    copyToClipboard(code);
-  };
   return (
     <div
       data-testid="MarkdownTextCodeHeader"
       className="aui-code-header-root border-border/50 bg-muted/50 mt-3 flex items-center justify-between rounded-t-md border border-b-0 px-2 py-1.5 text-sm"
     >
       <span className="aui-code-header-language text-muted-foreground font-medium lowercase">{language}</span>
-      <TooltipIconButton tooltip={isCopied ? "Copied" : "Copy"} onClick={onCopy}>
-        {!isCopied && <CopyIcon aria-hidden="true" className={cn("size-4")} />}
-        {isCopied && <CheckIcon aria-hidden="true" className={cn("size-4")} />}
-      </TooltipIconButton>
+      <CopyButton value={code} variant="ghost" size="icon" />
     </div>
   );
 }

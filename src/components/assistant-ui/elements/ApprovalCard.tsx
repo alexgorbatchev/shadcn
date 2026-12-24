@@ -1,5 +1,6 @@
 import { useId, type ComponentProps, type JSX, type ReactNode } from "react";
-import { CheckCheckIcon, CheckIcon, Loader2Icon, TerminalIcon, XIcon } from "lucide-react";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
+import { CheckCheckIcon, CheckIcon, TerminalIcon, XIcon } from "lucide-react";
 
 import { Button } from "../../Button.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
@@ -106,7 +107,7 @@ export function ApprovalCard({
           ))}
         </dl>
       ) : null}
-      <div className="flex min-h-5 flex-wrap items-center justify-end gap-1">
+      <div className="flex min-h-5 flex-wrap items-center justify-end gap-2">
         {state === "request" ? (
           <>
             {onDeny ? (
@@ -138,7 +139,7 @@ export function ApprovalCard({
           >
             <RowIcon>
               {state === "running" ? (
-                <Loader2Icon aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
+                <DecorativeSpinner />
               ) : state === "denied" ? (
                 <XIcon aria-hidden="true" className="size-4" />
               ) : (

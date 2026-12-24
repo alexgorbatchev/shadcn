@@ -59,7 +59,7 @@ export function ReviewableDiff({
           >
             <div className="flex items-center gap-2 px-4 py-1.5">
               <span className={cn(mono, "text-muted-foreground")}>{hunk.range}</span>
-              <span className="ms-auto flex items-center gap-1">
+              <span className="ms-auto flex items-center gap-2">
                 {hunk.decision === "pending" && (onKeep || onDiscard) ? (
                   <>
                     {onDiscard && (

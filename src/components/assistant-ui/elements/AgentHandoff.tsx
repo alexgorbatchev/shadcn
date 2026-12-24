@@ -2,7 +2,7 @@ import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { ArrowRightIcon, BotIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field } from "./constants.js";
+import { Badge } from "../../Badge.js";
 import { mono } from "./constants.js";
 export function AgentHandoff({
   from,
@@ -20,32 +20,21 @@ export function AgentHandoff({
       className={cn(cn("flex w-full max-w-sm flex-col gap-2"), className)}
       {...props}
     >
-      <div className="flex items-center gap-2">
-        <span
-          className={cn(
-            field,
-            "text-muted-foreground flex items-center gap-1.5 rounded-sm px-2.5 py-1 text-sm transition-opacity duration-500",
-            settled && "border-dashed",
-          )}
-        >
-          <BotIcon aria-hidden="true" className={cn("size-3.5")} />
+      <div className="flex flex-wrap items-center gap-2">
+        <Badge variant="outline">
+          <BotIcon aria-hidden="true" data-icon="inline-start" />
           {from}
-        </span>
+        </Badge>
 
         <ArrowRightIcon
           aria-hidden="true"
-          className={cn("size-3.5", settled ? "text-muted-foreground" : "text-primary")}
+          className={cn("size-3.5 shrink-0 rtl:rotate-180", settled ? "text-muted-foreground" : "text-primary")}
         />
 
-        <span
-          className={cn(
-            "flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-sm transition-colors duration-500",
-            settled ? cn(field, "text-foreground") : "border-transparent bg-primary/15 text-primary",
-          )}
-        >
-          <BotIcon aria-hidden="true" className={cn("size-3.5")} />
+        <Badge variant={settled ? "secondary" : "default"}>
+          <BotIcon aria-hidden="true" data-icon="inline-start" />
           {to}
-        </span>
+        </Badge>
       </div>
 
       <p className="text-muted-foreground text-sm leading-relaxed">{reason}</p>

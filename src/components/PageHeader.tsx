@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactElement, ReactNode } from "react";
 import type { IDensityProps } from "../density/types.js";
 import { cn } from "../utils/cn.js";
-import { Heading } from "./Heading.js";
+import { HEADING_SIZE_CLASSES, Heading } from "./Heading.js";
 import type { HeadingSize } from "./Heading.js";
 type PageHeaderBaseProps = IDensityProps & {
   /** Context above the page title without introducing another heading. */
@@ -29,6 +29,12 @@ type PageHeaderProps = PageHeaderBaseProps &
       }
   );
 
+/**
+ * Centres the title's first line on a standard control. The actions reserve a first line as tall as the larger of the two,
+ * so title and actions share a centre whichever is taller, and a title that wraps keeps its first line in place.
+ */
+const TITLE_OFFSET_CLASS = "mt-[max(0px,calc((var(--ag-control-h)-1lh)/2))]";
+
 function PageHeader({
   title,
   titleSize = "xl",
@@ -40,6 +46,8 @@ function PageHeader({
   density,
 }: PageHeaderProps): ReactElement {
   const hasSeparateTitle = title !== undefined;
+  // An eyebrow is the first line instead, and the actions stay level with it.
+  const centersOnActions = Boolean(actions) && eyebrow == null;
   return (
     <header
       data-density={density}
@@ -58,17 +66,27 @@ function PageHeader({
               level={1}
               size={titleSize}
               {...headingProps}
-              className={cn("outline-none", headingProps?.className)}
+              className={cn("outline-none", centersOnActions && TITLE_OFFSET_CLASS, headingProps?.className)}
             >
               {title}
             </Heading>
           ) : (
-            breadcrumbs
+            <div className={cn(centersOnActions && "flex min-h-control min-w-0 flex-wrap items-center")}>
+              {breadcrumbs}
+            </div>
           )}
           {description && <div className="mt-1 text-sm text-muted-foreground">{description}</div>}
         </div>
         {actions && (
-          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-control-gap wrap-anywhere">{actions}</div>
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-control-gap wrap-anywhere">
+            {centersOnActions && (
+              <span
+                aria-hidden="true"
+                className={cn(HEADING_SIZE_CLASSES[titleSize], "-me-control-gap h-[max(1lh,var(--ag-control-h))] w-0")}
+              />
+            )}
+            {actions}
+          </div>
         )}
       </div>
     </header>

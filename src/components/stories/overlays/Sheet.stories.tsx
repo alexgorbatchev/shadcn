@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react";
+import { CheckIcon, XIcon } from "lucide-react";
 import { useId, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
@@ -43,7 +44,10 @@ export const Default: Story = {
           <SheetDescription>Adjust your workspace preferences.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>
@@ -174,7 +178,10 @@ export const StateCallbacks: Story = {
           <SheetDescription className={descriptionClassName}>Native sheet state and layout.</SheetDescription>
         </SheetHeader>
         <SheetFooter>
-          <SheetClose render={<Button />}>Done</SheetClose>
+          <SheetClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </SheetClose>
         </SheetFooter>
       </SheetContent>
     </Sheet>
@@ -241,7 +248,10 @@ export const Payload: Story = {
               <SheetTitle>Edit {payload?.toUpperCase()}</SheetTitle>
             </SheetHeader>
             <SheetFooter>
-              <SheetClose render={<Button />}>Done</SheetClose>
+              <SheetClose render={<Button />}>
+                <CheckIcon />
+                Done
+              </SheetClose>
             </SheetFooter>
           </SheetContent>
         </>
@@ -307,7 +317,10 @@ export const ProfileForm: Story = {
               </FieldGroup>
               <SheetFooter>
                 <Button type="submit">Save profile</Button>
-                <SheetClose render={<Button variant="outline" />}>Cancel</SheetClose>
+                <SheetClose render={<Button variant="outline" />}>
+                  <XIcon />
+                  Cancel
+                </SheetClose>
               </SheetFooter>
             </form>
           </SheetContent>

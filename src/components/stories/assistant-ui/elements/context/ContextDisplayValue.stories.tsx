@@ -30,7 +30,7 @@ export const Bar: Story = {
   args: { variant: "bar" },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole("meter", { name: "Context window used" })).toHaveAttribute(
-      "value",
+      "aria-valuenow",
       "75",
     );
     await expect(within(canvasElement).getByText("7.5k (75%)")).toBeVisible();

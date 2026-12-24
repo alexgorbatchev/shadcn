@@ -392,7 +392,9 @@ export const WithAvatarGroup: Story = {
     for (let index = 1; index < bounds.length; index++) {
       const previous = bounds[index - 1];
       const current = bounds[index];
-      await expect(rtl ? current.right - previous.left : previous.right - current.left).toBe(8);
+      const overlap = rtl ? current.right - previous.left : previous.right - current.left;
+      await expect(overlap).toBeGreaterThan(0);
+      await expect(overlap).toBeLessThan(current.width / 4);
     }
     await userEvent.tab();
     const invite = canvas.getByRole("button", { name: "Invite team" });

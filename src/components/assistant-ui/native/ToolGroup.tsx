@@ -1,9 +1,9 @@
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
+import { DecorativeSpinner } from "../elements/DecorativeSpinner.js";
 import type { ReactElement } from "react";
 import { toolGroupVariants } from "./constants.js";
 import { type ComponentProps } from "react";
 import { memo, useCallback, useRef, useState, type PropsWithChildren } from "react";
-import { LoaderIcon } from "lucide-react";
 import { type VariantProps } from "class-variance-authority";
 import { useScrollLock } from "@assistant-ui/react";
 import { cn } from "../../../utils/cn.js";
@@ -89,9 +89,7 @@ export function ToolGroupTrigger({ count, active = false, ...props }: ToolGroupT
         />
       }
     >
-      {active && (
-        <LoaderIcon aria-hidden="true" className="size-3.5 shrink-0 animate-spin motion-reduce:animate-none" />
-      )}
+      {active && <DecorativeSpinner className="size-3.5 shrink-0" />}
       <span
         data-slot="tool-group-trigger-label"
         className={cn(

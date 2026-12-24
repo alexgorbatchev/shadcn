@@ -1,4 +1,5 @@
-import { Button } from "../../Button.js";
+import { ShowMoreButton } from "./ShowMoreButton.js";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import type { JSX } from "react";
 type TodoListProps = Omit<ComponentProps<"div">, "children" | "items" | "revision" | "title"> & {
   items: readonly ITodoItem[];
@@ -8,7 +9,7 @@ type TodoListProps = Omit<ComponentProps<"div">, "children" | "items" | "revisio
   maxVisible?: number | undefined;
 };
 import { useId, useState, type ComponentProps } from "react";
-import { CheckIcon, ChevronDownIcon, ChevronUpIcon, Loader2Icon, MinusIcon, XIcon } from "lucide-react";
+import { CheckIcon, MinusIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
 import { clamp } from "../utils/range.js";
@@ -69,7 +70,7 @@ export function TodoList({
                 ) : item.status === "cancelled" ? (
                   <MinusIcon aria-hidden="true" className={cn("size-4")} />
                 ) : item.status === "active" ? (
-                  <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
+                  <DecorativeSpinner />
                 ) : (
                   <span className="size-3.5 rounded-sm border border-muted-foreground" />
                 )}
@@ -104,20 +105,12 @@ export function TodoList({
         })}
       </ul>
       {canFold ? (
-        <Button
-          type="button"
-          aria-expanded={expanded}
-          aria-controls={listId}
-          onClick={() => setExpanded((current) => !current)}
-          variant="ghost"
-        >
-          {expanded ? (
-            <ChevronUpIcon aria-hidden="true" data-icon="inline-start" />
-          ) : (
-            <ChevronDownIcon aria-hidden="true" data-icon="inline-start" />
-          )}
-          {expanded ? "Show less" : `Show ${hiddenItems.length} more`}
-        </Button>
+        <ShowMoreButton
+          isExpanded={expanded}
+          onExpandedChange={setExpanded}
+          controls={listId}
+          moreLabel={`Show ${hiddenItems.length} more`}
+        />
       ) : null}
     </div>
   );

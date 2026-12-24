@@ -37,6 +37,33 @@ export const Default: Story = {
     await expect(action).toHaveBeenCalledOnce();
   },
 };
+function expectSharedCentre(title: HTMLElement, button: HTMLElement): Promise<void> {
+  const titleBox = title.getBoundingClientRect();
+  const lineHeight = Number.parseFloat(getComputedStyle(title).lineHeight);
+  const buttonBox = button.getBoundingClientRect();
+  return expect(Math.abs(titleBox.top + lineHeight / 2 - (buttonBox.top + buttonBox.height / 2))).toBeLessThanOrEqual(
+    1,
+  );
+}
+
+/** The title's first line shares its centre with the action, whichever of the two is taller. */
+export const TitleBesideTallerAction: Story = {
+  globals: { density: "touch" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expectSharedCentre(canvas.getByRole("heading", { level: 1 }), canvas.getByRole("button"));
+  },
+};
+
+export const DisplayTitleBesideShorterAction: Story = {
+  globals: { density: "compact" },
+  args: { titleSize: "3xl" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expectSharedCentre(canvas.getByRole("heading", { level: 1 }), canvas.getByRole("button"));
+  },
+};
+
 export const TitleOnly: Story = {
   args: { description: undefined, breadcrumbs: undefined, actions: undefined },
   play: async ({ canvasElement }) => {

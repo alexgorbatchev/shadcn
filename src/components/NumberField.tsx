@@ -44,7 +44,7 @@ function NumberFieldGroup({
       data-slot="number-field-group"
       className={(state) =>
         cn(
-          "flex h-control min-w-0 items-stretch rounded-sm border border-input bg-secondary text-foreground transition-colors focus-within:border-ring focus-within:ring-1 focus-within:ring-ring data-disabled:opacity-50 motion-reduce:transition-none",
+          "flex h-control min-w-0 items-stretch rounded-sm border border-input bg-background text-foreground transition-colors dark:bg-secondary dark:data-disabled:bg-transparent focus-within:border-ring focus-within:ring-1 focus-within:ring-ring data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:bg-transparent data-disabled:text-muted-foreground motion-reduce:transition-none",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -64,7 +64,7 @@ function NumberFieldInput({
       data-slot="number-field-input"
       className={(state) =>
         cn(
-          "min-w-0 flex-1 bg-transparent px-control-x text-center text-sm text-ellipsis tabular-nums outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed",
+          "min-w-0 flex-1 bg-transparent px-control-x text-center text-base text-ellipsis tabular-nums outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed",
           typeof className === "function" ? className(state) : className,
         )
       }

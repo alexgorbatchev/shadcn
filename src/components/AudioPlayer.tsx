@@ -1,13 +1,14 @@
 import type { JSX } from "react";
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import { PauseIcon, PlayIcon } from "lucide-react";
+import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
 import { useMediaDuration } from "../hooks/useMediaDuration.js";
 import { cn } from "../utils/cn.js";
 import { claimAudioPlayback } from "../utils/claimAudioPlayback.js";
 import { formatMediaDuration } from "../utils/formatMediaDuration.js";
 import { isPlaybackBlocked } from "../utils/isPlaybackBlocked.js";
-import { AnalyticsInput } from "./analytics/AnalyticsInput.js";
 import { Button } from "./Button.js";
+import { Slider } from "./Slider.js";
 
 export interface IAudioPlayerProps extends Omit<Omit<ComponentProps<"div">, "children">, "className" | "style"> {
   src: string;
@@ -45,6 +46,7 @@ export function AudioPlayer({ src, title, artwork, durationMs, captions, ...prop
   const hasFailed = problem === "failed";
   const update = (patch: Partial<Omit<IPlayback, "src">>) =>
     setPlayback((current) => ({ ...(current.src === src ? current : initialPlayback), ...patch }));
+  const trackSeek = useAnalyticsCallback<[number, object]>("AudioPlayer", undefined, { name: "ui.commit" }, undefined);
   const displayTitle = title ?? "Audio";
   const playbackLabel = title ? ` ${title}` : " audio";
   const durationLabel = duration === undefined ? "--:--" : formatMediaDuration(duration);
@@ -90,37 +92,33 @@ export function AudioPlayer({ src, title, artwork, durationMs, captions, ...prop
         onClick={togglePlayback}
         size="icon"
       >
-        {playing ? (
-          <PauseIcon aria-hidden="true" data-icon="inline-start" />
-        ) : (
-          <PlayIcon aria-hidden="true" data-icon="inline-start" />
-        )}
+        {playing ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
       </Button>
-      <div className="flex min-w-0 grow basis-16 flex-col gap-1.5">
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
         <span className="truncate text-base font-medium">{displayTitle}</span>
-        <AnalyticsInput
-          component="AudioPlayer"
-          type="range"
-          min={0}
-          max={duration ?? 0}
-          step={0.1}
-          value={Math.min(currentTime, duration ?? 0)}
-          aria-label="Seek"
-          aria-valuetext={`${formatMediaDuration(currentTime)} of ${durationLabel}`}
-          disabled={hasFailed}
-          onChange={(event) => {
-            const nextTime = Number(event.currentTarget.value);
-            if (!Number.isFinite(nextTime)) return;
-            const resolvedTime = Math.min(nextTime, duration ?? nextTime);
-            if (audioRef.current) audioRef.current.currentTime = resolvedTime;
-            update({ currentTime: resolvedTime });
-          }}
-          className="accent-foreground w-full cursor-pointer disabled:cursor-default"
-        />
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <div className="min-w-0 flex-[1_1_8rem]">
+            <Slider
+              analytics={false}
+              // Until the length is known the thumb rests at the start of a one-second range.
+              max={duration ?? 1}
+              step={0.1}
+              value={Math.min(currentTime, duration ?? 0)}
+              getAriaLabel={() => "Seek"}
+              getAriaValueText={() => `${formatMediaDuration(currentTime)} of ${durationLabel}`}
+              disabled={hasFailed || !duration}
+              onValueCommitted={trackSeek}
+              onValueChange={(nextTime) => {
+                if (audioRef.current) audioRef.current.currentTime = nextTime;
+                update({ currentTime: nextTime });
+              }}
+            />
+          </div>
+          <span className="shrink-0 font-mono text-sm whitespace-nowrap text-muted-foreground tabular-nums">
+            {formatMediaDuration(currentTime)}&nbsp;/ {durationLabel}
+          </span>
+        </div>
       </div>
-      <span className="shrink-0 font-mono text-sm whitespace-nowrap text-muted-foreground tabular-nums">
-        {formatMediaDuration(currentTime)}&nbsp;/ {durationLabel}
-      </span>
       <audio
         ref={audioRef}
         src={src}

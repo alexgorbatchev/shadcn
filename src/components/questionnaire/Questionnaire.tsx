@@ -7,6 +7,7 @@ import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionn
 import { cn } from "../../utils/cn.js";
 
 import { buttonVariants, type Button } from "../Button.js";
+import { Input } from "../Input.js";
 import { ArrowLeftIcon, ArrowRightIcon, CheckIcon, SkipForwardIcon } from "lucide-react";
 
 function Questionnaire({
@@ -59,7 +60,12 @@ function QuestionnaireItem({
     <QuestionnairePrimitive.Item
       data-density={density}
       data-slot="questionnaire-item"
-      className={cn("flex min-w-0 flex-col gap-field-gap border-0 p-0 outline-none", className)}
+      className={cn(
+        // One question is a Field: 8px between its parts, so the answers belong to the question and the field gap
+        // around it separates it from the progress and the actions. In a Card it takes the card's own spacing.
+        "flex min-w-0 flex-col gap-2 border-0 p-0 outline-none has-[>[data-slot=card-header]]:gap-(--card-spacing)",
+        className,
+      )}
       {...props}
     />
   );
@@ -75,7 +81,8 @@ function QuestionnaireTitle({
       data-density={density}
       data-slot="questionnaire-title"
       className={cn(
-        "text-base leading-snug font-medium text-pretty [&:not(:has(~[data-slot=questionnaire-description]))]:mb-4",
+        // The question is the fieldset's legend, which takes no part in its flex gap.
+        "text-base leading-snug font-medium text-pretty [[data-slot=questionnaire-item]>&]:mb-2 [[data-slot=questionnaire-item]>&:has(+[data-slot=questionnaire-description])]:mb-1",
         className,
       )}
       {...props}
@@ -132,7 +139,7 @@ function QuestionnaireChoice({
       data-density={density}
       data-slot="questionnaire-choice"
       className={cn(
-        "group/questionnaire-choice relative flex min-h-control cursor-pointer items-start gap-control-gap rounded-sm border border-input bg-transparent px-control-x py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-1 has-[>input:focus-visible]:ring-ring data-invalid:border-destructive data-checked:border-primary/40 data-checked:bg-muted motion-reduce:transition-none",
+        "group/questionnaire-choice relative flex min-h-control cursor-pointer items-start gap-control-gap rounded-sm border border-input bg-transparent px-control-x py-[calc((var(--ag-control-h)-1lh)/2-1px)] has-data-[slot=questionnaire-choice-description]:py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug transition-colors outline-none select-none hover:bg-muted/50 has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-1 has-[>input:focus-visible]:ring-ring data-invalid:border-destructive data-checked:border-primary/40 data-checked:bg-muted motion-reduce:transition-none",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className,
       )}
@@ -171,7 +178,7 @@ function QuestionnaireChoice({
       <QuestionnairePrimitive.ChoiceShortcut
         data-density={density}
         data-slot="questionnaire-choice-shortcut"
-        className="pointer-events-none ms-auto hidden my-[calc((1.375*var(--ag-control-text)-1.25rem)/2)] size-5 shrink-0 items-center justify-center rounded-sm border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-data-[shortcut]/questionnaire-choice:inline-flex"
+        className="pointer-events-none ms-auto hidden [--shortcut-size:min(1.25rem,calc(var(--ag-control-h)-6px))] my-[calc((1.375*var(--ag-control-text)-var(--shortcut-size))/2)] size-(--shortcut-size) shrink-0 items-center justify-center rounded-sm border border-input bg-background font-mono text-[0.625rem] leading-none font-medium text-muted-foreground group-data-[shortcut]/questionnaire-choice:inline-flex"
       />
     </QuestionnairePrimitive.Choice>
   );
@@ -209,11 +216,8 @@ function QuestionnaireInput({
       <QuestionnairePrimitive.Input
         data-density={density}
         data-slot="questionnaire-input"
-        className={cn(
-          "h-control w-full min-w-0 rounded-sm border border-input bg-secondary px-control-x py-1 text-base text-ellipsis transition-colors outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-input/50 disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive motion-reduce:transition-none",
-          "selection:bg-primary selection:text-primary-foreground placeholder:text-faint-foreground",
-          className,
-        )}
+        className={className}
+        render={<Input analytics={false} />}
         {...props}
         {...analyticsInput}
       />
@@ -230,7 +234,7 @@ function QuestionnaireError({
     <QuestionnairePrimitive.Error
       data-density={density}
       data-slot="questionnaire-error"
-      className={cn("mt-2 text-sm text-destructive", className)}
+      className={cn("mt-2 text-sm text-destructive [[data-slot=questionnaire-item]>&]:mt-0", className)}
       {...props}
     />
   );

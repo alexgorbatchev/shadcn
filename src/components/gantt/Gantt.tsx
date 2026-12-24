@@ -102,7 +102,8 @@ function Gantt<T extends GanttTask>({
           role="region"
           aria-label={`${label} timeline`}
           tabIndex={0}
-          className="max-h-[65vh] overflow-auto rounded-sm border border-border"
+          // Isolated, so the pinned task column stays below menus and dialogs opened over the chart.
+          className="isolate max-h-[65vh] overflow-auto rounded-sm border border-border"
         >
           {/* The day columns keep exact widths, so header, grid and bars share their lines; the last column takes the rest. */}
           <Table

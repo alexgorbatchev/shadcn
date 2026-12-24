@@ -1,6 +1,6 @@
+import { ShowMoreButton } from "./ShowMoreButton.js";
 import type { JSX } from "react";
 import { useId, useState } from "react";
-import { Button } from "../../Button.js";
 import type { IParsedDiffFile, ISplitDiffLinePair } from "../utils/diffViewer/types.js";
 import { formatUnifiedDiff } from "../utils/diffViewer/formatUnifiedDiff.js";
 import { DiffViewerFile } from "./DiffViewerFile.js";
@@ -62,16 +62,13 @@ export function DiffViewerFileContent({
       </DiffViewerContent>
       {isCollapsible && (
         <div className="border-frame-edge flex border-t px-3.5 py-1.5">
-          <Button
-            type="button"
-            aria-expanded={!isCollapsed}
-            aria-controls={contentId}
-            onClick={() => setIsExpanded((expanded) => !expanded)}
-            variant="ghost"
+          <ShowMoreButton
+            isExpanded={!isCollapsed}
+            onExpandedChange={setIsExpanded}
+            controls={contentId}
+            moreLabel={`Show all ${renderedLineCount} lines`}
             size="sm"
-          >
-            {isCollapsed ? `Show all ${renderedLineCount} lines` : "Show less"}
-          </Button>
+          />
         </div>
       )}
     </DiffViewerFile>

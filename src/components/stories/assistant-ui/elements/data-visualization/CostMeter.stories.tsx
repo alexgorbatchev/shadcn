@@ -21,8 +21,8 @@ export const Breakdown: Story = {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText("$0.04")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("$0.12 session")).toBeVisible());
-    await expect(canvas.getByRole("meter", { name: "Planner cost share" })).toHaveAttribute("value", "75");
-    await expect(canvas.getByRole("meter", { name: "Reviewer cost share" })).toHaveAttribute("value", "25");
+    await expect(canvas.getByRole("meter", { name: "Planner cost share" })).toHaveAttribute("aria-valuenow", "75");
+    await expect(canvas.getByRole("meter", { name: "Reviewer cost share" })).toHaveAttribute("aria-valuenow", "25");
   },
 };
 export const Empty: Story = {

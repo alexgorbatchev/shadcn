@@ -75,7 +75,7 @@ export const IconOnly: Story = {
 
 export const RightToLeft: Story = {
   render: (args) => (
-    <div className="flex gap-4">
+    <div className="flex flex-wrap gap-4">
       <Toggle {...args} dir="ltr" aria-label="Bookmark LTR">
         <BookmarkIcon data-icon="inline-start" />
         <span>Bookmark</span>

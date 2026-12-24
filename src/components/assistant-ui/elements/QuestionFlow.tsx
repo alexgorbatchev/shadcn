@@ -3,6 +3,7 @@ import { useCallback, useId, useLayoutEffect, useRef, useState, type ComponentPr
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 
 import { Button } from "../../Button.js";
+import { Progress } from "../../Progress.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 import { OptionList } from "./OptionList.js";
 import type { IQuestionFlowStep } from "./types.js";
@@ -159,12 +160,11 @@ export function QuestionFlow({
           </Button>
         ) : null}
       </div>
-      <progress
+      <Progress
         value={currentIndex + 1}
         max={steps.length}
         aria-label="Question progress"
         aria-valuetext={`Question ${currentIndex + 1} of ${steps.length}`}
-        className="h-1 w-full accent-primary"
       />
       <p id={`${questionPrefix}-${currentStep.id}`} className="text-lg font-medium">
         {currentStep.question}

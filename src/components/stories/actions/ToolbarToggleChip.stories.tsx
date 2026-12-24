@@ -147,6 +147,10 @@ export const PressedCheck: Story = {
   },
 };
 
+const SORT_ORDERS = [
+  { value: "page", label: "Page order" },
+  { value: "newest", label: "Newest first" },
+];
 /** A toggle chip carries a state indicator in both states, which sets it apart from a Select beside it. */
 export const BesideSelect: Story = {
   render: function Example(): ReactElement {
@@ -161,13 +165,16 @@ export const BesideSelect: Story = {
         <ToolbarToggleChip pressed={onlyMine} onPressedChange={setOnlyMine}>
           Mine
         </ToolbarToggleChip>
-        <Select value={order} onValueChange={(next) => next && setOrder(next)}>
+        <Select items={SORT_ORDERS} value={order} onValueChange={(next) => next && setOrder(next)}>
           <SelectTrigger size="sm" aria-label="Sort order">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="page">Page order</SelectItem>
-            <SelectItem value="newest">Newest first</SelectItem>
+          <SelectContent size="sm">
+            {SORT_ORDERS.map(({ value, label }) => (
+              <SelectItem key={value} value={value}>
+                {label}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </Toolbar>

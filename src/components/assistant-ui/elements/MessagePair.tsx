@@ -71,7 +71,7 @@ export function MessagePair({
           )}
         </p>
         {(onCopy || onRegenerate) && (
-          <div className="flex items-center gap-1 pt-1 opacity-0 transition-opacity group-focus-within/message:opacity-100 group-hover/message:opacity-100 motion-reduce:transition-none">
+          <div className="flex items-center gap-control-gap pt-1 opacity-0 transition-opacity group-focus-within/message:opacity-100 group-hover/message:opacity-100 motion-reduce:transition-none">
             {onCopy && (
               <Button type="button" aria-label="Copy response" onClick={onCopy} variant="ghost" size="icon">
                 <CopyIcon aria-hidden="true" />

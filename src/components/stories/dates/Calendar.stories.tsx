@@ -451,7 +451,7 @@ function DatePickerComposition({
             <CalendarIcon data-icon="inline-start" aria-hidden />
             {date ? formatDate(date) : "Choose date"}
           </PopoverTrigger>
-          <PopoverContent density={args.density} className="w-auto p-0" align="start">
+          <PopoverContent density={args.density} fit="content" align="start">
             <PopoverTitle className="sr-only">Choose an appointment date</PopoverTitle>
             {hasPresets && (
               <ToggleGroup
@@ -589,7 +589,7 @@ function RangePicker(args: CalendarStoryProps): ReactElement {
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
       <PopoverTrigger render={<Button density={args.density} variant="outline" />}>{label}</PopoverTrigger>
-      <PopoverContent density={args.density} className="w-auto p-0">
+      <PopoverContent density={args.density} fit="content">
         <PopoverTitle className="sr-only">Choose an appointment range</PopoverTitle>
         <Calendar
           {...args}
@@ -635,7 +635,7 @@ function BirthDatePicker(args: CalendarStoryProps): ReactElement {
       <PopoverTrigger render={<Button variant="outline" />}>
         {date ? formatDate(date) : "Choose date of birth"}
       </PopoverTrigger>
-      <PopoverContent density={args.density} className="w-auto p-0">
+      <PopoverContent density={args.density} fit="content">
         <PopoverTitle className="sr-only">Choose a birth date</PopoverTitle>
         <Calendar
           {...args}

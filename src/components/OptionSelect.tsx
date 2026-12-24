@@ -76,7 +76,7 @@ function OptionSelect({
       >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
-      <SelectContent density={density}>
+      <SelectContent density={density} size={size}>
         <SelectGroup>
           {options.map((option) => (
             <SelectItem key={option.value} value={option.value} disabled={option.disabled}>

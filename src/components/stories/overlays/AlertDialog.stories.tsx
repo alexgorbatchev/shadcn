@@ -191,12 +191,11 @@ export const SmallWithMedia: Story = {
     const title = within(dialog).getByRole("heading", { name: "Allow notifications?" });
     await expect(media).toBeVisible();
     await expect(media.getBoundingClientRect().bottom).toBeLessThanOrEqual(title.getBoundingClientRect().top);
-    await expect(
-      Math.abs(
-        (media.getBoundingClientRect().left + media.getBoundingClientRect().right) / 2 -
-          (title.getBoundingClientRect().left + title.getBoundingClientRect().right) / 2,
-      ),
-    ).toBeLessThanOrEqual(1);
+    // The media stands above the title at the same start edge, the left one or the right one in right-to-left.
+    const mediaBox = media.getBoundingClientRect();
+    const titleBox = title.getBoundingClientRect();
+    const startEdge = getComputedStyle(dialog).direction === "rtl" ? "right" : "left";
+    await expect(mediaBox[startEdge]).toBeCloseTo(titleBox[startEdge], 0);
     await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
     await Small.play?.(context);

@@ -22,42 +22,54 @@ export function Diagram({
       className={cn(paper, "flex w-full max-w-md flex-col overflow-hidden rounded-md")}
       {...props}
     >
-      <div className="flex items-center gap-1 px-3 py-2">
-        <span className="min-w-0 flex-1 truncate text-base font-medium">{title}</span>
-        <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>{Math.round(zoom * 100)}%</span>
-        <Button
-          type="button"
-          aria-label="Zoom out"
-          onClick={onZoomOut}
-          disabled={!onZoomOut}
-          variant="ghost"
-          size="icon"
-        >
-          <MinusIcon aria-hidden="true" />
-        </Button>
-        <Button type="button" aria-label="Zoom in" onClick={onZoomIn} disabled={!onZoomIn} variant="ghost" size="icon">
-          <PlusIcon aria-hidden="true" />
-        </Button>
-        <Button
-          type="button"
-          aria-label="Reset the view"
-          onClick={onReset}
-          disabled={!onReset}
-          variant="ghost"
-          size="icon"
-        >
-          <RotateCcwIcon aria-hidden="true" />
-        </Button>
-        <Button
-          type="button"
-          aria-label="Open full screen"
-          onClick={onExpand}
-          disabled={!onExpand}
-          variant="ghost"
-          size="icon"
-        >
-          <MaximizeIcon aria-hidden="true" />
-        </Button>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-2">
+        {/* The title takes all spare room of a shared line; when both do not fit, the controls take the next line whole. */}
+        <span className="min-w-0 grow-[999] truncate text-base font-medium">{title}</span>
+        <div className="flex grow items-center gap-control-gap">
+          <span className={cn(mono, "me-auto shrink-0 text-muted-foreground tabular-nums")}>
+            {Math.round(zoom * 100)}%
+          </span>
+          <Button
+            type="button"
+            aria-label="Zoom out"
+            onClick={onZoomOut}
+            disabled={!onZoomOut}
+            variant="ghost"
+            size="icon"
+          >
+            <MinusIcon aria-hidden="true" />
+          </Button>
+          <Button
+            type="button"
+            aria-label="Zoom in"
+            onClick={onZoomIn}
+            disabled={!onZoomIn}
+            variant="ghost"
+            size="icon"
+          >
+            <PlusIcon aria-hidden="true" />
+          </Button>
+          <Button
+            type="button"
+            aria-label="Reset the view"
+            onClick={onReset}
+            disabled={!onReset}
+            variant="ghost"
+            size="icon"
+          >
+            <RotateCcwIcon aria-hidden="true" />
+          </Button>
+          <Button
+            type="button"
+            aria-label="Open full screen"
+            onClick={onExpand}
+            disabled={!onExpand}
+            variant="ghost"
+            size="icon"
+          >
+            <MaximizeIcon aria-hidden="true" />
+          </Button>
+        </div>
       </div>
 
       <div className="border-foreground/[0.07] flex min-h-[160px] items-center justify-center overflow-hidden border-t p-4">

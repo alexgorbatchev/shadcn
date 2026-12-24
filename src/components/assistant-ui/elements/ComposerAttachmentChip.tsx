@@ -1,15 +1,8 @@
 import { Button } from "../../Button.js";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import type { JSX } from "react";
 import { type ComponentProps } from "react";
-import {
-  CheckIcon,
-  FileArchiveIcon,
-  FileImageIcon,
-  FileTextIcon,
-  Loader2Icon,
-  XIcon,
-  type LucideIcon,
-} from "lucide-react";
+import { CheckIcon, FileArchiveIcon, FileImageIcon, FileTextIcon, XIcon, type LucideIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { field } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
@@ -40,7 +33,7 @@ export function ComposerAttachmentChip({ attachment, onRemove, ...props }: IComp
       <>
         {attachment.state === "uploading" ? (
           <RowIcon text="sm" className="self-start">
-            <Loader2Icon aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
+            <DecorativeSpinner />
           </RowIcon>
         ) : attachment.state === "done" && onRemove ? (
           <Button

@@ -40,7 +40,7 @@ export const Sort: Story = {
     await expect(args.onSortChange).toHaveBeenLastCalledWith({ key: "count", direction: "asc" });
     await expect(canvas.getByRole("columnheader", { name: "Count" })).toHaveAttribute("aria-sort", "ascending");
     await expect(canvas.getAllByRole("row").map((row) => row.textContent)).toEqual([
-      "NameCount↑",
+      "NameCount",
       "Bravo4",
       "Alpha12",
       "Charlienone",
@@ -48,7 +48,7 @@ export const Sort: Story = {
     await userEvent.click(sort);
     await expect(args.onSortChange).toHaveBeenLastCalledWith({ key: "count", direction: "desc" });
     await expect(canvas.getAllByRole("row").map((row) => row.textContent)).toEqual([
-      "NameCount↓",
+      "NameCount",
       "Alpha12",
       "Bravo4",
       "Charlienone",
@@ -72,8 +72,10 @@ export const Formats: Story = {
   },
   play: async ({ canvasElement }) => {
     const table = within(within(canvasElement).getByRole("table"));
-    for (const text of ["$12.50", "25%", "↓ 5 ms", "On", "Ready", "UI", "+1"])
+    for (const text of ["$12.50", "25%", "5 ms", "On", "Ready", "UI", "+1"])
       await expect(table.getByText(text)).toBeVisible();
+    // The value is written without its sign, so the icon says which way it went.
+    await expect(table.getByRole("img", { name: "Down" })).toBeVisible();
   },
 };
 export const LinksAndDates: Story = {
@@ -146,10 +148,11 @@ export const NumericFallbacks: Story = {
       "1.2K kg",
       "20",
       "25%",
-      "→ 0",
-      "↑ 4",
+      "0",
+      "4",
     ])
       await expect(table.getByText(text)).toBeVisible();
+    for (const name of ["No change", "Up"]) await expect(table.getByRole("img", { name })).toBeVisible();
   },
 };
 export const DefaultBooleanAndBadgeLabels: Story = {
@@ -167,7 +170,7 @@ export const DefaultBooleanAndBadgeLabels: Story = {
   },
   play: async ({ canvasElement }) => {
     const table = within(within(canvasElement).getByRole("table"));
-    for (const text of ["Yes", "No", "Unknown", "Failed", "Caution", "Pending", "One", "Two", "Unclassified"])
+    for (const text of ["Yes", "No", "Unknown", "Failed", "Caution", "Pending", "One", "Two", "none", "Unclassified"])
       await expect(table.getByText(text)).toBeVisible();
   },
 };
@@ -208,7 +211,7 @@ export const StableDefaultSort: Story = {
     const table = within(within(canvasElement).getByRole("table"));
     await expect(table.queryByRole("button", { name: "Sort by Name" })).not.toBeInTheDocument();
     await expect(table.getAllByRole("row").map((row) => row.textContent)).toEqual([
-      "NameCount↑",
+      "NameCount",
       "First2",
       "Second2",
       "Missingnone",

@@ -57,9 +57,9 @@ export const Effort: Story = {
   args: { defaultValue: "reasoning", defaultEffort: "low" },
   play: async ({ args, canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole("combobox", { name: "Choose model" }));
-    await userEvent.click(await within(document.body).findByRole("radio", { name: "High" }));
+    await userEvent.click(await within(document.body).findByRole("button", { name: "High" }));
     await expect(args.onEffortChange).toHaveBeenCalledWith("high");
-    await expect(within(document.body).getByRole("radio", { name: "High" })).toBeChecked();
+    await expect(within(document.body).getByRole("button", { name: "High" })).toHaveAttribute("aria-pressed", "true");
     await userEvent.keyboard("{Escape}");
     await expect(within(canvasElement).getByRole("combobox", { name: "Choose model" })).toHaveTextContent("High");
   },

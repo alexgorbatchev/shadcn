@@ -76,7 +76,7 @@ function SelectTrigger({ density, className, size = "default", children, ...prop
       data-size={size}
       className={(state) =>
         cn(
-          "relative touch-target flex w-fit max-w-full items-center justify-between gap-control-gap rounded-sm border border-input bg-transparent py-2 pe-2 ps-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive data-placeholder:text-muted-foreground data-[size=default]:h-control data-[size=sm]:h-control-sm data-[size=sm]:rounded-sm *:data-[slot=select-value]:overflow-x-clip *:data-[slot=select-value]:overflow-y-visible *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-control-gap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          "relative touch-target flex w-fit max-w-full items-center justify-between gap-control-gap rounded-sm border border-input bg-transparent py-2 pe-control-icon-x ps-control-x text-base whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-dashed disabled:border-muted-foreground disabled:bg-transparent disabled:text-muted-foreground data-readonly:bg-muted data-readonly:text-muted-foreground aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive data-placeholder:text-faint-foreground data-[size=default]:h-control data-[size=sm]:h-control-sm data-[size=sm]:rounded-sm data-[size=sm]:text-sm *:data-[slot=select-value]:overflow-x-clip *:data-[slot=select-value]:overflow-y-visible *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-control-gap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -90,7 +90,10 @@ function SelectTrigger({ density, className, size = "default", children, ...prop
 
 type SelectContentProps = SelectPrimitive.Popup.Props &
   Pick<SelectPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset" | "alignItemWithTrigger"> &
-  IDensityProps;
+  IDensityProps & {
+    /** The trigger's size. A popup laid over its trigger then draws the options in the same text size as the value. */
+    size?: "sm" | "default";
+  };
 
 function SelectContent({
   density,
@@ -101,6 +104,7 @@ function SelectContent({
   align = "center",
   alignOffset = 0,
   alignItemWithTrigger = true,
+  size = "default",
   ...props
 }: SelectContentProps): ReactElement {
   const resolvedDensity = useDensity(density);
@@ -123,17 +127,21 @@ function SelectContent({
             dir={direction}
             data-density={resolvedDensity}
             data-slot="select-content"
+            data-size={size}
             data-align-trigger={alignItemWithTrigger}
             className={(state) =>
               cn(
-                "relative isolate max-h-(--available-height) w-max min-w-[max(--spacing(36),var(--anchor-width))] max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover text-popover-foreground border border-frame-edge shadow-frame duration-120 data-[align-trigger=true]:animate-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:animate-none",
+                "group/select-content relative isolate max-h-(--available-height) w-max min-w-[max(--spacing(36),var(--anchor-width))] max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover text-popover-foreground border border-frame-edge shadow-frame duration-120 data-[align-trigger=true]:animate-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:animate-none",
                 typeof className === "function" ? className(state) : className,
               )
             }
             {...props}
           >
             <SelectScrollUpButton />
-            <SelectPrimitive.List>{children}</SelectPrimitive.List>
+            {/* As much scroll padding as a scroll arrow is tall, so an option reached by keyboard stops clear of the arrow. */}
+            <SelectPrimitive.List className="scroll-py-6 has-[>[data-slot=select-item]]:not-has-[>[data-slot=select-group]]:p-1">
+              {children}
+            </SelectPrimitive.List>
             <SelectScrollDownButton />
           </SelectPrimitive.Popup>
         </SelectPrimitive.Positioner>
@@ -150,7 +158,10 @@ function SelectLabel({ density, className, ...props }: SelectLabelProps): ReactE
       data-density={density}
       data-slot="select-label"
       className={(state) =>
-        cn("px-1.5 py-1 text-xs text-muted-foreground", typeof className === "function" ? className(state) : className)
+        cn(
+          "pe-1.5 ps-[calc(var(--ag-control-x)-4px)] py-1 text-xs text-muted-foreground",
+          typeof className === "function" ? className(state) : className,
+        )
       }
       {...props}
     />
@@ -164,9 +175,11 @@ function SelectItem({ density, className, children, ...props }: SelectItemProps)
     <SelectPrimitive.Item
       data-density={density}
       data-slot="select-item"
+      // The start padding makes up the trigger's text inset with the group's 4px, so a popup laid over its trigger shares
+      // both its edges and its text's start.
       className={(state) =>
         cn(
-          "relative flex min-h-(--ag-item-min-h) w-full cursor-default items-center gap-control-gap rounded-md py-1 pe-8 ps-1.5 text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
+          "relative flex min-h-(--ag-item-min-h) w-full cursor-default items-center gap-control-gap rounded-md py-1 pe-8 ps-[calc(var(--ag-control-x)-4px)] text-base group-data-[size=sm]/select-content:text-sm outline-hidden select-none focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 *:[span]:last:flex *:[span]:last:items-center *:[span]:last:gap-2",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -212,7 +225,7 @@ function SelectScrollUpButton({ density, className, ...props }: SelectScrollUpBu
       data-slot="select-scroll-up-button"
       className={(state) =>
         cn(
-          "top-0 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
+          "top-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -232,7 +245,7 @@ function SelectScrollDownButton({ density, className, ...props }: SelectScrollDo
       data-slot="select-scroll-down-button"
       className={(state) =>
         cn(
-          "bottom-0 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
+          "bottom-0 z-10 flex w-full cursor-default items-center justify-center bg-popover py-1 [&_svg:not([class*='size-'])]:size-4",
           typeof className === "function" ? className(state) : className,
         )
       }

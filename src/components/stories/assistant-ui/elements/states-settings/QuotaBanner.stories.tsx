@@ -21,7 +21,7 @@ export const Default: Story = {
   },
   play: async ({ canvasElement, args }) => {
     const canvas = await within(canvasElement);
-    await expect((canvas.getByRole("meter") as HTMLMeterElement).value).toBe(98);
+    await expect(canvas.getByRole("meter")).toHaveAttribute("aria-valuenow", "98");
     await waitFor(() => expect(canvas.getByText("2 requests left")).toBeVisible());
     await userEvent.click(canvas.getByRole("button", { name: "Increase quota" }));
     await expect(args.onUpgrade).toHaveBeenCalledOnce();
@@ -32,7 +32,7 @@ export const Exhausted: Story = {
   args: { ...Default.args, used: 100 },
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
-    await expect((canvas.getByRole("meter") as HTMLMeterElement).value).toBe(100);
+    await expect(canvas.getByRole("meter")).toHaveAttribute("aria-valuenow", "100");
     await waitFor(() => expect(canvas.getByText("0 requests left")).toBeVisible());
   },
 };
@@ -41,7 +41,7 @@ export const Available: Story = {
   args: { ...Default.args, used: 20 },
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
-    await expect((canvas.getByRole("meter") as HTMLMeterElement).value).toBe(20);
+    await expect(canvas.getByRole("meter")).toHaveAttribute("aria-valuenow", "20");
     await waitFor(() => expect(canvas.getByText("80 requests left")).toBeVisible());
   },
 };

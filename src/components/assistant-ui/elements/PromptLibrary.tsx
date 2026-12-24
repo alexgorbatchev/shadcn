@@ -1,5 +1,6 @@
 import type { KeyboardEvent } from "react";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../../InputGroup.js";
+import { Badge } from "../../Badge.js";
 import { Button } from "../../Button.js";
 import type { JSX } from "react";
 type PromptLibraryProps = Omit<
@@ -144,12 +145,9 @@ export function PromptLibrary({
           {selected.variables.length > 0 && (
             <div className="flex flex-wrap gap-1">
               {selected.variables.map((variable) => (
-                <span
-                  key={variable}
-                  className={cn(mono, "rounded-sm bg-background px-1.5 py-0.5 text-muted-foreground")}
-                >
+                <Badge key={variable} variant="outline" wrap>
                   {`{${variable}}`}
-                </span>
+                </Badge>
               ))}
             </div>
           )}

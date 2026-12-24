@@ -1,5 +1,6 @@
 import type { JSX, ComponentProps } from "react";
-import { CheckIcon, Loader2Icon, XIcon } from "lucide-react";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
+import { CheckIcon, XIcon } from "lucide-react";
 import { Button } from "../../Button.js";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "../../Card.js";
 import { RowIcon } from "./RowIcon.js";
@@ -28,7 +29,7 @@ export function BackgroundInbox({ runs, onCollect, ...props }: IBackgroundInboxP
             <span className="flex w-full min-w-0 items-start gap-2">
               <RowIcon text="base">
                 {run.state === "running" ? (
-                  <Loader2Icon aria-hidden="true" className="size-4 shrink-0 animate-spin motion-reduce:animate-none" />
+                  <DecorativeSpinner className="shrink-0" />
                 ) : run.state === "failed" ? (
                   <XIcon aria-hidden="true" className="size-4 shrink-0 text-destructive" />
                 ) : (

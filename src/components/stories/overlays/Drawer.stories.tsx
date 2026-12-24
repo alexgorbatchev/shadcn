@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { CheckIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
@@ -40,7 +41,10 @@ export const Default: Story = {
         </DrawerHeader>
         <div className="p-panel">Three tasks are ready.</div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -147,7 +151,10 @@ export const Scrollable: Story = {
           ))}
         </div>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Finish review</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Finish review
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -231,7 +238,10 @@ export const Payload: Story = {
               <DrawerTitle>Review {payload?.toUpperCase()}</DrawerTitle>
             </DrawerHeader>
             <DrawerFooter>
-              <DrawerClose render={<Button />}>Done</DrawerClose>
+              <DrawerClose render={<Button />}>
+                <CheckIcon />
+                Done
+              </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </>
@@ -306,7 +316,10 @@ export const NonModal: Story = {
               <DrawerDescription>The page remains interactive.</DrawerDescription>
             </DrawerHeader>
             <DrawerFooter>
-              <DrawerClose render={<Button />}>Done</DrawerClose>
+              <DrawerClose render={<Button />}>
+                <CheckIcon />
+                Done
+              </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
@@ -365,7 +378,10 @@ export const ControlledSnapPoints: Story = {
             <output aria-label="Active snap point">{point}</output>
           </div>
           <DrawerFooter>
-            <DrawerClose render={<Button />}>Done</DrawerClose>
+            <DrawerClose render={<Button />}>
+              <CheckIcon />
+              Done
+            </DrawerClose>
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
@@ -434,7 +450,10 @@ export const CustomHeight: Story = {
           <DrawerDescription>A custom viewport-relative height.</DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -463,7 +482,10 @@ export const CustomWidth: Story = {
           <DrawerDescription>A custom side-panel width.</DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>
@@ -486,7 +508,10 @@ export const Inset: Story = {
           <DrawerDescription>Inset from the viewport edges.</DrawerDescription>
         </DrawerHeader>
         <DrawerFooter>
-          <DrawerClose render={<Button />}>Done</DrawerClose>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
         </DrawerFooter>
       </DrawerContent>
     </Drawer>

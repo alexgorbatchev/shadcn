@@ -1,4 +1,5 @@
 import { Button } from "../../Button.js";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import type { JSX } from "react";
 type ToolErrorProps = Omit<
   ComponentProps<"div">,
@@ -14,7 +15,7 @@ type ToolErrorProps = Omit<
   onSkip?: () => void;
 };
 import type { ComponentProps } from "react";
-import { AlertCircleIcon, Loader2Icon, RotateCcwIcon, SkipForwardIcon } from "lucide-react";
+import { AlertCircleIcon, RotateCcwIcon, SkipForwardIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { field, mono, paper } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
@@ -61,11 +62,7 @@ export function ToolError({
         </Button>
         <Button type="button" onClick={onRetry} disabled={retrying} variant="ghost">
           {retrying ? (
-            <Loader2Icon
-              aria-hidden="true"
-              data-icon="inline-start"
-              className={cn("animate-spin motion-reduce:animate-none")}
-            />
+            <DecorativeSpinner data-icon="inline-start" />
           ) : (
             <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
           )}

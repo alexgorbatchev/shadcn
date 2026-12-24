@@ -141,8 +141,8 @@ export const Outline: Story = {
 };
 
 /**
- * Every variant shares one weight scale. In the tint appearance each has a pale wash of its tone (at most 10%
- * opaque) behind text in that tone, so a routine success is no louder than a failure; in the outline appearance each
+ * Every variant shares one weight scale. In the tint appearance each has an opaque pale wash of its tone (at most 10%
+ * of it) behind text in that tone, so a routine success is no louder than a failure; in the outline appearance each
  * has no fill and a fully opaque border in its tone. Coloured variants colour the title, the description and the icon
  * alike; the default keeps the ordinary border and a muted description.
  */
@@ -163,7 +163,8 @@ export const TintAndOutlineScale: Story = {
   play: async ({ canvasElement }) => {
     const alerts = within(canvasElement).getAllByRole("alert");
     await expect(alerts).toHaveLength(appearances.length * variants.length);
-    const tintAlphas: number[] = [];
+    const card = getRgba(getComputedStyle(canvasElement).getPropertyValue("--card"));
+    const tintShares: number[] = [];
     for (const alert of alerts) {
       const style = getComputedStyle(alert);
       const text = getRgba(style.color);
@@ -178,16 +179,21 @@ export const TintAndOutlineScale: Story = {
       if (isDefault) await expect(description).not.toEqual(text);
       else await expect(description).toEqual(text);
       if (alert.dataset.appearance === "tint") {
-        await expect(background[3]).toBeGreaterThan(0);
-        await expect(background[3]).toBeLessThanOrEqual(0.1);
-        // The wash is the text's own tone, not a neutral grey, for coloured variants. A canvas keeps a colour this
-        // transparent at about 20 alpha levels, so its channels round to within 16 of the opaque tone.
+        // Opaque, so the surface behind the alert never changes the contrast of its text.
+        await expect(background[3]).toBe(1);
         if (!isDefault) {
-          await expect(Math.abs(background[0] - text[0])).toBeLessThanOrEqual(16);
-          await expect(Math.abs(background[1] - text[1])).toBeLessThanOrEqual(16);
-          await expect(Math.abs(background[2] - text[2])).toBeLessThanOrEqual(16);
+          // How far each channel has moved from the card colour towards the tone; the same share in all of them means
+          // the wash is the text's own tone, not a neutral grey. Channels where the two are close round too coarsely.
+          const shares = [0, 1, 2]
+            .filter((channel) => Math.abs(text[channel] - card[channel]) > 60)
+            .map((channel) => (background[channel] - card[channel]) / (text[channel] - card[channel]));
+          await expect(shares.length).toBeGreaterThan(0);
+          for (const share of shares) {
+            await expect(share).toBeGreaterThan(0.05);
+            await expect(share).toBeLessThanOrEqual(0.1);
+          }
           await expect(border[3]).toBeLessThan(1);
-          tintAlphas.push(background[3]);
+          tintShares.push(...shares);
         }
       } else {
         await expect(background[3]).toBe(0);
@@ -195,7 +201,7 @@ export const TintAndOutlineScale: Story = {
       }
     }
     // One scale: every coloured variant's wash has the same strength.
-    await expect(Math.max(...tintAlphas) - Math.min(...tintAlphas)).toBeLessThanOrEqual(0.01);
+    await expect(Math.max(...tintShares) - Math.min(...tintShares)).toBeLessThanOrEqual(0.02);
   },
 };
 const wrappingDescription =
@@ -350,6 +356,62 @@ export const ActionOnTitleBaseline: Story = {
         const content = Math.max(button.getBoundingClientRect().height, title.getBoundingClientRect().height);
         await expect(alert.getBoundingClientRect().height).toBeLessThanOrEqual(content + chrome + 0.5);
       } else await expect(Math.abs(gap(alert) - gap(twin))).toBeLessThanOrEqual(0.5);
+    }
+  },
+};
+
+const allDensities = ["compact", "comfortable", "desktop", "touch"] as const;
+
+/**
+ * On a phone, an action taller than the title's line never covers the text beside or below it, at every density, with
+ * an icon or without, with a title or without.
+ */
+export const ActionClearOfText: Story = {
+  render: () => (
+    <div className="flex w-[342px] flex-col gap-2">
+      {allDensities.flatMap((density) =>
+        [true, false].flatMap((hasIcon) =>
+          [true, false].map((hasTitle) => (
+            <Alert
+              key={`${density}-${hasIcon}-${hasTitle}`}
+              density={density}
+              data-case={`${density}, icon ${hasIcon}, title ${hasTitle}`}
+            >
+              {hasIcon && <CircleAlertIcon aria-hidden="true" />}
+              {hasTitle && <AlertTitle>Install the app</AlertTitle>}
+              <AlertDescription>Add this page to your home screen for one-tap access.</AlertDescription>
+              <AlertAction>
+                <Button size="sm">Install</Button>
+              </AlertAction>
+            </Alert>
+          )),
+        ),
+      )}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const alerts = within(canvasElement).getAllByRole("alert");
+    await expect(alerts).toHaveLength(allDensities.length * 4);
+    for (const alert of alerts) {
+      const button = within(alert).getByRole("button", { name: "Install" }).getBoundingClientRect();
+      const bounds = alert.getBoundingClientRect();
+      await expect(button.right, alert.dataset.case).toBeLessThanOrEqual(bounds.right);
+      const range = canvasElement.ownerDocument.createRange();
+      for (const text of alert.querySelectorAll("[data-slot=alert-title], [data-slot=alert-description]")) {
+        range.selectNodeContents(text);
+        for (const line of range.getClientRects()) {
+          const isApart =
+            line.right <= button.left ||
+            line.left >= button.right ||
+            line.bottom <= button.top ||
+            line.top >= button.bottom;
+          await expect(isApart, `${alert.dataset.case}: ${text.textContent}`).toBe(true);
+        }
+      }
+    }
+    for (const alert of alerts) {
+      const icon = alert.querySelector(":scope > svg")?.getBoundingClientRect();
+      if (icon) await expect(Math.abs(getCentre(icon) - getCentre(getTextBlock(alert)))).toBeLessThanOrEqual(1);
     }
   },
 };

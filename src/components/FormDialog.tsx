@@ -32,7 +32,10 @@ interface IFormDialogProps extends IDensityProps {
   cancelLabel?: string;
   /** The icon before `cancelLabel`, such as a check mark for "Done"; a cross by default. */
   cancelIcon?: ReactElement;
-  /** The message of an error alert below the body. The alert is a live region, so its message is announced. */
+  /**
+   * The message of an error alert between the body and the footer, which stays in view while the body scrolls. The alert
+   * is a live region, so its message is announced.
+   */
   error?: ReactNode;
   /**
    * A button that acts on the error, below its message and in the same alert. Use `Button`, or a native button with
@@ -78,15 +81,19 @@ export function FormDialog({
           )}
         >
           {children}
-          {error && (
-            <Alert variant="destructive" density={density}>
-              <CircleAlertIcon aria-hidden="true" />
-              <AlertDescription>{error}</AlertDescription>
-              {hasErrorAction && <AlertActions>{errorAction}</AlertActions>}
-            </Alert>
-          )}
         </div>
       </ScrollArea>
+      {/* Outside the scrolling body, so a failed submission shows beside the button that caused it however tall the form
+          is. A very long message scrolls in place instead of pushing the footer out. */}
+      {error && (
+        <ScrollArea density={density} className="max-h-[30dvh] shrink-0">
+          <Alert variant="destructive" density={density}>
+            <CircleAlertIcon aria-hidden="true" />
+            <AlertDescription>{error}</AlertDescription>
+            {hasErrorAction && <AlertActions>{errorAction}</AlertActions>}
+          </Alert>
+        </ScrollArea>
+      )}
       <DialogFooter density={density}>
         <DialogClose render={<Button variant="outline" density={density} disabled={isBusy} />}>
           {cancelIcon}

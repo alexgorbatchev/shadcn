@@ -3,6 +3,7 @@ import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
 
 import { useDensity } from "../hooks/useDensity.js";
+import { ItemShortcut } from "./ItemShortcut.js";
 import { MenuPopup as MenuContent } from "./MenuPopup.js";
 import type {
   MenuLabelProps,
@@ -358,20 +359,10 @@ function MenuSeparator({ density, className, ...props }: MenuSeparatorProps): Re
   );
 }
 
-type MenuShortcutProps = ComponentProps<"span"> & IDensityProps;
+type MenuShortcutProps = ComponentProps<typeof ItemShortcut>;
 
-function MenuShortcut({ density, className, ...props }: MenuShortcutProps): ReactElement {
-  return (
-    <span
-      data-density={density}
-      data-slot="menu-shortcut"
-      className={cn(
-        "ms-auto text-xs tracking-widest text-muted-foreground group-focus/menu-item:text-accent-foreground",
-        className,
-      )}
-      {...props}
-    />
-  );
+function MenuShortcut(props: MenuShortcutProps): ReactElement {
+  return <ItemShortcut data-slot="menu-shortcut" {...props} />;
 }
 
 export {

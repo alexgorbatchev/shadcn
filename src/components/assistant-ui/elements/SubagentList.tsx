@@ -1,4 +1,5 @@
 import { Progress } from "../../Progress.js";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import type { JSX } from "react";
 type SubagentListProps = Omit<
   ComponentProps<"div">,
@@ -11,7 +12,7 @@ type SubagentListProps = Omit<
   summaryAgent: ISubagentItem;
 };
 import type { ComponentProps } from "react";
-import { CheckIcon, Loader2Icon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono, paper } from "./constants.js";
 import { pct } from "../utils/range.js";
@@ -42,11 +43,7 @@ export function SubagentList({
         return (
           <div key={agent.name} className={cn(paper, "flex flex-col gap-2 rounded-md px-3.5 py-2.5")}>
             <div className="flex items-center gap-2">
-              {done ? (
-                <CheckIcon aria-hidden="true" className={cn("size-4")} />
-              ) : (
-                <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
-              )}
+              {done ? <CheckIcon aria-hidden="true" className={cn("size-4")} /> : <DecorativeSpinner />}
               <span className="flex-1 truncate text-base">{agent.name}</span>
               <span className={cn(mono, "text-muted-foreground")}>{agent.model}</span>
             </div>
@@ -62,7 +59,7 @@ export function SubagentList({
           )}
         >
           <div className="flex items-center gap-2">
-            <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
+            <DecorativeSpinner />
             <span className="flex-1 truncate text-base">{summaryAgent.name}</span>
             <span className={cn(mono, "text-muted-foreground")}>{summaryAgent.model}</span>
           </div>

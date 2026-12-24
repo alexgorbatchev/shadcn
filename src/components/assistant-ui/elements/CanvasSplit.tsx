@@ -6,6 +6,7 @@ import { cn } from "../../../utils/cn.js";
 import { field } from "./constants.js";
 import { mono } from "./constants.js";
 import { paper } from "./constants.js";
+import { RowIcon } from "./RowIcon.js";
 export function CanvasSplit({ layout = "card", children, ...props }: ICanvasSplitProps): JSX.Element {
   return (
     <div
@@ -80,25 +81,28 @@ export function CanvasSplitHeader({
       className={cn("border-foreground/[0.07] flex shrink-0 items-center gap-2 border-b px-3.5 py-2.5")}
       {...props}
     >
-      <FileTextIcon aria-hidden="true" className={cn("size-4")} />
-      <span className="min-w-0 flex-1 truncate text-base font-medium">{title}</span>
-      <span className={cn(mono, "text-muted-foreground shrink-0")}>v{version}</span>
-      <span
-        className={cn(
-          mono,
-          "shrink-0 transition-colors duration-300",
-          saved ? "text-success text-success" : "text-muted-foreground",
-        )}
-      >
-        {saved ? (
-          <span className="flex items-center gap-1">
-            <CheckIcon aria-hidden="true" className={cn("size-3.5")} />
-            saved
+      <div className="flex min-w-0 flex-1 items-start gap-2">
+        <RowIcon text="base">
+          <FileTextIcon aria-hidden="true" className="size-4" />
+        </RowIcon>
+        <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
+          {/* Its width counts in full when the line breaks, so the version and state wrap below before the title shortens. */}
+          <span className="min-w-0 grow truncate text-base font-medium">{title}</span>
+          <span className={cn(mono, "flex shrink-0 gap-2 text-muted-foreground")}>
+            <span>v{version}</span>
+            <span className={cn("transition-colors duration-300", saved && "text-success")}>
+              {saved ? (
+                <span className="flex items-center gap-1">
+                  <CheckIcon aria-hidden="true" className="size-3.5" />
+                  saved
+                </span>
+              ) : (
+                "editing"
+              )}
+            </span>
           </span>
-        ) : (
-          "editing"
-        )}
-      </span>
+        </div>
+      </div>
       <Button
         type="button"
         aria-label={`Copy ${title}`}

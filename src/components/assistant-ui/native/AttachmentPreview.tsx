@@ -1,7 +1,8 @@
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
+import { DecorativeSpinner } from "../elements/DecorativeSpinner.js";
 import type { ReactElement } from "react";
 import { type PropsWithChildren, useState, type FC, isValidElement } from "react";
-import { XIcon, PlusIcon, FileText, Loader2Icon, AlertCircleIcon } from "lucide-react";
+import { XIcon, PlusIcon, FileText, AlertCircleIcon } from "lucide-react";
 import { AttachmentPrimitive, ComposerPrimitive, MessagePrimitive, useAuiState, useAui } from "@assistant-ui/react";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../Tooltip.js";
 import { Dialog, DialogTitle, DialogContent, DialogTrigger } from "../../Dialog.js";
@@ -123,7 +124,7 @@ const AttachmentUI: FC = () => {
               <AttachmentThumb src={src} />
               {isUploading && (
                 <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center bg-background/80">
-                  <Loader2Icon className="size-4 animate-spin text-muted-foreground motion-reduce:animate-none" />
+                  <DecorativeSpinner className="text-muted-foreground" />
                 </span>
               )}
               {isError && (

@@ -1,4 +1,5 @@
 import { useId, useRef, useState } from "react";
+import { CheckIcon, XIcon } from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
@@ -43,8 +44,14 @@ const meta: Meta<typeof Dialog> = {
             <Input id={storyId} defaultValue="Alex Gorbatchev" />
           </Field>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
-            <DialogClose render={<Button />}>Save changes</DialogClose>
+            <DialogClose render={<Button variant="outline" />}>
+              <XIcon />
+              Cancel
+            </DialogClose>
+            <DialogClose render={<Button />}>
+              <CheckIcon />
+              Save changes
+            </DialogClose>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -181,7 +188,10 @@ export const TallContent: Story = {
             </FieldGroup>
           </ScrollArea>
           <DialogFooter>
-            <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+            <DialogClose render={<Button variant="outline" />}>
+              <XIcon />
+              Cancel
+            </DialogClose>
             <Button type="submit">Apply</Button>
           </DialogFooter>
         </form>
@@ -347,7 +357,10 @@ export const OutsideDismissal: Story = {
       <DialogTrigger render={<Button />}>Open dismissible editor</DialogTrigger>
       <DialogContent showCloseButton={false}>
         <DialogTitle>Dismissible profile</DialogTitle>
-        <DialogClose render={<Button />}>Done</DialogClose>
+        <DialogClose render={<Button />}>
+          <CheckIcon />
+          Done
+        </DialogClose>
       </DialogContent>
     </Dialog>
   ),
@@ -412,7 +425,10 @@ export const OverlayCallback: Story = {
         <DialogOverlay data-testid="Dialog--overlay" className={(state) => (state.open ? "opacity-50" : "opacity-0")} />
         <DialogPrimitive.Popup className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-popover p-panel">
           <DialogTitle>Backdrop example</DialogTitle>
-          <DialogClose render={<Button />}>Done</DialogClose>
+          <DialogClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DialogClose>
         </DialogPrimitive.Popup>
       </DialogPortal>
     </Dialog>
@@ -487,7 +503,10 @@ export const CustomFocusAndNativeRender: Story = {
           <DialogContent render={<section />} ref={popupRef} initialFocus={inputRef} finalFocus={finalRef}>
             <DialogTitle>Custom focus profile</DialogTitle>
             <Input ref={inputRef} aria-label="Preferred field" />
-            <DialogClose render={<Button />}>Done</DialogClose>
+            <DialogClose render={<Button />}>
+              <CheckIcon />
+              Done
+            </DialogClose>
             <Button onClick={() => popupRef.current?.focus()}>Focus surface</Button>
           </DialogContent>
         </Dialog>
@@ -567,7 +586,10 @@ export const Payload: Story = {
           <DialogTrigger<string> payload="Blair">Edit Blair</DialogTrigger>
           <DialogContent>
             <DialogTitle>Edit {payload}</DialogTitle>
-            <DialogClose render={<Button />}>Done</DialogClose>
+            <DialogClose render={<Button />}>
+              <CheckIcon />
+              Done
+            </DialogClose>
           </DialogContent>
         </>
       )}
@@ -712,7 +734,10 @@ export const DetachedTriggers: Story = {
           {({ payload }) => (
             <DialogContent>
               <DialogTitle>Detached {payload}</DialogTitle>
-              <DialogClose render={<Button />}>Done</DialogClose>
+              <DialogClose render={<Button />}>
+                <CheckIcon />
+                Done
+              </DialogClose>
             </DialogContent>
           )}
         </Dialog>

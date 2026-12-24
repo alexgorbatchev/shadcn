@@ -1,20 +1,59 @@
 import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
 import { useAnalyticsInput } from "../hooks/useAnalyticsInput.js";
-import type { ReactElement } from "react";
+import { useToolbarMovedItem, useToolbarPart } from "../hooks/useToolbarPart.js";
+import { useToolbarOverflow } from "../hooks/useToolbarOverflow.js";
+import { use, useMemo, useState, type ReactElement } from "react";
 import type { IDensityProps } from "../density/types.js";
+import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
+import { createToolbarMovedItemStore } from "../toolbar/createToolbarMovedItemStore.js";
+import { ToolbarDisabledContext } from "../toolbar/ToolbarDisabledContext.js";
+import { ToolbarOverflowContext } from "../toolbar/ToolbarOverflowContext.js";
 import { cn } from "../utils/cn.js";
 import { wrapControlText } from "../utils/wrapControlText.js";
 import { buttonVariants } from "./Button.js";
+import { Input } from "./Input.js";
+import { ToolbarOverflowMenu } from "./ToolbarOverflowMenu.js";
 
 type ToolbarProps = ToolbarPrimitive.Root.Props &
   IDensityProps & {
     /** `framed` (the default) draws a card around the controls; `plain` lays them out inside another surface. */
     variant?: "framed" | "plain";
+    /**
+     * Names the button that opens the menu with the controls that do not fit. "More actions" by default.
+     */
+    overflowLabel?: string;
+    /**
+     * The element that gets focus after someone uses a control from that menu, such as the editor the toolbar works on.
+     * The menu's button gets it by default, and always after Escape.
+     */
+    overflowFinalFocus?: () => HTMLElement | null;
   };
 
-function Toolbar({ density, className, variant = "framed", ...props }: ToolbarProps): ReactElement {
+/**
+ * A row or column of controls with one tab stop; the arrow keys move between them. `ToolbarButton` and `ToolbarLink`
+ * controls that do not fit a horizontal toolbar move into a menu at its end, the last ones first, and come back when
+ * there is room. A control that a menu item cannot stand for stays in the toolbar: a `ToolbarInput`, a button that opens
+ * a popup or has its own `render`, and any other element.
+ */
+function Toolbar({
+  density,
+  className,
+  variant = "framed",
+  overflowLabel = "More actions",
+  overflowFinalFocus,
+  children,
+  ...props
+}: ToolbarProps): ReactElement {
+  const hasOverflow = props.orientation !== "vertical";
+  const { menuSlotRef, overflow } = useToolbarOverflow(hasOverflow);
+  const [store] = useState(createToolbarMovedItemStore);
+  const { hiddenIds } = overflow;
+  const overflowContext = useMemo(
+    () => (hasOverflow ? { hiddenIds, store, menuSlotRef } : null),
+    [hasOverflow, hiddenIds, store, menuSlotRef],
+  );
   return (
     <ToolbarPrimitive.Root
       data-density={density}
@@ -23,13 +62,34 @@ function Toolbar({ density, className, variant = "framed", ...props }: ToolbarPr
       data-variant={variant}
       className={(state) =>
         cn(
-          "flex min-w-0 gap-control-gap rounded-sm text-card-foreground data-[orientation=vertical]:flex-col",
+          "flex max-w-full min-w-0 gap-control-gap rounded-sm text-card-foreground data-[orientation=vertical]:flex-col",
           variant === "framed" && "border border-border bg-card p-1",
           typeof className === "function" ? className(state) : className,
         )
       }
       {...props}
-    />
+    >
+      <ToolbarDisabledContext value={props.disabled ?? false}>
+        <ToolbarOverflowContext value={overflowContext}>{children}</ToolbarOverflowContext>
+      </ToolbarDisabledContext>
+      {hasOverflow && (
+        <span ref={menuSlotRef} data-slot="toolbar-overflow" className="flex shrink-0" hidden={!overflow.moved.length}>
+          {overflow.moved.length > 0 ? (
+            <ToolbarOverflowMenu
+              density={density}
+              label={overflowLabel}
+              overflow={overflow}
+              store={store}
+              menuSlotRef={menuSlotRef}
+              finalFocus={overflowFinalFocus}
+            />
+          ) : (
+            // Holds the menu button's size, so the toolbar can tell what fits beside it.
+            <span className={buttonVariants({ variant: "outline", size: "icon" })} />
+          )}
+        </span>
+      )}
+    </ToolbarPrimitive.Root>
   );
 }
 
@@ -42,6 +102,8 @@ type ToolbarItemVariant = "outline" | "ghost";
 interface IToolbarItemVariantProps {
   /** `outline` (the default) for text actions; `ghost` only for icon-only buttons. */
   variant?: ToolbarItemVariant;
+  /** `default` fits a text label; `icon` is the square for an icon alone, whose control needs an `aria-label`. */
+  size?: "default" | "icon";
 }
 
 // A pressed toggle carries a 3:1 boundary and a tint, so its state does not rest on a faint fill alone.
@@ -55,26 +117,65 @@ function ToolbarButton({
   density,
   className,
   variant = "outline",
+  size = "default",
   children,
   ...props
 }: ToolbarPrimitive.Button.Props & IDensityProps & IAnalyticsProps & IToolbarItemVariantProps): ReactElement {
   const trackedOnClick = useAnalyticsCallback("ToolbarButton", analytics, { name: "ui.activate" }, props.onClick);
+  const isDisabled = use(ToolbarDisabledContext) || Boolean(props.disabled);
+  const pressed = props["aria-pressed"];
+  // The popup, role or element that such a button brings has no counterpart in a menu item.
+  const isPinned =
+    props.render !== undefined ||
+    props.role !== undefined ||
+    props["aria-haspopup"] !== undefined ||
+    props["aria-expanded"] !== undefined ||
+    pressed === "mixed" ||
+    Boolean(props.hidden);
+  const part = useToolbarPart("item", isPinned);
+  useToolbarMovedItem(part, {
+    children,
+    label: props["aria-label"] ?? props.title,
+    isPressed: pressed === undefined ? undefined : pressed === true || pressed === "true",
+    isDisabled,
+  });
+  const classes = cn(
+    buttonVariants({ variant, size }),
+    pressedClasses,
+    size === "default" && verticalClasses,
+    // A borderless icon button stays borderless when disabled, as `Button` does.
+    !(variant === "ghost" && size === "icon") &&
+      "data-disabled:border-dashed data-disabled:border-border data-disabled:bg-transparent data-disabled:text-faint-foreground data-disabled:font-normal",
+  );
+  const attributes = { "data-density": density, "data-slot": "toolbar-button", "data-variant": variant };
+
+  if (part.isMoved) {
+    // Outside the arrow keys' list and hidden, it keeps the width the control needs to come back, and runs its action
+    // when the menu item is chosen.
+    const state: ToolbarPrimitive.Button.State = { disabled: isDisabled, focusable: true, orientation: "horizontal" };
+    const { render: _render, focusableWhenDisabled: _focusable, style, ...buttonProps } = props;
+    return (
+      <ButtonPrimitive
+        {...attributes}
+        {...buttonProps}
+        {...part.partProps}
+        className={cn(classes, typeof className === "function" ? className(state) : className)}
+        style={typeof style === "function" ? style(state) : style}
+        disabled={isDisabled}
+        onClick={trackedOnClick}
+        hidden
+      >
+        {wrapControlText(children)}
+      </ButtonPrimitive>
+    );
+  }
 
   return (
     <ToolbarPrimitive.Button
-      data-density={density}
-      data-slot="toolbar-button"
-      data-variant={variant}
-      className={(state) =>
-        cn(
-          buttonVariants({ variant }),
-          pressedClasses,
-          verticalClasses,
-          "data-disabled:border-dashed data-disabled:border-border data-disabled:bg-transparent data-disabled:text-faint-foreground data-disabled:font-normal",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      {...attributes}
+      className={(state) => cn(classes, typeof className === "function" ? className(state) : className)}
       {...props}
+      {...part.partProps}
       onClick={trackedOnClick}
     >
       {wrapControlText(children)}
@@ -87,20 +188,44 @@ function ToolbarLink({
   density,
   className,
   variant = "outline",
+  size = "default",
   children,
   ...props
 }: ToolbarPrimitive.Link.Props & IDensityProps & IAnalyticsProps & IToolbarItemVariantProps): ReactElement {
   const trackedOnClick = useAnalyticsCallback("ToolbarLink", analytics, { name: "ui.activate" }, props.onClick);
+  const part = useToolbarPart("item", Boolean(props.hidden));
+  const { style, ref: _ref, id: _id, ...link } = props;
+  useToolbarMovedItem(part, {
+    children,
+    label: props["aria-label"] ?? props.title,
+    isDisabled: false,
+    link: { ...link, onClick: trackedOnClick },
+  });
+  const classes = cn(buttonVariants({ variant, size }), size === "default" && verticalClasses);
+  const attributes = { "data-density": density, "data-slot": "toolbar-link", "data-variant": variant };
+
+  if (part.isMoved) {
+    // The menu item is the link; this keeps the width the control needs to come back.
+    const state: ToolbarPrimitive.Link.State = { orientation: "horizontal" };
+    return (
+      <span
+        {...attributes}
+        {...part.partProps}
+        className={cn(classes, typeof className === "function" ? className(state) : className)}
+        style={typeof style === "function" ? style(state) : style}
+        hidden
+      >
+        {wrapControlText(children)}
+      </span>
+    );
+  }
 
   return (
     <ToolbarPrimitive.Link
-      data-density={density}
-      data-slot="toolbar-link"
-      data-variant={variant}
-      className={(state) =>
-        cn(buttonVariants({ variant }), verticalClasses, typeof className === "function" ? className(state) : className)
-      }
+      {...attributes}
+      className={(state) => cn(classes, typeof className === "function" ? className(state) : className)}
       {...props}
+      {...part.partProps}
       onClick={trackedOnClick}
     >
       {wrapControlText(children)}
@@ -108,6 +233,7 @@ function ToolbarLink({
   );
 }
 
+/** A text field in a toolbar. It narrows with the toolbar down to about 16 characters, then other controls make room. */
 function ToolbarInput({
   analytics,
   density,
@@ -120,9 +246,14 @@ function ToolbarInput({
     <ToolbarPrimitive.Input
       data-density={density}
       data-slot="toolbar-input"
+      render={<Input analytics={false} />}
       className={(state) =>
         cn(
-          "h-control min-w-0 rounded-sm border border-input bg-secondary px-control-x text-sm text-ellipsis outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
+          // Beside the overflow button in the narrowest toolbars, so the two never run past its edge.
+          "w-auto min-w-[min(100%-var(--ag-control-h)-var(--ag-control-gap),16ch+2*var(--ag-control-x)+2px)] text-sm",
+          // Input's disabled look. The toolbar keeps a disabled field focusable, so `:disabled`, which Input styles,
+          // never matches here.
+          "data-disabled:cursor-not-allowed data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:bg-transparent data-disabled:text-muted-foreground dark:data-disabled:bg-transparent",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -141,7 +272,9 @@ type ToolbarGroupProps = ToolbarPrimitive.Group.Props &
     wrap?: boolean;
   };
 
-function ToolbarGroup({ density, className, wrap = false, ...props }: ToolbarGroupProps): ReactElement {
+function ToolbarGroup({ density, className, wrap = false, children, ...props }: ToolbarGroupProps): ReactElement {
+  const isDisabled = use(ToolbarDisabledContext) || Boolean(props.disabled);
+  const part = useToolbarPart("group", Boolean(props.hidden));
   return (
     <ToolbarPrimitive.Group
       data-density={density}
@@ -157,7 +290,11 @@ function ToolbarGroup({ density, className, wrap = false, ...props }: ToolbarGro
         )
       }
       {...props}
-    />
+      {...part.partProps}
+      hidden={part.isMoved || props.hidden}
+    >
+      <ToolbarDisabledContext value={isDisabled}>{children}</ToolbarDisabledContext>
+    </ToolbarPrimitive.Group>
   );
 }
 
@@ -166,6 +303,7 @@ function ToolbarSeparator({
   className,
   ...props
 }: ToolbarPrimitive.Separator.Props & IDensityProps): ReactElement {
+  const part = useToolbarPart("separator", Boolean(props.hidden));
   return (
     <ToolbarPrimitive.Separator
       data-density={density}
@@ -177,6 +315,8 @@ function ToolbarSeparator({
         )
       }
       {...props}
+      {...part.partProps}
+      hidden={part.isMoved || props.hidden}
     />
   );
 }

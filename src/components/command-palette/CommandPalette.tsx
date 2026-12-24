@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactElement, type ReactNode } from "react";
-import { ChevronLeftIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { createPaletteModel } from "../command-core/createPaletteModel.js";
 import type { ICommandPaletteOptions, IPaletteItem } from "../command-core/types.js";
 import type { IDensityProps } from "../../density/types.js";
@@ -46,11 +46,21 @@ function PaletteItemContent({ item, icon }: IPaletteItemContentProps): ReactElem
   const { entry, parentLabel, matchedKeyword } = item;
   const note = cn("truncate text-xs text-muted-foreground", icon && "ps-[calc(1rem+var(--ag-control-gap))]");
   return (
-    <span className={cn("flex min-w-0 flex-1 flex-col", !entry.disabledReason && "py-1")}>
+    <span className="flex min-w-0 flex-1 flex-col">
       <span className="flex min-w-0 items-center gap-control-gap">
         {icon}
         <span className="truncate">
-          {parentLabel && <span className="text-muted-foreground">{parentLabel} › </span>}
+          {parentLabel && (
+            <>
+              <span className="text-muted-foreground">
+                {parentLabel} {/* Part of the line, so it truncates with it, and centred on the capitals. */}
+                <ChevronRightIcon
+                  aria-hidden
+                  className="inline-block size-4 align-[calc(0.5cap-0.5rem)] rtl:rotate-180"
+                />
+              </span>{" "}
+            </>
+          )}
           {entry.label}
         </span>
       </span>

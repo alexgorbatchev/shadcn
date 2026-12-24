@@ -103,7 +103,11 @@ export function ImageGallery({ images, maxVisible = 6, onOpen, ...props }: IImag
                 />
               )}
               {overflow ? (
-                <span className="bg-foreground/65 text-background absolute inset-0 flex items-center justify-center text-base font-medium">
+                // The scrim lies on a picture, not on the page, so it keeps the dark palette in every theme.
+                <span
+                  data-theme="dark"
+                  className="absolute inset-0 flex items-center justify-center bg-background/75 text-base font-medium text-foreground"
+                >
                   +{images.length - visibleCount}
                 </span>
               ) : null}

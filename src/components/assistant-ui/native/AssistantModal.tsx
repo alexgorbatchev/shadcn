@@ -103,7 +103,7 @@ const AssistantModalHeader: FC<AssistantModalHeaderContract> = ({ titleId, view,
       >
         {view === "list" ? "Threads" : title || "New Chat"}
       </h2>
-      <div className="flex shrink-0 items-center gap-0.5">
+      <div className="flex shrink-0 items-center gap-control-gap">
         <TooltipIconButton
           tooltip="Threads"
           side="bottom"

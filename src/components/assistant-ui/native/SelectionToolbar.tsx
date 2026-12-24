@@ -1,4 +1,4 @@
-import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
+import { AnalyticsNamedButton } from "../../analytics/AnalyticsNamedButton.js";
 import { type ReactElement } from "react";
 import { type ComponentProps } from "react";
 import { memo } from "react";
@@ -33,17 +33,18 @@ export function SelectionToolbarQuote({ children, ...props }: SelectionToolbarQu
       data-slot="selection-toolbar-quote"
       {...props}
       render={
-        <AnalyticsButton
+        <AnalyticsNamedButton
           component="SelectionToolbarQuote"
           data-testid="SelectionToolbarQuote"
           type="button"
-          className="text-popover-foreground hover:bg-accent flex items-center gap-1 rounded-sm px-2 py-1 text-sm transition-colors"
+          variant="ghost"
+          size="sm"
         />
       }
     >
       {children ?? (
         <>
-          <QuoteIcon aria-hidden="true" className="size-3.5 shrink-0" />
+          <QuoteIcon aria-hidden="true" data-icon="inline-start" />
           Quote
         </>
       )}

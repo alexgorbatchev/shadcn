@@ -93,7 +93,10 @@ function AvatarGroup({ density, className, ...props }: AvatarGroupProps): ReactE
       data-density={density}
       data-slot="avatar-group"
       className={cn(
-        "group/avatar-group flex [&>*+*]:-ms-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
+        "group/avatar-group isolate flex *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background",
+        // The overlap plus the ring stays clear of two centred initials at each size.
+        "[&>*+*]:-ms-[3px] has-data-[size=lg]:[&>*+*]:-ms-1.5 has-data-[size=sm]:[&>*+*]:-ms-0.5",
+        "has-data-[size=sm]:*:data-[slot=avatar]:ring-1 has-data-[size=sm]:*:data-[slot=avatar-group-count]:ring-1",
         className,
       )}
       {...props}

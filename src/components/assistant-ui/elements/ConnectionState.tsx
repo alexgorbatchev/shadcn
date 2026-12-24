@@ -1,5 +1,6 @@
 import type { ComponentProps, JSX } from "react";
-import { CheckIcon, CloudOffIcon, Loader2Icon, RotateCcwIcon } from "lucide-react";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
+import { CheckIcon, CloudOffIcon, RotateCcwIcon } from "lucide-react";
 import { Button } from "../../Button.js";
 import { IconText } from "../../IconText.js";
 export type ConnectionPhase = "online" | "dropped" | "reconnecting" | "resumed";
@@ -43,14 +44,7 @@ export function ConnectionState({
       ) : null}
       {phase === "reconnecting" ? (
         <>
-          <IconText
-            inline={false}
-            gap="md"
-            className="flex-1"
-            startEnhancer={
-              <Loader2Icon aria-hidden="true" className="size-4 animate-spin motion-reduce:animate-none" />
-            }
-          >
+          <IconText inline={false} gap="md" className="flex-1" startEnhancer={<DecorativeSpinner />}>
             Reconnecting
           </IconText>
           {attempt !== undefined ? (

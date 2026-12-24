@@ -15,7 +15,10 @@ const Default: Story = {
     await expect(trigger).toHaveTextContent("7.5k (75%)");
     await userEvent.hover(trigger);
     const tooltip = await within(document.body).findByRole("dialog", { name: "Context usage" });
-    await expect(within(tooltip).getByRole("meter", { name: "Context window used" })).toHaveAttribute("value", "75");
+    await expect(within(tooltip).getByRole("meter", { name: "Context window used" })).toHaveAttribute(
+      "aria-valuenow",
+      "75",
+    );
   },
 };
 

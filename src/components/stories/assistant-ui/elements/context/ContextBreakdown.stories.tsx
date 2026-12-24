@@ -21,7 +21,10 @@ export const Used: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText("800 / 1,000")).toBeVisible());
-    await expect(canvas.getByRole("meter", { name: "Conversation context usage" })).toHaveAttribute("value", "40");
+    await expect(canvas.getByRole("meter", { name: "Conversation context usage" })).toHaveAttribute(
+      "aria-valuenow",
+      "40",
+    );
     await expect(canvas.getByRole("meter", { name: "Files context usage" })).toHaveAttribute(
       "aria-valuetext",
       "250 of 1,000",
@@ -33,7 +36,10 @@ export const AboveCapacity: Story = {
   args: { segments: [{ label: "Conversation", tokens: 1200, tone: "warning" }] },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("meter", { name: "Conversation context usage" })).toHaveAttribute("value", "100");
+    await expect(canvas.getByRole("meter", { name: "Conversation context usage" })).toHaveAttribute(
+      "aria-valuenow",
+      "100",
+    );
     await waitFor(() => expect(canvas.getByText("1,200 / 1,000")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("0")).toBeVisible());
   },

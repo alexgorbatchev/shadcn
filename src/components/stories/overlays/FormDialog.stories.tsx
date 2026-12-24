@@ -150,14 +150,18 @@ export const LongContent: Story = {
     const viewport = dialog.querySelector('[data-slot="scroll-area-viewport"]') as HTMLElement;
     await expect(viewport).toBeInTheDocument();
     await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
+    // The error is in view without scrolling, between the body and the button that caused it.
+    const alert = within(dialog).getByRole("alert");
+    const alertBox = alert.getBoundingClientRect();
+    await expect(alertBox.top).toBeGreaterThanOrEqual(viewport.getBoundingClientRect().bottom);
+    await expect(alertBox.bottom).toBeLessThanOrEqual(save.getBoundingClientRect().top);
     const headerTop = heading.getBoundingClientRect().top;
     const footerTop = save.getBoundingClientRect().top;
     viewport.scrollTo({ top: viewport.scrollHeight, behavior: "instant" });
     await waitFor(() => expect(viewport.scrollTop).toBeGreaterThan(0));
     await expect(heading.getBoundingClientRect().top).toBe(headerTop);
     await expect(save.getBoundingClientRect().top).toBe(footerTop);
-    const alert = within(viewport).getByRole("alert");
-    await expect(alert).toBeVisible();
+    await expect(alert.getBoundingClientRect().top).toBe(alertBox.top);
     const input = within(viewport).getByRole("textbox", { name: "Project reference" });
     await userEvent.click(input);
     await expect(input).toHaveFocus();
@@ -165,7 +169,6 @@ export const LongContent: Story = {
     await expect(scrollbar).toBeInTheDocument();
     const scrollbarLeft = scrollbar.getBoundingClientRect().left;
     await expect(input.getBoundingClientRect().right + 3).toBeLessThanOrEqual(scrollbarLeft);
-    await expect(alert.getBoundingClientRect().right).toBeLessThanOrEqual(scrollbarLeft);
     await expect(alert.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     await expect(dialog.getBoundingClientRect().top).toBeGreaterThanOrEqual(0);
     await expect(dialog.getBoundingClientRect().bottom).toBeLessThanOrEqual(window.innerHeight);
@@ -327,7 +330,7 @@ export const ErrorActionWithoutError: Story = {
   },
 };
 
-/** The error and its action scroll with a long body, and the icon stays with its message. */
+/** The error and its action stay in view, above the footer, while a long body scrolls. */
 export const ErrorActionInScrollingBody: Story = {
   args: {
     children: Array.from({ length: 60 }, (_, index) => <p key={index}>Project detail {index + 1}</p>),
@@ -340,16 +343,14 @@ export const ErrorActionInScrollingBody: Story = {
     await waitFor(() => expect(dialog).toBeVisible());
     await waitFor(() => expect(dialog.getAnimations()).toHaveLength(0));
     const viewport = dialog.querySelector('[data-slot="scroll-area-viewport"]') as HTMLElement;
-    const alert = within(viewport).getByRole("alert");
-    // The dialog focuses the action, its first control, when it opens, which brings it into view.
-    viewport.scrollTo({ top: 0, behavior: "instant" });
-    const before = alert.getBoundingClientRect().top;
-    await expect(before).toBeGreaterThan(viewport.getBoundingClientRect().bottom);
+    const alert = within(dialog).getByRole("alert");
+    const before = alert.getBoundingClientRect();
+    await expect(before.top).toBeGreaterThanOrEqual(viewport.getBoundingClientRect().bottom);
     await expectIconBesideMessage(alert);
     viewport.scrollTo({ top: viewport.scrollHeight, behavior: "instant" });
-    await waitFor(() => expect(alert.getBoundingClientRect().top).toBeLessThan(before));
-    await expectIconBesideMessage(alert);
-    await expect(alert.getBoundingClientRect().bottom).toBeLessThanOrEqual(viewport.getBoundingClientRect().bottom + 1);
+    await waitFor(() => expect(viewport.scrollTop).toBeGreaterThan(0));
+    await expect(alert.getBoundingClientRect().top).toBe(before.top);
+    await userEvent.click(within(alert).getByRole("button", { name: "Reload project" }));
     await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
   },
 };

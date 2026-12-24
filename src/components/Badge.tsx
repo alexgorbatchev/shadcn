@@ -41,7 +41,9 @@ const badgeVariants = cva(
       {
         variant: "outline",
         tone: "warning",
-        className: "border-warning/50 bg-warning/8 text-warning [a]:hover:bg-warning/15 [a]:hover:text-warning",
+        // Mixed into the card colour, not see-through, so the text keeps one contrast on any surface.
+        className:
+          "border-warning/50 bg-[color-mix(in_srgb,var(--warning)_8%,var(--card))] text-warning [a]:hover:bg-[color-mix(in_srgb,var(--warning)_15%,var(--card))] [a]:hover:text-warning",
       },
       {
         variant: "warning",

@@ -1,4 +1,4 @@
-import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
+import { AnalyticsNamedButton } from "../../analytics/AnalyticsNamedButton.js";
 import type { ComponentProps, ReactElement } from "react";
 import { PopoverTrigger } from "../../Popover.js";
 
@@ -9,11 +9,13 @@ export function ContextDisplayTrigger(props: ContextDisplayTriggerProps): ReactE
     <PopoverTrigger
       openOnHover
       render={
-        <AnalyticsButton
+        <AnalyticsNamedButton
           component="ContextDisplayTrigger"
           type="button"
+          variant="ghost"
+          size="sm"
           data-slot="context-display-trigger"
-          className="relative touch-target inline-flex h-control-sm items-center gap-control-gap rounded-sm px-control-x text-sm text-muted-foreground tabular-nums outline-none hover:bg-muted hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
+          className="text-muted-foreground tabular-nums"
         />
       }
       {...props}

@@ -28,7 +28,8 @@ type SettingsPanelProps = Omit<
 };
 import { useId, type ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono, paper } from "./constants.js";
+import { mono, paper } from "./constants.js";
+import { ReadOnlySegments } from "./ReadOnlySegments.js";
 import { clamp } from "../utils/range.js";
 export interface ISettingToggle {
   key: string;
@@ -82,20 +83,11 @@ export function SettingsPanel({
             ))}
           </ToggleGroup>
         ) : (
-          <div role="group" aria-labelledby={modelLabelId} className={cn(field, "flex gap-0.5 rounded-sm p-0.5")}>
-            {models.map((option) => (
-              <span
-                key={option}
-                aria-current={option === model ? "true" : undefined}
-                className={cn(
-                  "min-w-0 flex-1 truncate rounded-sm px-control-x py-1 text-center text-sm font-medium",
-                  option === model ? "bg-background text-foreground" : "text-muted-foreground",
-                )}
-              >
-                {option}
-              </span>
-            ))}
-          </div>
+          <ReadOnlySegments
+            aria-labelledby={modelLabelId}
+            segments={models.map((option) => ({ value: option, label: option }))}
+            value={model}
+          />
         )}
       </div>
 

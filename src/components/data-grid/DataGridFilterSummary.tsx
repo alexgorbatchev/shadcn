@@ -32,16 +32,21 @@ export function DataGridFilterSummary<T extends RowData>({
           <>
             {active.length > 0 && (
               <div className="flex min-w-0 flex-wrap items-center gap-2">
-                <ul aria-label={label} className="flex min-w-0 flex-wrap gap-1.5">
+                {/* At touch density the rows sit one touch target apart, so no remove button takes taps from the row above. */}
+                <ul
+                  aria-label={label}
+                  className="flex min-w-0 flex-wrap gap-x-1.5 gap-y-[max(0.375rem,calc(var(--ag-target-min)-var(--ag-tag-h)))]"
+                >
                   {active.map(({ column, description, name }) => (
                     <li key={column.id} className="min-w-0">
-                      <Badge variant="outline" className="max-w-full pe-0">
+                      <Badge variant="outline" className="max-w-full overflow-visible pe-0">
                         <span className="truncate">
                           {name}: {description}
                         </span>
                         <Button
                           variant="ghost"
                           size="icon-xs"
+                          className="-me-px size-tag"
                           aria-label={`Remove ${name} filter`}
                           onClick={() => column.setFilterValue(undefined)}
                         >

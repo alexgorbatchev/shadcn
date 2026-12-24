@@ -1,9 +1,10 @@
 import type { JSX } from "react";
 import { Fragment, useId, type ComponentProps } from "react";
+import { Badge } from "../../Badge.js";
 import { Button } from "../../Button.js";
 import { BotIcon, CheckIcon, PlugIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono, paper } from "./constants.js";
+import { mono, paper } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 export interface IAgentSkill {
   name: string;
@@ -56,9 +57,9 @@ export function AgentCard({
       <div className="grid grid-cols-[fit-content(50%)_minmax(0,1fr)] items-baseline gap-x-2 gap-y-1.5">
         {skills.map((skill) => (
           <Fragment key={skill.name}>
-            <span className={cn(field, mono, "w-fit max-w-full truncate rounded-sm px-1.5 py-0.5 text-foreground")}>
+            <Badge variant="secondary" wrap>
               {skill.name}
-            </span>
+            </Badge>
             <span className="min-w-0 truncate text-sm text-muted-foreground">{skill.description}</span>
           </Fragment>
         ))}

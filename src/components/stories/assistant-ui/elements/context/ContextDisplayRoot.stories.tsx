@@ -27,7 +27,7 @@ export const Usage: Story = {
     const tooltip = await within(document.body).findByRole("dialog", { name: "Context usage" });
     await expect(tooltip).toHaveTextContent("75% full");
     const meter = within(tooltip).getByRole("meter", { name: "Context window used" });
-    await expect(meter).toHaveAttribute("value", "75");
+    await expect(meter).toHaveAttribute("aria-valuenow", "75");
     await expect(tooltip).toHaveTextContent("Cached input");
   },
 };

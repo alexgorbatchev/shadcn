@@ -31,9 +31,11 @@ export function Chart({
           ? "down"
           : "up");
   const isGood = direction === "up" || direction === "down" ? (direction === "up") === upIsGood : undefined;
+  // Bars are centred on their index, so the outer ones need half a step of room.
+  const domain = variant === "bars" ? [-0.5, Math.max(1, points.length) - 0.5] : [0, Math.max(1, points.length - 1)];
   const axes = (
     <>
-      <XAxis dataKey="index" hide domain={[0, Math.max(1, points.length - 1)]} type="number" />
+      <XAxis dataKey="index" hide domain={domain} type="number" />
       <YAxis hide domain={[Math.min(0, ...points), Math.max(1, ...points)]} />
     </>
   );
@@ -61,7 +63,13 @@ export function Chart({
             <BarChart accessibilityLayer aria-label={`${label}: ${value}`} data={data}>
               {axes}
               {tooltip}
-              <Bar dataKey="amount" fill="var(--color-amount)" isAnimationActive={false} />
+              {/* A set size, because Recharts takes it from the shown points and draws a single one without width. */}
+              <Bar
+                dataKey="amount"
+                fill="var(--color-amount)"
+                barSize={`${80 / Math.max(1, points.length)}%`}
+                isAnimationActive={false}
+              />
             </BarChart>
           ) : variant === "line" ? (
             <LineChart accessibilityLayer aria-label={`${label}: ${value}`} data={data}>

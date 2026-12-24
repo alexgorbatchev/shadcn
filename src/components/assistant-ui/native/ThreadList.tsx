@@ -1,4 +1,5 @@
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
+import { DecorativeSpinner } from "../elements/DecorativeSpinner.js";
 import type { ReactElement } from "react";
 import { useThreadListGroups } from "../hooks/useThreadListGroups.js";
 import { useResolvedPortalContainer } from "../hooks/useResolvedPortalContainer.js";
@@ -16,15 +17,7 @@ import {
   useAui,
   useAuiState,
 } from "@assistant-ui/react";
-import {
-  ArchiveIcon,
-  Loader2Icon,
-  MoreHorizontalIcon,
-  PencilIcon,
-  PlusIcon,
-  SearchIcon,
-  TrashIcon,
-} from "lucide-react";
+import { ArchiveIcon, MoreHorizontalIcon, PencilIcon, PlusIcon, SearchIcon, TrashIcon } from "lucide-react";
 import { forwardRef, Fragment, useEffect, useRef, useState, type ComponentPropsWithoutRef, type FC } from "react";
 
 type ThreadListSearchContract = Omit<ComponentPropsWithoutRef<typeof Input>, "value" | "onChange"> & {
@@ -210,12 +203,7 @@ export function ThreadListItem(): ReactElement {
             />
           }
         >
-          {isRunning && (
-            <Loader2Icon
-              aria-hidden="true"
-              className="size-3.5 shrink-0 text-muted-foreground animate-spin motion-reduce:animate-none"
-            />
-          )}
+          {isRunning && <DecorativeSpinner className="size-3.5 shrink-0 text-muted-foreground" />}
           <span data-slot="aui_thread-list-item-title" className="min-w-0 flex-1 truncate">
             <ThreadListItemPrimitive.Title fallback="New Chat" />
           </span>

@@ -1,19 +1,12 @@
 import { AnalyticsLink } from "../../analytics/AnalyticsLink.js";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { useState, useEffect, useRef, type ComponentProps, type JSX, type PropsWithChildren } from "react";
 import { Button } from "../../Button.js";
-import { Dialog, DialogTrigger, DialogContent, DialogTitle } from "../../Dialog.js";
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle } from "../../Dialog.js";
 import { copyImagePart, downloadImagePart } from "../utils/imageUtils.js";
 import { cva, type VariantProps } from "class-variance-authority";
-import {
-  CopyIcon,
-  DownloadIcon,
-  ImageIcon,
-  ImageOffIcon,
-  Loader2Icon,
-  RefreshCwIcon,
-  ShieldAlertIcon,
-} from "lucide-react";
+import { CopyIcon, DownloadIcon, ImageIcon, ImageOffIcon, RefreshCwIcon, ShieldAlertIcon } from "lucide-react";
 import type { ImageMessagePart, ImageMessagePartComponent } from "@assistant-ui/react";
 import { cn } from "../../../utils/cn.js";
 import { hostOf, safeHref } from "../utils/href.js";
@@ -230,13 +223,10 @@ export function ImageZoom({ src, alt = "Image preview", children }: ImageZoomPro
           {children}
         </DialogTrigger>
         <DialogContent size="wide" aria-describedby={undefined}>
-          <DialogTitle className="sr-only">Zoomed image</DialogTitle>
-          <img
-            data-testid="ImageZoom--content"
-            src={src}
-            alt={alt}
-            className="max-h-[calc(100dvh-48px)] max-w-full object-contain"
-          />
+          <DialogHeader>
+            <DialogTitle className="truncate">{alt}</DialogTitle>
+          </DialogHeader>
+          <img data-testid="ImageZoom--content" src={src} alt={alt} className="min-h-0 max-w-full object-contain" />
         </DialogContent>
       </Dialog>
     </figure>
@@ -249,7 +239,7 @@ export function ImageGenerating(): JSX.Element {
       data-slot="image-generating"
       className={cn("bg-secondary flex min-h-32 items-center justify-center p-4")}
     >
-      <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
+      <DecorativeSpinner />
       <span className="sr-only">Generating image…</span>
     </div>
   );
@@ -321,7 +311,11 @@ export function ImageActions({ part, onRegenerate }: IImageActionsProps): JSX.El
   );
   const feedback = actionFeedback?.image === part.image ? actionFeedback : null;
   return (
-    <div data-testid="ImageActions" data-slot="image-actions" className="flex flex-wrap items-center gap-1 p-1">
+    <div
+      data-testid="ImageActions"
+      data-slot="image-actions"
+      className="flex flex-wrap items-center gap-control-gap p-1"
+    >
       <Button
         type="button"
         onClick={() => {

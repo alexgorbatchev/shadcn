@@ -28,7 +28,7 @@ export const Zoom: Story = {
     await waitFor(() => expect(canvas.getByRole("img", { name: "preview.svg" })).toBeVisible());
     await userEvent.click(trigger);
     const page = within(canvasElement.ownerDocument.body);
-    const dialog = await page.findByRole("dialog", { name: "Zoomed image" });
+    const dialog = await page.findByRole("dialog", { name: "preview.svg" });
     await waitFor(() => expect(within(dialog).getByRole("img", { name: "preview.svg" })).toBeVisible());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(page.queryByRole("dialog")).not.toBeInTheDocument());

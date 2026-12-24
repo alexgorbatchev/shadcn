@@ -1,3 +1,4 @@
+import { StatusDot } from "../../StatusDot.js";
 import { Button } from "../../Button.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
@@ -21,7 +22,7 @@ export function MessageQueue({ running, queued, onCancel, ...props }: IMessageQu
       <div className={cn(paper, "flex items-center gap-2.5 rounded-md p-3")}>
         <span className="relative flex size-2 shrink-0">
           <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/60 motion-reduce:hidden" />
-          <span className="relative inline-flex size-2 rounded-full bg-primary bg-primary" />
+          <StatusDot className="relative" />
         </span>
         <span className="text-foreground/90 min-w-0 flex-1 truncate text-base">{running}</span>
         <span className={cn(mono, "text-muted-foreground shrink-0")}>running</span>

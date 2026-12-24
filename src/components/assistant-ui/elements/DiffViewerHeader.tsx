@@ -1,8 +1,7 @@
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
-import { CheckIcon, CopyIcon } from "lucide-react";
-import { Button } from "../../Button.js";
-import { useCopyToClipboard } from "../hooks/useCopyToClipboard.js";
+import { ArrowRightIcon } from "lucide-react";
+import { CopyButton } from "../../CopyButton.js";
 import { cn } from "../../../utils/cn.js";
 import { DiffViewerFileBadge } from "./DiffViewerFileBadge.js";
 import { DiffViewerStats } from "./DiffViewerStats.js";
@@ -28,9 +27,6 @@ export function DiffViewerHeader({
   className,
   ...props
 }: IDiffViewerHeaderProps): JSX.Element | null {
-  const { isCopied, copyToClipboard } = useCopyToClipboard({
-    copiedDuration: 1500,
-  });
   if (!oldName && !newName) return null;
   const displayName = newName || oldName;
   return (
@@ -48,7 +44,11 @@ export function DiffViewerHeader({
         {oldName && newName && oldName !== newName ? (
           <>
             <span className="text-muted-foreground">{oldName}</span>
-            <span className="text-muted-foreground">{" → "}</span>
+            <ArrowRightIcon
+              role="img"
+              aria-label="renamed to"
+              className="mx-1.5 inline size-3 align-middle text-muted-foreground rtl:rotate-180"
+            />
             <span className="text-foreground">{newName}</span>
           </>
         ) : (
@@ -57,15 +57,7 @@ export function DiffViewerHeader({
       </span>
       {showStats && (additions > 0 || deletions > 0) && <DiffViewerStats additions={additions} deletions={deletions} />}
       {copyable && copyText && (
-        <Button
-          type="button"
-          aria-label={`Copy diff of ${displayName}`}
-          onClick={() => copyToClipboard(copyText)}
-          variant="ghost"
-          size="icon-sm"
-        >
-          {isCopied ? <CheckIcon aria-hidden="true" /> : <CopyIcon aria-hidden="true" />}
-        </Button>
+        <CopyButton value={copyText} label={`Copy diff of ${displayName}`} variant="ghost" size="icon-sm" />
       )}
     </div>
   );

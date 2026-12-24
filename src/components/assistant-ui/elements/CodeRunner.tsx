@@ -1,7 +1,8 @@
 import { Button } from "../../Button.js";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
-import { Loader2Icon, PlayIcon } from "lucide-react";
+import { PlayIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { codeScroll } from "./constants.js";
 import { codeSurface } from "./constants.js";
@@ -38,14 +39,7 @@ export function CodeRunner({
             variant="ghost"
             size="icon"
           >
-            {state === "running" ? (
-              <Loader2Icon
-                aria-hidden="true"
-                className={cn(state === "running" && "animate-spin motion-reduce:animate-none")}
-              />
-            ) : (
-              <PlayIcon aria-hidden="true" />
-            )}
+            {state === "running" ? <DecorativeSpinner /> : <PlayIcon aria-hidden="true" />}
           </Button>
         ) : null}
       </div>

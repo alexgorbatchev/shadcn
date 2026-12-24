@@ -259,20 +259,8 @@ function MenubarSeparator({ density, className, ...props }: MenubarSeparatorProp
   );
 }
 
-type MenubarShortcutProps = ComponentProps<typeof DropdownMenuShortcut> & IDensityProps;
-
-function MenubarShortcut({ density, className, ...props }: MenubarShortcutProps): ReactElement {
-  return (
-    <DropdownMenuShortcut
-      data-density={density}
-      data-slot="menubar-shortcut"
-      className={cn(
-        "ms-auto text-xs tracking-widest text-muted-foreground group-focus/menubar-item:text-accent-foreground",
-        className,
-      )}
-      {...props}
-    />
-  );
+function MenubarShortcut(props: ComponentProps<typeof DropdownMenuShortcut>): ReactElement {
+  return <DropdownMenuShortcut data-slot="menubar-shortcut" {...props} />;
 }
 
 function MenubarSub({ ...props }: ComponentProps<typeof DropdownMenuSub>): ReactElement {

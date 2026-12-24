@@ -55,7 +55,7 @@ export function QuoteReply({
           <div
             className={cn(
               floating,
-              "fade-in slide-in-from-top-1 animate-in flex flex-wrap items-center gap-1 rounded-md p-1 duration-200",
+              "fade-in slide-in-from-top-1 animate-in flex flex-wrap items-center gap-2 rounded-md p-1.5 duration-200",
             )}
           >
             {actions.map((action) => {

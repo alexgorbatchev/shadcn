@@ -20,9 +20,15 @@ test("plays, pauses and seeks audio through trusted browser input", async () => 
   await waitFor(() => expect(media.paused).toBe(false));
   await userEvent.click(view.getByRole("button", { name: "Pause Narration" }));
   await waitFor(() => expect(media.paused).toBe(true));
-  await userEvent.click(view.getByRole("slider", { name: "Seek" }));
+  const track = view.container.querySelector('[data-slot="slider-track"]');
+  if (!track) throw new Error("Seek track missing");
+  // The three-second clip, pressed in the middle of its track.
+  await userEvent.click(track);
+  await waitFor(() => expect(Math.abs(media.currentTime - 1.5)).toBeLessThanOrEqual(0.1));
+  const pressed = media.currentTime;
+  expect(view.getByRole("slider", { name: "Seek" })).toHaveFocus();
   await userEvent.keyboard("{ArrowRight}");
-  expect(media.currentTime).toBeGreaterThan(0);
+  expect(media.currentTime).toBeGreaterThan(pressed);
 });
 
 test("recovers audio after a source error and pauses when its source changes", async () => {

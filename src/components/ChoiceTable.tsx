@@ -9,6 +9,7 @@ import {
   type Ref,
 } from "react";
 import { cn } from "../utils/cn.js";
+import { selectedRowClasses } from "./selectedRowClasses.js";
 
 export interface IChoiceTableColumn {
   id: string;
@@ -104,7 +105,7 @@ export function ChoiceTable({
       aria-multiselectable={false}
       aria-activedescendant={chosenIndex >= 0 ? rowId(rows[chosenIndex].id) : undefined}
       tabIndex={0}
-      className="group/choice flex min-w-0 flex-col rounded-md text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex min-w-0 flex-col rounded-md text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
       onKeyDown={onKeyDown}
     >
       <div
@@ -135,10 +136,7 @@ export function ChoiceTable({
             aria-label={row.label}
             data-chosen={isChosen || undefined}
             style={template}
-            className={cn(
-              "grid cursor-default items-start gap-x-3 gap-y-2 border-b border-l-2 border-l-transparent px-3 py-2",
-              isChosen && "border-l-primary bg-accent/60 group-focus-visible/choice:bg-accent",
-            )}
+            className={cn("grid cursor-default items-start gap-x-3 gap-y-2 border-b px-3 py-2", selectedRowClasses)}
             onClick={(event) => onRowClick(event, row)}
           >
             {row.cells.map((cell, cellIndex) => (

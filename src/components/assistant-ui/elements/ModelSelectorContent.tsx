@@ -12,7 +12,6 @@ export interface IModelSelectorContentProps extends Omit<ComponentProps<typeof P
 export function ModelSelectorContent({
   align = "start",
   side = "bottom",
-  sideOffset = 6,
   searchable,
   children,
   ...props
@@ -20,11 +19,18 @@ export function ModelSelectorContent({
   const { value } = useModelSelectorContext();
   const isUnfiltered = searchable === false || (!searchable && children === undefined);
   return (
-    <PopoverContent {...props} data-slot="model-selector-content" align={align} side={side} sideOffset={sideOffset}>
+    <PopoverContent
+      {...props}
+      data-slot="model-selector-content"
+      align={align}
+      side={side}
+      // The command panel brings its own insets, so its rows sit as close to the frame as a menu's.
+      className="gap-0 p-0"
+    >
       <div className="sr-only">
         <PopoverTitle>Choose model</PopoverTitle>
       </div>
-      <Command label="Model" shouldFilter={!isUnfiltered} defaultValue={value}>
+      <Command className="p-0" label="Model" shouldFilter={!isUnfiltered} defaultValue={value}>
         {isUnfiltered && <ModelSelectorFocusAnchor />}
         {children ?? (
           <>

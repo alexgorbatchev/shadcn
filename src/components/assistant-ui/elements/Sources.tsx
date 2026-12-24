@@ -81,9 +81,9 @@ export function Sources({
                 <span
                   key={`${domain}-${index}`}
                   data-slot="sources-badge"
-                  className="bg-foreground/[0.08] text-muted-foreground ring-background dark:ring-popover flex size-4 items-center justify-center rounded-full text-[8px] font-medium ring-1"
+                  className="rounded-sm bg-secondary ring-1 ring-secondary"
                 >
-                  {domain.charAt(0).toUpperCase()}
+                  <SourceGlyph domain={domain} />
                 </span>
               ))}
             </span>

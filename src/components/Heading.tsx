@@ -10,7 +10,7 @@ type HeadingTone = "default" | "destructive";
 
 const HEADING_TAGS = { 1: "h1", 2: "h2", 3: "h3", 4: "h4", 5: "h5", 6: "h6" } as const;
 const DEFAULT_SIZES: Record<HeadingLevel, HeadingSize> = { 1: "xl", 2: "lg", 3: "base", 4: "sm", 5: "sm", 6: "sm" };
-const SIZE_CLASSES: Record<HeadingSize, string> = {
+const HEADING_SIZE_CLASSES: Record<HeadingSize, string> = {
   sm: "text-sm",
   base: "text-base",
   lg: "text-lg",
@@ -57,7 +57,7 @@ function Heading({
         className: cn(
           "min-w-0 rounded-sm font-semibold outline-none focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
           TONE_CLASSES[tone],
-          SIZE_CLASSES[size ?? DEFAULT_SIZES[level]],
+          HEADING_SIZE_CLASSES[size ?? DEFAULT_SIZES[level]],
           truncate ? "truncate" : "break-words",
           className,
         ),
@@ -69,5 +69,5 @@ function Heading({
   });
 }
 
-export { Heading };
+export { HEADING_SIZE_CLASSES, Heading };
 export type { HeadingProps, HeadingLevel, HeadingSize };

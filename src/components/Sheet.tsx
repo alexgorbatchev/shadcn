@@ -54,7 +54,7 @@ function SheetOverlay({ density, className, ...props }: SheetOverlayProps): Reac
       data-slot="sheet-overlay"
       className={(state) =>
         cn(
-          "fixed inset-0  bg-backdrop transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 supports-backdrop-filter:backdrop-blur-xs",
+          "fixed inset-0  bg-backdrop transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
           typeof className === "function" ? className(state) : className,
         )
       }

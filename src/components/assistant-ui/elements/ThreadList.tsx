@@ -1,4 +1,5 @@
 import { Button } from "../../Button.js";
+import { StatusDot } from "../../StatusDot.js";
 import type { JSX } from "react";
 type ThreadListProps = Omit<
   ComponentProps<"div">,
@@ -21,10 +22,10 @@ export interface IThreadItem {
   unread?: boolean;
 }
 // The actions lie over the end of a selectable row, so its text gives up their width while they show. The width follows
-// the density: each action is a little narrower than one control height.
+// the density: each action is 2px narrower than one control height, and a control gap separates them.
 const ACTION_SPACE: Record<number, string | undefined> = {
   1: "group-focus-within:pe-[calc(var(--ag-control-h)+4px)] group-hover:pe-[calc(var(--ag-control-h)+4px)] [@media(hover:none)]:pe-[calc(var(--ag-control-h)+4px)]",
-  2: "group-focus-within:pe-[calc(var(--ag-control-h)*2+4px)] group-hover:pe-[calc(var(--ag-control-h)*2+4px)] [@media(hover:none)]:pe-[calc(var(--ag-control-h)*2+4px)]",
+  2: "group-focus-within:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)] group-hover:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)] [@media(hover:none)]:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)]",
 };
 export function ThreadList({
   threads,
@@ -56,7 +57,7 @@ export function ThreadList({
           >
             {thread.unread && !active && (
               <>
-                <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+                <StatusDot />
                 <span className="sr-only">unread</span>
               </>
             )}
@@ -69,7 +70,7 @@ export function ThreadList({
         const actions = actionCount > 0 && (
           <div
             className={cn(
-              "flex shrink-0 items-center gap-0.5",
+              "flex shrink-0 items-center gap-control-gap",
               onActiveIndexChange &&
                 "absolute end-1 opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-100",
             )}

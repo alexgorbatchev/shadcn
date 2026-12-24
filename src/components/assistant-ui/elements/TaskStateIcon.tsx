@@ -1,4 +1,5 @@
-import { Ban, CheckIcon, Loader2Icon, XIcon } from "lucide-react";
+import { Ban, CheckIcon, XIcon } from "lucide-react";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import { cn } from "../../../utils/cn.js";
 import type { JSX } from "react";
 import type { TaskCardState } from "./TaskCard.js";
@@ -31,7 +32,7 @@ export function TaskStateIcon({ state }: TaskStateIconProps): JSX.Element {
   if (state === "working") {
     return (
       <span data-testid="TaskStateIcon" className={BOX}>
-        <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
+        <DecorativeSpinner />
       </span>
     );
   }

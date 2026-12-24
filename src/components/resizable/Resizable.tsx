@@ -20,7 +20,8 @@ function Resizable({ analytics, className, style, ...props }: GroupProps & IAnal
       // Clipping, unlike the library's hidden overflow, creates no scroll container, so sticky content in a panel follows
       // the page or scroll area around the group.
       style={{ overflow: "clip", ...style }}
-      className={cn("size-full", className)}
+      // The handle is stacked over its panels. Isolation keeps that level inside the group, below portaled popups.
+      className={cn("isolate size-full", className)}
       {...props}
       onLayoutChanged={trackedOnLayoutChanged}
     />

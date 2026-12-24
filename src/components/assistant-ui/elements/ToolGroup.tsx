@@ -1,4 +1,5 @@
 import { PanelHeader } from "./PanelHeader.js";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import { TriggerChevron } from "./TriggerChevron.js";
 import type { JSX } from "react";
 type ToolGroupProps = Omit<ComponentProps<"div">, "children" | "label" | "tools" | "open" | "onOpenChange"> & {
@@ -8,7 +9,7 @@ type ToolGroupProps = Omit<ComponentProps<"div">, "children" | "label" | "tools"
   onOpenChange?: (open: boolean) => void;
 };
 import type { ComponentProps } from "react";
-import { CheckIcon, Loader2Icon, XIcon } from "lucide-react";
+import { CheckIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono, paper } from "./constants.js";
 export type GroupedToolState = "running" | "done" | "failed";
@@ -34,7 +35,7 @@ export function ToolGroup({ label, tools, open, onOpenChange, className, ...prop
             : `${tools.length} done`}
       </span>
       {running > 0 ? (
-        <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
+        <DecorativeSpinner />
       ) : failed > 0 ? (
         <XIcon aria-hidden="true" className={cn("size-4", "text-destructive")} />
       ) : (
@@ -59,7 +60,7 @@ export function ToolGroup({ label, tools, open, onOpenChange, className, ...prop
             <div key={tool.id} className="flex items-center gap-2.5 px-3.5 py-2">
               <span className="flex size-4 shrink-0 items-center justify-center">
                 {tool.state === "running" ? (
-                  <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
+                  <DecorativeSpinner />
                 ) : tool.state === "failed" ? (
                   <XIcon aria-hidden="true" className={cn("size-4", "text-destructive")} />
                 ) : (

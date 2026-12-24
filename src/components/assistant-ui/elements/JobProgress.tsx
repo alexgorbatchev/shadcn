@@ -1,9 +1,10 @@
 import { Button } from "../../Button.js";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import { Progress } from "../../Progress.js";
 import { formatJobElapsed } from "../utils/formatJobElapsed.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
-import { CheckIcon, CircleAlertIcon, CircleSlashIcon, Loader2Icon, XIcon } from "lucide-react";
+import { CheckIcon, CircleAlertIcon, CircleSlashIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
 import { paper } from "./constants.js";
@@ -62,7 +63,7 @@ export function JobProgress({
         ) : !running ? (
           <CheckIcon aria-hidden="true" className={cn("size-4", "text-success")} />
         ) : (
-          <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
+          <DecorativeSpinner />
         )}
         <span className="min-w-0 flex-1 truncate text-base font-medium">{title}</span>
         <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>

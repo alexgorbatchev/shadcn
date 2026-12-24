@@ -1,7 +1,8 @@
 import { Progress } from "../../Progress.js";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
-import { CheckIcon, Loader2Icon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
@@ -42,7 +43,7 @@ export function AgentPlan({ steps, activeIndex, title = "Plan", ...props }: IAge
                 {done ? (
                   <CheckIcon aria-hidden="true" className={cn("size-4")} />
                 ) : active ? (
-                  <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
+                  <DecorativeSpinner />
                 ) : (
                   <span aria-hidden className="size-2 rounded-full border border-muted-foreground" />
                 )}

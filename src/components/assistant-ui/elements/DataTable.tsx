@@ -11,8 +11,8 @@ import {
   isNumeric,
 } from "../utils/dataTableUtils.js";
 import { DataTableValueCell } from "./DataTableValueCell.js";
-import { Button } from "../../Button.js";
 import { Card } from "../../Card.js";
+import { TableSortButton } from "../../TableSortButton.js";
 import { Table, TableCaption, TableHeader, TableBody, TableRow, TableHead, TableCell } from "../../Table.js";
 export type {
   DataTableValue,
@@ -105,20 +105,13 @@ export function DataTable({
                   textAlign={column.align ?? (isNumeric(column.format) ? "end" : "start")}
                 >
                   {sortable ? (
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      type="button"
+                    <TableSortButton
+                      direction={direction}
                       onClick={() => changeSort(column)}
                       aria-label={`Sort by ${column.label}`}
                     >
                       {column.label}
-                      {direction ? (
-                        <span aria-hidden className="ms-1">
-                          {direction === "asc" ? "↑" : "↓"}
-                        </span>
-                      ) : null}
-                    </Button>
+                    </TableSortButton>
                   ) : (
                     column.label
                   )}
@@ -156,7 +149,7 @@ export function DataTable({
           sortedRows.map(({ row, index }) => (
             <li
               key={rowIdentifier(row, rowKey, index)}
-              className="rounded-sm bg-secondary px-control-x py-control-y transition-colors motion-reduce:transition-none"
+              className="rounded-sm border border-border px-control-x py-control-y"
             >
               {primaryColumn ? (
                 <div className="text-sm font-medium">
@@ -164,13 +157,18 @@ export function DataTable({
                 </div>
               ) : null}
               {columns.length > 1 ? (
-                <dl className="mt-control-gap grid grid-cols-1 gap-x-panel gap-y-control-gap text-sm @xs:grid-cols-2">
+                <dl className="mt-control-gap grid grid-cols-1 items-start gap-x-panel gap-y-control-gap text-sm @xs:grid-cols-2">
                   {columns
                     .filter((column) => column.key !== primaryColumn?.key)
                     .map((column) => (
-                      <div key={column.key} className="flex min-w-0 items-baseline justify-between gap-2">
-                        <dt className="text-muted-foreground truncate">{column.label}</dt>
-                        <dd className="shrink-0 text-end tabular-nums">
+                      // A value that does not fit beside its label moves below it, and one left alone on the last row
+                      // takes the whole row, so its value ends at the card's edge.
+                      <div
+                        key={column.key}
+                        className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2 @xs:last:odd:col-span-full"
+                      >
+                        <dt className="max-w-full wrap-break-word text-muted-foreground">{column.label}</dt>
+                        <dd className="ms-auto max-w-full text-end wrap-break-word tabular-nums">
                           <DataTableValueCell column={column} row={row} locale={locale} relativeTo={relativeTime} />
                         </dd>
                       </div>

@@ -85,7 +85,9 @@ export const Options: Story = {
     await waitFor(() => expect(canvas.getByLabelText("Last action")).toHaveTextContent("Painted 1 part coral"));
     await userEvent.keyboard("{Control>}k{/Control}");
     await waitFor(() => expect(body.getByRole("combobox")).toHaveFocus());
-    await expect(body.getByRole("group", { name: "Recent" })).toHaveTextContent("Set color › Coral");
+    // The chevron between a command and its option is decorative.
+    const recent = within(body.getByRole("group", { name: "Recent" }));
+    await expect(recent.getByRole("option", { name: "Set color Coral" })).toBeVisible();
     await userEvent.keyboard("set col");
     await userEvent.click(body.getByRole("option", { name: "Set color" }));
     await waitFor(() => expect(body.getByRole("button", { name: "Back to all commands" })).toBeVisible());

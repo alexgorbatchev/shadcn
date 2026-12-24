@@ -22,12 +22,14 @@ const Default: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("combobox", { name: "Choose model" }));
-    await userEvent.click(await canvas.findByRole("radio", { name: "High" }));
-    await expect(canvas.getByRole("radio", { name: "High" })).toBeChecked();
-    await expect(canvas.getByRole("radio", { name: "High" })).toHaveFocus();
-    await userEvent.keyboard("{ArrowLeft>}");
-    await waitFor(() => expect(canvas.getByRole("radio", { name: "Med" })).toBeChecked());
-    await userEvent.keyboard("{/ArrowLeft}");
+    const high = await canvas.findByRole("button", { name: "High" });
+    await userEvent.click(high);
+    await expect(high).toHaveAttribute("aria-pressed", "true");
+    // Enter presses the focused effort; the model list around it neither selects a model nor closes.
+    await userEvent.keyboard("{ArrowLeft}{Enter}");
+    await waitFor(() => expect(canvas.getByRole("button", { name: "Med" })).toHaveAttribute("aria-pressed", "true"));
+    await expect(high).toHaveAttribute("aria-pressed", "false");
+    await expect(canvas.getAllByRole("option")).not.toHaveLength(0);
   },
 };
 export { Default as ModelSelectorEffort };

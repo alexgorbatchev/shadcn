@@ -1,32 +1,12 @@
-import { Fragment, useEffect, useEffectEvent, useRef } from "react";
+import { Fragment, useEffect, useEffectEvent } from "react";
 import type { IAnalyticsProps } from "../../analytics/types.js";
 import { useAnalyticsEnabled } from "../../hooks/useAnalyticsEnabled.js";
 import { useAnalytics } from "../../hooks/useAnalytics.js";
 import { EditorContent, useEditorState, type Editor } from "@tiptap/react";
-import {
-  BoldIcon,
-  EllipsisIcon,
-  ItalicIcon,
-  ListIcon,
-  ListOrderedIcon,
-  Redo2Icon,
-  Undo2Icon,
-  type LucideIcon,
-} from "lucide-react";
+import { BoldIcon, ItalicIcon, ListIcon, ListOrderedIcon, Redo2Icon, Undo2Icon, type LucideIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import type { IDensityProps } from "../../density/types.js";
-import { cn } from "../../utils/cn.js";
-import { buttonVariants } from "../Button.js";
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "../DropdownMenu.js";
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarSeparator } from "../Toolbar.js";
-import { useFittingToolCount } from "./hooks/useFittingToolCount.js";
 
 interface IEditorTool {
   label: string;
@@ -35,21 +15,6 @@ interface IEditorTool {
   isPressed?: boolean;
   isDisabled: boolean;
   run: () => void;
-}
-
-// Square like every icon button; ToolbarButton itself is sized for text.
-const toolButtonClasses = cn(buttonVariants({ variant: "ghost", size: "icon" }), "px-0");
-
-/** The groups' tools from `start` up to `end`, counted across groups, without the groups that end up empty. */
-function sliceToolGroups(groups: readonly IEditorTool[][], start: number, end: number): IEditorTool[][] {
-  let offset = 0;
-  return groups
-    .map((group) => {
-      const tools = group.slice(Math.max(0, start - offset), Math.max(0, end - offset));
-      offset += group.length;
-      return tools;
-    })
-    .filter((group) => group.length > 0);
 }
 
 type RichTextEditorProps = IAnalyticsProps &
@@ -147,20 +112,18 @@ function RichTextEditor({ editor, label, density, analytics }: RichTextEditorPro
       },
     ],
   ];
-  const { toolbarRef, count } = useFittingToolCount(groups.map((group) => group.length));
-  const shownGroups = sliceToolGroups(groups, 0, count);
-  const overflowGroups = sliceToolGroups(groups, count, Infinity);
-  // A tool used from the menu returns to the text it changed; Escape returns to the menu's button.
-  const isToolChosenRef = useRef(false);
 
   return (
     <div data-density={density} data-scroll="none" className="min-w-0 rounded-sm border border-input bg-background">
       <Toolbar
-        ref={toolbarRef}
+        density={density}
         aria-label={`${label} formatting`}
         className="rounded-b-none border-0 border-b border-border"
+        overflowLabel="More formatting"
+        // A tool used from the menu returns to the text it changed.
+        overflowFinalFocus={() => editor?.view.dom ?? null}
       >
-        {shownGroups.map((group, index) => (
+        {groups.map((group, index) => (
           <Fragment key={group[0]?.label}>
             {index > 0 && <ToolbarSeparator />}
             <ToolbarGroup>
@@ -168,7 +131,7 @@ function RichTextEditor({ editor, label, density, analytics }: RichTextEditorPro
                 <ToolbarButton
                   key={tool.label}
                   variant="ghost"
-                  className={toolButtonClasses}
+                  size="icon"
                   aria-label={tool.label}
                   aria-pressed={tool.isPressed}
                   disabled={tool.isDisabled}
@@ -180,56 +143,6 @@ function RichTextEditor({ editor, label, density, analytics }: RichTextEditorPro
             </ToolbarGroup>
           </Fragment>
         ))}
-        {overflowGroups.length > 0 && (
-          <>
-            <ToolbarSeparator />
-            <DropdownMenu
-              onOpenChange={(open) => {
-                if (open) isToolChosenRef.current = false;
-              }}
-            >
-              <DropdownMenuTrigger
-                render={<ToolbarButton variant="ghost" className={toolButtonClasses} aria-label="More formatting" />}
-              >
-                <EllipsisIcon />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                density={density}
-                align="end"
-                finalFocus={() => (isToolChosenRef.current && editor ? editor.view.dom : true)}
-              >
-                {overflowGroups.map((group, index) => (
-                  <Fragment key={group[0]?.label}>
-                    {index > 0 && <DropdownMenuSeparator />}
-                    {group.map((tool) => {
-                      const choose = (): void => {
-                        isToolChosenRef.current = true;
-                        tool.run();
-                      };
-                      return tool.isPressed === undefined ? (
-                        <DropdownMenuItem key={tool.label} disabled={tool.isDisabled} onClick={choose}>
-                          <tool.icon />
-                          {tool.label}
-                        </DropdownMenuItem>
-                      ) : (
-                        <DropdownMenuCheckboxItem
-                          key={tool.label}
-                          closeOnClick
-                          checked={tool.isPressed}
-                          disabled={tool.isDisabled}
-                          onCheckedChange={choose}
-                        >
-                          <tool.icon />
-                          {tool.label}
-                        </DropdownMenuCheckboxItem>
-                      );
-                    })}
-                  </Fragment>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </>
-        )}
       </Toolbar>
       <EditorContent
         editor={editor}

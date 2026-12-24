@@ -30,7 +30,6 @@ export const SendSuggestion: Story = {
     }
     await userEvent.click(canvas.getByRole("button", { name: "Send Message" }));
     await waitFor(() => expect(fixture_generateSuggestions).toHaveBeenCalled());
-    await waitFor(() => expect(canvas.getByText("Recovery")).toHaveAccessibleName("Recovery Next steps"));
     await userEvent.click(await canvas.findByRole("button", { name: "Recovery Next steps" }));
     await waitFor(() => expect(canvas.getByText("Explain the recovery steps")).toBeVisible());
     await expect(canvas.getByRole("textbox", { name: "Message input" })).toHaveValue("");

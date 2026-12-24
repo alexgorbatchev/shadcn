@@ -8,6 +8,7 @@ import {
 } from "@assistant-ui/react";
 import { ArrowLeftIcon, ChevronRightIcon, SparklesIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
+import { floating } from "../elements/constants.js";
 type IconComponent = FC<{
   className?: string;
 }>;
@@ -191,7 +192,8 @@ const ComposerTriggerPopoverImpl: FC<ComposerTriggerPopoverProps> = ({
       render={
         <div
           className={cn(
-            "aui-composer-trigger-popover bg-popover text-popover-foreground absolute start-0 bottom-full z-50 mb-2 w-64 overflow-hidden rounded-md border",
+            floating,
+            "aui-composer-trigger-popover absolute start-0 bottom-full z-50 mb-2 w-64 overflow-hidden rounded-md",
             className,
           )}
         />

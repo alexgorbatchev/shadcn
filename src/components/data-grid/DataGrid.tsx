@@ -33,12 +33,13 @@ import {
   type SortDirection,
   type TableState,
 } from "@tanstack/react-table";
-import { ArrowDownIcon, ArrowLeftIcon, ArrowRightIcon, ArrowUpIcon, ChevronsUpDownIcon } from "lucide-react";
+import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { useContext, useId, type AriaAttributes, type ReactElement, type ReactNode } from "react";
 import { DataGridColumnFitContext } from "./DataGridColumnFitContext.js";
 import type { IDensityProps } from "../../density/types.js";
 import type { ILabelValue } from "../../options/types.js";
 import { Button } from "../Button.js";
+import { TableSortButton } from "../TableSortButton.js";
 import {
   Table,
   TableHeader,
@@ -389,38 +390,16 @@ function DataGridColumnHeader<T extends RowData, V extends CellData>({
     ? `Sorted ${sortDirection(sorted)}${priority ? `, priority ${priority} of ${sortCount}` : ""}`
     : "Not sorted";
   return column.getCanSort() ? (
-    // A sortable header keeps the header's colour and weight, so it matches the headers that do not sort; its sort
-    // icon identifies it as a control, as an icon does for a borderless icon button, instead of the link colour.
-    <Button
-      type="button"
-      variant="plain"
-      size="inline"
-      className={
-        compact
-          ? "-mx-1 gap-0.5 underline decoration-muted-foreground underline-offset-2 hover:decoration-current [&>svg]:size-3"
-          : "underline-offset-4 hover:underline"
-      }
+    <TableSortButton
+      direction={sorted || undefined}
+      priority={priority}
+      compact={compact}
       onClick={column.getToggleSortingHandler()}
       aria-description={description}
       title={column.getCanMultiSort() ? "Shift-click to add or change a sort key" : undefined}
     >
       {children}
-      {priority && (
-        <span
-          aria-hidden="true"
-          className="inline-flex h-3.5 min-w-3.5 items-center justify-center rounded-sm bg-muted px-0.5 text-[10px] leading-none text-foreground"
-        >
-          {priority}
-        </span>
-      )}
-      {sorted === "asc" ? (
-        <ArrowUpIcon aria-hidden="true" />
-      ) : sorted === "desc" ? (
-        <ArrowDownIcon aria-hidden="true" />
-      ) : (
-        !compact && <ChevronsUpDownIcon aria-hidden="true" />
-      )}
-    </Button>
+    </TableSortButton>
   ) : (
     <span>{children}</span>
   );

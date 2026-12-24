@@ -1,8 +1,9 @@
-import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
+import { AnalyticsNamedButton } from "../../analytics/AnalyticsNamedButton.js";
+import { DecorativeSpinner } from "../elements/DecorativeSpinner.js";
 import { AnalyticsLink } from "../../analytics/AnalyticsLink.js";
 import { OptionSelect } from "../../OptionSelect.js";
 import type { PropsWithChildren, ReactElement } from "react";
-import { type ReactNode } from "react";
+import { type ComponentProps, type ReactNode } from "react";
 import { type FC, useId, isValidElement } from "react";
 import { useAuiState } from "@assistant-ui/store";
 import {
@@ -13,7 +14,6 @@ import {
 } from "@assistant-ui/react-mcp";
 import {
   KeyRoundIcon,
-  Loader2Icon,
   PlugIcon,
   PlugZapIcon,
   PlusIcon,
@@ -144,13 +144,10 @@ const CustomServersSection: FC = () => {
       </div>
       {!showForm && (
         <McpManagerPrimitive.AddCustomTrigger ref={addTriggerRef} onClick={openForm} asChild>
-          <AnalyticsButton
-            component="CustomServersSection"
-            className={cn(buttonVariants({ variant: "default" }), "aui-mcp-add-trigger")}
-          >
+          <AnalyticsNamedButton component="CustomServersSection" type="button" className="aui-mcp-add-trigger">
             <PlusIcon aria-hidden="true" data-icon="inline-start" />
             Add server
-          </AnalyticsButton>
+          </AnalyticsNamedButton>
         </McpManagerPrimitive.AddCustomTrigger>
       )}
       {showForm && <AddServerForm onClose={closeForm} />}
@@ -177,7 +174,7 @@ const ServerCard: FC = () => {
             </span>
             <StatusLine />
           </div>
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <ServerActions />
             <McpServerPrimitive.RemoveButton asChild>
               <Button variant="ghost" size="icon" aria-label="Remove">
@@ -205,24 +202,21 @@ const ServerAvatar: FC = () => {
     </div>
   );
 };
-const STATUS_VARIANT: Record<MCPConnectionState, "default" | "default" | "destructive"> = {
-  connected: "default",
-  connecting: "default",
-  authRequired: "default",
-  authPending: "default",
-  error: "destructive",
-  disconnected: "default",
+const STATUS_BADGE: Record<MCPConnectionState, Partial<Pick<ComponentProps<typeof Badge>, "variant" | "tone">>> = {
+  connected: { variant: "success" },
+  connecting: { variant: "outline" },
+  authRequired: { variant: "outline", tone: "warning" },
+  authPending: { variant: "outline", tone: "warning" },
+  error: { variant: "destructive" },
+  disconnected: { variant: "outline" },
 };
 const StatusLine: FC = () => {
   const status = useAuiState((s) => s.mcpServer.connectionState);
-  const variant = STATUS_VARIANT[status];
   const label = STATUS_LABEL[status];
   return (
     <div className="text-muted-foreground flex items-center gap-1.5 text-sm">
-      <Badge variant={variant}>
-        {status === "connecting" && (
-          <Loader2Icon aria-hidden="true" className="size-3.5 shrink-0 animate-spin motion-reduce:animate-none" />
-        )}
+      <Badge {...STATUS_BADGE[status]}>
+        {status === "connecting" && <DecorativeSpinner />}
         {label}
       </Badge>
     </div>
@@ -253,31 +247,25 @@ const ServerActions: FC = () => {
   return (
     <div className="flex flex-wrap gap-2" onFocus={(e) => onActionFocus(e.target)}>
       <McpServerPrimitive.ConnectButton ref={actionRef} asChild>
-        <AnalyticsButton
-          component="ServerActions"
-          className={cn(buttonVariants({ variant: "default" }), "aui-mcp-server-connect h-control-sm gap-2 text-sm")}
-        >
-          <PlugZapIcon aria-hidden="true" className="size-3.5 shrink-0" />
+        <AnalyticsNamedButton component="ServerActions" type="button" size="sm" className="aui-mcp-server-connect">
+          <PlugZapIcon aria-hidden="true" data-icon="inline-start" />
           Connect
-        </AnalyticsButton>
+        </AnalyticsNamedButton>
       </McpServerPrimitive.ConnectButton>
       <McpServerPrimitive.OAuthLink asChild>
         <AnalyticsLink
           component="ServerActions"
-          className={cn(buttonVariants({ variant: "default" }), "aui-mcp-server-authorize h-control-sm gap-2 text-sm")}
+          className={cn(buttonVariants({ size: "sm" }), "aui-mcp-server-authorize")}
         >
           <KeyRoundIcon aria-hidden="true" data-icon="inline-start" />
           Authorize
         </AnalyticsLink>
       </McpServerPrimitive.OAuthLink>
       <McpServerPrimitive.DisconnectButton ref={actionRef} asChild>
-        <AnalyticsButton
-          component="ServerActions"
-          className={cn(buttonVariants({ variant: "default" }), "aui-mcp-server-disconnect h-control-sm text-sm")}
-        >
+        <AnalyticsNamedButton component="ServerActions" type="button" size="sm" className="aui-mcp-server-disconnect">
           <UnplugIcon aria-hidden="true" data-icon="inline-start" />
           Disconnect
-        </AnalyticsButton>
+        </AnalyticsNamedButton>
       </McpServerPrimitive.DisconnectButton>
     </div>
   );

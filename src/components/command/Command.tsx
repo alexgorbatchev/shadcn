@@ -20,6 +20,7 @@ import { cn } from "../../utils/cn.js";
 import { wrapControlText } from "../../utils/wrapControlText.js";
 import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "../Dialog.js";
+import { ItemShortcut } from "../ItemShortcut.js";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../InputGroup.js";
 
 type CommandProps = ComponentProps<typeof CommandPrimitive> & IDensityProps;
@@ -304,8 +305,11 @@ function CommandItem({
       data-slot="command-item"
       data-disabled-reason={disabledReason ? "" : undefined}
       className={cn(
-        "group/command-item relative flex min-h-control cursor-default items-center gap-control-gap rounded-sm px-control-x text-sm outline-none select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-muted data-[selected=true]:text-foreground data-disabled-reason:py-1 data-disabled-reason:data-[disabled=true]:pointer-events-auto data-disabled-reason:data-[disabled=true]:opacity-100 data-disabled-reason:data-[disabled=true]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4 control-text-trim",
-        touchTarget && "pointer-coarse:min-h-11",
+        "group/command-item relative flex min-h-(--command-item-h) cursor-default items-center gap-control-gap rounded-sm px-control-x text-sm outline-none select-none [--command-item-h:var(--ag-control-h)] data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-muted data-[selected=true]:text-foreground data-disabled-reason:data-[disabled=true]:pointer-events-auto data-disabled-reason:data-[disabled=true]:opacity-100 data-disabled-reason:data-[disabled=true]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4 control-text-trim",
+        // The content brings its own space, so the first line sits where the only line of a one-line row does and a row
+        // of several lines grows. Icons and shortcuts stay beside that first line.
+        "[&>[data-slot=control-label]]:my-[calc((var(--command-item-h)-1cap)/2)] [&>:not(svg,[data-slot])]:my-[max(2px,calc((var(--command-item-h)-1lh)/2))] [&>svg]:mt-[calc((var(--command-item-h)-1rem)/2)] [&>svg]:self-start",
+        touchTarget && "pointer-coarse:[--command-item-h:max(2.75rem,var(--ag-control-h))]",
         className,
       )}
       {...props}
@@ -320,7 +324,7 @@ function CommandItem({
       {disabledReason ? (
         // The reason starts under the label when an icon leads the row.
         <span className="flex min-w-0 flex-1 flex-col has-[>:first-child_svg:first-child]:*:data-[slot=command-item-reason]:ps-[calc(1rem+var(--ag-control-gap))]">
-          <span className="flex min-w-0 items-center gap-control-gap control-text-trim">
+          <span className="flex min-h-[1lh] min-w-0 items-center gap-control-gap control-text-trim">
             {wrapControlText(contentChildren)}
           </span>
           <span id={reasonId} data-slot="command-item-reason" className="text-xs text-muted-foreground">
@@ -339,14 +343,11 @@ function CommandItem({
   );
 }
 
-function CommandShortcut({ className, ...props }: ComponentProps<"span">): ReactElement {
+function CommandShortcut({ className, ...props }: ComponentProps<typeof ItemShortcut>): ReactElement {
   return (
-    <span
+    <ItemShortcut
       data-slot="command-shortcut"
-      className={cn(
-        "ms-auto text-xs text-muted-foreground group-data-[selected=true]/command-item:text-foreground",
-        className,
-      )}
+      className={cn("my-[calc((var(--command-item-h)-1cap)/2)] self-start", className)}
       {...props}
     />
   );

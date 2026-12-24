@@ -35,7 +35,7 @@ export function MessageBranches({ variants, index, onIndexChange, ...props }: IM
       >
         {message}
       </p>
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-control-gap">
         <Button
           type="button"
           aria-label="Show previous response"

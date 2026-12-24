@@ -1,5 +1,6 @@
 import type { JSX, ComponentProps } from "react";
-import { KeyRoundIcon, Loader2Icon, PlugIcon } from "lucide-react";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
+import { KeyRoundIcon, PlugIcon } from "lucide-react";
 import { Badge } from "../../Badge.js";
 import { Button } from "../../Button.js";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "../../Card.js";
@@ -31,9 +32,7 @@ function ServerSummary({ server }: { server: IMcpServer }): JSX.Element {
         variant={status === "failed" ? "destructive" : status === "connected" ? "success" : "outline"}
         tone={status === "needs-auth" ? "warning" : "default"}
       >
-        {status === "connecting" && (
-          <Loader2Icon aria-hidden="true" className="animate-spin motion-reduce:animate-none" />
-        )}
+        {status === "connecting" && <DecorativeSpinner />}
         {LABEL[status]}
       </Badge>
       <span className="min-w-[7ch] text-end font-normal text-muted-foreground tabular-nums">

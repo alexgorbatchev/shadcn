@@ -1,10 +1,11 @@
 import { useLinkAnalyticsCallback } from "../hooks/useLinkAnalyticsCallback.js";
 import type { IAnalyticsProps } from "../analytics/types.js";
 import type { IDensityProps } from "../density/types.js";
-import type { ComponentProps, ReactElement } from "react";
+import { use, type ComponentProps, type ReactElement, type ReactNode } from "react";
 import { ChevronRightIcon, MoreHorizontalIcon } from "lucide-react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
+import { BreadcrumbTruncateContext } from "../breadcrumb/BreadcrumbTruncateContext.js";
 import { cn } from "../utils/cn.js";
 import type { HeadingSize } from "./Heading.js";
 
@@ -30,9 +31,9 @@ type BreadcrumbListProps = ComponentProps<"ol"> &
     /** Text size of the trail. Defaults to `sm`; set to match `Heading` when the final step is an inline page title. */
     size?: HeadingSize;
     /**
-     * `wrap` (the default) lets a long path break onto more lines. `truncate` keeps the path on one line: every item
-     * shrinks and ends in an ellipsis, longer items giving up more width, while separators keep their size. Give each
-     * truncated item its full text as a tooltip or accessible name.
+     * `wrap` (the default) lets a long path break onto more lines. `truncate` keeps the path on one line: the longest
+     * steps give up width first and end in an ellipsis, and the last step, the current page, is cut only when nothing else
+     * can give way. A step whose content is plain text shows it in full as its `title`; give any other step its own.
      */
     overflow?: "wrap" | "truncate";
   };
@@ -45,20 +46,29 @@ function BreadcrumbList({
   ...props
 }: BreadcrumbListProps): ReactElement {
   return (
-    <ol
-      data-density={density}
-      data-slot="breadcrumb-list"
-      data-overflow={overflow}
-      className={cn(
-        "flex items-center gap-control-gap text-muted-foreground",
-        LIST_SIZE_CLASSES[size],
-        overflow === "wrap"
-          ? "flex-wrap wrap-break-word"
-          : "min-w-0 flex-nowrap overflow-hidden whitespace-nowrap [&>li]:min-w-0 [&>li>*]:min-w-0 [&>li>*]:truncate [&>li[data-slot=breadcrumb-separator]]:shrink-0",
-        className,
-      )}
-      {...props}
-    />
+    <BreadcrumbTruncateContext value={overflow === "truncate"}>
+      <ol
+        data-density={density}
+        data-slot="breadcrumb-list"
+        data-overflow={overflow}
+        className={cn(
+          "flex items-center gap-control-gap text-muted-foreground",
+          LIST_SIZE_CLASSES[size],
+          overflow === "wrap"
+            ? "flex-wrap wrap-break-word"
+            : cn(
+                "min-w-0 flex-nowrap overflow-hidden whitespace-nowrap [&>li>*]:min-w-0 [&>li>*]:truncate",
+                // Steps before the page start at a few characters and share the remaining width equally, each up to its
+                // own length, so short ones reach their full text before long ones do.
+                "[&>li]:max-w-max [&>li]:min-w-[4ch] [&>li]:flex-[1_1_0]",
+                "[&>li:last-child]:max-w-none [&>li:last-child]:flex-initial",
+                "[&>li[data-slot=breadcrumb-separator]]:min-w-0 [&>li[data-slot=breadcrumb-separator]]:flex-none",
+              ),
+          className,
+        )}
+        {...props}
+      />
+    </BreadcrumbTruncateContext>
   );
 }
 
@@ -75,14 +85,21 @@ function BreadcrumbItem({ density, className, ...props }: BreadcrumbItemProps): 
   );
 }
 
+/** The full text of a step that its list may cut, when that text is known. */
+function useStepTitle(children: ReactNode): string | undefined {
+  return use(BreadcrumbTruncateContext) && typeof children === "string" ? children : undefined;
+}
+
 type BreadcrumbLinkProps = IAnalyticsProps & useRender.ComponentProps<"a"> & IDensityProps;
 
 function BreadcrumbLink({ analytics, density, className, render, ...props }: BreadcrumbLinkProps): ReactElement {
+  const title = useStepTitle(props.children);
   const onClick = useLinkAnalyticsCallback("BreadcrumbLink", analytics, props.onClick, render !== undefined);
   return useRender({
     defaultTagName: "a",
     props: mergeProps<"a">(
       {
+        title,
         className: cn(
           "inline-block cursor-pointer rounded-xs px-0.5 -mx-0.5 text-muted-foreground no-underline visited:text-muted-foreground active:text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
           className,
@@ -102,12 +119,14 @@ type BreadcrumbPageProps = useRender.ComponentProps<"span"> & IDensityProps;
 
 function BreadcrumbPage({ density, className, render, ...props }: BreadcrumbPageProps): ReactElement {
   const isCustomRender = render !== undefined;
+  const title = useStepTitle(props.children);
   return useRender({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
         ...(isCustomRender ? {} : { role: "link", "aria-disabled": "true" }),
         "aria-current": "page",
+        title,
         className: cn(isCustomRender ? "inline-block" : "inline-block font-normal text-foreground", className),
       },
       props,

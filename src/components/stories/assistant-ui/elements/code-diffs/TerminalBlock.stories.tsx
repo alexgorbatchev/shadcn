@@ -43,6 +43,21 @@ export const Failed: Story = {
     await waitFor(() => expect(canvas.getByText("Invalid source")).toBeVisible());
   },
 };
+export const ExitCodeAndDuration: Story = {
+  ...Default,
+  args: { ...Default.args, maxCollapsedLines: undefined },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const exitCode = canvas.getByText("exit 0").getBoundingClientRect();
+    const duration = canvas.getByText("2s").getBoundingClientRect();
+    // A run of plain text would read as "exit 0 2s"; a separator keeps the two values apart.
+    await expect(canvas.getByText("·")).toBeVisible();
+    await expect(duration.left - exitCode.right).toBeGreaterThanOrEqual(16);
+    await userEvent.click(canvas.getByRole("button", { name: "Copy output" }));
+    await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("Copied"));
+    await expect(await navigator.clipboard.readText()).toBe("First test passed\nSecond test passed");
+  },
+};
 export const Running: Story = {
   ...Default,
   args: { ...Default.args, done: false, maxCollapsedLines: undefined },

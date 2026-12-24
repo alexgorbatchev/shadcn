@@ -1,4 +1,4 @@
-import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
+import { AnalyticsNamedButton } from "../../analytics/AnalyticsNamedButton.js";
 import { type ReactElement } from "react";
 import { type ComponentProps } from "react";
 import { memo } from "react";
@@ -54,16 +54,17 @@ export function ComposerQuotePreviewDismiss({ children, ...props }: ComposerQuot
       data-slot="composer-quote-dismiss"
       {...props}
       render={
-        <AnalyticsButton
+        <AnalyticsNamedButton
           component="ComposerQuotePreviewDismiss"
           type="button"
+          variant="ghost"
+          size="icon-xs"
           aria-label="Dismiss quote"
           data-testid="ComposerQuotePreviewDismiss"
-          className="relative touch-target flex h-[1lh] w-5 shrink-0 items-center justify-center rounded-sm text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
         />
       }
     >
-      {children ?? <XIcon aria-hidden="true" className="size-3.5 shrink-0" />}
+      {children ?? <XIcon aria-hidden="true" />}
     </ComposerPrimitive.QuoteDismiss>
   );
 }

@@ -145,7 +145,7 @@ export const Small: Story = {
       <SelectTrigger size="sm" aria-label="Runtime">
         <SelectValue />
       </SelectTrigger>
-      <SelectContent alignItemWithTrigger={false}>
+      <SelectContent size="sm" alignItemWithTrigger={false}>
         <SelectGroup>
           {fixture_runtimes.map((item) => (
             <SelectItem key={item.value ?? "placeholder"} value={item.value}>

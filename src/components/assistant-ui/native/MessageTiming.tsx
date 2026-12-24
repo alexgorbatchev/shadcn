@@ -1,4 +1,4 @@
-import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
+import { AnalyticsNamedButton } from "../../analytics/AnalyticsNamedButton.js";
 import { type ReactElement } from "react";
 import { useMessageTiming } from "@assistant-ui/react";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "../../Popover.js";
@@ -42,15 +42,14 @@ export function MessageTiming({
       <PopoverTrigger
         openOnHover
         render={
-          <AnalyticsButton
+          <AnalyticsNamedButton
             component="MessageTiming"
             type="button"
+            variant="ghost"
+            size="sm"
             data-slot="message-timing-trigger"
             aria-label="Message timing"
-            className={cn(
-              "text-muted-foreground hover:bg-accent hover:text-accent-foreground relative touch-target flex h-control-sm items-center rounded-sm px-control-x font-mono text-sm tabular-nums transition-colors",
-              className,
-            )}
+            className={cn("text-muted-foreground tabular-nums", className)}
           />
         }
       >

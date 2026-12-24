@@ -1,5 +1,6 @@
 import { AnalyticsLink } from "../../analytics/AnalyticsLink.js";
 import type { JSX } from "react";
+import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon } from "lucide-react";
 import type { IDataTableColumn, DataTableRow } from "../utils/dataTable/types.js";
 import { cn } from "../../../utils/cn.js";
 import { safeHref } from "../utils/href.js";
@@ -18,7 +19,8 @@ import {
 import { Badge } from "../../Badge.js";
 export function DataTableValueCell({ column, row, locale, relativeTo }: IDataTableValueCellProps): JSX.Element {
   const value = row[column.key];
-  if (isEmpty(value)) return <span className="text-muted-foreground">none</span>;
+  if (isEmpty(value) || (Array.isArray(value) && value.length === 0))
+    return <span className="text-muted-foreground">none</span>;
   const format = column.format ?? { kind: "text" as const };
   if (format.kind === "number") {
     const number = numericValue(value);
@@ -60,7 +62,12 @@ export function DataTableValueCell({ column, row, locale, relativeTo }: IDataTab
   if (format.kind === "delta") {
     const number = numericValue(value);
     if (number === undefined) return <>{textValue(value)}</>;
-    const direction = number > 0 ? "↑" : number < 0 ? "↓" : "→";
+    const [DirectionIcon, direction] =
+      number > 0
+        ? ([ArrowUpIcon, "Up"] as const)
+        : number < 0
+          ? ([ArrowDownIcon, "Down"] as const)
+          : ([ArrowRightIcon, "No change"] as const);
     const good = number === 0 || number > 0 === (format.upIsGood ?? true);
     const content = formatted(value, () =>
       new Intl.NumberFormat(locale, {
@@ -71,14 +78,13 @@ export function DataTableValueCell({ column, row, locale, relativeTo }: IDataTab
     return (
       <span
         className={cn(
-          number === 0
-            ? "text-muted-foreground"
-            : good
-              ? "text-success text-success"
-              : "text-destructive text-destructive",
+          "whitespace-nowrap",
+          number === 0 ? "text-muted-foreground" : good ? "text-success" : "text-destructive",
         )}
       >
-        {direction} {withUnit(content, format.unit)}
+        {/* The number carries no sign, so the icon names the direction. It sits in the text, whose baseline the cell keeps. */}
+        <DirectionIcon role="img" aria-label={direction} className="me-1 inline size-3.5 align-[-0.125em]" />
+        {withUnit(content, format.unit)}
       </span>
     );
   }
@@ -142,14 +148,14 @@ export function DataTableValueCell({ column, row, locale, relativeTo }: IDataTab
     const max = Math.max(0, Math.floor(format.max ?? value.length));
     const shown = value.slice(0, max);
     return (
-      <span className="flex flex-wrap gap-1">
+      <span className="flex flex-wrap items-center gap-1">
         {shown.map((item, index) => (
           <Badge key={index} variant="secondary">
             {item}
           </Badge>
         ))}
         {value.length > shown.length ? (
-          <span className="text-muted-foreground px-1.5 py-0.5 text-sm">+{value.length - shown.length}</span>
+          <span className="text-muted-foreground ps-0.5 text-sm">+{value.length - shown.length}</span>
         ) : null}
       </span>
     );

@@ -1,11 +1,12 @@
 import type { JSX } from "react";
+import { DecorativeSpinner } from "./DecorativeSpinner.js";
 type ResearchReportProps = Omit<ComponentProps<"div">, "children" | "title" | "sections" | "sourcesRead"> & {
   title: string;
   sections: readonly IReportSection[];
   sourcesRead: number;
 };
 import type { ComponentProps } from "react";
-import { CheckIcon, Loader2Icon } from "lucide-react";
+import { CheckIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { mono, paper } from "./constants.js";
 export type SectionState = "pending" | "writing" | "done";
@@ -49,7 +50,7 @@ export function ResearchReport({
                 {section.state === "done" ? (
                   <CheckIcon aria-hidden="true" className={cn("size-4")} />
                 ) : section.state === "writing" ? (
-                  <Loader2Icon aria-hidden="true" className={cn("size-4", "animate-spin motion-reduce:animate-none")} />
+                  <DecorativeSpinner />
                 ) : (
                   <span aria-hidden className="size-2 rounded-full border border-muted-foreground" />
                 )}

@@ -32,7 +32,13 @@ function PopoverTrigger<Payload>({ ...props }: PopoverPrimitive.Trigger.Props<Pa
 
 type PopoverContentProps = PopoverPrimitive.Popup.Props &
   Pick<PopoverPrimitive.Positioner.Props, "align" | "alignOffset" | "side" | "sideOffset"> &
-  IDensityProps;
+  IDensityProps & {
+    /**
+     * `panel` (the default) is a padded panel 18rem wide. `content` takes the size of its content and adds no padding,
+     * for content that brings its own, such as a `Calendar`.
+     */
+    fit?: "panel" | "content";
+  };
 
 function PopoverContent({
   density,
@@ -41,6 +47,7 @@ function PopoverContent({
   alignOffset = 0,
   side = "bottom",
   sideOffset = 4,
+  fit = "panel",
   ...props
 }: PopoverContentProps): ReactElement {
   const resolvedDensity = useDensity(density);
@@ -66,7 +73,8 @@ function PopoverContent({
             data-scroll="none"
             className={(state) =>
               cn(
-                "flex w-72 origin-(--transform-origin) flex-col gap-2.5 rounded-md bg-popover p-2.5 text-sm text-popover-foreground shadow-frame border border-frame-edge shadow-frame outline-hidden duration-120 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
+                "flex origin-(--transform-origin) flex-col gap-2.5 rounded-md bg-popover text-sm text-popover-foreground shadow-frame border border-frame-edge shadow-frame outline-hidden duration-120 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
+                fit === "panel" ? "w-72 p-2.5" : "w-max max-w-(--available-width)",
                 typeof className === "function" ? className(state) : className,
               )
             }
