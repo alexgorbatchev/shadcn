@@ -189,7 +189,7 @@ function Gantt<T extends GanttTask>({
                           align="start"
                           truncate
                           title={task.title}
-                          className="-ms-1 flex-1 px-[calc(0.25rem-1px)] in-data-[theme-preset=shadcn]:underline"
+                          className="-ms-1 flex-1 px-[calc(0.25rem-1px)]"
                           onClick={() => onTaskSelect(task)}
                         >
                           {task.title}

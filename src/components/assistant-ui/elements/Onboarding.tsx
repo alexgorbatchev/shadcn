@@ -9,7 +9,7 @@ type OnboardingProps = Omit<ComponentProps<"div">, "children" | "steps" | "index
 import type { ComponentProps } from "react";
 import { ArrowRightIcon, SkipForwardIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { field, mono, paper } from "./constants.js";
+import { card, field } from "./constants.js";
 import { indexIn } from "../utils/range.js";
 export interface IOnboardingStep {
   title: string;
@@ -22,14 +22,9 @@ export function Onboarding({ steps, index, onNext, onSkip, className, ...props }
   if (!step) return null;
   const last = current >= steps.length - 1;
   return (
-    <div
-      data-testid="Onboarding"
-      data-slot="onboarding"
-      className={cn(cn(paper, "flex w-full max-w-sm flex-col gap-4 rounded-md p-5"), className)}
-      {...props}
-    >
+    <div data-testid="Onboarding" data-slot="onboarding" className={cn(card, "max-w-sm gap-4", className)} {...props}>
       <div key={current} className="fade-in animate-in flex flex-col gap-2 duration-300">
-        <span className={cn(mono, "text-muted-foreground tabular-nums")}>
+        <span className={"text-sm text-muted-foreground tabular-nums"}>
           {current + 1} of {steps.length}
         </span>
         <span className="text-lg font-medium">{step.title}</span>

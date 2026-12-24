@@ -18,6 +18,7 @@ import { ToolFallback } from "./ToolFallbackRoot.js";
 import { ToolGroupContent, ToolGroupRoot, ToolGroupTrigger } from "./ToolGroup.js";
 import { RowIcon } from "../elements/RowIcon.js";
 import { TooltipIconButton } from "../elements/TooltipIconButton.js";
+import { UserBubble } from "../elements/UserBubble.js";
 import { Button } from "../../Button.js";
 import { Skeleton } from "../../Skeleton.js";
 import { cn } from "../../../utils/cn.js";
@@ -814,10 +815,13 @@ const UserMessage: FC = () => {
       <UserMessageAttachments />
 
       <div className="aui-user-message-content-wrapper relative col-start-2 min-w-0">
-        <div className="aui-user-message-content peer bg-muted text-foreground rounded-(--composer-radius) px-4 py-2 wrap-break-word empty:hidden">
+        <UserBubble
+          maxWidth="full"
+          className="aui-user-message-content peer has-[>[data-slot=bubble-content]:empty]:hidden"
+        >
           <MessagePrimitive.Parts components={{ Text: UserText, File: UserFilePart, Image: UserImagePart }} />
-        </div>
-        <div className="aui-user-action-bar-wrapper absolute start-0 top-1/2 -translate-x-full -translate-y-1/2 pe-2 peer-empty:hidden rtl:translate-x-full">
+        </UserBubble>
+        <div className="aui-user-action-bar-wrapper absolute start-0 top-1/2 -translate-x-full -translate-y-1/2 pe-2 peer-has-[>[data-slot=bubble-content]:empty]:hidden rtl:translate-x-full">
           <UserActionBar />
         </div>
       </div>

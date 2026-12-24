@@ -1,3 +1,4 @@
+import { CheckIcon, PencilIcon, RotateCcwIcon, Undo2Icon } from "lucide-react";
 import type { Meta, ReactRenderer } from "@storybook/react-vite";
 import type { StoryAnnotations } from "storybook/internal/types";
 import type { ComponentProps } from "react";
@@ -147,7 +148,10 @@ export const Controlled: Story = {
           </InputOTPGroup>
         </InputOTP>
         <output aria-label="Current code">{value}</output>
-        <Button onClick={() => setValue("")}>Reset code</Button>
+        <Button onClick={() => setValue("")}>
+          <Undo2Icon data-icon="inline-start" />
+          Reset code
+        </Button>
       </div>
     );
   },
@@ -174,7 +178,10 @@ export const DefaultValue: Story = {
             ))}
           </InputOTPGroup>
         </InputOTP>
-        <Button onClick={() => setDefaultValue("654321")}>Change initial code</Button>
+        <Button onClick={() => setDefaultValue("654321")}>
+          <PencilIcon data-icon="inline-start" />
+          Change initial code
+        </Button>
       </div>
     );
   },
@@ -376,8 +383,12 @@ export const Form: Story = {
             </FieldGroup>
           </CardContent>
           <CardFooter>
-            <Button type="submit">Verify code</Button>
+            <Button type="submit">
+              <CheckIcon data-icon="inline-start" />
+              Verify code
+            </Button>
             <Button type="reset" variant="outline">
+              <Undo2Icon data-icon="inline-start" />
               Reset
             </Button>
             <Button
@@ -389,6 +400,7 @@ export const Form: Story = {
                 setResult("Code resent");
               }}
             >
+              <RotateCcwIcon data-icon="inline-start" />
               Resend code
             </Button>
           </CardFooter>

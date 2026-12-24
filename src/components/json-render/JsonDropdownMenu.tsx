@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { useBoundProp } from "@json-render/react";
 import { type BaseComponentProps } from "@json-render/react";
+import { ChevronDownIcon } from "lucide-react";
 import { Button } from "../../index.js";
 import { DropdownMenu as DropdownMenuPrimitive } from "../../index.js";
 import { DropdownMenuContent } from "../../index.js";
@@ -23,7 +24,10 @@ export const JsonDropdownMenu = ({ props, bindings, emit }: BaseComponentProps<J
   if (!bindings?.value)
     return (
       <DropdownMenuPrimitive>
-        <DropdownMenuTrigger render={<Button variant="outline" />}>{props.label}</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={<Button variant="outline" />}>
+          {props.label}
+          <ChevronDownIcon data-icon="inline-end" aria-hidden="true" />
+        </DropdownMenuTrigger>
         <DropdownMenuContent>
           {items.map((item) => (
             <DropdownMenuItem
@@ -51,6 +55,7 @@ export const JsonDropdownMenu = ({ props, bindings, emit }: BaseComponentProps<J
           aria-labelledby={field.label ? `${labelId} ${labelId}-value` : undefined}
         >
           <span id={`${labelId}-value`}>{chosen?.label ?? "Choose…"}</span>
+          <ChevronDownIcon data-icon="inline-end" aria-hidden="true" />
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuRadioGroup

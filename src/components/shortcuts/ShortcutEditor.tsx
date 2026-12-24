@@ -19,7 +19,7 @@ import {
   DialogTitle,
 } from "../Dialog.js";
 import { Field, FieldLabel } from "../Field.js";
-import { Input } from "../Input.js";
+import { SearchField } from "../SearchField.js";
 import { OptionSelect } from "../OptionSelect.js";
 import { ScrollArea } from "../ScrollArea.js";
 import { Text } from "../Text.js";
@@ -200,14 +200,13 @@ export function ShortcutEditorPanel(): ReactElement {
           />
         </Field>
       )}
-      <Input
+      <SearchField
         ref={search}
-        type="search"
         className="shrink-0"
-        aria-label="Filter commands"
+        label="Filter commands"
         placeholder="Filter by name or shortcut…"
         value={query}
-        onChange={(event) => setQuery(event.currentTarget.value)}
+        onValueChange={setQuery}
       />
       {/* The scrollbar and the focus rings lie in the space around the panel, so the rows end where the field above does. */}
       <ScrollArea ref={list} className="-ms-1 -me-[min(0.625rem,var(--ag-panel-padding))] min-h-0 flex-1">

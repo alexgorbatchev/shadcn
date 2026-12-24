@@ -1,8 +1,9 @@
 import { clsx, type ClassValue } from "clsx";
 import { extendTailwindMerge } from "tailwind-merge";
 
-const mergeClasses = extendTailwindMerge({
+const mergeClasses = extendTailwindMerge<"text-trim">({
   extend: {
+    classGroups: { "text-trim": ["text-trim-cap", "control-text-trim"] },
     theme: {
       radius: ["mark"],
       spacing: [

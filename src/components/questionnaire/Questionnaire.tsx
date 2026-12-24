@@ -213,7 +213,10 @@ function QuestionnaireInput({
         data-density={density}
         data-slot="questionnaire-input"
         // Choices show an invalid answer with their border alone; the field does the same, so the spacing between them holds.
-        className={cn("aria-invalid:ring-0 aria-invalid:focus-visible:ring-1", className)}
+        className={cn(
+          "h-[max(var(--ag-control-h),24px)] aria-invalid:ring-0 aria-invalid:focus-visible:ring-1",
+          className,
+        )}
         render={<Input analytics={false} />}
         {...props}
         {...analyticsInput}

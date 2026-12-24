@@ -38,7 +38,8 @@ const buttonVariants = cva(
           "bg-success text-success-foreground hover:bg-success/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         warning:
           "bg-warning text-warning-foreground hover:bg-warning/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-        link: "text-primary underline-offset-4 hover:underline",
+        // The shadcn preset has a black or white primary colour, which alone does not tell a link from text.
+        link: "text-primary underline-offset-4 hover:underline in-data-[theme-preset=shadcn]:underline",
       },
       hitArea: { control: "", large: "relative touch-target-large" },
       size: {

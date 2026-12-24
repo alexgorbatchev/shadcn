@@ -6,8 +6,8 @@ export const cardBand = "px-panel-sm py-control-y";
 /** Divides two bands of one card. */
 export const cardDivider = "border-t border-border";
 export const floating = "bg-popover border border-frame-edge text-popover-foreground shadow-frame";
-export const field = "bg-secondary border border-input";
-export const fieldInteractive = "bg-secondary border border-input transition-colors hover:bg-accent";
+export const field = "bg-field border border-input";
+export const fieldInteractive = "bg-field border border-input transition-colors hover:bg-accent";
 export const labelSwap =
   "col-start-1 row-start-1 flex w-max items-center gap-1.5 leading-none transition-[opacity] duration-300 motion-reduce:transition-none";
 export const labelSwapIn = "opacity-100 ";

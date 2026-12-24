@@ -53,7 +53,7 @@ function Roadmap<T extends RoadmapItem>({
             <Button
               type="button"
               variant="link"
-              className="-mx-1 h-auto px-[calc(0.25rem-1px)] in-data-[theme-preset=shadcn]:underline"
+              className="-mx-1 h-auto px-[calc(0.25rem-1px)]"
               onClick={() => onItemSelect(item)}
             >
               {item.title}
@@ -89,7 +89,7 @@ function Roadmap<T extends RoadmapItem>({
                   <Button
                     type="button"
                     variant="link"
-                    className="-mx-1 px-[calc(0.25rem-1px)] in-data-[theme-preset=shadcn]:underline"
+                    className="-mx-1 px-[calc(0.25rem-1px)]"
                     onClick={() => onItemSelect(item)}
                   >
                     {item.title}

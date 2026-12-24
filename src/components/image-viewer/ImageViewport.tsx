@@ -57,12 +57,11 @@ type Gesture =
   | { kind: "pan"; pointerId: number; startX: number; startY: number; left: number; top: number; moved: boolean }
   | { kind: "pinch"; distance: number; scale: number };
 
-type ScrollEdge = "left" | "right" | "top" | "bottom";
+const SCROLL_EDGES = ["left", "right", "top", "bottom"] as const;
+type ScrollEdge = (typeof SCROLL_EDGES)[number];
 type ScrollHints = Record<ScrollEdge, boolean>;
 
 const NO_SCROLL_HINTS: ScrollHints = { left: false, right: false, top: false, bottom: false };
-
-const SCROLL_EDGES: readonly ScrollEdge[] = ["left", "right", "top", "bottom"];
 // The hint is a few pixels of a mid grey, which shows on light and dark pictures and leaves the picture itself untinted.
 const SCROLL_HINT_CLASSES: Record<ScrollEdge, string> = {
   left: "inset-y-0 left-0 w-1 bg-linear-to-r",
