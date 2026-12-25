@@ -9,6 +9,7 @@ import {
   PlusIcon,
   SquareIcon,
 } from "lucide-react";
+import { useDirection } from "@base-ui/react/direction-provider";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CarouselApi } from "../../carousel/types";
 import type { KeyboardEvent } from "react";
@@ -309,6 +310,8 @@ export const CancelledNextRtl: Story = { ...CancelledNext, decorators: VerticalR
 
 export const Api: Story = {
   render: function Render(args) {
+    const inheritedDirection = useDirection();
+    const direction = args.opts?.direction ?? inheritedDirection;
     const [api, setApi] = useState<CarouselApi>();
     const [count, setCount] = useState(3);
     const [snap, setSnap] = useState(1);
@@ -328,7 +331,7 @@ export const Api: Story = {
       };
     }, [api]);
     return (
-      <div className="flex flex-col items-start gap-panel p-12">
+      <div dir={direction} className="flex flex-col items-start gap-panel p-12">
         <Carousel {...args} setApi={setApi} className="w-64 max-w-full">
           <CarouselContent>
             {Array.from({ length: count }, (_, index) => (
@@ -352,7 +355,7 @@ export const Api: Story = {
             Add project
           </Button>
         </div>
-        <output aria-label="API selection">
+        <output dir="ltr" aria-label="API selection">
           {snap} of {snaps}
         </output>
       </div>
@@ -372,7 +375,20 @@ export const Api: Story = {
     await expect(canvas.getByRole("group", { name: "4 of 4" })).toHaveTextContent("Project 4");
   },
 };
-export const ApiRtl: Story = { ...Api, decorators: VerticalRtl.decorators };
+export const ApiRtl: Story = {
+  ...Api,
+  decorators: VerticalRtl.decorators,
+  play: async (context) => {
+    const button = within(context.canvasElement).getByRole("button", { name: "Go to last project" });
+    const chevron = button.querySelector("path");
+    await expect(chevron).not.toBeNull();
+    const tip = chevron!.getPointAtLength(chevron!.getTotalLength() / 2);
+    const tipX = new DOMPoint(tip.x, tip.y).matrixTransform(chevron!.getScreenCTM()!).x;
+    const { left, width } = chevron!.getBoundingClientRect();
+    await expect(tipX).toBeLessThan(left + width / 2);
+    await Api.play?.(context);
+  },
+};
 
 export const AutoplayPlugin: Story = {
   render: function Render(args) {
