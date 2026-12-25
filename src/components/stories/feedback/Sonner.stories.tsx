@@ -94,23 +94,25 @@ export const Compact: Story = {
 };
 export const Variants: Story = {
   render: (args) => (
-    <div className="flex flex-wrap gap-control-gap">
+    <>
       <Sonner {...args} />
-      <Button
-        onClick={() => {
-          toast.info("Information", { toasterId: args.id });
-          toast.warning("Warning", { toasterId: args.id });
-          toast.error("Error", { toasterId: args.id });
-        }}
-      >
-        <PlusIcon data-icon="inline-start" />
-        Create notifications
-      </Button>
-      <Button variant="outline" onClick={() => toast.dismiss()}>
-        <XIcon data-icon="inline-start" />
-        Dismiss notifications
-      </Button>
-    </div>
+      <div className="flex flex-wrap gap-control-gap">
+        <Button
+          onClick={() => {
+            toast.info("Information", { toasterId: args.id });
+            toast.warning("Warning", { toasterId: args.id });
+            toast.error("Error", { toasterId: args.id });
+          }}
+        >
+          <PlusIcon data-icon="inline-start" />
+          Create notifications
+        </Button>
+        <Button variant="outline" onClick={() => toast.dismiss()}>
+          <XIcon data-icon="inline-start" />
+          Dismiss notifications
+        </Button>
+      </div>
+    </>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -130,30 +132,32 @@ export const PromiseSuccess: Story = {
   render: function Render(args) {
     const [upload] = useState(() => Promise.withResolvers<string>());
     return (
-      <div className="flex flex-wrap gap-control-gap">
+      <>
         <Sonner {...args} />
-        <Button
-          onClick={() =>
-            toast.promise(upload.promise, {
-              toasterId: args.id,
-              loading: "Uploading",
-              success: (name) => `Uploaded ${name}`,
-              error: "Upload failed",
-            })
-          }
-        >
-          <UploadIcon data-icon="inline-start" />
-          Start upload
-        </Button>
-        <Button variant="outline" onClick={() => upload.resolve("report.csv")}>
-          <CheckIcon data-icon="inline-start" />
-          Complete upload
-        </Button>
-        <Button variant="outline" onClick={() => upload.reject(new Error("Upload failed"))}>
-          <XIcon data-icon="inline-start" />
-          Fail upload
-        </Button>
-      </div>
+        <div className="flex flex-wrap gap-control-gap">
+          <Button
+            onClick={() =>
+              toast.promise(upload.promise, {
+                toasterId: args.id,
+                loading: "Uploading",
+                success: (name) => `Uploaded ${name}`,
+                error: "Upload failed",
+              })
+            }
+          >
+            <UploadIcon data-icon="inline-start" />
+            Start upload
+          </Button>
+          <Button variant="outline" onClick={() => upload.resolve("report.csv")}>
+            <CheckIcon data-icon="inline-start" />
+            Complete upload
+          </Button>
+          <Button variant="outline" onClick={() => upload.reject(new Error("Upload failed"))}>
+            <XIcon data-icon="inline-start" />
+            Fail upload
+          </Button>
+        </div>
+      </>
     );
   },
   play: async ({ canvasElement }) => {
@@ -184,14 +188,16 @@ export const PromiseError: Story = {
 export const Cancel: Story = {
   render: function Render(args) {
     const [result, setResult] = useState<string>();
+    const dismissRequest = () => setResult("Request dismissed. Report kept.");
     return (
       <div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args} />
         <Button
           onClick={() => {
-            setResult("Awaiting decision");
-            toast("Delete report?", {
+            setResult(undefined);
+            toast("Report deletion requested", {
               toasterId: args.id,
+              description: "Closing this notice keeps the report.",
               cancel: {
                 label: (
                   <>
@@ -201,7 +207,8 @@ export const Cancel: Story = {
                 ),
                 onClick: () => setResult("Report kept"),
               },
-              onDismiss: () => setResult("Request dismissed"),
+              onDismiss: dismissRequest,
+              onAutoClose: dismissRequest,
             });
           }}
         >
@@ -216,14 +223,20 @@ export const Cancel: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Request deletion" }));
+    const trigger = canvas.getByRole("button", { name: "Request deletion" });
+    const result = canvas.getByLabelText("Deletion result");
+    await userEvent.click(trigger);
+    const request = await canvas.findByText("Report deletion requested");
+    const description = canvas.getByText("Closing this notice keeps the report.");
+    await waitFor(() => expect(description).toBeVisible());
     await userEvent.click(await canvas.findByRole("button", { name: "Keep report" }));
-    await expect(canvas.getByLabelText("Deletion result")).toHaveTextContent("Report kept");
-    await waitFor(() => expect(canvas.queryByText("Delete report?")).toBeNull());
-    await userEvent.click(canvas.getByRole("button", { name: "Request deletion" }));
-    await expect(canvas.getByLabelText("Deletion result")).toHaveTextContent("Awaiting decision");
+    await expect(result).toHaveTextContent("Report kept");
+    await waitFor(() => expect(request).not.toBeInTheDocument());
+    await userEvent.click(trigger);
+    await expect(result).toBeEmptyDOMElement();
     await userEvent.click(await canvas.findByRole("button", { name: "Close toast" }));
-    await waitFor(() => expect(canvas.queryByText("Delete report?")).toBeNull());
+    await expect(result).toHaveTextContent("Request dismissed. Report kept.");
+    await waitFor(() => expect(canvas.queryByText("Report deletion requested")).toBeNull());
   },
 };
 

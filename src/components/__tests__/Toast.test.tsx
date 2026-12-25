@@ -87,6 +87,28 @@ test("high-priority Toast supports native keyboard entry and dismissal", async (
   await expect.element(notification).not.toBeInTheDocument();
 });
 
+test("a short toast description fits beside its close button on a phone", async () => {
+  await page.viewport(316, 568);
+  const manager = createToastManager();
+  const screen = await render(
+    <DensityProvider density="touch">
+      <ToastToaster toastManager={manager} timeout={0}>
+        <Button
+          onClick={() => manager.add({ title: "Saved", description: "Your changes are saved.", type: "success" })}
+        >
+          Save changes
+        </Button>
+      </ToastToaster>
+    </DensityProvider>,
+  );
+  await screen.getByRole("button", { name: "Save changes" }).click();
+  const description = page.getByText("Your changes are saved.", { exact: true });
+  await expect.element(description).toBeVisible();
+  await description.element().ownerDocument.fonts.ready;
+  const text = description.element();
+  expect(text.getBoundingClientRect().height).toBeCloseTo(parseFloat(getComputedStyle(text).lineHeight), 0);
+});
+
 test("native pointer swipe dismisses Toast", async () => {
   await page.viewport(390, 760);
   const manager = createToastManager();

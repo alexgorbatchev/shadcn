@@ -85,13 +85,17 @@ export const Open: Story = {
 };
 export const Confirm: Story = {
   play: async ({ canvasElement, userEvent }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Delete project" }));
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole("button", { name: "Delete project" });
+    await userEvent.click(trigger);
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("alertdialog", {
       name: "Delete this project?",
     });
     await userEvent.click(within(dialog).getByRole("button", { name: "Delete" }));
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
-    await expect(within(canvasElement).getByRole("status")).toHaveTextContent("Project deleted.");
+    const status = canvas.getByRole("status");
+    await expect(status).toHaveTextContent("Project deleted.");
+    await expect(status.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom).toBeGreaterThan(2);
   },
 };
 type PermissionConfirmationProps = Pick<ComponentProps<typeof AlertDialog>, "onOpenChange"> &

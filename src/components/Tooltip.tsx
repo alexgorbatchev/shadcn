@@ -5,10 +5,12 @@ import { usePortalContainer } from "../hooks/usePortalContainer.js";
 import { usePortalNode } from "../hooks/usePortalNode.js";
 import { PortalProvider } from "./PortalProvider.js";
 import type { IDensityProps } from "../density/types.js";
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import { Tooltip as TooltipPrimitive } from "@base-ui/react/tooltip";
 import { useDirection } from "./DirectionProvider.js";
 import { cn } from "../utils/cn.js";
+
+const HORIZONTAL_COLLISION_PADDING = 16;
 
 function TooltipProvider({ delay = 0, ...props }: TooltipPrimitive.Provider.Props): ReactElement {
   return <TooltipPrimitive.Provider data-slot="tooltip-provider" delay={delay} {...props} />;
@@ -62,6 +64,13 @@ function TooltipContent({
           alignOffset={alignOffset}
           side={side}
           sideOffset={sideOffset}
+          collisionPadding={{
+            top: 5,
+            bottom: 5,
+            left: HORIZONTAL_COLLISION_PADDING,
+            right: HORIZONTAL_COLLISION_PADDING,
+          }}
+          style={{ "--tooltip-viewport-gutters": `${2 * HORIZONTAL_COLLISION_PADDING}px` } as CSSProperties}
           className="isolate "
         >
           <TooltipPrimitive.Popup
@@ -69,7 +78,7 @@ function TooltipContent({
             data-slot="tooltip-content"
             className={(state) =>
               cn(
-                "inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-control-gap rounded-md border border-frame-edge shadow-frame bg-popover px-3 py-1.5 font-sans text-xs text-popover-foreground has-data-[slot=kbd]:pe-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **: **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+                "inline-flex w-fit max-w-[min(var(--container-xs),calc(100dvw-var(--tooltip-viewport-gutters)),var(--available-width,100dvw))] origin-(--transform-origin) items-center gap-control-gap rounded-md border border-frame-edge shadow-frame bg-popover px-3 py-1.5 font-sans text-xs wrap-anywhere text-popover-foreground has-data-[slot=kbd]:pe-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **: **:data-[slot=kbd]:rounded-sm data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
                 typeof className === "function" ? className(state) : className,
               )
             }

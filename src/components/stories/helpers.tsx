@@ -213,7 +213,7 @@ export function DeleteConfirmationExample(props: ComponentProps<typeof AlertDial
   const [isDeleted, setIsDeleted] = useState(false);
   const [isOpen, setIsOpen] = useState(props.defaultOpen ?? false);
   return (
-    <>
+    <div className="flex flex-col items-start gap-control-gap">
       <AlertDialog
         {...props}
         open={props.open ?? isOpen}
@@ -250,7 +250,7 @@ export function DeleteConfirmationExample(props: ComponentProps<typeof AlertDial
         </AlertDialogContent>
       </AlertDialog>
       {isDeleted && <p role="status">Project deleted.</p>}
-    </>
+    </div>
   );
 }
 

@@ -180,7 +180,7 @@ function ToastList(): ReactElement {
     <>
       {toasts.map((toastItem) => (
         <Toast key={toastItem.id} toast={toastItem}>
-          <ToastContent>
+          <ToastContent className="max-sm:px-panel-sm">
             <span
               data-slot="toast-icon"
               className="mt-[calc((1lh-1rem)/2)] shrink-0 self-start empty:hidden [&_svg]:size-4"
