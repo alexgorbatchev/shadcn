@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { userEvent } from "vitest/browser";
-import { THEME_PRESETS } from "../../theme/constants";
+import { DEFAULT_THEME_PRESET, THEME_PRESETS } from "../../theme/constants";
 import type { Density } from "../../density/types";
 import { Badge } from "../Badge";
 import { Alert, AlertDescription, AlertTitle } from "../Alert";
@@ -166,8 +166,8 @@ test("valid fields draw equally prominent focus indicators", async () => {
 });
 
 const INVALID_FOCUS_CONFIGURATIONS = [
-  ["devhost", "light"],
-  ["devhost", "dark"],
+  [DEFAULT_THEME_PRESET, "light"],
+  [DEFAULT_THEME_PRESET, "dark"],
   ["shadcn", "light"],
   ["shadcn", "dark"],
   ["nord", "light"],
