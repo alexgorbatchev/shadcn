@@ -1,4 +1,5 @@
 import { within } from "storybook/test";
+import { boundaryContrast, minimumBoundaryContrast } from "../../../../../../.storybook/controlBoundary.js";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, userEvent, fn } from "storybook/test";
 import { ReasoningPreviewFixture } from "../fixtures/reasoning.js";
@@ -25,8 +26,11 @@ export const Default: Story = {
   args: {},
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Reasoning" }));
+    const trigger = canvas.getByRole("button", { name: "Reasoning" });
+    await expect(boundaryContrast(trigger)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+    await userEvent.click(trigger);
     await waitFor(() => expect(canvas.getByText("Inspect the package manifest")).toBeVisible());
+    await expect(boundaryContrast(trigger)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
     await expect(canvas.getByRole("button", { name: "Reasoning" })).toHaveAttribute("aria-expanded", "true");
   },
 };

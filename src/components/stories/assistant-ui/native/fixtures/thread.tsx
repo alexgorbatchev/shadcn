@@ -5,7 +5,16 @@ import { Thread } from "../../../../assistant-ui/native/Thread.js";
 import { Button } from "../../../../Button.js";
 import type { ThreadMessageLike } from "@assistant-ui/react";
 import type { ThreadGroupPart } from "../../../../assistant-ui/native/Thread.js";
-import { CheckIcon, ChevronDownIcon, ListIcon, PaperclipIcon, TextCursorInputIcon } from "lucide-react";
+import { disclosureTrigger } from "../../../../assistant-ui/elements/disclosureTrigger.js";
+import { RowIcon } from "../../../../assistant-ui/elements/RowIcon.js";
+import {
+  CheckIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ListIcon,
+  PaperclipIcon,
+  TextCursorInputIcon,
+} from "lucide-react";
 
 const image = `data:image/svg+xml;base64,${btoa('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" fill="navy"/></svg>')}`;
 
@@ -129,20 +138,27 @@ export const fixture_groupedMessage: readonly ThreadMessageLike[] = [
   },
 ];
 
-export function ThreadReasoningFixture({ children, group }: PropsWithChildren<IThreadGroupFixtureProps>): ReactElement {
+function ThreadReviewGroup({ children, label }: PropsWithChildren<{ label: string }>): ReactElement {
   return (
-    <details>
-      <summary>Review reasoning ({group.indices.length})</summary>
-      {children}
+    <details className="group/review py-1">
+      <summary className={`${disclosureTrigger} w-fit list-none items-start [&::-webkit-details-marker]:hidden`}>
+        <RowIcon>
+          <ChevronRightIcon
+            aria-hidden
+            className="size-4 group-open/review:rotate-90 rtl:rotate-180 rtl:group-open/review:rotate-90"
+          />
+        </RowIcon>
+        {label}
+      </summary>
+      <div className="pt-1 ps-7">{children}</div>
     </details>
   );
 }
 
+export function ThreadReasoningFixture({ children, group }: PropsWithChildren<IThreadGroupFixtureProps>): ReactElement {
+  return <ThreadReviewGroup label={`Review reasoning (${group.indices.length})`}>{children}</ThreadReviewGroup>;
+}
+
 export function ThreadToolsFixture({ children, group }: PropsWithChildren<IThreadGroupFixtureProps>): ReactElement {
-  return (
-    <details>
-      <summary>Review tools ({group.indices.length})</summary>
-      {children}
-    </details>
-  );
+  return <ThreadReviewGroup label={`Review tools (${group.indices.length})`}>{children}</ThreadReviewGroup>;
 }

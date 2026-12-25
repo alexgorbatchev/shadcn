@@ -32,7 +32,7 @@ function MessageScrollerViewport({ density, className, ...props }: MessageScroll
       data-slot="message-scroller-viewport"
       data-density={density}
       className={cn(
-        "col-start-1 row-start-1 size-full min-h-0 min-w-0 scroll-fade-y [--scroll-fade-size:0.75rem] [--scroll-fade-reveal:1rem] [scrollbar-width:thin] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain contain-content focus-visible:-outline-offset-2 data-autoscrolling:[scrollbar-color:transparent_transparent] data-pending-scroll:invisible",
+        "col-start-1 row-start-1 size-full min-h-0 min-w-0 scroll-fade-y [--scroll-fade-size:2px] [--scroll-fade-reveal:1rem] [scrollbar-width:thin] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain contain-content focus-visible:-outline-offset-2 data-autoscrolling:[scrollbar-color:transparent_transparent] data-pending-scroll:invisible",
         className,
       )}
       {...props}

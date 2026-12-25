@@ -323,7 +323,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
         ref={mergedViewportRef}
         data-slot="aui_thread-viewport"
         render={
-          <div className="group/thread-viewport relative flex min-h-0 flex-1 flex-col overflow-auto scroll-pt-4 scroll-fade-y [--scroll-fade-size:0.75rem] [--scroll-fade-reveal:1rem] focus-visible:mask-none [scroll-padding-bottom:calc(var(--thread-footer-inset,0px)+4px)] focus-visible:-outline-offset-2" />
+          <div className="group/thread-viewport relative flex min-h-0 flex-1 flex-col overflow-auto scroll-pt-4 scroll-fade-y [--scroll-fade-size:2px] [--scroll-fade-reveal:1rem] focus-visible:mask-none [scroll-padding-bottom:calc(var(--thread-footer-inset,0px)+4px)] focus-visible:-outline-offset-2" />
         }
       >
         <div
@@ -365,7 +365,9 @@ const ThreadRoot: FC<ThreadRootContract> = ({
             <div
               className={cn(
                 "grid grid-cols-[minmax(0,1fr)] items-end",
-                !isEmpty && "grid-cols-[minmax(0,1fr)_44px] gap-1",
+                // In a shallow thread the jump action shares a row with the input. Give its space back at the end.
+                !isEmpty &&
+                  "grid-cols-[minmax(0,1fr)_44px] gap-1 group-data-short-viewport/thread-viewport:has-[>button:disabled]:grid-cols-[minmax(0,1fr)]",
               )}
             >
               <Composer autoFocus={autoFocus} inputRef={composerInputRef} />
@@ -538,7 +540,7 @@ const ThreadScrollToBottom: FC = () => {
         tooltip="Scroll to bottom"
         variant="default"
         hitArea="large"
-        className="mb-2 justify-self-center group-data-short-viewport/thread-viewport:mb-0 group-data-short-viewport/thread-viewport:self-center disabled:invisible"
+        className="mb-2 justify-self-center group-data-short-viewport/thread-viewport:mb-0 group-data-short-viewport/thread-viewport:self-center group-data-short-viewport/thread-viewport:disabled:hidden disabled:invisible"
       >
         <ArrowDownIcon aria-hidden="true" className="size-4 shrink-0" />
       </TooltipIconButton>

@@ -87,6 +87,10 @@ test("keyboard focus reveals the complete transcript actions in a 140px touch th
   const input = screen.getByRole("textbox", { name: "Message input" });
   await expect.element(input).toHaveFocus();
   const viewport = threadViewport(input.element().ownerDocument);
+  const field = input.element();
+  const lineHeight = Number.parseFloat(getComputedStyle(field).lineHeight);
+  // The hidden jump action leaves enough room for the prompt on one line.
+  await expect.poll(() => field.scrollHeight).toBeLessThan(lineHeight * 2);
   for (const name of ["More", "Refresh", "Copy"]) {
     await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
     const action = screen.getByRole("button", { name, exact: true });

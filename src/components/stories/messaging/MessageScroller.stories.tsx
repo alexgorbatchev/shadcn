@@ -70,11 +70,12 @@ function Controls({ isSystemMarker = false }: { isSystemMarker?: boolean }): Rea
             {currentAnchorId ?? "None"}
           </output>
         </dd>
-        <dt className="text-muted-foreground">Visible replies</dt>
+        <dt className="text-muted-foreground">Replies in view</dt>
         <dd>
           <output aria-label="Visible replies" className="wrap-anywhere">
             {visibleMessageIds.join(", ") || "None"}
           </output>
+          <span className="block text-xs text-muted-foreground">Includes partial rows</span>
         </dd>
         <dt className="text-muted-foreground">Search result</dt>
         <dd>
