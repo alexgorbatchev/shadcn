@@ -74,7 +74,7 @@ function hasSidewaysScroll(canvasElement: HTMLElement): boolean {
 
 /** Four levels fit a reading column side by side. */
 export const Default: Story = {
-  parameters: { wide: true },
+  tags: ["wide"],
   play: async ({ canvasElement, userEvent }) => {
     onChange.mockClear();
     const canvas = within(canvasElement);
@@ -111,7 +111,8 @@ export const ThreeLevels: Story = {
   args: {
     nodes: [answered("a", "First", "Done", [waiting("b", "Second", [later("c", "Third"), later("d", "Fourth")])])],
   },
-  parameters: { wide: true, width: "36rem" },
+  tags: ["wide"],
+  parameters: { width: "36rem" },
   play: async ({ canvasElement }) => {
     await expect(boxOf(canvasElement, "Third").left).toBeGreaterThan(boxOf(canvasElement, "Second").right);
     await expect(boxOf(canvasElement, "Fourth").top).toBeGreaterThanOrEqual(boxOf(canvasElement, "Third").bottom);

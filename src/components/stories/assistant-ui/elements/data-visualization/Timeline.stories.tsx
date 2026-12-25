@@ -54,7 +54,7 @@ export const AllEventsByDefault: Story = {
 };
 
 export const Itinerary: Story = {
-  parameters: { wide: true },
+  tags: ["wide"],
   args: {
     fullWidth: true,
     "aria-label": "Itinerary",

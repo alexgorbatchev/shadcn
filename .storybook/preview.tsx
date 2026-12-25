@@ -96,7 +96,7 @@ const preview: Preview = {
     (Story, context) => (
       <PreviewFrame
         embedded={isEmbedded()}
-        wide={context.tags.includes("landing") || context.tags.includes("wide") || context.parameters.wide === true}
+        wide={context.tags.includes("landing") || context.tags.includes("wide")}
         preset={THEME_PRESETS.find(({ value }) => value === context.globals.preset)?.value}
         theme={context.globals.theme === "light" ? "light" : context.globals.theme === "system" ? "system" : "dark"}
         density={

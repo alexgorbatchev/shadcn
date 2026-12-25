@@ -284,7 +284,6 @@ export const StatefulPanels: Story = {
 
 /** A trailing dock: no divider while closed, bounded widths, and Expand to its maximum and back. */
 export const Dock: Story = {
-  parameters: { wide: true },
   render: function Example(args) {
     const key = useId();
     const [open, setOpen] = useState(false);

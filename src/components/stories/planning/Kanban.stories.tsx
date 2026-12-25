@@ -51,7 +51,7 @@ type Story = StoryAnnotations<ReactRenderer, StoryArgs>;
 // These examples demonstrate side-by-side columns even when the Docs frame is narrower than the board.
 const wideBoardWidth = "max(1000px, 48rem)";
 const wideBoard = {
-  parameters: { wide: true },
+  tags: ["wide"],
   decorators: [
     (Story) => (
       <ScrollableExample label="Wide board preview" hint="Scroll to see all three columns">
