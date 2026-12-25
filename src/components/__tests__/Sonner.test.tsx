@@ -1,3 +1,4 @@
+import { XIcon } from "lucide-react";
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { page } from "vitest/browser";
@@ -129,15 +130,15 @@ test("density changes preserve the running automatic-close timer", async () => {
   await expect.element(screen.getByText("Density timer")).not.toBeInTheDocument();
 });
 
-test.each(["dark", "light"] as const)("close control follows the ghost button palette in %s", async (theme) => {
+test.each(["dark", "light"] as const)("close control follows the outline button palette in %s", async (theme) => {
   await page.viewport(1200, 800);
   const screen = await render(
     <ThemeProvider forcedTheme={theme}>
       <div className="flex flex-col gap-4 p-32 text-popover-foreground">
         <Sonner id={theme} duration={Infinity} closeButton />
         <Button onClick={() => toast.success("Palette notification", { toasterId: theme })}>Create notification</Button>
-        <Button variant="ghost" size="icon-sm" aria-label="Reference close">
-          ×
+        <Button variant="outline" size="icon-sm" aria-label="Reference close">
+          <XIcon />
         </Button>
       </div>
     </ThemeProvider>,

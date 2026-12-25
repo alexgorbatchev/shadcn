@@ -3,6 +3,8 @@ import { strict as assert } from "node:assert";
 import { basename } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { normalizePath } from "vite";
+import type { Renderer } from "storybook/internal/types";
+import type { PreviewWeb } from "storybook/preview-api";
 
 let server: ReturnType<typeof Bun.serve> | undefined;
 let browser: Browser | undefined;
@@ -56,7 +58,12 @@ test("standalone preview serves the LLM index and all linked pages", async () =>
 test("a focused verification code stays inside the page when the viewport narrows", async () => {
   await checkStory("alexgorbatchev-shadcn-components-forms-inputotp--default", async (page) => {
     const code = page.getByRole("textbox", { name: "Verification code" });
-    await page.waitForFunction(() => document.querySelector("input")?.value === "12345");
+    // The play function types past five digits and then deletes the last one.
+    await page.waitForFunction(() => {
+      const render = (window.__STORYBOOK_PREVIEW__ as PreviewWeb<Renderer> | undefined)?.currentRender;
+      return render && "phase" in render && render.phase === "finished";
+    });
+    expect(await code.inputValue()).toBe("12345");
     await code.focus();
     await page.setViewportSize({ width: 320, height: 844 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);

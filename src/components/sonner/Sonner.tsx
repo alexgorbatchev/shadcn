@@ -133,7 +133,7 @@ function Sonner({
               buttonVariants({ variant: "outline", size: "icon-sm", hitArea: "large" }),
               "relative order-last shrink-0 [&_svg]:size-4",
               "[[data-sonner-toast]:has(>[data-button])>&]:ms-[max(0px,calc((46px-var(--ag-control-h))/2-var(--ag-control-gap)))]",
-              "border-input! bg-popover! text-muted-foreground! hover:bg-muted! hover:text-foreground! focus-visible:border-ring!",
+              "border-input! bg-background! text-foreground! hover:bg-muted! focus-visible:border-ring!",
               // Sonner writes data-disabled="false" on its enabled close button.
               "data-[disabled=false]:border-solid!",
               toastOptions?.classNames?.closeButton,

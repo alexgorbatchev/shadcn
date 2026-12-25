@@ -253,7 +253,13 @@ function SidebarTrigger({
       hitArea="large"
       density={density}
       aria-expanded={isMobile ? openMobile : open}
-      className={className}
+      // The panel itself indicates that it is open. Keep the border at rest and reserve the fill for hover.
+      className={(state) =>
+        cn(
+          "aria-expanded:bg-transparent aria-expanded:hover:bg-muted",
+          typeof className === "function" ? className(state) : className,
+        )
+      }
       onClick={(event) => {
         onClick?.(event);
         if (!event.defaultPrevented) toggleSidebar();

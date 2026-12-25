@@ -25,6 +25,10 @@ test("an open sidebar's trigger has no fill at rest and fills under the pointer"
   const trigger = screen.getByRole("button", { name: "Toggle Sidebar" });
 
   await expect.element(trigger).toHaveAttribute("aria-expanded", "true");
+  const style = getComputedStyle(trigger.element());
+  expect(style.borderStyle).toBe("solid");
+  expect(style.borderWidth).toBe("1px");
+  expect(style.borderColor).not.toBe(transparent);
   await expect.poll(() => getComputedStyle(trigger.element()).backgroundColor).toBe(transparent);
 
   await trigger.hover();

@@ -153,7 +153,8 @@ test("the zoom controls stay inside a narrow viewer at touch density, with the s
 });
 
 test("the open scale menu covers the chart's pinned task column", async () => {
-  await page.viewport(390, 800);
+  // A 320px page with panel padding leaves 272px, where the menu actually overlaps the pinned column.
+  await page.viewport(272, 800);
   const screen = await render(
     <Stage density="touch">
       <Gantt

@@ -95,10 +95,14 @@ export function AudioPlayer({ src, title, artwork, durationMs, captions, ...prop
         >
           {playing ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
         </Button>
-        <span className="min-w-0 flex-1 truncate text-base font-medium">{displayTitle}</span>
-        <span className="shrink-0 text-sm whitespace-nowrap text-muted-foreground tabular-nums">
-          {formatMediaDuration(currentTime)}&nbsp;/ {durationLabel}
-        </span>
+        <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="line-clamp-2 min-w-0 grow text-base font-medium wrap-anywhere" title={displayTitle}>
+            {displayTitle}
+          </span>
+          <span className="shrink-0 text-sm whitespace-nowrap text-muted-foreground tabular-nums">
+            {formatMediaDuration(currentTime)}&nbsp;/ {durationLabel}
+          </span>
+        </div>
       </div>
       <Slider
         analytics={false}
