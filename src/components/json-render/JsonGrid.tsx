@@ -8,6 +8,13 @@ const GAP_STEPS: Record<string, number> = { sm: 2, md: 3, lg: 4, xl: 6 };
 /** The narrowest a column may get before the grid shows fewer columns: the library Grid's sizes, else 240 px. */
 const MIN_COLUMN_WIDTHS: Record<string, string> = { xs: "8rem", sm: "12rem", md: "16rem", lg: "22rem" };
 const DEFAULT_MIN_COLUMN_WIDTH = "240px";
+const ALIGNMENTS = {
+  start: "items-start",
+  center: "items-center",
+  end: "items-end",
+  stretch: "items-stretch",
+  baseline: "items-baseline",
+};
 
 /**
  * A grid of at most `columns` equal columns, each at least `minColumnWidth` wide (240 px by default): the grid shows
@@ -24,7 +31,7 @@ export const JsonGrid = ({ props, children }: BaseComponentProps<JsonProps<"Grid
   return (
     <div
       data-slot="json-grid"
-      className={cn("grid w-full min-w-0", props.className)}
+      className={cn("grid w-full min-w-0", props.align && ALIGNMENTS[props.align], props.className)}
       style={{ gap, gridTemplateColumns: `repeat(auto-fill, ${track})` }}
     >
       {children}

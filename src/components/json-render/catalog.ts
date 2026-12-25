@@ -60,6 +60,7 @@ export const componentDefinitions = {
   Grid: {
     props: z.object({
       columns: z.number().nullable().describe("The most columns to show, 1-6."),
+      align: z.enum(["start", "center", "end", "stretch", "baseline"]).nullish().describe("Alignment within each row."),
       minColumnWidth: z
         .enum(["xs", "sm", "md", "lg"])
         .nullable()
@@ -394,12 +395,13 @@ export const componentDefinitions = {
   Button: {
     props: z.object({
       label: z.string(),
+      icon: z.enum(["panel-top", "panel-bottom", "trash", "refresh-cw"]).nullish().describe("Leading action icon."),
       variant: z.enum(["primary", "secondary", "danger"]).nullable(),
       disabled: z.boolean().nullable(),
     }),
     events: ["press"],
     description: "Clickable button. Bind on.press for handler.",
-    example: { label: "Submit", variant: "primary" },
+    example: { label: "Sync records", variant: "secondary", icon: "refresh-cw" },
   },
 
   Link: {

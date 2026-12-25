@@ -139,8 +139,8 @@ export const Overlays: Story = {
             ],
           },
         },
-        collapse: { type: "Collapsible", props: { title: "Expand section", defaultOpen: false }, children: ["text"] },
-        text: { type: "Text", props: { text: "Collapsed content" } },
+        collapse: { type: "Collapsible", props: { title: "Import options", defaultOpen: false }, children: ["text"] },
+        text: { type: "Text", props: { text: "Existing records are kept during import." } },
         tooltip: { type: "Tooltip", props: { content: "Keyboard help", text: "Help trigger" } },
         popover: { type: "Popover", props: { trigger: "Show popover", content: "Popover content" } },
         dropdown: {
@@ -158,8 +158,10 @@ export const Overlays: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "More" }));
     await expect(canvas.getByText("Expanded details")).toBeVisible();
     await expect(canvas.getByText("More details")).toBeVisible();
-    await userEvent.click(canvas.getByRole("button", { name: "Expand section" }));
-    await expect(canvas.getByText("Collapsed content")).toBeVisible();
+    const section = canvas.getByRole("button", { name: "Import options" });
+    await userEvent.click(section);
+    await expect(section).toHaveAttribute("aria-expanded", "true");
+    await expect(canvas.getByText("Existing records are kept during import.")).toBeVisible();
     await userEvent.hover(canvas.getByRole("button", { name: "Help trigger" }));
     await waitFor(() =>
       expect(document.querySelector('[data-slot="tooltip-content"]')).toHaveTextContent("Keyboard help"),
@@ -183,12 +185,17 @@ export const Display: Story = {
         card: {
           type: "Card",
           props: { title: "Archive", description: "Rendered from JSON", maxWidth: "full" },
-          children: ["grid", "table", "progress", "spinner", "skeleton", "separator", "carousel"],
+          children: ["measurementHeading", "grid", "table", "progress", "spinner", "skeleton", "separator", "carousel"],
+        },
+        measurementHeading: {
+          type: "Grid",
+          props: { columns: 2, align: "baseline" },
+          children: ["heading", "text"],
         },
         grid: {
           type: "Grid",
           props: { columns: 2 },
-          children: ["heading", "text", "badge", "alert", "avatar", "image", "link", "button"],
+          children: ["badge", "alert", "avatar", "image", "link", "button"],
         },
         heading: { type: "Heading", props: { text: "Measurements", level: "h2" } },
         text: { type: "Text", props: { text: "Last updated today", variant: "muted" } },
@@ -205,7 +212,7 @@ export const Display: Story = {
           },
         },
         link: { type: "Link", props: { label: "Read documentation", href: "#docs" } },
-        button: { type: "Button", props: { label: "Sync records", variant: "secondary" } },
+        button: { type: "Button", props: { label: "Sync records", variant: "secondary", icon: "refresh-cw" } },
         table: {
           type: "Table",
           props: { caption: "Measurements", columns: ["Day", "Score"], rows: [["Monday", "80"]] },
@@ -239,7 +246,9 @@ export const Display: Story = {
     await expect(canvas.getByRole("table")).toHaveTextContent("Monday80");
     await expect(canvas.getByRole("alert")).toHaveTextContent("SyncedAll records imported");
     await expect(canvas.getByRole("link", { name: "Read documentation" })).toHaveAttribute("href", "#docs");
-    await userEvent.click(canvas.getByRole("button", { name: "Sync records" }));
+    const sync = canvas.getByRole("button", { name: "Sync records" });
+    await expect(sync.querySelector("svg")).toBeVisible();
+    await userEvent.click(sync);
     await expect(canvas.getByRole("status", { name: "Loading records" })).toBeVisible();
     // The badge keeps its one-line height beside the taller alert.
     const alert = canvas.getByRole("alert").getBoundingClientRect();
@@ -415,7 +424,7 @@ export const PaginationAndDialog: Story = {
         pagination: { type: "Pagination", props: { page: { $bindState: "/page" }, totalPages: 20 } },
         open: {
           type: "Button",
-          props: { label: "Open dialog" },
+          props: { label: "Open dialog", icon: "panel-top" },
           on: { press: { action: "setState", params: { statePath: "/show", value: true } } },
         },
         dialog: {
@@ -424,7 +433,7 @@ export const PaginationAndDialog: Story = {
         },
         openDrawer: {
           type: "Button",
-          props: { label: "Open drawer" },
+          props: { label: "Open drawer", icon: "panel-bottom" },
           on: { press: { action: "setState", params: { statePath: "/drawer", value: true } } },
         },
         drawer: {
@@ -580,7 +589,7 @@ export const InitialSelections: Story = {
           props: { name: "Ada", size: "sm", src: new URL("../fixtures/avatar.svg", import.meta.url).href },
         },
         spinner: { type: "Spinner", props: { size: "lg", label: "Large loader" } },
-        button: { type: "Button", props: { label: "Delete", variant: "danger", disabled: true } },
+        button: { type: "Button", props: { label: "Delete", variant: "danger", icon: "trash", disabled: true } },
       },
     },
   },
@@ -604,7 +613,9 @@ export const InitialSelections: Story = {
     await expect(canvas.getByRole("slider", { name: "Value" })).toHaveAttribute("aria-valuenow", "20");
     await userEvent.click(canvas.getByRole("button", { name: "Single details" }));
     await expect(canvas.getByText("Single expanded")).toBeVisible();
-    await expect(canvas.getByRole("button", { name: "Delete" })).toBeDisabled();
+    const deleteButton = canvas.getByRole("button", { name: "Delete" });
+    await expect(deleteButton).toBeDisabled();
+    await expect(deleteButton.querySelector("svg")).toBeVisible();
   },
 };
 
@@ -805,10 +816,6 @@ function GridReflowExample(): ReactElement {
   );
 }
 
-/**
- * Grid stacks by its own width, not the viewport's: `columns` is a maximum, and the grid shows only as many columns as
- * fit at 240 px each, so cards never squeeze into unreadable slivers or clip their badges on a phone.
- */
 /** Tabs wider than a phone scroll within the page, and a tab reached by keyboard comes into view. */
 export const WideTabsOnPhone: Story = {
   args: {
@@ -832,7 +839,7 @@ export const WideTabsOnPhone: Story = {
   },
   decorators: [
     (Story) => (
-      <div data-testid="phone" className="w-80">
+      <div data-testid="phone" className="w-full max-w-80">
         <Story />
       </div>
     ),
@@ -841,17 +848,34 @@ export const WideTabsOnPhone: Story = {
     const canvas = within(canvasElement);
     const phone = canvas.getByTestId("phone");
     await expect(phone.scrollWidth).toBeLessThanOrEqual(phone.clientWidth + 4);
+    const first = canvas.getByRole("tab", { name: "Summary" });
     const last = canvas.getByRole("tab", { name: "Phases and open questions" });
+    const scroller = first.closest('[data-slot="json-tabs-scroller"]')!;
+    const expectRingSpace = async (tab: HTMLElement): Promise<void> => {
+      const frame = scroller.getBoundingClientRect();
+      const bounds = tab.getBoundingClientRect();
+      await expect(bounds.left - frame.left).toBeGreaterThanOrEqual(3);
+      await expect(frame.right - bounds.right).toBeGreaterThanOrEqual(3);
+    };
     await expect(last.getBoundingClientRect().right).toBeGreaterThan(phone.getBoundingClientRect().right);
-    await userEvent.click(canvas.getByRole("tab", { name: "Summary" }));
+    await userEvent.tab();
+    await expect(first).toHaveFocus();
+    await expectRingSpace(first);
     await userEvent.keyboard("{End}");
     await waitFor(() => expect(last).toHaveFocus());
-    await waitFor(() =>
-      expect(last.getBoundingClientRect().right).toBeLessThanOrEqual(phone.getBoundingClientRect().right + 4),
-    );
+    await waitFor(() => expectRingSpace(last));
+    await userEvent.keyboard("{ArrowLeft}");
+    await expectRingSpace(canvas.getByRole("tab", { name: "Task lifecycle" }));
+    await userEvent.keyboard("{Home}");
+    await expect(first).toHaveFocus();
+    await waitFor(() => expectRingSpace(first));
   },
 };
 
+/**
+ * Grid stacks by its own width. The column count is a maximum, and the grid shows only as many columns as fit at
+ * 240 px each so cards stay readable and their badges fit on a phone.
+ */
 export const GridReflow: Story = {
   render: () => <GridReflowExample />,
   play: async ({ canvasElement }) => {

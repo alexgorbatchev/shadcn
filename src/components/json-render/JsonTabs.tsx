@@ -35,7 +35,7 @@ export const JsonTabs = ({ props, children, bindings, emit }: BaseComponentProps
       {/* Tabs wider than the page scroll sideways here instead of widening it; the padding leaves room for focus rings. */}
       <div
         data-slot="json-tabs-scroller"
-        className="-m-1 flex scroll-fade-x no-scrollbar overflow-x-auto overscroll-x-contain p-1"
+        className="relative -m-1 flex scroll-px-1 overflow-x-auto overscroll-x-contain p-1"
       >
         <TabsList
           className="shrink-0"
@@ -43,7 +43,7 @@ export const JsonTabs = ({ props, children, bindings, emit }: BaseComponentProps
           onFocus={(event) => event.target.scrollIntoView({ block: "nearest", inline: "nearest" })}
         >
           {tabs.map((tab) => (
-            <TabsTrigger key={tab.value} value={tab.value}>
+            <TabsTrigger key={tab.value} value={tab.value} className="focus-visible:z-10">
               {tab.label}
             </TabsTrigger>
           ))}
