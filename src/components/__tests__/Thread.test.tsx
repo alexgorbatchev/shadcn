@@ -42,17 +42,17 @@ function actionIsExposed(action: Element, viewport: HTMLElement): boolean {
   );
 }
 
-function ShortThread(): ReactElement {
+function ShortThread({ density = "touch" }: { density?: "compact" | "touch" }): ReactElement {
   return (
     <ThemeProvider forcedTheme="dark">
-      <DensityProvider density="touch">
+      <DensityProvider density={density}>
         <NativeRuntimeFixture
           initialMessages={[
             { role: "user", content: "A small chat panel." },
             { role: "assistant", content: "Ready to help." },
           ]}
         >
-          <div style={{ height: 140, width: 300, flexShrink: 0 }}>
+          <div style={{ height: 140, width: 300, maxWidth: "100%", flexShrink: 0 }}>
             <Thread />
           </div>
         </NativeRuntimeFixture>
@@ -60,6 +60,25 @@ function ShortThread(): ReactElement {
     </ThemeProvider>
   );
 }
+
+test.each(["compact", "touch"] as const)(
+  "the latest reply and composer share the short %s viewport",
+  async (density) => {
+    await page.viewport(272, 500);
+    const screen = await render(<ShortThread density={density} />);
+    const input = screen.getByRole("textbox", { name: "Message input" });
+    await expect.element(input).toHaveFocus();
+    const viewport = threadViewport(input.element().ownerDocument);
+    const reply = screen.getByText("Ready to help.").element();
+    const more = screen.getByRole("button", { name: "More" }).element();
+    viewport.scrollTo({ top: viewport.scrollHeight, behavior: "instant" });
+    await settleScroll(viewport);
+    expect(viewport.scrollWidth).toBe(viewport.clientWidth);
+    expect(actionIsExposed(input.element(), viewport), "composer input").toBe(true);
+    expect(actionIsExposed(reply, viewport), "latest reply").toBe(true);
+    expect(actionIsExposed(more, viewport), "reply actions").toBe(true);
+  },
+);
 
 test("keyboard focus reveals the complete transcript actions in a 140px touch thread", async () => {
   await page.viewport(390, 700);
@@ -116,9 +135,11 @@ test("tool and action buttons clear the docked composer in a phone thread", asyn
     if (name === "Refresh") {
       const tooltip = screen.getByText("Refresh", { exact: true });
       await expect.element(tooltip).toBeVisible();
-      expect(tooltip.element().getBoundingClientRect().bottom).toBeLessThan(
-        action.element().getBoundingClientRect().top,
-      );
+      const hint = tooltip.element().getBoundingClientRect();
+      const more = screen.getByRole("button", { name: "More" }).element().getBoundingClientRect();
+      expect(hint.left).toBeGreaterThan(more.right);
+      expect(hint.top).toBeGreaterThan(more.top);
+      expect(hint.bottom).toBeLessThan(more.bottom);
     }
   }
 });

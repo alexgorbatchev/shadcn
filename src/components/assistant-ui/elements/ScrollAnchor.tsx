@@ -1,4 +1,6 @@
 import { Button } from "../../Button.js";
+import { ScrollAreaContent, ScrollBar } from "../../ScrollArea.js";
+import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { useLayoutEffect, useRef, type ComponentProps, type JSX } from "react";
 import { ArrowDownIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
@@ -44,15 +46,16 @@ export function ScrollAnchor({
     return () => observer.disconnect();
   }, [isFollowing, messages.length]);
   return (
-    <div
+    <ScrollAreaPrimitive.Root
       data-testid="ScrollAnchor"
       data-slot="scroll-anchor"
       className={cn(cn(paper, "relative h-64 w-full max-w-sm overflow-hidden rounded-md"), className)}
       {...props}
     >
-      <div
+      <ScrollAreaPrimitive.Viewport
         ref={viewportRef}
         role="log"
+        data-slot="scroll-area-viewport"
         aria-label="Conversation messages"
         aria-live="polite"
         aria-relevant="additions text"
@@ -63,20 +66,21 @@ export function ScrollAnchor({
           isFollowingRef.current = isAtLatest;
           if (isAtLatest !== isFollowing) onFollowingChange(isAtLatest);
         }}
-        className="h-full overflow-y-auto p-panel focus-visible:-outline-offset-2"
+        className="h-full p-panel focus-visible:-outline-offset-2"
       >
-        <div ref={contentRef} className="flex flex-col gap-2.5">
+        <ScrollAreaContent ref={contentRef} className="flex flex-col gap-2.5" style={{ minWidth: 0 }}>
           {messages.map((message, index) =>
             message.role === "user" ? (
               <UserBubble key={index}>{message.text}</UserBubble>
             ) : (
-              <p key={index} className="max-w-[85%] self-start text-sm leading-relaxed">
+              <p key={index} className="max-w-[85%] self-start text-sm leading-relaxed wrap-break-word">
                 {message.text}
               </p>
             ),
           )}
-        </div>
-      </div>
+        </ScrollAreaContent>
+      </ScrollAreaPrimitive.Viewport>
+      <ScrollBar />
       {!isFollowing && unreadCount > 0 ? (
         <Button
           type="button"
@@ -89,6 +93,6 @@ export function ScrollAnchor({
           {unreadCount} new {unreadCount === 1 ? "message" : "messages"}
         </Button>
       ) : null}
-    </div>
+    </ScrollAreaPrimitive.Root>
   );
 }

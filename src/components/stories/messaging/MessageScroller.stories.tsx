@@ -519,7 +519,7 @@ function SavedThread(): ReactElement {
   const [hasRows, setHasRows] = useState(false);
   const [isQueued, setIsQueued] = useState<boolean | null>(null);
   return (
-    <div className="flex w-96 flex-col gap-4">
+    <div className="flex w-full max-w-96 min-w-0 flex-col gap-4">
       <Button onClick={() => setIsQueued(scrollToMessage("saved-4", { align: "start", behavior: "instant" }))}>
         <ExternalLinkIcon data-icon="inline-start" />
         Open saved permalink
@@ -600,9 +600,14 @@ export const SystemMarkerAnchor: Story = {
                   </Marker>
                 </MessageScrollerItem>
                 <MessageScrollerItem messageId="handoff-reply">
-                  <Bubble>
+                  <Bubble variant="muted">
                     <BubbleContent>
-                      <p className="h-80">The review continues with Alex.</p>
+                      <div className="flex min-h-80 flex-col justify-between gap-4">
+                        <p>The review continues with Alex.</p>
+                        <p>Sam confirmed the draft and flagged two open questions for the team.</p>
+                        <p>Alex will share the next draft after the team reviews the accessibility notes.</p>
+                        <p>Next review is Thursday. Add any remaining feedback here.</p>
+                      </div>
                     </BubbleContent>
                   </Bubble>
                 </MessageScrollerItem>

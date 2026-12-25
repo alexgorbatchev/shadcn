@@ -618,7 +618,21 @@ export const TypesetTables: Story = {
             <tr>
               <td>The earlier columns remain available when scrolling horizontally.</td>
               <td>
-                <a href="#final-findings">Open final findings</a>
+                <a
+                  href="#final-findings"
+                  onFocus={(event) => {
+                    // Native tabbing can leave a partially visible inline link at the edge.
+                    if (event.currentTarget.matches(":focus-visible")) {
+                      event.currentTarget.scrollIntoView({
+                        block: "nearest",
+                        inline: "nearest",
+                        behavior: "instant",
+                      });
+                    }
+                  }}
+                >
+                  Open final findings
+                </a>
               </td>
             </tr>
           </tbody>
@@ -648,14 +662,15 @@ export const TypesetTables: Story = {
     const link = canvas.getByRole("link", { name: "Open final findings" });
     await expect(link).toHaveFocus();
     await waitFor(() => expect(region.scrollLeft).toBeGreaterThan(0));
+    await userEvent.click(canvas.getByText("Readable findings"));
     region.scrollLeft = region.scrollWidth;
     await waitFor(() => expect(fade("end")).toBe(0));
     await expect(fade("start")).toBeGreaterThan(0);
-    await userEvent.tab({ shift: true });
+    await expect(getComputedStyle(region).maskImage).toContain("linear-gradient");
+    region.focus({ preventScroll: true });
     await expect(region).toHaveFocus();
     await userEvent.tab();
     await expect(link).toHaveFocus();
-    link.scrollIntoView({ block: "nearest", inline: "center" });
     await waitFor(() => {
       const visible = region.getBoundingClientRect();
       const target = link.getBoundingClientRect();

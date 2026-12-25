@@ -17,6 +17,7 @@ interface INativeRuntimeFixtureProps {
   adapter?: ChatModelAdapter;
   config?: ComponentProps<typeof AssistantRuntimeProvider>["config"];
   options?: Parameters<typeof useLocalRuntime>[1];
+  fitContent?: boolean;
 }
 interface INativeMarkdownFixtureProps {
   text: string;
@@ -29,11 +30,16 @@ export function NativeRuntimeFixture({
   adapter = fixture_chatModelAdapter,
   config,
   options,
+  fitContent = false,
 }: INativeRuntimeFixtureProps): ReactElement {
   const runtime = useLocalRuntime(adapter, { ...options, initialMessages });
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
   return (
-    <div ref={setContainer} data-testid="NativeRuntimeFixture" className="flex h-96 w-full min-w-0 flex-col">
+    <div
+      ref={setContainer}
+      data-testid="NativeRuntimeFixture"
+      className={`flex w-full min-w-0 flex-col ${fitContent ? "" : "h-96"}`}
+    >
       {container ? (
         <AssistantRuntimeProvider runtime={runtime} config={config}>
           <PortalProvider container={container}>{children}</PortalProvider>

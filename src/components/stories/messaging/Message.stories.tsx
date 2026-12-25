@@ -209,7 +209,7 @@ function DynamicFooter(): ReactElement {
   const [hasFooter, setHasFooter] = useState(true);
   const [isComfortable, setIsComfortable] = useState(false);
   return (
-    <div className="flex w-96 flex-col gap-4">
+    <div className="flex w-full max-w-96 min-w-0 flex-col gap-4">
       <Message density={isComfortable ? "comfortable" : "compact"}>
         <MessageAvatar role="img" aria-label="Sender avatar">
           <Avatar>
@@ -325,7 +325,7 @@ export const Actions: Story = {
 function GrowingFooter(): ReactElement {
   const [hasDetails, setHasDetails] = useState(false);
   return (
-    <div className="flex w-96 flex-col gap-4">
+    <div className="flex w-full max-w-96 min-w-0 flex-col gap-4">
       <Message>
         <MessageAvatar role="img" aria-label="Sender avatar">
           <Avatar>

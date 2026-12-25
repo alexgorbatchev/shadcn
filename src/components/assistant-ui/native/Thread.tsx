@@ -20,6 +20,7 @@ import { RowIcon } from "../elements/RowIcon.js";
 import { TooltipIconButton } from "../elements/TooltipIconButton.js";
 import { UserBubble } from "../elements/UserBubble.js";
 import { Button } from "../../Button.js";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../Tooltip.js";
 import { Skeleton } from "../../Skeleton.js";
 import { cn } from "../../../utils/cn.js";
 import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
@@ -70,6 +71,7 @@ import {
   type ComponentType,
   type FC,
   type PropsWithChildren,
+  type RefObject,
 } from "react";
 
 type ThreadRootContract = {
@@ -218,6 +220,8 @@ const ThreadRoot: FC<ThreadRootContract> = ({
     if (!viewport || !content || !footer) return;
 
     const measure = () => {
+      // A shallow panel can fit the reply and a single-row composer together.
+      viewport.toggleAttribute("data-short-viewport", viewport.clientHeight <= 160);
       const footerHeight = footer.offsetHeight;
       // Keep room for a 44px touch target and its focus ring on both sides.
       const isDocked = viewport.clientHeight - footerHeight >= (isEmpty ? 0 : 52);
@@ -307,7 +311,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
         <div
           ref={contentRef}
           className={cn(
-            "mx-auto flex min-h-full w-full max-w-(--thread-max-width) flex-none flex-col px-3 pt-4 @sm:px-4",
+            "mx-auto flex min-h-full w-full max-w-(--thread-max-width) flex-none flex-col px-3 pt-4 group-data-short-viewport/thread-viewport:pt-2 @sm:px-4",
             isCentered && "justify-center",
           )}
         >
@@ -320,7 +324,10 @@ const ThreadRoot: FC<ThreadRootContract> = ({
 
           <ThreadLoadEarlier />
 
-          <div data-slot="aui_message-group" className="mb-3 flex flex-col gap-y-6 pb-1 empty:hidden">
+          <div
+            data-slot="aui_message-group"
+            className="mb-3 flex flex-col gap-y-6 pb-1 group-data-short-viewport/thread-viewport:mb-0 group-data-short-viewport/thread-viewport:gap-y-2 empty:hidden"
+          >
             <ThreadPrimitive.Messages>{() => <ThreadMessage />}</ThreadPrimitive.Messages>
           </div>
 
@@ -330,7 +337,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
             render={
               <div
                 className={cn(
-                  "aui-thread-viewport-footer bg-background relative bottom-0 z-10 flex shrink-0 flex-col gap-4 overflow-visible py-1 pb-4 group-data-composer-docked/thread-viewport:sticky md:pb-6",
+                  "aui-thread-viewport-footer bg-background relative bottom-0 z-10 flex shrink-0 flex-col gap-4 overflow-visible py-1 pb-4 group-data-composer-docked/thread-viewport:sticky group-data-short-viewport/thread-viewport:pb-2 md:pb-6",
                   !isCentered && "rounded-t-(--composer-radius)",
                 )}
               />
@@ -513,7 +520,7 @@ const ThreadScrollToBottom: FC = () => {
         tooltip="Scroll to bottom"
         variant="default"
         hitArea="large"
-        className="mb-2 justify-self-center disabled:invisible"
+        className="mb-2 justify-self-center group-data-short-viewport/thread-viewport:mb-0 group-data-short-viewport/thread-viewport:self-center disabled:invisible"
       >
         <ArrowDownIcon aria-hidden="true" className="size-4 shrink-0" />
       </TooltipIconButton>
@@ -522,8 +529,8 @@ const ThreadScrollToBottom: FC = () => {
 };
 const ThreadWelcome: FC = () => {
   return (
-    <div className="aui-thread-welcome-root mb-6 flex flex-col px-2">
-      <p className="aui-thread-welcome-message-inner fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-2xl font-medium tracking-tight duration-200">
+    <div className="aui-thread-welcome-root mb-6 flex flex-col px-2 group-data-short-viewport/thread-viewport:mb-2">
+      <p className="aui-thread-welcome-message-inner fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-2xl font-medium tracking-tight duration-200 group-data-short-viewport/thread-viewport:text-base">
         How can I help you today?
       </p>
     </div>
@@ -531,7 +538,7 @@ const ThreadWelcome: FC = () => {
 };
 const ThreadSuggestions: FC = () => {
   return (
-    <div className="aui-thread-welcome-suggestions flex w-full flex-col">
+    <div className="aui-thread-welcome-suggestions flex w-full flex-col group-data-short-viewport/thread-viewport:empty:hidden">
       <ThreadPrimitive.Suggestions>{() => <ThreadSuggestionItem />}</ThreadPrimitive.Suggestions>
     </div>
   );
@@ -568,13 +575,20 @@ const Composer: FC<{
   autoFocus: boolean;
   inputRef?: Ref<HTMLTextAreaElement> | undefined;
 }> = ({ autoFocus, inputRef }) => {
+  const { ComposerActions } = useContext(ThreadComponentsContext);
+  const hasDictation = useAuiState((s) => s.thread.capabilities.dictation);
+  const canUseInlineLayout = !ComposerActions && !hasDictation;
   return (
     <ComposerPrimitive.Root render={<form className="aui-composer-root relative flex w-full flex-col" />}>
       <ComposerPrimitive.AttachmentDropzone
         render={
           <div
             data-slot="aui_composer-shell"
-            className="border-input bg-field ring-ring data-[dragging=true]:border-ring flex w-full cursor-text flex-col gap-2 rounded-(--composer-radius) border p-(--composer-padding) transition-[border-color] has-[>textarea:focus-visible]:border-ring has-[>textarea:focus-visible]:ring-1 data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))] motion-reduce:transition-none forced-colors:has-[>textarea:focus-visible]:outline-2 forced-colors:has-[>textarea:focus-visible]:outline-solid"
+            className={cn(
+              "border-input bg-field ring-ring data-[dragging=true]:border-ring flex w-full cursor-text flex-col gap-2 rounded-(--composer-radius) border p-(--composer-padding) transition-[border-color] has-[>textarea:focus-visible]:border-ring has-[>textarea:focus-visible]:ring-1 data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))] motion-reduce:transition-none forced-colors:has-[>textarea:focus-visible]:outline-2 forced-colors:has-[>textarea:focus-visible]:outline-solid",
+              canUseInlineLayout &&
+                "group-data-short-viewport/thread-viewport:@min-[240px]:grid group-data-short-viewport/thread-viewport:@min-[240px]:grid-cols-[minmax(0,1fr)_auto] group-data-short-viewport/thread-viewport:@min-[240px]:items-end group-data-short-viewport/thread-viewport:@min-[240px]:[&>.aui-composer-attachments]:col-span-full",
+            )}
           />
         }
       >
@@ -589,7 +603,11 @@ const Composer: FC<{
           render={
             <AnalyticsTextarea
               component="Composer"
-              className="aui-composer-input caret-primary placeholder:text-muted-foreground field-sizing-content max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-lg leading-6 outline-none"
+              className={cn(
+                "aui-composer-input caret-primary placeholder:text-muted-foreground field-sizing-content max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-lg leading-6 outline-none",
+                canUseInlineLayout &&
+                  "group-data-short-viewport/thread-viewport:@min-[240px]:min-h-control group-data-short-viewport/thread-viewport:@min-[240px]:px-1 group-data-short-viewport/thread-viewport:@min-[240px]:py-0 group-data-short-viewport/thread-viewport:@min-[240px]:text-sm group-data-short-viewport/thread-viewport:@min-[240px]:leading-5",
+              )}
             />
           }
         />
@@ -605,7 +623,7 @@ const ComposerAction: FC = () => {
     (s) => s.composer.submission !== undefined && !(s.thread.isRunning && s.thread.capabilities.cancel),
   );
   return (
-    <div className="aui-composer-action-wrapper relative flex items-center justify-between">
+    <div className="aui-composer-action-wrapper relative flex items-center justify-between gap-control-gap">
       <ComposerAddAttachment />
       <div className="flex items-center gap-control-gap">
         {ComposerActions && <ComposerActions />}
@@ -801,73 +819,110 @@ const AssistantMessage: FC = () => {
 const AssistantActionBar: FC = () => {
   const { container: portalContainer, isReady: isPortalReady } = useResolvedPortalContainer();
   const density = useDensity();
+  const actions = useRef<HTMLDivElement>(null);
 
   return (
     <ActionBarPrimitive.Root
+      ref={actions}
       hideWhenRunning
       autohide="not-last"
       render={
         <div className="aui-assistant-action-bar-root text-muted-foreground animate-in fade-in col-start-3 row-start-2 -ms-1 flex flex-wrap gap-control-gap duration-200" />
       }
     >
-      <ActionBarPrimitive.Copy asChild>
-        <TooltipIconButton tooltip="Copy" side="top" variant="secondary">
-          <AuiIf condition={(s) => s.message.isCopied}>
-            <CheckIcon aria-hidden="true" className="size-4 shrink-0" />
-          </AuiIf>
-          <AuiIf condition={(s) => !s.message.isCopied}>
-            <CopyIcon aria-hidden="true" className="size-4 shrink-0" />
-          </AuiIf>
-        </TooltipIconButton>
-      </ActionBarPrimitive.Copy>
-      <AuiIf condition={(s) => s.thread.capabilities.feedback}>
-        <ActionBarPrimitive.FeedbackPositive asChild>
-          <TooltipIconButton tooltip="Helpful" side="top" variant="secondary">
-            <ThumbsUpIcon aria-hidden="true" className="size-4 shrink-0" />
-          </TooltipIconButton>
-        </ActionBarPrimitive.FeedbackPositive>
-        <ActionBarPrimitive.FeedbackNegative asChild>
-          <TooltipIconButton tooltip="Not helpful" side="top" variant="secondary">
-            <ThumbsDownIcon aria-hidden="true" className="size-4 shrink-0" />
-          </TooltipIconButton>
-        </ActionBarPrimitive.FeedbackNegative>
-      </AuiIf>
-      <ActionBarPrimitive.Reload asChild>
-        <TooltipIconButton tooltip="Refresh" side="top" variant="secondary">
-          <RefreshCwIcon aria-hidden="true" className="size-4 shrink-0" />
-        </TooltipIconButton>
-      </ActionBarPrimitive.Reload>
-      <ActionBarMorePrimitive.Root>
-        <ActionBarMorePrimitive.Trigger asChild>
-          <TooltipIconButton tooltip="More" side="top" variant="secondary">
-            <MoreHorizontalIcon aria-hidden="true" className="size-4 shrink-0" />
-          </TooltipIconButton>
-        </ActionBarMorePrimitive.Trigger>
-        {isPortalReady && (
-          <ActionBarMorePrimitive.Content
-            data-density={density}
-            side="bottom"
-            align="start"
-            sideOffset={6}
-            asChild
-            portalProps={{ container: portalContainer }}
-          >
-            <div className="aui-action-bar-more-content bg-popover text-popover-foreground data-[state=open]:fade-in-0  data-[state=open]:animate-in data-[state=closed]:fade-out-0  data-[state=closed]:animate-out data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 min-w-[128px] overflow-hidden rounded-md border p-1.5">
-              <ActionBarPrimitive.ExportMarkdown asChild>
-                <ActionBarMorePrimitive.Item asChild>
-                  <div className="aui-action-bar-more-item hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-sm outline-none select-none">
-                    <DownloadIcon aria-hidden="true" className="size-4 shrink-0" />
-                    Export as Markdown
-                  </div>
-                </ActionBarMorePrimitive.Item>
-              </ActionBarPrimitive.ExportMarkdown>
-            </div>
-          </ActionBarMorePrimitive.Content>
-        )}
-      </ActionBarMorePrimitive.Root>
+      <TooltipProvider>
+        <ActionBarPrimitive.Copy asChild>
+          <AssistantReplyAction tooltip="Copy" anchor={actions}>
+            <AuiIf condition={(s) => s.message.isCopied}>
+              <CheckIcon aria-hidden="true" className="size-4 shrink-0" />
+            </AuiIf>
+            <AuiIf condition={(s) => !s.message.isCopied}>
+              <CopyIcon aria-hidden="true" className="size-4 shrink-0" />
+            </AuiIf>
+          </AssistantReplyAction>
+        </ActionBarPrimitive.Copy>
+        <AuiIf condition={(s) => s.thread.capabilities.feedback}>
+          <ActionBarPrimitive.FeedbackPositive asChild>
+            <AssistantReplyAction tooltip="Helpful" anchor={actions}>
+              <ThumbsUpIcon aria-hidden="true" className="size-4 shrink-0" />
+            </AssistantReplyAction>
+          </ActionBarPrimitive.FeedbackPositive>
+          <ActionBarPrimitive.FeedbackNegative asChild>
+            <AssistantReplyAction tooltip="Not helpful" anchor={actions}>
+              <ThumbsDownIcon aria-hidden="true" className="size-4 shrink-0" />
+            </AssistantReplyAction>
+          </ActionBarPrimitive.FeedbackNegative>
+        </AuiIf>
+        <ActionBarPrimitive.Reload asChild>
+          <AssistantReplyAction tooltip="Refresh" anchor={actions}>
+            <RefreshCwIcon aria-hidden="true" className="size-4 shrink-0" />
+          </AssistantReplyAction>
+        </ActionBarPrimitive.Reload>
+        <ActionBarMorePrimitive.Root>
+          <ActionBarMorePrimitive.Trigger asChild>
+            <AssistantReplyAction tooltip="More" anchor={actions}>
+              <MoreHorizontalIcon aria-hidden="true" className="size-4 shrink-0" />
+            </AssistantReplyAction>
+          </ActionBarMorePrimitive.Trigger>
+          {isPortalReady && (
+            <ActionBarMorePrimitive.Content
+              data-density={density}
+              side="bottom"
+              align="start"
+              sideOffset={6}
+              asChild
+              portalProps={{ container: portalContainer }}
+            >
+              <div className="aui-action-bar-more-content bg-popover text-popover-foreground data-[state=open]:fade-in-0  data-[state=open]:animate-in data-[state=closed]:fade-out-0  data-[state=closed]:animate-out data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 min-w-[128px] overflow-hidden rounded-md border p-1.5">
+                <ActionBarPrimitive.ExportMarkdown asChild>
+                  <ActionBarMorePrimitive.Item asChild>
+                    <div className="aui-action-bar-more-item hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-sm outline-none select-none">
+                      <DownloadIcon aria-hidden="true" className="size-4 shrink-0" />
+                      Export as Markdown
+                    </div>
+                  </ActionBarMorePrimitive.Item>
+                </ActionBarPrimitive.ExportMarkdown>
+              </div>
+            </ActionBarMorePrimitive.Content>
+          )}
+        </ActionBarMorePrimitive.Root>
+      </TooltipProvider>
     </ActionBarPrimitive.Root>
   );
 };
+function AssistantReplyAction({
+  anchor,
+  children,
+  className,
+  tooltip,
+  ...props
+}: ComponentPropsWithRef<typeof Button> & { anchor: RefObject<HTMLDivElement | null>; tooltip: string }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            variant="secondary"
+            size="icon"
+            aria-label={tooltip}
+            {...props}
+            className={(state) =>
+              cn(
+                "enabled:not-data-disabled:cursor-pointer aria-pressed:bg-accent",
+                typeof className === "function" ? className(state) : className,
+              )
+            }
+          />
+        }
+      >
+        {children}
+      </TooltipTrigger>
+      <TooltipContent anchor={anchor} side="inline-end" className="py-0.5 data-closed:animate-none">
+        {tooltip}
+      </TooltipContent>
+    </Tooltip>
+  );
+}
 const MessageFile: FileMessagePartComponent = (part) => {
   const image = part.mimeType.toLowerCase().startsWith("image/")
     ? getFileHref(part.data, part.mimeType, part.sourceType)
@@ -928,7 +983,7 @@ const UserActionBar: FC = () => {
       render={<div className="aui-user-action-bar-root flex flex-col items-end" />}
     >
       <ActionBarPrimitive.Edit asChild>
-        <TooltipIconButton tooltip="Edit">
+        <TooltipIconButton tooltip="Edit" variant="secondary">
           <PencilIcon aria-hidden="true" className="size-4 shrink-0" />
         </TooltipIconButton>
       </ActionBarPrimitive.Edit>

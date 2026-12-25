@@ -165,8 +165,8 @@ export const Empty: Story = {
 
 export const ShortConversationViewport: Story = {
   render: (args) => (
-    <NativeRuntimeFixture>
-      <div data-testid="ShortConversationViewport" style={{ height: 140, width: 300, flexShrink: 0 }}>
+    <NativeRuntimeFixture fitContent>
+      <div data-testid="ShortConversationViewport" className="h-35 w-75 max-w-full shrink-0">
         <Thread {...args} />
       </div>
     </NativeRuntimeFixture>

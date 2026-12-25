@@ -15,8 +15,17 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     const messages = canvas.getByRole("log", { name: "Conversation messages" });
     await waitFor(() => expect(messages.scrollTop).toBeGreaterThan(0));
+    const thumb = await waitFor(() => {
+      const scrollbarThumb = canvasElement.querySelector('[data-slot="scroll-area-thumb"]');
+      if (!scrollbarThumb) throw new Error("Missing conversation scrollbar thumb");
+      return scrollbarThumb;
+    });
+    await expect(thumb).toBeVisible();
+    const latestThumb = thumb.getBoundingClientRect();
+    await expect(latestThumb.height).toBeLessThan(messages.clientHeight);
     messages.scrollTo({ top: 0 });
     await waitFor(() => expect(canvas.getByText("Following paused")).toBeVisible());
+    await waitFor(() => expect(thumb.getBoundingClientRect().top).toBeLessThan(latestThumb.top));
     await userEvent.click(canvas.getByRole("button", { name: "Append a message" }));
     await userEvent.click(canvas.getByRole("button", { name: "1 new message" }));
     await waitFor(() => expect(canvas.getByText("Following latest messages")).toBeVisible());
