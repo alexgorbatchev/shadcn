@@ -16,6 +16,7 @@ export function MobileComposer({
   onFocus,
   ...props
 }: IMobileComposerProps): JSX.Element {
+  const canSend = !running && value !== "" && onSend !== undefined;
   return (
     <div
       data-testid="MobileComposer"
@@ -33,7 +34,13 @@ export function MobileComposer({
       )}
       <InputGroup>
         <InputGroupAddon align="inline-start">
-          <Button variant="ghost" size="icon-sm" aria-label="Add an attachment" disabled={!onAttach} onClick={onAttach}>
+          <Button
+            variant="outline"
+            size="icon-sm"
+            aria-label="Add an attachment"
+            disabled={!onAttach}
+            onClick={onAttach}
+          >
             <PlusIcon aria-hidden="true" />
           </Button>
         </InputGroupAddon>
@@ -52,7 +59,7 @@ export function MobileComposer({
             )
               return;
             event.preventDefault();
-            if (!running && value !== "") onSend?.();
+            if (canSend) onSend();
           }}
           placeholder="Message"
           aria-label="Message"
@@ -64,14 +71,14 @@ export function MobileComposer({
               size="icon-sm"
               aria-label={running ? "Stop" : "Send"}
               onClick={running ? onStop : onSend}
-              disabled={running ? !onStop : !onSend || value === ""}
+              disabled={running ? !onStop : !canSend}
             >
               {running ? <SquareIcon aria-hidden="true" /> : <ArrowUpIcon aria-hidden="true" />}
             </Button>
           )}
         </InputGroupAddon>
       </InputGroup>
-      {keyboardOpen && <span className="text-center text-sm text-muted-foreground">return to send</span>}
+      {keyboardOpen && canSend && <span className="text-center text-sm text-muted-foreground">return to send</span>}
     </div>
   );
 }

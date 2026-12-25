@@ -11,6 +11,7 @@ export function TooltipIconButton({
   children,
   tooltip,
   side = "bottom",
+  variant = "ghost",
   className,
   ...props
 }: ITooltipIconButtonProps): ReactElement {
@@ -20,13 +21,14 @@ export function TooltipIconButton({
         <TooltipTrigger
           render={
             <Button
-              variant="ghost"
+              variant={variant}
               size="icon"
               aria-label={tooltip}
               {...props}
               className={(state) =>
                 cn(
-                  "[--icon-button-hover:color-mix(in_srgb,var(--foreground)_12%,transparent)] enabled:not-data-disabled:cursor-pointer enabled:not-data-disabled:[&:hover]:bg-[linear-gradient(var(--icon-button-hover),var(--icon-button-hover))] aria-pressed:bg-accent data-disabled:border-solid data-disabled:border-transparent",
+                  "[--icon-button-hover:color-mix(in_srgb,var(--foreground)_12%,transparent)] enabled:not-data-disabled:cursor-pointer enabled:not-data-disabled:[&:hover]:bg-[linear-gradient(var(--icon-button-hover),var(--icon-button-hover))] aria-pressed:bg-accent",
+                  variant === "ghost" && "data-disabled:border-solid data-disabled:border-transparent",
                   typeof className === "function" ? className(state) : className,
                 )
               }

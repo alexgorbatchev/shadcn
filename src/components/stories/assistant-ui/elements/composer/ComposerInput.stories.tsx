@@ -1,12 +1,26 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { KeyboardEvent } from "react";
+import { useId, type KeyboardEvent } from "react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { ComposerInput } from "../../../../assistant-ui/elements/ComposerInput.js";
+import { ComposerBar } from "../../../../assistant-ui/elements/ComposerBar.js";
 const meta: Meta<typeof ComposerInput> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerInput",
   component: ComposerInput,
   tags: ["autodocs", "test"],
   args: { "aria-label": "Message", onSubmit: fn() },
+  render: function Render(args) {
+    const id = useId();
+    return (
+      <div className="flex w-full max-w-lg flex-col gap-1.5">
+        <label htmlFor={id} className="text-sm text-muted-foreground">
+          Message
+        </label>
+        <ComposerBar>
+          <ComposerInput {...args} id={id} />
+        </ComposerBar>
+      </div>
+    );
+  },
 };
 export default meta;
 type Story = StoryObj<typeof ComposerInput>;

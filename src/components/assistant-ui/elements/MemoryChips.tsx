@@ -42,7 +42,7 @@ export function MemoryChips({ chips, onForget, ...props }: IMemoryChipsProps): J
                 type="button"
                 aria-label={`Forget "${chip.text}"`}
                 onClick={() => onForget(chip.id)}
-                variant="ghost"
+                variant="outline"
                 size="icon-xs"
                 className="size-[1lh]"
               >

@@ -56,53 +56,62 @@ export function ComposerExample({ defaultValue = "", onSubmit }: IComposerExampl
   };
 
   return (
-    <Composer>
-      <ComposerMenu open={commands.length > 0 || people.length > 0}>
-        {commands.map((command) => (
-          <ComposerCommandItem
-            key={command.name}
-            command={command}
-            active={false}
-            onClick={() => setValue(`/${command.name} `)}
-          />
-        ))}
-        {people.map((person) => (
-          <ComposerPersonItem
-            key={person.name}
-            person={person}
-            active={false}
-            onClick={() => setValue(applyMention(value, person.name))}
-          />
-        ))}
-      </ComposerMenu>
-      <ComposerBar>
-        {hasAttachment ? (
-          <ComposerAttachments>
-            <ComposerAttachmentChip attachment={fixture_composerAttachment} onRemove={() => setHasAttachment(false)} />
-          </ComposerAttachments>
-        ) : null}
-        {isRecording ? (
-          <ComposerVoice recording seconds={7} audioLevels={fixture_composerAudioLevels} />
-        ) : (
-          <ComposerInput
-            aria-label="Message"
-            placeholder="Message"
-            value={value}
-            onChange={(event) => setValue(event.currentTarget.value)}
-            onSubmit={send}
-          />
-        )}
-        <ComposerToolbar>
-          <ComposerActions>
-            <ComposerAttachButton onClick={() => setHasAttachment(true)} />
-            <ComposerVoiceButton active={isRecording} onClick={() => setIsRecording((current) => !current)} />
-            <ComposerContext usage={fixture_composerUsage} />
-          </ComposerActions>
-          <ComposerSend streaming={false} idle={!value.trim() || isRecording} onClick={send} />
-        </ComposerToolbar>
-      </ComposerBar>
-      {sentValue ? <Badge>{`Sent: ${sentValue}`}</Badge> : null}
-    </Composer>
+    <div className="flex w-full max-w-lg flex-col items-start gap-2">
+      <Composer>
+        <ComposerMenu open={commands.length > 0 || people.length > 0}>
+          {commands.map((command) => (
+            <ComposerCommandItem
+              key={command.name}
+              command={command}
+              active={false}
+              onClick={() => setValue(`/${command.name} `)}
+            />
+          ))}
+          {people.map((person) => (
+            <ComposerPersonItem
+              key={person.name}
+              person={person}
+              active={false}
+              onClick={() => setValue(applyMention(value, person.name))}
+            />
+          ))}
+        </ComposerMenu>
+        <ComposerBar>
+          {hasAttachment ? (
+            <ComposerAttachments>
+              <ComposerAttachmentChip
+                attachment={fixture_composerAttachment}
+                onRemove={() => setHasAttachment(false)}
+              />
+            </ComposerAttachments>
+          ) : null}
+          {isRecording ? (
+            <ComposerVoice recording seconds={7} audioLevels={fixture_composerAudioLevels} />
+          ) : (
+            <ComposerInput
+              aria-label="Message"
+              placeholder="Message"
+              value={value}
+              onChange={(event) => setValue(event.currentTarget.value)}
+              onSubmit={send}
+            />
+          )}
+          <ComposerToolbar>
+            <ComposerActions>
+              <ComposerAttachButton onClick={() => setHasAttachment(true)} />
+              <ComposerVoiceButton active={isRecording} onClick={() => setIsRecording((current) => !current)} />
+              <ComposerContext usage={fixture_composerUsage} />
+            </ComposerActions>
+            <ComposerSend streaming={false} idle={!value.trim() || isRecording} onClick={send} />
+          </ComposerToolbar>
+        </ComposerBar>
+      </Composer>
+      {sentValue && (
+        <output>
+          <Badge className="max-w-full wrap-anywhere whitespace-normal">{`Sent: ${sentValue}`}</Badge>
+        </output>
+      )}
+    </div>
   );
 }
 

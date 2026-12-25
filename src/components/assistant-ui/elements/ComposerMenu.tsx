@@ -7,11 +7,12 @@ interface IComposerMenuProps extends Omit<ComponentPropsWithoutRef<"div">, "clas
   align?: "start" | "end";
 }
 export const ComposerMenu = forwardRef<HTMLDivElement, IComposerMenuProps>(function ComposerMenu(
-  { open, align = "start", ...props },
+  { open, align = "start", children, ...props },
   ref,
 ) {
   const menuRef = useRef<HTMLDivElement | null>(null);
-  const fit = useFitInComposer(menuRef, align);
+  const contentRef = useRef<HTMLDivElement | null>(null);
+  const fit = useFitInComposer(menuRef, contentRef, align);
   const composedRef = useCallback(
     (node: HTMLDivElement | null) => {
       menuRef.current = node;
@@ -26,17 +27,25 @@ export const ComposerMenu = forwardRef<HTMLDivElement, IComposerMenuProps>(funct
       data-testid="ComposerMenu"
       ref={composedRef}
       data-slot="composer-menu"
+      data-scroll="none"
       data-open={open || undefined}
       inert={!open}
-      style={fit ? { maxWidth: fit.maxWidth, translate: `${fit.shift}px 0` } : undefined}
+      style={fit ? { maxHeight: fit.maxHeight, maxWidth: fit.maxWidth, translate: `${fit.shift}px 0` } : undefined}
       className={cn(
         floating,
-        "absolute bottom-full z-10 mb-2 flex w-72 flex-col gap-0.5 rounded-md p-1.5",
-        align === "start" ? "start-0 origin-bottom-left" : "end-0 origin-bottom-right",
+        "absolute z-10 flex w-72 flex-col rounded-md",
+        fit?.side === "bottom" ? "top-full mt-2" : "bottom-full mb-2",
+        align === "start" ? "start-0" : "end-0",
         "transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",
         open ? " opacity-100" : "pointer-events-none opacity-0",
       )}
       {...props}
-    />
+    >
+      <div className="min-h-0 overflow-y-auto">
+        <div ref={contentRef} className="flex flex-col gap-0.5 p-1.5">
+          {children}
+        </div>
+      </div>
+    </div>
   );
 });

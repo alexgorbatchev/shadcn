@@ -105,6 +105,7 @@ const AssistantModalHeader: FC<AssistantModalHeaderContract> = ({ titleId, view,
       </h2>
       <div className="flex shrink-0 items-center gap-control-gap">
         <TooltipIconButton
+          variant="outline"
           tooltip="Threads"
           side="bottom"
           aria-pressed={view === "list"}
@@ -114,7 +115,12 @@ const AssistantModalHeader: FC<AssistantModalHeaderContract> = ({ titleId, view,
           <HistoryIcon aria-hidden="true" className="size-3.5 shrink-0" />
         </TooltipIconButton>
         <ThreadListPrimitive.New asChild>
-          <TooltipIconButton tooltip="New Thread" side="bottom" onClick={() => onViewChange("thread")}>
+          <TooltipIconButton
+            variant="outline"
+            tooltip="New Thread"
+            side="bottom"
+            onClick={() => onViewChange("thread")}
+          >
             <PlusIcon aria-hidden="true" className="size-3.5 shrink-0" />
           </TooltipIconButton>
         </ThreadListPrimitive.New>

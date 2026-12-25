@@ -9,7 +9,7 @@ export function ComposerAttachButton({ ...props }: ComposerAttachButtonProps): J
       type="button"
       aria-label="Add attachment"
       data-slot="composer-attach"
-      variant="ghost"
+      variant="outline"
       {...props}
       disabled={props.disabled || !props.onClick}
       size="icon"

@@ -9,7 +9,7 @@ export function ComposerVoiceButton({ active, ...props }: IComposerVoiceButtonPr
       type="button"
       aria-label={active ? "Stop recording" : "Start voice input"}
       data-slot="composer-voice-button"
-      variant={active ? "default" : "ghost"}
+      variant={active ? "default" : "outline"}
       {...props}
       size="icon"
     >

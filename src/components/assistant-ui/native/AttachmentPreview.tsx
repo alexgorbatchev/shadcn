@@ -169,7 +169,7 @@ export function ComposerAttachments(): ReactElement {
 export function ComposerAddAttachment(): ReactElement {
   return (
     <ComposerPrimitive.AddAttachment asChild>
-      <TooltipIconButton tooltip="Add Attachment" side="bottom" variant="ghost" aria-label="Add Attachment">
+      <TooltipIconButton tooltip="Add Attachment" side="bottom" variant="outline" aria-label="Add Attachment">
         <PlusIcon aria-hidden="true" className="size-4 shrink-0" />
       </TooltipIconButton>
     </ComposerPrimitive.AddAttachment>

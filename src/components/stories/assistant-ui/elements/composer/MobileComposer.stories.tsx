@@ -24,12 +24,19 @@ export default meta;
 type Story = StoryObj<typeof MobileComposer>;
 
 export const Compose: Story = {
+  args: { keyboardOpen: false },
   render: function Render(args) {
     const [value, setValue] = useState(args.value);
+    const [keyboardOpen, setKeyboardOpen] = useState(args.keyboardOpen);
     return (
       <MobileComposer
         {...args}
         value={value}
+        keyboardOpen={keyboardOpen}
+        onFocus={() => {
+          setKeyboardOpen(true);
+          args.onFocus?.();
+        }}
         onValueChange={(next) => {
           setValue(next);
           args.onValueChange?.(next);
@@ -48,6 +55,7 @@ export const Compose: Story = {
     await expect(args.onFocus).toHaveBeenCalled();
     await expect(args.onValueChange).toHaveBeenLastCalledWith("Explain this");
     await expect(args.onSend).toHaveBeenCalledTimes(1);
+    await expect(canvas.getByText("return to send")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Send" }));
     await expect(args.onSend).toHaveBeenCalledTimes(2);
   },
@@ -57,12 +65,26 @@ export const Running: Story = {
   args: { value: "Continue", running: true, keyboardOpen: true },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
+    await expect(canvas.queryByText("return to send")).not.toBeInTheDocument();
     await userEvent.click(canvas.getByRole("textbox", { name: "Message" }));
     await userEvent.keyboard("{Enter}");
     await expect(args.onSend).not.toHaveBeenCalled();
+    await expect(canvas.queryByText("return to send")).not.toBeInTheDocument();
     await expect(canvas.queryByRole("button", { name: "Explain" })).not.toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Stop" }));
     await expect(args.onStop).toHaveBeenCalledTimes(1);
+  },
+};
+
+export const RunningWithoutDraft: Story = {
+  args: { value: "", running: true, keyboardOpen: true },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole("textbox", { name: "Message" }));
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onSend).not.toHaveBeenCalled();
+    await expect(canvas.getByRole("button", { name: "Stop" })).toBeEnabled();
+    await expect(canvas.queryByText("return to send")).not.toBeInTheDocument();
   },
 };
 
