@@ -233,7 +233,7 @@ export const LinkRows: Story = {
   render: () => <LinkExample />,
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const source = canvas.getByRole("treeitem", { name: "Source" });
+    const source = await canvas.findByRole("treeitem", { name: "Source" });
     await expect(source.tagName).toBe("A");
     await expect(source.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
     await expect(source).toHaveAttribute("href", "#src");
@@ -314,7 +314,7 @@ export const ConstrainedRows: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const tree = canvas.getByRole("tree", { name: "Project files" });
-    const row = canvas.getByRole("treeitem", { name: "Source with a very long descriptive name" });
+    const row = await canvas.findByRole("treeitem", { name: "Source with a very long descriptive name" });
     const count = within(row).getByText("1234", { exact: true });
     // The count describes the row instead of joining its name, and the row action is a pointer target, not a Tab stop.
     await expect(row).toHaveAccessibleDescription("1234 files");
@@ -347,11 +347,10 @@ export const ConstrainedRows: Story = {
     await expect(row).toHaveAttribute("aria-expanded", "false");
     file.focus();
     await userEvent.keyboard("{Shift>}{F10}{/Shift}");
-    await expect(
-      await within(canvasElement.ownerDocument.body).findByRole("menuitem", {
-        name: "Inspect README with a very long descriptive name.md",
-      }),
-    ).toBeVisible();
+    const inspect = await within(canvasElement.ownerDocument.body).findByRole("menuitem", {
+      name: "Inspect README with a very long descriptive name.md",
+    });
+    await waitFor(() => expect(inspect).toBeVisible());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(file).toHaveFocus());
   },
@@ -359,7 +358,7 @@ export const ConstrainedRows: Story = {
 export const Default: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const c = within(canvasElement);
-    const source = c.getByRole("treeitem", { name: "Source" });
+    const source = await c.findByRole("treeitem", { name: "Source" });
     await expect(source).toHaveAttribute("aria-expanded", "false");
     await userEvent.click(source);
     await expect(source).toHaveAttribute("aria-expanded", "true");
@@ -377,7 +376,7 @@ export const ComposedRows: Story = {
   render: () => <Example isComposed />,
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const source = canvas.getByRole("treeitem", { name: "Source" });
+    const source = await canvas.findByRole("treeitem", { name: "Source" });
     await userEvent.click(source);
     await expect(source).toHaveAttribute("aria-expanded", "false");
     await expect(source).toHaveAttribute("aria-selected", "true");
@@ -472,7 +471,7 @@ export const EditableRows: Story = {
   render: () => <EditableExample />,
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const source = canvas.getByRole("treeitem", { name: "Source" });
+    const source = await canvas.findByRole("treeitem", { name: "Source" });
     await userEvent.click(canvas.getByRole("button", { name: "Rename README.md" }));
     const fileEditor = canvas.getByRole("textbox", { name: "File title" });
     await expect(fileEditor).toHaveFocus();
@@ -559,7 +558,7 @@ export const DimmedRows: Story = {
   render: () => <DimmedExample />,
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const readme = canvas.getByRole("treeitem", { name: "README.md" });
+    const readme = await canvas.findByRole("treeitem", { name: "README.md" });
     const source = canvas.getByRole("treeitem", { name: "Source" });
     const input = () => canvas.getByRole("treeitem", { name: "Input.tsx" });
     await expect(readme).toHaveAttribute("data-dimmed");
@@ -633,7 +632,7 @@ export const NewActivity: Story = {
   render: () => <NewActivityExample />,
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const readme = canvas.getByRole("treeitem", { name: "README.md" });
+    const readme = await canvas.findByRole("treeitem", { name: "README.md" });
     const source = canvas.getByRole("treeitem", { name: "Source" });
     const marker = (row: HTMLElement) => row.querySelector<HTMLElement>("[data-slot='tree-item-marker']");
     // A settled row stays quiet while its new-activity dot keeps its full colour.
@@ -706,7 +705,7 @@ export const StatusRows: Story = {
   render: () => <StatusRowsExample />,
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await expect(canvasElement.querySelectorAll("[data-slot='tree-item-leading']")).toHaveLength(8);
+    await waitFor(() => expect(canvasElement.querySelectorAll("[data-slot='tree-item-leading']")).toHaveLength(8));
     await expect(canvasElement.querySelectorAll("[data-slot='tree-item-status']")).toHaveLength(7);
     // A row whose status is a control lines up with, and is as tall as, a row whose status is a plain icon.
     const rows = canvas.getAllByRole("treeitem").map((item) => item.closest("[data-slot=tree-item]") ?? item);
