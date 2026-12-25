@@ -48,10 +48,10 @@ export const ChangedRows: Story = {
     await expect(all).not.toBePartiallyChecked();
     await userEvent.click(all);
     await expect(canvas.getByRole("checkbox", { name: "Select Replacement" })).toBeChecked();
-    await userEvent.click(canvas.getByRole("button", { name: "Toggle selection availability" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Disable selection" }));
     await expect(all).toHaveAttribute("aria-disabled", "true");
     await expect(canvas.getByRole("checkbox", { name: "Select Replacement" })).toHaveAttribute("aria-disabled", "true");
-    await userEvent.click(canvas.getByRole("button", { name: "Toggle selection availability" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Enable selection" }));
     await expect(all).toBeChecked();
     await expect(all).not.toHaveAttribute("aria-disabled", "true");
   },

@@ -1,4 +1,6 @@
 import { INTERNAL_DEFAULT_PROJECT_ANNOTATIONS, type Preview } from "@storybook/react-vite";
+import { isValidElement } from "react";
+import { ThemeRootContext } from "../src/theme/ThemeContext";
 import { PreviewFrame } from "./PreviewFrame";
 import { DocsCodeBlock } from "./components/DocsCodeBlock";
 import { DocsControls } from "./components/DocsControls";
@@ -77,6 +79,23 @@ const preview: Preview = {
       },
     },
   },
+  argTypesEnhancers: [
+    ({ initialArgs, argTypes }) => {
+      // Storybook's JSON editor cannot round-trip React elements or objects with callbacks.
+      const controls = { ...argTypes };
+      for (const [key, value] of Object.entries(initialArgs)) {
+        const arg = controls[key];
+        if (!value || typeof value !== "object" || arg?.options || arg?.mapping) continue;
+        if (
+          isValidElement(value) ||
+          Object.values(value).some((item) => typeof item === "function" || isValidElement(item))
+        ) {
+          controls[key] = { ...arg, name: arg?.name ?? key, control: false };
+        }
+      }
+      return controls;
+    },
+  ],
   parameters: {
     docs: {
       container: ThemedDocsContainer,
@@ -98,25 +117,27 @@ const preview: Preview = {
   },
   decorators: [
     (Story, context) => (
-      <PreviewFrame
-        embedded={isEmbedded()}
-        wide={context.tags.includes("landing") || context.tags.includes("wide")}
-        preset={THEME_PRESETS.find(({ value }) => value === context.globals.preset)?.value}
-        theme={context.globals.theme === "light" ? "light" : context.globals.theme === "system" ? "system" : "dark"}
-        density={
-          context.globals.density === "compact" || context.globals.density === "touch"
-            ? context.globals.density
-            : "comfortable"
-        }
-      >
-        {context.viewMode === "docs" ? (
-          <PortalProvider container={context.canvasElement}>
+      <ThemeRootContext.Provider value={context.viewMode === "docs" ? context.canvasElement : null}>
+        <PreviewFrame
+          embedded={isEmbedded()}
+          wide={context.tags.includes("landing") || context.tags.includes("wide")}
+          preset={THEME_PRESETS.find(({ value }) => value === context.globals.preset)?.value}
+          theme={context.globals.theme === "light" ? "light" : context.globals.theme === "system" ? "system" : "dark"}
+          density={
+            context.globals.density === "compact" || context.globals.density === "touch"
+              ? context.globals.density
+              : "comfortable"
+          }
+        >
+          {context.viewMode === "docs" ? (
+            <PortalProvider container={context.canvasElement}>
+              <Story />
+            </PortalProvider>
+          ) : (
             <Story />
-          </PortalProvider>
-        ) : (
-          <Story />
-        )}
-      </PreviewFrame>
+          )}
+        </PreviewFrame>
+      </ThemeRootContext.Provider>
     ),
   ],
 };

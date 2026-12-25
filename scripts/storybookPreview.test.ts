@@ -677,6 +677,137 @@ test("Docs describes the component callbacks without unrelated browser events", 
   }
 }, 30_000);
 
+test("the phone palette shows the last command and separates selection from search focus", async () => {
+  await checkStory("alexgorbatchev-shadcn-components-commands-commandpalette--default", async (page) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await waitForStory(page);
+    await page.keyboard.press("Control+k");
+    const search = page.getByRole("combobox", { name: "Search commands" });
+    const walk = page.getByRole("option", { name: /Walk/ });
+    await walk.waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const room = await walk.evaluate(
+      (item) => item.closest('[role="listbox"]')!.getBoundingClientRect().bottom - item.getBoundingClientRect().bottom,
+    );
+    expect(room).toBeGreaterThanOrEqual(4);
+    await page.keyboard.press("ArrowUp");
+    await page.getByRole("option", { name: /Walk/, selected: true }).waitFor();
+    expect(await search.evaluate((field) => field === document.activeElement)).toBe(true);
+    const active = await walk.evaluate((item) => getComputedStyle(item).outlineColor);
+    const focus = await search.evaluate(
+      (field) => getComputedStyle(field.closest('[data-slot="input-group"]')!).borderColor,
+    );
+    expect(active).not.toBe(focus);
+  });
+});
+
+test("Docs keeps the light example legible alongside a dark page header", async () => {
+  assert(browser);
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    colorScheme: "dark",
+    reducedMotion: "reduce",
+  });
+  try {
+    await page.goto(
+      `${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-layout-pageheader--docs&globals=theme:system`,
+    );
+    const title = (id: string) => page.locator(`[id$="--${id}-inner"] h1`);
+    const light = title("narrow-with-long-address");
+    const dark = title("default");
+    await Promise.all([light.waitFor(), dark.waitFor()]);
+    for (const [heading, darkBackground] of [
+      [dark, true],
+      [light, false],
+    ] as const) {
+      const [ink, surface] = await heading.evaluate((element) => {
+        const paint = document.createElement("canvas").getContext("2d")!;
+        function rgb(color: string) {
+          paint.fillStyle = color;
+          paint.fillRect(0, 0, 1, 1);
+          const [r, g, b] = paint.getImageData(0, 0, 1, 1).data;
+          return [r!, g!, b!] as const;
+        }
+        for (let parent = element.parentElement; parent; parent = parent.parentElement) {
+          const background = getComputedStyle(parent).backgroundColor;
+          if (background !== "rgba(0, 0, 0, 0)")
+            return [rgb(getComputedStyle(element).color), rgb(background)] as const;
+        }
+        throw new Error("Missing example background");
+      });
+      expect(contrast(ink, surface)).toBeGreaterThanOrEqual(4.5);
+      expect(surface[0] < ink[0]).toBe(darkBackground);
+    }
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+test("Docs keeps phone properties compact without showing React internals", async () => {
+  assert(browser);
+  const page = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: "reduce" });
+  try {
+    for (const component of ["composerattachments", "composerattachmentchip"]) {
+      await page.goto(
+        `${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-assistant-ui-elements-composer-${component}--docs`,
+      );
+      const view = page.getByRole("region", { name: "Component properties" });
+      const row = view.locator("tbody tr").first();
+      await row.waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      expect(await row.innerText()).not.toContain("$$typeof");
+      expect((await row.boundingBox())!.height).toBeLessThan(144);
+      const bottomGap = await view.evaluate(
+        (el) => el.getBoundingClientRect().bottom - el.querySelector("table")!.getBoundingClientRect().bottom,
+      );
+      expect(bottomGap).toBeLessThanOrEqual(16);
+      if (component === "composerattachmentchip") {
+        await row.getByRole("button", { name: "Edit attachment as JSON" }).click();
+        const editor = row.getByRole("textbox");
+        await editor.fill((await editor.inputValue()).replace("Layout.tsx", "Example.tsx"));
+        await editor.press("Tab");
+        await page.locator(".docs-story").first().getByText("Example.tsx").waitFor({ timeout: 5000 });
+      }
+    }
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+test("Docs sizes closed usage and labels row selection on a phone", async () => {
+  assert(browser);
+  const page = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: "reduce" });
+  try {
+    const docs = `${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-`;
+    await page.goto(docs + "assistant-ui-native-context-contextdisplayruntimeroot--docs");
+    const example = page.locator(".docs-story").first();
+    const usage = example.getByRole("button", { name: "Context usage" });
+    await usage.waitFor();
+    expect((await example.boundingBox())!.height).toBeLessThan(140);
+    await usage.hover();
+    const dialog = example.getByRole("dialog", { name: "Context usage" });
+    await dialog.waitFor();
+    const readable = await dialog.evaluate((element) => {
+      const { left, right, top, bottom } = element.getBoundingClientRect();
+      const x = (left + right) / 2;
+      return [top + 4, bottom - 4].every((y) => element.contains(document.elementFromPoint(x, y)));
+    });
+    expect(readable).toBe(true);
+    await page.goto(docs + "data-display-datagridselectheader--docs");
+    await example.getByRole("checkbox").first().waitFor();
+    const names = await example.innerText();
+    for (const label of ["Select all", "Parent", "Child", "Sibling", "Disabled"]) expect(names).toContain(label);
+    const last = example.getByRole("button").last();
+    const row = await last.evaluate((button) => ({
+      action: button.getBoundingClientRect().right,
+      group: button.parentElement!.getBoundingClientRect().right,
+    }));
+    expect(row.action).toBeLessThanOrEqual(row.group);
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
 test("Docs fits long names and types in the visible part of a phone properties table", async () => {
   if (!browser) throw new Error("Preview browser was not started");
   const page = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: "reduce" });

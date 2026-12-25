@@ -61,16 +61,18 @@ export function SelectionControls({
   );
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <SelectionHeader table={table} />
-      {table.getCoreRowModel().flatRows.map((row) => (
-        <SelectionCell
-          table={table}
-          key={row.id}
-          row={row}
-          label={`Select ${row.original.name}`}
-          focusable={focusable}
-        />
-      ))}
+      <div className="flex w-full flex-wrap gap-x-4 gap-y-3 text-sm">
+        <div className="flex w-full items-center gap-2 font-medium">
+          <SelectionHeader table={table} />
+          Select all filtered rows
+        </div>
+        {table.getCoreRowModel().flatRows.map((row) => (
+          <div key={row.id} className="flex items-center gap-2">
+            <SelectionCell table={table} row={row} label={`Select ${row.original.name}`} focusable={focusable} />
+            {row.original.name}
+          </div>
+        ))}
+      </div>
       <Button onClick={() => table.getColumn("name")?.setFilterValue("Disabled")}>
         <ListFilterIcon aria-hidden="true" data-icon="inline-start" />
         Filter disabled
@@ -85,7 +87,7 @@ export function SelectionControls({
       </Button>
       <Button onClick={() => setEnabled((enabled) => !enabled)}>
         <ListChecksIcon aria-hidden="true" data-icon="inline-start" />
-        Toggle selection availability
+        {isEnabled ? "Disable selection" : "Enable selection"}
       </Button>
     </div>
   );

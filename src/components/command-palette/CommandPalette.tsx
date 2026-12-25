@@ -157,7 +157,7 @@ function PaletteDialog({
             </Button>
           </div>
         )}
-        <CommandList label={parent?.label ?? title}>
+        <CommandList label={parent?.label ?? title} className="max-h-[min(28rem,65dvh)]">
           {!isLoading && failedGroups.length === 0 && <CommandEmpty>{renderEmpty(query)}</CommandEmpty>}
           {groups.map((group) => (
             <CommandGroup

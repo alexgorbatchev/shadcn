@@ -1,8 +1,8 @@
 import { LayoutGuard } from "./LayoutGuard.js";
-import { useMemo, type ReactElement, type ReactNode } from "react";
+import { useContext, useMemo, type ReactElement, type ReactNode } from "react";
 import { useIsomorphicLayoutEffect, useTernaryDarkMode } from "usehooks-ts";
 import { DEFAULT_THEME_PRESET } from "../theme/constants.js";
-import { ThemeContext } from "../theme/ThemeContext.js";
+import { ThemeContext, ThemeRootContext } from "../theme/ThemeContext.js";
 import type { IThemeContextValue, ResolvedTheme, ThemeMode, ThemePreset } from "../theme/types.js";
 import { useMediaQuery } from "../hooks/useMediaQuery.js";
 import { ScrollGuard } from "./ScrollGuard.js";
@@ -46,11 +46,13 @@ function ThemePalette({
   setTheme,
   preset,
 }: IThemeContextValue & Pick<IThemeProviderProps, "children">): ReactElement {
+  const root = useContext(ThemeRootContext);
   useIsomorphicLayoutEffect(() => {
-    document.documentElement.dataset.theme = resolvedTheme;
-    document.documentElement.dataset.themePreset = preset;
-    document.documentElement.style.colorScheme = resolvedTheme;
-  }, [resolvedTheme, preset]);
+    const target = root ?? document.documentElement;
+    target.dataset.theme = resolvedTheme;
+    target.dataset.themePreset = preset;
+    target.style.colorScheme = resolvedTheme;
+  }, [resolvedTheme, preset, root]);
 
   const value = useMemo<IThemeContextValue>(
     () => ({ theme, resolvedTheme, setTheme, preset }),

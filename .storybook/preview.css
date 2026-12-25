@@ -21,8 +21,26 @@
   }
 }
 
+/* An open portal needs to clear the canvas and its toolbar. Keep zoomed examples scrollable at rest. */
+#storybook-docs :is(.sbdocs-preview, .docs-story):has([data-base-ui-portal] [data-open]) {
+  overflow: visible;
+  z-index: 1;
+}
+
+#storybook-docs .docs-story [data-theme] {
+  background-color: var(--background);
+}
+
 #storybook-docs [aria-label="Component properties"] .docblock-argstable {
-  margin-block-start: 0;
+  margin-block: 0;
+}
+
+/* Keep the whole data set editable without sizing the property row to its longest example. */
+#storybook-docs .docblock-argstable .rejt-tree {
+  max-height: 7rem;
+  overflow: auto;
+  scrollbar-gutter: stable;
+  padding: 2px;
 }
 
 #storybook-docs [aria-label="Component properties"][aria-describedby] {
@@ -102,6 +120,13 @@
   /* Put each description and its type below the name, leaving the rest of the table scrollable. */
   #storybook-docs .docblock-argstable {
     --name-col: 3.5rem;
+  }
+  #storybook-docs .docblock-argstable th:first-child {
+    vertical-align: top;
+  }
+  #storybook-docs .docblock-argstable th:nth-child(2) {
+    padding-block-start: 1.75rem;
+    text-indent: calc(-1 * var(--name-col));
   }
   #storybook-docs .docblock-argstable td:first-child {
     white-space: nowrap;

@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ChartPieIcon } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { ContextDisplayRuntimeRoot } from "../../../../assistant-ui/native/ContextDisplayRuntimeRoot.js";
 import { ContextDisplayTrigger } from "../../../../assistant-ui/elements/ContextDisplayTrigger.js";
@@ -11,12 +12,16 @@ const meta: Meta<typeof ContextDisplayRuntimeRoot> = {
   args: { modelContextWindow: 10000 },
   render: (args) => (
     <NativeRuntimeFixture
+      fitContent
       initialMessages={[
         { role: "assistant", content: "Complete", metadata: { custom: { usage: { totalTokens: 4500 } } } },
       ]}
     >
       <ContextDisplayRuntimeRoot {...args}>
-        <ContextDisplayTrigger aria-label="Context usage">Usage</ContextDisplayTrigger>
+        <ContextDisplayTrigger aria-label="Context usage">
+          <ChartPieIcon aria-hidden="true" data-icon="inline-start" />
+          Usage
+        </ContextDisplayTrigger>
         <ContextDisplayContent />
       </ContextDisplayRuntimeRoot>
     </NativeRuntimeFixture>
