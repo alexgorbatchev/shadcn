@@ -35,7 +35,7 @@ export function TodoList({
   maxVisible,
   className,
   ...props
-}: TodoListProps): JSX.Element | null {
+}: TodoListProps): JSX.Element {
   const done = items.filter((item) => item.status === "done").length;
   const total = items.filter((item) => item.status !== "cancelled").length;
   const visibleCount = Math.floor(clamp(maxVisible ?? items.length, 0, items.length));
