@@ -60,17 +60,21 @@ function Chart({
 interface ISeriesMarkProps {
   /** The series' icon from the chart config, drawn in its colour in place of the swatch. */
   icon?: ComponentType;
+  firstLine?: boolean;
   color: string | undefined;
   children: ReactElement | null | false;
 }
 
 /** One width for a series' icon or swatch, so the names beside them line up. */
-function SeriesMark({ icon: Icon, color, children }: ISeriesMarkProps): ReactElement {
+function SeriesMark({ icon: Icon, color, children, firstLine }: ISeriesMarkProps): ReactElement {
   return (
     <span
       aria-hidden="true"
       data-slot="chart-series-mark"
-      className="flex w-3 shrink-0 items-center justify-center self-stretch [&>svg]:size-3"
+      className={cn(
+        "flex w-3 shrink-0 items-center justify-center [&>svg]:size-3",
+        firstLine ? "h-[1lh] self-start leading-tight" : "self-stretch",
+      )}
       style={{ color }}
     >
       {Icon ? <Icon /> : children}
@@ -172,7 +176,7 @@ function ChartTooltipContent({
                 ) : (
                   <>
                     {(itemConfig?.icon || !hideIndicator) && (
-                      <SeriesMark icon={itemConfig?.icon} color={indicatorColor}>
+                      <SeriesMark icon={itemConfig?.icon} color={indicatorColor} firstLine={indicator === "dot"}>
                         <span
                           className={cn("shrink-0 rounded-mark border-(--color-border) bg-(--color-bg)", {
                             "size-2.5": indicator === "dot",

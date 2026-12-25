@@ -136,6 +136,7 @@ export const MissingMeasurements: Story = {
       await waitFor(() => expect(chart.getBoundingClientRect().width).toBeLessThanOrEqual(241));
       await expectTooltipInside(chart, c.getByRole("status"));
       await expect(c.getByRole("status")).toHaveTextContent("8 hours");
+      await expectSelectionClear(chart, c.getByRole("status"));
     } finally {
       region.style.maxWidth = previousWidth;
     }
@@ -156,6 +157,21 @@ async function expectTooltipInside(chart: HTMLElement, tooltip: HTMLElement): Pr
   });
 }
 
+/** The guide follows the selected point even when the plot resizes with keyboard focus. */
+async function expectSelectionClear(chart: HTMLElement, tooltip: HTMLElement): Promise<void> {
+  await waitFor(() => {
+    const dot = chart.querySelector(".recharts-active-dot circle")!.getBoundingClientRect();
+    const guide = chart
+      .querySelector(".recharts-tooltip-cursor, .recharts-reference-line-line")!
+      .getBoundingClientRect();
+    expect(Math.abs(guide.left + guide.width / 2 - (dot.left + dot.width / 2))).toBeLessThan(1);
+    const bounds = tooltip.getBoundingClientRect();
+    expect(Math.max(dot.top - bounds.bottom, bounds.top - dot.bottom)).toBeGreaterThanOrEqual(2);
+    const tick = chart.querySelector(".recharts-xAxis-tick-labels tspan")!.getBoundingClientRect();
+    expect(bounds.bottom).toBeLessThan(tick.top);
+  });
+}
+
 export const SingleMeasurement: Story = {
   args: {
     label: "Temperature deviation",
@@ -173,6 +189,7 @@ export const SingleMeasurement: Story = {
     await waitFor(() => expect(c.getByRole("status")).toHaveTextContent("-0.3 °C"));
     const status = c.getByRole("status");
     await expectTooltipInside(c.getByRole("application"), status);
+    await expectSelectionClear(c.getByRole("application"), status);
     // The label can move above the reading. Keep the first word and the reading intact.
     const tooltip = within(status);
     const name = tooltip.getByText("Temperature deviation");
@@ -181,6 +198,9 @@ export const SingleMeasurement: Story = {
     range.setStart(name.firstChild!, 0);
     range.setEnd(name.firstChild!, "Temperature".length);
     expect(range.getClientRects()).toHaveLength(1);
+    const first = range.getBoundingClientRect();
+    const mark = status.querySelector("[data-slot=chart-series-mark] > span")!.getBoundingClientRect();
+    expect(Math.abs(mark.top + mark.height / 2 - (first.top + first.height / 2))).toBeLessThan(2);
     range.selectNodeContents(value);
     expect(range.getClientRects()).toHaveLength(1);
   },

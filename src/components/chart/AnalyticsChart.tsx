@@ -4,10 +4,15 @@ import {
   CartesianGrid,
   ComposedChart,
   Line,
+  ReferenceLine,
   XAxis,
   YAxis,
   useActiveTooltipCoordinate,
+  useActiveTooltipDataPoints,
+  useActiveTooltipLabel,
+  useIsTooltipActive,
   usePlotArea,
+  useYAxisScale,
 } from "recharts";
 import { useId, type ComponentProps, type CSSProperties, type ReactElement } from "react";
 import type { IDensityProps } from "../../density/types.js";
@@ -150,14 +155,41 @@ function SeriesMarks({ item, color, showDots, count, hasCasing }: ISeriesMarksPr
   );
 }
 
-function MeasurementTooltip({ content }: Pick<ComponentProps<typeof ChartTooltip>, "content">): ReactElement {
+function MeasurementTooltip({
+  content,
+  series,
+}: Pick<ComponentProps<typeof ChartTooltip>, "content"> & { series?: AnalyticsSeries }): ReactElement {
   const area = usePlotArea();
-  // Recharts clamps the left edge to the plot. Leave space for the right edge when neither side fits.
-  const maxWidth = area && Math.max(0, area.width - 8);
-  // A keyboard selection can retain its old coordinate after the plot shrinks.
   const active = useActiveTooltipCoordinate();
-  const position = area && active && active.x > area.x + area.width ? { x: area.x + 4 } : undefined;
-  return <ChartTooltip content={content} position={position} wrapperStyle={{ maxWidth }} isAnimationActive={false} />;
+  const label = useActiveTooltipLabel();
+  const visible = useIsTooltipActive();
+  const points = useActiveTooltipDataPoints<AnalyticsChartProps["data"][number]>();
+  const axis = series?.axis === "secondary" ? 1 : 0;
+  const scale = useYAxisScale(axis);
+  const value = series && points?.[0]?.[series.key];
+  const y = typeof value === "number" ? scale?.(value) : undefined;
+
+  // Recharts can retain the old keyboard coordinate on resize. Place the guide by category, and
+  // keep a single reading at the opposite end of the plot from its point, above the date labels.
+  const maxWidth = area && Math.max(0, area.width - 8);
+  const x = area && active && active.x > area.x + area.width ? area.x + 4 : undefined;
+  const top = area && y != null ? area.y + 4 : undefined;
+  const translate =
+    area && y != null && y < area.y + area.height / 2 ? `0 calc(${area.height - 8}px - 100%)` : undefined;
+  return (
+    <>
+      {series && visible && label != null && (
+        <ReferenceLine x={label} yAxisId={axis} stroke="var(--muted-foreground)" strokeDasharray="3 3" />
+      )}
+      <ChartTooltip
+        content={content}
+        cursor={series ? false : undefined}
+        position={{ x, y: top }}
+        wrapperStyle={{ maxWidth, translate }}
+        isAnimationActive={false}
+      />
+    </>
+  );
 }
 
 function AnalyticsChart({
@@ -226,9 +258,10 @@ function AnalyticsChart({
           );
         })}
         <MeasurementTooltip
+          series={series.length === 1 && !hasBars ? series[0] : undefined}
           content={
             <ChartTooltipContent
-              className="min-w-0 wrap-anywhere"
+              className="min-w-0 gap-1 p-2 wrap-anywhere"
               valueFormatter={(value, item) => {
                 const formatter = secondary.some(({ key }) => key === item.dataKey)
                   ? secondaryValueFormatter
