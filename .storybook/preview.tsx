@@ -2,6 +2,7 @@ import type { Preview } from "@storybook/react-vite";
 import { PreviewFrame } from "./PreviewFrame";
 import { ThemedDocsContainer } from "./components/ThemedDocsContainer";
 import { expect } from "storybook/test";
+import { MINIMAL_VIEWPORTS } from "storybook/viewport";
 import { THEME_PRESETS } from "../src/theme/constants";
 import { findBorderlessTextButtons } from "./controlBoundary";
 import { findMismatchedSiblingHeights } from "./controlHeights";
@@ -64,6 +65,12 @@ const preview: Preview = {
   parameters: {
     docs: { container: ThemedDocsContainer },
     layout: "fullscreen",
+    viewport: {
+      options: {
+        ...MINIMAL_VIEWPORTS,
+        phone: { name: "Phone", type: "mobile", styles: { width: "390px", height: "844px" } },
+      },
+    },
     controls: { expanded: true },
     a11y: {
       test: "error",

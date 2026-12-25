@@ -599,13 +599,7 @@ export const RightSide: Story = {
 
 export const MobileSheet: Story = {
   // Only the default preset draws the sheet in the page colour; the shadcn preset has its own sidebar colour.
-  globals: { preset: "devhost" },
-  parameters: {
-    viewport: {
-      defaultViewport: "phone",
-      options: { phone: { name: "Phone", type: "mobile", styles: { width: "390px", height: "844px" } } },
-    },
-  },
+  globals: { preset: "devhost", viewport: { value: "phone", isRotated: false } },
   render: (args) => (
     <SidebarProvider density="compact">
       <Layout {...args} />

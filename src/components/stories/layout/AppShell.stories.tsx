@@ -287,12 +287,7 @@ export const WithoutTopBar: Story = {
 // Narrow screens keep the top bar, since its toggle is the only way to open the navigation sheet.
 export const WithoutTopBarOnPhone: Story = {
   args: { topBar: false, header: undefined },
-  parameters: {
-    viewport: {
-      defaultViewport: "phone",
-      options: { phone: { name: "Phone", type: "mobile", styles: { width: "390px", height: "844px" } } },
-    },
-  },
+  globals: { viewport: { value: "phone", isRotated: false } },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const toggle = canvas.getByRole("button", { name: "Toggle Sidebar" });
@@ -352,13 +347,6 @@ const groupedNavigation = [
   },
 ];
 
-const phoneViewport = {
-  viewport: {
-    defaultViewport: "phone",
-    options: { phone: { name: "Phone", type: "mobile", styles: { width: "390px", height: "844px" } } },
-  },
-};
-
 // Destinations under headings, with a count beside one that needs attention.
 export const GroupedNavigation: Story = {
   args: { navigation: groupedNavigation, topBar: false, header: undefined, tabs: ["home", "search"] },
@@ -387,7 +375,7 @@ export const PhoneTabs: Story = {
     tabs: ["home", "search"],
     moreContent: <Text>Appearance</Text>,
   },
-  parameters: phoneViewport,
+  globals: { viewport: { value: "phone", isRotated: false } },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
@@ -442,7 +430,7 @@ export const PhoneTabsOnHiddenDestination: Story = {
     header: "Settings",
     tabs: ["home"],
   },
-  parameters: phoneViewport,
+  globals: { viewport: { value: "phone", isRotated: false } },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const main = canvas.getByRole("main", { name: "Application" });

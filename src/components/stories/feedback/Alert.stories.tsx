@@ -777,12 +777,7 @@ function getWidestLineWidth(element: HTMLElement): number {
 
 /** On a phone, every paragraph of a description fills the same text width instead of balancing its lines shorter. */
 export const ParagraphsShareTextWidthOnPhone: Story = {
-  parameters: {
-    viewport: {
-      defaultViewport: "phone",
-      options: { phone: { name: "Phone", type: "mobile", styles: { width: "390px", height: "844px" } } },
-    },
-  },
+  globals: { viewport: { value: "phone", isRotated: false } },
   render: () => (
     <Alert variant="warning">
       <TriangleAlertIcon aria-hidden="true" />

@@ -5,6 +5,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { runStories } from "@alexgorbatchev/storybook-test-runner-bun";
 import type axe from "axe-core";
 import type { PreviewWeb } from "storybook/preview-api";
+import type { ViewportGlobals, ViewportMap } from "storybook/viewport";
 import type { Renderer } from "storybook/internal/types";
 import { z } from "zod";
 import { THEME_PRESETS } from "../src/theme/constants";
@@ -141,23 +142,19 @@ for (const { theme, density, preset } of matrix) {
               document.documentElement.removeAttribute("dir");
               if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
             }
-            const preview = window.__STORYBOOK_PREVIEW__ as unknown as {
-              storyStore: {
-                loadStory(options: { storyId: string }): Promise<{
-                  parameters?: {
-                    viewport?: {
-                      defaultViewport?: string;
-                      options?: Record<string, { styles?: { width?: string; height?: string } }>;
-                    };
-                  };
-                }>;
-              };
-            };
-            const loaded = await preview.storyStore.loadStory({ storyId });
-            const viewport = loaded.parameters?.viewport;
-            const styles = viewport?.defaultViewport ? viewport.options?.[viewport.defaultViewport]?.styles : undefined;
-            if (!styles?.width || !styles?.height) return null;
-            return { width: Number.parseInt(styles.width, 10), height: Number.parseInt(styles.height, 10) };
+            const preview = window.__STORYBOOK_PREVIEW__ as PreviewWeb<Renderer>;
+            const loaded = await preview.loadStory({ storyId });
+            const viewport: ViewportGlobals["viewport"] = loaded.storyGlobals.viewport;
+            const name = typeof viewport === "string" ? viewport : viewport?.value;
+            if (!name) return null;
+            const options: ViewportMap | undefined = loaded.parameters.viewport?.options;
+            const styles = options?.[name]?.styles;
+            if (!styles) throw new Error(`Missing viewport "${name}" for ${storyId}`);
+            const width = Number.parseInt(styles.width, 10);
+            const height = Number.parseInt(styles.height, 10);
+            return typeof viewport === "object" && viewport.isRotated
+              ? { width: height, height: width }
+              : { width, height };
           },
           { storyId: story.id, reset: resetComponentState },
         );

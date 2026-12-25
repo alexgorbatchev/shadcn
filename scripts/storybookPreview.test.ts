@@ -87,6 +87,24 @@ test("sidebar groups open their relocated component stories", async () => {
   }
 }, 30_000);
 
+test("opening a phone story sizes the preview and shows the mobile navigation", async () => {
+  if (!browser) throw new Error("Preview browser was not started");
+  // Storybook caps the iframe height to the space left by the toolbar and addon panel.
+  const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 1440, height: 1350 } });
+  page.setDefaultTimeout(10_000);
+  try {
+    await page.goto(
+      `${origin}/?path=/story/alexgorbatchev-shadcn-components-layout-appshell--without-top-bar-on-phone`,
+    );
+    const app = page.frameLocator("#storybook-preview-iframe").getByRole("main", { name: "Application" });
+    await app.waitFor();
+    expect(await app.evaluate(() => [window.innerWidth, window.innerHeight])).toEqual([390, 844]);
+    await app.getByRole("button", { name: "Toggle Sidebar" }).waitFor();
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
 test("native scrollbars preserve keyboard scrolling in both directions", async () => {
   await checkStory("alexgorbatchev-shadcn-components-layout-scrollarea--native-scrollbars", async (page) => {
     const viewport = page.getByRole("region", { name: "Native release history" });

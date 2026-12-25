@@ -104,7 +104,7 @@ export const CopyRefused: Story = {
 
 /** Devices with a share sheet, mostly phones, get a second way to hand the link over. */
 export const Shareable: Story = {
-  parameters: { viewport: { defaultViewport: "mobile1" } },
+  globals: { viewport: { value: "mobile1", isRotated: false } },
   beforeEach: () => withShareSheet(() => Promise.resolve()),
   play: async ({ canvasElement }) => {
     const dialog = await openDialog(canvasElement);
