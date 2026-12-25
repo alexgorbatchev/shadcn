@@ -403,6 +403,13 @@ test("standalone Docs renders generated props and interactive button examples", 
       .getByRole("cell", { name: "fullWidth", exact: true })
       .filter({ hasText: /^fullWidth$/ })
       .waitFor();
+    const canvas = docs.locator(".docs-story").first();
+    const button = canvas.getByRole("button", { name: "Save changes" });
+    await button.waitFor();
+    const frame = await canvas.boundingBox();
+    const action = await button.boundingBox();
+    if (!frame || !action) throw new Error("Missing Button example");
+    expect(Math.abs(frame.x + frame.width / 2 - action.x - action.width / 2)).toBeLessThan(2);
     const plain = docs.locator('[data-story-block][id$="--plain"]');
     await plain.scrollIntoViewIfNeeded();
     await plain.getByRole("button", { name: "Bookmarks" }).click();
@@ -505,6 +512,7 @@ test("Docs keeps wide controls inside the table on small and large screens", asy
   page.setDefaultTimeout(10_000);
   try {
     for (const [component, width] of [
+      ["forms-input", 320],
       ["forms-input", 390],
       ["data-display-imagecomparison", 1152],
       ["layout-pageheader", 1152],
@@ -523,10 +531,12 @@ test("Docs keeps wide controls inside the table on small and large screens", asy
         }
       }
       const hint = page.getByText("Scroll sideways to see all columns");
-      if (width === 390) {
+      if (width <= 390) {
         await hint.waitFor();
-        const names = table.locator("tbody td:first-child").filter({ hasText: /^(placeholder|onChange|analytics)$/ });
-        expect(await names.count()).toBe(3);
+        const names = table
+          .locator("tbody td:first-child")
+          .filter({ hasText: /^(placeholder|onChange|analytics|onValueChange|defaultValue)$/ });
+        expect(await names.count()).toBe(5);
         for (const cell of await names.all()) {
           const lines = await cell.evaluate((element) => {
             const range = document.createRange();
@@ -537,6 +547,10 @@ test("Docs keeps wide controls inside the table on small and large screens", asy
           expect(lines).toBe(1);
         }
         const viewport = page.getByRole("region", { name: "Component properties" });
+        const visible = await viewport.boundingBox();
+        const description = await table.getByRole("columnheader", { name: "Description" }).boundingBox();
+        if (!visible || !description) throw new Error("Missing properties table");
+        expect(description.x + description.width).toBeLessThanOrEqual(visible.x + visible.width);
         await viewport.focus();
         await page.keyboard.press("ArrowRight");
         await page.waitForFunction(() => document.querySelector('[aria-label="Component properties"]')!.scrollLeft > 0);

@@ -43,6 +43,48 @@
   overflow-wrap: anywhere;
 }
 
+#storybook-docs .docs-story [data-story-frame] > button:only-child {
+  display: flex;
+  margin-inline: auto;
+}
+/* Keep names and descriptions in the first viewport. Defaults and controls scroll together beyond them. */
+@media (width < 40rem) {
+  #storybook-docs [aria-label="Component properties"] {
+    container-type: inline-size;
+  }
+  #storybook-docs .docblock-argstable {
+    --name-col: clamp(7.75rem, 38cqi, 10rem);
+    --description-col: max(9.375rem, 100cqi - var(--name-col) - 3px);
+    width: calc(var(--name-col) + var(--description-col) + 20rem);
+    min-width: 0;
+    table-layout: fixed;
+  }
+  #storybook-docs .docblock-argstable :is(td, th):nth-child(-n + 2) {
+    min-width: 0;
+    padding-inline: 0.375rem;
+  }
+  #storybook-docs .docblock-argstable th:first-child {
+    width: var(--name-col);
+  }
+  #storybook-docs .docblock-argstable th:nth-child(2) {
+    width: var(--description-col);
+  }
+  #storybook-docs .docblock-argstable th:nth-child(3) {
+    width: 6rem;
+  }
+  #storybook-docs .docblock-argstable th:nth-child(4) {
+    width: 14rem;
+  }
+}
+@media (width < 23rem) {
+  #storybook-docs .docblock-argstable td:nth-child(-n + 2) {
+    font-size: 0.75rem;
+  }
+  #storybook-docs .docblock-argstable td:nth-child(2) :is(code, span:only-child) {
+    font-size: 0.6875rem;
+  }
+}
+
 #storybook-docs
   .docblock-argstable
   :is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"]), button[id^="set-"]) {

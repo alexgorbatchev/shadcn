@@ -487,12 +487,18 @@ export const CustomNavigation: Story = {
                 if (isCancelled) event.preventDefault();
               }}
             >
-              <IconText startEnhancer={<ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180" />}>
+              <IconText
+                className="text-start"
+                startEnhancer={<ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180" />}
+              >
                 Earlier project
               </IconText>
             </CarouselPrevious>
             <CarouselNext size="content" variant="secondary" className={() => "w-32"} disabled={isLocked}>
-              <IconText startEnhancer={<ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />}>
+              <IconText
+                className="text-start"
+                startEnhancer={<ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />}
+              >
                 Later project
               </IconText>
             </CarouselNext>
@@ -521,6 +527,11 @@ export const CustomNavigation: Story = {
     await waitFor(() => expect(later).toBeEnabled());
     await document.fonts.ready;
     await expect(getOffsetFromFirstLine(later.querySelector("svg")!, later)).toBeLessThan(2);
+    const range = document.createRange();
+    range.selectNodeContents(later.querySelector('[data-slot="icon-text-content"]')!);
+    const firstLine = range.getClientRects()[0]!;
+    const arrow = later.querySelector("svg")!.getBoundingClientRect();
+    await expect(Math.max(firstLine.left - arrow.right, arrow.left - firstLine.right)).toBeLessThanOrEqual(12);
     const disabledWidth = earlier.getBoundingClientRect().width;
     await userEvent.click(later);
     await waitFor(() => expect(earlier).toBeEnabled());
