@@ -2,7 +2,6 @@ import { strict as assert } from "node:assert";
 import { rm } from "node:fs/promises";
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { chromium, type Browser, type Page } from "playwright";
-import { preview, type PreviewServer } from "vite";
 import type { StoryIndex } from "storybook/internal/types";
 import manifest from "../package.json";
 import { runConsumerCommand } from "./__tests__/helpers";
@@ -10,29 +9,26 @@ import { createTestDirectory } from "./createTestDirectory";
 import type { StoryReference } from "./llm-docs/types";
 import type { ICatalog, IComponentReference } from "./site/types";
 
-let server: PreviewServer | undefined;
+let server: ReturnType<typeof Bun.serve> | undefined;
 let browser: Browser | undefined;
 let base: string;
 const directory = ".tmp/site";
 const buttonId = "alexgorbatchev-shadcn-components-actions-button";
 
 beforeAll(async () => {
-  server = await preview({
-    configFile: false,
-    appType: "mpa",
-    base: "/shadcn/",
-    build: { outDir: directory },
-    preview: { host: "127.0.0.1", port: 0, open: false },
+  server = Bun.serve({
+    hostname: "127.0.0.1",
+    port: 0,
+    development: false,
+    routes: { "/shadcn/*": { dir: directory } },
   });
-  const address = server.httpServer.address();
-  assert(address && typeof address !== "string");
-  base = `http://127.0.0.1:${address.port}/shadcn/`;
+  base = new URL("/shadcn/", server.url).href;
   browser = await chromium.launch();
 });
 
 afterAll(async () => {
   await browser?.close();
-  await server?.close();
+  await server?.stop(true);
 });
 
 async function check(
@@ -327,6 +323,19 @@ test("a shared export is searchable on mobile and identifies its containing refe
     await page.frameLocator("iframe").getByRole("button", { name: "Appointment date" }).waitFor();
     await checkWidth(page);
     await checkAccessibility(page);
+  });
+}, 20_000);
+
+test("the embedded control comparison lets a visitor introduce and correct a height mismatch", async () => {
+  await check("components/forms/control-boundaries/?example=sibling-heights-are-reported", async (page) => {
+    const frame = page.frameLocator("iframe");
+    const toggle = frame.getByRole("button", { name: "Show different heights" });
+    const height = (name: string) =>
+      frame.getByRole("button", { name, exact: true }).evaluate((button) => button.getBoundingClientRect().height);
+    await toggle.click();
+    expect(await height("Close")).not.toBe(await height("Post comment"));
+    await toggle.click();
+    expect(await height("Close")).toBe(await height("Post comment"));
   });
 }, 20_000);
 

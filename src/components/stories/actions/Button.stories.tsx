@@ -97,7 +97,14 @@ export const Outline: Story = { tags: ["visual"], ...Default, args: { variant: "
 export const Secondary: Story = { ...Default, args: { variant: "secondary" } };
 export const Ghost: Story = { ...Default, args: { variant: "ghost" } };
 export const Plain: Story = {
-  args: { variant: "plain", "aria-expanded": true },
+  args: {
+    variant: "plain",
+    size: "icon",
+    hitArea: "large",
+    "aria-label": "Bookmarks",
+    "aria-expanded": true,
+    children: <BookmarkIcon aria-hidden />,
+  },
   play: async ({ canvasElement, args, userEvent }) => {
     const button = within(canvasElement).getByRole("button");
     await expect(getComputedStyle(button).backgroundColor).toBe("rgba(0, 0, 0, 0)");

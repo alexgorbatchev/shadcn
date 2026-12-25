@@ -1,27 +1,26 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { basename } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
-import { normalizePath, preview, type PreviewServer } from "vite";
+import { normalizePath } from "vite";
 
-let server: PreviewServer | undefined;
+let server: ReturnType<typeof Bun.serve> | undefined;
 let browser: Browser | undefined;
 let origin: string;
 
 beforeAll(async () => {
-  server = await preview({
-    configFile: false,
-    build: { outDir: "storybook-static" },
-    preview: { host: "127.0.0.1", port: 0, open: false },
+  server = Bun.serve({
+    hostname: "127.0.0.1",
+    port: 0,
+    development: false,
+    routes: { "/*": { dir: "storybook-static" } },
   });
-  const address = server.httpServer.address();
-  if (!address || typeof address === "string") throw new Error("Preview did not bind a TCP port");
-  origin = `http://127.0.0.1:${address.port}`;
+  origin = server.url.origin;
   browser = await chromium.launch({ headless: true });
 });
 
 afterAll(async () => {
   await browser?.close();
-  await server?.close();
+  await server?.stop(true);
 });
 
 async function checkStory(id: string, check: (page: Page) => Promise<void>): Promise<void> {
@@ -68,8 +67,14 @@ test("sidebar groups open their relocated component stories", async () => {
     await page.goto(`${origin}/?path=/story/alexgorbatchev-shadcn-components-layout-scrollarea--native-scrollbars`);
     const sidebar = page.getByRole("navigation", { name: "Stories" });
     const actions = sidebar.getByRole("button", { name: "actions", exact: true });
+    const selection = sidebar.getByRole("button", { name: "SelectionAction", exact: true });
+    expect(await selection.isVisible()).toBe(false);
     await actions.click();
     expect(await actions.getAttribute("aria-expanded")).toBe("true");
+    await selection.click();
+    await sidebar.getByRole("link", { name: "Follows Selection In Tall Block", exact: true }).click();
+    await page.waitForURL(`${origin}/?path=/story/actions-selectionaction--follows-selection-in-tall-block`);
+    await page.frameLocator("#storybook-preview-iframe").getByText("Choose this text to reveal the action.").waitFor();
     await sidebar.getByRole("button", { name: "Button", exact: true }).click();
     await sidebar.getByRole("link", { name: "Outline", exact: true }).click();
     await page
@@ -115,16 +120,37 @@ test("published component metadata keeps the source location without disclosing 
   expect(containsButton).toBe(true);
 });
 
-test("standalone Docs renders generated component props", async () => {
+test("standalone Docs renders generated props and interactive button examples", async () => {
   if (!browser) throw new Error("Preview browser was not started");
   const page = await browser.newPage({ reducedMotion: "reduce" });
   page.setDefaultTimeout(10_000);
   try {
     await page.goto(`${origin}/?path=/docs/alexgorbatchev-shadcn-components-actions-button--docs`);
-    await page
-      .frameLocator("#storybook-preview-iframe")
-      .getByRole("cell", { name: "fullWidth", exact: true })
-      .waitFor();
+    const docs = page.frameLocator("#storybook-preview-iframe");
+    await docs.getByRole("cell", { name: "fullWidth", exact: true }).waitFor();
+    const plain = docs.locator('[data-story-block][id$="--plain"]');
+    await plain.scrollIntoViewIfNeeded();
+    await plain.getByRole("button", { name: "Bookmarks" }).click();
+    expect(await docs.getByText(/text buttons without a visible affordance/).count()).toBe(0);
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+test("standalone Docs keeps control boundary demonstrations interactive without autoplay", async () => {
+  if (!browser) throw new Error("Preview browser was not started");
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  page.setDefaultTimeout(10_000);
+  try {
+    await page.goto(
+      `${origin}/iframe.html?id=alexgorbatchev-shadcn-components-forms-controlboundaries--docs&viewMode=docs`,
+    );
+    const borderless = page.getByRole("button", { name: "Show label-like buttons" });
+    await borderless.click();
+    await page.getByRole("button", { name: "Looks like a label" }).waitFor();
+    await page.getByRole("button", { name: "Show different heights" }).waitFor();
+    await borderless.click();
+    await page.getByRole("button", { name: "Looks like a label" }).waitFor({ state: "hidden" });
   } finally {
     await page.close();
   }

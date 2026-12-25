@@ -2,11 +2,14 @@ import { useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
+import { MessageSquarePlusIcon } from "lucide-react";
 import { Button } from "../../Button.js";
 import { SelectionAction } from "../../SelectionAction.js";
 
 const meta: Meta<typeof SelectionAction> = {
-  title: "Actions/SelectionAction",
+  title: "@alexgorbatchev/shadcn/components/actions/SelectionAction",
+  // Keep published story and Docs links when moving into the shared actions group.
+  id: "actions-selectionaction",
   component: SelectionAction,
   tags: ["autodocs", "test"],
 };
@@ -33,6 +36,7 @@ function SelectionExample({ width = "w-screen" }: { width?: string }): ReactElem
       {isSelected && block.current && (
         <SelectionAction anchor={block.current}>
           <Button size="sm" onMouseDown={(event) => event.preventDefault()}>
+            <MessageSquarePlusIcon data-icon="inline-start" />
             Comment on selected text
           </Button>
         </SelectionAction>

@@ -10,11 +10,11 @@ interface IPreviewFrameProps {
   theme: "light" | "dark" | "system";
   density: Density;
   preset?: ThemePreset;
+  embedded: boolean;
   wide?: boolean;
 }
 
-export function PreviewFrame({ children, theme, density, preset, wide }: IPreviewFrameProps): ReactElement {
-  const embedded = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("embed") === "true";
+export function PreviewFrame({ children, theme, density, preset, embedded, wide }: IPreviewFrameProps): ReactElement {
   return (
     <ThemeProvider
       preset={preset}

@@ -1,6 +1,23 @@
 import { useState } from "react";
 import type { ReactElement } from "react";
-import { ChevronsUpDownIcon, EllipsisIcon } from "lucide-react";
+import {
+  ArchiveIcon,
+  BoldIcon,
+  BookOpenIcon,
+  ChevronsUpDownIcon,
+  CircleQuestionMarkIcon,
+  ClockIcon,
+  EllipsisIcon,
+  FileTextIcon,
+  ItalicIcon,
+  MessageSquareIcon,
+  MessageSquarePlusIcon,
+  RulerIcon,
+  ScanTextIcon,
+  SearchIcon,
+  SendIcon,
+  XIcon,
+} from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 import { Button } from "../../Button";
@@ -29,12 +46,15 @@ function ControlBoundaryGallery(): ReactElement {
       {/* Shows the boundary of each size side by side, so its sizes differ on purpose. */}
       <div data-size-showcase className="flex flex-wrap items-center gap-2">
         <Button data-boundary="Outline button" variant="outline">
+          <ClockIcon data-icon="inline-start" />
           Later
         </Button>
         <Button data-boundary="Ghost text button" variant="ghost">
+          <XIcon data-icon="inline-start" />
           Cancel
         </Button>
         <Button data-boundary="Small ghost text button" variant="ghost" size="sm">
+          <XIcon data-icon="inline-start" />
           Close
         </Button>
         <Checkbox data-boundary="Checkbox" aria-label="Notify me" />
@@ -56,18 +76,23 @@ function ControlBoundaryGallery(): ReactElement {
         </ToggleGroupItem>
       </ToggleGroup>
       <Toggle data-boundary="Pressed borderless toggle" aria-label="Bold" defaultPressed>
-        B
+        <BoldIcon />
       </Toggle>
       <Toolbar aria-label="Pages tools" variant="plain">
         <ToolbarGroup>
-          <ToolbarButton data-boundary="Toolbar button">Find a page…</ToolbarButton>
+          <ToolbarButton data-boundary="Toolbar button">
+            <SearchIcon data-icon="inline-start" />
+            Find a page…
+          </ToolbarButton>
           <ToolbarButton data-boundary="Pressed toolbar button" aria-pressed>
+            <ArchiveIcon data-icon="inline-start" />
             Show archived
           </ToolbarButton>
           <ToolbarButton data-boundary="Pressed icon toolbar button" variant="ghost" aria-label="Italic" aria-pressed>
-            I
+            <ItalicIcon />
           </ToolbarButton>
           <ToolbarLink data-boundary="Toolbar link" href="#help">
+            <CircleQuestionMarkIcon data-icon="inline-start" />
             Help
           </ToolbarLink>
         </ToolbarGroup>
@@ -84,7 +109,7 @@ const meta: Meta<typeof ControlBoundaryGallery> = {
     docs: {
       description: {
         component:
-          "Every interactive control's resting boundary, and every pressed toggle's state, measures at least 3:1 against its surface in the current theme. The contrast suite runs it in light and dark.",
+          "Compare the outlines of the default Later and Cancel buttons with the small Close button. Control boundaries and pressed states must have at least 3:1 contrast against the background in both light and dark themes.",
       },
     },
   },
@@ -112,7 +137,7 @@ export const Default: Story = {
 };
 
 function BorderlessTextDetection(): ReactElement {
-  const [showsLabelLikeButton, setShowsLabelLikeButton] = useState(true);
+  const [showsLabelLikeButton, setShowsLabelLikeButton] = useState(false);
   return (
     // Shows label-like and boundaryless controls side by side, so its sizes differ on purpose.
     <div data-size-showcase className="flex flex-wrap items-center gap-2 p-panel">
@@ -121,12 +146,17 @@ function BorderlessTextDetection(): ReactElement {
         <EllipsisIcon />
       </Button>
       <Button variant="ghost" size="inline">
+        <FileTextIcon data-icon="inline-start" />
         Show details
       </Button>
-      <Button variant="link">Read the guide</Button>
-      <Button variant="outline" onClick={() => setShowsLabelLikeButton(false)}>
-        Remove the label-like button
+      <Button variant="link">
+        <BookOpenIcon data-icon="inline-start" />
+        Read the guide
       </Button>
+      <Toggle variant="outline" pressed={showsLabelLikeButton} onPressedChange={setShowsLabelLikeButton}>
+        <ScanTextIcon data-icon="inline-start" />
+        Show label-like buttons
+      </Toggle>
       <Table aria-label="Header buttons">
         <TableHeader>
           <TableRow>
@@ -160,26 +190,33 @@ function BorderlessTextDetection(): ReactElement {
 export const BorderlessTextButtonsAreReported: Story = {
   render: () => <BorderlessTextDetection />,
   play: async ({ canvasElement, userEvent }) => {
+    const toggle = within(canvasElement).getByRole("button", { name: "Show label-like buttons" });
+    await userEvent.click(toggle);
     await expect(findBorderlessTextButtons(canvasElement)).toEqual(["Looks like a label", "Status"]);
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Remove the label-like button" }));
+    await userEvent.click(toggle);
     await expect(findBorderlessTextButtons(canvasElement)).toEqual([]);
   },
 };
 
 function SiblingHeightDetection(): ReactElement {
-  const [isMismatched, setMismatched] = useState(true);
+  const [isMismatched, setMismatched] = useState(false);
   return (
     <div className="flex flex-col gap-3 p-panel">
-      {/* A composer row: Close at the default size beside a small Post comment until the sizes are matched. */}
+      {/* Toggle Close between the matching small size and the larger default size. */}
       <div className="flex items-center gap-2">
-        <Button size="sm">Post comment</Button>
+        <Button size="sm">
+          <SendIcon data-icon="inline-start" />
+          Post comment
+        </Button>
         <Button variant="outline" size={isMismatched ? "default" : "sm"}>
+          <XIcon data-icon="inline-start" />
           Close
         </Button>
       </div>
-      <Button variant="outline" size="sm" className="self-start" onClick={() => setMismatched(false)}>
-        Match the sizes
-      </Button>
+      <Toggle variant="outline" size="sm" className="self-start" pressed={isMismatched} onPressedChange={setMismatched}>
+        <RulerIcon data-icon="inline-start" />
+        Show different heights
+      </Toggle>
     </div>
   );
 }
@@ -190,10 +227,12 @@ export const SiblingHeightsAreReported: Story = {
   globals: { density: "comfortable" },
   render: () => <SiblingHeightDetection />,
   play: async ({ canvasElement, userEvent }) => {
+    const toggle = within(canvasElement).getByRole("button", { name: "Show different heights" });
+    await userEvent.click(toggle);
     await expect(findMismatchedSiblingHeights(canvasElement)).toEqual([
       { label: "Close", height: 28, siblingLabel: "Post comment", siblingHeight: 26 },
     ]);
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Match the sizes" }));
+    await userEvent.click(toggle);
     await expect(findMismatchedSiblingHeights(canvasElement)).toEqual([]);
   },
 };
@@ -202,8 +241,14 @@ export const SiblingHeightsAreReported: Story = {
 export const GroupSizeSharesOneHeight: Story = {
   render: () => (
     <ButtonGroup size="sm" aria-label="Comment actions">
-      <Button>Comment on whole page</Button>
-      <Button variant="outline">Comment on…</Button>
+      <Button>
+        <MessageSquarePlusIcon data-icon="inline-start" />
+        Comment on whole page
+      </Button>
+      <Button variant="outline">
+        <MessageSquareIcon data-icon="inline-start" />
+        Comment on…
+      </Button>
       <Button variant="outline" size="icon-sm" aria-label="More">
         <EllipsisIcon />
       </Button>

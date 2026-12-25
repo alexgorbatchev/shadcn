@@ -8,9 +8,15 @@ import { findBorderlessTextButtons } from "./controlBoundary";
 import { findMismatchedSiblingHeights } from "./controlHeights";
 import "./preview.css";
 
+function isEmbedded(): boolean {
+  return typeof window !== "undefined" && new URLSearchParams(window.location.search).get("embed") === "true";
+}
+
 // Storybook extracts the comparator as JavaScript, so give it its types from the containing object.
 const preview: Preview & { parameters: { options: Addon_OptionsParameterV7 } } = {
-  afterEach: () => {
+  afterEach: ({ viewMode }) => {
+    // Docs and site embeds skip play. Their state belongs to the visitor, including deliberate counterexamples.
+    if (viewMode === "docs" || isEmbedded()) return;
     expect(findBorderlessTextButtons(document.body), "text buttons without a visible affordance").toEqual([]);
     expect(findMismatchedSiblingHeights(document.body), "sibling controls of different heights").toEqual([]);
   },
@@ -80,6 +86,7 @@ const preview: Preview & { parameters: { options: Addon_OptionsParameterV7 } } =
   decorators: [
     (Story, context) => (
       <PreviewFrame
+        embedded={isEmbedded()}
         wide={context.tags.includes("landing")}
         preset={THEME_PRESETS.find(({ value }) => value === context.globals.preset)?.value}
         theme={context.globals.theme === "light" ? "light" : context.globals.theme === "system" ? "system" : "dark"}
