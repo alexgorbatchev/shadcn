@@ -60,7 +60,7 @@ function PaginationLink({
       component="PaginationLink"
       analytics={analytics}
       data-density={density}
-      className={cn(buttonVariants({ variant: isActive ? "outline" : "ghost", size }), "control-text-trim", className)}
+      className={cn(buttonVariants({ variant: "outline", size }), "control-text-trim", className)}
       aria-current={isActive ? "page" : undefined}
       data-slot="pagination-link"
       data-active={isActive}

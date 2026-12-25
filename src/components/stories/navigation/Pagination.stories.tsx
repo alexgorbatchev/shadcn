@@ -6,12 +6,12 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectVa
 import {
   Pagination,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
 } from "../../Pagination";
+import { boundaryContrast, minimumBoundaryContrast } from "../../../../.storybook/controlBoundary";
 import { getFirstLine } from "../geometry";
 
 const meta: Meta<typeof Pagination> = {
@@ -32,10 +32,13 @@ export const Default: Story = {
           <PaginationContent>
             <PaginationItem>
               <PaginationPrevious
-                href="#page-1"
+                href={`#page-${page === 1 ? page : page - 1}`}
+                aria-disabled={page === 1}
+                data-disabled={page === 1 ? "" : undefined}
+                tabIndex={page === 1 ? -1 : undefined}
                 onClick={(event) => {
                   event.preventDefault();
-                  setPage(1);
+                  if (page !== 1) setPage(page - 1);
                 }}
               />
             </PaginationItem>
@@ -54,14 +57,14 @@ export const Default: Story = {
               </PaginationItem>
             ))}
             <PaginationItem>
-              <PaginationEllipsis />
-            </PaginationItem>
-            <PaginationItem>
               <PaginationNext
-                href="#page-3"
+                href={`#page-${page === 3 ? page : page + 1}`}
+                aria-disabled={page === 3}
+                data-disabled={page === 3 ? "" : undefined}
+                tabIndex={page === 3 ? -1 : undefined}
                 onClick={(event) => {
                   event.preventDefault();
-                  setPage(3);
+                  if (page !== 3) setPage(page + 1);
                 }}
               />
             </PaginationItem>
@@ -82,8 +85,13 @@ export const Default: Story = {
     await expect(canvas.getByRole("link", { name: "2" })).toHaveAttribute("aria-current", "page");
     await userEvent.click(canvas.getByRole("link", { name: "Go to next page" }));
     await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("3");
-    await userEvent.click(canvas.getByRole("link", { name: "Go to previous page" }));
+    await expect(canvas.getByRole("link", { name: "Go to next page" })).toHaveAttribute("aria-disabled", "true");
+    const previous = canvas.getByRole("link", { name: "Go to previous page" });
+    await userEvent.click(previous);
+    await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("2");
+    await userEvent.click(previous);
     await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("1");
+    await expect(previous).toHaveAttribute("aria-disabled", "true");
   },
 };
 export const Compact: Story = { ...Default, args: { density: "compact" } };
@@ -105,7 +113,11 @@ export const Simple: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("link", { name: "2" })).toHaveAttribute("aria-current", "page");
-    await expect(canvas.getAllByRole("link")).toHaveLength(3);
+    const pages = canvas.getAllByRole("link");
+    await expect(pages).toHaveLength(3);
+    for (const page of pages) {
+      await expect(boundaryContrast(page)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+    }
     await userEvent.tab();
     await expect(canvas.getByRole("link", { name: "1" })).toHaveFocus();
     await userEvent.keyboard("{Enter}");
