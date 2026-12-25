@@ -145,8 +145,12 @@ export const Keyboard: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     canvas.getByRole("menuitem", { name: "File" }).focus();
+    const view = canvas.getByRole("menuitem", { name: "View" });
     await userEvent.keyboard("{ArrowRight}");
-    await expect(canvas.getByRole("menuitem", { name: "View" })).toHaveFocus();
+    await expect(view).toHaveFocus();
+    const focusStyle = getComputedStyle(view);
+    await expect(focusStyle.outlineStyle).toBe("solid");
+    await expect(focusStyle.outlineWidth).toBe("2px");
     await userEvent.keyboard("{ArrowDown}");
     const checkbox = await body.findByRole("menuitemcheckbox", { name: "Show details" });
     await waitFor(() => expect(checkbox).toHaveFocus());
@@ -154,7 +158,7 @@ export const Keyboard: Story = {
     await expect(checkbox).toHaveAttribute("aria-checked", "true");
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
-    await expect(canvas.getByRole("menuitem", { name: "View" })).toHaveFocus();
+    await expect(view).toHaveFocus();
   },
 };
 

@@ -87,7 +87,7 @@ function MenubarTrigger<Payload>({
       data-slot="menubar-trigger"
       className={(state) =>
         cn(
-          "relative touch-target flex h-full items-center gap-control-gap rounded-sm px-control-x text-sm leading-none font-medium outline-hidden select-none hover:bg-muted aria-expanded:bg-muted control-text-trim",
+          "relative touch-target flex h-full items-center gap-control-gap rounded-sm px-control-x text-sm leading-none font-medium outline-hidden select-none hover:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid aria-expanded:bg-muted control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
