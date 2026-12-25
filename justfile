@@ -36,7 +36,7 @@ package-commit: build
     trap 'rm -rf "$scratch"' EXIT
     mkdir "$scratch/files"
     # The pinned npm leaves local patch settings out of the packed manifest.
-    npm exec --yes --package=npm@12.2.0 -- npm pack --silent --pack-destination "$scratch" >/dev/null
+    npm exec --yes --package=npm@12.2.3 -- npm pack --silent --pack-destination "$scratch" >/dev/null
     tar -xzf "$scratch"/*.tgz -C "$scratch/files" --strip-components=1
     export GIT_INDEX_FILE="$scratch/index"
     git -C "$scratch/files" --git-dir="$git_dir" --work-tree=. add --all --force .

@@ -22,7 +22,7 @@ import { Switch } from "../../Switch";
 const meta: Meta<typeof SplitView> = {
   title: "@alexgorbatchev/shadcn/components/layout/SplitView",
   component: SplitView,
-  tags: ["autodocs", "test"],
+  tags: ["autodocs", "test", "wide"],
   args: {
     sidebarLabel: "Navigation",
     contentLabel: "Content",
@@ -93,7 +93,7 @@ export const ExternalStorage: Story = {
     }));
     const [isVisible, setVisible] = useState(true);
     return (
-      <div className="flex w-[900px] flex-col gap-4">
+      <div className="flex w-[900px] max-w-full flex-col gap-4">
         <Button onClick={() => setVisible(!isVisible)}>
           {isVisible ? <EyeOffIcon data-icon="inline-start" /> : <EyeIcon data-icon="inline-start" />}
           {isVisible ? "Hide panels" : "Show panels"}
@@ -181,7 +181,7 @@ export const ToggleTrailingSidebar: Story = {
   render: function Example(args) {
     const [open, setOpen] = useState(true);
     return (
-      <div className="h-96 w-[900px]">
+      <div className="h-96 w-[900px] max-w-full">
         <SplitView {...args} sidebarPosition="end" sidebarOpen={open} layout="fill" sidebar={<h2>Discussion</h2>}>
           <Button onClick={() => setOpen(!open)}>
             <MessageSquareIcon data-icon="inline-start" />
@@ -269,7 +269,7 @@ export const Dock: Story = {
     const [open, setOpen] = useState(false);
     const [expanded, setExpanded] = useState(false);
     return (
-      <div className="flex h-96 w-[1000px] flex-col gap-2">
+      <div className="flex h-96 w-[1000px] max-w-full flex-col gap-2">
         <div className="flex gap-2">
           <Button onClick={() => setOpen(!open)}>
             {open ? <XIcon data-icon="inline-start" /> : <ExternalLinkIcon data-icon="inline-start" />}
@@ -309,6 +309,7 @@ export const Dock: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Open dock" }));
     const dock = canvas.getByRole("complementary", { name: "Dock" });
     await waitFor(() => expect(dock.getBoundingClientRect().width).toBeCloseTo(400, -1));
+    await expect(dock.getBoundingClientRect().right).toBeLessThanOrEqual(canvasElement.getBoundingClientRect().right);
     const handle = canvas.getByRole("separator", { name: "Resize dock" });
     await expect(handle).toBeVisible();
     // It never narrows below its minimum.
@@ -332,7 +333,7 @@ export const NarrowTakeover: Story = {
   render: function Example(args) {
     const [open, setOpen] = useState(false);
     return (
-      <div className="flex h-96 w-[600px] flex-col gap-2">
+      <div className="flex h-96 w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(!open)}>
           {open ? (
             <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
@@ -377,7 +378,7 @@ export const NarrowStrip: Story = {
   render: function Example(args) {
     const [open, setOpen] = useState(false);
     return (
-      <div className="flex h-96 w-[600px] flex-col gap-2">
+      <div className="flex h-96 w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(!open)}>
           {open ? <XIcon data-icon="inline-start" /> : <ExternalLinkIcon data-icon="inline-start" />}
           {open ? "Close tags" : "Open tags"}
@@ -426,7 +427,7 @@ export const NarrowStripExpand: Story = {
     const key = useId();
     const [expanded, setExpanded] = useState(false);
     return (
-      <div className="flex h-96 w-[600px] flex-col gap-2">
+      <div className="flex h-96 w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setExpanded(!expanded)}>
           {expanded ? <Undo2Icon data-icon="inline-start" /> : <Maximize2Icon data-icon="inline-start" />}
           {expanded ? "Restore height" : "Expand"}
@@ -481,7 +482,7 @@ export const DockOpensAtDefaultWidth: Story = {
             {open ? "Close dock" : "Open dock"}
           </Button>
         </div>
-        <div className={isWideFrame ? "h-80 w-[1000px]" : "h-80 w-[300px]"}>
+        <div className={isWideFrame ? "h-80 w-[1000px] max-w-full" : "h-80 w-[300px] max-w-full"}>
           <SplitView
             {...args}
             storageKey={key}
@@ -532,7 +533,7 @@ export const NarrowSheet: Story = {
   render: function Example(args) {
     const [open, setOpen] = useState(false);
     return (
-      <div className="flex w-[600px] flex-col gap-2">
+      <div className="flex w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(true)}>
           <PanelLeftOpenIcon data-icon="inline-start" />
           Pages
@@ -584,7 +585,7 @@ export const NarrowDrawer: Story = {
     const [open, setOpen] = useState(false);
     const [expanded, setExpanded] = useState(false);
     return (
-      <div className="flex w-[600px] flex-col gap-2">
+      <div className="flex w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(true)}>
           <MessageSquareIcon data-icon="inline-start" />
           Comments
@@ -647,7 +648,7 @@ export const NarrowHalfDrawer: Story = {
     const [open, setOpen] = useState(false);
     const [expanded, setExpanded] = useState(false);
     return (
-      <div className="flex w-[600px] flex-col gap-2">
+      <div className="flex w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(true)}>
           <MessageSquareIcon data-icon="inline-start" />
           Comment on region
@@ -697,7 +698,7 @@ export const NarrowSheetCustomHeader: Story = {
   render: function Example(args) {
     const [open, setOpen] = useState(false);
     return (
-      <div className="flex w-[600px] flex-col gap-2">
+      <div className="flex w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(true)}>
           <PanelLeftOpenIcon data-icon="inline-start" />
           Open navigation

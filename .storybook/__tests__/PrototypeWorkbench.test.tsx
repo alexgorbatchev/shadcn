@@ -101,5 +101,5 @@ test("workbench defaults and unknown selections remain understandable", async ()
   await screen.unmount();
   window.history.replaceState(null, "", "?");
   await render(<Workbench />);
-  await expect.element(page.getByLabelText("Prototype", { exact: true })).toHaveTextContent("Dashboard");
+  await expect.element(page.getByLabelText("Prototype", { exact: true })).toMatchTextContent("Dashboard");
 });

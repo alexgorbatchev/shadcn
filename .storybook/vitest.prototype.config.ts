@@ -10,6 +10,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   test: {
     include: [".storybook/__tests__/PrototypeWorkbench.test.tsx"],
+    attachmentsDir: ".tmp/prototype-browser-attachments",
     browser: { enabled: true, headless: true, provider: playwright(), instances: [{ browser: "chromium" }] },
     coverage: {
       provider: "istanbul",

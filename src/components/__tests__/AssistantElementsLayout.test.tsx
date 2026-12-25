@@ -128,7 +128,7 @@ test.each(DENSITIES)("a question's checkboxes sit on the first line of their lab
       />
     </Phone>,
   );
-  for (const label of ["Types", /^Every browser test/, "Accessibility"]) {
+  for (const label of ["Types", /^Every browser test/, /^Accessibility\b/]) {
     const text = page.getByText(label).element();
     const checkbox = page.getByRole("checkbox", { name: label }).element();
     expect(Math.abs(centre(box(checkbox)) - centre(firstLine(text))), String(label)).toBeLessThanOrEqual(1);

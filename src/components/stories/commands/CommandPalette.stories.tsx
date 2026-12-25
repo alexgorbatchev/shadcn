@@ -87,7 +87,7 @@ export const Options: Story = {
     await waitFor(() => expect(body.getByRole("combobox")).toHaveFocus());
     // The chevron between a command and its option is decorative.
     const recent = within(body.getByRole("group", { name: "Recent" }));
-    await expect(recent.getByRole("option", { name: "Set color Coral" })).toBeVisible();
+    await waitFor(() => expect(recent.getByRole("option", { name: "Set color Coral" })).toBeVisible());
     await userEvent.keyboard("set col");
     await userEvent.click(body.getByRole("option", { name: "Set color" }));
     await waitFor(() => expect(body.getByRole("button", { name: "Back to all commands" })).toBeVisible());

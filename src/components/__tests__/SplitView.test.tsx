@@ -522,6 +522,40 @@ test("the sidebar keeps its width in pixels when the window resizes and after a 
     .toBe(chosen);
 });
 
+test("keyboard resizing cannot collapse an open dock at its minimum width", async () => {
+  const storageKey = "native-open-dock";
+  onTestFinished(() => localStorage.removeItem(`split-view:${storageKey}:sidebar-px`));
+  await page.viewport(1280, 844);
+  await render(
+    <div className="w-[1000px]">
+      <SplitView
+        storageKey={storageKey}
+        sidebarLabel="Dock"
+        contentLabel="Content"
+        resizeLabel="Resize dock"
+        sidebarPosition="end"
+        defaultSidebarSize={320}
+        minSidebarSize={320}
+        sidebar="Review"
+      >
+        Content
+      </SplitView>
+    </div>,
+  );
+  const dock = page.getByRole("complementary", { name: "Dock" });
+  await expect.poll(() => Math.round(getBox(dock).width)).toBe(320);
+  const widths: number[] = [];
+  const observer = new ResizeObserver(([entry]) => widths.push(entry!.borderBoxSize[0]!.inlineSize));
+  onTestFinished(() => observer.disconnect());
+  observer.observe(dock.element());
+  page.getByRole("separator", { name: "Resize dock" }).element().focus();
+  await userEvent.keyboard("{ArrowRight}{ArrowRight}{End}");
+  await expect.poll(() => Math.round(getBox(dock).width)).toBe(320);
+  await userEvent.keyboard("{ArrowLeft}");
+  await expect.poll(() => Math.max(...widths)).toBeGreaterThan(320);
+  expect(Math.min(...widths)).toBeGreaterThanOrEqual(319);
+});
+
 test("a stored width that is not a positive number falls back to the default", async () => {
   const storageKey = "native-pixel-invalid";
   localStorage.setItem(`split-view:${storageKey}:sidebar-px`, '"wide"');

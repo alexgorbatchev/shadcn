@@ -62,7 +62,7 @@ test("the only match is highlighted and explains itself even when it cannot run"
   ]);
   await renderPalette(commands);
   await userEvent.keyboard("paste");
-  const option = page.getByRole("option", { name: "Paste" });
+  const option = page.getByRole("option", { name: "Paste Copy something first" });
   await expect.element(option).toHaveAttribute("aria-selected", "true");
   await expect.element(page.getByRole("combobox")).toHaveAttribute("aria-activedescendant", option.element().id);
   await userEvent.keyboard("{Enter}");

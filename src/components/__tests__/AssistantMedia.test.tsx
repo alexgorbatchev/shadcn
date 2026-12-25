@@ -72,7 +72,7 @@ test("plays and pauses the native video control with browser activation", async 
   await waitFor(() => expect(media.readyState).toBeGreaterThanOrEqual(1));
   expect(media.controls).toBe(true);
   expect(media.duration).toBeCloseTo(2);
-  expect(view.getByText("0:02")).toBeVisible();
+  expect(await view.findByText("0:02")).toBeVisible();
   await userEvent.click(media);
   await media.play();
   expect(media.paused).toBe(false);

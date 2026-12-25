@@ -58,7 +58,8 @@ export function Guide({ page, root }: IGuideProps): ReactElement {
           code={`${page.install}\nbun add -d tailwindcss bun-plugin-tailwind\n${page.fonts}`}
         />
         <p>
-          For Base UI 1.9.0, save the{" "}
+          Base UI 1.10.0 includes the dialog focus fix. Remove any old focus patch when upgrading. If you still use Base
+          UI 1.9.0, save the{" "}
           <a href="base-ui-react-1.9.0.patch" download>
             focus patch
           </a>{" "}

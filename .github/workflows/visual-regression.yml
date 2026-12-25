@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
-      image: mcr.microsoft.com/playwright:v1.65.2-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
       options: --init --ipc=host
     defaults:
       run:
@@ -53,14 +53,14 @@ jobs:
           test "bun@$version" = "$manager"
           echo "bun-version=$version" >> "$GITHUB_OUTPUT"
       - name: Cache Bun package downloads
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ~/.bun/install/cache
           key: ${{ runner.os }}-${{ runner.arch }}-bun-${{ steps.bun.outputs.bun-version }}-${{ hashFiles('bun.lock') }}
       - name: Set up Just
         uses: extractions/setup-just@v4
         with:
-          just-version: "1.58.0"
+          just-version: "1.60.0"
       - name: Install dependencies
         run: just install-dependencies
       - name: Check types

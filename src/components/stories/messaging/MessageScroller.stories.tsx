@@ -180,8 +180,9 @@ export const AnimatedNewTurn: Story = {
       !matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
     expect(animationRef).toHaveBeenCalledWith(turn);
+    // Motion 15 paints the first frame at 0.001 when animating from zero.
     expect(animationRef).toHaveReturnedWith({
-      opacity: String(Number(matchMedia("(prefers-reduced-motion: reduce)").matches)),
+      opacity: matchMedia("(prefers-reduced-motion: reduce)").matches ? "1" : "0.001",
     });
     expect(turn).toHaveAttribute("data-message-id", "animated-0");
     expect(turn).toHaveAttribute("data-scroll-anchor");

@@ -1,9 +1,11 @@
-import { createCoverageMap, type CoverageMapData } from "istanbul-lib-coverage";
-import { createSourceMapStore } from "istanbul-lib-source-maps";
+import { createCoverageMap, type CoverageMapData } from "@vitest/istanbul-lib-coverage";
+import { createSourceMapStore } from "@vitest/istanbul-lib-source-maps";
 import { CoverageReport } from "monocart-coverage-reports";
 
 export async function reportBrowserCoverage(plays: CoverageMapData): Promise<void> {
   const coverage = createCoverageMap(await Bun.file(".tmp/coverage/native/coverage-final.json").json());
+  // Use Vitest's source mapper in both suites. Mixing mappers gives the same
+  // branch different end columns, so the merge counts it twice.
   const sourceMaps = createSourceMapStore();
   const remapped = await sourceMaps.transformCoverage(createCoverageMap(plays));
   // Native JSON serializes source-map Infinity columns as null. Use that same
@@ -26,7 +28,11 @@ export async function reportBrowserCoverage(plays: CoverageMapData): Promise<voi
     cleanCache: true,
   });
   try {
-    await report.add(coverage.toJSON());
+    // Monocart bundles its own Istanbul. Pass plain file data so it doesn't
+    // wrap our FileCoverage instances again and try to rewrite a read-only path.
+    await report.add(
+      Object.fromEntries(coverage.files().map((file) => [file, coverage.fileCoverageFor(file).toJSON()])),
+    );
     await report.generate();
   } finally {
     report.cleanCache();
@@ -35,7 +41,8 @@ export async function reportBrowserCoverage(plays: CoverageMapData): Promise<voi
   const failures: string[] = [];
   for (const metric of ["statements", "branches", "functions", "lines"] as const) {
     const pct = summary.data[metric].pct;
-    if (pct < 90) failures.push(`${metric} coverage across all runtime source: ${pct}% < 90%`);
+    if (pct === "Unknown") failures.push(`Missing ${metric} coverage across runtime source`);
+    else if (pct < 90) failures.push(`${metric} coverage across all runtime source: ${pct}% < 90%`);
   }
   if (failures.length) throw new Error(failures.join("\n"));
 }

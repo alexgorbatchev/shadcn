@@ -178,7 +178,11 @@ test("the home, guide, catalog and public imports are readable without JavaScrip
       expect(await page.getByRole("button", { name: /Search docs/ }).count()).toBe(0);
       await page.getByRole("link", { name: "Get started" }).click();
       expect(page.url()).toBe(base + "docs/");
-      expect(await page.getByRole("main").innerText()).toContain("bun add @alexgorbatchev/shadcn @base-ui/react");
+      const guide = await page.getByRole("main").innerText();
+      expect(guide).toContain(
+        `bun add @alexgorbatchev/shadcn @base-ui/react@${manifest.peerDependencies["@base-ui/react"].replace(/^\^/, "")}`,
+      );
+      expect(guide).toContain("Base UI 1.10.0 includes the dialog focus fix.");
       const patch = page.getByRole("link", { name: "focus patch" });
       expect(await patch.count()).toBe(1);
       const download = page.waitForEvent("download");

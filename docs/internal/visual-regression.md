@@ -19,7 +19,7 @@ just test-visual
 
 Baselines live in `__screenshots__/` beside each story subgroup, for example `src/components/stories/actions/__screenshots__/`. Names include the theme, density, story, viewport width, browser, and operating system. Playwright writes actual/reference/diff images under `.tmp/storybook-results/` on failure.
 
-Use Ubuntu 24.04, the frozen lockfile, and headless Chromium when reviewing or updating the Linux baselines. Browser and font rendering can vary across operating systems; baselines generated on macOS do not replace Linux baselines. CI uses `mcr.microsoft.com/playwright:v1.65.2-noble`, an Ubuntu 24.04 image containing the browsers and system dependencies for the locked Playwright version. Match that container environment when updating CI baselines. The browser installation command above prepares a local host; CI uses the preinstalled browsers.
+Use Ubuntu 24.04, the frozen lockfile, and headless Chromium when reviewing or updating the Linux baselines. Browser and font rendering can vary across operating systems; baselines generated on macOS do not replace Linux baselines. CI uses `mcr.microsoft.com/playwright:v1.66.1-noble`, an Ubuntu 24.04 image containing the browsers and system dependencies for the locked Playwright version. Match that container environment when updating CI baselines. The browser installation command above prepares a local host; CI uses the preinstalled browsers.
 
 For an intentional design change:
 
@@ -32,6 +32,6 @@ Missing baselines fail CI. Update mode is never used by CI, so an unexpected cha
 
 ## Automation
 
-`.github/workflows/visual-regression.yml` checks pull requests and pushes to `main`. It uses the Playwright container with Node 24, Just 1.58.0, the declared Bun version, and cached Bun dependency downloads. It runs `just typecheck` and `just lint`, including formatting and native Node 24 unused-code analysis with the default heap, before `just test-visual`. The npm release workflow calls the same workflow and requires it to pass before publishing. Failed runs upload `visual-regression-failures` artifacts for 14 days. These checks do not publish Storybook or npm packages; publishing remains restricted to published GitHub Releases.
+`.github/workflows/visual-regression.yml` checks pull requests and pushes to `main`. It uses the Playwright container with Node 24, Just 1.60.0, the declared Bun version, and cached Bun dependency downloads. It runs `just typecheck` and `just lint`, including formatting and native Node 24 unused-code analysis with the default heap, before `just test-visual`. The npm release workflow calls the same workflow and requires it to pass before publishing. Failed runs upload `visual-regression-failures` artifacts for 14 days. These checks do not publish Storybook or npm packages; publishing remains restricted to published GitHub Releases.
 
 Visual checks complement the existing browser, package rendering, contrast, and coverage suites. They are separate from `just check` and do not establish full catalog visual coverage.

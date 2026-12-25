@@ -73,10 +73,7 @@ await Promise.all([
   cp(storybook, resolve(output, "storybook"), { recursive: true }),
   cp(resolve(storybook, "llms"), resolve(output, "llms"), { recursive: true }),
   cp(resolve(storybook, "llms.txt"), resolve(output, "llms.txt")),
-  cp(
-    resolve(project, manifest.patchedDependencies["@base-ui/react@1.9.0"]),
-    resolve(output, "docs/base-ui-react-1.9.0.patch"),
-  ),
+  cp(resolve(project, "patches/@base-ui%2Freact@1.9.0.patch"), resolve(output, "docs/base-ui-react-1.9.0.patch")),
   // Existing Storybook clients fetch this index directly before opening iframe.html.
   cp(resolve(storybook, "index.json"), resolve(output, "index.json")),
   Bun.write(

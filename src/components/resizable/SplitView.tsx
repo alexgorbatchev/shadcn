@@ -247,20 +247,12 @@ export function SplitView({
   // panel that collapsed while its group was still narrow restores this width rather than a clamped one.
   const [storedWidth] = useState(() => readSidebarWidth(storage, storageKey));
   const openSize = useRef<number | string>(storedWidth ?? defaultSidebarSize);
-  const pendingOpenSize = useRef<number | string | null>(null);
   const groupRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const panel = sidebarRef.current;
     if (!isWide || !panel) return;
-    if (sidebarOpen) {
-      // A collapsed panel ignores resize(), so the open width is applied once expand() has given it a size.
-      if (panel.isCollapsed()) {
-        pendingOpenSize.current = openSize.current;
-        panel.expand();
-      }
-      return;
-    }
-    panel.collapse();
+    if (sidebarOpen) panel.resize(openSize.current);
+    else panel.collapse();
   }, [isWide, sidebarOpen, sidebarRef]);
   // The width beside the content, or the strip's height, before Expand, which turning it off restores.
   const unexpandedSize = useRef<number | null>(null);
@@ -326,17 +318,11 @@ export function SplitView({
     <ResizablePanel
       id="sidebar"
       panelRef={sidebarRef}
-      collapsible
+      // Only the controlled close action can collapse the panel. Resizing stops at its minimum.
+      collapsible={!sidebarOpen}
       collapsedSize={0}
-      // Only closing collapses it; resizing an open sidebar past its minimum returns it to the minimum.
       onResize={(size) => {
-        if (!sidebarOpen) return;
-        const pending = pendingOpenSize.current;
-        if (pending !== null && size.inPixels > 0) {
-          pendingOpenSize.current = null;
-          sidebarRef.current?.resize(pending);
-        } else if (pending === null && size.inPixels === 0) sidebarRef.current?.resize(minSidebarSize);
-        else if (pending === null) openSize.current = size.inPixels;
+        if (sidebarOpen && size.inPixels > 0) openSize.current = size.inPixels;
       }}
       defaultSize={openSize.current}
       // Its width stays in pixels while the window resizes and the content takes the difference, except that an expanded

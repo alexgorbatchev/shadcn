@@ -11,7 +11,7 @@ import { z } from "zod";
 import { THEME_PRESETS } from "../src/theme/constants";
 import { selectStoryFiles } from "../scripts/planStorybookTests";
 import { reportBrowserCoverage } from "./reportBrowserCoverage";
-import { createCoverageMap, type CoverageMapData } from "istanbul-lib-coverage";
+import { createCoverageMap, type CoverageMapData } from "@vitest/istanbul-lib-coverage";
 
 declare global {
   interface Window {

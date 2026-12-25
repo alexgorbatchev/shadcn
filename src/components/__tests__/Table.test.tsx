@@ -138,7 +138,7 @@ test("Tab into a scrolled data grid shows the cursor row's whole ring below the 
   await expect.poll(() => viewport.scrollTop).toBeGreaterThan(500);
   await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
   const row = focusedRow();
-  expect(row).toHaveTextContent("File 3");
+  expect(row).toMatchTextContent(/^File 3(?!\d)/);
   expect(getComputedStyle(row).outlineStyle).toBe("solid");
   const header = viewport.querySelector("thead");
   if (!header) throw new Error("Expected a sticky header");
@@ -205,9 +205,9 @@ test.each([
     document.documentElement.lang = "en";
     onTestFinished(() => document.documentElement.removeAttribute("lang"));
     const screen = await render(<MarkedRows dir={dir} />);
-    expect(edgeReach(screen.getByRole("row", { name: "Selected" }).element())).toBe(3 * side);
+    expect(edgeReach(screen.getByRole("row", { name: "Selected Ready" }).element())).toBe(3 * side);
     expect(edgeReach(screen.getByRole("cell", { name: "Striped" }).element())).toBe(4 * side);
-    expect(edgeReach(screen.getByRole("row", { name: "Both" }).element())).toBe(3 * side);
+    expect(edgeReach(screen.getByRole("row", { name: "Both Ready" }).element())).toBe(3 * side);
     expect(edgeReach(screen.getByRole("cell", { name: "Both" }).element())).toBe(7 * side);
   },
 );

@@ -53,7 +53,7 @@ test("native Kanban dragging respects domain restrictions", async () => {
   await expect
     .element(screen.getByRole("region", { name: "To do" }).getByRole("group", { name: "Design" }))
     .toBeVisible();
-  await expect.element(screen.getByRole("region", { name: "Done" })).toHaveTextContent("No items");
+  await expect.element(screen.getByRole("region", { name: "Done" })).toMatchTextContent("No items");
 });
 function Timeline(): ReactElement {
   const [tasks, setTasks] = useState<GanttTask[]>([
