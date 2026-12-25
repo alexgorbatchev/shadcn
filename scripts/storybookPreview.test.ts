@@ -615,6 +615,91 @@ test("Docs keeps long imports and heading links in view on phones", async () => 
   }
 }, 30_000);
 
+test("Docs wraps phone headings between words without adding spaces to the name", async () => {
+  if (!browser) throw new Error("Preview browser was not started");
+  const page = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: "reduce" });
+  try {
+    const id = "alexgorbatchev-shadcn-components-assistant-ui-native-context-contextdisplayruntimeroot--docs";
+    await page.goto(`${origin}/iframe.html?viewMode=docs&id=${id}`);
+    const title = page.locator("#storybook-docs h1");
+    await title.waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await title.textContent()).toBe("ContextDisplayRuntimeRoot");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    const lines = await title.evaluate((element) => {
+      const range = document.createRange();
+      range.selectNodeContents(element);
+      return [...range.getClientRects()].filter((rect) => rect.width > 0).map((rect) => rect.right);
+    });
+    expect(lines.every((right) => right <= 304)).toBe(true);
+  } finally {
+    await page.close();
+  }
+}, 20_000);
+
+test("Docs describes the component callbacks without unrelated browser events", async () => {
+  if (!browser) throw new Error("Preview browser was not started");
+  const page = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: "reduce" });
+  try {
+    for (const [component, property, signature] of [
+      ["actions-copybutton", "onCopy", "(isCopied: boolean) => void"],
+      ["assistant-ui-elements-reasoning-reasoningroot", "onAnimationStart", "() => void"],
+    ] as const) {
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-${component}--docs`);
+      const row = page.getByRole("row").filter({ has: page.getByRole("cell", { name: property, exact: true }) });
+      const docs = await row.getByRole("cell").nth(1).innerText({ timeout: 10_000 });
+      expect(docs).toContain(signature);
+      expect(docs).not.toContain("BaseUIEvent");
+    }
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+test("Docs fits long names and types in the visible part of a phone properties table", async () => {
+  if (!browser) throw new Error("Preview browser was not started");
+  const page = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: "reduce" });
+  try {
+    for (const [component, token] of [
+      ["forms-inputotp", "pushPasswordManagerStrategy"],
+      ["assistant-ui-elements-conversations-messageattachments", "IMessageAttachmentItem"],
+    ] as const) {
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-${component}--docs`);
+      const view = page.getByRole("region", { name: "Component properties" });
+      const row = view.getByRole("row").filter({ hasText: token });
+      await row.waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      const metrics = await row.evaluate((element, text) => {
+        const viewport = element.closest('[role="region"]')!.getBoundingClientRect();
+        const [name, description] = element.querySelectorAll("td");
+        const range = document.createRange();
+        range.selectNodeContents(name!);
+        const label = range.getBoundingClientRect();
+        range.selectNodeContents(description!);
+        const value = range.getBoundingClientRect();
+        const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+          const index = node.textContent!.indexOf(text);
+          if (index < 0) continue;
+          range.setStart(node, index);
+          range.setEnd(node, index + text.length);
+          return {
+            fragments: range.getClientRects().length,
+            right: range.getBoundingClientRect().right - viewport.right,
+            separate: label.bottom <= value.top || label.right < value.left,
+          };
+        }
+        throw new Error("Missing " + text);
+      }, token);
+      expect(metrics.fragments).toBe(1);
+      expect(metrics.right).toBeLessThanOrEqual(0);
+      expect(metrics.separate).toBe(true);
+    }
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
 test("Docs keeps wide controls inside the table on small and large screens", async () => {
   if (!browser) throw new Error("Preview browser was not started");
   const page = await browser.newPage({ reducedMotion: "reduce" });

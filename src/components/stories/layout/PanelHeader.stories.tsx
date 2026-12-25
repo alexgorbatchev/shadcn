@@ -12,6 +12,7 @@ const commentOnPage = fn();
 const meta: Meta<typeof PanelHeader> = {
   title: "@alexgorbatchev/shadcn/components/layout/PanelHeader",
   component: PanelHeader,
+  argTypes: { headingProps: { table: { type: { summary: 'Omit<ComponentProps<"h2">, "children">' } } } },
   tags: ["autodocs", "test"],
   args: {
     title: "Comments",

@@ -15,7 +15,12 @@ const meta: Meta<typeof PageIntro> = {
   title: "@alexgorbatchev/shadcn/components/layout/PageIntro",
   component: PageIntro,
   tags: ["autodocs", "test"],
-  argTypes: { actions: { control: false }, icon: { control: false }, highlights: { control: false } },
+  argTypes: {
+    headingProps: { table: { type: { summary: 'Omit<ComponentProps<"h1">, "children">' } } },
+    actions: { control: false },
+    icon: { control: false },
+    highlights: { control: false },
+  },
   args: {
     icon: <BookmarkIcon />,
     title: "Projects",

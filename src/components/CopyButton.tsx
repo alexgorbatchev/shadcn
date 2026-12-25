@@ -4,7 +4,7 @@ import { useCopy, type CopyStatus } from "../hooks/useCopy.js";
 import { Button } from "./Button.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip.js";
 
-type CopyButtonProps = Omit<ComponentProps<typeof Button>, "children" | "value" | "onClick" | "truncate"> & {
+type CopyButtonProps = Omit<ComponentProps<typeof Button>, "children" | "value" | "onClick" | "onCopy" | "truncate"> & {
   /** The text to copy, or a function that reads it when the button is pressed. */
   value: string | (() => string);
   /** Names the action. An icon button shows it as a tooltip. */

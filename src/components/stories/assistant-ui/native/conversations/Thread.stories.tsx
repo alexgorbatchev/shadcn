@@ -21,6 +21,13 @@ import {
 const meta: Meta<typeof Thread> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/native/conversations/Thread",
   component: Thread,
+  argTypes: {
+    viewportProps: {
+      table: {
+        type: { summary: 'Omit<ComponentPropsWithRef<typeof ThreadPrimitive.Viewport>, "children" | "render">' },
+      },
+    },
+  },
   tags: ["test"],
   render: (args) => (
     <NativeRuntimeFixture>

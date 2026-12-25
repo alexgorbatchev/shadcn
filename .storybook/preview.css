@@ -99,15 +99,25 @@
   }
 }
 @media (width < 30rem) {
-  /* The signature below the description can use both columns on a phone. */
-  #storybook-docs .docblock-argstable td:nth-child(2) > div + div:has(> span[class]:only-child) {
-    margin-inline-start: calc(-1 * var(--name-col));
-    padding-top: 4px;
+  /* Put each description and its type below the name, leaving the rest of the table scrollable. */
+  #storybook-docs .docblock-argstable {
+    --name-col: 3.5rem;
   }
-  #storybook-docs .docblock-argstable td:nth-child(2) > div + div > span[class]:only-child {
-    display: block;
+  #storybook-docs .docblock-argstable td:first-child {
+    white-space: nowrap;
+  }
+  #storybook-docs .docblock-argstable td:nth-child(2) {
+    padding-block-start: 2.125rem;
+  }
+  #storybook-docs .docblock-argstable td:nth-child(2) > div {
+    margin-inline-start: calc(-1 * var(--name-col));
+  }
+  #storybook-docs .docblock-argstable td:nth-child(2) span[class] {
     font-size: 0.75rem;
-    line-height: 1.35;
+    line-height: 1.4;
+  }
+  #storybook-docs .docblock-argstable td:nth-child(2) span[class]:only-child {
+    display: block;
     white-space: normal;
     padding: 3px 5px;
   }
@@ -116,9 +126,6 @@
   /* Reclaim half the page gutters for type signatures, leaving room for the scroll viewport's focus outline. */
   #storybook-docs :has(> [aria-label="Component properties"]) {
     margin-inline: -0.5rem;
-  }
-  #storybook-docs .docblock-argstable {
-    --name-col: 9.25rem;
   }
   #storybook-docs .docblock-argstable td:nth-child(-n + 2) {
     font-size: 0.75rem;
@@ -164,6 +171,11 @@
 @media (width < 40rem) {
   #storybook-docs .sbdocs-wrapper {
     padding: 2rem 1rem;
+  }
+
+  #storybook-docs .sbdocs-title {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
   }
 
   /* Reserve space for the heading link tooltip below the title. */

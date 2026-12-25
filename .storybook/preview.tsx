@@ -2,6 +2,7 @@ import { INTERNAL_DEFAULT_PROJECT_ANNOTATIONS, type Preview } from "@storybook/r
 import { PreviewFrame } from "./PreviewFrame";
 import { DocsCodeBlock } from "./components/DocsCodeBlock";
 import { DocsControls } from "./components/DocsControls";
+import { DocsTitle } from "./components/DocsTitle";
 import { ThemedDocsContainer } from "./components/ThemedDocsContainer";
 import { expect } from "storybook/test";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
@@ -77,7 +78,10 @@ const preview: Preview = {
     },
   },
   parameters: {
-    docs: { container: ThemedDocsContainer, components: { Controls: DocsControls, pre: DocsCodeBlock } },
+    docs: {
+      container: ThemedDocsContainer,
+      components: { Title: DocsTitle, Controls: DocsControls, pre: DocsCodeBlock },
+    },
     layout: "fullscreen",
     viewport: {
       options: {

@@ -17,7 +17,10 @@ const reasoningVariants = cva("aui-reasoning-root mb-4 w-full", {
     variant: "outline",
   },
 });
-export type ReasoningRootProps = Omit<ComponentProps<typeof Collapsible>, "open" | "onOpenChange"> &
+export type ReasoningRootProps = Omit<
+  ComponentProps<typeof Collapsible>,
+  "open" | "onOpenChange" | "onAnimationStart"
+> &
   VariantProps<typeof reasoningVariants> & {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
