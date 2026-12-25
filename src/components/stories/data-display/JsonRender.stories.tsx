@@ -917,6 +917,8 @@ export const GridReflow: Story = {
       const frame = viewport.parentElement!;
       frame.style.maxWidth = "272px";
       try {
+        // The previous thumb size must not widen the page while ResizeObserver catches up.
+        expect(frame.scrollWidth).toBe(frame.clientWidth);
         await waitFor(() => {
           const hint = canvasElement.ownerDocument.getElementById(viewport.getAttribute("aria-describedby") ?? "");
           expect(hint).toBeVisible();
