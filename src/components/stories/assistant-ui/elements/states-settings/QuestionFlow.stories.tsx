@@ -69,17 +69,24 @@ export const FailedSubmission: Story = {
     await userEvent.click(await canvas.findByRole("checkbox", { name: "Page" }));
     await userEvent.click(canvas.getByRole("button", { name: "Submit" }));
     await expect(await canvas.findByRole("alert")).toHaveTextContent("Session unavailable");
+    await expect(canvas.getByText("Question 2 of 2", { exact: true })).toBeVisible();
+    await expect(canvas.getByText("1 of 2 selected", { exact: true })).toBeVisible();
+    await expect(canvas.getByRole("checkbox", { name: "Page" })).toBeChecked();
     await expect(canvas.getByRole("button", { name: "Back" })).toBeEnabled();
     await expect(canvas.getByRole("button", { name: "Submit" })).toBeEnabled();
   },
 };
 
 export const ReadOnly: Story = {
-  args: { onComplete: undefined },
+  args: { onComplete: undefined, defaultValue: { harness: ["codex"], context: ["page"] } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Choose a harness")).toBeVisible();
     await expect(canvas.getByText("Choose context")).toBeVisible();
+    const harness = canvas.getByRole("list", { name: "Choose a harness" });
+    const context = canvas.getByRole("list", { name: "Choose context" });
+    await expect(within(harness).getByText("Selected", { exact: true })).toBeVisible();
+    await expect(within(context).getByText("Selected", { exact: true })).toBeVisible();
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
   },
 };

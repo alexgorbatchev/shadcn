@@ -12,8 +12,10 @@ export function NativeVoiceFixture({ children, initialMessages }: INativeVoiceFi
   const [driver] = useState(createVoiceFixtureDriver);
   return (
     <NativeRuntimeFixture initialMessages={initialMessages} options={{ adapters: { voice: driver.adapter } }}>
-      <VoiceFixtureControls driver={driver} />
-      {children}
+      <div className="flex flex-col gap-4">
+        {children}
+        <VoiceFixtureControls driver={driver} />
+      </div>
     </NativeRuntimeFixture>
   );
 }

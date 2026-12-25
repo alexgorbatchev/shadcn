@@ -87,7 +87,7 @@ export function TaskTray({ className }: ComponentProps<typeof AgentStatus>): Rea
             <TaskTrayItem key={`${index}:${task.id}`} task={task} />
           ))}
           {hidden > 0 && (
-            <li className="flex">
+            <li className="flex p-1">
               <Button
                 type="button"
                 variant="ghost"

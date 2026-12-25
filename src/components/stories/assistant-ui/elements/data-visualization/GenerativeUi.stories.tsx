@@ -27,7 +27,16 @@ export const Diagram: Story = {
   args: { node: { _type: "Diagram", title: "Build pipeline", code: "graph LR\n A[Read] --> B[Build]" } },
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByText("Build pipeline")).toBeVisible();
-    await expect(within(canvasElement).getByRole("button", { name: "Expand diagram" })).toBeInTheDocument();
+    const expand = within(canvasElement).getByRole("button", { name: "Expand diagram" });
+    await userEvent.click(expand);
+    const dialog = within(await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Diagram" }));
+    const zoomIn = dialog.getByRole("button", { name: "Zoom in" });
+    await expect(getComputedStyle(zoomIn).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    await userEvent.click(zoomIn);
+    await expect(dialog.getByRole("status", { name: "Zoom level" })).toHaveTextContent("125%");
+    await userEvent.click(dialog.getByRole("button", { name: "Reset zoom" }));
+    await expect(dialog.getByRole("status", { name: "Zoom level" })).toHaveTextContent("100%");
+    await userEvent.keyboard("{Escape}");
   },
 };
 export const Empty: Story = {

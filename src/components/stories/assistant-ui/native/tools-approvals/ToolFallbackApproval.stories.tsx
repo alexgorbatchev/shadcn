@@ -141,8 +141,11 @@ export const MultipleQuestions: Story = {
     await userEvent.type(canvas.getByRole("textbox", { name: "Why deploy?" }), "Security update");
     await userEvent.click(send);
     await expect(await canvas.findByText("Answered")).toBeVisible();
-    await expect(canvas.getByText("· Europe, Asia later")).toHaveTextContent("Targets · Europe, Asia later");
-    await expect(canvas.getByText("· Security update")).toHaveTextContent("Why deploy? · Security update");
+    const targets = canvas.getByText("Europe, Asia later", { exact: true });
+    const reason = canvas.getByText("Security update", { exact: true });
+    await expect(targets).toBeVisible();
+    await expect(reason).toBeVisible();
+    await expect(targets.getBoundingClientRect().left).toBeCloseTo(reason.getBoundingClientRect().left);
   },
 };
 export const SingleQuestionChoice: Story = {
@@ -169,7 +172,7 @@ export const SingleQuestionChoice: Story = {
     await expect(canvas.getByRole("button", { name: "Alpha" })).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(canvas.getByRole("button", { name: "Send" }));
     await expect(await canvas.findByText("Answered")).toBeVisible();
-    await expect(canvas.getByText("· Beta")).toHaveTextContent("Target · Beta");
+    await expect(canvas.getByText("Beta", { exact: true })).toBeVisible();
   },
 };
 export const CancelledReceipt: Story = {
@@ -202,6 +205,8 @@ export const AutomaticReceipt: Story = {
     await expect(await canvas.findByText("Allowed automatically")).toBeVisible();
     await expect(canvas.getAllByText("Trusted repository")).toHaveLength(1);
     await expect(canvas.getByText("removed-rule")).toBeVisible();
+    await expect(canvas.getByText("Rule", { exact: true })).toBeVisible();
+    await expect(canvas.getByText("Reason", { exact: true })).toBeVisible();
   },
 };
 export const DeclaredDenial: Story = {
@@ -236,6 +241,7 @@ export const SimpleConfirmation: Story = {
     await expect(canvas.getByText("Executes once")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Confirm" }));
     await expect(await canvas.findByText("Allowed")).toBeVisible();
+    await expect(canvas.queryByText("Allow", { exact: true })).not.toBeInTheDocument();
   },
 };
 export const DismissQuestionsWithoutSubmittingDraft: Story = {
@@ -357,7 +363,7 @@ export const HistoricalAnswers: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(await canvas.findByText("· deleted-choice")).toHaveTextContent("Target · deleted-choice");
+    await expect(await canvas.findByText("deleted-choice", { exact: true })).toBeVisible();
     await expect(canvas.queryByText("Skipped")).not.toBeInTheDocument();
   },
 };

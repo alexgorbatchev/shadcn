@@ -16,7 +16,7 @@ export function ReasoningContent({
       className={(state) =>
         cn(
           collapsePanel,
-          "aui-reasoning-content text-muted-foreground text-sm outline-none data-closed:pointer-events-none",
+          "aui-reasoning-content text-muted-foreground text-sm outline-none before:block before:mt-1 before:border-t before:border-border data-closed:pointer-events-none",
           typeof className === "function" ? className(state) : className,
         )
       }

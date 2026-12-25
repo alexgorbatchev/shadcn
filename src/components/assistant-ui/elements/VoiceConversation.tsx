@@ -131,12 +131,19 @@ export function VoiceConversation({
           aria-pressed={muted}
           onClick={onToggleMute}
           disabled={!onToggleMute}
-          variant="ghost"
+          variant="secondary"
           size="icon"
         >
           {muted ? <MicOffIcon aria-hidden="true" /> : <MicIcon aria-hidden="true" />}
         </Button>
-        <Button type="button" aria-label="End the call" onClick={onEnd} disabled={!onEnd} variant="ghost" size="icon">
+        <Button
+          type="button"
+          aria-label="End the call"
+          onClick={onEnd}
+          disabled={!onEnd}
+          variant="secondary"
+          size="icon"
+        >
           <PhoneOffIcon aria-hidden="true" />
         </Button>
       </div>

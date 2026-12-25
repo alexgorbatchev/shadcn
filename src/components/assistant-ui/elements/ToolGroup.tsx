@@ -1,4 +1,5 @@
 import { PanelHeader } from "./PanelHeader.js";
+import { RowIcon } from "./RowIcon.js";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 import { TriggerChevron } from "./TriggerChevron.js";
 import type { JSX } from "react";
@@ -40,6 +41,7 @@ export function ToolGroup({ label, tools, open, onOpenChange, className, ...prop
     <div
       data-testid="ToolGroup"
       data-slot="tool-group"
+      data-scroll="none"
       className={cn(cn(paper, "flex w-full max-w-sm flex-col overflow-hidden rounded-md"), className)}
       {...props}
     >
@@ -48,13 +50,23 @@ export function ToolGroup({ label, tools, open, onOpenChange, className, ...prop
       </PanelHeader>
 
       {open && (
-        <div className={cn(cardDivider, "fade-in slide-in-from-top-1 animate-in flex flex-col py-1 duration-200")}>
+        <div
+          className={cn(
+            cardDivider,
+            "fade-in slide-in-from-top-1 animate-in grid grid-cols-[auto_fit-content(30%)_minmax(0,1fr)_auto] py-1 duration-200 motion-reduce:animate-none",
+          )}
+        >
           {tools.map((tool) => (
-            <div key={tool.id} className={cn(cardBand, "flex items-center gap-2.5")}>
-              <TaskStateIcon state={tool.state === "running" ? "working" : tool.state} />
+            <div
+              key={tool.id}
+              className={cn(cardBand, "col-span-full grid grid-cols-subgrid items-baseline gap-x-2.5")}
+            >
+              <RowIcon text="base">
+                <TaskStateIcon state={tool.state === "running" ? "working" : tool.state} />
+              </RowIcon>
               <span className="sr-only">{tool.state}</span>
-              <span className={cn(mono, "text-muted-foreground shrink-0")}>{tool.name}</span>
-              <span className="text-foreground min-w-0 flex-1 truncate text-base">{tool.target}</span>
+              <span className={cn(mono, "min-w-0 text-muted-foreground wrap-anywhere")}>{tool.name}</span>
+              <span className="text-foreground min-w-0 wrap-anywhere text-base">{tool.target}</span>
               {tool.durationMs !== undefined && (
                 <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>{tool.durationMs}ms</span>
               )}

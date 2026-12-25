@@ -20,6 +20,7 @@ import {
 import { cn } from "../../../utils/cn.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible.js";
 import { Button } from "../../Button.js";
+import { DescriptionDetails, DescriptionList, DescriptionListItem, DescriptionTerm } from "../../DescriptionList.js";
 import { disclosureTrigger } from "../elements/disclosureTrigger.js";
 import { RowIcon } from "../elements/RowIcon.js";
 import { TaskStateIcon } from "../elements/TaskStateIcon.js";
@@ -148,7 +149,10 @@ export function ToolFallbackTrigger({ toolName, status, responseDeliveryStatus, 
       render={
         <AnalyticsButton
           component="ToolFallbackTrigger"
-          className={cn(disclosureTrigger, "aui-tool-fallback-trigger w-fit max-w-full items-start")}
+          className={cn(
+            disclosureTrigger,
+            "aui-tool-fallback-trigger w-fit max-w-full items-start data-panel-open:bg-muted",
+          )}
         />
       }
     >
@@ -158,14 +162,14 @@ export function ToolFallbackTrigger({ toolName, status, responseDeliveryStatus, 
       <span
         data-slot="tool-fallback-trigger-label"
         className={cn(
-          "aui-tool-fallback-trigger-label-wrapper inline-block min-w-0 text-start wrap-anywhere",
+          "aui-tool-fallback-trigger-label-wrapper inline-block min-w-0 text-start font-medium text-foreground wrap-anywhere",
           isCancelled && "text-muted-foreground line-through",
           isRunning && "shimmer motion-reduce:animate-none",
         )}
       >
         {label}: <b>{toolName}</b>
       </span>
-      <ToolFallbackDuration />
+      <ToolFallbackDuration className="shrink-0" />
       <RowIcon>
         <TriggerChevron closed="down" />
       </RowIcon>
@@ -193,7 +197,7 @@ export function ToolFallbackContent({ children, ...props }: ComponentProps<typeo
     >
       <div
         className={cn(
-          "flex flex-col gap-2 ps-7 pe-1 pt-1 pb-2 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none",
+          "flex flex-col gap-2 ps-7 pe-1 pt-2 pb-2 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none",
           "group-data-open/collapsible-content:animate-in group-data-open/collapsible-content:fade-in-0 group-data-open/collapsible-content:blur-in-[2px] group-data-open/collapsible-content:slide-in-from-top-1",
           "group-data-closed/collapsible-content:animate-out group-data-closed/collapsible-content:fade-out-0 group-data-closed/collapsible-content:blur-out-[2px] group-data-closed/collapsible-content:slide-out-to-top-1",
           "group-data-closed/collapsible-content:animation-duration-(--animation-duration) group-data-open/collapsible-content:animation-duration-(--animation-duration)",
@@ -300,13 +304,14 @@ const approvalReceipt = (approval: NonNullable<ToolCallMessagePart["approval"]>)
     };
   const chosen =
     approval.optionId === undefined ? undefined : approval.options?.find((option) => option.id === approval.optionId);
-  const option =
-    chosen !== undefined
-      ? approvalOptionLabel(chosen)
-      : approval.optionId === undefined
-        ? undefined
-        : approval.optionId;
   const answered = isQuestion(approval) || (chosen !== undefined && !isKnownKind(chosen.kind));
+  const defaultDecision = approval.approved ? "Allow" : "Deny";
+  const isRedundant =
+    chosen?.kind === (approval.approved ? "allow-once" : "reject-once") &&
+    approvalOptionLabel(chosen) === defaultDecision &&
+    !answered &&
+    !approval.isAutomatic;
+  const option = isRedundant ? undefined : chosen === undefined ? approval.optionId : approvalOptionLabel(chosen);
   const automatic = approval.isAutomatic ? " automatically" : "";
   if (approval.approved)
     return {
@@ -338,11 +343,29 @@ function ToolFallbackApprovalReceipt({
     if (shouldFocus) receiptRef.current?.focus({ preventScroll: true });
   }, [approval.id, focusReceiptRef, receiptRef]);
   const receipt = approvalReceipt(approval);
-  const notes = [
-    ...new Set(
-      [approval.text, approval.reason].filter((value): value is string => typeof value === "string" && value !== ""),
-    ),
-  ];
+  const answers = approval.answers;
+  const details = (approval.questions ?? []).flatMap((question) => {
+    const labels = answerLabels(
+      question,
+      answers && Object.hasOwn(answers, question.id) ? answers[question.id] : undefined,
+    );
+    return labels.length === 0
+      ? []
+      : [{ id: `question:${question.id}`, term: question.header ?? question.prompt, value: labels.join(", ") }];
+  });
+  if (receipt.option !== undefined)
+    details.unshift({
+      id: "option",
+      term: approval.isAutomatic ? "Rule" : receipt.label === "Answered" ? "Answer" : "Decision",
+      value: receipt.option,
+    });
+  if (approval.reason) details.push({ id: "reason", term: "Reason", value: approval.reason });
+  if (approval.text && approval.text !== approval.reason)
+    details.push({
+      id: "text",
+      term: isQuestion(approval) && !approval.isAutomatic ? "Answer" : "Note",
+      value: approval.text,
+    });
   return (
     <div
       ref={receiptRef}
@@ -357,39 +380,20 @@ function ToolFallbackApprovalReceipt({
       ) : null}
       <p className="aui-tool-fallback-approval-receipt-label flex items-start gap-2">
         <RowIcon aria-hidden>{receiptIcons[receipt.outcome]}</RowIcon>
-        <span className="min-w-0 wrap-anywhere">
-          <span className="font-medium">{receipt.label}</span>
-          {receipt.option !== undefined ? (
-            <>
-              {" "}
-              <span className="ms-1 text-muted-foreground">{receipt.option}</span>
-            </>
-          ) : null}
-        </span>
+        <span className="min-w-0 font-medium wrap-anywhere">{receipt.label}</span>
       </p>
-      {approval.answers &&
-        approval.questions?.map((question) => {
-          const labels = answerLabels(
-            question,
-            approval.answers && Object.hasOwn(approval.answers, question.id)
-              ? approval.answers[question.id]
-              : undefined,
-          );
-          if (labels.length === 0) return null;
-          return (
-            <p key={question.id} className="aui-tool-fallback-approval-receipt-answer ps-6 whitespace-pre-line">
-              <span className="text-muted-foreground">{question.header ?? question.prompt}</span> · {labels.join(", ")}
-            </p>
-          );
-        })}
-      {notes.map((text) => (
-        <p
-          key={text}
-          className="aui-tool-fallback-approval-receipt-note ps-6 text-muted-foreground whitespace-pre-line"
-        >
-          {text}
-        </p>
-      ))}
+      {details.length > 0 && (
+        <div className="ps-6">
+          <DescriptionList orientation="aligned">
+            {details.map(({ id, term, value }) => (
+              <DescriptionListItem key={id}>
+                <DescriptionTerm>{term}</DescriptionTerm>
+                <DescriptionDetails>{value}</DescriptionDetails>
+              </DescriptionListItem>
+            ))}
+          </DescriptionList>
+        </div>
+      )}
     </div>
   );
 }

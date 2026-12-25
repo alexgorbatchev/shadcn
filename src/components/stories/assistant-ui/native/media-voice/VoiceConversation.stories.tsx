@@ -8,9 +8,11 @@ const meta: Meta<typeof VoiceConversation> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/native/media-voice/VoiceConversation",
   tags: ["autodocs", "test"],
   render: () => (
-    <NativeVoiceFixture>
-      <VoiceConversation />
-    </NativeVoiceFixture>
+    <div className="max-w-xs">
+      <NativeVoiceFixture>
+        <VoiceConversation />
+      </NativeVoiceFixture>
+    </div>
   ),
 };
 export default meta;
@@ -39,6 +41,10 @@ export const FirstTranscriptDuringConnect: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Start with transcript" }));
     await waitFor(() => expect(canvas.getByText("First spoken turn")).toBeVisible());
+    const conversation = canvas.getByTestId("VoiceConversation").getBoundingClientRect();
+    const controls = canvas.getByRole("group", { name: "Simulate voice events" }).getBoundingClientRect();
+    await expect(controls.top - conversation.bottom).toBeGreaterThanOrEqual(4);
+    await expect(controls.width).toBeLessThanOrEqual(conversation.width);
   },
 };
 export const NewSession: Story = {

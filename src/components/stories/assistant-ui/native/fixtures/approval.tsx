@@ -2,6 +2,7 @@ import { useState, type ComponentProps, type ReactElement } from "react";
 import { ToolFallbackApproval } from "../../../../assistant-ui/native/ToolFallbackRoot.js";
 import { NativeRuntimeFixture } from "../helpers.js";
 import { ReadonlyThreadProvider } from "@assistant-ui/react";
+import { CircleCheckIcon, MessageSquarePlusIcon } from "lucide-react";
 import { Button } from "../../../../Button.js";
 
 type Approval = NonNullable<ComponentProps<typeof ToolFallbackApproval>["approval"]>;
@@ -59,13 +60,24 @@ export function ApprovalLifecycleFixture(): ReactElement {
   const [status, setStatus] = useState<ComponentProps<typeof ToolFallbackApproval>["status"]>({ type: "complete" });
   return (
     <NativeRuntimeFixture>
-      <Button onClick={() => setStatus({ type: "requires-action", reason: "tool-calls" })}>Request input</Button>
-      <Button onClick={() => setStatus({ type: "complete" })}>Complete request</Button>
-      <ToolFallbackApproval
-        approval={{ id: "request", display: "text", prompt: "Release note" }}
-        status={status}
-        respondToApproval={async () => setStatus({ type: "running" })}
-      />
+      <div className="flex flex-col gap-4">
+        <ToolFallbackApproval
+          approval={{ id: "request", display: "text", prompt: "Release note" }}
+          status={status}
+          respondToApproval={async () => setStatus({ type: "running" })}
+        />
+        <div role="group" aria-label="Simulate request lifecycle" className="flex flex-wrap items-center gap-2">
+          <p className="basis-full text-sm text-muted-foreground">Simulate request lifecycle</p>
+          <Button variant="outline" onClick={() => setStatus({ type: "requires-action", reason: "tool-calls" })}>
+            <MessageSquarePlusIcon aria-hidden="true" data-icon="inline-start" />
+            Request input
+          </Button>
+          <Button variant="outline" onClick={() => setStatus({ type: "complete" })}>
+            <CircleCheckIcon aria-hidden="true" data-icon="inline-start" />
+            Complete request
+          </Button>
+        </div>
+      </div>
     </NativeRuntimeFixture>
   );
 }

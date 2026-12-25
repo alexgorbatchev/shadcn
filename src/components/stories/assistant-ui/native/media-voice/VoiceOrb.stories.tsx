@@ -24,7 +24,10 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Provider connected" }));
     await expect(canvas.getByRole("img", { name: "Voice activity: listening" })).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Provider speaking" }));
-    await expect(canvas.getByRole("img", { name: "Voice activity: speaking" })).toBeVisible();
+    const orb = canvas.getByRole("img", { name: "Voice activity: speaking" });
+    const simulation = canvas.getByRole("group", { name: "Simulate voice events" });
+    await expect(orb).toBeVisible();
+    await expect(simulation.getBoundingClientRect().top - orb.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(8);
   },
 };
 export const NativeVolume: Story = {

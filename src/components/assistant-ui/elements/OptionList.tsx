@@ -132,9 +132,22 @@ export function OptionList({
         data-slot="option-list"
         className={rootClassName}
       >
-        {options.map((option) => (
-          <OptionText key={option.id} option={option} isPadded />
-        ))}
+        <ul
+          role="list"
+          aria-label={props["aria-label"]}
+          aria-labelledby={props["aria-labelledby"]}
+          className="flex flex-col gap-2 p-1"
+        >
+          {options.map((option) => (
+            <li key={option.id} className="flex items-start gap-2">
+              <RowIcon text="base">
+                {selectedIds.includes(option.id) && <CheckIcon aria-hidden="true" className="size-4 text-success" />}
+              </RowIcon>
+              <OptionText option={option} isReadOnly />
+              {selectedIds.includes(option.id) && <span className="text-sm text-muted-foreground">Selected</span>}
+            </li>
+          ))}
+        </ul>
       </div>
     );
 
@@ -200,7 +213,7 @@ export function OptionList({
       {isMultiple ? (
         <div className={cn("flex items-center justify-between gap-2", variant === "surface" ? "p-2" : "pt-1")}>
           <span className="text-base text-muted-foreground tabular-nums">
-            {selectedIds.length} of {max}
+            {selectedIds.length} of {max} selected
           </span>
           <Button
             disabled={!canConfirm}

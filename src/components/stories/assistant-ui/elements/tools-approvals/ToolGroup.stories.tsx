@@ -42,6 +42,9 @@ export const RunningTools: Story = {
     await waitFor(() => expect(canvas.getByText("100ms")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("Browser checks")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("Source checks")).toBeVisible());
+    const targetColumn = canvas.getByText("package.json").getBoundingClientRect().left;
+    await expect(canvas.getByText("Browser checks").getBoundingClientRect().left).toBeCloseTo(targetColumn);
+    await expect(canvas.getByText("Source checks").getBoundingClientRect().left).toBeCloseTo(targetColumn);
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
   },
 };

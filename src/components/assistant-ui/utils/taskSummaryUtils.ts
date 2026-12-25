@@ -35,6 +35,9 @@ export function summaryLabel(summary: TaskSummary): string {
   if (summary.running === 1 && summary.runningLabel !== undefined) return summary.runningLabel;
   if (summary.running > 0) return `${summary.running} of ${plural(summary.total, "task")} running`;
   if (summary.waiting > 0) return `${plural(summary.waiting, "task")} waiting for input`;
-  if (summary.failed > 0) return `${plural(summary.total, "task")} done, ${summary.failed} failed`;
+  if (summary.failed > 0)
+    return summary.failed === summary.total
+      ? `${plural(summary.failed, "task")} failed`
+      : `${summary.failed} of ${plural(summary.total, "task")} failed`;
   return `${plural(summary.total, "task")} done`;
 }

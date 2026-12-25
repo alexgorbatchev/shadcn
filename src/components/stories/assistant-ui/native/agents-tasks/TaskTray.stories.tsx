@@ -20,7 +20,13 @@ export const PaginationAndReopen: Story = {
     const list = await canvas.findByRole("list", { name: "Tasks" });
     await waitFor(() => expect(list).toBeVisible());
     await expect(within(list).queryByText("Inspect service 5")).not.toBeInTheDocument();
-    await userEvent.click(within(list).getByRole("button", { name: "Show 2 more" }));
+    const showMore = within(list).getByRole("button", { name: "Show 2 more" });
+    const buttonBounds = showMore.getBoundingClientRect();
+    const listBounds = list.getBoundingClientRect();
+    await expect(buttonBounds.left - listBounds.left).toBeGreaterThanOrEqual(2);
+    await expect(listBounds.right - buttonBounds.right).toBeGreaterThanOrEqual(2);
+    await expect(listBounds.bottom - buttonBounds.bottom).toBeGreaterThanOrEqual(2);
+    await userEvent.click(showMore);
     await expect(within(list).getByText("Inspect service 6")).toBeVisible();
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(list).not.toBeVisible());
@@ -42,7 +48,9 @@ export const Failed: Story = {
   render: () => <TaskTrayFixture state="failed" count={1} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(await canvas.findByRole("button", { name: "1 task done, 1 failed" }));
+    const trigger = await canvas.findByRole("button", { name: /task/ });
+    await expect(trigger).toHaveAccessibleName("1 task failed");
+    await userEvent.click(trigger);
     await waitFor(() => expect(canvas.getByRole("list", { name: "Tasks" })).toBeVisible());
     await expect(within(canvas.getByRole("list", { name: "Tasks" })).getByText("failed")).toBeInTheDocument();
   },

@@ -66,6 +66,8 @@ export const Submit: Story = {
     await expect(args.onAccept).toHaveBeenCalledTimes(1);
     const receipt = canvas.getByRole("status");
     await expect(receipt).toHaveTextContent("Sent to Deployment service");
+    await expect(canvas.getByText("Choose deployment settings", { exact: true })).toBeVisible();
+    await expect(canvas.getByRole("textbox", { name: "Deployment name *" })).toHaveValue("Release");
     await waitFor(() => expect(receipt).toHaveFocus());
   },
 };
@@ -75,6 +77,7 @@ export const Decline: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Decline" }));
     await expect(args.onDecline).toHaveBeenCalledTimes(1);
     await expect(canvas.getByRole("status")).toHaveTextContent("Declined");
+    await expect(canvas.getByText("Choose deployment settings", { exact: true })).toBeVisible();
     await waitFor(() => expect(canvas.getByRole("status")).toHaveFocus());
   },
 };
@@ -90,10 +93,14 @@ export const ReadOnly: Story = {
   },
 };
 export const Accepted: Story = {
-  args: { state: "accepted" },
+  args: {
+    state: "accepted",
+    fields: meta.args?.fields?.map((field) => (field.name === "name" ? { ...field, value: "Release" } : field)),
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
     await expect(canvas.getByRole("status")).toHaveTextContent("Sent to Deployment service");
+    await expect(canvas.getByText("Choose deployment settings", { exact: true })).toBeVisible();
   },
 };

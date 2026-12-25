@@ -32,12 +32,20 @@ export const Request: Story = {
 };
 
 export const Destructive: Story = {
-  args: { variant: "destructive", description: "Remove the selected element from the page." },
+  args: {
+    variant: "destructive",
+    title: "Remove the selected element",
+    description: "Remove the selected element from the page layout.",
+    command: undefined,
+    allowOnceLabel: "Remove element",
+    alwaysAllowLabel: "Always allow removal",
+  },
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("group", { name: "Update the selected component" })).toHaveAccessibleDescription(
-      "Remove the selected element from the page.",
+    await expect(canvas.getByRole("group", { name: "Remove the selected element" })).toHaveAccessibleDescription(
+      "Remove the selected element from the page layout.",
     );
+    await expect(canvas.getByRole("button", { name: "Remove element" })).toBeEnabled();
     await userEvent.click(canvas.getByRole("button", { name: "Deny" }));
     await expect(args.onDeny).toHaveBeenCalledTimes(1);
     await expect(args.onAllowOnce).not.toHaveBeenCalled();
@@ -45,9 +53,14 @@ export const Destructive: Story = {
 };
 
 export const AllowForSession: Story = {
+  args: { onAllowForSession: fn(), onAlwaysAllow: undefined },
   play: async ({ args, canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Always allow" }));
-    await expect(args.onAlwaysAllow).toHaveBeenCalledTimes(1);
+    const canvas = within(canvasElement);
+    await expect(canvas.queryByRole("button", { name: "Always allow" })).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Allow for session" }));
+    await expect(args.onAllowForSession).toHaveBeenCalledTimes(1);
+    await expect(args.onAllowOnce).not.toHaveBeenCalled();
+    await expect(args.onDeny).not.toHaveBeenCalled();
   },
 };
 
@@ -56,15 +69,22 @@ export const Running: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("status")).toHaveTextContent("Approved, running");
+    await expect(canvas.queryByText("Codex requests permission")).not.toBeInTheDocument();
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
   },
 };
 
 export const Done: Story = {
-  args: { state: "done", details: [{ label: "File", value: "src/Layout.tsx" }] },
+  args: {
+    state: "done",
+    title: "Updated the selected component",
+    command: undefined,
+    details: [{ label: "File", value: "src/Layout.tsx" }],
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("status")).toHaveTextContent("Finished");
+    await expect(canvas.queryByText("Codex requests permission")).not.toBeInTheDocument();
     await expect(canvas.getByText("src/Layout.tsx")).toBeVisible();
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
   },
@@ -75,6 +95,7 @@ export const Denied: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("status")).toHaveTextContent("Change declined");
+    await expect(canvas.queryByText("Codex requests permission")).not.toBeInTheDocument();
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
   },
 };

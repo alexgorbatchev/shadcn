@@ -9,7 +9,7 @@ type OnboardingProps = Omit<ComponentProps<"div">, "children" | "steps" | "index
 import type { ComponentProps } from "react";
 import { ArrowRightIcon, SkipForwardIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { card, field } from "./constants.js";
+import { card, mono } from "./constants.js";
 import { indexIn } from "../utils/range.js";
 export interface IOnboardingStep {
   title: string;
@@ -29,9 +29,11 @@ export function Onboarding({ steps, index, onNext, onSkip, className, ...props }
         </span>
         <span className="text-lg font-medium">{step.title}</span>
         <p className="text-muted-foreground text-base leading-relaxed break-words">{step.body}</p>
-        <span className={cn(field, "text-muted-foreground rounded-md px-3 py-2 text-base leading-relaxed")}>
+        <code
+          className={cn(mono, "rounded-sm border border-border bg-secondary p-2 whitespace-pre-wrap wrap-anywhere")}
+        >
           {step.example}
-        </span>
+        </code>
       </div>
 
       <div className="flex items-center gap-2">

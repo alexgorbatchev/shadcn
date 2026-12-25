@@ -48,7 +48,7 @@ export function ElicitationForm({
         <CardTitle>
           <IconText startEnhancer={<PlugIcon aria-hidden="true" className="size-4" />}>{server}</IconText>
         </CardTitle>
-        <CardDescription>needs input · {message}</CardDescription>
+        <CardDescription>{state === "request" ? `Needs input · ${message}` : message}</CardDescription>
       </CardHeader>
       <CardContent>
         <FieldGroup>

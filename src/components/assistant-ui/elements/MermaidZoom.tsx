@@ -49,7 +49,9 @@ export function MermaidZoom({ svg, children }: IMermaidZoomProps): JSX.Element {
         }}
       >
         <div className="absolute end-2 top-1.5 rounded-sm bg-card">
-          <DialogTrigger render={<Button variant="ghost" size="icon" hitArea="large" aria-label="Expand diagram" />}>
+          <DialogTrigger
+            render={<Button variant="secondary" size="icon" hitArea="large" aria-label="Expand diagram" />}
+          >
             <Maximize2Icon aria-hidden="true" />
           </DialogTrigger>
         </div>
@@ -57,7 +59,7 @@ export function MermaidZoom({ svg, children }: IMermaidZoomProps): JSX.Element {
           <DialogTitle className="sr-only">Diagram</DialogTitle>
           <div className="flex items-center gap-control-gap">
             <Button
-              variant="ghost"
+              variant="secondary"
               size="icon-sm"
               aria-label="Zoom in"
               disabled={transform.scale >= 4}
@@ -66,7 +68,7 @@ export function MermaidZoom({ svg, children }: IMermaidZoomProps): JSX.Element {
               <PlusIcon aria-hidden="true" />
             </Button>
             <Button
-              variant="ghost"
+              variant="secondary"
               size="icon-sm"
               aria-label="Zoom out"
               disabled={transform.scale <= 0.5}
@@ -75,7 +77,7 @@ export function MermaidZoom({ svg, children }: IMermaidZoomProps): JSX.Element {
               <MinusIcon aria-hidden="true" />
             </Button>
             <Button
-              variant="ghost"
+              variant="secondary"
               size="icon-sm"
               aria-label="Reset zoom"
               onClick={() => setTransform(INITIAL_TRANSFORM)}

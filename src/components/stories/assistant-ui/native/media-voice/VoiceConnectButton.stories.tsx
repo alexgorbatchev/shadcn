@@ -9,8 +9,10 @@ const meta: Meta<typeof VoiceConnectButton> = {
   tags: ["autodocs", "test"],
   render: () => (
     <NativeVoiceFixture>
-      <VoiceConnectButton />
-      <VoiceStatusDot />
+      <div className="flex flex-wrap items-center gap-3">
+        <VoiceConnectButton />
+        <VoiceStatusDot />
+      </div>
     </NativeVoiceFixture>
   ),
 };

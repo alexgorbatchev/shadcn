@@ -122,15 +122,20 @@ export function QuestionFlow({
         data-testid="QuestionFlow"
         data-slot="question-flow"
         data-state="open"
-        className="flex w-full max-w-sm flex-col gap-3 rounded-md border border-frame-edge bg-card p-2 text-card-foreground shadow-frame"
+        className="flex w-full max-w-sm flex-col divide-y divide-border rounded-md border border-frame-edge bg-card p-3 text-card-foreground shadow-frame"
       >
         {steps.map((step) => (
-          <div key={step.id} className="flex flex-col gap-1">
-            <p id={`${questionPrefix}-${step.id}`} className="text-lg font-medium">
+          <div key={step.id} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
+            <p id={`${questionPrefix}-${step.id}`} className="text-lg font-semibold wrap-anywhere">
               {step.question}
             </p>
             {step.description ? <p className="text-base text-muted-foreground">{step.description}</p> : null}
-            <OptionList aria-labelledby={`${questionPrefix}-${step.id}`} options={step.options} variant="embedded" />
+            <OptionList
+              aria-labelledby={`${questionPrefix}-${step.id}`}
+              options={step.options}
+              defaultValue={answers[step.id]}
+              variant="embedded"
+            />
           </div>
         ))}
       </div>
@@ -151,7 +156,7 @@ export function QuestionFlow({
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-base text-muted-foreground tabular-nums">
-          {currentIndex + 1} of {steps.length}
+          Question {currentIndex + 1} of {steps.length}
         </span>
         {currentIndex > 0 ? (
           <Button variant="ghost" disabled={isCompleting} onClick={() => setStepIndex(currentIndex - 1)}>

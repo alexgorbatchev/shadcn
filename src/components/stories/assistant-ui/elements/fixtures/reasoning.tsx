@@ -1,4 +1,5 @@
 import { useState, type ReactElement } from "react";
+import { ListPlusIcon, PlayIcon, SquareIcon } from "lucide-react";
 import { Button } from "../../../../Button.js";
 import { ReasoningRoot } from "../../../../assistant-ui/elements/ReasoningRoot.js";
 import { ReasoningTrigger } from "../../../../assistant-ui/elements/ReasoningTrigger.js";
@@ -17,11 +18,6 @@ export function ReasoningPreviewFixture({
   const [count, setCount] = useState(30);
   return (
     <>
-      <div className="mb-4 flex flex-wrap gap-2">
-        <Button onClick={() => setStreaming(true)}>Start reasoning</Button>
-        <Button onClick={() => setStreaming(false)}>Finish reasoning</Button>
-        <Button onClick={() => setCount((current) => current + 10)}>Append reasoning</Button>
-      </div>
       <ReasoningRoot streaming={streaming} defaultOpen={defaultOpen} onAnimationStart={onAnimationStart}>
         <ReasoningTrigger active={streaming} />
         <ReasoningContent>
@@ -32,6 +28,21 @@ export function ReasoningPreviewFixture({
           </ReasoningText>
         </ReasoningContent>
       </ReasoningRoot>
+      <div role="group" aria-label="Simulate reasoning" className="flex flex-wrap gap-2">
+        <p className="basis-full text-sm text-muted-foreground">Simulate reasoning</p>
+        <Button variant="outline" onClick={() => setStreaming(true)}>
+          <PlayIcon aria-hidden="true" data-icon="inline-start" />
+          Start reasoning
+        </Button>
+        <Button variant="outline" onClick={() => setStreaming(false)}>
+          <SquareIcon aria-hidden="true" data-icon="inline-start" />
+          Finish reasoning
+        </Button>
+        <Button variant="outline" onClick={() => setCount((current) => current + 10)}>
+          <ListPlusIcon aria-hidden="true" data-icon="inline-start" />
+          Append reasoning
+        </Button>
+      </div>
     </>
   );
 }

@@ -43,7 +43,10 @@ test("distinguishes waiting, failed, cancelled and completed task histories", ()
   expect(summaryLabel(waiting)).toBe("1 task waiting for input");
   const failed = summarizeTasks([factory_taskState({ status: { type: "incomplete", reason: "error" } })]);
   expect(summaryState(failed)).toBe("failed");
-  expect(summaryLabel(failed)).toBe("1 task done, 1 failed");
+  expect(summaryLabel(failed)).toBe("1 task failed");
+  expect(summaryLabel(summarizeTasks([factory_taskState(), factory_taskState({ isError: true })]))).toBe(
+    "1 of 2 tasks failed",
+  );
   const cancelled = summarizeTasks([factory_taskState({ status: { type: "incomplete", reason: "cancelled" } })]);
   expect(summaryState(cancelled)).toBe("done");
   expect(summaryLabel(cancelled)).toBe("1 task done");

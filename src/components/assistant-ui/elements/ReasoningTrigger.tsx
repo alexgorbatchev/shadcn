@@ -3,6 +3,7 @@ import type { JSX } from "react";
 import { BrainIcon } from "lucide-react";
 import { disclosureTrigger } from "./disclosureTrigger.js";
 import { TriggerChevron } from "./TriggerChevron.js";
+import { RowIcon } from "./RowIcon.js";
 import { cn } from "../../../utils/cn.js";
 import { CollapsibleTrigger } from "../../Collapsible.js";
 type ReasoningTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
@@ -19,22 +20,26 @@ export function ReasoningTrigger({ active, duration, className, ...props }: Reas
       className={(state) =>
         cn(
           disclosureTrigger,
-          "aui-reasoning-trigger max-w-[75%]",
+          "aui-reasoning-trigger max-w-full items-start data-panel-open:bg-muted",
           typeof className === "function" ? className(state) : className,
         )
       }
     >
-      <BrainIcon aria-hidden="true" className={cn("size-4")} />
+      <RowIcon>
+        <BrainIcon aria-hidden="true" className="size-4" />
+      </RowIcon>
       <span
         data-slot="reasoning-trigger-label"
-        className={cn(
-          "aui-reasoning-trigger-label-wrapper inline-block leading-none tabular-nums",
-          active && "shimmer motion-reduce:animate-none",
-        )}
+        className="aui-reasoning-trigger-label-wrapper min-w-0 wrap-anywhere tabular-nums"
       >
-        Reasoning{durationText}
+        <span className={cn("font-medium text-foreground", active && "shimmer motion-reduce:animate-none")}>
+          Reasoning
+        </span>
+        {durationText}
       </span>
-      <TriggerChevron closed="down" />
+      <RowIcon>
+        <TriggerChevron closed="down" />
+      </RowIcon>
     </CollapsibleTrigger>
   );
 }
