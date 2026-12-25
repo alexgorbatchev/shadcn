@@ -37,7 +37,7 @@ export function ScrollableExample({
         <IconText
           id={hintId}
           inline={false}
-          className="text-sm"
+          className="mb-2 text-sm"
           startEnhancer={<ArrowLeftRightIcon aria-hidden="true" />}
         >
           {hint}

@@ -637,9 +637,9 @@ export const TypesetTables: Story = {
                 <a
                   href="#final-findings"
                   onFocus={(event) => {
-                    // Native tabbing can leave a partially visible inline link at the edge.
+                    // Keep the column heading in view along with the focused link.
                     if (event.currentTarget.matches(":focus-visible")) {
-                      event.currentTarget.scrollIntoView({
+                      event.currentTarget.closest("td")?.scrollIntoView({
                         block: "nearest",
                         inline: "center",
                         behavior: "instant",
@@ -683,7 +683,12 @@ export const TypesetTables: Story = {
     await userEvent.tab();
     const link = canvas.getByRole("link", { name: "Open final findings" });
     await expect(link).toHaveFocus();
-    await waitFor(() => expect(region.scrollLeft).toBeGreaterThan(0));
+    const heading = within(region).getByRole("columnheader", { name: "Additional verification and supporting notes" });
+    await waitFor(() => {
+      const bounds = region.getBoundingClientRect();
+      expect(heading.getBoundingClientRect().left).toBeGreaterThanOrEqual(bounds.left - 1);
+      expect(heading.getBoundingClientRect().right).toBeLessThanOrEqual(bounds.right + 1);
+    });
     await userEvent.click(canvas.getByText("Readable findings"));
     region.scrollLeft = region.scrollWidth;
     await waitFor(() => expect(fade("end")).toBe(0));

@@ -918,6 +918,10 @@ export const GridReflow: Story = {
       frame.style.maxWidth = "272px";
       try {
         await waitFor(() => {
+          const hint = canvasElement.ownerDocument.getElementById(viewport.getAttribute("aria-describedby") ?? "");
+          expect(hint).toBeVisible();
+          // A focus outline extends four pixels beyond the scroll viewport.
+          expect(viewport.getBoundingClientRect().top - hint!.getBoundingClientRect().bottom).toBeGreaterThan(4);
           const thumb = frame.querySelector("[data-slot=scroll-area-thumb]");
           expect(thumb).toBeVisible();
           expect(thumb!.getBoundingClientRect().width).toBeLessThan(viewport.clientWidth);
