@@ -98,14 +98,19 @@ test("tool and action buttons clear the docked composer in a phone thread", asyn
   );
   await screen.getByText("Review reasoning (1)").click();
   await screen.getByText("Review tools (1)").click();
-  await screen.getByRole("button", { name: "Used tool: inspect_service" }).click();
+  const tool = screen.getByRole("button", { name: "Used tool: inspect_service" });
+  await tool.click();
   const input = screen.getByRole("textbox", { name: "Message input" });
   (input.element() as HTMLElement).focus();
   const viewport = threadViewport(input.element().ownerDocument);
+  const panel = viewport.ownerDocument.getElementById(tool.element().getAttribute("aria-controls") ?? "");
+  if (!panel) throw new Error("Missing expanded tool panel");
   for (const name of ["More", "Refresh", "Used tool: inspect_service"]) {
     await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
     const action = screen.getByRole("button", { name, exact: true });
     await expect.element(action).toHaveFocus();
+    await Promise.allSettled(panel.getAnimations({ subtree: true }).map((animation) => animation.finished));
+    await expect.poll(() => actionIsExposed(action.element(), viewport), { message: name }).toBe(true);
     await settleScroll(viewport);
     expect(actionIsExposed(action.element(), viewport), name).toBe(true);
   }

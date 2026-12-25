@@ -208,12 +208,14 @@ const ThreadRoot: FC<ThreadRootContract> = ({
   const { Welcome = ThreadWelcome } = useContext(ThreadComponentsContext);
   const isCentered = isEmpty && emptyComposerPosition === "center";
   const viewportRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
   const mergedViewportRef = useMergedRefs(viewportRef, viewportProps?.ref);
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
+    const content = contentRef.current;
     const footer = footerRef.current;
-    if (!viewport || !footer) return;
+    if (!viewport || !content || !footer) return;
 
     const measure = () => {
       const footerHeight = footer.offsetHeight;
@@ -222,11 +224,64 @@ const ThreadRoot: FC<ThreadRootContract> = ({
       viewport.toggleAttribute("data-composer-docked", isDocked);
       viewport.style.setProperty("--thread-footer-inset", isDocked ? `${footerHeight}px` : "0px");
     };
+
+    const revealFocus = () => {
+      const focused = content.ownerDocument.activeElement;
+      if (!focused || !content.contains(focused) || !focused.matches(":focus-visible")) return;
+      const inFooter = footer.contains(focused);
+      const docked = viewport.hasAttribute("data-composer-docked");
+      const viewportRect = viewport.getBoundingClientRect();
+      const top = viewportRect.top + 4;
+      const bottom = (docked && !inFooter ? footer.getBoundingClientRect().top : viewportRect.bottom) - 4;
+      const shell = inFooter && !docked ? focused.closest('[data-slot="aui_composer-shell"]') : null;
+      const target = (
+        shell && shell.getBoundingClientRect().height <= bottom - top ? shell : focused
+      ).getBoundingClientRect();
+      if (target.top < top || target.bottom > bottom) {
+        viewport.scrollBy({
+          top: target.top < top ? target.top - top : target.bottom - bottom,
+          behavior: "instant",
+        });
+      }
+    };
+
+    let trackFocus = false;
+    let frame = 0;
+    const onFocus = () => {
+      trackFocus = true;
+      cancelAnimationFrame(frame);
+      // Let native focus scrolling finish before correcting for the docked composer.
+      frame = requestAnimationFrame(revealFocus);
+    };
+    const onScrollGesture = () => {
+      trackFocus = false;
+      cancelAnimationFrame(frame);
+    };
     measure();
-    const observer = new ResizeObserver(measure);
+    const observer = new ResizeObserver(() => {
+      measure();
+      // A disclosure can still be expanding when focus moves to the next action.
+      if (trackFocus) revealFocus();
+    });
     observer.observe(viewport);
+    observer.observe(content);
     observer.observe(footer);
-    return () => observer.disconnect();
+    // Disclosure scroll locks restore the viewport styles once scrolling is possible again.
+    const viewportStyles = new MutationObserver(() => {
+      if (trackFocus) revealFocus();
+    });
+    viewportStyles.observe(viewport, { attributes: true, attributeFilter: ["style"] });
+    content.addEventListener("focusin", onFocus);
+    viewport.addEventListener("wheel", onScrollGesture, { passive: true });
+    viewport.addEventListener("pointerdown", onScrollGesture);
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      viewportStyles.disconnect();
+      content.removeEventListener("focusin", onFocus);
+      viewport.removeEventListener("wheel", onScrollGesture);
+      viewport.removeEventListener("pointerdown", onScrollGesture);
+    };
   }, [isEmpty]);
 
   return (
@@ -250,35 +305,11 @@ const ThreadRoot: FC<ThreadRootContract> = ({
         }
       >
         <div
+          ref={contentRef}
           className={cn(
             "mx-auto flex min-h-full w-full max-w-(--thread-max-width) flex-none flex-col px-3 pt-4 @sm:px-4",
             isCentered && "justify-center",
           )}
-          onFocus={(event) => {
-            const viewport = viewportRef.current;
-            const footer = footerRef.current;
-            const focused = event.target;
-            if (!viewport || !footer || !focused.matches(":focus-visible")) return;
-            const inFooter = footer.contains(focused);
-            // Native focus scrolling ignores the sticky footer. Read its position after the browser scrolls.
-            requestAnimationFrame(() => {
-              if (focused.ownerDocument.activeElement !== focused || !viewport.contains(focused)) return;
-              const docked = viewport.hasAttribute("data-composer-docked");
-              const viewportRect = viewport.getBoundingClientRect();
-              const top = viewportRect.top + 4;
-              const bottom = (docked && !inFooter ? footer.getBoundingClientRect().top : viewportRect.bottom) - 4;
-              const shell = inFooter && !docked ? focused.closest('[data-slot="aui_composer-shell"]') : null;
-              const target = (
-                shell && shell.getBoundingClientRect().height <= bottom - top ? shell : focused
-              ).getBoundingClientRect();
-              if (target.top < top || target.bottom > bottom) {
-                viewport.scrollBy({
-                  top: target.top < top ? target.top - top : target.bottom - bottom,
-                  behavior: "instant",
-                });
-              }
-            });
-          }}
         >
           <AuiIf condition={isNewChatView}>
             <Welcome />
@@ -912,7 +943,7 @@ const EditComposer: FC = () => {
     >
       <ComposerPrimitive.Root
         render={
-          <form className="aui-edit-composer-root border-frame-edge focus-within:border-foreground/25 ms-auto flex w-full max-w-[85%] cursor-text flex-col rounded-(--composer-radius) border bg-(--composer-bg) transition-[border-color]" />
+          <form className="aui-edit-composer-root border-frame-edge focus-within:border-foreground/25 bg-secondary ms-auto flex w-full max-w-[85%] cursor-text flex-col rounded-(--composer-radius) border transition-[border-color]" />
         }
       >
         <ComposerPrimitive.Input
