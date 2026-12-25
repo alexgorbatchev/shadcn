@@ -47,6 +47,8 @@ test.each(["light", "dark"] as const)(
   async (theme) => {
     const screen = await render(<ThemeExample forcedTheme={theme} />);
     const button = screen.getByRole("button", { name: "Sample action", includeHidden: true });
+    // The pointer can be over the sample after another test. Compare both buttons at rest.
+    await screen.getByText("Sample code").hover();
     await expect.poll(() => button.element().getAnimations().length).toBe(0);
     const originalBackground = getComputedStyle(button.element()).backgroundColor;
     const originalRadius = getComputedStyle(button.element()).borderRadius;
@@ -56,6 +58,7 @@ test.each(["light", "dark"] as const)(
     await screen.getByRole("button", { name: "Open theme dialog" }).click();
     const portalButton = page.getByRole("button", { name: "Portal action" });
     await expect.element(portalButton).toBeVisible();
+    await page.getByRole("heading", { name: "Theme preview" }).hover();
 
     await screen.rerender(<ThemeExample forcedTheme={theme} preset="shadcn" />);
     await expect.element(screen.getByRole("status", { includeHidden: true })).toHaveTextContent(`shadcn / ${theme}`);

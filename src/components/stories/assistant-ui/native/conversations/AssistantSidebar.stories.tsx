@@ -26,7 +26,7 @@ export const PageAndChat: Story = {
     const button = await canvas.findByRole("button", { name: "Use project page" });
     await userEvent.click(button);
     await expect(button).toHaveFocus();
-    await expect(canvas.getByRole("status", { name: "Page interactions" })).toHaveTextContent("1");
+    await expect(canvas.getByRole("status", { name: "Page interactions" })).toHaveTextContent("Page clicks 1");
     await expect(canvas.getByRole("textbox", { name: "Message input" })).toBeVisible();
     await expect(canvas.getByRole("separator")).toBeVisible();
   },

@@ -224,7 +224,7 @@ test("a phone gives the page and the chat the full width in turn", async () => {
   await userEvent.click(page.getByRole("button", { name: "Back to page" }));
   await expect.poll(() => chat.elements()).toHaveLength(0);
   await expect.element(usePage).toBeVisible();
-  await expect.element(page.getByRole("status", { name: "Page interactions" })).toHaveTextContent("1");
+  await expect.element(page.getByRole("status", { name: "Page interactions" })).toHaveTextContent("Page clicks 1");
 });
 
 test.each<Density>(["comfortable", "compact", "touch"])(
