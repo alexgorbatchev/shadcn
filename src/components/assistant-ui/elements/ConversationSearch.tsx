@@ -82,18 +82,24 @@ export function ConversationSearch({
         )}
       </div>
 
-      <div className="bg-foreground/[0.04] inset-ring-border relative w-1.5 shrink-0 rounded-full inset-ring forced-colors:border">
-        {hits.map((hit, i) => (
-          <span
-            key={hit.id}
-            aria-hidden
-            className={cn(
-              "absolute inset-x-0 h-1 rounded-full transition-colors duration-200 forced-color-adjust-none",
-              i === index ? "bg-warning forced-colors:bg-[Highlight]" : "bg-warning/35 forced-colors:bg-[CanvasText]",
-            )}
-            style={{ top: `${hit.position}%` }}
-          />
-        ))}
+      <div
+        aria-hidden="true"
+        className="bg-foreground/[0.04] inset-ring-border relative w-2 shrink-0 rounded-full inset-ring forced-colors:border"
+      >
+        <div className="absolute inset-x-0 inset-y-1">
+          {hits.map((hit, i) => (
+            <span
+              key={hit.id}
+              className={cn(
+                "absolute inset-s-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full forced-color-adjust-none rtl:translate-x-1/2",
+                i === index
+                  ? "z-10 h-1.5 w-full bg-warning forced-colors:bg-[Highlight]"
+                  : "size-1 bg-muted-foreground forced-colors:bg-[CanvasText]",
+              )}
+              style={{ top: `${hit.position}%` }}
+            />
+          ))}
+        </div>
       </div>
     </div>
   );

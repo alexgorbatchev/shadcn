@@ -74,9 +74,16 @@ export function ThreadSearch({
     const next = ordered[(from + delta + ordered.length) % ordered.length];
     if (!next) return false;
     onActiveChange(next.id);
-    const root = listRef.current?.getRootNode();
-    if (root instanceof Document || root instanceof ShadowRoot) {
-      root.getElementById(optionId(next.id))?.scrollIntoView({ block: "nearest" });
+    const list = listRef.current;
+    const root = list?.getRootNode();
+    if (list && (root instanceof Document || root instanceof ShadowRoot)) {
+      const option = root.getElementById(optionId(next.id));
+      if (option) {
+        const viewport = list.getBoundingClientRect();
+        const bounds = option.getBoundingClientRect();
+        if (bounds.top < viewport.top) list.scrollTop += bounds.top - viewport.top;
+        else if (bounds.bottom > viewport.bottom) list.scrollTop += bounds.bottom - viewport.bottom;
+      }
     }
     return true;
   };
@@ -126,7 +133,7 @@ export function ThreadSearch({
         align="start"
         size="content"
         fullWidth
-        className={cn("min-w-0 shrink", active && "bg-secondary")}
+        className={cn("min-w-0 shrink", active && "border-primary bg-secondary forced-colors:border-[Highlight]")}
       >
         {content}
       </Button>
@@ -138,7 +145,7 @@ export function ThreadSearch({
         aria-selected={active}
         className={cn(
           "min-w-0 flex-1 rounded-sm border border-transparent px-control-x py-2",
-          active && "bg-secondary",
+          active && "border-primary bg-secondary forced-colors:border-[Highlight]",
         )}
       >
         {content}
@@ -152,7 +159,7 @@ export function ThreadSearch({
           <RowIcon text="base" className="w-auto">
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="icon"
               aria-label={`${thread.pinned ? "Unpin" : "Pin"} ${thread.title}`}
               onClick={() => onPinnedChange(thread.id, !thread.pinned)}
@@ -168,10 +175,11 @@ export function ThreadSearch({
     <div
       data-testid="ThreadSearch"
       data-slot="thread-search"
-      className={cn(card, "max-w-sm gap-1.5", variant === "scrollable" && "max-h-48 overflow-y-auto", className)}
+      data-scroll="none"
+      className={cn(card, "max-w-sm gap-1.5", variant === "scrollable" && "max-h-48", className)}
       {...props}
     >
-      <InputGroup>
+      <InputGroup className="shrink-0">
         <InputGroupAddon>
           <SearchIcon aria-hidden="true" />
         </InputGroupAddon>
@@ -191,7 +199,16 @@ export function ThreadSearch({
         />
       </InputGroup>
 
-      <div id={listId} ref={listRef} role={roles.popup} aria-label="Threads" className="flex flex-col gap-1.5">
+      <div
+        id={listId}
+        ref={listRef}
+        role={roles.popup}
+        aria-label="Threads"
+        className={cn(
+          "flex min-h-0 flex-col gap-1.5",
+          variant === "scrollable" && "-mx-0.5 overflow-y-auto p-0.5 [&>*]:shrink-0",
+        )}
+      >
         {pinned.length > 0 && (
           <div role={roles.group} aria-label="Pinned" className="flex flex-col gap-1">
             <span aria-hidden className={"px-control-x pt-1 text-sm text-muted-foreground"}>

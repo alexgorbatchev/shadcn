@@ -2,7 +2,7 @@ import { within } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent } from "storybook/test";
 import { ThreadList } from "../../../../assistant-ui/elements/ThreadList.js";
-import { expectInOrder } from "../geometry.js";
+import { expectInOrder, expectSameEnd } from "../geometry.js";
 const meta: Meta<typeof ThreadList> = {
   component: ThreadList,
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/ThreadList",
@@ -26,6 +26,8 @@ export const Default: Story = {
     const canvas = await within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /^API design/ }));
     await expect(args.onActiveIndexChange).toHaveBeenCalledWith(1);
+    const today = within(canvas.getByRole("button", { name: /^Workspace review/ })).getByText("Today");
+    await expectSameEnd(today, canvas.getByText("Yesterday"));
     // The focused row shows its actions, and its title makes room for them.
     await expectInOrder(
       canvas.getByText("API design"),

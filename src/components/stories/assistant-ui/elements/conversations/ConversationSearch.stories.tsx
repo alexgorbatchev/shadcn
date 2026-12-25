@@ -19,23 +19,35 @@ const meta: Meta<typeof ConversationSearch> = {
   render: function Interactive(args) {
     const [query, setQuery] = useState(args.query);
     const [activeIndex, setActiveIndex] = useState(args.activeIndex);
+    const needle = query.trim().toLowerCase();
+    const hits = needle
+      ? args.hits.flatMap((hit) => {
+          const text = hit.before + hit.match + hit.after;
+          const index = text.toLowerCase().indexOf(needle);
+          if (index === -1) return [];
+          const end = index + needle.length;
+          return [{ ...hit, before: text.slice(0, index), match: text.slice(index, end), after: text.slice(end) }];
+        })
+      : [];
     return (
       <ConversationSearch
         {...args}
         query={query}
+        hits={hits}
         activeIndex={activeIndex}
         onQueryChange={
           args.onQueryChange &&
           ((value) => {
             args.onQueryChange?.(value);
             setQuery(value);
+            setActiveIndex(0);
           })
         }
         onStep={
           args.onStep &&
           ((delta) => {
             args.onStep?.(delta);
-            setActiveIndex((index) => (index + delta + args.hits.length) % args.hits.length);
+            if (hits.length > 0) setActiveIndex((index) => (index + delta + hits.length) % hits.length);
           })
         }
       />
@@ -57,9 +69,13 @@ export const Matches: Story = {
     await expect(args.onStep).toHaveBeenLastCalledWith(-1);
     const input = canvas.getByRole("textbox", { name: "Find in conversation" });
     await userEvent.clear(input);
+    await expect(canvas.queryByText("keyboard")).not.toBeInTheDocument();
+    await expect(canvas.getByText("0")).toBeVisible();
     await userEvent.type(input, "focus");
     await expect(input).toHaveValue("focus");
     await expect(args.onQueryChange).toHaveBeenLastCalledWith("focus");
+    await expect(canvas.getByText("focus", { selector: "mark" })).toBeVisible();
+    await expect(canvas.getByText("1/1")).toBeVisible();
   },
 };
 export const Empty: Story = {

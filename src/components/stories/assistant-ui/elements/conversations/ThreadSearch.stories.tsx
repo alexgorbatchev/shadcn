@@ -130,13 +130,23 @@ export const KeyboardScrollInShadowRoot: Story = {
     const content = host.shadowRoot?.querySelector<HTMLElement>('[data-testid="ShadowThreadSearchFixture--content"]');
     if (!content) throw new Error("Expected the native shadow-root search fixture");
     const canvas = within(content);
-    const viewport = canvas.getByTestId("ThreadSearch");
-    await userEvent.click(canvas.getByRole("combobox", { name: "Search threads" }));
+    const panel = canvas.getByTestId("ThreadSearch");
+    const input = canvas.getByRole("combobox", { name: "Search threads" });
+    const results = canvas.getByRole("listbox", { name: "Threads" });
+    await userEvent.click(input);
+    const inputTop = input.getBoundingClientRect().top;
     await userEvent.keyboard("{ArrowUp}");
-    await expect(canvas.getByRole("option", { name: "Thread 23 Conversation 23" })).toHaveAttribute(
-      "aria-selected",
-      "true",
-    );
-    await waitFor(() => expect(viewport.scrollTop).toBeGreaterThan(0));
+    const last = canvas.getByRole("option", { name: "Thread 23 Conversation 23" });
+    await expect(last).toHaveAttribute("aria-selected", "true");
+    await waitFor(() => expect(results.scrollTop).toBeGreaterThan(0));
+    await expectInside(last, results);
+    await expectInside(input, panel);
+    await expect(input.getBoundingClientRect().top).toBeCloseTo(inputTop);
+
+    await userEvent.keyboard("{ArrowDown}");
+    const first = canvas.getByRole("option", { name: "Thread 0 Conversation 0" });
+    await expect(first).toHaveAttribute("aria-selected", "true");
+    await expectInside(first, results);
+    await expect(input.getBoundingClientRect().top).toBeCloseTo(inputTop);
   },
 };

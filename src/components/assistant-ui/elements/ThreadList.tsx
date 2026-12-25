@@ -72,12 +72,9 @@ function ThreadActions({ title, onRename, onDelete }: IThreadActionsProps): JSX.
   );
 }
 
-// The actions lie over the end of a selectable row, so its text gives up their width while they show. The width follows
-// the density: each action is 2px narrower than one control height, and a control gap separates them.
-const ONE_ACTION_SPACE =
-  "group-focus-within:pe-[calc(var(--ag-control-h)+4px)] group-hover:pe-[calc(var(--ag-control-h)+4px)] group-has-aria-expanded:pe-[calc(var(--ag-control-h)+4px)] [@media(hover:none)]:pe-[calc(var(--ag-control-h)+4px)]";
-const TWO_ACTIONS_SPACE =
-  "@sm/thread-list:group-focus-within:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)] @sm/thread-list:group-hover:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)] @sm/thread-list:[@media(hover:none)]:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)]";
+// Selectable rows reserve the action column even when the buttons fade out, so dates share the same right edge.
+const ONE_ACTION_SPACE = "pe-[calc(var(--ag-control-h)+4px)]";
+const TWO_ACTIONS_SPACE = "@sm/thread-list:pe-[calc(var(--ag-control-h)*2+var(--ag-control-gap)+2px)]";
 
 /**
  * Conversations with their dates. The title comes first: in a list narrower than 24rem the date moves under it, and
