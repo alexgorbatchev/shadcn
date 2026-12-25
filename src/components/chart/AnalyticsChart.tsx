@@ -111,9 +111,9 @@ function IndexAxis({
   const width = useChartWidth();
   const padding = useMemo(() => {
     if (!area || !width || hasBars || data.length < 2) return undefined;
-    // Half a character in the largest index font is about four pixels.
+    // Reserve half the label width at up to 7.5px per character, plus 8px of clearance.
     const inset = (row: (typeof data)[number] | undefined, gutter: number): number =>
-      Math.min(area.width / 4, Math.max(0, String(row?.[index] ?? "").length * 4 + 8 - gutter));
+      Math.min(area.width / 4, Math.max(0, String(row?.[index] ?? "").length * 3.75 + 8 - gutter));
     return { left: inset(data[0], area.x), right: inset(data.at(-1), width - area.x - area.width) };
   }, [area, width, data, hasBars, index]);
   // Thin equally wide dates across the whole range, keeping both endpoints. Greedy
