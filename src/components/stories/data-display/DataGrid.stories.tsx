@@ -137,8 +137,33 @@ export const Default: Story = {
     await expect(c.getByRole("status")).toHaveTextContent("Page 1 of 1");
     await userEvent.type(c.getByRole("textbox"), "absent");
     await expect(c.getByRole("table")).toHaveTextContent("No results.");
+    await expect(c.getByText(/1 selected outside this filter/)).toBeVisible();
+    await userEvent.clear(c.getByRole("textbox"));
+    await expect(c.getByRole("status")).not.toHaveTextContent("outside this filter");
+    await userEvent.type(c.getByRole("textbox"), "absent");
   },
 };
+export const NarrowPagination: Story = {
+  render: () => (
+    <div className="w-full max-w-[240px]">
+      <Example />
+    </div>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const next = canvas.getByRole("button", { name: "Next" });
+    const previous = canvas.getByRole("button", { name: "Previous" });
+    const grid = canvas.getByRole("table").closest('[data-scroll="none"]')!;
+    await expect(grid.scrollWidth).toBeLessThanOrEqual(grid.clientWidth);
+    await expect(next.getBoundingClientRect().right).toBeLessThanOrEqual(grid.getBoundingClientRect().right + 1);
+    await expect(next.getBoundingClientRect().top).toBeCloseTo(previous.getBoundingClientRect().top, 0);
+    await userEvent.click(next);
+    await expect(canvas.getByRole("status")).toHaveTextContent("Page 2 of 2");
+    await userEvent.click(previous);
+    await expect(canvas.getByRole("status")).toHaveTextContent("Page 1 of 2");
+  },
+};
+
 export const Loading: Story = {
   render: () => <Example loading />,
   play: async ({ canvasElement }) => {

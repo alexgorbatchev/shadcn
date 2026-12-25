@@ -433,13 +433,20 @@ function DataGridFilter<T extends RowData>({
   );
 }
 function DataGridPagination<T extends RowData>({ table }: { table: DataGridTable<T> }): ReactElement {
+  const selected = table.getSelectedRowModel().rows.length;
+  const outsideFilter = selected - table.getFilteredSelectedRowModel().rows.length;
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
       <span role="status">
-        {table.getSelectedRowModel().rows.length} selected · Page {table.state.pagination.pageIndex + 1} of{" "}
-        {Math.max(1, table.getPageCount())}
+        {selected} selected
+        {outsideFilter > 0 &&
+          (outsideFilter === selected ? " outside this filter" : ` (${outsideFilter} outside this filter)`)}
+        {" · "}
+        <span className="whitespace-nowrap">
+          Page {table.state.pagination.pageIndex + 1} of {Math.max(1, table.getPageCount())}
+        </span>
       </span>
-      <div className="flex items-center gap-2">
+      <div className="flex min-w-0 flex-wrap items-center gap-2">
         <OptionSelect
           aria-label="Rows per page"
           size="sm"
@@ -450,26 +457,28 @@ function DataGridPagination<T extends RowData>({ table }: { table: DataGridTable
             label: `${size} rows`,
           }))}
         />
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={!table.getCanPreviousPage()}
-          onClick={() => table.previousPage()}
-        >
-          <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
-          Previous
-        </Button>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          disabled={!table.getCanNextPage()}
-          onClick={() => table.nextPage()}
-        >
-          <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
-          Next
-        </Button>
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={!table.getCanPreviousPage()}
+            onClick={() => table.previousPage()}
+          >
+            <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
+            Previous
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            disabled={!table.getCanNextPage()}
+            onClick={() => table.nextPage()}
+          >
+            <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
+            Next
+          </Button>
+        </div>
       </div>
     </div>
   );

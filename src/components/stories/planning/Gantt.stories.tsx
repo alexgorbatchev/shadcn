@@ -119,7 +119,16 @@ export const KeyboardTimeline: Story = {
     const build = c.getByRole("button", { name: /^Build: / });
     try {
       for (const width of ["340px", "700px"]) {
-        timeline.style.width = width;
+        timeline.parentElement!.style.width = width;
+        if (width === "340px") {
+          await waitFor(() =>
+            expect(
+              timeline.parentElement!.querySelector(
+                '[data-slot="scroll-area-scrollbar"][data-orientation="horizontal"] [data-slot="scroll-area-thumb"]',
+              ),
+            ).toBeVisible(),
+          );
+        }
         timeline.scrollLeft = 0;
         c.getByRole("button", { name: "Design" }).focus();
         for (const [key, bar] of [
@@ -143,7 +152,7 @@ export const KeyboardTimeline: Story = {
         }
       }
     } finally {
-      timeline.style.removeProperty("width");
+      timeline.parentElement!.style.removeProperty("width");
     }
   },
 };

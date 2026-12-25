@@ -186,7 +186,7 @@ function ChartTooltipContent({
                     )}
                     <div
                       className={cn(
-                        "flex flex-1 justify-between gap-control-gap leading-none",
+                        "flex min-w-0 flex-1 flex-wrap justify-between gap-control-gap leading-tight",
                         nestLabel ? "items-end" : "items-center",
                       )}
                     >
@@ -195,7 +195,7 @@ function ChartTooltipContent({
                         <span className="text-muted-foreground">{itemConfig?.label ?? item.name}</span>
                       </div>
                       {item.value != null && (
-                        <span className="font-mono font-medium tabular-nums">
+                        <span className="max-w-full font-mono font-medium tabular-nums">
                           {typeof item.value === "number"
                             ? (valueFormatter?.(item.value, item) ?? item.value.toLocaleString())
                             : String(item.value)}

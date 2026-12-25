@@ -1,5 +1,5 @@
 import { Area, Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis, usePlotArea } from "recharts";
-import { useId, type CSSProperties, type ReactElement } from "react";
+import { useId, type ComponentProps, type CSSProperties, type ReactElement } from "react";
 import type { IDensityProps } from "../../density/types.js";
 import { Chart, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "./Chart.js";
 type AnalyticsSeries = {
@@ -140,6 +140,13 @@ function SeriesMarks({ item, color, showDots, count, hasCasing }: ISeriesMarksPr
   );
 }
 
+function MeasurementTooltip({ content }: Pick<ComponentProps<typeof ChartTooltip>, "content">): ReactElement {
+  const area = usePlotArea();
+  // Recharts clamps the left edge to the plot. Leave space for the right edge when neither side fits.
+  const maxWidth = area && Math.max(0, area.width - 8);
+  return <ChartTooltip content={content} wrapperStyle={{ maxWidth }} isAnimationActive={false} />;
+}
+
 function AnalyticsChart({
   label,
   data,
@@ -205,9 +212,10 @@ function AnalyticsChart({
             />
           );
         })}
-        <ChartTooltip
+        <MeasurementTooltip
           content={
             <ChartTooltipContent
+              className="min-w-0 wrap-anywhere"
               valueFormatter={(value, item) => {
                 const formatter = secondary.some(({ key }) => key === item.dataKey)
                   ? secondaryValueFormatter

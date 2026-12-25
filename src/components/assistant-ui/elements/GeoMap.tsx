@@ -299,7 +299,7 @@ export function GeoMap({
   }, [activeId, contentSignature]);
   const isFill = height === "fill";
   const placeList = (
-    <ol className="flex flex-col gap-0.5">
+    <ol className={cn("flex flex-col gap-0.5", isFill && "p-0.5 pe-3")}>
       {validPlaces.map((place) => {
         const selected = place.id === activeId;
         return (
@@ -309,12 +309,19 @@ export function GeoMap({
               align="start"
               size="content"
               fullWidth
-              className={selected ? "bg-secondary" : undefined}
+              className={cn("scroll-m-0.5", selected && "bg-secondary")}
               type="button"
               aria-current={selected || undefined}
               onClick={() => selectPlace(place)}
             >
               <span className="flex w-full min-w-0 items-baseline gap-2">
+                {selected && (
+                  <span
+                    aria-hidden="true"
+                    data-slot="geo-map-selection"
+                    className="absolute inset-y-1 start-0.5 w-0.5 bg-foreground"
+                  />
+                )}
                 <span className="min-w-0 flex-1">
                   <span className="block text-base leading-5 break-words text-foreground">{place.label}</span>
                   {place.description ? (

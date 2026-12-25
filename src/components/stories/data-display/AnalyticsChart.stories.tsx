@@ -126,9 +126,21 @@ export const MissingMeasurements: Story = {
     await waitFor(() => expect(c.queryByRole("status")).not.toBeInTheDocument());
     await userEvent.keyboard("{ArrowRight}");
     await waitFor(() => expect(c.getByRole("status")).toHaveTextContent("8 hours"));
+    await expectTooltipInside(chart, c.getByRole("status"));
     await expectIndexLabelsInside(chart);
   },
 };
+
+async function expectTooltipInside(chart: HTMLElement, tooltip: HTMLElement): Promise<void> {
+  await waitFor(() => {
+    const area = chart.getBoundingClientRect();
+    const bounds = tooltip.getBoundingClientRect();
+    expect(bounds.width).toBeGreaterThan(0);
+    expect(bounds.left).toBeGreaterThanOrEqual(area.left + 2);
+    expect(bounds.right).toBeLessThanOrEqual(area.right - 2);
+    expect(tooltip.scrollWidth).toBeLessThanOrEqual(tooltip.clientWidth);
+  });
+}
 
 export const SingleMeasurement: Story = {
   args: {
@@ -145,7 +157,30 @@ export const SingleMeasurement: Story = {
     c.getByRole("application").focus();
     await userEvent.keyboard("{ArrowRight}");
     await waitFor(() => expect(c.getByRole("status")).toHaveTextContent("-0.3 °C"));
+    const status = c.getByRole("status");
+    await expectTooltipInside(c.getByRole("application"), status);
+    // The label can move above the reading. Keep the first word and the reading intact.
+    const tooltip = within(status);
+    const name = tooltip.getByText("Temperature deviation");
+    const value = tooltip.getByText("-0.3 °C");
+    const range = document.createRange();
+    range.setStart(name.firstChild!, 0);
+    range.setEnd(name.firstChild!, "Temperature".length);
+    expect(range.getClientRects()).toHaveLength(1);
+    range.selectNodeContents(value);
+    expect(range.getClientRects()).toHaveLength(1);
   },
+};
+
+export const NarrowMeasurement: Story = {
+  ...SingleMeasurement,
+  decorators: [
+    (Story) => (
+      <div className="w-full max-w-[240px]">
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 /** 35 nights from 2026-09-24, 420 min for four weeks then 450 min, with the last night unmeasured. */

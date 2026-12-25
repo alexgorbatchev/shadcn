@@ -1,4 +1,6 @@
 import { useId, useState, type ReactElement } from "react";
+import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
+import { ScrollBar } from "../ScrollArea.js";
 import { TZDate } from "@date-fns/tz";
 import { addDays, differenceInCalendarDays, format, startOfDay } from "date-fns";
 import type { IDensityProps } from "../../density/types.js";
@@ -129,190 +131,200 @@ function Gantt<T extends GanttTask>({
             ]}
           />
         </div>
-        <div
-          role="region"
-          aria-label={`${label} timeline`}
-          data-gantt-timeline=""
-          tabIndex={0}
-          // Isolated, so the pinned task column stays below menus and dialogs opened over the chart.
-          className="@container isolate max-h-[65vh] overflow-auto rounded-sm border border-border"
-        >
-          {/* The day columns keep exact widths, so header, grid and bars share their lines; the last column takes the rest. */}
-          <Table
-            aria-label={label}
-            layout="fixed"
-            scrollContainer="parent"
-            className="[--gantt-task-width:min(224px,45cqw)]"
-            style={{ minWidth: `calc(${TASK_COLUMN_WIDTH} + ${days * width}px)` }}
+        <ScrollAreaPrimitive.Root className="group/timeline relative min-w-0">
+          <ScrollAreaPrimitive.Viewport
+            role="region"
+            aria-label={`${label} timeline`}
+            data-gantt-timeline=""
+            tabIndex={0}
+            // Isolated, so the pinned task column stays below menus and dialogs opened over the chart.
+            className="@container isolate max-h-[65vh] w-full overflow-auto rounded-sm border border-border group-data-has-overflow-x/timeline:pb-3 group-data-has-overflow-y/timeline:pe-3 focus-visible:-outline-offset-2"
           >
-            <TableColumnGroup>
-              <TableColumn width={TASK_COLUMN_WIDTH} />
-              {ticks.map(({ date, span }) => (
-                <TableColumn key={date.toISOString()} width={span * width} />
-              ))}
-              <TableColumn />
-            </TableColumnGroup>
-            <TableHeader>
-              <TableRow>
-                <TableHead scope="col" className="sticky start-0 z-20 bg-card">
-                  Task
-                </TableHead>
-                {ticks.map(({ date }, index) => (
-                  <TableHead
-                    key={date.toISOString()}
-                    scope="col"
-                    colSpan={isLastTickCut && index === ticks.length - 1 ? 2 : undefined}
-                    textAlign={hasWeeks ? "start" : "center"}
-                    className={cn("border-s border-border text-xs", hasWeeks ? "px-1" : "px-0")}
-                  >
-                    {hasWeeks ? (
-                      <TickLabel date={date} format={tickFormat} />
-                    ) : (
-                      <abbr title={format(date, "PPP")} className="no-underline">
-                        {format(date, tickFormat)}
-                      </abbr>
-                    )}
-                  </TableHead>
+            {/* The day columns keep exact widths, so header, grid and bars share their lines; the last column takes the rest. */}
+            <Table
+              aria-label={label}
+              layout="fixed"
+              scrollContainer="parent"
+              className="[--gantt-task-width:min(224px,45cqw)]"
+              style={{ minWidth: `calc(${TASK_COLUMN_WIDTH} + ${days * width}px)` }}
+            >
+              <TableColumnGroup>
+                <TableColumn width={TASK_COLUMN_WIDTH} />
+                {ticks.map(({ date, span }) => (
+                  <TableColumn key={date.toISOString()} width={span * width} />
                 ))}
-                {!isLastTickCut && (
-                  <TableCell
-                    aria-hidden="true"
-                    className="border-s border-border px-1 py-0 text-xs font-medium text-muted-foreground"
-                  >
-                    {/* The date the space after the timeline starts on, so no week line stands without one. */}
-                    {hasWeeks && <TickLabel date={addDays(start, days)} format={tickFormat} />}
-                  </TableCell>
-                )}
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {tasks.map((task) => {
-                const offset = differenceInCalendarDays(new TZDate(task.start, timeZone), start);
-                const duration =
-                  differenceInCalendarDays(new TZDate(task.end, timeZone), new TZDate(task.start, timeZone)) + 1;
-                const left = Math.max(0, offset);
-                const right = Math.min(days, offset + duration);
-                return (
-                  <TableRow key={task.id}>
-                    <TableHead scope="row" className="sticky start-0 z-10 bg-card">
-                      <div className="flex items-center gap-1">
-                        <Button
-                          type="button"
-                          variant="link"
-                          size="xs"
-                          align="start"
-                          truncate
-                          title={task.title}
-                          className="-ms-1 flex-1 px-[calc(0.25rem-1px)]"
-                          onClick={() => onTaskSelect(task)}
-                        >
-                          {task.title}
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon-xs"
-                          hitArea="large"
-                          aria-label={`Move ${task.title} one day earlier`}
-                          disabled={!onTaskChange}
-                          onClick={() => shift(task, -1)}
-                        >
-                          <ArrowLeftIcon className="rtl:rotate-180" />
-                        </Button>
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon-xs"
-                          hitArea="large"
-                          aria-label={`Move ${task.title} one day later`}
-                          disabled={!onTaskChange}
-                          onClick={() => shift(task, 1)}
-                        >
-                          <ArrowRightIcon className="rtl:rotate-180" />
-                        </Button>
-                      </div>
-                    </TableHead>
-                    <TableCell colSpan={ticks.length} className="p-0">
-                      <div className="relative h-[calc(var(--ag-control-h)+16px)]" style={{ width: days * width }}>
-                        <div
-                          className="absolute inset-0 grid"
-                          style={{ gridTemplateColumns: `repeat(${days},${width}px)` }}
-                        >
-                          {dates.map((date, index) => (
-                            <DropTarget
-                              key={date.toISOString()}
-                              data-date={format(date, "yyyy-MM-dd")}
-                              accept={[type]}
-                              canDrop={(item) =>
-                                Boolean(onTaskChange) &&
-                                typeof item.data === "string" &&
-                                tasks.some((candidate) => candidate.id === item.data)
-                              }
-                              onDrop={(item) => {
-                                const source = tasks.find((candidate) => candidate.id === item.data);
-                                if (source)
-                                  shift(source, differenceInCalendarDays(date, new TZDate(source.start, timeZone)));
-                              }}
-                              className={cn("border-border data-over:bg-accent", index % tickDays === 0 && "border-s")}
-                            />
-                          ))}
-                        </div>
-                        {right > left && (
-                          <DragSource
-                            type={type}
-                            data={task.id}
-                            labels={[task.title]}
-                            disabled={!onTaskChange}
-                            render={
-                              <Button
-                                type="button"
-                                variant="secondary"
-                                align="start"
-                                title={task.title}
-                                onClick={() => onTaskSelect(task)}
-                              />
-                            }
-                            aria-label={`${task.title}: ${format(new TZDate(task.start, timeZone), "PPP")} to ${format(new TZDate(task.end, timeZone), "PPP")}${task.progress === undefined ? "" : `, ${task.progress}% complete`}`}
-                            onFocus={(event) => {
-                              const bar = event.currentTarget;
-                              const viewport = bar.closest<HTMLElement>("[data-gantt-timeline]");
-                              const taskColumn = bar.closest("tr")?.querySelector("th");
-                              if (viewport && taskColumn) revealTimelineBar(viewport, taskColumn, bar);
-                            }}
-                            // The sticky inner surface paints the focus outline within the visible part of a wide bar.
-                            className="group/gantt-bar absolute inset-y-0 my-auto overflow-clip border border-input p-0 text-xs focus-visible:border-input focus-visible:ring-0 data-dragging:opacity-50"
-                            style={{ insetInlineStart: left * width + 2, width: (right - left) * width - 4 }}
-                          >
-                            {task.progress !== undefined && (
-                              <span aria-hidden="true" className="absolute inset-x-[3px] bottom-[3px]">
-                                <span
-                                  className="block h-[3px] bg-primary forced-colors:bg-[Highlight]"
-                                  style={{ width: `${Math.max(0, Math.min(100, task.progress))}%` }}
-                                />
-                              </span>
-                            )}
-                            <span
-                              data-slot="gantt-bar-focus"
-                              className="@container/gantt-bar sticky start-(--gantt-task-width) flex h-full w-full max-w-[calc(100cqw-var(--gantt-task-width)-4px)] items-center rounded-xs px-1.5 group-focus-visible/gantt-bar:outline-2 group-focus-visible/gantt-bar:-outline-offset-2 group-focus-visible/gantt-bar:outline-ring forced-colors:group-focus-visible/gantt-bar:outline-[Highlight]"
-                            >
-                              <span className="hidden min-w-0 truncate @min-[3rem]/gantt-bar:block">{task.title}</span>
-                            </span>
-                          </DragSource>
-                        )}
-                      </div>
-                    </TableCell>
-                    <TableCell aria-hidden="true" className={cn("border-border p-0", !isLastTickCut && "border-s")} />
-                  </TableRow>
-                );
-              })}
-              {!tasks.length && (
+                <TableColumn />
+              </TableColumnGroup>
+              <TableHeader>
                 <TableRow>
-                  <TableCell colSpan={ticks.length + 2}>No tasks scheduled.</TableCell>
+                  <TableHead scope="col" className="sticky start-0 z-20 bg-card">
+                    Task
+                  </TableHead>
+                  {ticks.map(({ date }, index) => (
+                    <TableHead
+                      key={date.toISOString()}
+                      scope="col"
+                      colSpan={isLastTickCut && index === ticks.length - 1 ? 2 : undefined}
+                      textAlign={hasWeeks ? "start" : "center"}
+                      className={cn("border-s border-border text-xs", hasWeeks ? "px-1" : "px-0")}
+                    >
+                      {hasWeeks ? (
+                        <TickLabel date={date} format={tickFormat} />
+                      ) : (
+                        <abbr title={format(date, "PPP")} className="no-underline">
+                          {format(date, tickFormat)}
+                        </abbr>
+                      )}
+                    </TableHead>
+                  ))}
+                  {!isLastTickCut && (
+                    <TableCell
+                      aria-hidden="true"
+                      className="border-s border-border px-1 py-0 text-xs font-medium text-muted-foreground"
+                    >
+                      {/* The date the space after the timeline starts on, so no week line stands without one. */}
+                      {hasWeeks && <TickLabel date={addDays(start, days)} format={tickFormat} />}
+                    </TableCell>
+                  )}
                 </TableRow>
-              )}
-            </TableBody>
-          </Table>
-        </div>
+              </TableHeader>
+              <TableBody>
+                {tasks.map((task) => {
+                  const offset = differenceInCalendarDays(new TZDate(task.start, timeZone), start);
+                  const duration =
+                    differenceInCalendarDays(new TZDate(task.end, timeZone), new TZDate(task.start, timeZone)) + 1;
+                  const left = Math.max(0, offset);
+                  const right = Math.min(days, offset + duration);
+                  return (
+                    <TableRow key={task.id}>
+                      <TableHead scope="row" className="sticky start-0 z-10 bg-card">
+                        <div className="flex items-center gap-1">
+                          <Button
+                            type="button"
+                            variant="link"
+                            size="xs"
+                            align="start"
+                            truncate
+                            title={task.title}
+                            className="-ms-1 flex-1 px-[calc(0.25rem-1px)]"
+                            onClick={() => onTaskSelect(task)}
+                          >
+                            {task.title}
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon-xs"
+                            hitArea="large"
+                            aria-label={`Move ${task.title} one day earlier`}
+                            disabled={!onTaskChange}
+                            onClick={() => shift(task, -1)}
+                          >
+                            <ArrowLeftIcon className="rtl:rotate-180" />
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon-xs"
+                            hitArea="large"
+                            aria-label={`Move ${task.title} one day later`}
+                            disabled={!onTaskChange}
+                            onClick={() => shift(task, 1)}
+                          >
+                            <ArrowRightIcon className="rtl:rotate-180" />
+                          </Button>
+                        </div>
+                      </TableHead>
+                      <TableCell colSpan={ticks.length} className="p-0">
+                        <div className="relative h-[calc(var(--ag-control-h)+16px)]" style={{ width: days * width }}>
+                          <div
+                            className="absolute inset-0 grid"
+                            style={{ gridTemplateColumns: `repeat(${days},${width}px)` }}
+                          >
+                            {dates.map((date, index) => (
+                              <DropTarget
+                                key={date.toISOString()}
+                                data-date={format(date, "yyyy-MM-dd")}
+                                accept={[type]}
+                                canDrop={(item) =>
+                                  Boolean(onTaskChange) &&
+                                  typeof item.data === "string" &&
+                                  tasks.some((candidate) => candidate.id === item.data)
+                                }
+                                onDrop={(item) => {
+                                  const source = tasks.find((candidate) => candidate.id === item.data);
+                                  if (source)
+                                    shift(source, differenceInCalendarDays(date, new TZDate(source.start, timeZone)));
+                                }}
+                                className={cn(
+                                  "border-border data-over:bg-accent",
+                                  index % tickDays === 0 && "border-s",
+                                )}
+                              />
+                            ))}
+                          </div>
+                          {right > left && (
+                            <DragSource
+                              type={type}
+                              data={task.id}
+                              labels={[task.title]}
+                              disabled={!onTaskChange}
+                              render={
+                                <Button
+                                  type="button"
+                                  variant="secondary"
+                                  align="start"
+                                  title={task.title}
+                                  onClick={() => onTaskSelect(task)}
+                                />
+                              }
+                              aria-label={`${task.title}: ${format(new TZDate(task.start, timeZone), "PPP")} to ${format(new TZDate(task.end, timeZone), "PPP")}${task.progress === undefined ? "" : `, ${task.progress}% complete`}`}
+                              onFocus={(event) => {
+                                const bar = event.currentTarget;
+                                const viewport = bar.closest<HTMLElement>("[data-gantt-timeline]");
+                                const taskColumn = bar.closest("tr")?.querySelector("th");
+                                if (viewport && taskColumn) revealTimelineBar(viewport, taskColumn, bar);
+                              }}
+                              // The sticky inner surface paints the focus outline within the visible part of a wide bar.
+                              className="group/gantt-bar absolute inset-y-0 my-auto overflow-clip border border-input p-0 text-xs focus-visible:border-input focus-visible:ring-0 data-dragging:opacity-50"
+                              style={{ insetInlineStart: left * width + 2, width: (right - left) * width - 4 }}
+                            >
+                              {task.progress !== undefined && (
+                                <span aria-hidden="true" className="absolute inset-x-[3px] bottom-[3px]">
+                                  <span
+                                    className="block h-[3px] bg-primary forced-colors:bg-[Highlight]"
+                                    style={{ width: `${Math.max(0, Math.min(100, task.progress))}%` }}
+                                  />
+                                </span>
+                              )}
+                              <span
+                                data-slot="gantt-bar-focus"
+                                className="@container/gantt-bar sticky start-(--gantt-task-width) flex h-full w-full max-w-[calc(100cqw-var(--gantt-task-width)-4px)] items-center rounded-xs px-1.5 group-focus-visible/gantt-bar:outline-2 group-focus-visible/gantt-bar:-outline-offset-2 group-focus-visible/gantt-bar:outline-ring forced-colors:group-focus-visible/gantt-bar:outline-[Highlight]"
+                              >
+                                <span className="hidden min-w-0 truncate @min-[3rem]/gantt-bar:block">
+                                  {task.title}
+                                </span>
+                              </span>
+                            </DragSource>
+                          )}
+                        </div>
+                      </TableCell>
+                      <TableCell aria-hidden="true" className={cn("border-border p-0", !isLastTickCut && "border-s")} />
+                    </TableRow>
+                  );
+                })}
+                {!tasks.length && (
+                  <TableRow>
+                    <TableCell colSpan={ticks.length + 2}>No tasks scheduled.</TableCell>
+                  </TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </ScrollAreaPrimitive.Viewport>
+          <ScrollBar orientation="horizontal" className="mx-0.5 mb-0.5" />
+          <ScrollBar className="me-0.5 my-0.5" />
+          <ScrollAreaPrimitive.Corner />
+        </ScrollAreaPrimitive.Root>
       </section>
     </DragDropProvider>
   );

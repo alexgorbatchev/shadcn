@@ -112,7 +112,8 @@ type KanbanProps<T extends KanbanItem> = IDensityProps & {
 // that content scrolls and clips with the board instead of overflowing the page around it.
 const boardClassName = "@container relative overflow-x-auto scroll-p-1";
 // A filling board is the scroller itself, so its sticky column headings stay in view as its cards scroll.
-const fillClassName = "h-full min-h-0 overflow-y-auto";
+const fillClassName =
+  "h-full min-h-0 overflow-y-auto scroll-py-3 scroll-fade-y [--scroll-fade-size:0.75rem] [--scroll-fade-reveal:1rem]";
 /** How long a touch holds still on a card before its tooltip opens. */
 const LONG_PRESS_MS = 500;
 /** How far a touch may move, in CSS pixels, before it counts as a scroll rather than a long-press. */

@@ -167,8 +167,14 @@ export const FillHeight: Story = {
     await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
     paris.focus();
     await waitFor(() => expectInside(paris, viewport));
+    const bounds = viewport.getBoundingClientRect();
+    const row = paris.getBoundingClientRect();
+    await expect(row.left - bounds.left).toBeGreaterThanOrEqual(1);
+    await expect(bounds.right - row.right).toBeGreaterThanOrEqual(11);
+    await expect(bounds.bottom - row.bottom).toBeGreaterThanOrEqual(1);
     await userEvent.keyboard("{Enter}");
     await expect(paris).toHaveAttribute("aria-current", "true");
+    await expect(paris.querySelector("[data-slot=geo-map-selection]")).toBeVisible();
   },
 };
 
