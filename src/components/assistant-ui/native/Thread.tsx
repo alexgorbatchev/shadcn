@@ -811,7 +811,7 @@ const AssistantActionBar: FC = () => {
       }
     >
       <ActionBarPrimitive.Copy asChild>
-        <TooltipIconButton tooltip="Copy" variant="secondary">
+        <TooltipIconButton tooltip="Copy" side="top" variant="secondary">
           <AuiIf condition={(s) => s.message.isCopied}>
             <CheckIcon aria-hidden="true" className="size-4 shrink-0" />
           </AuiIf>
@@ -822,24 +822,24 @@ const AssistantActionBar: FC = () => {
       </ActionBarPrimitive.Copy>
       <AuiIf condition={(s) => s.thread.capabilities.feedback}>
         <ActionBarPrimitive.FeedbackPositive asChild>
-          <TooltipIconButton tooltip="Helpful" variant="secondary">
+          <TooltipIconButton tooltip="Helpful" side="top" variant="secondary">
             <ThumbsUpIcon aria-hidden="true" className="size-4 shrink-0" />
           </TooltipIconButton>
         </ActionBarPrimitive.FeedbackPositive>
         <ActionBarPrimitive.FeedbackNegative asChild>
-          <TooltipIconButton tooltip="Not helpful" variant="secondary">
+          <TooltipIconButton tooltip="Not helpful" side="top" variant="secondary">
             <ThumbsDownIcon aria-hidden="true" className="size-4 shrink-0" />
           </TooltipIconButton>
         </ActionBarPrimitive.FeedbackNegative>
       </AuiIf>
       <ActionBarPrimitive.Reload asChild>
-        <TooltipIconButton tooltip="Refresh" variant="secondary">
+        <TooltipIconButton tooltip="Refresh" side="top" variant="secondary">
           <RefreshCwIcon aria-hidden="true" className="size-4 shrink-0" />
         </TooltipIconButton>
       </ActionBarPrimitive.Reload>
       <ActionBarMorePrimitive.Root>
         <ActionBarMorePrimitive.Trigger asChild>
-          <TooltipIconButton tooltip="More" variant="secondary">
+          <TooltipIconButton tooltip="More" side="top" variant="secondary">
             <MoreHorizontalIcon aria-hidden="true" className="size-4 shrink-0" />
           </TooltipIconButton>
         </ActionBarMorePrimitive.Trigger>

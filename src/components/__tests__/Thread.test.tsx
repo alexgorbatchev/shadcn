@@ -113,6 +113,13 @@ test("tool and action buttons clear the docked composer in a phone thread", asyn
     await expect.poll(() => actionIsExposed(action.element(), viewport), { message: name }).toBe(true);
     await settleScroll(viewport);
     expect(actionIsExposed(action.element(), viewport), name).toBe(true);
+    if (name === "Refresh") {
+      const tooltip = screen.getByText("Refresh", { exact: true });
+      await expect.element(tooltip).toBeVisible();
+      expect(tooltip.element().getBoundingClientRect().bottom).toBeLessThan(
+        action.element().getBoundingClientRect().top,
+      );
+    }
   }
 });
 
