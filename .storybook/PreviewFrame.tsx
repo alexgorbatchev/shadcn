@@ -10,9 +10,10 @@ interface IPreviewFrameProps {
   theme: "light" | "dark" | "system";
   density: Density;
   preset?: ThemePreset;
+  wide?: boolean;
 }
 
-export function PreviewFrame({ children, theme, density, preset }: IPreviewFrameProps): ReactElement {
+export function PreviewFrame({ children, theme, density, preset, wide }: IPreviewFrameProps): ReactElement {
   const embedded = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("embed") === "true";
   return (
     <ThemeProvider
@@ -27,7 +28,9 @@ export function PreviewFrame({ children, theme, density, preset }: IPreviewFrame
             className={
               embedded
                 ? "grid min-h-dvh w-full grid-cols-1 content-center p-4 text-foreground *:max-w-full sm:p-6 [&>:is(a,button,span,svg)]:justify-self-center"
-                : "mx-auto w-full max-w-xl p-6 text-foreground"
+                : wide
+                  ? "mx-auto w-full max-w-7xl p-4 text-foreground sm:p-6"
+                  : "mx-auto w-full max-w-xl p-6 text-foreground"
             }
           >
             {children}

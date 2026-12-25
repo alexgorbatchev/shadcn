@@ -388,6 +388,56 @@ test("the example scrollbar tracks table width before the first scroll", async (
   });
 }, 20_000);
 
+test("Storybook opens the interactive Kitchen Sink at the root", async () => {
+  await check("storybook/", async (page) => {
+    const canvas = page.frameLocator("#storybook-preview-iframe");
+    await canvas.getByRole("heading", { level: 1, name: "Kitchen Sink" }).waitFor();
+    expect(new URL(page.url()).searchParams.get("path")).toStartWith("/story/");
+    expect(await page.getByRole("region", { name: "Addon panel" }).isVisible()).toBe(false);
+    await page.getByRole("button", { name: /Design preset/ }).click();
+    await page.getByRole("option", { name: "shadcn (Neutral)" }).click();
+    await page.getByRole("button", { name: /Design preset shadcn/ }).waitFor();
+
+    await page.setViewportSize({ width: 320, height: 720 });
+    const density = page.getByRole("button", { name: /Component density/ });
+    expect(await density.evaluate((button) => button.getBoundingClientRect().right <= window.innerWidth)).toBe(true);
+    const project = canvas.getByRole("textbox", { name: "Project name" });
+    const initialName = await project.inputValue();
+    await project.fill("Sandbox");
+    await canvas.getByRole("textbox", { name: "Release notes" }).fill("Verify the deployment.\n".repeat(40));
+    // The active chart toggle has a raised border. It must stay behind the open dialog.
+    const preview = canvas.getByRole("button", { name: "Preview" });
+    await preview.evaluate((button) => button.scrollIntoView({ block: "center" }));
+    await preview.click();
+    const dialog = canvas.getByRole("dialog");
+    await dialog.getByText("Sandbox", { exact: true }).waitFor();
+    expect(await dialog.evaluate((panel) => panel.scrollHeight <= panel.clientHeight)).toBe(true);
+    const covered = await canvas.getByText("Bars", { exact: true }).evaluate((label) => {
+      const { x, y, width, height } = label.getBoundingClientRect();
+      return Boolean(document.elementFromPoint(x + width / 2, y + height / 2)?.closest('[role="dialog"]'));
+    });
+    expect(covered).toBe(true);
+    await dialog.getByRole("button", { name: "Done" }).click();
+    await dialog.waitFor({ state: "hidden" });
+
+    const progress = canvas.getByRole("progressbar", { name: "Traffic migrated" });
+    const initialProgress = await progress.getAttribute("aria-valuenow");
+    await canvas.getByRole("button", { name: "Advance" }).click();
+    expect(await progress.getAttribute("aria-valuenow")).not.toBe(initialProgress);
+    await canvas.getByRole("button", { name: "Reset", exact: true }).click();
+    expect(await project.inputValue()).toBe(initialName);
+    expect(await progress.getAttribute("aria-valuenow")).toBe(initialProgress);
+    expect(await page.getByRole("button", { name: /Design preset shadcn/ }).isVisible()).toBe(true);
+
+    const search = canvas.getByRole("searchbox", { name: "Filter team" });
+    await search.fill("Nobody");
+    await canvas.getByText("No matching members").waitFor();
+    await canvas.getByRole("button", { name: "Clear search" }).click();
+    await canvas.getByText("Ada Lin").waitFor();
+    expect(await canvas.locator("body").evaluate((body) => body.scrollWidth <= body.clientWidth)).toBe(true);
+  });
+}, 30_000);
+
 function checkBookmark(path: string, run: (page: Page) => Promise<void>): Promise<void> {
   return check(path, run, { redirectTo: "storybook/" + path });
 }
@@ -396,6 +446,7 @@ test("published story bookmarks preserve the story, query, hash and nested Story
   const path = `?path=/story/${buttonId}--default&globals=theme:light#example`;
   await checkBookmark(path, async (page) => {
     await page.frameLocator("#storybook-preview-iframe").getByRole("button", { name: "Save changes" }).waitFor();
+    await page.getByRole("region", { name: "Addon panel" }).waitFor();
   });
 }, 30_000);
 

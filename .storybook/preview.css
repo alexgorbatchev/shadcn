@@ -7,3 +7,9 @@
 @import "../src/components/assistant-ui/geo-map.css";
 @source "../src";
 @source "./";
+
+/* Keep positioned controls inside the preview below popups portaled to the body. */
+#storybook-root,
+#storybook-docs {
+  isolation: isolate;
+}

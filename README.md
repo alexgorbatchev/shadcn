@@ -788,7 +788,7 @@ The preview shows compact individual badges, up to five labels followed by `+N m
 
 # Documentation preview
 
-Run `just preview-site` in this repository to build and serve the complete documentation site. `just build-site` writes the static site to `.tmp/site/`, including Storybook under `storybook/`. Run `just test-site` after the build to check the site under a project subpath. For component development, `just storybook` still opens the standalone development server.
+Run `just preview-site` in this repository to build and serve the complete documentation site. `just build-site` writes the static site to `.tmp/site/`, including Storybook under `storybook/`. Run `just test-site` after the build to check the site under a project subpath. For component development, `just storybook` starts the standalone development server. Storybook opens on **Kitchen Sink**, where you can compare controls, charts, tables and alerts across presets, color modes and densities. **Reset** restores the examples and keeps your toolbar settings.
 
 # Devhost Preview
 
