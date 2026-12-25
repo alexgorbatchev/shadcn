@@ -4,6 +4,7 @@ import { EllipsisIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
 import { getToolbarPart } from "../toolbar/getToolbarPart.js";
 import type { IToolbarMovedItem, IToolbarMovedItemStore, IToolbarOverflow } from "../toolbar/types.js";
+import { cn } from "../utils/cn.js";
 import { buttonVariants } from "./Button.js";
 import {
   DropdownMenu,
@@ -90,7 +91,7 @@ export function ToolbarOverflowMenu({
         render={
           <ToolbarPrimitive.Button
             data-slot="toolbar-overflow-trigger"
-            className={buttonVariants({ variant: overflow.variant, size: "icon" })}
+            className={cn(buttonVariants({ variant: overflow.variant, size: "icon" }))}
             aria-label={label}
           />
         }

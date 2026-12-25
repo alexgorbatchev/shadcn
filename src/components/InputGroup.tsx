@@ -92,7 +92,7 @@ function InputGroupAddon({
 // Beside a one-line field a button keeps the same small gap to the field's frame on every side. The addon sizes it
 // through variables, so a height or radius in the button's own className still wins.
 const inputGroupButtonVariants = cva(
-  "flex items-center gap-2 text-sm shadow-none rounded-[var(--button-radius,var(--ag-radius-sm))]",
+  "flex items-center gap-2 text-sm shadow-none rounded-[var(--button-radius,var(--ag-radius-sm))] [&>svg:not([class*='size-'])]:max-h-[calc(var(--button-h,24px)-4px)] [&>svg:not([class*='size-'])]:max-w-[calc(var(--button-h,24px)-4px)]",
   {
     variants: {
       size: {

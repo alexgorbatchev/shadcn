@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { boundaryContrast, minimumBoundaryContrast } from "../../../../../../.storybook/controlBoundary.js";
 import { MobileComposer } from "../../../../assistant-ui/elements/MobileComposer.js";
 
 const meta: Meta<typeof MobileComposer> = {
@@ -61,6 +62,31 @@ export const Compose: Story = {
   },
 };
 
+export const OverflowActions: Story = {
+  args: { actions: ["Explain", "Summarize", "Suggest a title", "Translate"] },
+  render: (args) => (
+    <div className="w-full max-w-[272px]">
+      <MobileComposer {...args} />
+    </div>
+  ),
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    const toolbar = canvas.getByRole("toolbar", { name: "Message actions" });
+    const more = await within(toolbar).findByRole("button", { name: "More actions" });
+    await expect(toolbar.scrollWidth).toBeLessThanOrEqual(toolbar.clientWidth + 1);
+    await expect(boundaryContrast(more)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+    more.focus();
+    await userEvent.keyboard("{Enter}");
+    const menu = await within(canvasElement.ownerDocument.body).findByRole("menu");
+    const last = within(menu).getByRole("menuitem", { name: "Translate" });
+    await userEvent.keyboard("{End}");
+    await waitFor(() => expect(last).toHaveFocus());
+    await userEvent.keyboard("{Enter}");
+    await expect(args.onAction).toHaveBeenCalledWith("Translate");
+    await waitFor(() => expect(more).toHaveFocus());
+  },
+};
+
 export const Running: Story = {
   args: { value: "Continue", running: true, keyboardOpen: true },
   play: async ({ args, canvasElement }) => {
@@ -73,7 +99,17 @@ export const Running: Story = {
     await expect(canvas.queryByRole("button", { name: "Explain" })).not.toBeInTheDocument();
     const group = canvas.getByRole("textbox", { name: "Message" }).closest('[role="group"]')!.getBoundingClientRect();
     for (const name of ["Add an attachment", "Stop"]) {
-      const button = canvas.getByRole("button", { name }).getBoundingClientRect();
+      const action = canvas.getByRole("button", { name });
+      const button = action.getBoundingClientRect();
+      const icon = action.querySelector("svg")!.getBoundingClientRect();
+      await expect(
+        Math.min(
+          icon.top - button.top,
+          button.bottom - icon.bottom,
+          icon.left - button.left,
+          button.right - icon.right,
+        ),
+      ).toBeGreaterThanOrEqual(2);
       const edge = Math.min(button.left - group.left, group.right - button.right);
       await expect(edge).toBeGreaterThanOrEqual(3);
       await expect(button.top - group.top).toBeCloseTo(edge, 0);

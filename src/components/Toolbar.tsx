@@ -85,7 +85,7 @@ function Toolbar({
             />
           ) : (
             // Holds the menu button's size, so the toolbar can tell what fits beside it.
-            <span className={buttonVariants({ variant: "outline", size: "icon" })} />
+            <span className={cn(buttonVariants({ variant: "outline", size: "icon" }))} />
           )}
         </span>
       )}

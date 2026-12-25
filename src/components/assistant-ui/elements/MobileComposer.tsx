@@ -1,7 +1,7 @@
 import type { JSX, ComponentProps } from "react";
-import { ArrowUpIcon, MicIcon, PlusIcon, SquareIcon } from "lucide-react";
-import { Button } from "../../Button.js";
+import { ArrowUpIcon, MicIcon, PlusIcon, SparklesIcon, SquareIcon } from "lucide-react";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../../InputGroup.js";
+import { Toolbar, ToolbarButton } from "../../Toolbar.js";
 
 export function MobileComposer({
   value,
@@ -23,14 +23,20 @@ export function MobileComposer({
       className="flex w-full max-w-sm flex-col gap-control-gap border-t border-border bg-background p-panel"
       {...props}
     >
-      {!keyboardOpen && (
-        <div className="flex gap-control-gap overflow-x-auto">
+      {!keyboardOpen && actions.length > 0 && (
+        <Toolbar variant="plain" aria-label="Message actions">
           {actions.map((action) => (
-            <Button key={action} variant="outline" size="sm" disabled={!onAction} onClick={() => onAction?.(action)}>
+            <ToolbarButton
+              key={action}
+              focusableWhenDisabled={false}
+              disabled={!onAction}
+              onClick={() => onAction?.(action)}
+            >
+              <SparklesIcon aria-hidden="true" data-icon="inline-start" />
               {action}
-            </Button>
+            </ToolbarButton>
           ))}
-        </div>
+        </Toolbar>
       )}
       <InputGroup>
         <InputGroupAddon align="inline-start">
