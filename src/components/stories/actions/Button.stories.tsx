@@ -6,7 +6,6 @@ import {
   ArrowRightIcon,
   BookmarkIcon,
   CheckIcon,
-  ChevronDownIcon,
   CommandIcon,
   CornerDownLeftIcon,
   FocusIcon,
