@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { BanIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Slider } from "../../Slider";
 import { DensityProvider } from "../../DensityProvider";
 import { DirectionProvider } from "../../DirectionProvider";
 import { Button } from "../../Button";
-import { Field, FieldGroup } from "../../Field";
+import { Field, FieldGroup, FieldTitle } from "../../Field";
 import { expect, fn, waitFor, within } from "storybook/test";
 
 const meta: Meta<typeof Slider> = {
@@ -159,7 +160,10 @@ export const NativeCallbacks: Story = {
     return (
       <Field>
         <Slider {...args} disabled={isDisabled} />
-        <Button onClick={() => setIsDisabled(true)}>Disable slider</Button>
+        <Button onClick={() => setIsDisabled(true)}>
+          <BanIcon data-icon="inline-start" />
+          Disable slider
+        </Button>
       </Field>
     );
   },
@@ -325,17 +329,36 @@ export const FormSubmissionAndReset: Story = {
         }}
       >
         <FieldGroup>
-          <Slider<number> name="volume" value={volume} onValueChange={setVolume} getAriaLabel={() => "Form volume"} />
-          <Slider<number[]>
-            name="range"
-            value={range}
-            onValueChange={setRange}
-            getAriaLabel={(index) => (index === 0 ? "Form low" : "Form high")}
-          />
-          <Slider name="omitted" disabled defaultValue={99} getAriaLabel={() => "Disabled volume"} />
-          <Button type="submit">Save sliders</Button>
-          <Button type="reset">Reset sliders</Button>
-          <output aria-label="Saved sliders">{result}</output>
+          <Field>
+            <FieldTitle>Volume</FieldTitle>
+            <Slider<number> name="volume" value={volume} onValueChange={setVolume} getAriaLabel={() => "Volume"} />
+          </Field>
+          <Field>
+            <FieldTitle>Volume range</FieldTitle>
+            <Slider<number[]>
+              name="range"
+              value={range}
+              onValueChange={setRange}
+              getAriaLabel={(index) => (index === 0 ? "Volume range minimum" : "Volume range maximum")}
+            />
+          </Field>
+          <Field data-disabled>
+            <FieldTitle>Disabled volume</FieldTitle>
+            <Slider name="omitted" disabled defaultValue={99} getAriaLabel={() => "Disabled volume"} />
+          </Field>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit">
+              <SaveIcon data-icon="inline-start" />
+              Save sliders
+            </Button>
+            <Button type="reset" variant="outline">
+              <RotateCcwIcon data-icon="inline-start" />
+              Reset sliders
+            </Button>
+          </div>
+          <output className="wrap-anywhere font-mono text-sm" aria-label="Saved sliders">
+            {result}
+          </output>
         </FieldGroup>
       </form>
     );
@@ -346,13 +369,20 @@ export const FormSubmissionAndReset: Story = {
     await userEvent.keyboard("{ArrowRight}");
     await userEvent.tab();
     await userEvent.keyboard("{ArrowRight}");
-    await userEvent.click(canvas.getByRole("button", { name: "Save sliders" }));
+    const save = canvas.getByRole("button", { name: "Save sliders" });
+    const reset = canvas.getByRole("button", { name: "Reset sliders" });
+    const first = save.getBoundingClientRect();
+    const second = reset.getBoundingClientRect();
+    const available = canvas.getByRole("form", { name: "Slider form" }).clientWidth;
+    if (available >= first.width + second.width + 8) await expect(first.top).toBe(second.top);
+    await expect(Math.max(second.left - first.right, second.top - first.bottom)).toBeGreaterThanOrEqual(4);
+    await userEvent.click(save);
     await expect(canvas.getByRole("status", { name: "Saved sliders" })).toHaveTextContent(
       '{"volume":"31","range":["21","80"],"omitted":null}',
     );
-    await userEvent.click(canvas.getByRole("button", { name: "Reset sliders" }));
-    await expect(canvas.getByRole("slider", { name: "Form volume" })).toHaveAttribute("aria-valuenow", "30");
-    await expect(canvas.getByRole("slider", { name: "Form low" })).toHaveAttribute("aria-valuenow", "20");
+    await userEvent.click(reset);
+    await expect(canvas.getByRole("slider", { name: "Volume" })).toHaveAttribute("aria-valuenow", "30");
+    await expect(canvas.getByRole("slider", { name: "Volume range minimum" })).toHaveAttribute("aria-valuenow", "20");
   },
 };
 

@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { CircleXIcon } from "lucide-react";
+import { Button } from "../../Button";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Progress, ProgressLabel, ProgressValue } from "../../Progress";
 import { Slider } from "../../Slider";
@@ -108,13 +110,14 @@ export const StatusTone: Story = {
   render: function Render() {
     const [isFailed, setIsFailed] = useState(false);
     return (
-      <div className="w-80">
+      <div className="flex w-full max-w-80 flex-col gap-field-gap">
         <Progress value={40} tone={isFailed ? "destructive" : "success"}>
           <ProgressLabel>{isFailed ? "Upload failed" : "Upload active"}</ProgressLabel>
         </Progress>
-        <button type="button" onClick={() => setIsFailed(true)}>
+        <Button variant="outline" className="self-start" onClick={() => setIsFailed(true)}>
+          <CircleXIcon data-icon="inline-start" />
           Fail upload
-        </button>
+        </Button>
       </div>
     );
   },
@@ -124,7 +127,9 @@ export const StatusTone: Story = {
     const indicator = progress.querySelector<HTMLElement>("[data-slot=progress-indicator]");
     if (!indicator) throw new Error("Native progress indicator missing");
     const activeColor = getComputedStyle(indicator).backgroundColor;
-    await userEvent.click(canvas.getByRole("button", { name: "Fail upload" }));
+    const fail = canvas.getByRole("button", { name: "Fail upload" });
+    await expect(fail.getBoundingClientRect().top - progress.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(4);
+    await userEvent.click(fail);
     await expect(canvas.getByRole("progressbar", { name: "Upload failed" })).toHaveAttribute("aria-valuenow", "40");
     await waitFor(() => expect(getComputedStyle(indicator).backgroundColor).not.toBe(activeColor));
   },

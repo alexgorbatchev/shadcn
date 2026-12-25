@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { CheckIcon, ListMusicIcon, PlayIcon, SaveIcon } from "lucide-react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Kbd, KbdGroup } from "../../Kbd";
 import { Button } from "../../Button";
@@ -41,6 +42,7 @@ const onAccept = fn();
 export const InButton: Story = {
   render: () => (
     <Button variant="outline" onClick={onAccept}>
+      <CheckIcon data-icon="inline-start" />
       Accept <Kbd data-icon="inline-end">⏎</Kbd>
     </Button>
   ),
@@ -60,6 +62,7 @@ export const InDisabledButton: Story = {
     <div className="flex flex-wrap gap-2">
       {(["default", "success", "warning", "outline"] as const).map((variant) => (
         <Button key={variant} variant={variant} disabled>
+          <CheckIcon data-icon="inline-start" />
           Accept <Kbd>⏎</Kbd>
         </Button>
       ))}
@@ -76,13 +79,17 @@ export const InDisabledButton: Story = {
 /** Every ordinary menu item has the default variant without a filled button's colours, so a hint keeps its own. */
 export const InMenuItem: Story = {
   render: () => (
-    <>
+    <div className="flex flex-wrap items-center gap-2">
       <Kbd>R</Kbd>
       <Button>
+        <PlayIcon data-icon="inline-start" />
         Primary <Kbd>P</Kbd>
       </Button>
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" />}>Track actions</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={<Button variant="outline" />}>
+          <ListMusicIcon data-icon="inline-start" />
+          Track actions
+        </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuItem>
             Edit
@@ -92,13 +99,19 @@ export const InMenuItem: Story = {
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-    </>
+    </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
-    const reference = getComputedStyle(canvas.getByText("R"));
-    await userEvent.click(canvas.getByRole("button", { name: "Track actions" }));
+    const key = canvas.getByText("R");
+    const reference = getComputedStyle(key);
+    const primary = canvas.getByRole("button", { name: "Primary P" });
+    const menu = canvas.getByRole("button", { name: "Track actions" });
+    const [first, middle, last] = [key, primary, menu].map((item) => item.getBoundingClientRect());
+    await expect(Math.max(middle.left - first.right, middle.top - first.bottom)).toBeGreaterThanOrEqual(4);
+    await expect(Math.max(last.left - middle.right, last.top - middle.bottom)).toBeGreaterThanOrEqual(4);
+    await userEvent.click(menu);
     const hint = getComputedStyle(await body.findByText("E"));
     await expect(hint.color).toBe(reference.color);
     await expect(hint.backgroundColor).toBe(reference.backgroundColor);
@@ -114,6 +127,7 @@ export const InTooltip: Story = {
     <TooltipProvider>
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" />} aria-label="Save changes">
+          <SaveIcon data-icon="inline-start" />
           Save
         </TooltipTrigger>
         <TooltipContent>
