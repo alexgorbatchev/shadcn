@@ -51,6 +51,11 @@ function ScrollArea({
   );
 }
 
+/** Wrap content that changes size to update the scrollbars before the user scrolls. */
+function ScrollAreaContent(props: ScrollAreaPrimitive.Content.Props): ReactElement {
+  return <ScrollAreaPrimitive.Content data-slot="scroll-area-content" {...props} />;
+}
+
 type ScrollBarProps = ScrollAreaPrimitive.Scrollbar.Props & IDensityProps;
 
 function ScrollBar({ density, className, orientation = "vertical", ...props }: ScrollBarProps): ReactElement {
@@ -73,4 +78,4 @@ function ScrollBar({ density, className, orientation = "vertical", ...props }: S
   );
 }
 
-export { ScrollArea, ScrollBar };
+export { ScrollArea, ScrollAreaContent, ScrollBar };

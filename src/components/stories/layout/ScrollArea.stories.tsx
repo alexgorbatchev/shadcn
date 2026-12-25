@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
-import { ScrollArea, ScrollBar } from "../../ScrollArea";
+import { ScrollArea, ScrollAreaContent, ScrollBar } from "../../ScrollArea";
 import { cn } from "../../../utils/cn";
 import { DirectionProvider } from "../../DirectionProvider";
 
@@ -130,6 +130,7 @@ export const StateCallback: Story = {
     );
   },
 };
+/** Wrap content that can change width in `ScrollAreaContent` so the scrollbar stays in sync. */
 export const Horizontal: Story = {
   render: () => (
     <ScrollArea
@@ -137,13 +138,15 @@ export const Horizontal: Story = {
       className="h-24 w-64 border border-border"
       scrollbars={<ScrollBar orientation="horizontal" />}
     >
-      <ol className="flex w-max gap-4 p-panel">
-        {Array.from({ length: 12 }, (_, index) => (
-          <li key={index} className="w-32 shrink-0">
-            Release {index + 1}
-          </li>
-        ))}
-      </ol>
+      <ScrollAreaContent>
+        <ol className="flex w-max gap-4 p-panel">
+          {Array.from({ length: 12 }, (_, index) => (
+            <li key={index} className="w-32 shrink-0">
+              Release {index + 1}
+            </li>
+          ))}
+        </ol>
+      </ScrollAreaContent>
     </ScrollArea>
   ),
   play: async ({ canvasElement }) => {

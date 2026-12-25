@@ -308,7 +308,7 @@ export {
   PaginationPrevious,
 } from "./components/Pagination.js";
 
-export { ScrollArea, ScrollBar } from "./components/ScrollArea.js";
+export { ScrollArea, ScrollAreaContent, ScrollBar } from "./components/ScrollArea.js";
 
 export { HoverCard, HoverCardTrigger, HoverCardContent } from "./components/HoverCard.js";
 
