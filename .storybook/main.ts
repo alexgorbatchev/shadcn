@@ -1,6 +1,6 @@
 import type { StorybookConfig } from "@storybook/react-vite";
 import { createStorybookViteConfig } from "./createStorybookViteConfig.ts";
-import { browserDependencies } from "./browserDependencies";
+import { browserDependencies } from "./browserDependencies.ts";
 import istanbul from "vite-plugin-istanbul";
 
 const storybookAllowedHosts = (process.env.__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS ?? "")

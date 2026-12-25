@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
+import { basename } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
-import { preview, type PreviewServer } from "vite";
+import { normalizePath, preview, type PreviewServer } from "vite";
 
 let server: PreviewServer | undefined;
 let browser: Browser | undefined;
@@ -99,6 +100,20 @@ test("native scrollbars preserve keyboard scrolling in both directions", async (
     expect(await viewport.evaluate((element) => element === document.activeElement)).toBe(true);
   });
 }, 30_000);
+
+test("published component metadata keeps the source location without disclosing the checkout path", async () => {
+  const assets = new Bun.Glob("storybook-static/assets/*.js");
+  const root = normalizePath(process.cwd()) + "/";
+  const checkout = basename(root);
+  let containsButton = false;
+  for await (const path of assets.scan(".")) {
+    const code = await Bun.file(path).text();
+    expect(code.includes(root), path).toBe(false);
+    expect(code.includes(`${checkout}/src/components/`), path).toBe(false);
+    containsButton ||= code.includes("src/components/Button.tsx");
+  }
+  expect(containsButton).toBe(true);
+});
 
 test("standalone Docs renders generated component props", async () => {
   if (!browser) throw new Error("Preview browser was not started");
