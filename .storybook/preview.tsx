@@ -1,5 +1,6 @@
 import type { Preview } from "@storybook/react-vite";
 import { PreviewFrame } from "./PreviewFrame";
+import { DocsControls } from "./components/DocsControls";
 import { ThemedDocsContainer } from "./components/ThemedDocsContainer";
 import { expect } from "storybook/test";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
@@ -64,7 +65,7 @@ const preview: Preview = {
     },
   },
   parameters: {
-    docs: { container: ThemedDocsContainer },
+    docs: { container: ThemedDocsContainer, components: { Controls: DocsControls } },
     layout: "fullscreen",
     viewport: {
       options: {

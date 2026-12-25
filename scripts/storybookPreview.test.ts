@@ -270,6 +270,26 @@ test("inline Docs checks leave neighbouring examples interactive", async () => {
   }
 }, 30_000);
 
+test("Docs keeps long imports and heading links in view on phones", async () => {
+  if (!browser) throw new Error("Preview browser was not started");
+  const page = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: "reduce" });
+  page.setDefaultTimeout(10_000);
+  try {
+    await page.goto(`${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-media-audioplayer--docs`);
+    const link = page.getByRole("link", { name: "Copy heading URL to address bar" }).first();
+    await link.waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    await link.focus();
+    const box = await link.boundingBox();
+    if (!box) throw new Error("Missing Docs heading link");
+    expect(box.x).toBeGreaterThanOrEqual(2);
+    expect(box.x + box.width).toBeLessThanOrEqual(318);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
 test("Docs keeps wide controls inside the table on small and large screens", async () => {
   if (!browser) throw new Error("Preview browser was not started");
   const page = await browser.newPage({ reducedMotion: "reduce" });
@@ -287,6 +307,16 @@ test("Docs keeps wide controls inside the table on small and large screens", asy
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       expect(await table.innerText()).not.toMatch(/data:image|\$\$typeof/);
+      const hint = page.getByText("Scroll sideways to see all columns");
+      if (width === 390) {
+        await hint.waitFor();
+        const viewport = page.getByRole("region", { name: "Component properties" });
+        await viewport.focus();
+        await page.keyboard.press("ArrowRight");
+        await page.waitForFunction(() => document.querySelector('[aria-label="Component properties"]')!.scrollLeft > 0);
+      } else {
+        expect(await hint.isVisible()).toBe(false);
+      }
       const reset = page.getByRole("button", { name: "Reset controls", exact: true });
       await reset.scrollIntoViewIfNeeded();
       expect(await page.evaluate(() => window.scrollX)).toBe(0);

@@ -14,15 +14,11 @@
   isolation: isolate;
 }
 
-/* Scroll the controls together with their reset button. Storybook positions the
-   button against the table's parent, which must be as wide as the columns. */
-#storybook-docs .sbdocs-content div:has(> div > .docblock-argstable) {
-  overflow-x: auto;
-  padding-inline: 2px;
-}
-
-#storybook-docs .sbdocs-content div:has(> .docblock-argstable) {
-  min-width: min-content;
+@layer base {
+  /* Let fixed-width examples shrink within the preview. Explicit max-width utilities still win. */
+  :where([data-story-frame] > *) {
+    max-width: 100%;
+  }
 }
 
 #storybook-docs .docblock-argstable {
@@ -33,8 +29,46 @@
   overflow-wrap: anywhere;
 }
 
+#storybook-docs
+  .docblock-argstable
+  :is(textarea, select, input:not([type="checkbox"], [type="radio"], [type="range"]), button[id^="set-"]) {
+  outline: 1px solid color-mix(in srgb, currentColor 75%, transparent);
+  outline-offset: -1px;
+}
+
+#storybook-docs .docblock-argstable button[id^="set-"]::before {
+  content: "";
+  display: inline-block;
+  width: 0.875rem;
+  height: 0.875rem;
+  background-color: currentColor;
+  mask: var(--docs-add-value);
+}
+
+#storybook-docs .docblock-argstable :is(textarea, select, input, button):focus-visible,
+#storybook-docs .sbdocs-content button[aria-label="Reset controls"]:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+#storybook-docs .sbdocs-content :is(p, li) code:not(.docs-story *) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 @media (width < 40rem) {
   #storybook-docs .sbdocs-wrapper {
     padding: 2rem 1rem;
+  }
+
+  /* Storybook normally places the heading link in the left gutter. */
+  #storybook-docs :is(h2, h3) > .sb-unstyled:has(> span > a[href^="#"]) {
+    padding-inline-end: 2.5rem;
+    overflow-wrap: anywhere;
+  }
+
+  #storybook-docs :is(h2, h3) > .sb-unstyled > span:has(> a[href^="#"]) {
+    left: auto;
+    inset-inline-end: 0;
   }
 }

@@ -25,6 +25,7 @@ export function PreviewFrame({ children, theme, density, preset, embedded, wide 
       <DensityProvider density={density}>
         <TooltipProvider>
           <div
+            data-story-frame=""
             className={
               embedded
                 ? "grid min-h-dvh w-full grid-cols-1 content-center p-4 text-foreground *:max-w-full sm:p-6 [&>:is(a,button,span,svg)]:justify-self-center"
