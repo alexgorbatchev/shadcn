@@ -1,5 +1,17 @@
 import { useId, useState } from "react";
-import { PlayIcon, SendIcon, XIcon } from "lucide-react";
+import {
+  ArchiveIcon,
+  ArrowLeftRightIcon,
+  ChevronDownIcon,
+  EllipsisIcon,
+  FlipHorizontalIcon,
+  InfoIcon,
+  PlayIcon,
+  SaveIcon,
+  SearchIcon,
+  SendIcon,
+  XIcon,
+} from "lucide-react";
 import type { Separator } from "@base-ui/react/separator";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
@@ -39,10 +51,14 @@ const meta: Meta<typeof ButtonGroup> = {
     <ButtonGroup {...args}>
       <ButtonGroupText>Draft</ButtonGroupText>
       <Button variant="outline" onClick={onSave}>
+        <SaveIcon aria-hidden="true" data-icon="inline-start" />
         Save
       </Button>
       <ButtonGroupSeparator />
-      <Button variant="outline">More</Button>
+      <Button variant="outline">
+        <EllipsisIcon aria-hidden="true" data-icon="inline-start" />
+        More
+      </Button>
     </ButtonGroup>
   ),
 };
@@ -101,10 +117,14 @@ export const NativeSeparatorCallback: Story = {
     return (
       <ButtonGroup {...args} orientation={orientation === "vertical" ? "horizontal" : "vertical"}>
         <Button onClick={() => setOrientation(orientation === "vertical" ? "horizontal" : "vertical")}>
-          Change separator orientation
+          <FlipHorizontalIcon aria-hidden="true" data-icon="inline-start" />
+          Rotate separator
         </Button>
         <ButtonGroupSeparator orientation={orientation} className={separatorClassName} ref={separatorRef} />
-        <Button>Save</Button>
+        <Button>
+          <SaveIcon aria-hidden="true" data-icon="inline-start" />
+          Save
+        </Button>
       </ButtonGroup>
     );
   },
@@ -115,7 +135,7 @@ export const NativeSeparatorCallback: Story = {
     await expect(separatorRef).toHaveBeenCalledWith(separator);
     await expect(separator.getBoundingClientRect().width).toBe(8);
     await expect(getComputedStyle(separator).marginTop).toBe("1px");
-    await userEvent.click(canvas.getByRole("button", { name: "Change separator orientation" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Rotate separator" }));
     await waitFor(() => expect(separator).toHaveAttribute("aria-orientation", "horizontal"));
     await expect(separatorClassName).toHaveBeenCalledWith(expect.objectContaining({ orientation: "horizontal" }));
     await waitFor(() => expect(separator.getBoundingClientRect().height).toBe(8));
@@ -130,9 +150,13 @@ export const RightToLeft: Story = {
       <DirectionProvider direction={direction}>
         <ButtonGroup {...args} dir={direction}>
           <Button variant="outline" onClick={() => setDirection(direction === "rtl" ? "ltr" : "rtl")}>
+            <ArrowLeftRightIcon aria-hidden="true" data-icon="inline-start" />
             Change direction
           </Button>
-          <Button variant="outline">Save</Button>
+          <Button variant="outline">
+            <SaveIcon aria-hidden="true" data-icon="inline-start" />
+            Save
+          </Button>
         </ButtonGroup>
       </DirectionProvider>
     );
@@ -178,6 +202,7 @@ export const LabeledInput: Story = {
               <ButtonGroupText render={<Label htmlFor={id} />}>Search</ButtonGroupText>
               <Input id={id} name="query" required />
               <Button variant="outline" type="submit">
+                <SearchIcon aria-hidden="true" data-icon="inline-start" />
                 Find
               </Button>
             </ButtonGroup>
@@ -260,9 +285,11 @@ export const SmallButtons: Story = {
     <div className="flex flex-col items-start gap-4">
       <ButtonGroup {...args}>
         <Button variant="outline" size="sm" onClick={onSave}>
+          <SaveIcon aria-hidden="true" data-icon="inline-start" />
           Save
         </Button>
         <Button variant="outline" size="sm">
+          <ArchiveIcon aria-hidden="true" data-icon="inline-start" />
           Archive
         </Button>
       </ButtonGroup>
@@ -287,9 +314,11 @@ export const LargeButtons: Story = {
     <div className="flex flex-col items-start gap-4">
       <ButtonGroup {...args}>
         <Button variant="outline" size="lg" onClick={onSave}>
+          <SaveIcon aria-hidden="true" data-icon="inline-start" />
           Save
         </Button>
         <Button variant="outline" size="lg">
+          <ArchiveIcon aria-hidden="true" data-icon="inline-start" />
           Archive
         </Button>
       </ButtonGroup>
@@ -315,10 +344,16 @@ export const SplitDropdown: Story = {
     return (
       <div className="flex flex-col items-start gap-4">
         <ButtonGroup {...args}>
-          <Button onClick={() => setResult("Saved")}>Save</Button>
+          <Button onClick={() => setResult("Saved")}>
+            <SaveIcon aria-hidden="true" data-icon="inline-start" />
+            Save
+          </Button>
           <ButtonGroupSeparator />
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button />}>Save options</DropdownMenuTrigger>
+            <DropdownMenuTrigger render={<Button />}>
+              <ChevronDownIcon aria-hidden="true" data-icon="inline-start" />
+              Save options
+            </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuGroup>
                 <DropdownMenuItem onClick={() => setResult("Saved as copy")}>Save a copy</DropdownMenuItem>
@@ -389,10 +424,14 @@ export const WithPopover: Story = {
   render: (args) => (
     <ButtonGroup {...args}>
       <Button variant="outline" onClick={onSave}>
+        <PlayIcon aria-hidden="true" data-icon="inline-start" />
         Run
       </Button>
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Run details</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="outline" />}>
+          <InfoIcon aria-hidden="true" data-icon="inline-start" />
+          Run details
+        </PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle>Local workspace</PopoverTitle>

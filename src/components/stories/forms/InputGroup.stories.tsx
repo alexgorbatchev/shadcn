@@ -20,7 +20,7 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
 } from "../../DropdownMenu";
-import { SearchIcon, CopyIcon, EyeIcon, RotateCcwIcon, SaveIcon, SendIcon } from "lucide-react";
+import { BanIcon, CopyIcon, EyeIcon, FocusIcon, RotateCcwIcon, SaveIcon, SearchIcon, SendIcon } from "lucide-react";
 import { SubmissionResult } from "./helpers";
 import { Kbd } from "../../Kbd";
 import { expect, fn, waitFor, within } from "storybook/test";
@@ -156,7 +156,10 @@ export const DisabledInputWithAction: Story = {
             <InputGroupText>Project</InputGroupText>
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">
-            <InputGroupButton onClick={() => setDetails("Project AG-42")}>Details</InputGroupButton>
+            <InputGroupButton onClick={() => setDetails("Project AG-42")}>
+              <EyeIcon aria-hidden="true" data-icon="inline-start" />
+              Details
+            </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <output aria-label="Project details">{details}</output>
@@ -259,7 +262,10 @@ export const AddonCallback: Story = {
 export const CancelledAddonFocus: Story = {
   render: (args) => (
     <FieldGroup>
-      <Button>Keep focus</Button>
+      <Button className="self-start" variant="outline">
+        <FocusIcon aria-hidden="true" data-icon="inline-start" />
+        Keep focus
+      </Button>
       <InputGroup {...args}>
         <InputGroupInput aria-label="Cancelled search" />
         <InputGroupAddon onClick={(event) => event.preventDefault()}>
@@ -315,7 +321,10 @@ export const NativeInputCallbacks: Story = {
             <InputGroupText>Native state</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-        <Button onClick={() => setIsDisabled(true)}>Disable callback input</Button>
+        <Button className="self-start" variant="outline" onClick={() => setIsDisabled(true)}>
+          <BanIcon aria-hidden="true" data-icon="inline-start" />
+          Disable callback input
+        </Button>
       </Field>
     );
   },
@@ -340,6 +349,7 @@ export const NativeButtonCallbacks: Story = {
             className={(state: ButtonState) => (state.disabled ? "h-12" : "h-8")}
             onClick={() => setIsDisabled(true)}
           >
+            <BanIcon aria-hidden="true" data-icon="inline-start" />
             Disable action
           </InputGroupButton>
         </InputGroupAddon>
@@ -377,9 +387,20 @@ export const NativeRenderAndRefs: Story = {
         <InputGroup>
           <InputGroupTextarea aria-label="Native textarea" ref={textareaRef} />
         </InputGroup>
-        <Button onClick={() => inputRef.current?.focus()}>Focus input ref</Button>
-        <Button onClick={() => textareaRef.current?.focus()}>Focus textarea ref</Button>
-        <Button onClick={() => buttonRef.current?.focus()}>Focus button ref</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={() => inputRef.current?.focus()}>
+            <FocusIcon aria-hidden="true" data-icon="inline-start" />
+            Focus input ref
+          </Button>
+          <Button variant="outline" onClick={() => textareaRef.current?.focus()}>
+            <FocusIcon aria-hidden="true" data-icon="inline-start" />
+            Focus textarea ref
+          </Button>
+          <Button variant="outline" onClick={() => buttonRef.current?.focus()}>
+            <FocusIcon aria-hidden="true" data-icon="inline-start" />
+            Focus button ref
+          </Button>
+        </div>
       </FieldGroup>
     );
   },

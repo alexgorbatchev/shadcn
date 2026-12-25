@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ExpandIcon, MapPinIcon, XIcon } from "lucide-react";
+import { ExpandIcon, MapPinIcon, RefreshCwIcon, XIcon } from "lucide-react";
 import { useState, type ComponentProps, type ReactElement } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "../../../../Button.js";
@@ -11,10 +11,13 @@ type GeoMapHarnessProps = ComponentProps<typeof GeoMap>;
 function SwitchingAttributionMap(props: GeoMapHarnessProps): ReactElement {
   const [attribution, setAttribution] = useState("Map data © Provider A");
   return (
-    <>
-      <Button onClick={() => setAttribution("Map data © Provider B")}>Change viewport attribution</Button>
+    <div className="grid gap-3">
+      <Button variant="outline" className="justify-self-start" onClick={() => setAttribution("Map data © Provider B")}>
+        <RefreshCwIcon aria-hidden="true" data-icon="inline-start" />
+        Change viewport attribution
+      </Button>
       <GeoMap {...props} attribution={attribution} />
-    </>
+    </div>
   );
 }
 

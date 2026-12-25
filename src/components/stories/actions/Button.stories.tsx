@@ -5,10 +5,13 @@ import { expect, fn, waitFor, within } from "storybook/test";
 import {
   ArrowRightIcon,
   BookmarkIcon,
+  CheckIcon,
   ChevronDownIcon,
   ImportIcon,
   LockOpenIcon,
+  LogInIcon,
   RefreshCwIcon,
+  SaveIcon,
   SendIcon,
   XIcon,
 } from "lucide-react";
@@ -81,7 +84,17 @@ const meta: Meta<typeof Button> = {
 export default meta;
 type Story = StoryObj<typeof Button>;
 
+function renderSaveButton({ children, ...args }: ComponentProps<typeof Button>): ReactElement {
+  return (
+    <Button {...args}>
+      {typeof children === "string" && <SaveIcon aria-hidden="true" data-icon="inline-start" />}
+      {children}
+    </Button>
+  );
+}
+
 export const Default: Story = {
+  render: renderSaveButton,
   tags: ["visual"],
   play: async ({ canvasElement, args, userEvent }) => {
     const button = within(canvasElement).getByRole("button");
@@ -92,9 +105,11 @@ export const Default: Story = {
   },
 };
 export const HoverPrimaryLight: Story = {
+  render: renderSaveButton,
   globals: { theme: "light", density: "comfortable" },
   play: async ({ canvasElement, args, userEvent }) => {
     const button = within(canvasElement).getByRole("button", { name: "Save changes" });
+    await expect(button.querySelector("svg")).toBeVisible();
     await userEvent.hover(
       await within(canvasElement.ownerDocument.body).findByRole("button", { name: "Save changes" }),
     );
@@ -149,6 +164,7 @@ export const Warning: Story = { ...Default, args: { variant: "warning" } };
 export const Link: Story = { ...Default, args: { variant: "link" } };
 export const Pad: Story = { ...Default, tags: ["visual"], args: { variant: "pad", size: "content" } };
 export const DisabledPad: Story = {
+  render: renderSaveButton,
   tags: ["visual"],
   args: { variant: "pad", size: "content", disabled: true },
   play: async ({ canvasElement, args, userEvent }) => {
@@ -162,6 +178,7 @@ export const DisabledPad: Story = {
   },
 };
 export const Disabled: Story = {
+  render: renderSaveButton,
   tags: ["visual"],
   args: { disabled: true },
   play: async ({ canvasElement, args, userEvent }) => {
@@ -213,6 +230,7 @@ export const LoadingWithIcon: Story = {
             <ArrowRightIcon data-testid="Button--trailing" data-icon="inline-end" />
           </Button>
           <Button variant="outline" onClick={() => setIsLoading(false)}>
+            <CheckIcon aria-hidden="true" data-icon="inline-start" />
             Finish
           </Button>
         </div>
@@ -272,14 +290,15 @@ export const LoadingBlocksSubmit: Story = {
     const [submissions, setSubmissions] = useState(0);
     return (
       <form
-        className="flex items-center gap-2"
+        className="flex flex-wrap items-center gap-2"
         onSubmit={(event) => {
           event.preventDefault();
           setSubmissions((count) => count + 1);
         }}
       >
-        <Input aria-label="Name" />
+        <Input aria-label="Name" className="min-w-32 flex-1" />
         <Button type="submit" loading={submissions > 0}>
+          <SaveIcon aria-hidden="true" data-icon="inline-start" />
           Save
         </Button>
         <output>{submissions} submitted</output>
@@ -324,6 +343,7 @@ export const StateCallback: Story = {
   },
 };
 export const FocusableDisabled: Story = {
+  render: renderSaveButton,
   args: { disabled: true, focusableWhenDisabled: true, className: fn(() => "font-normal") },
   play: async ({ canvasElement, args, userEvent }) => {
     const button = within(canvasElement).getByRole("button");
@@ -339,6 +359,12 @@ export const FocusableDisabled: Story = {
 export const DisabledWithReason: Story = {
   tags: ["visual"],
   args: { children: "Import tracks", disabledReason },
+  render: ({ children, ...args }) => (
+    <Button {...args}>
+      <ImportIcon aria-hidden="true" data-icon="inline-start" />
+      {children}
+    </Button>
+  ),
   play: async ({ canvasElement, args, userEvent }) => {
     const canvas = within(canvasElement);
     const button = canvas.getByRole("button", { name: "Import tracks" });
@@ -470,6 +496,7 @@ export const AsLink: Story = {
         onLogin();
       }}
     >
+      <LogInIcon aria-hidden="true" data-icon="inline-start" />
       Login
     </a>
   ),

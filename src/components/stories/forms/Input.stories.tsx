@@ -1,5 +1,5 @@
 import { SubmissionResult } from "./helpers";
-import { RotateCcwIcon, SaveIcon, SearchIcon } from "lucide-react";
+import { BanIcon, RotateCcwIcon, SaveIcon, SearchIcon } from "lucide-react";
 import { useId, useState } from "react";
 import type { InputState } from "@base-ui/react/input";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -139,7 +139,10 @@ export const NativeCallbacks: Story = {
       <Field>
         <FieldLabel htmlFor={id}>Callback input</FieldLabel>
         <Input {...args} id={id} disabled={isDisabled} />
-        <Button onClick={() => setIsDisabled(true)}>Disable input</Button>
+        <Button className="self-start" variant="outline" onClick={() => setIsDisabled(true)}>
+          <BanIcon aria-hidden="true" data-icon="inline-start" />
+          Disable input
+        </Button>
       </Field>
     );
   },

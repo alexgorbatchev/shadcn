@@ -1,5 +1,5 @@
 import { SubmissionResult } from "./helpers";
-import { RotateCcwIcon, SaveIcon } from "lucide-react";
+import { ChevronsUpDownIcon, FocusIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -397,7 +397,10 @@ export const NativeRenderAndRef: Story = {
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Button onClick={() => ref.current?.focus()}>Focus runtime ref</Button>
+        <Button className="self-start" variant="outline" onClick={() => ref.current?.focus()}>
+          <FocusIcon aria-hidden="true" data-icon="inline-start" />
+          Focus runtime ref
+        </Button>
       </Field>
     );
   },
@@ -732,7 +735,10 @@ export const ControlledOpening: Story = {
     const [isOpen, setIsOpen] = useState(false);
     return (
       <Field>
-        <Button onClick={() => setIsOpen(true)}>Open runtime choices</Button>
+        <Button className="self-start" variant="outline" onClick={() => setIsOpen(true)}>
+          <ChevronsUpDownIcon aria-hidden="true" data-icon="inline-start" />
+          Open runtime choices
+        </Button>
         <Select open={isOpen} onOpenChange={setIsOpen} items={fixture_runtimes}>
           <SelectTrigger aria-label="Controlled popup">
             <SelectValue />

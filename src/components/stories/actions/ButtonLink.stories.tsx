@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps, MouseEvent, ReactElement } from "react";
-import { ArrowRightIcon, BookOpenIcon } from "lucide-react";
+import { ArrowRightIcon, BookOpenIcon, ExternalLinkIcon } from "lucide-react";
 import { expect, fn, within } from "storybook/test";
 import { AnalyticsProvider } from "../../analytics/index.js";
 import { Button } from "../../Button";
@@ -229,11 +229,15 @@ const routerNavigate = fn((event: MouseEvent<HTMLAnchorElement>) => event.preven
 export const RouterLink: Story = {
   args: { variant: "outline", ref: fn() },
   render: ({ href: _href, ...args }) => (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-4">
       <ButtonLink {...args} render={<AppLink to="/staging" onClick={routerNavigate} />}>
+        <ExternalLinkIcon aria-hidden="true" data-icon="inline-start" />
         Open Staging
       </ButtonLink>
-      <Button variant="outline">Outline button</Button>
+      <Button variant="outline">
+        <ExternalLinkIcon aria-hidden="true" data-icon="inline-start" />
+        Outline button
+      </Button>
     </div>
   ),
   play: async ({ canvasElement, args, userEvent }) => {

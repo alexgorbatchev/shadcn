@@ -1,5 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { BoldIcon, CircleHelpIcon, CopyIcon, PanelRightIcon, PlusIcon, Redo2Icon, Undo2Icon } from "lucide-react";
+import {
+  ArchiveIcon,
+  BoldIcon,
+  CircleHelpIcon,
+  CopyIcon,
+  InboxIcon,
+  PanelRightIcon,
+  PlusIcon,
+  Redo2Icon,
+  SearchIcon,
+  Undo2Icon,
+} from "lucide-react";
 import { useState } from "react";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { Input } from "../../Input";
@@ -65,13 +76,22 @@ export const VerticalTools: Story = {
     <div className="w-64">
       <Toolbar {...args} aria-label="Pages tools" orientation="vertical" variant="plain">
         <ToolbarGroup>
-          <ToolbarButton>Find a page…</ToolbarButton>
-          <ToolbarButton aria-pressed>Needs you</ToolbarButton>
+          <ToolbarButton>
+            <SearchIcon aria-hidden="true" data-icon="inline-start" />
+            Find a page…
+          </ToolbarButton>
+          <ToolbarButton aria-pressed>
+            <InboxIcon aria-hidden="true" data-icon="inline-start" />
+            Needs you
+          </ToolbarButton>
           <ToolbarButton>
             <PlusIcon aria-hidden="true" data-icon="inline-start" />
             New project
           </ToolbarButton>
-          <ToolbarButton>Show archived</ToolbarButton>
+          <ToolbarButton>
+            <ArchiveIcon aria-hidden="true" data-icon="inline-start" />
+            Show archived
+          </ToolbarButton>
         </ToolbarGroup>
       </Toolbar>
     </div>

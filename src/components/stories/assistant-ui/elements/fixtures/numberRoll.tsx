@@ -49,9 +49,12 @@ export function NumberRollDigitScene(props: ComponentProps<typeof NumberRollDigi
 export function NumberRollPartScene(props: ComponentProps<typeof NumberRollPart>): ReactElement {
   const [isExiting, setExiting] = useState(false);
   return (
-    <>
+    <div className="grid w-fit justify-items-start gap-3">
       <NumberRollPart {...props} part={{ ...props.part, isExiting }} />
-      <Button onClick={() => setExiting(true)}>Remove column</Button>
-    </>
+      <Button variant="outline" onClick={() => setExiting(true)}>
+        <Trash2Icon aria-hidden="true" data-icon="inline-start" />
+        Remove column
+      </Button>
+    </div>
   );
 }

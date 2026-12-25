@@ -1,4 +1,4 @@
-import { RotateCcwIcon } from "lucide-react";
+import { RotateCcwIcon, SettingsIcon, XIcon } from "lucide-react";
 import { SubmissionResult } from "./helpers";
 import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -61,7 +61,7 @@ function Survey({
               Component library<QuestionnaireChoiceDescription>Reusable controls</QuestionnaireChoiceDescription>
             </QuestionnaireChoice>
             <QuestionnaireChoice value="app">Application</QuestionnaireChoice>
-            <QuestionnaireInput aria-label="Another project" />
+            <QuestionnaireInput aria-label="Another project" placeholder="Another project" />
           </QuestionnaireChoices>
           <QuestionnaireError>Choose a project to continue.</QuestionnaireError>
         </QuestionnaireItem>
@@ -584,12 +584,18 @@ export const NativeRenderAndRefs: Story = {
 export const DialogComposition: Story = {
   render: (args) => (
     <Dialog>
-      <DialogTrigger>Configure project</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <SettingsIcon aria-hidden="true" data-icon="inline-start" />
+        Configure project
+      </DialogTrigger>
       <DialogContent>
         <DialogTitle>Project configuration</DialogTitle>
         <DialogDescription>Complete the survey or cancel.</DialogDescription>
         <Survey {...args} />
-        <DialogClose>Cancel configuration</DialogClose>
+        <DialogClose render={<Button variant="outline" className="justify-self-start" />}>
+          <XIcon aria-hidden="true" data-icon="inline-start" />
+          Cancel configuration
+        </DialogClose>
       </DialogContent>
     </Dialog>
   ),

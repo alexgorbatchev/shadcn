@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "lucide-react";
 import { useId } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
@@ -123,7 +124,10 @@ export const DisabledPeer: Story = {
           <Label {...args} htmlFor={`${storyId}-peer`}>
             Email address
           </Label>
-          <Button>Next field</Button>
+          <Button className="self-start" variant="outline">
+            <ArrowRightIcon aria-hidden="true" data-icon="inline-start" />
+            Next field
+          </Button>
         </Field>
       </FieldGroup>
     );

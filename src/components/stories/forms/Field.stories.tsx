@@ -1,4 +1,4 @@
-import { RotateCcwIcon, SendIcon, ScalingIcon } from "lucide-react";
+import { FlipHorizontalIcon, ListChecksIcon, RotateCcwIcon, ScalingIcon, SendIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import { useId, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -257,7 +257,7 @@ export const HorizontalDescription: Story = {
     const id = useId();
     const [isHorizontal, setIsHorizontal] = useState(true);
     return (
-      <FieldGroup className="w-80">
+      <FieldGroup className="w-80 max-w-full">
         <Field orientation={isHorizontal ? "horizontal" : "vertical"}>
           <Checkbox id={id} />
           <FieldContent>
@@ -267,7 +267,10 @@ export const HorizontalDescription: Story = {
             </FieldDescription>
           </FieldContent>
         </Field>
-        <Button onClick={() => setIsHorizontal((current) => !current)}>Change orientation</Button>
+        <Button className="self-start" variant="outline" onClick={() => setIsHorizontal((current) => !current)}>
+          <FlipHorizontalIcon aria-hidden="true" data-icon="inline-start" />
+          Change orientation
+        </Button>
       </FieldGroup>
     );
   },
@@ -636,7 +639,10 @@ export const StandardSchemaValidation: Story = {
             />
           </Field>
           <FieldError id={id + "-errors"} errors={issues} />
-          <Button type="submit">Validate profile</Button>
+          <Button className="self-start" type="submit">
+            <ListChecksIcon aria-hidden="true" data-icon="inline-start" />
+            Validate profile
+          </Button>
           <output aria-label="Validated profile">{result}</output>
         </FieldGroup>
       </form>

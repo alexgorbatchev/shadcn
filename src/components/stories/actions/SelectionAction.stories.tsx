@@ -36,7 +36,7 @@ function SelectionExample({ width = "w-screen" }: { width?: string }): ReactElem
       {isSelected && block.current && (
         <SelectionAction anchor={block.current}>
           <Button size="sm" onMouseDown={(event) => event.preventDefault()}>
-            <MessageSquarePlusIcon data-icon="inline-start" />
+            <MessageSquarePlusIcon aria-hidden="true" data-icon="inline-start" />
             Comment on selected text
           </Button>
         </SelectionAction>

@@ -40,9 +40,16 @@ export const ConsumerControls: Story = {
   ),
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Focus composer" }));
+    const composer = canvas.getByRole("button", { name: "Focus composer" });
+    const transcript = canvas.getByRole("button", { name: "Focus transcript" });
+    const first = composer.getBoundingClientRect();
+    const second = transcript.getBoundingClientRect();
+    await expect(
+      Math.max(second.left - first.right, first.left - second.right, second.top - first.bottom),
+    ).toBeGreaterThanOrEqual(4);
+    await userEvent.click(composer);
     await expect(canvas.getByRole("textbox", { name: "Message input" })).toHaveFocus();
-    await userEvent.click(canvas.getByRole("button", { name: "Focus transcript" }));
+    await userEvent.click(transcript);
     await expect(canvas.getByRole("region", { name: "Conversation" })).toHaveFocus();
     await userEvent.click(canvas.getByRole("button", { name: "Add context" }));
     await expect(canvas.getByRole("button", { name: "Context added" })).toBeVisible();
