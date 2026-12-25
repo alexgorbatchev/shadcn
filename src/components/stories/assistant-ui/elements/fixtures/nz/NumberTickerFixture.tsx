@@ -5,7 +5,7 @@ import { NumberTicker } from "../../../../../assistant-ui/elements/NumberTicker.
 export function NumberTickerFixture({ value: initialValue, label }: ComponentProps<typeof NumberTicker>): JSX.Element {
   const [value, setValue] = useState(initialValue);
   return (
-    <section aria-label="Live token counter" className="grid justify-items-start gap-3">
+    <section aria-label="Live token counter" className="grid w-fit justify-items-center gap-3">
       <NumberTicker value={value} label={label} />
       <Button onClick={() => setValue((current) => current + 1)}>
         <PlusIcon data-icon="inline-start" />

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
 import { VoiceStatusDot } from "../../../../assistant-ui/native/VoiceStatusDot.js";
 import { NativeVoiceFixture } from "../fixtures/nz/NativeVoiceFixture.js";
+import { VoiceStateLabel } from "../fixtures/nz/VoiceStateLabel.js";
 
 const meta: Meta<typeof VoiceStatusDot> = {
   component: VoiceStatusDot,
@@ -9,7 +10,10 @@ const meta: Meta<typeof VoiceStatusDot> = {
   tags: ["autodocs", "test"],
   render: () => (
     <NativeVoiceFixture>
-      <VoiceStatusDot />
+      <div className="flex items-center gap-2 text-base">
+        <VoiceStatusDot />
+        <VoiceStateLabel />
+      </div>
     </NativeVoiceFixture>
   ),
 };
@@ -21,12 +25,16 @@ export const Default: Story = {
     await expect(canvas.getByRole("status", { name: "Voice idle" })).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Start voice session" }));
     await expect(canvas.getByRole("status", { name: "Voice connecting" })).toBeVisible();
+    await expect(canvas.getByText("Connecting", { exact: true })).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Provider connected" }));
     await expect(canvas.getByRole("status", { name: "Voice listening" })).toBeVisible();
+    await expect(canvas.getByText("Listening", { exact: true })).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Provider speaking" }));
     await expect(canvas.getByRole("status", { name: "Voice speaking" })).toBeVisible();
+    await expect(canvas.getByText("Speaking", { exact: true })).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Provider ended" }));
     await expect(canvas.getByRole("status", { name: "Voice idle" })).toBeVisible();
+    await expect(canvas.getByText("Idle", { exact: true })).toBeVisible();
   },
 };
 export const CompactDark: Story = { ...Default, globals: { theme: "dark", density: "compact" }, play: Default.play };

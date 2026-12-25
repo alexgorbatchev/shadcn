@@ -1,5 +1,5 @@
-import { useCallback, useState, type ComponentProps, type JSX, type ReactNode } from "react";
-import { CheckIcon } from "lucide-react";
+import { useCallback, useId, useState, type ComponentProps, type JSX, type ReactNode } from "react";
+import { CheckIcon, RotateCcwIcon } from "lucide-react";
 
 import { Button } from "../../Button.js";
 import { Checkbox } from "../../Checkbox.js";
@@ -21,6 +21,8 @@ interface IOptionListProps extends Omit<
   maxSelections?: number;
   onConfirm?: (ids: string[]) => void | Promise<void>;
   confirmLabel?: string;
+  /** Label for the multiple-choice confirm action after submission fails. */
+  retryLabel?: string;
   /** Leading icon of the confirm button; defaults to a check. Pass one that fits `confirmLabel`, such as an arrow for "Next". */
   confirmIcon?: ReactNode;
   choice?: readonly string[];
@@ -35,6 +37,7 @@ export function OptionList({
   maxSelections,
   onConfirm,
   confirmLabel = "Confirm",
+  retryLabel,
   confirmIcon = <CheckIcon aria-hidden="true" data-icon="inline-start" />,
   choice,
   variant = "surface",
@@ -48,6 +51,7 @@ export function OptionList({
   const [pending, setPending] = useState<readonly string[] | null>(null);
   const [confirmed, setConfirmed] = useState<readonly string[] | undefined>();
   const [error, setError] = useState<string | null>(null);
+  const errorId = useId();
   const { receiptRef, focusHandlers } = useReceiptFocus<HTMLDivElement>(props);
   const setReceiptRef = useCallback(
     (node: HTMLDivElement | null) => {
@@ -64,6 +68,8 @@ export function OptionList({
   );
   const confirmedChoice = choice ?? confirmed;
   const isLocked = pending !== null;
+  const isRetry = isMultiple && retryLabel !== undefined && error !== null;
+  const showError = !isLocked && (isRetry || Boolean(error));
   const max = Math.floor(clamp(maxSelections ?? options.length, 0, options.length));
   const min = Math.floor(clamp(minSelections, 0, max));
   const optionIds = new Set(options.map((option) => option.id));
@@ -73,7 +79,6 @@ export function OptionList({
   async function commit(ids: string[]): Promise<void> {
     if (isLocked || !onConfirm) return;
     setPending(ids);
-    setError(null);
     try {
       await onConfirm(ids);
       setConfirmed(ids);
@@ -198,16 +203,19 @@ export function OptionList({
           </Button>
         );
       })}
-      {error ? (
+      {showError ? (
         <p
+          id={errorId}
           role="alert"
           className={cn(
             "text-base text-destructive",
+            isRetry && "my-1 rounded-sm border border-destructive px-2 py-1",
             // The transparent border stands in for the border of the single-choice buttons above.
-            variant === "surface" && (isMultiple ? "px-2" : "border-x border-transparent px-control-x"),
+            !isRetry && variant === "surface" && (isMultiple ? "px-2" : "border-x border-transparent px-control-x"),
           )}
         >
-          {error}
+          {isRetry && <span className="block font-medium">Could not submit.</span>}
+          <span className={isRetry ? "text-foreground" : undefined}>{error}</span>
         </p>
       ) : null}
       {isMultiple ? (
@@ -216,14 +224,16 @@ export function OptionList({
             {selectedIds.length} of {max} selected
           </span>
           <Button
+            variant={isRetry ? "outline" : "default"}
+            aria-describedby={isRetry && showError ? errorId : undefined}
             disabled={!canConfirm}
             loading={isLocked}
             onClick={() => {
               void commit(options.filter((option) => selectedIds.includes(option.id)).map((option) => option.id));
             }}
           >
-            {confirmIcon}
-            {confirmLabel}
+            {isRetry ? <RotateCcwIcon aria-hidden="true" data-icon="inline-start" /> : confirmIcon}
+            {isRetry ? retryLabel : confirmLabel}
           </Button>
         </div>
       ) : null}

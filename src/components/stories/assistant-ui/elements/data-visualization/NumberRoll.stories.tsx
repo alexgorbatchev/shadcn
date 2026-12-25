@@ -25,9 +25,14 @@ export const Changing: Story = {
       ),
     );
     const animations: Animation[] = amount.getAnimations({ subtree: true });
-    await userEvent.click(canvas.getByRole("button", { name: "Remove amount" }));
+    const remove = canvas.getByRole("button", { name: "Remove amount" });
+    const { x, y } = remove.getBoundingClientRect();
+    await userEvent.click(remove);
     await expect(canvas.queryByRole("status")).not.toBeInTheDocument();
     await expect(animations.every((animation) => animation.playState === "idle")).toBe(true);
+    await expect(remove).toHaveFocus();
+    await expect(remove.getBoundingClientRect().x).toBe(x);
+    await expect(remove.getBoundingClientRect().y).toBe(y);
   },
 };
 export const Currency: Story = {

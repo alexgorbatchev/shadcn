@@ -2,6 +2,7 @@ import { useId, type ComponentProps, type JSX, type ReactNode } from "react";
 import { CheckCheckIcon, CheckIcon, TerminalIcon, TimerIcon, XIcon } from "lucide-react";
 
 import { Button } from "../../Button.js";
+import { IconText } from "../../IconText.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 import type { ILabelValue } from "../../../options/types.js";
 import { cn } from "../../../utils/cn.js";
@@ -73,7 +74,7 @@ export function ApprovalCard({
       data-variant={variant}
       aria-labelledby={titleId}
       aria-describedby={description ? descriptionId : undefined}
-      className={cn(card, "max-w-sm gap-3")}
+      className={cn(card, "@container max-w-sm gap-3")}
     >
       <div className="flex items-start gap-2">
         <RowIcon text="base">
@@ -114,31 +115,38 @@ export function ApprovalCard({
           ))}
         </dl>
       ) : null}
-      <div className="flex min-h-5 flex-wrap items-center justify-end gap-2">
+      <div
+        className={
+          state === "request"
+            ? "grid gap-2 @min-[20rem]:grid-flow-col @min-[20rem]:justify-end"
+            : "flex min-h-5 items-center justify-end"
+        }
+      >
         {state === "request" ? (
           <>
             {onDeny ? (
-              <Button variant="outline" onClick={onDeny}>
-                <XIcon aria-hidden="true" data-icon="inline-start" />
-                {denyLabel}
+              <Button variant="outline" size="content" align="start" onClick={onDeny}>
+                <IconText startEnhancer={<XIcon aria-hidden="true" />}>{denyLabel}</IconText>
               </Button>
             ) : null}
             {onAlwaysAllow ? (
-              <Button variant="outline" onClick={onAlwaysAllow}>
-                <CheckCheckIcon aria-hidden="true" data-icon="inline-start" />
-                {alwaysAllowLabel}
+              <Button variant="outline" size="content" align="start" onClick={onAlwaysAllow}>
+                <IconText startEnhancer={<CheckCheckIcon aria-hidden="true" />}>{alwaysAllowLabel}</IconText>
               </Button>
             ) : null}
             {onAllowForSession ? (
-              <Button variant="outline" onClick={onAllowForSession}>
-                <TimerIcon aria-hidden="true" data-icon="inline-start" />
-                {allowForSessionLabel}
+              <Button variant="outline" size="content" align="start" onClick={onAllowForSession}>
+                <IconText startEnhancer={<TimerIcon aria-hidden="true" />}>{allowForSessionLabel}</IconText>
               </Button>
             ) : null}
             {onAllowOnce ? (
-              <Button variant={variant === "destructive" ? "destructive" : "default"} onClick={onAllowOnce}>
-                <CheckIcon aria-hidden="true" data-icon="inline-start" />
-                {allowOnceLabel}
+              <Button
+                variant={variant === "destructive" ? "destructive" : "default"}
+                size="content"
+                align="start"
+                onClick={onAllowOnce}
+              >
+                <IconText startEnhancer={<CheckIcon aria-hidden="true" />}>{allowOnceLabel}</IconText>
               </Button>
             ) : null}
           </>

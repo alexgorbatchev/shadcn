@@ -124,8 +124,9 @@ export function QuestionFlow({
         data-state="open"
         className="flex w-full max-w-sm flex-col divide-y divide-border rounded-md border border-frame-edge bg-card p-3 text-card-foreground shadow-frame"
       >
+        <p className="pb-2 text-sm text-muted-foreground">Read only</p>
         {steps.map((step) => (
-          <div key={step.id} className="flex flex-col gap-2 py-3 first:pt-0 last:pb-0">
+          <div key={step.id} className="flex flex-col gap-2 py-3 last:pb-0">
             <p id={`${questionPrefix}-${step.id}`} className="text-lg font-semibold wrap-anywhere">
               {step.question}
             </p>
@@ -186,6 +187,7 @@ export function QuestionFlow({
         maxSelections={currentStep.maxSelections}
         onConfirm={confirm}
         confirmLabel={currentIndex === steps.length - 1 ? completeLabel : "Next"}
+        retryLabel={currentIndex === steps.length - 1 ? "Retry submission" : undefined}
         confirmIcon={
           currentIndex === steps.length - 1 ? undefined : (
             <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />

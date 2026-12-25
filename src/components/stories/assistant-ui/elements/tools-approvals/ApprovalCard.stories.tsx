@@ -45,8 +45,15 @@ export const Destructive: Story = {
     await expect(canvas.getByRole("group", { name: "Remove the selected element" })).toHaveAccessibleDescription(
       "Remove the selected element from the page layout.",
     );
-    await expect(canvas.getByRole("button", { name: "Remove element" })).toBeEnabled();
-    await userEvent.click(canvas.getByRole("button", { name: "Deny" }));
+    const confirm = canvas.getByRole("button", { name: "Remove element" });
+    const deny = canvas.getByRole("button", { name: "Deny" });
+    const always = canvas.getByRole("button", { name: "Always allow removal" });
+    await expect(confirm).toBeEnabled();
+    if (canvas.getByRole("group").getBoundingClientRect().width >= 360) {
+      await expect(confirm.getBoundingClientRect().top).toBe(deny.getBoundingClientRect().top);
+      await expect(always.getBoundingClientRect().top).toBe(deny.getBoundingClientRect().top);
+    }
+    await userEvent.click(deny);
     await expect(args.onDeny).toHaveBeenCalledTimes(1);
     await expect(args.onAllowOnce).not.toHaveBeenCalled();
   },
@@ -57,7 +64,18 @@ export const AllowForSession: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.queryByRole("button", { name: "Always allow" })).not.toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Allow for session" }));
+    const deny = canvas.getByRole("button", { name: "Deny" });
+    const session = canvas.getByRole("button", { name: "Allow for session" });
+    const once = canvas.getByRole("button", { name: "Allow once" });
+    if (canvas.getByRole("group").getBoundingClientRect().width >= 360) {
+      await expect(once.getBoundingClientRect().top).toBe(deny.getBoundingClientRect().top);
+      await expect(session.getBoundingClientRect().top).toBe(deny.getBoundingClientRect().top);
+    }
+    await userEvent.tab();
+    await expect(deny).toHaveFocus();
+    await userEvent.tab();
+    await expect(session).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
     await expect(args.onAllowForSession).toHaveBeenCalledTimes(1);
     await expect(args.onAllowOnce).not.toHaveBeenCalled();
     await expect(args.onDeny).not.toHaveBeenCalled();

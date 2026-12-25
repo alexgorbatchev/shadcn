@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
 import { VoiceOrb } from "../../../../assistant-ui/native/VoiceOrb.js";
 import { NativeVoiceFixture } from "../fixtures/nz/NativeVoiceFixture.js";
+import { VoiceStateLabel } from "../fixtures/nz/VoiceStateLabel.js";
 
 const meta: Meta<typeof VoiceOrb> = {
   component: VoiceOrb,
@@ -9,7 +10,10 @@ const meta: Meta<typeof VoiceOrb> = {
   tags: ["autodocs", "test"],
   render: (args) => (
     <NativeVoiceFixture>
-      <VoiceOrb {...args} />
+      <div className="flex items-center gap-2 text-base">
+        <VoiceOrb {...args} />
+        <VoiceStateLabel state={args.state} />
+      </div>
     </NativeVoiceFixture>
   ),
 };
@@ -27,6 +31,7 @@ export const Default: Story = {
     const orb = canvas.getByRole("img", { name: "Voice activity: speaking" });
     const simulation = canvas.getByRole("group", { name: "Simulate voice events" });
     await expect(orb).toBeVisible();
+    await expect(canvas.getByText("Speaking", { exact: true })).toBeVisible();
     await expect(simulation.getBoundingClientRect().top - orb.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(8);
   },
 };
@@ -53,7 +58,9 @@ export const NativeVolume: Story = {
 export const Override: Story = {
   args: { state: "muted", variant: "warning" },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("img", { name: "Voice activity: muted" })).toBeVisible();
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("img", { name: "Voice activity: muted" })).toBeVisible();
+    await expect(canvas.getByText("Muted", { exact: true })).toBeVisible();
   },
 };
 export const CompactDark: Story = { ...Default, globals: { theme: "dark", density: "compact" }, play: Default.play };

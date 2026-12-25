@@ -63,7 +63,7 @@ export const Back: Story = {
 
 export const FailedSubmission: Story = {
   args: { onComplete: fn(() => Promise.reject(new Error("Session unavailable"))) },
-  play: async ({ canvasElement }) => {
+  play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Codex" }));
     await userEvent.click(await canvas.findByRole("checkbox", { name: "Page" }));
@@ -73,7 +73,14 @@ export const FailedSubmission: Story = {
     await expect(canvas.getByText("1 of 2 selected", { exact: true })).toBeVisible();
     await expect(canvas.getByRole("checkbox", { name: "Page" })).toBeChecked();
     await expect(canvas.getByRole("button", { name: "Back" })).toBeEnabled();
-    await expect(canvas.getByRole("button", { name: "Submit" })).toBeEnabled();
+    const retry = canvas.getByRole("button", { name: "Retry submission" });
+    await expect(retry).toBeEnabled();
+    await expect(retry).toHaveAccessibleDescription("Could not submit. Session unavailable");
+    await expect(retry).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(await canvas.findByRole("alert")).toHaveTextContent("Session unavailable");
+    await expect(args.onComplete).toHaveBeenCalledTimes(2);
+    await expect(args.onComplete).toHaveBeenNthCalledWith(2, { harness: ["codex"], context: ["page"] });
   },
 };
 
@@ -83,11 +90,14 @@ export const ReadOnly: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Choose a harness")).toBeVisible();
     await expect(canvas.getByText("Choose context")).toBeVisible();
+    await expect(canvas.getByText("Read only", { exact: true })).toBeVisible();
     const harness = canvas.getByRole("list", { name: "Choose a harness" });
     const context = canvas.getByRole("list", { name: "Choose context" });
     await expect(within(harness).getByText("Selected", { exact: true })).toBeVisible();
     await expect(within(context).getByText("Selected", { exact: true })).toBeVisible();
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
+    await expect(canvas.queryByRole("checkbox")).not.toBeInTheDocument();
+    await expect(canvas.queryByRole("radiogroup")).not.toBeInTheDocument();
   },
 };
 
