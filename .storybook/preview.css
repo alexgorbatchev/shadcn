@@ -43,6 +43,10 @@
   overflow-wrap: anywhere;
 }
 
+#storybook-docs .docblock-argstable tbody tr + tr > td {
+  border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+}
+
 #storybook-docs .docs-story [data-story-frame] > button:only-child {
   display: flex;
   margin-inline: auto;
@@ -53,8 +57,8 @@
     container-type: inline-size;
   }
   #storybook-docs .docblock-argstable {
-    --name-col: clamp(7.75rem, 38cqi, 10rem);
-    --description-col: max(9.375rem, 100cqi - var(--name-col) - 3px);
+    --name-col: clamp(10rem, 47cqi, 10.25rem);
+    --description-col: max(7.875rem, 100cqi - var(--name-col) - 3px);
     width: calc(var(--name-col) + var(--description-col) + 20rem);
     min-width: 0;
     table-layout: fixed;
@@ -62,6 +66,14 @@
   #storybook-docs .docblock-argstable :is(td, th):nth-child(-n + 2) {
     min-width: 0;
     padding-inline: 0.375rem;
+  }
+  /* Storybook gives the first body cell an important 20px inset. Match it to the header. */
+  #storybook-docs .docblock-argstable :is(td, th):first-child {
+    padding-inline: 0.25rem !important;
+  }
+  #storybook-docs .docblock-argstable td:nth-child(2) :is(code, span) {
+    word-break: normal;
+    overflow-wrap: anywhere;
   }
   #storybook-docs .docblock-argstable th:first-child {
     width: var(--name-col);
@@ -77,10 +89,23 @@
   }
 }
 @media (width < 23rem) {
+  /* Reclaim half the page gutters for type signatures, leaving room for the scroll viewport's focus outline. */
+  #storybook-docs :has(> [aria-label="Component properties"]) {
+    margin-inline: -0.5rem;
+  }
+  #storybook-docs .docblock-argstable {
+    --name-col: 9.25rem;
+  }
   #storybook-docs .docblock-argstable td:nth-child(-n + 2) {
     font-size: 0.75rem;
   }
-  #storybook-docs .docblock-argstable td:nth-child(2) :is(code, span:only-child) {
+  #storybook-docs .docblock-argstable :is(td, th):nth-child(2) {
+    padding-inline: 0.25rem;
+  }
+  #storybook-docs .docblock-argstable td:nth-child(2) span[class] {
+    padding-inline: 0.125rem;
+  }
+  #storybook-docs .docblock-argstable td:nth-child(2) :is(code, span[class]) {
     font-size: 0.6875rem;
   }
 }

@@ -564,6 +564,8 @@ test("Docs keeps wide controls inside the table on small and large screens", asy
     for (const [component, width] of [
       ["forms-input", 320],
       ["forms-input", 390],
+      ["actions-button", 320],
+      ["actions-button", 390],
       ["data-display-imagecomparison", 1152],
       ["layout-pageheader", 1152],
     ] as const) {
@@ -583,10 +585,21 @@ test("Docs keeps wide controls inside the table on small and large screens", asy
       const hint = page.getByText("Scroll sideways to see all columns");
       if (width <= 390) {
         await hint.waitFor();
-        const names = table
-          .locator("tbody td:first-child")
-          .filter({ hasText: /^(placeholder|onChange|analytics|onValueChange|defaultValue)$/ });
-        expect(await names.count()).toBe(5);
+        const button = component === "actions-button";
+        const names = table.locator("tbody td:first-child").filter({
+          hasText: button ? /^focusableWhenDisabled$/ : /^(placeholder|onChange|analytics|onValueChange|defaultValue)$/,
+        });
+        expect(await names.count()).toBe(button ? 1 : 5);
+        const inset = await table.evaluate((element) => {
+          const textStart = (selector: string) => {
+            const cell = element.querySelector(selector)!;
+            const range = document.createRange();
+            range.selectNodeContents(document.createTreeWalker(cell, NodeFilter.SHOW_TEXT).nextNode()!);
+            return range.getBoundingClientRect().left;
+          };
+          return Math.abs(textStart("thead th") - textStart("tbody td"));
+        });
+        expect(inset).toBeLessThanOrEqual(1);
         for (const cell of await names.all()) {
           const lines = await cell.evaluate((element) => {
             const range = document.createRange();
@@ -595,6 +608,27 @@ test("Docs keeps wide controls inside the table on small and large screens", asy
             return range.getClientRects().length;
           });
           expect(lines).toBe(1);
+        }
+        if (!button) {
+          const signature = table
+            .getByRole("row")
+            .filter({ hasText: /^onValueChange/ })
+            .locator("td:nth-child(2)");
+          const fragments = await signature.evaluate((cell) => {
+            const text = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+            const token = "isPropagationAllowed:";
+            while (text.nextNode()) {
+              const node = text.currentNode;
+              const start = node.textContent!.indexOf(token);
+              if (start < 0) continue;
+              const range = document.createRange();
+              range.setStart(node, start);
+              range.setEnd(node, start + token.length);
+              return range.getClientRects().length;
+            }
+            throw new Error("Missing event details");
+          });
+          expect(fragments).toBe(1);
         }
         const viewport = page.getByRole("region", { name: "Component properties" });
         const visible = await viewport.boundingBox();
