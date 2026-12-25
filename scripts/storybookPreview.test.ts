@@ -345,6 +345,17 @@ test("Docs keeps long imports and heading links in view on phones", async () => 
       expect(box.x + box.width).toBeLessThanOrEqual(318);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     }
+    const code = page.getByRole("region", { name: "Code example" }).first();
+    await code.waitFor({ timeout: 3_000 });
+    expect(await code.getAttribute("aria-describedby")).toBeTruthy();
+    expect(await code.evaluate((element) => element.scrollWidth > element.clientWidth)).toBe(true);
+    await code.focus();
+    await page.keyboard.press("ArrowRight");
+    await page.waitForFunction((element) => element && element.scrollLeft > 0, await code.elementHandle());
+    const copy = page.getByRole("button", { name: "Copy", exact: true }).first();
+    expect(await copy.locator("svg").isVisible()).toBe(true);
+    await page.keyboard.press("Tab");
+    expect(await copy.evaluate((element) => document.activeElement === element)).toBe(true);
   } finally {
     await page.close();
   }

@@ -1,4 +1,6 @@
 import type { ReactElement } from "react";
+import { ScrollArea } from "@base-ui/react/scroll-area";
+import { ScrollBar } from "../../../src/components/ScrollArea";
 import { CopyButton } from "../../../src/components/CopyButton";
 
 interface ICodeBlockProps {
@@ -9,13 +11,16 @@ interface ICodeBlockProps {
 export function CodeBlock({ label, code }: ICodeBlockProps): ReactElement {
   return (
     <div className="snippet" data-scroll="none">
-      <div>
+      <div className="snippet-header">
         <span>{label}</span>
-        <CopyButton size="icon" hitArea="large" variant="ghost" label={`Copy ${label}`} value={code} />
+        <CopyButton size="icon" hitArea="large" label={`Copy ${label}`} value={code} />
       </div>
-      <pre tabIndex={0} role="region" aria-label={`${label} code`}>
-        <code>{code}</code>
-      </pre>
+      <ScrollArea.Root className="relative">
+        <ScrollArea.Viewport render={<pre />} role="region" aria-label={`${label} code`} tabIndex={0}>
+          <code>{code}</code>
+        </ScrollArea.Viewport>
+        <ScrollBar orientation="horizontal" />
+      </ScrollArea.Root>
     </div>
   );
 }

@@ -340,7 +340,7 @@
 }
 .catalog-title,
 .category > div > a,
-.snippet > div,
+.snippet-header,
 .resources li {
   display: flex;
   align-items: center;
@@ -446,7 +446,7 @@
   border-radius: var(--radius);
   margin: 1.25rem 0;
 }
-.snippet > div {
+.snippet-header {
   border-bottom: 1px solid var(--border);
   padding: 0.45rem 0.75rem 0.45rem 1rem;
   font-size: 13px;
@@ -458,6 +458,10 @@
   font: 13px/1.7 var(--ag-font-mono);
   white-space: pre;
   overflow-x: auto;
+}
+.snippet pre:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
 }
 .crumbs,
 .resource-links {

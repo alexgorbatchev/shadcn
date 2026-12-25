@@ -461,9 +461,16 @@ test("keyboard search opens an interactive example with code, imports and the ag
     });
     expect(dimensions.overflow).toBe(0);
     expect(dimensions.lines).toBe(snippet.trimEnd().split("\n").length);
+    const thumb = page.getByRole("tabpanel", { name: "Code" }).locator('[data-slot="scroll-area-thumb"]');
+    await thumb.waitFor({ timeout: 3_000 });
+    const start = (await thumb.boundingBox())!.x;
     await example.focus();
     await page.keyboard.press("ArrowRight");
     await page.waitForFunction((block) => block && block.scrollLeft > 0, await example.elementHandle());
+    await page.waitForFunction(({ node, x }) => node && node.getBoundingClientRect().left > x, {
+      node: await thumb.elementHandle(),
+      x: start,
+    });
     await page.setViewportSize(desktop);
     expect(snippet).toContain('import { Button } from "@alexgorbatchev/shadcn";');
     expect(snippet).toContain('import { SaveIcon } from "lucide-react";');
