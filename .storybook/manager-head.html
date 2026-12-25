@@ -1,0 +1,22 @@
+<style>
+  /* Storybook sizes both fixed surfaces to 100vh, which includes space behind mobile browser controls. */
+  body,
+  [data-testid="manager-error-boundary"] {
+    max-height: 100dvh;
+  }
+
+  [data-testid="manager-error-boundary"] pre {
+    color: inherit;
+  }
+
+  @media (max-width: 48rem), (max-height: 30rem) {
+    /* Let the built-in scroll container grow only when the error details need the space. */
+    [data-testid="manager-error-boundary"] > div {
+      width: min(44rem, 100% - 2rem);
+      height: auto;
+      max-height: calc(100% - 2rem);
+      padding: 1rem;
+      overscroll-behavior: contain;
+    }
+  }
+</style>

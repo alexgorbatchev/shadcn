@@ -1,0 +1,12 @@
+diff --git a/dist/_node-chunks/builder-manager-KL7K6A6J.js b/dist/_node-chunks/builder-manager-KL7K6A6J.js
+index 1537cbb2e26b3b1a4b5dfca6db9b0307d85bd473..14bc06b4a1429a02d63f30f27654d9fcafd421dd 100644
+--- a/dist/_node-chunks/builder-manager-KL7K6A6J.js
++++ b/dist/_node-chunks/builder-manager-KL7K6A6J.js
+@@ -1408,6 +1408,7 @@ var CORE_DIR_ORIGIN = join(resolvePackageDir("storybook"), "dist/manager"), isRo
+   let entryPoints = configDirManagerEntry ? [...managerEntriesFromPresets, configDirManagerEntry] : managerEntriesFromPresets;
+   return {
+     entryPoints: await wrapManagerEntries(entryPoints, options.cacheKey),
++    entryNames: "[dir]/[name]-[hash]",
+     outdir: join(options.outputDir || "./", "sb-addons"),
+     format: "iife",
+     write: !1,

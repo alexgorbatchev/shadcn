@@ -1,12 +1,18 @@
 ---
 created_on: 2026-10-21 16:03
-last_modified: 2026-12-25 06:59
+last_modified: 2026-12-25 10:33
 status: current
 ---
 
 # Storybook toolchain and bundle budgets
 
 This reference describes the maintained Storybook configuration and its regression checks. The loader checks target Storybook 11.1.0 with Node 26 and Bun.
+
+## Mobile manager and cached add-ons
+
+Storybook 10.6.1 and 11.1.0 serve different manager add-ons at the same default URLs. Loading the older common add-on with the newer manager can leave `core/review` unregistered. The Storybook patch adds esbuild's content hash to each add-on filename in development and static builds. The manager preloads and imports the same generated file. The preview iframe has its own Vite asset URLs.
+
+On phones, the manager and its error screen fit the visible viewport with the browser controls open. The error panel grows with its content and scrolls internally when details exceed the available space. The standalone preview tests exercise a stale add-on URL, a failed registration, resizing, contrast, expanding details and reloading the catalog.
 
 ## React interaction warnings
 

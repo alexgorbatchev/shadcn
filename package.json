@@ -1436,6 +1436,7 @@
     "uncontrollable@7.2.1": "patches/uncontrollable@7.2.1.patch",
     "@headless-tree/core@1.8.0": "patches/@headless-tree%2Fcore@1.8.0.patch",
     "@base-ui/react@1.9.0": "patches/@base-ui%2Freact@1.9.0.patch",
-    "@alexgorbatchev/storybook-test-runner-bun@1.1.6": "patches/@alexgorbatchev%2Fstorybook-test-runner-bun@1.1.6.patch"
+    "@alexgorbatchev/storybook-test-runner-bun@1.1.6": "patches/@alexgorbatchev%2Fstorybook-test-runner-bun@1.1.6.patch",
+    "storybook@11.1.0": "patches/storybook@11.1.0.patch"
   }
 }

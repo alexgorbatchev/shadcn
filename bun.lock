@@ -241,6 +241,7 @@
     "sonner@2.0.8": "patches/sonner@2.0.8.patch",
     "@shadcn/react@0.3.1": "patches/@shadcn%2Freact@0.3.1.patch",
     "input-otp@1.5.0": "patches/input-otp@1.5.0.patch",
+    "storybook@11.1.0": "patches/storybook@11.1.0.patch",
     "@headless-tree/core@1.8.0": "patches/@headless-tree%2Fcore@1.8.0.patch",
     "@vitest/coverage-istanbul@4.1.11": "patches/@vitest%2Fcoverage-istanbul@4.1.11.patch",
     "@base-ui/react@1.9.0": "patches/@base-ui%2Freact@1.9.0.patch",

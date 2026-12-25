@@ -1,4 +1,5 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
+import { strict as assert } from "node:assert";
 import { basename } from "node:path";
 import { chromium, type Browser, type Page } from "playwright";
 import { normalizePath } from "vite";
@@ -24,7 +25,7 @@ afterAll(async () => {
 });
 
 async function checkStory(id: string, check: (page: Page) => Promise<void>): Promise<void> {
-  if (!browser) throw new Error("Preview browser was not started");
+  assert(browser);
   const page = await browser.newPage({ reducedMotion: "reduce" });
   page.setDefaultTimeout(10_000);
   const errors: string[] = [];
@@ -60,7 +61,7 @@ test("standalone navigation preview completes its interactions", async () => {
 }, 30_000);
 
 test("sidebar groups open their relocated component stories", async () => {
-  if (!browser) throw new Error("Preview browser was not started");
+  assert(browser);
   const page = await browser.newPage({ reducedMotion: "reduce" });
   page.setDefaultTimeout(10_000);
   try {
@@ -87,8 +88,72 @@ test("sidebar groups open their relocated component stories", async () => {
   }
 }, 30_000);
 
+async function mobileManagerPage(): Promise<Page> {
+  assert(browser);
+  const page = await browser.newPage({
+    isMobile: true,
+    hasTouch: true,
+    colorScheme: "dark",
+    reducedMotion: "reduce",
+    viewport: { width: 412, height: 762 },
+  });
+  page.setDefaultTimeout(10_000);
+  return page;
+}
+
+test("the mobile manager opens the catalog despite a cached pre-upgrade add-on", async () => {
+  await using page = await mobileManagerPage();
+  // A cached response at the old URL can leave the current manager without its required services.
+  await page.route("**/sb-addons/**/common-manager-bundle.js", (route) =>
+    route.fulfill({ status: 204, contentType: "application/javascript" }),
+  );
+  await page.goto(origin);
+  const preview = page.locator("#storybook-preview-iframe");
+  await preview.or(page.getByTestId("manager-error-boundary")).waitFor();
+  expect(await preview.isVisible()).toBe(true);
+  await preview.contentFrame().getByRole("heading", { name: "Kitchen Sink", exact: true }).waitFor();
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(0);
+}, 30_000);
+
+test("the mobile manager keeps short errors in view and scrolls expanded details inside the panel", async () => {
+  await using page = await mobileManagerPage();
+  // Omit the service registration once so the real error screen can recover on reload.
+  await page.route(
+    "**/sb-addons/**/common-manager*.js",
+    (route) => route.fulfill({ status: 204, contentType: "application/javascript" }),
+    { times: 1 },
+  );
+  await page.goto(origin);
+  const panel = page.getByTestId("manager-error-boundary").locator(":scope > div");
+  const reload = panel.getByRole("link", { name: "Reload Storybook", exact: true });
+  const expand = panel.getByText("Expand error", { exact: true });
+  await expand.waitFor();
+  await page.evaluate(() => document.fonts.ready);
+  const height = await panel.evaluate((element) => element.clientHeight);
+  await page.setViewportSize({ width: 412, height: 369 });
+  expect(await panel.evaluate((element) => [element.clientHeight, element.scrollHeight])).toEqual([height, height]);
+  expect(await expand.evaluate((element) => element.getBoundingClientRect().bottom <= innerHeight)).toBe(true);
+
+  await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+  const contrast = await page.evaluate(
+    async () =>
+      (await window.axe.run(document.body, { runOnly: { type: "rule", values: ["color-contrast"] } })).violations,
+  );
+  expect(contrast).toEqual([]);
+
+  await expand.tap();
+  const collapse = panel.getByText("Collapse error", { exact: true });
+  await collapse.waitFor();
+  await panel.evaluate((element) => element.scrollTo(0, element.scrollHeight));
+  expect(await panel.evaluate((element) => element.scrollTop)).toBeGreaterThan(0);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBe(0);
+  await collapse.tap();
+  await reload.tap();
+  await page.locator("#storybook-preview-iframe").waitFor();
+}, 30_000);
+
 test("opening a phone story sizes the preview and shows the mobile navigation", async () => {
-  if (!browser) throw new Error("Preview browser was not started");
+  assert(browser);
   // Storybook caps the iframe height to the space left by the toolbar and addon panel.
   const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 1440, height: 1350 } });
   page.setDefaultTimeout(10_000);
@@ -140,7 +205,7 @@ test("published component metadata keeps the source location without disclosing 
 });
 
 test("standalone Docs renders generated props and interactive button examples", async () => {
-  if (!browser) throw new Error("Preview browser was not started");
+  assert(browser);
   const page = await browser.newPage({ reducedMotion: "reduce" });
   page.setDefaultTimeout(10_000);
   try {
@@ -160,7 +225,7 @@ test("standalone Docs renders generated props and interactive button examples", 
 }, 30_000);
 
 test("standalone Docs keeps control boundary demonstrations interactive without autoplay", async () => {
-  if (!browser) throw new Error("Preview browser was not started");
+  assert(browser);
   const page = await browser.newPage({ reducedMotion: "reduce" });
   page.setDefaultTimeout(10_000);
   try {
