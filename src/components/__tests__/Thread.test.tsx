@@ -1,4 +1,5 @@
 import type { ReactElement } from "react";
+import { SimpleImageAttachmentAdapter } from "@assistant-ui/react";
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { commands, page, userEvent } from "vitest/browser";
@@ -229,7 +230,7 @@ test.each(combinations)(
     await page.viewport(480, 650);
     const screen = await render(
       <ThemeProvider forcedTheme={mode} preset={preset}>
-        <NativeRuntimeFixture>
+        <NativeRuntimeFixture options={{ adapters: { attachments: new SimpleImageAttachmentAdapter() } }}>
           <Thread autoFocus={false} />
         </NativeRuntimeFixture>
       </ThemeProvider>,
