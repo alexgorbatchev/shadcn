@@ -1,21 +1,32 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { ListChecksIcon } from "lucide-react";
 import { Composer } from "../../../../assistant-ui/elements/Composer.js";
 import { ComposerBar } from "../../../../assistant-ui/elements/ComposerBar.js";
 import { ComposerInput } from "../../../../assistant-ui/elements/ComposerInput.js";
 import { ComposerMenu } from "../../../../assistant-ui/elements/ComposerMenu.js";
 import { ComposerMenuItem } from "../../../../assistant-ui/elements/ComposerMenuItem.js";
+import { ComposerCommandItem } from "../../../../assistant-ui/elements/ComposerCommandItem.js";
 import { expectInside } from "../geometry.js";
 const meta: Meta<typeof ComposerMenu> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerMenu",
   component: ComposerMenu,
   tags: ["autodocs", "test"],
-  args: { open: true, children: <ComposerMenuItem>Review change</ComposerMenuItem>, onClick: fn() },
+  args: {
+    open: true,
+    children: (
+      <ComposerCommandItem
+        command={{ name: "review", description: "Review changes", icon: ListChecksIcon }}
+        active={false}
+      />
+    ),
+    onClick: fn(),
+  },
   render: (args) => (
     <Composer>
       <ComposerMenu {...args} />
       <ComposerBar>
-        <ComposerInput aria-label="Message" placeholder="Message" />
+        <ComposerInput aria-label="Message" placeholder="Message" defaultValue={args.open ? "/rev" : ""} />
       </ComposerBar>
     </Composer>
   ),
@@ -36,8 +47,12 @@ async function expectInViewport(element: HTMLElement): Promise<void> {
 export const Open: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    const item = canvas.getByRole("button", { name: "Review change" });
+    const item = canvas.getByRole("button", { name: "/review Review changes" });
     await waitFor(() => expectInViewport(item));
+    const field = canvas.getByTestId("ComposerBar").getBoundingClientRect();
+    const popup = canvas.getByTestId("ComposerMenu").getBoundingClientRect();
+    await expect(popup.left).toBeCloseTo(field.left);
+    await expect(popup.right).toBeCloseTo(field.right);
     await userEvent.click(item);
     await expect(args.onClick).toHaveBeenCalledTimes(1);
   },
@@ -46,28 +61,31 @@ export const Closed: Story = {
   args: { open: false },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await waitFor(() => expect(canvas.getByText("Review change")).not.toBeVisible());
+    await waitFor(() => expect(canvas.getByText("Review changes")).not.toBeVisible());
     await userEvent.click(canvas.getByRole("textbox", { name: "Message" }));
     await expect(canvas.getByRole("textbox", { name: "Message" })).toHaveFocus();
     await userEvent.tab({ shift: true });
-    await expect(canvas.getByText("Review change")).not.toHaveFocus();
+    await expect(canvas.getByText("Review changes")).not.toHaveFocus();
   },
 };
 export const EndAligned: Story = {
   args: { align: "end" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await waitFor(() => expectInViewport(canvas.getByRole("button", { name: "Review change" })));
+    await waitFor(() => expectInViewport(canvas.getByRole("button", { name: "/review Review changes" })));
     const bounds = canvas.getByTestId("Composer").getBoundingClientRect();
     const menu = canvas.getByTestId("ComposerMenu").getBoundingClientRect();
-    await expect(menu.left).toBeGreaterThanOrEqual(bounds.left - 1);
-    await expect(menu.right).toBeLessThanOrEqual(bounds.right + 1);
+    await expect(menu.left).toBeCloseTo(bounds.left);
+    await expect(menu.right).toBeCloseTo(bounds.right);
   },
 };
 export const Scrollable: Story = {
   args: {
     children: Array.from({ length: 36 }, (_, index) => (
-      <ComposerMenuItem key={index}>Review change {index + 1}</ComposerMenuItem>
+      <ComposerMenuItem key={index}>
+        <ListChecksIcon aria-hidden="true" data-icon="inline-start" />
+        Review change {index + 1}
+      </ComposerMenuItem>
     )),
   },
   play: async ({ canvasElement }) => {

@@ -1,6 +1,8 @@
 import type { KeyboardEvent } from "react";
+import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "../../InputGroup.js";
 import { Button } from "../../Button.js";
+import { ScrollBar } from "../../ScrollArea.js";
 import type { JSX } from "react";
 import { useId, useRef, type ComponentProps } from "react";
 import { PinIcon, SearchIcon } from "lucide-react";
@@ -41,6 +43,8 @@ type ThreadSearchProps = Omit<
 const LISTBOX_ROLES = { popup: "listbox", group: "group", item: "option" } as const;
 // A listbox may hold only options, so results with a pin button beside them form a grid, the other popup a combobox allows.
 const GRID_ROLES = { popup: "grid", group: "rowgroup", item: "gridcell" } as const;
+const RESULT_FOCUS_SPACE = 2;
+
 export function ThreadSearch({
   threads,
   query,
@@ -55,7 +59,7 @@ export function ThreadSearch({
 }: ThreadSearchProps): JSX.Element {
   const listId = useId();
   const roles = onPinnedChange ? GRID_ROLES : LISTBOX_ROLES;
-  const listRef = useRef<HTMLDivElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const optionId = (id: string) => `${listId}-${id}`;
   const matches = threads.filter((thread) =>
     `${thread.title} ${thread.preview}`.toLowerCase().includes(query.toLowerCase()),
@@ -71,18 +75,24 @@ export function ThreadSearch({
     const at = ordered.findIndex((thread) => thread.id === activeId);
     // activeId can be filtered out by the query; start from the edge the key implies
     const from = at === -1 ? (delta > 0 ? -1 : 0) : at;
-    const next = ordered[(from + delta + ordered.length) % ordered.length];
+    const nextIndex = (from + delta + ordered.length) % ordered.length;
+    const next = ordered[nextIndex];
     if (!next) return false;
     onActiveChange(next.id);
-    const list = listRef.current;
-    const root = list?.getRootNode();
-    if (list && (root instanceof Document || root instanceof ShadowRoot)) {
+    const viewport = viewportRef.current;
+    const root = viewport?.getRootNode();
+    if (viewport && nextIndex === 0) {
+      viewport.scrollTop = 0;
+    } else if (viewport && (root instanceof Document || root instanceof ShadowRoot)) {
       const option = root.getElementById(optionId(next.id));
       if (option) {
-        const viewport = list.getBoundingClientRect();
-        const bounds = option.getBoundingClientRect();
-        if (bounds.top < viewport.top) list.scrollTop += bounds.top - viewport.top;
-        else if (bounds.bottom > viewport.bottom) list.scrollTop += bounds.bottom - viewport.bottom;
+        const frame = viewport.getBoundingClientRect();
+        const row = onPinnedChange ? (option.parentElement ?? option) : option;
+        const bounds = row.getBoundingClientRect();
+        const start = bounds.top - frame.top - RESULT_FOCUS_SPACE;
+        const end = bounds.bottom - frame.bottom + RESULT_FOCUS_SPACE;
+        if (start < 0) viewport.scrollTop += start;
+        else if (end > 0) viewport.scrollTop += end;
       }
     }
     return true;
@@ -106,7 +116,7 @@ export function ThreadSearch({
     const content = (
       <span className="flex w-full min-w-0 items-start gap-2">
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-          <span className="truncate text-base text-foreground">{thread.title}</span>
+          <span className="line-clamp-2 text-base wrap-anywhere whitespace-normal text-foreground">{thread.title}</span>
           <span className="truncate text-sm font-normal text-muted-foreground">{thread.preview}</span>
         </span>
         {thread.pinned && !onPinnedChange && (
@@ -171,6 +181,26 @@ export function ThreadSearch({
       </div>
     );
   };
+  const results = (
+    <>
+      {pinned.length > 0 && (
+        <div role={roles.group} aria-label="Pinned" className="flex flex-col gap-1">
+          <span aria-hidden className="px-control-x pt-1 text-sm text-muted-foreground">
+            Pinned
+          </span>
+          {pinned.map(row)}
+        </div>
+      )}
+      {groups.map((group) => (
+        <div key={group} role={roles.group} aria-label={group} className="flex flex-col gap-1">
+          <span aria-hidden className="px-control-x pt-1 text-sm text-muted-foreground">
+            {group}
+          </span>
+          {matches.filter((thread) => !thread.pinned && thread.group === group).map(row)}
+        </div>
+      ))}
+    </>
+  );
   return (
     <div
       data-testid="ThreadSearch"
@@ -184,6 +214,7 @@ export function ThreadSearch({
           <SearchIcon aria-hidden="true" />
         </InputGroupAddon>
         <InputGroupInput
+          className="focus-visible:not-aria-invalid:ring-0"
           value={query}
           readOnly={!onQueryChange}
           onChange={(event) => onQueryChange?.(event.target.value)}
@@ -199,34 +230,27 @@ export function ThreadSearch({
         />
       </InputGroup>
 
-      <div
-        id={listId}
-        ref={listRef}
-        role={roles.popup}
-        aria-label="Threads"
-        className={cn(
-          "flex min-h-0 flex-col gap-1.5",
-          variant === "scrollable" && "-mx-0.5 overflow-y-auto p-0.5 [&>*]:shrink-0",
-        )}
-      >
-        {pinned.length > 0 && (
-          <div role={roles.group} aria-label="Pinned" className="flex flex-col gap-1">
-            <span aria-hidden className={"px-control-x pt-1 text-sm text-muted-foreground"}>
-              Pinned
-            </span>
-            {pinned.map(row)}
-          </div>
-        )}
-
-        {groups.map((group) => (
-          <div key={group} role={roles.group} aria-label={group} className="flex flex-col gap-1">
-            <span aria-hidden className={"px-control-x pt-1 text-sm text-muted-foreground"}>
-              {group}
-            </span>
-            {matches.filter((thread) => !thread.pinned && thread.group === group).map(row)}
-          </div>
-        ))}
-      </div>
+      {variant === "scrollable" ? (
+        <ScrollAreaPrimitive.Root className="relative -mx-0.5 flex min-h-0 flex-col">
+          <ScrollAreaPrimitive.Viewport
+            id={listId}
+            ref={viewportRef}
+            role={roles.popup}
+            aria-label="Threads"
+            tabIndex={-1}
+            className="min-h-0 scroll-py-0.5 px-0.5 data-has-overflow-y:pe-3"
+          >
+            <ScrollAreaPrimitive.Content className="flex min-w-0! flex-col gap-1.5 py-0.5">
+              {results}
+            </ScrollAreaPrimitive.Content>
+          </ScrollAreaPrimitive.Viewport>
+          <ScrollBar className="absolute inset-y-0 end-0 rounded-full bg-muted [&_[data-slot=scroll-area-thumb]]:bg-muted-foreground" />
+        </ScrollAreaPrimitive.Root>
+      ) : (
+        <div id={listId} role={roles.popup} aria-label="Threads" className="flex min-h-0 flex-col gap-1.5">
+          {results}
+        </div>
+      )}
 
       {matches.length === 0 && (
         <span role="status" className="text-muted-foreground px-2 py-4 text-center text-sm">

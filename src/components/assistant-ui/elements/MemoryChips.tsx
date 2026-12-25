@@ -10,8 +10,10 @@ export interface IMemoryChip {
   text: string;
   change: MemoryChange;
 }
+const MEMORY_CHANGE_LABEL: Record<MemoryChange, string> = { added: "Added", updated: "Updated", existing: "Saved" };
+
 export function MemoryChips({ chips, onForget, ...props }: IMemoryChipsProps): JSX.Element {
-  const fresh = chips.filter((chip) => chip.change !== "existing").length;
+  const changeCount = chips.filter((chip) => chip.change !== "existing").length;
   return (
     <div
       data-testid="MemoryChips"
@@ -21,7 +23,9 @@ export function MemoryChips({ chips, onForget, ...props }: IMemoryChipsProps): J
     >
       <div className="flex items-center gap-1.5">
         <BrainIcon aria-hidden="true" className={cn("size-4")} />
-        <span className="text-sm text-muted-foreground">{fresh > 0 ? `remembered ${fresh}` : "memory"}</span>
+        <span className="text-sm text-muted-foreground">
+          {changeCount === 0 ? "Memory" : `Memory · ${changeCount} ${changeCount === 1 ? "change" : "changes"}`}
+        </span>
       </div>
 
       <div className="flex flex-wrap gap-1.5">
@@ -36,7 +40,10 @@ export function MemoryChips({ chips, onForget, ...props }: IMemoryChipsProps): J
                 : "border-transparent bg-primary/15 text-primary",
             )}
           >
-            <span className="min-w-0 break-words">{chip.text}</span>
+            <span className="min-w-0 break-words">
+              <span className="text-muted-foreground">{MEMORY_CHANGE_LABEL[chip.change]}: </span>
+              {chip.text}
+            </span>
             {onForget && (
               <Button
                 type="button"

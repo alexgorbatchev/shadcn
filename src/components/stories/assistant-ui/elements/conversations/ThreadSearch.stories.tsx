@@ -132,21 +132,29 @@ export const KeyboardScrollInShadowRoot: Story = {
     const canvas = within(content);
     const panel = canvas.getByTestId("ThreadSearch");
     const input = canvas.getByRole("combobox", { name: "Search threads" });
-    const results = canvas.getByRole("listbox", { name: "Threads" });
+    const viewport = canvas.getByRole("listbox", { name: "Threads" });
     await userEvent.click(input);
     const inputTop = input.getBoundingClientRect().top;
     await userEvent.keyboard("{ArrowUp}");
     const last = canvas.getByRole("option", { name: "Thread 23 Conversation 23" });
     await expect(last).toHaveAttribute("aria-selected", "true");
-    await waitFor(() => expect(results.scrollTop).toBeGreaterThan(0));
-    await expectInside(last, results);
+    await waitFor(() => expect(viewport.scrollTop).toBeGreaterThan(0));
+    await expectInside(last, viewport);
+    await expect(viewport.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(
+      2,
+    );
     await expectInside(input, panel);
     await expect(input.getBoundingClientRect().top).toBeCloseTo(inputTop);
 
     await userEvent.keyboard("{ArrowDown}");
     const first = canvas.getByRole("option", { name: "Thread 0 Conversation 0" });
     await expect(first).toHaveAttribute("aria-selected", "true");
-    await expectInside(first, results);
+    await expectInside(first, viewport);
+    await expect(viewport.scrollTop).toBe(0);
+    await expectInside(canvas.getByText("Today"), viewport);
+    await expect(first.getBoundingClientRect().top - viewport.getBoundingClientRect().top).toBeGreaterThanOrEqual(2);
     await expect(input.getBoundingClientRect().top).toBeCloseTo(inputTop);
+    await expect(host.shadowRoot?.activeElement).toBe(input);
+    await expect(content.querySelector('[data-slot="scroll-area-thumb"]')).toBeVisible();
   },
 };

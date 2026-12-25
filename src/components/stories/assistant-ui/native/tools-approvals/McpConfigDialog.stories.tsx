@@ -33,9 +33,14 @@ export const CancelForm: Story = {
     await waitFor(() => expect(dialog).toBeVisible());
     await userEvent.click(canvas.getByRole("button", { name: "Add server" }));
     await expect(canvas.getByRole("textbox", { name: "Name" })).toBeVisible();
-    await userEvent.click(canvas.getByRole("button", { name: "Close form" }));
+    const form = within(dialog);
+    await expect(form.queryByRole("button", { name: "Close form" })).not.toBeInTheDocument();
+    await userEvent.click(form.getByRole("button", { name: "Cancel" }));
     await waitFor(() => expect(canvas.queryByRole("textbox", { name: "Name" })).not.toBeInTheDocument());
     await waitFor(() => expect(canvas.getByRole("button", { name: "Add server" })).toHaveFocus());
+    await expect(dialog).toBeVisible();
+    await userEvent.click(form.getByRole("button", { name: "Close", exact: true }));
+    await waitFor(() => expect(dialog).not.toBeInTheDocument());
   },
 };
 export const AuthFields: Story = {

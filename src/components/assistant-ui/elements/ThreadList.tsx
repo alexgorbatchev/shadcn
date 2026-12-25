@@ -38,12 +38,12 @@ function ThreadActions({ title, onRename, onDelete }: IThreadActionsProps): JSX.
     <>
       <div className={cn("items-center gap-control-gap", hasBoth ? "hidden @sm/thread-list:flex" : "flex")}>
         {onRename && (
-          <Button type="button" aria-label={`Rename ${title}`} onClick={onRename} variant="ghost" size="icon-sm">
+          <Button type="button" aria-label={`Rename ${title}`} onClick={onRename} variant="outline" size="icon-sm">
             <PencilIcon aria-hidden="true" />
           </Button>
         )}
         {onDelete && (
-          <Button type="button" aria-label={`Delete ${title}`} onClick={onDelete} variant="ghost" size="icon-sm">
+          <Button type="button" aria-label={`Delete ${title}`} onClick={onDelete} variant="outline" size="icon-sm">
             <Trash2Icon aria-hidden="true" />
           </Button>
         )}
@@ -53,6 +53,7 @@ function ThreadActions({ title, onRename, onDelete }: IThreadActionsProps): JSX.
           <ActionsMenu
             label={`Actions for ${title}`}
             size="icon-sm"
+            variant="outline"
             items={
               <>
                 <DropdownMenuItem onClick={onRename}>

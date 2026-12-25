@@ -2,6 +2,7 @@ import { Switch } from "../../Switch.js";
 import { ToggleGroup, ToggleGroupItem } from "../../ToggleGroup.js";
 import { Textarea } from "../../Textarea.js";
 import { Slider } from "../../Slider.js";
+import { Label } from "../../Label.js";
 import type { JSX } from "react";
 type SettingsPanelProps = Omit<
   ComponentProps<"div">,
@@ -51,6 +52,7 @@ export function SettingsPanel({
   ...props
 }: SettingsPanelProps): JSX.Element {
   const modelLabelId = useId();
+  const systemPromptId = useId();
   return (
     <div
       data-testid="SettingsPanel"
@@ -92,13 +94,19 @@ export function SettingsPanel({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <span className="text-sm text-muted-foreground">System prompt</span>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+          <Label htmlFor={systemPromptId} className="text-sm text-muted-foreground">
+            System prompt
+          </Label>
+          {!onSystemPromptChange && <span className="text-sm text-muted-foreground">Read only</span>}
+        </div>
         <Textarea
+          id={systemPromptId}
+          className="[&[readonly]:not(:disabled)]:not-focus-visible:not-aria-invalid:border-input"
           value={systemPrompt}
           readOnly={!onSystemPromptChange}
           onChange={(event) => onSystemPromptChange?.(event.target.value)}
           rows={3}
-          aria-label="System prompt"
         />
       </div>
 

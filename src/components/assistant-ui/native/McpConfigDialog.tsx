@@ -311,14 +311,7 @@ const AddServerForm: FC<AddServerFormContract> = ({ onClose }) => {
   return (
     <McpAddFormPrimitive.Root onSubmitted={onClose} onCancel={onClose}>
       <div className="aui-mcp-add-form flex flex-col gap-3 rounded-md border p-3">
-        <div className="flex items-center justify-between">
-          <h4 className="text-sm font-medium">New server</h4>
-          <McpAddFormPrimitive.Cancel asChild>
-            <Button type="button" variant="outline" size="icon" hitArea="large" aria-label="Close form">
-              <XIcon aria-hidden="true" />
-            </Button>
-          </McpAddFormPrimitive.Cancel>
-        </div>
+        <h4 className="text-sm font-medium">New server</h4>
         <FormRow label="Name" htmlFor={fieldIds.name}>
           <McpAddFormPrimitive.NameField autoFocus id={fieldIds.name} asChild>
             <McpTextField placeholder="My MCP server" onInvalidChange={setHasFieldError} />

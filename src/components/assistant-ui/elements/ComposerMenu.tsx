@@ -33,7 +33,7 @@ export const ComposerMenu = forwardRef<HTMLDivElement, IComposerMenuProps>(funct
       style={fit ? { maxHeight: fit.maxHeight, maxWidth: fit.maxWidth, translate: `${fit.shift}px 0` } : undefined}
       className={cn(
         floating,
-        "absolute z-10 flex w-72 flex-col rounded-md",
+        "absolute z-10 flex w-full flex-col rounded-md",
         fit?.side === "bottom" ? "top-full mt-2" : "bottom-full mb-2",
         align === "start" ? "start-0" : "end-0",
         "transition-opacity duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] motion-reduce:transition-none",

@@ -62,6 +62,11 @@ export const ReadOnlyModel: Story = {
     await expect(models.getByText("Fast")).toHaveAttribute("aria-current", "true");
     await expect(models.getByText("Deep")).not.toHaveAttribute("aria-current");
     await expect(models.queryByRole("button")).not.toBeInTheDocument();
-    await expect(within(canvasElement).getByRole("textbox", { name: "System prompt" })).toHaveAttribute("readonly");
+    const canvas = within(canvasElement);
+    await expect(canvas.getByText("Read only")).toBeVisible();
+    const prompt = canvas.getByRole("textbox", { name: "System prompt" });
+    await expect(prompt).toHaveAttribute("readonly");
+    await userEvent.type(prompt, "!");
+    await expect(prompt).toHaveValue("Review project source");
   },
 };

@@ -20,7 +20,8 @@ type Story = StoryObj<typeof MemoryChips>;
 export const Changes: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    await waitFor(() => expect(canvas.getByText("remembered 2")).toBeVisible());
+    await waitFor(() => expect(canvas.getByText("Memory · 2 changes")).toBeVisible());
+    for (const change of ["Added:", "Updated:", "Saved:"]) await expect(canvas.getByText(change)).toBeVisible();
     for (const button of canvas.getAllByRole("button")) await expectInside(button, button.parentElement!);
     await userEvent.click(canvas.getByRole("button", { name: 'Forget "Prefers TypeScript"' }));
     await expect(args.onForget).toHaveBeenCalledTimes(1);
@@ -33,7 +34,7 @@ export const Existing: Story = {
   args: { chips: [{ id: "editor", text: "Uses Neovim", change: "existing" }], onForget: undefined },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await waitFor(() => expect(canvas.getByText("memory")).toBeVisible());
+    await waitFor(() => expect(canvas.getByText("Memory")).toBeVisible());
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
     const text = canvas.getByText("Uses Neovim");
     const label = text.getBoundingClientRect();
@@ -45,7 +46,7 @@ export const Empty: Story = {
   args: { chips: [] },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await waitFor(() => expect(canvas.getByText("memory")).toBeVisible());
+    await waitFor(() => expect(canvas.getByText("Memory")).toBeVisible());
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
   },
 };

@@ -36,6 +36,7 @@ export function ConversationSearch({
             <SearchIcon aria-hidden="true" />
           </InputGroupAddon>
           <InputGroupInput
+            className="focus-visible:not-aria-invalid:ring-0"
             value={query}
             readOnly={!onQueryChange}
             onChange={(event) => onQueryChange?.(event.target.value)}
