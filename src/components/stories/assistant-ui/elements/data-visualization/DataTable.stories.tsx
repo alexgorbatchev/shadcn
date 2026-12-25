@@ -31,9 +31,38 @@ const meta: Meta<typeof DataTable> = {
 export default meta;
 type Story = StoryObj<typeof DataTable>;
 
+async function exerciseCardSorting(canvasElement: HTMLElement, initial: "unsorted" | "descending") {
+  const cards = within(canvasElement);
+  const sortRows = await cards.findByRole("button", { name: /^Sort rows/ });
+  const firstCard = () => within(cards.getByRole("list", { name: "Rows" })).getAllByRole("listitem")[0];
+  const page = within(canvasElement.ownerDocument.body);
+  async function choose(item: string, label: string, firstName: string) {
+    await userEvent.click(sortRows);
+    const menu = await page.findByRole("menu", { name: "Sort rows" });
+    await userEvent.click(within(menu).getByRole("menuitem", { name: item }));
+    // Clear sorting removes itself immediately. Count stays in the closing menu until the exit finishes.
+    await waitFor(() => expect(menu).not.toBeInTheDocument());
+    await expect(sortRows).toHaveTextContent(label);
+    await expect(firstCard()).toHaveTextContent(firstName);
+  }
+  if (initial === "descending") {
+    await expect(sortRows).toHaveTextContent("Count descending");
+    await expect(firstCard()).toHaveTextContent("Alpha");
+    await choose("Clear sorting", "Sort rows", "Bravo");
+  }
+  await choose("Count", "Count ascending", "Bravo");
+  await choose("Count", "Count descending", "Alpha");
+  if (initial === "unsorted") await choose("Clear sorting", "Sort rows", "Bravo");
+}
+
 export const Sort: Story = {
   play: async ({ args, canvasElement }) => {
-    const table = within(canvasElement).getByRole("table", { name: "Project activity" });
+    const table = within(canvasElement).queryByRole("table", { name: "Project activity" });
+    if (!table) {
+      await exerciseCardSorting(canvasElement, "unsorted");
+      await expect(args.onSortChange).toHaveBeenLastCalledWith(null);
+      return;
+    }
     const canvas = within(table);
     const sort = canvas.getByRole("button", { name: "Sort by Count" });
     await userEvent.click(sort);
@@ -57,25 +86,7 @@ export const Sort: Story = {
     const originalWidth = frame.style.width;
     try {
       frame.style.width = "320px";
-      const cards = within(canvasElement);
-      const sortRows = await cards.findByRole("button", { name: /^Sort rows/ });
-      const firstCard = () => within(cards.getByRole("list", { name: "Rows" })).getAllByRole("listitem")[0];
-      const page = within(canvasElement.ownerDocument.body);
-      await expect(sortRows).toHaveTextContent("Count descending");
-      await expect(firstCard()).toHaveTextContent("Alpha");
-      for (const [item, label, name] of [
-        ["Clear sorting", "Sort rows", "Bravo"],
-        ["Count", "Count ascending", "Bravo"],
-        ["Count", "Count descending", "Alpha"],
-      ]) {
-        await userEvent.click(sortRows);
-        const option = await page.findByRole("menuitem", { name: item });
-        await userEvent.click(option);
-        // The closing popup still has an identically named item until its exit finishes.
-        await waitFor(() => expect(option).not.toBeInTheDocument());
-        await expect(sortRows).toHaveTextContent(label);
-        await expect(firstCard()).toHaveTextContent(name);
-      }
+      await exerciseCardSorting(canvasElement, "descending");
     } finally {
       frame.style.width = originalWidth;
     }

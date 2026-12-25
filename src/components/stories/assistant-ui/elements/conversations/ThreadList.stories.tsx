@@ -1,6 +1,5 @@
-import { within } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent } from "storybook/test";
+import { expect, fn, userEvent, within } from "storybook/test";
 import { ThreadList } from "../../../../assistant-ui/elements/ThreadList.js";
 import { expectInOrder, expectSameEnd } from "../geometry.js";
 const meta: Meta<typeof ThreadList> = {
@@ -11,6 +10,21 @@ const meta: Meta<typeof ThreadList> = {
 };
 export default meta;
 type Story = StoryObj<typeof ThreadList>;
+
+async function expectRowActions(canvasElement: HTMLElement, title: HTMLElement) {
+  const canvas = within(canvasElement);
+  const menu = canvas.queryByRole("button", { name: `Actions for ${title.textContent}` });
+  if (menu) {
+    await expectInOrder(title, menu);
+    return;
+  }
+  await expectInOrder(
+    title,
+    canvas.getByRole("button", { name: `Rename ${title.textContent}` }),
+    canvas.getByRole("button", { name: `Delete ${title.textContent}` }),
+  );
+}
+
 export const Default: Story = {
   args: {
     threads: [
@@ -30,11 +44,7 @@ export const Default: Story = {
     await expect(canvas.getByText("Conversations")).toBeVisible();
     await expectSameEnd(today, canvas.getByText("Yesterday"));
     // The focused row shows its actions, and its title makes room for them.
-    await expectInOrder(
-      canvas.getByText("API design"),
-      canvas.getByRole("button", { name: "Rename API design" }),
-      canvas.getByRole("button", { name: "Delete API design" }),
-    );
+    await expectRowActions(canvasElement, canvas.getByText("API design"));
   },
 };
 /** A title longer than the row ends before the actions that appear over the row's end. */
@@ -46,11 +56,7 @@ export const LongTitle: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /^Investigate/ }));
-    await expectInOrder(
-      canvas.getByText(/^Investigate/),
-      canvas.getByRole("button", { name: /^Rename/ }),
-      canvas.getByRole("button", { name: /^Delete/ }),
-    );
+    await expectRowActions(canvasElement, canvas.getByText(/^Investigate/));
   },
 };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };
@@ -82,6 +88,15 @@ export const ActionsWithoutSelection: Story = {
   args: { ...RenameOnly.args, onDelete: fn() },
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
+    const menu = canvas.queryByRole("button", { name: "Actions for Workspace review" });
+    if (menu) {
+      await expectInOrder(canvas.getByText("Workspace review"), menu);
+      await userEvent.click(menu);
+      const page = within(canvasElement.ownerDocument.body);
+      await userEvent.click(await page.findByRole("menuitem", { name: "Delete" }));
+      await expect(args.onDelete).toHaveBeenCalledWith(0);
+      return;
+    }
     const remove = canvas.getByRole("button", { name: "Delete Workspace review" });
     await userEvent.click(remove);
     await expect(args.onDelete).toHaveBeenCalledWith(0);
