@@ -91,6 +91,7 @@ function panesOf(canvasElement: HTMLElement): { root: DOMRect; thread: HTMLEleme
 }
 
 export const FillSideBySide: Story = {
+  parameters: { wide: true },
   decorators: [
     (Story) => (
       <div
@@ -151,6 +152,7 @@ export const FillStacked: Story = {
 };
 
 export const CardSize: Story = {
+  parameters: { wide: true },
   decorators: [
     (Story) => (
       <div className="relative left-1/2 w-[min(960px,calc(100vw-3rem))] -translate-x-1/2">

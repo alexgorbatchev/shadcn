@@ -21,7 +21,9 @@ export const Changes: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText("Memory · 2 changes")).toBeVisible());
-    for (const change of ["Added:", "Updated:", "Saved:"]) await expect(canvas.getByText(change)).toBeVisible();
+    await waitFor(() => {
+      for (const change of ["Added:", "Updated:", "Saved:"]) expect(canvas.getByText(change)).toBeVisible();
+    });
     for (const button of canvas.getAllByRole("button")) await expectInside(button, button.parentElement!);
     await userEvent.click(canvas.getByRole("button", { name: 'Forget "Prefers TypeScript"' }));
     await expect(args.onForget).toHaveBeenCalledTimes(1);

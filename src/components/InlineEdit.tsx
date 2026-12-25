@@ -90,7 +90,7 @@ export function InlineEdit({
               analytics={false}
               ref={input}
               density={density}
-              className="h-[calc(1lh+4px)] rounded-none border-0 px-0.5 py-0 text-[length:inherit] leading-[inherit] focus-visible:not-aria-invalid:ring-2 focus-visible:not-aria-invalid:ring-inset forced-colors:focus-visible:not-aria-invalid:outline-2 forced-colors:focus-visible:not-aria-invalid:-outline-offset-2 forced-colors:focus-visible:not-aria-invalid:outline-[Highlight]"
+              className="h-[1lh] rounded-none border-0 px-0.5 py-0 text-[length:inherit] leading-[inherit] focus-visible:not-aria-invalid:ring-2 focus-visible:not-aria-invalid:ring-inset forced-colors:focus-visible:not-aria-invalid:outline-2 forced-colors:focus-visible:not-aria-invalid:-outline-offset-2 forced-colors:focus-visible:not-aria-invalid:outline-[Highlight]"
               aria-label={label}
               aria-invalid={Boolean(error)}
               aria-errormessage={error ? errorId : undefined}

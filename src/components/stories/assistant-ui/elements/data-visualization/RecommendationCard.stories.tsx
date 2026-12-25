@@ -38,6 +38,7 @@ export const Default: Story = {
   },
 };
 export const CustomActions: Story = {
+  parameters: { wide: true },
   args: {
     ...Default.args,
     question: "Harbor noodle bar",

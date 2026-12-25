@@ -195,6 +195,7 @@ function Example({ isComposed = false, isConstrained = false }: { isComposed?: b
                     render={
                       <TreeItem
                         item={item}
+                        expandOn="doubleClick"
                         endEnhancer={
                           <Button size="sm" variant="ghost" onClick={action}>
                             <EllipsisIcon data-icon="inline-start" />

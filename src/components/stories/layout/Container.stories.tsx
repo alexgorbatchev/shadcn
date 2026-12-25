@@ -91,6 +91,7 @@ export const SignInPage: Story = {
 };
 
 export const DefaultWidth: Story = {
+  parameters: { wide: true },
   args: { width: undefined, padding: undefined },
   decorators: [
     (Story) => (

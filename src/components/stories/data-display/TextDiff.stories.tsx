@@ -84,6 +84,7 @@ export const EveryLine: Story = {
 
 /** From 560 px of its own width the versions sit side by side, each under its label. */
 export const SideBySide: Story = {
+  parameters: { wide: true },
   render: (args) => (
     <div className="w-[800px]">
       <TextDiff {...args} />
