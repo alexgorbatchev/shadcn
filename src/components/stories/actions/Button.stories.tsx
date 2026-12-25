@@ -209,12 +209,21 @@ export const Disabled: Story = {
 };
 export const WithIcon: Story = {
   tags: ["visual"],
-  play: Default.play,
+  play: async (context) => {
+    await Default.play?.(context);
+    const button = within(context.canvasElement).getByRole("button", { name: "Next" });
+    const arrow = button.querySelector("svg");
+    const text = Array.from(button.childNodes).find((child) => child.textContent?.trim() === "Next");
+    if (!arrow || !text) throw new Error("Next arrow or label missing");
+    const label = button.ownerDocument.createRange();
+    label.selectNodeContents(text);
+    await expect(arrow.getBoundingClientRect().right).toBeLessThan(label.getBoundingClientRect().left);
+  },
   args: {
     children: (
       <>
+        <ArrowRightIcon aria-hidden data-icon="inline-start" />
         Next
-        <ArrowRightIcon data-icon="inline-end" />
       </>
     ),
   },
