@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/providers/PortalProvider
 Source: src/components/stories/providers/PortalProvider.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/providers/PortalProvider.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/PortalProvider.stories.tsx)
 
 ## Public imports
 

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/CodeRunner
 Source: src/components/stories/assistant-ui/elements/code-diffs/CodeRunner.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/assistant-ui/elements/code-diffs/CodeRunner.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/CodeRunner.stories.tsx)
 
 ## Public imports
 

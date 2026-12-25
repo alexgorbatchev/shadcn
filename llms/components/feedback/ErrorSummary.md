@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/feedback/ErrorSummary
 Source: src/components/stories/feedback/ErrorSummary.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/feedback/ErrorSummary.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/ErrorSummary.stories.tsx)
 
 ## Public imports
 

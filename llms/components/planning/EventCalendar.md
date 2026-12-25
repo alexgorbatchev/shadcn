@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/planning/EventCalendar
 Source: src/components/stories/planning/EventCalendar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/planning/EventCalendar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/planning/EventCalendar.stories.tsx)
 
 ## Public imports
 

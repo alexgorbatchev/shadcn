@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/StarRating
 Source: src/components/stories/forms/StarRating.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/forms/StarRating.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/StarRating.stories.tsx)
 
 ## Public imports
 

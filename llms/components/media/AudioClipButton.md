@@ -5,7 +5,7 @@ AudioClipButton plays a short clip and stops it again, for rows and lists. Nothi
 Story: @alexgorbatchev/shadcn/components/media/AudioClipButton
 Source: src/components/stories/media/AudioClipButton.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/media/AudioClipButton.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/media/AudioClipButton.stories.tsx)
 
 ## Public imports
 

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/LinkDialog
 Source: src/components/stories/overlays/LinkDialog.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/overlays/LinkDialog.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/LinkDialog.stories.tsx)
 
 ## Public imports
 
@@ -98,6 +98,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    globals: { viewport: { value: "mobile1", isRotated: false } },
     beforeEach: () => withShareSheet(() => Promise.resolve())
 }
 ```

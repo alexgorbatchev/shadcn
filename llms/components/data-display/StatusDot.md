@@ -5,7 +5,7 @@ StatusDot marks something new or waiting with a small SVG dot in `currentColor`,
 Story: @alexgorbatchev/shadcn/components/data-display/StatusDot
 Source: src/components/stories/data-display/StatusDot.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/data-display/StatusDot.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/StatusDot.stories.tsx)
 
 ## Public imports
 

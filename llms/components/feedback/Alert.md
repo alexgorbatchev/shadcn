@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/feedback/Alert
 Source: src/components/stories/feedback/Alert.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/feedback/Alert.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/Alert.stories.tsx)
 
 ## Public imports
 
@@ -456,6 +456,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    globals: { viewport: { value: "phone", isRotated: false } },
     render: () => (<Alert variant="warning">
       <TriangleAlertIcon aria-hidden="true"/>
       <AlertTitle>Recognition is not set up</AlertTitle>

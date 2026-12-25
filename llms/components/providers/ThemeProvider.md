@@ -5,7 +5,7 @@ The preview decorator owns one document-wide ThemeProvider. These controls chang
 Story: @alexgorbatchev/shadcn/components/providers/ThemeProvider
 Source: src/components/stories/providers/ThemeProvider.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/providers/ThemeProvider.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/ThemeProvider.stories.tsx)
 
 ## Public imports
 

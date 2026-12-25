@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/conversations/MessageTiming
 Source: src/components/stories/assistant-ui/native/conversations/MessageTiming.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/assistant-ui/native/conversations/MessageTiming.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/conversations/MessageTiming.stories.tsx)
 
 ## Public imports
 

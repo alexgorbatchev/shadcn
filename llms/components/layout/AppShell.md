@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/layout/AppShell
 Source: src/components/stories/layout/AppShell.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/layout/AppShell.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/AppShell.stories.tsx)
 
 ## Public imports
 
@@ -245,7 +245,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { topBar: false, header: undefined }
+    args: { topBar: false, header: undefined },
+    globals: { viewport: { value: "phone", isRotated: false } }
 }
 ```
 
@@ -268,7 +269,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         footer: undefined,
         tabs: ["home", "search"],
         moreContent: <Text>Appearance</Text>,
-    }
+    },
+    globals: { viewport: { value: "phone", isRotated: false } }
 }
 ```
 
@@ -284,6 +286,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         topBar: false,
         header: "Settings",
         tabs: ["home"],
-    }
+    },
+    globals: { viewport: { value: "phone", isRotated: false } }
 }
 ```

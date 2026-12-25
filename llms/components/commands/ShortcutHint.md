@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/commands/ShortcutHint
 Source: src/components/stories/commands/ShortcutHint.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/commands/ShortcutHint.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/commands/ShortcutHint.stories.tsx)
 
 ## Public imports
 

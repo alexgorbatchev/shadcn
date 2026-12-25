@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/messaging/Attachment
 Source: src/components/stories/messaging/Attachment.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/messaging/Attachment.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/messaging/Attachment.stories.tsx)
 
 ## Public imports
 

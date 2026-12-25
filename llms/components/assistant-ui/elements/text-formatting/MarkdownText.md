@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/text-formatting/MarkdownText
 Source: src/components/stories/assistant-ui/elements/text-formatting/MarkdownText.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/assistant-ui/elements/text-formatting/MarkdownText.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/text-formatting/MarkdownText.stories.tsx)
 
 ## Public imports
 

@@ -5,7 +5,7 @@ Quote marks text quoted from elsewhere, such as the passage a comment targets or
 Story: @alexgorbatchev/shadcn/components/data-display/Quote
 Source: src/components/stories/data-display/Quote.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/data-display/Quote.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Quote.stories.tsx)
 
 ## Public imports
 

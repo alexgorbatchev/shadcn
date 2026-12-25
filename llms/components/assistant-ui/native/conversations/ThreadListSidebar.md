@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/conversations/ThreadListSidebar
 Source: src/components/stories/assistant-ui/native/conversations/ThreadListSidebar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/assistant-ui/native/conversations/ThreadListSidebar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/conversations/ThreadListSidebar.stories.tsx)
 
 ## Public imports
 

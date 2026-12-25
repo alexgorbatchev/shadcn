@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/feedback/PageMessage
 Source: src/components/stories/feedback/PageMessage.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/feedback/PageMessage.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/PageMessage.stories.tsx)
 
 ## Public imports
 

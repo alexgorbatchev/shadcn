@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/Toolbar
 Source: src/components/stories/actions/Toolbar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/actions/Toolbar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/actions/Toolbar.stories.tsx)
 
 ## Public imports
 

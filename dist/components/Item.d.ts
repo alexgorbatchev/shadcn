@@ -19,17 +19,16 @@ type ItemMediaProps = ComponentProps<"div"> & VariantProps<typeof itemMediaVaria
 declare function ItemMedia({ density, className, variant, ...props }: ItemMediaProps): ReactElement;
 type ItemContentProps = ComponentProps<"div"> & IDensityProps;
 declare function ItemContent({ density, className, ...props }: ItemContentProps): ReactElement;
-type ItemTitleProps = ComponentProps<"div"> & IDensityProps & {
-    /** Keep the complete title visible, including long unbroken names. */
+interface IItemTextProps extends IDensityProps {
+    /** Keep the complete text visible, including long unbroken names. Descriptions otherwise clamp to two lines. */
     wrap?: boolean;
+}
+type ItemTitleProps = ComponentProps<"div"> & IItemTextProps & {
     /** Clip to a single line with an ellipsis only when the title overflows its available width. */
     truncate?: boolean;
 };
 declare function ItemTitle({ density, className, wrap, truncate, children, ...props }: ItemTitleProps): ReactElement;
-type ItemDescriptionProps = ComponentProps<"p"> & IDensityProps & {
-    /** Keep every line of the description visible instead of clamping it to two lines. */
-    wrap?: boolean;
-};
+type ItemDescriptionProps = ComponentProps<"p"> & IItemTextProps;
 declare function ItemDescription({ density, className, wrap, ...props }: ItemDescriptionProps): ReactElement;
 type ItemActionsProps = ComponentProps<"div"> & IDensityProps;
 declare function ItemActions({ density, className, ...props }: ItemActionsProps): ReactElement;

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/DataGridSelectHeader
 Source: src/components/stories/data-display/DataGridSelectHeader.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/data-display/DataGridSelectHeader.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/DataGridSelectHeader.stories.tsx)
 
 ## Public imports
 

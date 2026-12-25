@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/navigation/Sidebar
 Source: src/components/stories/navigation/Sidebar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/navigation/Sidebar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/Sidebar.stories.tsx)
 
 ## Public imports
 
@@ -292,7 +292,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    globals: { preset: "devhost" },
+    globals: { preset: "devhost", viewport: { value: "phone", isRotated: false } },
     render: (args) => (<SidebarProvider density="compact">
       <Layout {...args}/>
     </SidebarProvider>)
@@ -303,7 +303,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    globals: { preset: "devhost" },
+    globals: { preset: "devhost", viewport: { value: "phone", isRotated: false } },
     render: (args) => (<SidebarProvider density="compact">
       <Layout {...args}/>
     </SidebarProvider>),
@@ -315,7 +315,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    globals: { preset: "devhost" },
+    globals: { preset: "devhost", viewport: { value: "phone", isRotated: false } },
     render: (args) => (<DirectionProvider direction="rtl">
       <SidebarProvider>
         <Layout {...args}/>

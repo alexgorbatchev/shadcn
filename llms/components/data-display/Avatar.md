@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/Avatar
 Source: src/components/stories/data-display/Avatar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/data-display/Avatar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Avatar.stories.tsx)
 
 ## Public imports
 

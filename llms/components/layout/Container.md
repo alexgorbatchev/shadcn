@@ -5,7 +5,7 @@ Container centers a column with a maximum width: xs 20rem, sm 24rem, md 42rem, l
 Story: @alexgorbatchev/shadcn/components/layout/Container
 Source: src/components/stories/layout/Container.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/layout/Container.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/Container.stories.tsx)
 
 ## Public imports
 
