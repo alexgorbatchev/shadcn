@@ -279,7 +279,11 @@ export const InteractiveLegend: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvasElement.querySelectorAll(".recharts-bar-rectangle path").length).toBe(2));
-    await userEvent.click(canvas.getByRole("button", { name: "Desktop" }));
+    const desktop = canvas.getByRole("button", { name: "Desktop" });
+    await expect(desktop.getBoundingClientRect().height).toBeGreaterThan(
+      Number.parseFloat(getComputedStyle(desktop).fontSize),
+    );
+    await userEvent.click(desktop);
     await waitFor(() => expect(canvasElement.querySelectorAll(".recharts-bar-rectangle path").length).toBe(0));
     await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(canvasElement.querySelectorAll(".recharts-bar-rectangle path").length).toBe(2));
@@ -403,6 +407,10 @@ export const PortalDensity: Story = {
     await waitFor(() => expect(within(tooltip).getByText("186")).toBeVisible());
     await expect(getComputedStyle(tooltip).paddingTop).toBe("8px");
     await expect(canvasElement.contains(tooltip)).toBe(false);
+    const plot = canvas.getByRole("application").getBoundingClientRect();
+    const readout = tooltip.getBoundingClientRect();
+    await expect(readout.width).toBeLessThan(plot.width / 2);
+    await expect(readout.left).toBeGreaterThanOrEqual(plot.left);
   },
 };
 
@@ -479,7 +487,7 @@ export const CustomLegendKeys: Story = {
 export const CustomLegendKeysRtl: Story = { ...CustomLegendKeys, args: { ...CustomKeys.args, dir: "rtl" } };
 
 export const InteractiveSeries: Story = {
-  args: { config: { ...config, views: { label: "Page Views" } }, className: "h-64 w-full" },
+  args: { className: "h-64 w-full" },
   render: function Render(args) {
     const [activeSeries, setActiveSeries] = useState<"desktop" | "mobile">("desktop");
     return (
@@ -508,7 +516,7 @@ export const InteractiveSeries: Story = {
               <CartesianGrid vertical={false} orientation={args.dir === "rtl" ? "right" : "left"} />
               <XAxis dataKey="month" reversed={args.dir === "rtl"} />
               <Bar dataKey={activeSeries} fill={`var(--color-${activeSeries})`} isAnimationActive={false} />
-              <ChartTooltip content={<ChartTooltipContent nameKey="views" />} isAnimationActive={false} />
+              <ChartTooltip content={<ChartTooltipContent />} isAnimationActive={false} />
             </BarChart>
           </ChartContainer>
         </CardContent>
@@ -526,7 +534,7 @@ export const InteractiveSeries: Story = {
     canvas.getByRole("application").focus();
     const tooltip = await canvas.findByRole("status");
     await waitFor(() => expect(within(tooltip).getByText("80")).toBeVisible());
-    await expect(within(tooltip).getByText("Page Views")).toBeVisible();
+    await expect(within(tooltip).getByText("Mobile")).toBeVisible();
     await userEvent.click(desktop);
     canvas.getByRole("application").focus();
     await userEvent.keyboard("{Enter}");

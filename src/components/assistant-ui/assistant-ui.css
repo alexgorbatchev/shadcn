@@ -5,6 +5,7 @@
 }
 /* Native activity graph and map controls. */
 [data-slot="assistant-heat-root"] {
+  --heat-cell-size: 18px;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -17,14 +18,17 @@
 [data-slot="assistant-heat-body"] {
   display: flex;
   flex-direction: column;
-  flex-grow: 1;
-  min-width: fit-content;
+  flex: none;
+  margin-inline-end: auto;
   gap: 8px;
 }
 [data-slot="assistant-heat-months"] {
   position: relative;
   margin-inline-start: 40px;
   height: 20px;
+}
+[data-slot="assistant-heat-months"]:empty {
+  display: none;
 }
 [data-slot="assistant-heat-month"] {
   position: absolute;
@@ -54,21 +58,38 @@
   line-height: 1;
 }
 [data-slot="assistant-heat-grid"] {
-  flex: 1;
   gap: 3px;
+  padding: 2px;
+  margin: -2px;
 }
 [data-slot="assistant-heat-cell"] {
-  aspect-ratio: 1;
-  min-width: 9px;
-  width: 100%;
+  width: var(--heat-cell-size);
+  height: var(--heat-cell-size);
+}
+[data-slot="assistant-heat-cell"]:focus-visible {
+  outline: 2px solid var(--ring);
+}
+[data-slot="assistant-heat-cell"],
+[data-slot="assistant-heat-legend-level"] {
   border-radius: var(--radius-mark);
-  /* Outlines the grid, so a day without activity still shows. */
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 16%, transparent);
-  forced-color-adjust: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 55%, var(--background));
+}
+[data-slot="assistant-heat-cell"]:not([data-level="0"]),
+[data-slot="assistant-heat-legend-level"]:not([data-level="0"]) {
+  position: relative;
+}
+[data-slot="assistant-heat-cell"]:not([data-level="0"])::after,
+[data-slot="assistant-heat-legend-level"]:not([data-level="0"])::after {
+  content: "";
+  position: absolute;
+  inset: 35%;
+  border-radius: 50%;
+  background: var(--foreground);
+  outline: 1px solid var(--background);
 }
 [data-slot="assistant-heat-legend"] {
   display: flex;
-  margin-inline-start: auto;
+  margin-inline-start: 40px;
   align-items: center;
   gap: 4px;
   color: var(--muted-foreground);
@@ -77,32 +98,32 @@
 [data-slot="assistant-heat-legend-level"] {
   width: 13px;
   height: 13px;
-  border-radius: var(--radius-mark);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--foreground) 16%, transparent);
-  forced-color-adjust: none;
+}
+[data-slot="assistant-heat-readout"] {
+  display: flex;
+  align-items: start;
+  min-height: calc(1.5em + 6px);
+  font-size: var(--ag-text-xs);
 }
 [data-slot="assistant-heat-tooltip"] {
-  pointer-events: none;
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   background: var(--popover);
   color: var(--popover-foreground);
   padding: 2px 6px;
-  font-size: var(--ag-text-xs);
-  white-space: nowrap;
 }
-[data-slot="assistant-heat-root"][data-density="compact"] [data-slot="assistant-heat-grid"] {
-  flex: none;
-}
-[data-slot="assistant-heat-root"][data-density="compact"] [data-slot="assistant-heat-cell"],
-[data-slot="assistant-heat-root"][data-density="compact"] [data-slot="assistant-heat-legend-level"] {
-  width: 9px;
-  height: 9px;
+[data-slot="assistant-heat-root"][data-density="compact"] {
+  --heat-cell-size: 13px;
 }
 
 @media (forced-colors: active) {
   [data-slot="assistant-heat-cell"],
   [data-slot="assistant-heat-legend-level"] {
     border: 1px solid CanvasText;
+  }
+  [data-slot="assistant-heat-cell"]:not([data-level="0"])::after,
+  [data-slot="assistant-heat-legend-level"]:not([data-level="0"])::after {
+    background: CanvasText;
+    outline: none;
   }
 }

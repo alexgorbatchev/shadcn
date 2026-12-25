@@ -37,7 +37,12 @@ function BarList({
               <div className="flex w-full items-center justify-between gap-3 text-sm">
                 <MeterLabel>
                   {onItemSelect ? (
-                    <Button type="button" variant="link" className="h-auto p-0" onClick={() => onItemSelect(item)}>
+                    <Button
+                      type="button"
+                      variant="link"
+                      className="h-auto min-h-6 px-0 py-1"
+                      onClick={() => onItemSelect(item)}
+                    >
                       {item.label}
                     </Button>
                   ) : (

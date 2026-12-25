@@ -1,4 +1,4 @@
-import type { ComponentProps, ComponentType, CSSProperties, ReactNode } from "react";
+import type { ComponentProps, ComponentType, CSSProperties, ReactNode, RefObject } from "react";
 import type {
   DefaultLegendContentProps,
   DefaultTooltipContentProps,
@@ -20,6 +20,7 @@ export interface IChartContextValue {
   density: Density;
   dir: string;
   chartId: string;
+  root: RefObject<HTMLDivElement | null>;
 }
 export type ChartProps = ComponentProps<"div"> &
   IDensityProps & {
@@ -39,7 +40,7 @@ export type ChartTooltipContentProps = Omit<
     className?: string;
     htmlProps?: ComponentProps<"div">;
     active?: boolean;
-    valueFormatter?: (value: number) => string;
+    valueFormatter?: (value: number, item: NonNullable<DefaultTooltipContentProps["payload"]>[number]) => string;
     hideLabel?: boolean;
     hideIndicator?: boolean;
     indicator?: "line" | "dot" | "dashed";

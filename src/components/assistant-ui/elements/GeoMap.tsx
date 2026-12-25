@@ -4,7 +4,7 @@ import { ButtonGroup } from "../../ButtonGroup.js";
 import { ScrollArea } from "../../ScrollArea.js";
 import { isCoordinate, markerIcon } from "../utils/geoMap.js";
 import type { JSX } from "react";
-import type { Map as LeafletMap, Marker as LeafletMarker } from "leaflet";
+import type { FitBoundsOptions, Map as LeafletMap, Marker as LeafletMarker } from "leaflet";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
@@ -63,6 +63,22 @@ type LeafletModule = typeof import("leaflet");
 type Coordinate = [lat: number, lng: number];
 const DEFAULT_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const DEFAULT_ATTRIBUTION = "© OpenStreetMap contributors";
+
+function mapPadding(
+  map: LeafletMap,
+  zoom: HTMLElement | null,
+): Pick<FitBoundsOptions, "paddingTopLeft" | "paddingBottomRight"> {
+  // Keep full markers clear of the map edge, the zoom controls, and the attribution strip.
+  const edge = 12;
+  const attribution = map.attributionControl?.getContainer()?.offsetHeight ?? 0;
+  const side = Math.min(map.getSize().x / 3, (zoom?.offsetWidth ?? 0) + 8 + edge);
+  const isRtl = getComputedStyle(map.getContainer()).direction === "rtl";
+  return {
+    paddingTopLeft: [isRtl ? edge : side, edge],
+    paddingBottomRight: [isRtl ? side : edge, attribution + edge],
+  };
+}
+
 export function GeoMap({
   places,
   routes,
@@ -81,6 +97,7 @@ export function GeoMap({
   const viewportCallbackRef = useRef(onViewportChange);
   viewportCallbackRef.current = onViewportChange;
   const containerRef = useRef<HTMLDivElement>(null);
+  const zoomRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
   const leafletRef = useRef<LeafletModule | null>(null);
   const markersRef = useRef(new Map<string, LeafletMarker>());
@@ -130,7 +147,8 @@ export function GeoMap({
     (place: IGeoMapPlace) => {
       if (selectedId === undefined) setUncontrolledSelectedId(place.id);
       onSelect?.(place.id);
-      mapRef.current?.panTo([place.lat, place.lng]);
+      const map = mapRef.current;
+      map?.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current));
     },
     [onSelect, selectedId],
   );
@@ -192,7 +210,8 @@ export function GeoMap({
     if (!mapReady || selectedId === pannedSelectionRef.current) return;
     pannedSelectionRef.current = selectedId;
     const place = mapContentRef.current.validPlaces.find((candidate) => candidate.id === selectedId);
-    if (place) mapRef.current?.panTo([place.lat, place.lng]);
+    const map = mapRef.current;
+    if (place && map) map.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current));
   }, [mapReady, selectedId]);
   useEffect(() => {
     const leaflet = leafletRef.current;
@@ -232,11 +251,14 @@ export function GeoMap({
     if (points.length === 1 && first) {
       map.setView(first, 13, { animate: false });
     } else if (points.length > 1) {
-      map.fitBounds(leaflet.latLngBounds(points), { padding: [24, 24], animate: false });
+      map.fitBounds(leaflet.latLngBounds(points), { ...mapPadding(map, zoomRef.current), animate: false });
     } else {
       map.setView([0, 0], 2, { animate: false });
     }
     for (const route of validRoutes) {
+      // Map tiles can change brightness under the same route. Both edges stay distinct from each other.
+      leaflet.polyline(route.points, { color: "black", weight: 6, interactive: false }).addTo(layer);
+      leaflet.polyline(route.points, { color: "white", weight: 4, interactive: false }).addTo(layer);
       const polyline = leaflet
         .polyline(route.points, {
           color: "var(--primary)",
@@ -344,7 +366,7 @@ export function GeoMap({
           ) : null}
         </div>
 
-        <ButtonGroup orientation="vertical" className="absolute start-2 top-2 z-1000" aria-label="Zoom">
+        <ButtonGroup ref={zoomRef} orientation="vertical" className="absolute start-2 top-2 z-1000" aria-label="Zoom">
           <Button
             type="button"
             variant="outline"

@@ -17,7 +17,14 @@ export const Default: Story = {
   play: async ({ canvasElement, userEvent, args }) => {
     const c = within(canvasElement);
     await expect(c.getByRole("meter", { name: "Direct" })).toHaveAttribute("aria-valuenow", "120");
-    await userEvent.click(c.getByRole("button", { name: "Search" }));
+    await userEvent.tab();
+    for (const name of ["Direct", "Search"]) {
+      const button = c.getByRole("button", { name });
+      await expect(button).toHaveFocus();
+      await expect(button.getBoundingClientRect().height).toBeGreaterThanOrEqual(24);
+      if (name === "Direct") await userEvent.tab();
+    }
+    await userEvent.keyboard("{Enter}");
     await expect(args.onItemSelect).toHaveBeenCalledWith(items[1]);
   },
 };

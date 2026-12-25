@@ -48,7 +48,19 @@ async function expectWholeBars(canvasElement: HTMLElement, count: number): Promi
 }
 export const Bars: Story = {
   args: { variant: "bars", trend: "flat", visibleCount: 3 },
-  play: async ({ canvasElement }) => expectWholeBars(canvasElement, 3),
+  play: async ({ canvasElement }) => {
+    await expectWholeBars(canvasElement, 3);
+    const canvas = within(canvasElement);
+    const chart = canvas.getByRole("application", { name: "Requests: 132" });
+    chart.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    const tooltip = await canvas.findByRole("status");
+    await expect(within(tooltip).getByText("18")).toBeVisible();
+    const bars = [...chart.querySelectorAll(".recharts-bar-rectangle path")];
+    for (const bar of bars) {
+      await expect(tooltip.getBoundingClientRect().bottom).toBeLessThanOrEqual(bar.getBoundingClientRect().top);
+    }
+  },
 };
 export const AllBars: Story = {
   args: { variant: "bars" },

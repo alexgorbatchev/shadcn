@@ -25,6 +25,14 @@ export const Contributions: Story = {
     await expectCentredOn(canvas.getByText("Mon"), canvas.getByLabelText("4 contributions on Oct 12, 2026"));
     await expectCentredOn(canvas.getByText("Wed"), canvas.getByLabelText("0 contributions on Oct 14, 2026"));
     await expectCentredOn(canvas.getByText("Sun"), canvas.getByLabelText("0 contributions on Oct 11, 2026"));
+    await expect(canvas.queryByRole("img", { name: "0 contributions on Sep 30, 2026" })).not.toBeInTheDocument();
+    const firstDay = canvas.getByRole("img", { name: "0 contributions on Oct 1, 2026" });
+    await expect(firstDay.getBoundingClientRect().width).toBeLessThanOrEqual(20);
+    firstDay.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(canvas.getByRole("img", { name: "0 contributions on Oct 8, 2026" })).toHaveFocus();
+    await expect(await canvas.findByRole("tooltip")).toHaveTextContent("0 contributions on Oct 8, 2026");
+    await userEvent.tab();
     await userEvent.hover(canvas.getByLabelText("4 contributions on Oct 12, 2026"));
     await expect(await canvas.findByRole("tooltip")).toHaveTextContent("4 contributions on Oct 12, 2026");
     await userEvent.hover(canvas.getByText("Less"));
@@ -38,7 +46,11 @@ export const Compact: Story = {
     await waitFor(() => expect(canvas.getByText("Less")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("More")).toBeVisible());
     await userEvent.hover(canvas.getByLabelText("2 contributions on Oct 13, 2026"));
-    await expect(await canvas.findByRole("tooltip")).toHaveTextContent("2 contributions on Oct 13, 2026");
+    const tooltip = await canvas.findByRole("tooltip");
+    await expect(tooltip).toHaveTextContent("2 contributions on Oct 13, 2026");
+    await expect(tooltip.getBoundingClientRect().top).toBeGreaterThan(
+      canvas.getByText("Sun").getBoundingClientRect().bottom,
+    );
   },
 };
 export const Empty: Story = {

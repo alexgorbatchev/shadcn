@@ -27,7 +27,11 @@ export const Active: Story = {
     await expectCentredOn(canvas.getByText("Mon"), canvas.getByLabelText("4 contributions on Oct 12, 2026"));
     await expectCentredOn(canvas.getByText("Sun"), canvas.getByLabelText("0 contributions on Oct 11, 2026"));
     await userEvent.hover(canvas.getByLabelText("4 contributions on Oct 12, 2026"));
-    await expect(await canvas.findByRole("tooltip")).toHaveTextContent("4 contributions on Oct 12, 2026");
+    const tooltip = await canvas.findByRole("tooltip");
+    await expect(tooltip).toHaveTextContent("4 contributions on Oct 12, 2026");
+    await expect(tooltip.getBoundingClientRect().top).toBeGreaterThan(
+      canvas.getByText("Agent activity").getBoundingClientRect().bottom,
+    );
   },
 };
 export const Empty: Story = {

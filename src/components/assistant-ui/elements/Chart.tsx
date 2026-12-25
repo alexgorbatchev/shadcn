@@ -8,6 +8,8 @@ import { take } from "../utils/range.js";
 
 export type ChartVariant = "area" | "line" | "bars";
 const CONFIG: ChartConfig = { amount: { label: "Value", color: "var(--primary)" } };
+// Reserve room for the readout above the marks in these short plots.
+const CHART_MARGIN = { top: 44, right: 5, bottom: 5, left: 5 };
 
 export function Chart({
   label,
@@ -39,7 +41,9 @@ export function Chart({
       <YAxis hide domain={[Math.min(0, ...points), Math.max(1, ...points)]} />
     </>
   );
-  const tooltip = <ChartTooltip content={<ChartTooltipContent hideLabel />} isAnimationActive={false} />;
+  const tooltip = (
+    <ChartTooltip content={<ChartTooltipContent hideLabel />} isAnimationActive={false} position={{ y: 0 }} />
+  );
   return (
     <div
       data-testid="Chart"
@@ -63,9 +67,9 @@ export function Chart({
           </span>
         )}
       </div>
-      <ChartContainer config={CONFIG} className="h-24 w-full" initialDimension={{ width: 300, height: 96 }}>
+      <ChartContainer config={CONFIG} height={140} initialDimension={{ width: 300, height: 140 }}>
         {variant === "bars" ? (
-          <BarChart accessibilityLayer aria-label={`${label}: ${value}`} data={data}>
+          <BarChart accessibilityLayer aria-label={`${label}: ${value}`} data={data} margin={CHART_MARGIN}>
             {axes}
             {tooltip}
             {/* A set size, because Recharts takes it from the shown points and draws a single one without width. */}
@@ -77,13 +81,13 @@ export function Chart({
             />
           </BarChart>
         ) : variant === "line" ? (
-          <LineChart accessibilityLayer aria-label={`${label}: ${value}`} data={data}>
+          <LineChart accessibilityLayer aria-label={`${label}: ${value}`} data={data} margin={CHART_MARGIN}>
             {axes}
             {tooltip}
             <Line dataKey="amount" stroke="var(--color-amount)" dot={false} isAnimationActive={false} />
           </LineChart>
         ) : (
-          <AreaChart accessibilityLayer aria-label={`${label}: ${value}`} data={data}>
+          <AreaChart accessibilityLayer aria-label={`${label}: ${value}`} data={data} margin={CHART_MARGIN}>
             {axes}
             {tooltip}
             <Area

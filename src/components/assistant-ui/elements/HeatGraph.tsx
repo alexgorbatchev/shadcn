@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { useState, type JSX, type KeyboardEvent } from "react";
 import {
   Root,
   Grid,
@@ -7,10 +7,10 @@ import {
   MonthLabels,
   Legend,
   LegendLevel,
-  Tooltip,
   DAY_SHORT,
   MONTH_SHORT,
   type DataPoint,
+  type CellData,
 } from "heat-graph";
 import { HEAT_GRAPH_COLOR_SCALE } from "./constants.js";
 import { useDensity } from "../../../hooks/useDensity.js";
@@ -21,8 +21,46 @@ interface IHeatGraphProps extends IDensityProps {
   end?: string | Date;
   showMonths?: boolean;
 }
+
+function firstDate(start: string | Date | undefined): Date | undefined {
+  if (start === undefined) return undefined;
+  // Date-only strings denote calendar days in the same local time zone as the grid.
+  const date =
+    typeof start === "string" ? new Date(/^\d{4}-\d{2}-\d{2}$/.test(start) ? `${start}T00:00:00` : start) : start;
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate());
+}
+
+const arrowSteps = new Map([
+  ["ArrowLeft", [-1, 0] as const],
+  ["ArrowRight", [1, 0] as const],
+  ["ArrowUp", [0, -1] as const],
+  ["ArrowDown", [0, 1] as const],
+]);
+
+function navigateCells(event: KeyboardEvent<HTMLDivElement>): void {
+  if (!(event.target instanceof HTMLElement)) return;
+  const { row, column } = event.target.dataset;
+  const step = arrowSteps.get(event.key);
+  if (!step || row === undefined || column === undefined) return;
+  const [x, y] = step;
+  const horizontal = getComputedStyle(event.currentTarget).direction === "rtl" ? -1 : 1;
+  event.preventDefault();
+  event.currentTarget
+    .querySelector<HTMLElement>(`[data-column="${Number(column) + x * horizontal}"][data-row="${Number(row) + y}"]`)
+    ?.focus();
+}
+
+function describeDate(date: Date): string {
+  return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
 export function HeatGraph({ data, start, end, density, showMonths = true }: IHeatGraphProps): JSX.Element {
   const resolvedDensity = useDensity(density);
+  const startDay = firstDate(start);
+  const firstRow = startDay === undefined ? 0 : (startDay.getDay() + 6) % 7;
+  const [hovered, setHovered] = useState<CellData>();
+  const [focused, setFocused] = useState<CellData>();
+  const active = hovered ?? focused;
   return (
     <Root
       data-testid="HeatGraph"
@@ -62,34 +100,40 @@ export function HeatGraph({ data, start, end, density, showMonths = true }: IHea
                 )}
               </DayLabels>
             </div>
-            <Grid data-slot="assistant-heat-grid">
-              {({ cell }) => (
-                <Cell
-                  data-slot="assistant-heat-cell"
-                  aria-label={
-                    String(cell.count) +
-                    " contributions on " +
-                    cell.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
-                  }
-                />
-              )}
+            <Grid data-slot="assistant-heat-grid" onKeyDown={navigateCells}>
+              {({ cell }) =>
+                (!startDay || cell.date >= startDay) && (
+                  <Cell
+                    data-slot="assistant-heat-cell"
+                    data-level={cell.level}
+                    data-row={cell.row}
+                    data-column={cell.column}
+                    role="img"
+                    tabIndex={cell.column === 0 && cell.row === firstRow ? 0 : -1}
+                    aria-label={`${cell.count} contributions on ${describeDate(cell.date)}`}
+                    onFocus={() => setFocused(cell)}
+                    onBlur={() => setFocused(undefined)}
+                    onMouseEnter={() => setHovered(cell)}
+                    onMouseLeave={() => setHovered(undefined)}
+                  />
+                )
+              }
             </Grid>
           </div>
         </div>
       </div>
       <div data-slot="assistant-heat-legend">
         <span>Less</span>
-        <Legend>{() => <LegendLevel data-slot="assistant-heat-legend-level" />}</Legend>
+        <Legend>{({ item }) => <LegendLevel data-slot="assistant-heat-legend-level" data-level={item.level} />}</Legend>
         <span>More</span>
       </div>
-      <Tooltip role="tooltip" data-slot="assistant-heat-tooltip">
-        {({ cell }) => (
-          <>
-            <strong>{cell.count} contributions</strong> on{" "}
-            {cell.date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}
-          </>
+      <div data-slot="assistant-heat-readout">
+        {active && (
+          <span role="tooltip" data-slot="assistant-heat-tooltip">
+            <strong>{active.count} contributions</strong> on {describeDate(active.date)}
+          </span>
         )}
-      </Tooltip>
+      </div>
     </Root>
   );
 }

@@ -56,3 +56,8 @@
   height: 16px;
   background: var(--primary);
 }
+[data-slot="assistant-map"] .geo-map-marker:focus-visible {
+  border-radius: 50%;
+  outline: 2px solid white;
+  box-shadow: 0 0 0 4px black;
+}

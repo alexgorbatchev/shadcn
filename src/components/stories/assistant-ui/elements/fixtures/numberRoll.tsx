@@ -1,4 +1,5 @@
 import { useState, type ComponentProps, type ReactElement } from "react";
+import { CheckIcon, MinusIcon, PlusIcon, Trash2Icon } from "lucide-react";
 import { Button } from "../../../../Button.js";
 import { NumberRoll } from "../../../../assistant-ui/elements/NumberRoll.js";
 import { NumberRollDigit } from "../../../../assistant-ui/elements/NumberRollDigit.js";
@@ -8,23 +9,40 @@ export function NumberRollScene(props: ComponentProps<typeof NumberRoll>): React
   const [isVisible, setVisible] = useState(true);
   const [duration, setDuration] = useState(props.duration);
   return (
-    <>
+    <div className="grid gap-3">
       {isVisible && <NumberRoll {...props} value={value} duration={duration} role="status" aria-label="Amount" />}
-      <Button onClick={() => setValue(1000)}>Increase amount</Button>
-      <Button onClick={() => setValue(9)}>Decrease amount</Button>
-      <Button onClick={() => setVisible(false)}>Remove amount</Button>
-      <Button onClick={() => setDuration(0)}>Finish animation</Button>
-    </>
+      <div className="flex flex-wrap gap-2">
+        <Button onClick={() => setValue(1000)}>
+          <PlusIcon data-icon="inline-start" />
+          Increase amount
+        </Button>
+        <Button variant="outline" onClick={() => setValue(9)}>
+          <MinusIcon data-icon="inline-start" />
+          Decrease amount
+        </Button>
+        <Button variant="outline" onClick={() => setVisible(false)}>
+          <Trash2Icon data-icon="inline-start" />
+          Remove amount
+        </Button>
+        <Button variant="outline" onClick={() => setDuration(0)}>
+          <CheckIcon data-icon="inline-start" />
+          Finish animation
+        </Button>
+      </div>
+    </div>
   );
 }
 
 export function NumberRollDigitScene(props: ComponentProps<typeof NumberRollDigit>): ReactElement {
   const [digit, setDigit] = useState(props.digit);
   return (
-    <>
+    <div className="grid w-fit justify-items-start gap-3">
       <NumberRollDigit {...props} digit={digit} />
-      <Button onClick={() => setDigit(0)}>Roll to zero</Button>
-    </>
+      <Button onClick={() => setDigit(0)}>
+        <MinusIcon data-icon="inline-start" />
+        Roll to zero
+      </Button>
+    </div>
   );
 }
 

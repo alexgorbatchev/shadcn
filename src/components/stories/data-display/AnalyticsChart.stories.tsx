@@ -9,15 +9,16 @@ const meta: Meta<typeof AnalyticsChart> = {
     label: "Revenue and signups",
     index: "month",
     data: [
-      { month: "Jan", revenue: 100, signups: 30, total: 130 },
-      { month: "Feb", revenue: 200, signups: 50, total: 250 },
-      { month: "Mar", revenue: 150, signups: 60, total: 210 },
+      { month: "Jan", revenue: 100, signups: 20 },
+      { month: "Feb", revenue: 200, signups: 50 },
+      { month: "Mar", revenue: 150, signups: 30 },
+      { month: "Apr", revenue: 175, signups: 60 },
     ],
     series: [
       { key: "revenue", label: "Revenue", type: "bar" },
-      { key: "signups", label: "Signups", type: "area" },
-      { key: "total", label: "Total" },
+      { key: "signups", label: "Signups", type: "area", axis: "secondary" },
     ],
+    showDots: true,
     valueFormatter: (value) => `$${value}`,
   },
 };
@@ -29,11 +30,19 @@ function centreY(element: Element): number {
   return (top + bottom) / 2;
 }
 
+async function expectKeyboardOutline(chart: HTMLElement): Promise<void> {
+  const { outlineStyle, outlineWidth } = getComputedStyle(chart);
+  await expect(outlineStyle).toBe("solid");
+  await expect(outlineWidth).toBe("2px");
+}
+
 /** Every value label is centred on its gridline, the highest one included. */
 async function expectLabelsOnGridlines(canvasElement: HTMLElement): Promise<void> {
   const lines = [...canvasElement.querySelectorAll(".recharts-cartesian-grid-horizontal line")].map(centreY);
   const labels = [
-    ...canvasElement.querySelectorAll(".recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value"),
+    ...(canvasElement
+      .querySelector(".recharts-yAxis-tick-labels")
+      ?.querySelectorAll(".recharts-cartesian-axis-tick-value") ?? []),
   ].map(centreY);
   await expect(labels.length).toBeGreaterThan(2);
   for (const label of labels) {
@@ -58,13 +67,26 @@ export const Default: Story = {
     ];
     await expect(seriesPaint.length).toBeGreaterThanOrEqual(3);
     for (const paint of seriesPaint) await expect(paint).toMatch(/^(rgb|color|oklch)\(/);
-    await expect(new Set(seriesPaint).size).toBe(3);
+    await expect(new Set(seriesPaint).size).toBe(2);
     await expectLabelsOnGridlines(canvasElement);
     const chart = c.getByRole("application");
     chart.focus();
+    await expectKeyboardOutline(chart);
     await userEvent.keyboard("{ArrowRight}");
     await waitFor(() => expect(c.getByRole("status")).toBeVisible());
-    await expect(c.getByRole("status")).toHaveTextContent("Revenue");
+    const tooltip = within(c.getByRole("status"));
+    await expect(tooltip.getByText("Feb")).toBeVisible();
+    await expect(tooltip.getByText("$200")).toBeVisible();
+    await expect(tooltip.getByText("50")).toBeVisible();
+    await expect(tooltip.queryByText("Total")).not.toBeInTheDocument();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(c.queryByRole("status")).not.toBeInTheDocument());
+    await expectKeyboardOutline(chart);
+    await userEvent.tab();
+    await expect(chart).not.toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect(chart).toHaveFocus();
+    await expectKeyboardOutline(chart);
   },
 };
 
@@ -84,6 +106,8 @@ export const MissingMeasurements: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const c = within(canvasElement);
     await waitFor(() => expect(canvasElement.querySelectorAll(".recharts-line-dot")).toHaveLength(2));
+    await expect(c.getByText("2026-10-01", { selector: "tspan" })).toBeVisible();
+    await expect(c.getByText("2026-10-03", { selector: "tspan" })).toBeVisible();
     const chart = c.getByRole("application");
     chart.focus();
     await userEvent.keyboard("{ArrowLeft}");
@@ -124,7 +148,7 @@ function box(element: Element): DOMRect {
 }
 
 /**
- * Measures a dated single-series chart: index labels evenly spaced from the first date and clear of each other and of
+ * Measures a dated single-series chart: both endpoint labels visible and dates clear of each other and of
  * the value labels, markers apart, no legend repeating the series, a value axis fitted to the data, and axis text in
  * the muted foreground colour.
  */
@@ -137,12 +161,10 @@ async function expectReadableDatedChart(canvasElement: HTMLElement): Promise<voi
   const xLabels = [...chart.querySelectorAll(".recharts-xAxis-tick-labels .recharts-cartesian-axis-tick-value")];
   const yLabels = [...chart.querySelectorAll(".recharts-yAxis-tick-labels .recharts-cartesian-axis-tick-value")];
   const dates = xLabels.map((label) => label.textContent ?? "");
-  // The labels start at the range's first date and step through it evenly.
+  // Both dates defining the range remain legible when intermediary dates are thinned.
   await expect(dates[0]).toBe("2026-09-24");
+  await expect(dates.at(-1)).toBe("2026-10-28");
   await expect(dates.length).toBeGreaterThanOrEqual(3);
-  const positions = dates.map((date) => nights.findIndex((night) => night.date === date));
-  const steps = new Set(positions.slice(1).map((position, i) => position - (positions[i] ?? 0)));
-  await expect(steps.size).toBe(1);
   // No two date labels touch.
   for (let i = 1; i < xLabels.length; i += 1) {
     const [previous, current] = [xLabels[i - 1], xLabels[i]];

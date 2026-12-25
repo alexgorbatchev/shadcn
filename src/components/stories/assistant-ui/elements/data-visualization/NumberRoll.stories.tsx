@@ -36,7 +36,14 @@ export const Currency: Story = {
     const canvas = within(canvasElement);
     const amount = canvas.getByRole("status", { name: "Amount" });
     await expect(amount).toHaveTextContent("~$99.00 total");
-    await userEvent.click(canvas.getByRole("button", { name: "Decrease amount" }));
+    const increase = canvas.getByRole("button", { name: "Increase amount" });
+    const decrease = canvas.getByRole("button", { name: "Decrease amount" });
+    await expect(increase.getBoundingClientRect().top - amount.getBoundingClientRect().bottom).toBeGreaterThan(4);
+    await userEvent.tab();
+    await expect(increase).toHaveFocus();
+    await userEvent.tab();
+    await expect(decrease).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
     await expect(amount).toHaveTextContent("~$9.00 total");
     await expect(amount.getAnimations({ subtree: true })).toHaveLength(0);
   },

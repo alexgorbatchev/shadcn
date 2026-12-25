@@ -48,21 +48,16 @@ export function MapAnswer({ pins, activeId, route, onSelect, ...props }: IMapAns
             />
           ))}
           {route && pins.length > 1 && (
-            <polyline
-              points={path}
-              fill="none"
-              strokeWidth="2"
-              strokeDasharray="6 5"
-              vectorEffect="non-scaling-stroke"
-              strokeLinecap="round"
-              className="stroke-primary/60"
-            />
+            <g fill="none" strokeDasharray="6 5" strokeLinecap="round">
+              <polyline points={path} strokeWidth="4" vectorEffect="non-scaling-stroke" className="stroke-foreground" />
+              <polyline points={path} strokeWidth="2" vectorEffect="non-scaling-stroke" className="stroke-primary" />
+            </g>
           )}
         </svg>
 
         {pins.map((pin) => {
           const className =
-            "absolute flex size-6 touch-target -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full";
+            "absolute flex size-6 touch-target -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground";
           const content = (
             <span
               className={cn(

@@ -1,8 +1,9 @@
 import { AnalyticsButton } from "../analytics/AnalyticsButton.js";
-import type { ComponentType, ReactElement } from "react";
+import type { ComponentProps, ComponentType, ReactElement } from "react";
 import type { ChartProps, ChartTooltipContentProps, ChartLegendContentProps, ChartIndicatorStyle } from "./types.js";
-import { useId, useMemo } from "react";
-import { ResponsiveContainer, Tooltip, Legend } from "recharts";
+import { cloneElement, isValidElement, useContext, useId, useLayoutEffect, useMemo, useRef } from "react";
+import { DefaultTooltipContent, ResponsiveContainer, Tooltip, Legend, type TooltipContentProps } from "recharts";
+import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
 import sortBy from "es-toolkit/compat/sortBy";
 import { ChartContext } from "./ChartContext.js";
 import { getPayloadConfigFromPayload } from "./getPayloadConfigFromPayload.js";
@@ -22,6 +23,7 @@ function Chart({
   initialDimension = { width: 320, height: 200 },
   height,
   style,
+  ref,
   ...props
 }: ChartProps): ReactElement {
   const uniqueId = useId();
@@ -29,16 +31,19 @@ function Chart({
   const inheritedDirection = useDirection();
   const direction = dir ?? inheritedDirection;
   const chartId = `chart-${id ?? uniqueId}`;
+  const root = useRef<HTMLDivElement>(null);
+  const mergedRef = useMergedRefs(root, ref);
   return (
-    <ChartContext.Provider value={{ config, density: resolvedDensity, dir: direction, chartId }}>
+    <ChartContext.Provider value={{ config, density: resolvedDensity, dir: direction, chartId, root }}>
       <div
+        ref={mergedRef}
         id={id}
         dir={direction}
         data-density={resolvedDensity}
         data-slot="chart"
         data-chart={chartId}
         className={cn(
-          "flex aspect-video min-w-0 justify-center text-xs [&_.recharts-cartesian-axis-tick-value[fill='#666']]:fill-muted-foreground! [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden",
+          "flex aspect-video min-w-0 justify-center text-xs [&_.recharts-cartesian-axis-tick-value[fill='#666']]:fill-muted-foreground! [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden [&_.recharts-surface:focus-visible]:-outline-offset-2 [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:outline-solid [&_.recharts-surface:focus-visible]:outline-ring",
           height !== undefined && "aspect-auto w-full",
           className,
         )}
@@ -191,7 +196,7 @@ function ChartTooltipContent({
                       {item.value != null && (
                         <span className="font-mono font-medium tabular-nums">
                           {typeof item.value === "number"
-                            ? (valueFormatter?.(item.value) ?? item.value.toLocaleString())
+                            ? (valueFormatter?.(item.value, item) ?? item.value.toLocaleString())
                             : String(item.value)}
                         </span>
                       )}
@@ -261,7 +266,11 @@ function ChartLegendContent({
               component="ChartLegendContent"
               key={index}
               type="button"
-              className={cn(classes, "outline-none focus-visible:ring-2 focus-visible:ring-ring")}
+              aria-pressed={item.inactive === undefined ? undefined : !item.inactive}
+              className={cn(
+                classes,
+                "min-h-6 rounded-sm border border-input bg-field px-1 leading-normal outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring",
+              )}
               onClick={(event) => onClick(item, index, event)}
               onMouseEnter={(event) => onMouseEnter?.(item, index, event)}
               onMouseLeave={(event) => onMouseLeave?.(item, index, event)}
@@ -283,7 +292,104 @@ function ChartLegendContent({
   );
 }
 
-const ChartTooltip = Tooltip;
+type ChartTooltipProps = ComponentProps<typeof Tooltip>;
+
+interface IPortalTooltipProps {
+  content: ChartTooltipProps["content"];
+  tooltip: TooltipContentProps;
+}
+
+function portalOffset(
+  point: number,
+  size: number,
+  edge: number,
+  gap: number,
+  reverse: boolean,
+  fixed: boolean,
+): number {
+  const inset = 8;
+  const near = point - size - gap;
+  const far = point + gap;
+  const limit = edge - size - inset;
+  const preferred = reverse ? (near >= inset ? near : far) : far <= limit ? far : near;
+  return Math.max(inset, Math.min(limit, fixed ? point : preferred));
+}
+
+// Recharts delegates positioning to the caller when given an explicit portal.
+function PortalTooltip({ content: Content, tooltip }: IPortalTooltipProps): ReactElement | null {
+  const { root } = useChart();
+  const box = useRef<HTMLDivElement>(null);
+  const { active, coordinate, offset = 10, position, reverseDirection } = tooltip;
+  const x = position?.x ?? coordinate?.x;
+  const y = position?.y ?? coordinate?.y;
+  useLayoutEffect(() => {
+    const element = box.current;
+    const wrapper = root.current?.querySelector<HTMLElement>(".recharts-wrapper");
+    const view = element?.ownerDocument.defaultView;
+    if (!element || !wrapper || !view || x === undefined || y === undefined) return;
+    const place = (): void => {
+      const chart = wrapper.getBoundingClientRect();
+      const { width, height } = element.getBoundingClientRect();
+      const viewport = element.ownerDocument.documentElement;
+      const gapX = typeof offset === "number" ? offset : offset.x;
+      const gapY = typeof offset === "number" ? offset : offset.y;
+      const pointX = chart.left + x * (wrapper.offsetWidth ? chart.width / wrapper.offsetWidth : 1);
+      const pointY = chart.top + y * (wrapper.offsetHeight ? chart.height / wrapper.offsetHeight : 1);
+      const left = portalOffset(
+        pointX,
+        width,
+        viewport.clientWidth,
+        gapX,
+        !!reverseDirection?.x,
+        position?.x !== undefined,
+      );
+      const top = portalOffset(
+        pointY,
+        height,
+        viewport.clientHeight,
+        gapY,
+        !!reverseDirection?.y,
+        position?.y !== undefined,
+      );
+      element.style.left = `${left}px`;
+      element.style.top = `${top}px`;
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(element);
+    observer.observe(wrapper);
+    view.addEventListener("resize", place);
+    view.addEventListener("scroll", place, true);
+    return () => {
+      observer.disconnect();
+      view.removeEventListener("resize", place);
+      view.removeEventListener("scroll", place, true);
+    };
+  }, [root, active, x, y, offset, position, reverseDirection]);
+  if (!active || !tooltip.payload.length || x === undefined || y === undefined) return null;
+  return (
+    <div ref={box} className="pointer-events-none fixed z-50 w-max max-w-[calc(100vw-1rem)]">
+      {isValidElement<TooltipContentProps>(Content) ? (
+        cloneElement(Content, tooltip)
+      ) : typeof Content === "function" ? (
+        <Content {...tooltip} />
+      ) : (
+        <DefaultTooltipContent {...tooltip} />
+      )}
+    </div>
+  );
+}
+
+function ChartTooltip({ portal, content, ...props }: ChartTooltipProps): ReactElement {
+  const chart = useContext(ChartContext);
+  return (
+    <Tooltip
+      {...props}
+      portal={portal}
+      content={portal && chart ? (tooltip) => <PortalTooltip content={content} tooltip={tooltip} /> : content}
+    />
+  );
+}
 const ChartLegend = Legend;
 export {
   Chart,

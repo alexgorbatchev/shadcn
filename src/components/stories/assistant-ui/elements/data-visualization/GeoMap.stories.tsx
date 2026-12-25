@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ExpandIcon, MapPinIcon, XIcon } from "lucide-react";
 import { useState, type ComponentProps, type ReactElement } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "../../../../Button.js";
@@ -20,10 +21,13 @@ function SwitchingAttributionMap(props: GeoMapHarnessProps): ReactElement {
 function ControlledSelectionMap(props: GeoMapHarnessProps): ReactElement {
   const [selectedId, setSelectedId] = useState("london");
   return (
-    <>
-      <Button onClick={() => setSelectedId("paris")}>Select Paris externally</Button>
+    <div className="grid gap-3">
+      <Button variant="outline" className="justify-self-start" onClick={() => setSelectedId("paris")}>
+        <MapPinIcon data-icon="inline-start" />
+        Select Paris externally
+      </Button>
       <GeoMap {...props} selectedId={selectedId} onSelect={setSelectedId} />
-    </>
+    </div>
   );
 }
 
@@ -211,21 +215,42 @@ export const ControlledSelection: Story = {
     await expect(list.getByRole("button", { name: /^London/ })).toHaveAttribute("aria-current", "true");
     await userEvent.click(canvas.getByRole("button", { name: "Select Paris externally" }));
     await expect(list.getByRole("button", { name: /^Paris/ })).toHaveAttribute("aria-current", "true");
-    await waitFor(() => expect(mapPane.style.transform).not.toBe(initialTransform));
+    await expect(mapPane.style.transform).toBe(initialTransform);
+    const credit = region.querySelector(".leaflet-control-attribution")!;
+    await expect(credit).toHaveTextContent("Deterministic map fixture");
+    const attribution = credit.getBoundingClientRect();
+    const zoom = canvas.getByRole("button", { name: "Zoom in" }).getBoundingClientRect();
+    for (const name of ["London", "Paris", "Rome"]) {
+      const marker = canvas.getByTitle(name);
+      await expectInside(marker, region);
+      const bounds = marker.getBoundingClientRect();
+      await expect(bounds.bottom).toBeLessThanOrEqual(attribution.top);
+      await expect(bounds.left).toBeGreaterThanOrEqual(zoom.right);
+    }
+    await userEvent.click(canvas.getByTitle("Rome"));
+    await expect(list.getByRole("button", { name: /^Rome/ })).toHaveAttribute("aria-current", "true");
   },
 };
 
 function ChangingRadiusMap(props: GeoMapHarnessProps): ReactElement {
   const [radiusMeters, setRadiusMeters] = useState(1200);
   return (
-    <>
-      <Button onClick={() => setRadiusMeters(4800)}>Expand radius</Button>
-      <Button onClick={() => setRadiusMeters(0)}>Clear radius</Button>
+    <div className="grid gap-3">
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" onClick={() => setRadiusMeters(4800)}>
+          <ExpandIcon data-icon="inline-start" />
+          Expand radius
+        </Button>
+        <Button variant="outline" onClick={() => setRadiusMeters(0)}>
+          <XIcon data-icon="inline-start" />
+          Clear radius
+        </Button>
+      </div>
       <GeoMap
         {...props}
         circles={[{ id: "area", lat: 51.5, lng: -0.12, radiusMeters, label: `${radiusMeters} meter radius` }]}
       />
-    </>
+    </div>
   );
 }
 

@@ -1,5 +1,5 @@
 import { Area, Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis, usePlotArea } from "recharts";
-import type { ReactElement } from "react";
+import { useId, type CSSProperties, type ReactElement } from "react";
 import type { IDensityProps } from "../../density/types.js";
 import { Chart, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "./Chart.js";
 type AnalyticsSeries = {
@@ -7,6 +7,8 @@ type AnalyticsSeries = {
   label: string;
   type?: "line" | "area" | "bar";
   stackId?: string;
+  /** Draw a series with a different unit against the secondary axis. */
+  axis?: "primary" | "secondary";
 };
 type AnalyticsChartProps = IDensityProps & {
   label: string;
@@ -15,6 +17,8 @@ type AnalyticsChartProps = IDensityProps & {
   index: string;
   series: readonly AnalyticsSeries[];
   valueFormatter?: (value: number) => string;
+  /** Formats secondary-axis ticks and tooltip values. Defaults to locale-formatted numbers. */
+  secondaryValueFormatter?: (value: number) => string;
   /**
    * Where the value axis starts. `"zero"` (the default) suits bars and totals; `"data"` fits the axis to the values, so a
    * change of a few units in a series far from zero stays visible. A chart with a bar series always starts at zero.
@@ -24,7 +28,7 @@ type AnalyticsChartProps = IDensityProps & {
 
 /** Space between the plot and the index labels, which also keeps the lowest value label clear of them. */
 const INDEX_TICK_MARGIN = 10;
-/** The smallest gap between two index labels; recharts then shows every nth label, evenly, from the first. */
+/** The smallest gap between index labels, with both endpoints taking priority. */
 const INDEX_TICK_GAP = 16;
 
 /** Space above the plot, so the highest value label centres on its line instead of being pushed inside the chart. */
@@ -65,25 +69,65 @@ function usePointSpacing(count: number): number {
 /** Above the bars (300) and below the lines (400), so a bar never hides an area's line. */
 const AREA_LAYER = 350;
 
+interface ICasingStyle extends CSSProperties {
+  "--chart-casing"?: string;
+}
+
+function SeriesCasing({ id }: { id: string }): ReactElement | null {
+  const area = usePlotArea();
+  if (!area) return null;
+  return (
+    <defs>
+      <filter
+        id={id}
+        filterUnits="userSpaceOnUse"
+        x={area.x - 8}
+        y={area.y - 8}
+        width={area.width + 16}
+        height={area.height + 16}
+      >
+        <feMorphology in="SourceAlpha" operator="dilate" radius="2" result="outer" />
+        <feFlood floodColor="black" />
+        <feComposite in2="outer" operator="in" result="outer-casing" />
+        <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="inner" />
+        <feFlood floodColor="white" />
+        <feComposite in2="inner" operator="in" result="inner-casing" />
+        <feMerge>
+          <feMergeNode in="outer-casing" />
+          <feMergeNode in="inner-casing" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+    </defs>
+  );
+}
+
 interface ISeriesMarksProps {
   item: AnalyticsSeries;
   color: string;
   showDots: boolean;
   count: number;
+  hasCasing: boolean;
 }
 
 /**
  * A line or area series. Its markers take a quarter of the point spacing as their radius, between 1.5 and 3 px, so
  * markers never run together however many points share a narrow plot.
  */
-function SeriesMarks({ item, color, showDots, count }: ISeriesMarksProps): ReactElement {
+function SeriesMarks({ item, color, showDots, count, hasCasing }: ISeriesMarksProps): ReactElement {
   const spacing = usePointSpacing(count);
   const dot = showDots && { r: Math.min(3, Math.max(1.5, spacing / 4)) };
+  const strokeProps = {
+    stroke: color,
+    strokeWidth: hasCasing ? 2 : 1,
+    strokeDasharray: hasCasing && !showDots ? "6 4" : undefined,
+    yAxisId: item.axis === "secondary" ? 1 : 0,
+  };
   return item.type === "area" ? (
     <Area
       zIndex={AREA_LAYER}
       dataKey={item.key}
-      stroke={color}
+      {...strokeProps}
       fill={color}
       fillOpacity={0.15}
       dot={dot}
@@ -92,7 +136,7 @@ function SeriesMarks({ item, color, showDots, count }: ISeriesMarksProps): React
       isAnimationActive={false}
     />
   ) : (
-    <Line dataKey={item.key} stroke={color} dot={dot} connectNulls={false} isAnimationActive={false} />
+    <Line dataKey={item.key} {...strokeProps} dot={dot} connectNulls={false} isAnimationActive={false} />
   );
 }
 
@@ -102,39 +146,76 @@ function AnalyticsChart({
   index,
   series,
   valueFormatter,
+  secondaryValueFormatter,
   showDots = false,
   baseline = "zero",
   density,
 }: AnalyticsChartProps): ReactElement {
-  const config = Object.fromEntries(series.map((item) => [item.key, { label: item.label }]));
+  const casingId = useId();
+  const primary = series.filter((item) => item.axis !== "secondary");
+  const secondary = series.filter((item) => item.axis === "secondary");
   const hasBars = series.some((item) => item.type === "bar");
-  const valueAxis =
-    baseline === "data" && !hasBars
-      ? fitValueAxis(
-          data,
-          series.map((item) => item.key),
-        )
-      : undefined;
+  const hasCasing = hasBars && series.some((item) => item.type !== "bar");
+  const casingStyle: ICasingStyle | undefined = hasCasing ? { "--chart-casing": `url("#${casingId}")` } : undefined;
+  const config = Object.fromEntries(series.map((item) => [item.key, { label: item.label }]));
+  const axes = [
+    { series: primary, formatter: valueFormatter, orientation: "left" },
+    { series: secondary, formatter: secondaryValueFormatter, orientation: "right" },
+  ] as const;
   return (
-    <Chart role="region" aria-label={label} density={density} config={config} className="h-72 w-full aspect-auto">
-      <ComposedChart data={data} margin={PLOT_MARGIN} accessibilityLayer>
+    <Chart
+      role="region"
+      aria-label={label}
+      density={density}
+      config={config}
+      style={casingStyle}
+      className="h-72 w-full aspect-auto [&_.recharts-area-curve]:[filter:var(--chart-casing,none)] [&_.recharts-line-curve]:[filter:var(--chart-casing,none)] [&_.recharts-area-dot]:[filter:var(--chart-casing,none)] [&_.recharts-line-dot]:[filter:var(--chart-casing,none)]"
+    >
+      <ComposedChart data={data} margin={PLOT_MARGIN} accessibilityLayer aria-label={label}>
+        {hasCasing && <SeriesCasing id={casingId} />}
         <CartesianGrid vertical={false} />
         <XAxis
           dataKey={index}
           tickLine={false}
           axisLine={false}
-          interval="equidistantPreserveStart"
+          interval="preserveStartEnd"
           minTickGap={INDEX_TICK_GAP}
           tickMargin={INDEX_TICK_MARGIN}
         />
-        <YAxis
-          tickLine={false}
-          axisLine={false}
-          tickFormatter={valueFormatter}
-          domain={valueAxis?.domain}
-          ticks={valueAxis?.ticks}
+        {axes.map(({ series: axisSeries, formatter, orientation }, axisId) => {
+          if (!axisSeries.length) return null;
+          const axis =
+            baseline === "data" && !axisSeries.some((item) => item.type === "bar")
+              ? fitValueAxis(
+                  data,
+                  axisSeries.map((item) => item.key),
+                )
+              : undefined;
+          return (
+            <YAxis
+              key={orientation}
+              yAxisId={axisId}
+              orientation={orientation}
+              tickLine={false}
+              axisLine={false}
+              tickFormatter={formatter}
+              domain={axis?.domain}
+              ticks={axis?.ticks}
+            />
+          );
+        })}
+        <ChartTooltip
+          content={
+            <ChartTooltipContent
+              valueFormatter={(value, item) => {
+                const formatter = secondary.some(({ key }) => key === item.dataKey)
+                  ? secondaryValueFormatter
+                  : valueFormatter;
+                return formatter?.(value) ?? value.toLocaleString();
+              }}
+            />
+          }
         />
-        <ChartTooltip content={<ChartTooltipContent valueFormatter={valueFormatter} />} />
         {/* A single series is named by the chart's own title, so only two or more get a legend. */}
         {series.length > 1 && <ChartLegend content={<ChartLegendContent />} />}
         {series.map((item, i) =>
@@ -143,6 +224,7 @@ function AnalyticsChart({
               key={item.key}
               dataKey={item.key}
               fill={`var(--chart-${(i % 5) + 1})`}
+              yAxisId={item.axis === "secondary" ? 1 : 0}
               stackId={item.stackId}
               isAnimationActive={false}
             />
@@ -153,6 +235,7 @@ function AnalyticsChart({
               color={`var(--chart-${(i % 5) + 1})`}
               showDots={showDots}
               count={data.length}
+              hasCasing={hasCasing}
             />
           ),
         )}
