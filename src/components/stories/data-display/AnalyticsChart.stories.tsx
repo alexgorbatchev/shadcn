@@ -129,6 +129,13 @@ export const MissingMeasurements: Story = {
     await waitFor(() => expect(c.getByRole("status")).toHaveTextContent("8 hours"));
     await expectTooltipInside(chart, c.getByRole("status"));
     await expectIndexLabelsInside(chart);
+    // A long date can shift inwards. Its tick must still point to the recorded day.
+    const lastTick = [...chart.querySelectorAll(".recharts-xAxis .recharts-cartesian-axis-tick-line")].at(-1);
+    const lastReading = [...chart.querySelectorAll(".recharts-line-dot")].at(-1);
+    if (!lastReading || !lastTick) throw new Error("Missing the tick for the final reading");
+    const dot = box(lastReading);
+    await expect(box(lastTick).x).toBeCloseTo(dot.x + dot.width / 2, 0);
+    await expect(box(lastTick).height).toBeGreaterThanOrEqual(4);
 
     const region = c.getByRole("region", { name: "Sleep duration" });
     const previousWidth = region.style.maxWidth;
@@ -324,4 +331,19 @@ export const DatedSeriesOnPhone: Story = {
       <AnalyticsChart {...args} />
     </div>
   ),
+  play: async (context) => {
+    await DatedSeries.play?.(context);
+    const c = within(context.canvasElement);
+    const chart = c.getByRole("application");
+    chart.focus();
+    await context.userEvent.keyboard("{ArrowLeft}");
+    const tooltip = await c.findByRole("status");
+    await expect(tooltip).toHaveTextContent("420 min");
+    await waitFor(() => {
+      const popup = box(tooltip);
+      const dots = [...chart.querySelectorAll(".recharts-line-dot")].map(box);
+      expect(popup.top).toBeGreaterThan(Math.max(...dots.map((dot) => dot.bottom)));
+      expect(popup.bottom).toBeLessThan(box(chart.querySelector(".recharts-xAxis-tick-labels")!).top);
+    });
+  },
 };

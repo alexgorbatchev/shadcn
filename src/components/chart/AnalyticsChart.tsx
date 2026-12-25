@@ -14,7 +14,8 @@ import {
   usePlotArea,
   useYAxisScale,
 } from "recharts";
-import { useId, type ComponentProps, type CSSProperties, type ReactElement } from "react";
+import { useId, useMemo, useState, type ComponentProps, type CSSProperties, type ReactElement } from "react";
+import { useElementSize } from "../image-viewer/hooks/useElementSize.js";
 import type { IDensityProps } from "../../density/types.js";
 import { Chart, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "./Chart.js";
 type AnalyticsSeries = {
@@ -42,7 +43,7 @@ type AnalyticsChartProps = IDensityProps & {
 };
 
 /** Space between the plot and the index labels, which also keeps the lowest value label clear of them. */
-const INDEX_TICK_MARGIN = 10;
+const INDEX_TICK_MARGIN = 11;
 /** The smallest gap between index labels, with both endpoints taking priority. */
 const INDEX_TICK_GAP = 20;
 
@@ -60,14 +61,28 @@ function niceStep(rough: number): number {
   return ([1, 2, 5, 10].find((multiple) => multiple * power >= rough) ?? 10) * power;
 }
 
+function valueRange(data: AnalyticsChartProps["data"], keys: readonly string[]): { low: number; high: number } | undefined {
+  let low = Infinity;
+  let high = -Infinity;
+  for (const row of data) {
+    for (const key of keys) {
+      const value = row[key];
+      if (typeof value !== "number" || !Number.isFinite(value)) continue;
+      low = Math.min(low, value);
+      high = Math.max(high, value);
+    }
+  }
+  return low <= high ? { low, high } : undefined;
+}
+
 /**
  * Fits the value axis to the data: a margin of a quarter of the span on each side (a tenth of the value when every
  * value is equal, so a flat series sits inside the plot rather than on its edge), widened to about four round steps.
  */
 function fitValueAxis(data: AnalyticsChartProps["data"], keys: readonly string[]): IValueAxis | undefined {
-  const values = data.flatMap((row) => keys.map((key) => row[key]).filter((value) => typeof value === "number"));
-  if (!values.length) return undefined;
-  const [low, high] = [Math.min(...values), Math.max(...values)];
+  const range = valueRange(data, keys);
+  if (!range) return undefined;
+  const { low, high } = range;
   const margin = (high - low) / 4 || Math.abs(high) / 10 || 1;
   const step = niceStep((high - low + 2 * margin) / 4);
   const [start, end] = [Math.floor((low - margin) / step) * step, Math.ceil((high + margin) / step) * step];
@@ -156,9 +171,14 @@ function SeriesMarks({ item, color, showDots, count, hasCasing }: ISeriesMarksPr
 }
 
 function MeasurementTooltip({
-  content,
+  data,
   series,
-}: Pick<ComponentProps<typeof ChartTooltip>, "content"> & { series?: AnalyticsSeries }): ReactElement {
+  valueFormatter,
+}: Pick<ComponentProps<typeof ChartTooltipContent>, "valueFormatter"> &
+  Pick<AnalyticsChartProps, "data"> & { series?: AnalyticsSeries }): ReactElement {
+  const [tooltip, setTooltip] = useState<HTMLDivElement | null>(null);
+  const size = useElementSize(tooltip);
+  const range = useMemo(() => series && valueRange(data, [series.key]), [data, series]);
   const area = usePlotArea();
   const active = useActiveTooltipCoordinate();
   const label = useActiveTooltipLabel();
@@ -169,20 +189,33 @@ function MeasurementTooltip({
   const value = series && points?.[0]?.[series.key];
   const y = typeof value === "number" ? scale?.(value) : undefined;
 
-  // Recharts can retain the old keyboard coordinate on resize. Place the guide by category, and
-  // keep a single reading at the opposite end of the plot from its point, above the date labels.
+  // Recharts can retain the old keyboard coordinate on resize. Place the guide by category.
   const maxWidth = area && Math.max(0, area.width - 8);
   const x = area && active && active.x > area.x + area.width ? area.x + 4 : undefined;
   const top = area && y != null ? area.y + 4 : undefined;
-  const translate =
-    area && y != null && y < area.y + area.height / 2 ? `0 calc(${area.height - 8}px - 100%)` : undefined;
+  // Prefer an empty band above or below the entire series. If neither fits, clear the active
+  // point. Allow for the tooltip border, 4px plot inset and the active marker.
+  let below = area && y != null && y < area.y + area.height / 2;
+  if (area && y != null && size && range && scale) {
+    const clearance = size.height + 12;
+    const aboveFits = (scale(range.high) ?? y) - area.y >= clearance;
+    const belowFits = area.y + area.height - (scale(range.low) ?? y) >= clearance;
+    if (aboveFits !== belowFits) below = belowFits;
+  }
+  const translate = area && below ? `0 calc(${area.height - 8}px - 100%)` : undefined;
   return (
     <>
       {series && visible && label != null && (
         <ReferenceLine x={label} yAxisId={axis} stroke="var(--muted-foreground)" strokeDasharray="3 3" />
       )}
       <ChartTooltip
-        content={content}
+        content={
+          <ChartTooltipContent
+            htmlProps={series ? { ref: setTooltip } : undefined}
+            className="min-w-0 gap-1 px-2 py-1 wrap-anywhere"
+            valueFormatter={valueFormatter}
+          />
+        }
         cursor={series ? false : undefined}
         position={{ x, y: top }}
         wrapperStyle={{ maxWidth, translate }}
@@ -228,7 +261,8 @@ function AnalyticsChart({
         <CartesianGrid vertical={false} stroke="var(--input)" strokeDasharray="2 4" />
         <XAxis
           dataKey={index}
-          tickLine={false}
+          tickLine={{ stroke: "var(--muted-foreground)" }}
+          tickSize={5}
           axisLine={false}
           interval="preserveStartEnd"
           minTickGap={INDEX_TICK_GAP}
@@ -258,18 +292,14 @@ function AnalyticsChart({
           );
         })}
         <MeasurementTooltip
+          data={data}
           series={series.length === 1 && !hasBars ? series[0] : undefined}
-          content={
-            <ChartTooltipContent
-              className="min-w-0 gap-1 p-2 wrap-anywhere"
-              valueFormatter={(value, item) => {
-                const formatter = secondary.some(({ key }) => key === item.dataKey)
-                  ? secondaryValueFormatter
-                  : valueFormatter;
-                return formatter?.(value) ?? value.toLocaleString();
-              }}
-            />
-          }
+          valueFormatter={(value, item) => {
+            const formatter = secondary.some(({ key }) => key === item.dataKey)
+              ? secondaryValueFormatter
+              : valueFormatter;
+            return formatter?.(value) ?? value.toLocaleString();
+          }}
         />
         {/* A single series is named by the chart's own title, so only two or more get a legend. */}
         {series.length > 1 && <ChartLegend content={<ChartLegendContent />} />}
