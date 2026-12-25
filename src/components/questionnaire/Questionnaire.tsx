@@ -246,7 +246,8 @@ function QuestionnaireActions({ density, className, ...props }: ComponentProps<"
       data-density={density}
       data-slot="questionnaire-actions"
       className={cn(
-        "grid min-h-control w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-control-gap",
+        // Pack the forward actions from the end so Skip stays beside Next when Previous wraps above them.
+        "flex min-h-control w-full flex-row-reverse flex-wrap-reverse items-center gap-control-gap",
         className,
       )}
       {...props}
@@ -290,11 +291,7 @@ function QuestionnairePrevious({
       data-slot="questionnaire-previous"
       data-size={size}
       data-variant={variant}
-      className={cn(
-        buttonVariants({ size, variant }),
-        "col-start-1 row-start-1 motion-reduce:transition-none justify-self-start",
-        className,
-      )}
+      className={cn(buttonVariants({ size, variant }), "order-last me-auto motion-reduce:transition-none", className)}
       {...props}
       onClick={trackedOnClick}
     >
@@ -326,11 +323,7 @@ function QuestionnaireSkip({
       data-slot="questionnaire-skip"
       data-size={size}
       data-variant={variant}
-      className={cn(
-        buttonVariants({ size, variant }),
-        "col-start-2 row-start-1 motion-reduce:transition-none justify-self-end",
-        className,
-      )}
+      className={cn(buttonVariants({ size, variant }), "motion-reduce:transition-none", className)}
       {...props}
       onClick={trackedOnClick}
     >
@@ -362,11 +355,7 @@ function QuestionnaireNext({
       data-slot="questionnaire-next"
       data-size={size}
       data-variant={variant}
-      className={cn(
-        buttonVariants({ size, variant }),
-        "col-start-3 row-start-1 motion-reduce:transition-none justify-self-end",
-        className,
-      )}
+      className={cn(buttonVariants({ size, variant }), "order-first motion-reduce:transition-none", className)}
       {...props}
       onClick={trackedOnClick}
     >
@@ -398,11 +387,7 @@ function QuestionnaireSubmit({
       data-slot="questionnaire-submit"
       data-size={size}
       data-variant={variant}
-      className={cn(
-        buttonVariants({ size, variant }),
-        "col-start-3 row-start-1 motion-reduce:transition-none justify-self-end",
-        className,
-      )}
+      className={cn(buttonVariants({ size, variant }), "order-first motion-reduce:transition-none", className)}
       {...props}
       onClick={trackedOnClick}
     >

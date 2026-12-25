@@ -10,6 +10,15 @@ import { OptionSelect } from "../OptionSelect";
 import { ImagePicker } from "../ImagePicker";
 import { Input } from "../Input";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../InputGroup";
+import {
+  Questionnaire,
+  QuestionnaireActions,
+  QuestionnaireItem,
+  QuestionnaireNext,
+  QuestionnairePrevious,
+  QuestionnaireSkip,
+  QuestionnaireTitle,
+} from "../questionnaire/Questionnaire";
 import { Textarea } from "../Textarea";
 import { ThemeProvider } from "../ThemeProvider";
 import "../../../.storybook/preview.css";
@@ -17,6 +26,49 @@ import "../../../.storybook/preview.css";
 const DENSITIES: readonly Density[] = ["compact", "comfortable", "desktop", "touch"];
 
 const noop = (): void => {};
+
+test("questionnaire navigation remains reachable when three actions cannot fit on one line", async () => {
+  const screen = await render(
+    <ThemeProvider preset="shadcn" forcedTheme="light">
+      <DensityProvider density="touch">
+        <div style={{ width: 272 }}>
+          <Questionnaire defaultItem="second">
+            <QuestionnaireItem name="first">
+              <QuestionnaireTitle>First question</QuestionnaireTitle>
+            </QuestionnaireItem>
+            <QuestionnaireItem name="second">
+              <QuestionnaireTitle>Second question</QuestionnaireTitle>
+            </QuestionnaireItem>
+            <QuestionnaireItem name="third">
+              <QuestionnaireTitle>Third question</QuestionnaireTitle>
+            </QuestionnaireItem>
+            <QuestionnaireActions>
+              <QuestionnairePrevious />
+              <QuestionnaireSkip />
+              <QuestionnaireNext />
+            </QuestionnaireActions>
+          </Questionnaire>
+        </div>
+      </DensityProvider>
+    </ThemeProvider>,
+  );
+  const actions = ["Previous", "Skip", "Next"].map((name) => screen.getByRole("button", { name }).element());
+  const frame = query(screen.container, "[data-slot=questionnaire-actions]").getBoundingClientRect();
+  for (const [index, action] of actions.entries()) {
+    const rect = action.getBoundingClientRect();
+    expect(rect.left).toBeGreaterThanOrEqual(frame.left);
+    expect(rect.right).toBeLessThanOrEqual(frame.right);
+    for (const other of actions.slice(index + 1)) {
+      const next = other.getBoundingClientRect();
+      const space = Math.max(next.left - rect.right, next.top - rect.bottom);
+      expect(space, `${action.textContent} and ${other.textContent}`).toBeGreaterThanOrEqual(4);
+    }
+  }
+  await userEvent.click(screen.getByRole("button", { name: "Previous" }));
+  await expect.element(screen.getByRole("group", { name: "First question" })).toHaveFocus();
+  await userEvent.click(screen.getByRole("button", { name: "Skip" }));
+  await expect.element(screen.getByRole("group", { name: "Second question" })).toHaveFocus();
+});
 
 function query(scope: ParentNode, selector: string): HTMLElement {
   const element = scope.querySelector<HTMLElement>(selector);
