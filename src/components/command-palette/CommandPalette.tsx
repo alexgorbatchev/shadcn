@@ -118,7 +118,7 @@ function PaletteDialog({
       size="wide"
       density={density}
       // Held at the top, so the field stays put while the list below it grows and shrinks.
-      className="top-[10dvh] max-h-[80dvh] translate-y-0"
+      className="top-[10dvh] bottom-auto my-0 max-h-[80dvh]"
       onOpenChange={(isOpen) => {
         if (!isOpen) onClose();
       }}
