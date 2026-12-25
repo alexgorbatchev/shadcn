@@ -13,9 +13,9 @@ test("an open sidebar's trigger has no fill at rest and fills under the pointer"
     <ThemeProvider forcedTheme="light">
       <SidebarProvider>
         <Sidebar aria-label="Project navigation">
-          <SidebarContent>Navigation</SidebarContent>
+          <SidebarContent className="p-3">Navigation</SidebarContent>
         </Sidebar>
-        <SidebarInset>
+        <SidebarInset className="gap-2 p-3">
           <SidebarTrigger />
           <p>Page content</p>
         </SidebarInset>

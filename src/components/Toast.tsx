@@ -181,15 +181,14 @@ function ToastList(): ReactElement {
       {toasts.map((toastItem) => (
         <Toast key={toastItem.id} toast={toastItem}>
           <ToastContent className="max-sm:px-panel-sm">
-            <span
-              data-slot="toast-icon"
-              className="mt-[calc((1lh-1rem)/2)] shrink-0 self-start empty:hidden [&_svg]:size-4"
-            >
-              <ToastIcon type={toastItem.type} />
-            </span>
-            <div className="flex min-w-0 flex-1 flex-col gap-1">
-              <ToastTitle />
-              <ToastDescription />
+            <div className="flex min-w-0 flex-1 items-start gap-control-gap">
+              <span data-slot="toast-icon" className="mt-[calc((1lh-1rem)/2)] shrink-0 empty:hidden [&_svg]:size-4">
+                <ToastIcon type={toastItem.type} />
+              </span>
+              <div className="flex min-w-0 flex-1 flex-col gap-1">
+                <ToastTitle />
+                <ToastDescription />
+              </div>
             </div>
             <ToastAction />
             <ToastClose />

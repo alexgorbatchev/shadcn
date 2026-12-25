@@ -168,7 +168,15 @@ export const Types: Story = {
       await userEvent.click(canvas.getByRole("button", { name: label }));
       const title = await body.findByRole("heading", { name: `${label} notification` });
       const notification = title.closest<HTMLElement>('[data-slot="toast"]')!;
-      await expect(notification.querySelectorAll('[data-slot="toast-icon"] svg')).toHaveLength(iconCount);
+      const icons = notification.querySelectorAll('[data-slot="toast-icon"] svg');
+      await expect(icons).toHaveLength(iconCount);
+      if (iconCount) {
+        await waitFor(() => {
+          const icon = icons[0]!.getBoundingClientRect();
+          const line = title.getBoundingClientRect().top + parseFloat(getComputedStyle(title).lineHeight) / 2;
+          expect(Math.abs(icon.top + icon.height / 2 - line)).toBeLessThan(1);
+        });
+      }
       await userEvent.keyboard("{F6}");
       await userEvent.click(within(notification).getByRole("button", { name: "Close toast" }));
       await waitFor(() => expect(title).not.toBeInTheDocument());

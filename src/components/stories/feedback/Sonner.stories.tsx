@@ -18,6 +18,14 @@ import { Sonner, toast } from "../../sonner/Sonner";
 import { DirectionProvider } from "../../DirectionProvider";
 import { Item, ItemContent, ItemTitle, ItemDescription, ItemActions } from "../../Item";
 
+// Sonner captures a pointer for swiping. Firefox rejects synthetic pointer IDs.
+// Exercise notification actions by keyboard here and with a real pointer in the native suite.
+async function activateToastButton(button: HTMLElement): Promise<void> {
+  button.focus();
+  await expect(button).toHaveFocus();
+  await userEvent.keyboard("{Enter}");
+}
+
 const undoLabel = (
   <>
     <Undo2Icon aria-hidden="true" data-icon="inline-start" />
@@ -71,12 +79,12 @@ export const Default: Story = {
     await expect(close).toBeEnabled();
     await waitFor(() => expect(getComputedStyle(close).opacity).toBe("1"));
     await expect(parseFloat(getComputedStyle(close, "::before").width)).toBeGreaterThanOrEqual(44);
-    await userEvent.click(canvas.getByRole("button", { name: "Undo" }));
+    await activateToastButton(canvas.getByRole("button", { name: "Undo" }));
     await expect(canvas.getByLabelText("Result")).toHaveTextContent("Undone");
     await waitFor(() => expect(canvas.queryByText("Your changes are saved.")).toBeNull());
     await userEvent.click(canvas.getByRole("button", { name: "Save changes" }));
     await expect(canvas.getByLabelText("Result")).toHaveTextContent("Saved");
-    await userEvent.click(await canvas.findByRole("button", { name: "Close toast" }));
+    await activateToastButton(await canvas.findByRole("button", { name: "Close toast" }));
     await waitFor(() => expect(canvas.queryByText("Your changes are saved.")).toBeNull());
   },
 };
@@ -88,7 +96,7 @@ export const Compact: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Save changes" }));
     await waitFor(() => expect(canvas.getByRole("button", { name: "Undo" })).toBeVisible());
     await expect(canvas.getByRole("button", { name: "Undo" }).getBoundingClientRect().height).toBe(18);
-    await userEvent.click(canvas.getByRole("button", { name: "Close toast" }));
+    await activateToastButton(canvas.getByRole("button", { name: "Close toast" }));
     await waitFor(() => expect(canvas.queryByText("Your changes are saved.")).toBeNull());
   },
 };
@@ -121,7 +129,13 @@ export const Variants: Story = {
     await expect(canvas.getByText("Warning")).toBeVisible();
     await expect(canvas.getByText("Error")).toBeVisible();
     const first = canvas.getByText("Information").closest("[data-sonner-toast]");
-    const last = canvas.getByText("Error").closest("[data-sonner-toast]");
+    const title = canvas.getByText("Error");
+    const last = title.closest("[data-sonner-toast]");
+    await waitFor(() => {
+      const icon = last!.querySelector("[data-icon] svg")!.getBoundingClientRect();
+      const line = title.getBoundingClientRect().top + parseFloat(getComputedStyle(title).lineHeight) / 2;
+      expect(Math.abs(icon.top + icon.height / 2 - line)).toBeLessThan(1);
+    });
     await expect(first?.getBoundingClientRect().height).toBe(last?.getBoundingClientRect().height);
     await userEvent.click(canvas.getByRole("button", { name: "Dismiss notifications" }));
     await waitFor(() => expect(canvas.queryByText("Error")).toBeNull());
@@ -166,7 +180,7 @@ export const PromiseSuccess: Story = {
     await waitFor(() => expect(canvas.getByText("Uploading")).toBeVisible());
     await userEvent.click(canvas.getByRole("button", { name: "Complete upload" }));
     await expect(await canvas.findByText("Uploaded report.csv")).toBeVisible();
-    await userEvent.click(canvas.getByRole("button", { name: "Close toast" }));
+    await activateToastButton(canvas.getByRole("button", { name: "Close toast" }));
     await waitFor(() => expect(canvas.queryByText("Uploaded report.csv")).toBeNull());
   },
 };
@@ -180,7 +194,7 @@ export const PromiseError: Story = {
     await expect(canvas.queryByRole("button", { name: "Close toast" })).toBeNull();
     await userEvent.click(canvas.getByRole("button", { name: "Fail upload" }));
     await waitFor(() => expect(canvas.getByText("Upload failed")).toBeVisible());
-    await userEvent.click(canvas.getByRole("button", { name: "Close toast" }));
+    await activateToastButton(canvas.getByRole("button", { name: "Close toast" }));
     await waitFor(() => expect(canvas.queryByText("Upload failed")).toBeNull());
   },
 };
@@ -229,12 +243,12 @@ export const Cancel: Story = {
     const request = await canvas.findByText("Report deletion requested");
     const description = canvas.getByText("Closing this notice keeps the report.");
     await waitFor(() => expect(description).toBeVisible());
-    await userEvent.click(await canvas.findByRole("button", { name: "Keep report" }));
+    await activateToastButton(await canvas.findByRole("button", { name: "Keep report" }));
     await expect(result).toHaveTextContent("Report kept");
     await waitFor(() => expect(request).not.toBeInTheDocument());
     await userEvent.click(trigger);
     await expect(result).toBeEmptyDOMElement();
-    await userEvent.click(await canvas.findByRole("button", { name: "Close toast" }));
+    await activateToastButton(await canvas.findByRole("button", { name: "Close toast" }));
     await expect(result).toHaveTextContent("Request dismissed. Report kept.");
     await waitFor(() => expect(canvas.queryByText("Report deletion requested")).toBeNull());
   },
@@ -277,7 +291,7 @@ export const UpdateInPlace: Story = {
     await waitFor(() => expect(completed).toBeVisible());
     await expect(completed.closest("[data-sonner-toast]")).toBe(notification);
     await expect(canvas.queryByText("Uploading report")).toBeNull();
-    await userEvent.click(canvas.getByRole("button", { name: "Close toast" }));
+    await activateToastButton(canvas.getByRole("button", { name: "Close toast" }));
     await waitFor(() => expect(canvas.queryByText("Uploaded report.csv")).toBeNull());
   },
 };
@@ -290,7 +304,7 @@ export const RightToLeft: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Save changes" }));
     const description = await canvas.findByText("Your changes are saved.");
     await expect(getComputedStyle(description).direction).toBe("rtl");
-    await userEvent.click(canvas.getByRole("button", { name: "Close toast" }));
+    await activateToastButton(canvas.getByRole("button", { name: "Close toast" }));
     await waitFor(() => expect(canvas.queryByText("Your changes are saved.")).toBeNull());
   },
 };
@@ -406,7 +420,7 @@ export const ManualDismiss: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Create notification" }));
-    await userEvent.click(await canvas.findByRole("button", { name: "Close toast" }));
+    await activateToastButton(await canvas.findByRole("button", { name: "Close toast" }));
     await expect(canvas.getByLabelText("Dismiss result")).toHaveTextContent("callback-notification");
     await expect(canvas.getByLabelText("Automatic close result")).toHaveTextContent("None");
     await waitFor(() => expect(canvas.queryByText("Callback notification")).toBeNull());
@@ -463,7 +477,7 @@ export const CustomContent: Story = {
     await waitFor(() => expect(canvas.getByText("Export ready")).toBeVisible());
     await expect(canvas.getByText("report.csv")).toBeVisible();
     await expect(canvas.queryByRole("button", { name: "Close toast" })).toBeNull();
-    await userEvent.click(canvas.getByRole("button", { name: "Open report" }));
+    await activateToastButton(canvas.getByRole("button", { name: "Open report" }));
     await expect(canvas.getByLabelText("Report result")).toHaveTextContent("Report opened");
     await waitFor(() => expect(canvas.queryByText("Export ready")).toBeNull());
   },
@@ -577,7 +591,7 @@ export const AnnouncedByApplication: Story = {
     await expect(canvas.getByTestId("application-announcer")).toHaveTextContent(
       "Archived Pricing. Undo is in Notifications.",
     );
-    await userEvent.click(canvas.getByRole("button", { name: "Close toast" }));
+    await activateToastButton(canvas.getByRole("button", { name: "Close toast" }));
     await waitFor(() => expect(canvas.queryByText("Archived Pricing")).toBeNull());
   },
 };

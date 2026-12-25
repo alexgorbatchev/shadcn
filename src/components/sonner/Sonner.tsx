@@ -112,7 +112,9 @@ function Sonner({
               toastOptions?.classNames?.content,
             ),
             icon: cn(
-              "relative mt-[calc((1lh-1rem)/2)] flex size-4 shrink-0 self-start [&_svg]:size-4",
+              // A close button can make a one-line notification taller than the text. Longer messages start at the top.
+              "relative flex w-4 shrink-0 items-center self-stretch [container-type:size] [&_svg]:size-4",
+              "[@container_(height>=2lh)]:[&>span]:mt-[calc((1lh-1rem)/2)] [@container_(height>=2lh)]:[&>span]:self-start",
               toastOptions?.classNames?.icon,
             ),
             loader: cn(

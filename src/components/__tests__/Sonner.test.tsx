@@ -1,4 +1,4 @@
-import { XIcon } from "lucide-react";
+import { BellIcon, PlusIcon, Rows3Icon, TimerIcon, Undo2Icon, XIcon } from "lucide-react";
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
 import { page } from "vitest/browser";
@@ -34,9 +34,13 @@ test.each([false, true])("open notifications resize with density, expand=%s", as
                 }
               }}
             >
+              <PlusIcon data-icon="inline-start" />
               Create stack
             </Button>
-            <Button onClick={() => setCompact((value) => !value)}>Change density</Button>
+            <Button onClick={() => setCompact((value) => !value)}>
+              <Rows3Icon data-icon="inline-start" />
+              Change density
+            </Button>
             <output aria-label="Notification count">
               {toasts.filter((notification) => notification.toasterId === id).length}
             </output>
@@ -114,6 +118,7 @@ test("density changes preserve the running automatic-close timer", async () => {
             });
           }}
         >
+          <TimerIcon data-icon="inline-start" />
           Start timer
         </Button>
       </DensityProvider>
@@ -130,13 +135,50 @@ test("density changes preserve the running automatic-close timer", async () => {
   await expect.element(screen.getByText("Density timer")).not.toBeInTheDocument();
 });
 
+test("a real pointer activates the action inside a swipeable notification", async () => {
+  let undone = false;
+  const screen = await render(
+    <ThemeProvider forcedTheme="light">
+      <Sonner id="undo" duration={Infinity} closeButton />
+      <Button
+        onClick={() =>
+          toast.success("Saved changes", {
+            toasterId: "undo",
+            action: {
+              label: (
+                <>
+                  <Undo2Icon data-icon="inline-start" />
+                  Undo
+                </>
+              ),
+              onClick: () => {
+                undone = true;
+              },
+            },
+          })
+        }
+      >
+        <PlusIcon data-icon="inline-start" />
+        Create notification
+      </Button>
+    </ThemeProvider>,
+  );
+  await screen.getByRole("button", { name: "Create notification" }).click();
+  await screen.getByRole("button", { name: "Undo" }).click();
+  expect(undone).toBe(true);
+  await expect.element(screen.getByText("Saved changes")).not.toBeInTheDocument();
+});
+
 test.each(["dark", "light"] as const)("close control follows the outline button palette in %s", async (theme) => {
   await page.viewport(1200, 800);
   const screen = await render(
     <ThemeProvider forcedTheme={theme}>
       <div className="flex flex-col gap-4 p-32 text-popover-foreground">
         <Sonner id={theme} duration={Infinity} closeButton />
-        <Button onClick={() => toast.success("Palette notification", { toasterId: theme })}>Create notification</Button>
+        <Button onClick={() => toast.success("Palette notification", { toasterId: theme })}>
+          <PlusIcon data-icon="inline-start" />
+          Create notification
+        </Button>
         <Button variant="outline" size="icon-sm" aria-label="Reference close">
           <XIcon />
         </Button>
@@ -178,6 +220,7 @@ test.each(["top-left", "top-center", "top-right", "bottom-left", "bottom-center"
         <DirectionProvider direction="rtl">
           <Sonner id={position} position={position} duration={Infinity} closeButton />
           <Button onClick={() => toast.success("Saved notification", { toasterId: position })}>
+            <PlusIcon data-icon="inline-start" />
             Create notification
           </Button>
         </DirectionProvider>
@@ -207,6 +250,7 @@ test.each(["ltr", "rtl"] as const)("native mobile offsets and desktop resizing w
           closeButton
         />
         <Button onClick={() => toast.success("Offset notification", { toasterId: direction })}>
+          <PlusIcon data-icon="inline-start" />
           Create notification
         </Button>
       </DirectionProvider>
@@ -266,6 +310,7 @@ test("notifications inherit the surrounding typeface instead of sonner's system 
         <div data-testid="app-font" style={{ fontFamily: "Courier New, monospace" }}>
           <Sonner id="typeface" duration={Infinity} />
           <Button onClick={() => toast("Archived Plan", { id: "typeface-toast", toasterId: "typeface" })}>
+            <BellIcon data-icon="inline-start" />
             Notify
           </Button>
         </div>
