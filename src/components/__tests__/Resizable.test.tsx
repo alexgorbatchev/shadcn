@@ -1,9 +1,29 @@
 import { expect, test } from "vitest";
-import { commands } from "vitest/browser";
+import { commands, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { Resizable, ResizableHandle, ResizablePanel } from "../resizable/Resizable";
 import { ScrollArea } from "../ScrollArea";
 import "../../../.storybook/preview.css";
+
+test("keyboard focus paints a continuous line through the resize grip", async () => {
+  const screen = await render(
+    <div className="h-48 w-72">
+      <Resizable orientation="vertical">
+        <ResizablePanel>Primary</ResizablePanel>
+        <ResizableHandle withHandle aria-label="Resize panels" />
+        <ResizablePanel>Secondary</ResizablePanel>
+      </Resizable>
+    </div>,
+  );
+  const separator = screen.getByRole("separator", { name: "Resize panels" });
+  await userEvent.tab();
+  await expect.element(separator).toHaveFocus();
+  const rail = separator.element();
+  expect(rail.matches(":focus-visible")).toBe(true);
+  const grip = rail.querySelector("[data-slot=resizable-handle-grip]")!;
+  const focusColor = (): string => getComputedStyle(rail, "::before").backgroundColor;
+  await expect.poll(() => getComputedStyle(grip).backgroundColor).toBe(focusColor());
+});
 
 test("resizable panels stay stationary while an explicit nested ScrollArea can scroll", async () => {
   const screen = await render(

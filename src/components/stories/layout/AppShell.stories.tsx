@@ -142,7 +142,10 @@ export const RouterLinks: Story = {
         ]}
       >
         {route === "/plans" ? (
-          <PageHeader title="Plans" description="Review the plans for your workspace." />
+          <>
+            <PageHeader title="Plans" description="Review the plans for your workspace." />
+            <StatCard label="Projects" value={24} />
+          </>
         ) : (
           <PageHeader title="Settings" description="Manage your workspace preferences." />
         )}
