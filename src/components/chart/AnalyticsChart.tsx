@@ -1,3 +1,4 @@
+import { GitCommitHorizontalIcon } from "lucide-react";
 import {
   Area,
   Bar,
@@ -49,7 +50,7 @@ type AnalyticsChartProps = IDensityProps & {
 /** Space between the plot and the index labels, which also keeps the lowest value label clear of them. */
 const INDEX_TICK_MARGIN = 11;
 /** The smallest gap between index labels, with both endpoints taking priority. */
-const INDEX_TICK_GAP = 20;
+const INDEX_TICK_GAP = 6;
 
 /** Space above the plot, so the highest value label centres on its line instead of being pushed inside the chart. */
 const PLOT_MARGIN = { top: 12, right: 12, bottom: 5, left: 12 };
@@ -186,12 +187,16 @@ function SeriesMarks({ item, color, showDots, count, hasCasing }: ISeriesMarksPr
   const spacing = usePointSpacing(count);
   // Reserve a two-pixel gap between samples. When even a one-pixel core
   // won't fit, show only the selected reading against the line.
-  const dot = showDots && spacing >= 4 && { r: Math.max(0.5, Math.min(3, spacing / 4, (spacing - 3.5) / 2)) };
+  const dot = showDots &&
+    spacing >= 4 && {
+      r: Math.max(0.5, Math.min(3, spacing / 4, (spacing - 3.5) / 2)),
+      strokeWidth: 1,
+    };
   const activeRadius = dot ? Math.min(4, spacing - dot.r - 1.75) : 4;
   const strokeProps = {
     activeDot: showDots && spacing < 10 ? { r: activeRadius, stroke: "var(--foreground)", strokeWidth: 1 } : true,
     stroke: color,
-    strokeWidth: hasCasing ? 2 : 1,
+    strokeWidth: 2,
     strokeDasharray: hasCasing && !showDots ? "6 4" : undefined,
     yAxisId: item.axis === "secondary" ? 1 : 0,
   };
@@ -321,7 +326,12 @@ function AnalyticsChart({
   const hasBars = series.some((item) => item.type === "bar");
   const hasCasing = hasBars && series.some((item) => item.type !== "bar");
   const casingStyle: ICasingStyle | undefined = hasCasing ? { "--chart-casing": `url("#${casingId}")` } : undefined;
-  const config = Object.fromEntries(series.map((item) => [item.key, { label: item.label }]));
+  const config = Object.fromEntries(
+    series.map((item) => [
+      item.key,
+      { label: item.label, icon: hasCasing && item.type !== "bar" ? GitCommitHorizontalIcon : undefined },
+    ]),
+  );
   const axes = [
     { series: primary, formatter: valueFormatter, orientation: "left" },
     { series: secondary, formatter: secondaryValueFormatter, orientation: "right" },

@@ -71,6 +71,11 @@ export const Default: Story = {
     const c = within(canvasElement);
     await waitFor(() => expect(c.getByRole("application")).toBeVisible());
     await expect(c.getByText("Revenue")).toBeVisible();
+    const revenueMark = c.getByText("Revenue").previousElementSibling;
+    const signupsMark = c.getByText("Signups").previousElementSibling;
+    await expect(revenueMark?.querySelector("span")).toBeVisible();
+    await expect(signupsMark?.querySelector("svg circle")).toBeVisible();
+    await expect(signupsMark?.querySelector("svg line")).toBeVisible();
     const seriesPaint = [
       ...Array.from(
         canvasElement.querySelectorAll(".recharts-bar-rectangle path"),
@@ -188,6 +193,19 @@ export const MissingMeasurements: Story = {
     const region = c.getByRole("region", { name: "Sleep duration" });
     const previousWidth = region.style.maxWidth;
     try {
+      // At 320px with the page gutters, all three dates still fit. Keep the missing day explicit.
+      region.style.maxWidth = "272px";
+      await waitFor(() => expect(box(chart).width).toBeLessThanOrEqual(273));
+      // Label thinning runs after the chart's resize.
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await waitFor(() => {
+        const dates = [...chart.querySelectorAll(".recharts-xAxis-tick-labels tspan")];
+        expect(dates.map((date) => date.textContent)).toEqual(["2026-10-01", "2026-10-02", "2026-10-03"]);
+        const [first, middle, last] = dates.map(box);
+        expect(last!.right).toBeLessThan(box(chart).right);
+        expect(middle!.left - first!.right).toBeGreaterThanOrEqual(4);
+        expect(last!.left - middle!.right).toBeGreaterThanOrEqual(4);
+      });
       region.style.maxWidth = "240px";
       await waitFor(() => expect(chart.getBoundingClientRect().width).toBeLessThanOrEqual(241));
       await expectTooltipInside(chart, c.getByRole("status"));
@@ -307,6 +325,9 @@ async function expectReadableDatedChart(canvasElement: HTMLElement): Promise<voi
   await waitFor(() => expect(canvasElement.querySelectorAll(".recharts-line-dot")).toHaveLength(34));
   const chart = canvasElement.querySelector("[data-slot=chart]");
   if (!chart) throw new Error("No chart");
+  const trace = chart.querySelector(".recharts-line-curve");
+  if (!trace) throw new Error("No sleep trace");
+  await expect(Number.parseFloat(getComputedStyle(trace).strokeWidth)).toBeGreaterThanOrEqual(2);
   // A single series is named by the chart's title, so it has no legend.
   await expect(chart.querySelector(".recharts-legend-wrapper")).toBeNull();
   const xLabels = [...chart.querySelectorAll(".recharts-xAxis-tick-labels .recharts-cartesian-axis-tick-value")];
