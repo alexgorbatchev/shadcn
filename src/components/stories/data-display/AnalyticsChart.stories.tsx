@@ -40,8 +40,13 @@ async function expectKeyboardOutline(chart: HTMLElement): Promise<void> {
 async function expectIndexLabelsInside(chart: HTMLElement): Promise<void> {
   const { left, right } = chart.getBoundingClientRect();
   const ticks = chart.querySelectorAll(".recharts-xAxis-tick-labels text");
-  for (const tick of ticks) {
+  const marks = chart.querySelectorAll(".recharts-xAxis .recharts-cartesian-axis-tick-line");
+  await expect(marks.length).toBeGreaterThan(0);
+  await expect(ticks).toHaveLength(marks.length);
+  for (const [index, tick] of ticks.entries()) {
     const bounds = tick.getBoundingClientRect();
+    const mark = marks.item(index).getBoundingClientRect();
+    await expect(Math.abs(bounds.left + bounds.width / 2 - mark.x)).toBeLessThan(1);
     await expect(bounds.left - left).toBeGreaterThanOrEqual(8);
     await expect(right - bounds.right).toBeGreaterThanOrEqual(8);
   }
@@ -129,7 +134,13 @@ export const MissingMeasurements: Story = {
     await waitFor(() => expect(c.getByRole("status")).toHaveTextContent("8 hours"));
     await expectTooltipInside(chart, c.getByRole("status"));
     await expectIndexLabelsInside(chart);
-    // A long date can shift inwards. Its tick must still point to the recorded day.
+    // Leave the marker exposed while keeping its value next to the isolated pair of readings.
+    await waitFor(() => {
+      const dot = box(chart.querySelector(".recharts-active-dot circle")!);
+      const popup = box(c.getByRole("status"));
+      expect(popup.top - dot.bottom).toBeGreaterThanOrEqual(2);
+      expect(popup.top - dot.bottom).toBeLessThan(32);
+    });
     const lastTick = [...chart.querySelectorAll(".recharts-xAxis .recharts-cartesian-axis-tick-line")].at(-1);
     const lastReading = [...chart.querySelectorAll(".recharts-line-dot")].at(-1);
     if (!lastReading || !lastTick) throw new Error("Missing the tick for the final reading");
@@ -342,6 +353,15 @@ export const DatedSeriesOnPhone: Story = {
     await waitFor(() => {
       const popup = box(tooltip);
       const dots = [...chart.querySelectorAll(".recharts-line-dot")].map(box);
+      const active = chart.querySelector(".recharts-active-dot circle")!;
+      const neighbour = chart.querySelectorAll(".recharts-line-dot").item(1);
+      const paintedGap =
+        box(neighbour).left -
+        box(active).right -
+        (Number.parseFloat(getComputedStyle(neighbour).strokeWidth) +
+          Number.parseFloat(getComputedStyle(active).strokeWidth)) /
+          2;
+      expect(paintedGap).toBeGreaterThanOrEqual(0.5);
       expect(popup.top).toBeGreaterThan(Math.max(...dots.map((dot) => dot.bottom)));
       expect(popup.bottom).toBeLessThan(box(chart.querySelector(".recharts-xAxis-tick-labels")!).top);
     });

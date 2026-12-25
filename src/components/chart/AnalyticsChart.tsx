@@ -10,8 +10,10 @@ import {
   useActiveTooltipCoordinate,
   useActiveTooltipDataPoints,
   useActiveTooltipLabel,
+  useChartWidth,
   useIsTooltipActive,
   usePlotArea,
+  useXAxisTicks,
   useYAxisScale,
 } from "recharts";
 import { useId, useMemo, useState, type ComponentProps, type CSSProperties, type ReactElement } from "react";
@@ -61,7 +63,10 @@ function niceStep(rough: number): number {
   return ([1, 2, 5, 10].find((multiple) => multiple * power >= rough) ?? 10) * power;
 }
 
-function valueRange(data: AnalyticsChartProps["data"], keys: readonly string[]): { low: number; high: number } | undefined {
+function valueRange(
+  data: AnalyticsChartProps["data"],
+  keys: readonly string[],
+): { low: number; high: number } | undefined {
   let low = Infinity;
   let high = -Infinity;
   for (const row of data) {
@@ -90,10 +95,44 @@ function fitValueAxis(data: AnalyticsChartProps["data"], keys: readonly string[]
   return { domain: [start, end], ticks };
 }
 
-/** The spacing between neighbouring points on the index axis, from the plot area's width. */
-function usePointSpacing(count: number): number {
+/** Leave room for half of each endpoint label outside the data, using the axis gutters first.
+ * Bar categories already include half a band on each side. Padding the scale keeps labels,
+ * tick marks, guides and readings on the same coordinate. */
+function IndexAxis({
+  data,
+  index,
+  hasBars,
+}: Pick<AnalyticsChartProps, "data" | "index"> & { hasBars: boolean }): ReactElement {
   const area = usePlotArea();
-  return area && count > 1 ? area.width / (count - 1) : Number.POSITIVE_INFINITY;
+  const width = useChartWidth();
+  const padding = useMemo(() => {
+    if (!area || !width || hasBars || data.length < 2) return undefined;
+    // Half a character in the largest index font is about four pixels.
+    const inset = (row: (typeof data)[number] | undefined, gutter: number): number =>
+      Math.min(area.width / 4, Math.max(0, String(row?.[index] ?? "").length * 4 + 8 - gutter));
+    return { left: inset(data[0], area.x), right: inset(data.at(-1), width - area.x - area.width) };
+  }, [area, width, data, hasBars, index]);
+  return (
+    <XAxis
+      dataKey={index}
+      padding={padding}
+      tickLine={{ stroke: "var(--muted-foreground)" }}
+      tickSize={5}
+      axisLine={false}
+      interval="preserveStartEnd"
+      minTickGap={INDEX_TICK_GAP}
+      tickMargin={INDEX_TICK_MARGIN}
+    />
+  );
+}
+
+function usePointSpacing(count: number): number {
+  const ticks = useXAxisTicks();
+  const first = ticks?.[0];
+  const last = ticks?.at(-1);
+  return first && last && first !== last && count > 1
+    ? Math.abs(last.coordinate - first.coordinate) / (count - 1)
+    : Number.POSITIVE_INFINITY;
 }
 
 /** Above the bars (300) and below the lines (400), so a bar never hides an area's line. */
@@ -140,14 +179,12 @@ interface ISeriesMarksProps {
   hasCasing: boolean;
 }
 
-/**
- * A line or area series. Its markers take a quarter of the point spacing as their radius, between 1.5 and 3 px, so
- * markers never run together however many points share a narrow plot.
- */
+/** Keep neighbouring samples distinct even while a larger active marker is drawn on top. */
 function SeriesMarks({ item, color, showDots, count, hasCasing }: ISeriesMarksProps): ReactElement {
   const spacing = usePointSpacing(count);
-  const dot = showDots && { r: Math.min(3, Math.max(1.5, spacing / 4)) };
+  const dot = showDots && { r: Math.max(0.75, Math.min(3, spacing / 4, (spacing - 3.1) / 2)) };
   const strokeProps = {
+    activeDot: { r: Math.max(1.5, Math.min(4, spacing / 2 - 0.5)), strokeWidth: 0 },
     stroke: color,
     strokeWidth: hasCasing ? 2 : 1,
     strokeDasharray: hasCasing && !showDots ? "6 4" : undefined,
@@ -192,17 +229,21 @@ function MeasurementTooltip({
   // Recharts can retain the old keyboard coordinate on resize. Place the guide by category.
   const maxWidth = area && Math.max(0, area.width - 8);
   const x = area && active && active.x > area.x + area.width ? area.x + 4 : undefined;
-  const top = area && y != null ? area.y + 4 : undefined;
-  // Prefer an empty band above or below the entire series. If neither fits, clear the active
-  // point. Allow for the tooltip border, 4px plot inset and the active marker.
-  let below = area && y != null && y < area.y + area.height / 2;
-  if (area && y != null && size && range && scale) {
-    const clearance = size.height + 12;
-    const aboveFits = (scale(range.high) ?? y) - area.y >= clearance;
-    const belowFits = area.y + area.height - (scale(range.low) ?? y) >= clearance;
-    if (aboveFits !== belowFits) below = belowFits;
+  // Anchor beside the series, away from the active marker. Use the nearest clear edge
+  // when the entire series fits on one side. Otherwise prioritise the selected reading.
+  let top: number | undefined;
+  let translate: string | undefined;
+  if (area && y != null && range && scale) {
+    const high = scale(range.high) ?? y;
+    const low = scale(range.low) ?? y;
+    const clearance = (size?.height ?? 0) + 14; // border, plot inset and marker gap
+    const aboveFits = high - area.y >= clearance;
+    const belowFits = area.y + area.height - low >= clearance;
+    const below =
+      aboveFits === belowFits ? (aboveFits ? low - y <= y - high : y < area.y + area.height / 2) : belowFits;
+    top = below ? (belowFits ? low : y) + 8 : (aboveFits ? high : y) - 8;
+    if (!below) translate = "0 -100%";
   }
-  const translate = area && below ? `0 calc(${area.height - 8}px - 100%)` : undefined;
   return (
     <>
       {series && visible && label != null && (
@@ -212,7 +253,8 @@ function MeasurementTooltip({
         content={
           <ChartTooltipContent
             htmlProps={series ? { ref: setTooltip } : undefined}
-            className="min-w-0 gap-1 px-2 py-1 wrap-anywhere"
+            className="min-w-0 gap-1 px-1.5 py-1 wrap-anywhere"
+            itemStyle={{ columnGap: 4 }}
             valueFormatter={valueFormatter}
           />
         }
@@ -254,20 +296,12 @@ function AnalyticsChart({
       density={density}
       config={config}
       style={casingStyle}
-      className="h-72 w-full aspect-auto [&_.recharts-area-curve]:[filter:var(--chart-casing,none)] [&_.recharts-line-curve]:[filter:var(--chart-casing,none)] [&_.recharts-area-dot]:[filter:var(--chart-casing,none)] [&_.recharts-line-dot]:[filter:var(--chart-casing,none)] [&_.recharts-xAxis-tick-labels>.recharts-cartesian-axis-tick-label:first-child:not(:only-child)]:translate-x-[10px] [&_.recharts-xAxis-tick-labels>.recharts-cartesian-axis-tick-label:last-child:not(:only-child)]:-translate-x-[10px]"
+      className="h-72 w-full aspect-auto [&_.recharts-area-curve]:[filter:var(--chart-casing,none)] [&_.recharts-line-curve]:[filter:var(--chart-casing,none)] [&_.recharts-area-dot]:[filter:var(--chart-casing,none)] [&_.recharts-line-dot]:[filter:var(--chart-casing,none)]"
     >
       <ComposedChart data={data} margin={PLOT_MARGIN} accessibilityLayer aria-label={label}>
         {hasCasing && <SeriesCasing id={casingId} />}
         <CartesianGrid vertical={false} stroke="var(--input)" strokeDasharray="2 4" />
-        <XAxis
-          dataKey={index}
-          tickLine={{ stroke: "var(--muted-foreground)" }}
-          tickSize={5}
-          axisLine={false}
-          interval="preserveStartEnd"
-          minTickGap={INDEX_TICK_GAP}
-          tickMargin={INDEX_TICK_MARGIN}
-        />
+        <IndexAxis data={data} index={index} hasBars={hasBars} />
         {axes.map(({ series: axisSeries, formatter, orientation }, axisId) => {
           if (!axisSeries.length) return null;
           const axis =
