@@ -94,7 +94,7 @@ function DialogContent({
             size === "fullscreen"
               ? "inset-0 h-dvh max-h-dvh max-w-none rounded-none"
               : cn(
-                  "top-1/2 left-1/2 max-h-[calc(100dvh-2rem)] max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 rounded-md",
+                  "inset-0 m-auto h-fit max-h-[calc(100dvh-2rem)] max-w-[calc(100%-2rem)] rounded-md",
                   size === "wide" ? "sm:max-w-xl" : size === "narrow" ? "sm:max-w-48" : "sm:max-w-sm",
                 ),
             typeof className === "function" ? className(state) : className,

@@ -5,6 +5,7 @@ import { chromium, type Browser, type Page } from "playwright";
 import { normalizePath } from "vite";
 import type { Renderer } from "storybook/internal/types";
 import type { PreviewWeb } from "storybook/preview-api";
+import { contrast, minimumBoundaryContrast } from "../.storybook/controlBoundary.js";
 
 let server: ReturnType<typeof Bun.serve> | undefined;
 let browser: Browser | undefined;
@@ -50,6 +51,55 @@ async function waitForStory(page: Page): Promise<void> {
     const render = (window.__STORYBOOK_PREVIEW__ as PreviewWeb<Renderer> | undefined)?.currentRender;
     return render && "phase" in render && render.phase === "finished";
   });
+}
+
+for (const [story, trigger, role] of [
+  ["formdialog--submit", "Edit project", "dialog"],
+  ["alertdialog--default", "Delete project", "alertdialog"],
+] as const) {
+  test(`The ${role} preserves a solid control boundary at fractional positions`, async () => {
+    await checkStory(`alexgorbatchev-shadcn-components-overlays-${story}`, async (page) => {
+      await page.setViewportSize({ width: 820, height: 382 });
+      await waitForStory(page);
+      await page.getByRole("button", { name: trigger }).click();
+      const dialog = page.getByRole(role);
+      const cancel = dialog.getByRole("button", { name: "Cancel" });
+      await cancel.waitFor();
+      await cancel.blur();
+      await page.evaluate(() => document.fonts.ready);
+      for (const [width, height] of [
+        [820, 382],
+        [819, 383],
+      ] as const) {
+        await page.setViewportSize({ width, height });
+        const bounds = await cancel.boundingBox();
+        if (!bounds) throw new Error("Cancel was not visible");
+        // A fractional translation can divide one border pixel across two rows, even with a high-contrast CSS colour.
+        const sample = await page.screenshot({
+          animations: "disabled",
+          clip: { x: Math.round(bounds.x + bounds.width / 2), y: Math.round(bounds.y) - 3, width: 1, height: 7 },
+        });
+        const column = await page.evaluate(
+          async (png) => {
+            const bitmap = await createImageBitmap(new Blob([new Uint8Array(png)], { type: "image/png" }));
+            const ctx = document.createElement("canvas").getContext("2d")!;
+            ctx.drawImage(bitmap, 0, 0);
+            bitmap.close();
+            const pixels = ctx.getImageData(0, 0, 1, 7).data;
+            return Array.from(
+              { length: 7 },
+              (_, i) => [pixels[i * 4]!, pixels[i * 4 + 1]!, pixels[i * 4 + 2]!] as const,
+            );
+          },
+          [...sample],
+        );
+        const surface = column[0]!;
+        expect(Math.max(...column.map((pixel) => contrast(pixel, surface)))).toBeGreaterThanOrEqual(
+          minimumBoundaryContrast,
+        );
+      }
+    });
+  }, 30_000);
 }
 
 for (const story of [
