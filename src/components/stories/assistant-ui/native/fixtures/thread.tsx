@@ -56,8 +56,7 @@ function ThreadComposerActionFixture(): ReactElement {
       onClick={() => setHasContext(true)}
     >
       <Icon aria-hidden="true" data-icon="inline-start" />
-      <span className="@min-[264px]:hidden">{hasContext ? "Added" : "Add"}</span>
-      <span className="hidden @min-[264px]:block @min-[360px]:hidden">Context</span>
+      <span className="@min-[360px]:hidden">Context</span>
       <span className="hidden @min-[360px]:block">{label}</span>
     </TooltipIconButton>
   );

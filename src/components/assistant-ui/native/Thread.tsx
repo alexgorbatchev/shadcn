@@ -311,7 +311,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
         <div
           ref={contentRef}
           className={cn(
-            "mx-auto flex min-h-full w-full max-w-(--thread-max-width) flex-none flex-col px-3 pt-4 group-data-short-viewport/thread-viewport:pt-2 @sm:px-4",
+            "mx-auto flex min-h-full w-full max-w-(--thread-max-width) flex-none flex-col px-1 pt-4 group-data-short-viewport/thread-viewport:pt-2 @min-[264px]:px-3 @sm:px-4",
             isCentered && "justify-center",
           )}
         >

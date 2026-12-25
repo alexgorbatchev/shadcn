@@ -73,7 +73,7 @@ export const ConsumerControls: Story = {
       for (const width of [240, 272, 342]) {
         fixture.style.maxWidth = `${width}px`;
         const context = canvas.getByRole("button", { name: "Context added" });
-        expect(context.innerText.trim()).not.toBe("");
+        expect(context.innerText.trim()).toContain("Context");
         for (const name of ["Add Attachment", "Context added", "Send Message"]) {
           const rect = canvas.getByRole("button", { name }).getBoundingClientRect();
           expect(rect.left).toBeGreaterThan(shell.getBoundingClientRect().left);
