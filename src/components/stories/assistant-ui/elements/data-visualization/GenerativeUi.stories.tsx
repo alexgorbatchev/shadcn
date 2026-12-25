@@ -84,10 +84,11 @@ export const MapWithoutRoute: Story = {
   args: { node: { _type: "Map", places: [{ label: "Origin", lat: 0, lng: 0, detail: 42 }] } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const region = canvas.getByRole("region", { name: "Map of 1 places" });
+    const region = canvas.getByRole("region", { name: "Map of 1 place" });
     await waitFor(() => expect(region).not.toHaveAttribute("aria-busy", "true"));
     await expect(region.querySelectorAll("svg.leaflet-zoom-animated path")).toHaveLength(0);
-    await expect(canvas.getByRole("button", { name: "Origin" })).toHaveAttribute("aria-current", "true");
+    const list = within(canvas.getByRole("list"));
+    await expect(list.getByRole("button", { name: "Origin" })).toHaveAttribute("aria-current", "true");
   },
 };
 export const EmptyMap: Story = {

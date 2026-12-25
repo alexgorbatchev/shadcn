@@ -118,9 +118,11 @@ export const InvalidCoordinates: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole("region", { name: "Map of 1 places" })).toBeVisible();
+    const region = await waitForMap(canvasElement, "Map of 1 place");
+    await expect(await within(region).findByRole("button", { name: "Origin" })).toBeVisible();
     await expect(canvas.queryByText("Invalid")).not.toBeInTheDocument();
-    await expect(canvas.getByRole("button", { name: /Origin/ })).toHaveAttribute("aria-current", "true");
+    const list = within(canvas.getByRole("list"));
+    await expect(list.getByRole("button", { name: "Origin 0.0000, 0.0000" })).toHaveAttribute("aria-current", "true");
   },
 };
 export const Empty: Story = {
@@ -189,7 +191,8 @@ export const FillResizesMap: Story = {
   ],
   play: async ({ canvasElement }) => {
     const region = await waitForMap(canvasElement);
-    await expect(within(canvasElement).queryByRole("button", { name: /London/ })).not.toBeInTheDocument();
+    await expect(within(canvasElement).queryByRole("list")).not.toBeInTheDocument();
+    await expect(await within(region).findByRole("button", { name: "London" })).toBeVisible();
     const frame = within(canvasElement).getByTestId("GeoMapFrame");
     frame.style.height = "420px";
     frame.style.width = "560px";
@@ -287,7 +290,7 @@ export const Radius: Story = {
   render: (args) => <ChangingRadiusMap {...args} />,
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    const region = await waitForMap(canvasElement, "Map of 1 places");
+    const region = await waitForMap(canvasElement, "Map of 1 place");
     await waitFor(() => expect(args.onViewportChange).toHaveBeenCalledWith(expect.objectContaining({ zoom: 13 })));
     const circle = await canvas.findByRole("graphics-symbol", { name: "1200 meter radius" });
     await waitFor(() => {

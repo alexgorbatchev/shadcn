@@ -360,7 +360,7 @@ export function GeoMap({
           data-native-tiles={tileUrl === undefined || undefined}
           ref={containerRef}
           role="region"
-          aria-label={`Map of ${validPlaces.length} places`}
+          aria-label={`Map of ${validPlaces.length} ${validPlaces.length === 1 ? "place" : "places"}`}
           aria-busy={!mapReady || undefined}
           style={isFill ? undefined : { height }}
           data-theme={theme}
