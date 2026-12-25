@@ -29,6 +29,8 @@ function ControlledSelectionMap(props: GeoMapHarnessProps): ReactElement {
 
 /** The first map on a page also loads the map library, which can take seconds on a busy machine. */
 const MAP_LOAD = { timeout: 10_000 };
+// Leaflet starts zooming on the next frame and reports the viewport after the transition.
+const MAP_ZOOM = { timeout: 5_000 };
 async function waitForMap(canvasElement: HTMLElement, name = "Map of 2 places"): Promise<HTMLElement> {
   const region = within(canvasElement).getByRole("region", { name });
   await waitFor(() => expect(region).not.toHaveAttribute("aria-busy", "true"), MAP_LOAD);
@@ -250,9 +252,15 @@ export const Radius: Story = {
       expect(circleBounds.bottom).toBeLessThan(mapBounds.bottom);
     });
     await userEvent.click(canvas.getByRole("button", { name: "Zoom in" }));
-    await waitFor(() => expect(args.onViewportChange).toHaveBeenCalledWith(expect.objectContaining({ zoom: 14 })));
+    await waitFor(
+      () => expect(args.onViewportChange).toHaveBeenLastCalledWith(expect.objectContaining({ zoom: 14 })),
+      MAP_ZOOM,
+    );
     await userEvent.click(canvas.getByRole("button", { name: "Zoom out" }));
-    await waitFor(() => expect(args.onViewportChange).toHaveBeenLastCalledWith(expect.objectContaining({ zoom: 13 })));
+    await waitFor(
+      () => expect(args.onViewportChange).toHaveBeenLastCalledWith(expect.objectContaining({ zoom: 13 })),
+      MAP_ZOOM,
+    );
     circle.focus();
     await expect(await canvas.findByText("1200 meter radius")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Expand radius" }));
