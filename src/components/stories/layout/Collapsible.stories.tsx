@@ -39,7 +39,9 @@ export const Closed: Story = {
   },
 };
 export const Open: Story = {
-  args: { defaultOpen: true },
+  // Keep the warning check scoped to the disclosure. Logging the event through
+  // the Actions addon serializes its Window and triggers Storybook deprecations.
+  args: { defaultOpen: true, onOpenChange: undefined },
   beforeEach: () => {
     const warnings = spyOn(console, "warn");
     return () => warnings.mockRestore();

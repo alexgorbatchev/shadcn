@@ -1,4 +1,4 @@
-import type { Preview } from "@storybook/react-vite";
+import { INTERNAL_DEFAULT_PROJECT_ANNOTATIONS, type Preview } from "@storybook/react-vite";
 import { PreviewFrame } from "./PreviewFrame";
 import { DocsCodeBlock } from "./components/DocsCodeBlock";
 import { DocsControls } from "./components/DocsControls";
@@ -16,6 +16,17 @@ function isEmbedded(): boolean {
 }
 
 const preview: Preview = {
+  mount: (context) => async (ui) => {
+    const canvas = await INTERNAL_DEFAULT_PROJECT_ANNOTATIONS.mount!(context)(ui);
+    const doc = context.canvasElement.ownerDocument;
+    // On a cold load React commits before the first layout. Plays need the mounted
+    // event handlers and the same font metrics as subsequent interactions.
+    if (context.viewMode === "story" && !isEmbedded() && !doc.hidden) {
+      await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+      await doc.fonts.ready;
+    }
+    return canvas;
+  },
   afterEach: ({ viewMode }) => {
     // Docs and site embeds skip play. Their state belongs to the visitor, including deliberate counterexamples.
     if (viewMode === "docs" || isEmbedded()) return;

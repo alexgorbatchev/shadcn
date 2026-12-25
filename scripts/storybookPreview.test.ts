@@ -32,6 +32,10 @@ async function checkStory(id: string, check: (page: Page) => Promise<void>): Pro
   page.setDefaultTimeout(10_000);
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
+  // A rejected play function is logged to the console even when the render finishes.
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(message.text());
+  });
   try {
     await page.goto(`${origin}/iframe.html?id=${id}&viewMode=story`);
     await check(page);
@@ -39,6 +43,23 @@ async function checkStory(id: string, check: (page: Page) => Promise<void>): Pro
   } finally {
     await page.close();
   }
+}
+
+async function waitForStory(page: Page): Promise<void> {
+  await page.waitForFunction(() => {
+    const render = (window.__STORYBOOK_PREVIEW__ as PreviewWeb<Renderer> | undefined)?.currentRender;
+    return render && "phase" in render && render.phase === "finished";
+  });
+}
+
+for (const story of [
+  "actions-toolbartogglechip--stable-across-states",
+  "overlays-tooltip--default",
+  "layout-collapsible--open",
+]) {
+  test(`interactions complete on first load of ${story}`, async () => {
+    await checkStory(`alexgorbatchev-shadcn-components-${story}`, waitForStory);
+  }, 30_000);
 }
 
 test("standalone preview serves the LLM index and all linked pages", async () => {
@@ -59,10 +80,7 @@ test("a focused verification code stays inside the page when the viewport narrow
   await checkStory("alexgorbatchev-shadcn-components-forms-inputotp--default", async (page) => {
     const code = page.getByRole("textbox", { name: "Verification code" });
     // The play function types past five digits and then deletes the last one.
-    await page.waitForFunction(() => {
-      const render = (window.__STORYBOOK_PREVIEW__ as PreviewWeb<Renderer> | undefined)?.currentRender;
-      return render && "phase" in render && render.phase === "finished";
-    });
+    await waitForStory(page);
     expect(await code.inputValue()).toBe("12345");
     await code.focus();
     await page.setViewportSize({ width: 320, height: 844 });
@@ -94,6 +112,30 @@ test("narrow examples keep their controls and fixed comparisons inside the page"
     });
   }
 }, 45_000);
+
+test("an open selection popup never widens the page during a phone resize", async () => {
+  await checkStory("alexgorbatchev-shadcn-components-forms-combobox--comfortable-multiple", async (page) => {
+    await waitForStory(page);
+    const field = page.getByRole("combobox", { name: "Technologies" });
+    await field.click();
+    const popup = page.getByRole("listbox");
+    await popup.waitFor();
+    const chips = page.locator('[data-slot="combobox-chips"]');
+    for (const width of [320, 1280, 390]) {
+      await page.setViewportSize({ width, height: 844 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      await page.waitForFunction(() => {
+        const anchor = document.querySelector('[data-slot="combobox-chips"]')?.getBoundingClientRect();
+        const menu = document.querySelector('[data-slot="combobox-content"]')?.getBoundingClientRect();
+        return anchor && menu && Math.abs(menu.left - anchor.left) <= 1 && Math.abs(menu.right - anchor.right) <= 1;
+      });
+      expect(await popup.isVisible()).toBe(true);
+      expect(await chips.isVisible()).toBe(true);
+    }
+    await page.keyboard.press("Escape");
+    await popup.waitFor({ state: "hidden" });
+  });
+}, 30_000);
 
 test("a fixed crop skips the read-only selection when tabbing and exports the original pixels", async () => {
   await checkStory("alexgorbatchev-shadcn-components-forms-imagecrop--export", async (page) => {
