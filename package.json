@@ -1,7 +1,8 @@
 {
   "name": "@alexgorbatchev/shadcn",
-  "version": "0.0.261",
+  "version": "0.0.262",
   "description": "Sharp, monospace React components with compact, comfortable, and touch densities.",
+  "homepage": "https://alexgorbatchev.github.io/shadcn/",
   "license": "MIT",
   "repository": {
     "type": "git",

@@ -59,7 +59,7 @@ package-commit: build
 llm-docs:
     bun scripts/buildLlmDocs.ts
 
-check: typecheck lint test-prototype test-package build-storybook test-preview build-gallery
+check: typecheck lint test-prototype test-package build-site test-preview test-site build-gallery
 
 typecheck:
     bun run tsc --noEmit
@@ -77,7 +77,7 @@ unused:
 
 # Run the ordinary browser, native, prototype, package, and preview suites
 # PrototypeWorkbench runs in test-prototype; native drag/drop stays in test-native.
-test: llm-docs test-prototype test-stories (test-native "--exclude" ".storybook/__tests__/PrototypeWorkbench.test.tsx") test-package build-storybook test-preview
+test: llm-docs test-prototype test-stories (test-native "--exclude" ".storybook/__tests__/PrototypeWorkbench.test.tsx") test-package build-site test-preview test-site
 
 test-prototype:
     just prototype test
@@ -94,6 +94,18 @@ test-package: build
 
 build-storybook: llm-docs
     bun scripts/runValidation.ts bun run storybook build
+
+# Build the GitHub Pages artifact with the documentation at the root and Storybook under storybook/
+build-site: build build-storybook
+    NODE_ENV=production bun scripts/runValidation.ts bun scripts/site/buildSite.tsx
+
+# Serve the complete release site locally
+preview-site *args: build-site
+    bun run vite preview --outDir .tmp/site --host 127.0.0.1 "$@"
+
+# Check the built site under a GitHub Pages project path
+test-site:
+    bun scripts/runValidation.ts bun test scripts/sitePreview.test.ts
 
 test-preview:
     bun scripts/runValidation.ts bun test scripts/storybookPreview.test.ts
