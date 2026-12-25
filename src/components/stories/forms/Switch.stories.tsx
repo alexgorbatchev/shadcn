@@ -1,3 +1,5 @@
+import { SubmissionResult } from "./helpers";
+import { RotateCcwIcon, SaveIcon } from "lucide-react";
 import { useId, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Switch } from "../../Switch";
@@ -145,36 +147,60 @@ export const NativeButton: Story = {
 };
 export const FormSubmission: Story = {
   render: function Render(args) {
+    const id = useId();
     const [result, setResult] = useState("");
     const [isChecked, setIsChecked] = useState(true);
     return (
       <form
         aria-label="Notification form"
-        onReset={() => setIsChecked(true)}
+        className="flex w-full max-w-md flex-col gap-4"
+        onReset={() => {
+          setIsChecked(true);
+          setResult("");
+        }}
         onSubmit={(event) => {
           event.preventDefault();
           setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
         }}
       >
-        <Switch
-          {...args}
-          aria-label="Submit notifications"
-          name="notifications"
-          value="enabled"
-          checked={isChecked}
-          onCheckedChange={setIsChecked}
-        />
-        <Switch aria-label="Unchecked option" name="omitted" />
-        <Switch aria-label="Explicit unchecked value" name="fallback" uncheckedValue="off" />
-        <Button type="submit">Save preferences</Button>
-        <Button type="reset">Reset preferences</Button>
-        <output aria-label="Submitted preferences">{result}</output>
+        <FieldGroup>
+          <Field orientation="horizontal">
+            <Switch
+              {...args}
+              id={id + "-notifications"}
+              name="notifications"
+              value="enabled"
+              checked={isChecked}
+              onCheckedChange={setIsChecked}
+            />
+            <FieldLabel htmlFor={id + "-notifications"}>Enable notifications</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch id={id + "-digest"} name="omitted" />
+            <FieldLabel htmlFor={id + "-digest"}>Weekly digest</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch id={id + "-reminders"} name="fallback" uncheckedValue="off" />
+            <FieldLabel htmlFor={id + "-reminders"}>Event reminders</FieldLabel>
+          </Field>
+        </FieldGroup>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="submit">
+            <SaveIcon aria-hidden="true" data-icon="inline-start" />
+            Save preferences
+          </Button>
+          <Button type="reset" variant="outline">
+            <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+            Reset preferences
+          </Button>
+        </div>
+        <SubmissionResult label="Submitted preferences" value={result} />
       </form>
     );
   },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const checkbox = canvas.getByRole("switch", { name: "Submit notifications" });
+    const checkbox = canvas.getByRole("switch", { name: "Enable notifications" });
     await userEvent.click(canvas.getByRole("button", { name: "Save preferences" }));
     await expect(canvas.getByRole("status", { name: "Submitted preferences" })).toHaveTextContent(
       '{"notifications":"enabled","fallback":"off"}',
@@ -184,6 +210,7 @@ export const FormSubmission: Story = {
     await expect(canvas.getByRole("status", { name: "Submitted preferences" })).toHaveTextContent('{"fallback":"off"}');
     await userEvent.click(canvas.getByRole("button", { name: "Reset preferences" }));
     await expect(checkbox).toBeChecked();
+    await expect(canvas.getByRole("status", { name: "Submitted preferences" })).toBeEmptyDOMElement();
   },
 };
 

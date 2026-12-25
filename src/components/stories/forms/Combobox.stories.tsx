@@ -1,4 +1,6 @@
-import type { ComponentProps } from "react";
+import { CheckIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
+import { SubmissionResult } from "./helpers";
+import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComboboxRootChangeEventDetails } from "@base-ui/react/combobox";
 import { useId, useState } from "react";
@@ -30,6 +32,7 @@ import { Input } from "../../Input";
 import { InputGroupAddon } from "../../InputGroup";
 import { Field, FieldError, FieldLabel, FieldGroup } from "../../Field";
 import { Item, ItemContent, ItemTitle, ItemDescription } from "../../Item";
+import { assertLayoutContained } from "../../../../.storybook/assertLayoutContained";
 
 type ComboboxStoryProps = ComponentProps<typeof Combobox> & {
   inputClassName?: ComponentProps<typeof ComboboxInput>["className"];
@@ -436,7 +439,10 @@ export const Controlled: Story = {
           </ComboboxContent>
         </Combobox>
         <output aria-label="Selected technology">{value ?? "none"}</output>
-        <Button onClick={() => setValue("React")}>Set React</Button>
+        <Button className="self-start" onClick={() => setValue("React")}>
+          <CheckIcon aria-hidden="true" data-icon="inline-start" />
+          Set React
+        </Button>
       </div>
     );
   },
@@ -727,7 +733,7 @@ export const RightToLeftMultiple: Story = {
   decorators: [
     (Story) => (
       <DirectionProvider direction="rtl">
-        <div dir="rtl" className="w-96">
+        <div dir="rtl" className="w-full max-w-96">
           <Story />
         </div>
       </DirectionProvider>
@@ -740,6 +746,7 @@ export const RightToLeftMultiple: Story = {
     const react = canvas.getByText("React").closest<HTMLElement>("[data-slot=combobox-chip]")!;
     const typescript = canvas.getByText("TypeScript").closest<HTMLElement>("[data-slot=combobox-chip]")!;
     await expect(react.getBoundingClientRect().left).toBeGreaterThan(typescript.getBoundingClientRect().left);
+    await assertLayoutContained(context.canvasElement);
     await waitFor(() => expect(input).toHaveAttribute("aria-expanded", "false"));
     await userEvent.keyboard("{ArrowRight}");
     await waitFor(() => expect(typescript).toHaveFocus());
@@ -751,86 +758,126 @@ export const RightToLeftMultiple: Story = {
   },
 };
 
-export const FormSubmissionAndReset: Story = {
-  render: function Render() {
-    const id = useId();
-    const [technology, setTechnology] = useState<string | null>(null);
-    const [technologies, setTechnologies] = useState<string[]>(["Bun"]);
-    const [result, setResult] = useState("");
-    return (
-      <form
-        aria-label="Technology form"
-        onReset={() => {
-          setTechnology(null);
-          setTechnologies(["Bun"]);
-        }}
-        onSubmit={(event) => {
-          event.preventDefault();
-          const data = new FormData(event.currentTarget);
-          setResult(
-            JSON.stringify({
-              technology: data.get("technology"),
-              technologies: data.getAll("technologies"),
-              omitted: data.get("omitted"),
-            }),
-          );
-        }}
-      >
-        <FieldGroup className="w-96">
-          <Field>
-            <FieldLabel htmlFor={id}>Required technology</FieldLabel>
-            <Combobox<string>
-              name="technology"
-              required
-              items={fixture_technologies}
-              value={technology}
-              onValueChange={setTechnology}
-            >
-              <ComboboxInput id={id} showClear />
-              <ComboboxContent>
-                <ComboboxList>
-                  <ComboboxGroup>
-                    <ComboboxCollection>
-                      {(item: string) => (
-                        <ComboboxItem key={item} value={item}>
-                          {item}
-                        </ComboboxItem>
-                      )}
-                    </ComboboxCollection>
-                  </ComboboxGroup>
-                </ComboboxList>
-              </ComboboxContent>
-            </Combobox>
-          </Field>
-          <Field>
-            <ComboboxMultipleExample
-              name="technologies"
-              defaultValue={undefined}
-              value={technologies}
-              onValueChange={setTechnologies}
-            />
-          </Field>
-          <Field>
-            <Combobox name="omitted" items={fixture_technologies} defaultValue="Deno" disabled>
-              <ComboboxInput aria-label="Disabled technology" />
-            </Combobox>
-          </Field>
-          <Field orientation="horizontal">
-            <Button type="submit">Save technologies</Button>
-            <Button type="reset" variant="outline">
-              Reset technologies
-            </Button>
-          </Field>
-          <output aria-label="Saved technologies">{result}</output>
-        </FieldGroup>
-      </form>
-    );
+const technologyFormLabels = {
+  en: {
+    form: "Technology form",
+    required: "Required technology",
+    multiple: "Technologies",
+    add: "Add technology",
+    empty: "No matches.",
+    disabled: "Disabled technology",
+    save: "Save technologies",
+    reset: "Reset technologies",
+    result: "Saved technologies",
   },
-  play: async ({ canvasElement }) => {
+  ar: {
+    form: "نموذج التقنيات",
+    required: "التقنية المطلوبة",
+    multiple: "التقنيات المدعومة",
+    add: "أضف تقنية",
+    empty: "لا توجد نتائج.",
+    disabled: "تقنية غير متاحة",
+    save: "حفظ التقنيات",
+    reset: "إعادة ضبط التقنيات",
+    result: "آخر حفظ للتقنيات",
+  },
+};
+
+function TechnologyForm({ language }: { language: keyof typeof technologyFormLabels }): ReactElement {
+  const labels = technologyFormLabels[language];
+  const id = useId();
+  const [technology, setTechnology] = useState<string | null>(null);
+  const [technologies, setTechnologies] = useState<string[]>(["Bun"]);
+  const [result, setResult] = useState("");
+  return (
+    <form
+      aria-label={labels.form}
+      lang={language}
+      onReset={() => {
+        setTechnology(null);
+        setTechnologies(["Bun"]);
+        setResult("");
+      }}
+      onSubmit={(event) => {
+        event.preventDefault();
+        const data = new FormData(event.currentTarget);
+        setResult(
+          JSON.stringify({
+            technology: data.get("technology"),
+            technologies: data.getAll("technologies"),
+            omitted: data.get("omitted"),
+          }),
+        );
+      }}
+    >
+      <FieldGroup className="w-full max-w-96">
+        <Field>
+          <FieldLabel htmlFor={id}>{labels.required}</FieldLabel>
+          <Combobox<string>
+            name="technology"
+            required
+            items={fixture_technologies}
+            value={technology}
+            onValueChange={setTechnology}
+          >
+            <ComboboxInput id={id} showClear dir="auto" />
+            <ComboboxContent>
+              <ComboboxList>
+                <ComboboxGroup>
+                  <ComboboxCollection>
+                    {(item: string) => (
+                      <ComboboxItem key={item} value={item}>
+                        <bdi>{item}</bdi>
+                      </ComboboxItem>
+                    )}
+                  </ComboboxCollection>
+                </ComboboxGroup>
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </Field>
+        <Field>
+          <FieldLabel htmlFor={id + "-supported"}>{labels.multiple}</FieldLabel>
+          <ComboboxMultipleExample
+            inputId={id + "-supported"}
+            inputLabel={labels.multiple}
+            placeholder={labels.add}
+            emptyMessage={labels.empty}
+            name="technologies"
+            defaultValue={undefined}
+            value={technologies}
+            onValueChange={setTechnologies}
+          />
+        </Field>
+        <Field>
+          <FieldLabel htmlFor={id + "-disabled"}>{labels.disabled}</FieldLabel>
+          <Combobox name="omitted" items={fixture_technologies} defaultValue="Deno" disabled>
+            <ComboboxInput id={id + "-disabled"} dir="ltr" />
+          </Combobox>
+        </Field>
+        <div className="flex flex-wrap gap-2">
+          <Button type="submit">
+            <SaveIcon aria-hidden="true" data-icon="inline-start" />
+            {labels.save}
+          </Button>
+          <Button type="reset" variant="outline">
+            <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+            {labels.reset}
+          </Button>
+        </div>
+        <SubmissionResult label={labels.result} value={result} />
+      </FieldGroup>
+    </form>
+  );
+}
+
+function testTechnologyForm(language: keyof typeof technologyFormLabels): NonNullable<Story["play"]> {
+  const labels = technologyFormLabels[language];
+  return async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
-    const form = canvas.getByRole("form", { name: "Technology form" }) as HTMLFormElement;
-    const input = canvas.getByRole("combobox", { name: "Required technology" });
+    const form = canvas.getByRole("form", { name: labels.form }) as HTMLFormElement;
+    const input = canvas.getByRole("combobox", { name: labels.required });
     await expect(form.checkValidity()).toBe(false);
     await userEvent.type(input, "Deno");
     await body.findByRole("option", { name: "Deno" });
@@ -838,25 +885,32 @@ export const FormSubmissionAndReset: Story = {
     await expect(input).toHaveValue("Deno");
     await waitFor(() => expect(input).toHaveAttribute("aria-expanded", "false"));
     await expect(form.checkValidity()).toBe(true);
-    const multiple = canvas.getByRole("combobox", { name: "Technologies" });
+    const multiple = canvas.getByRole("combobox", { name: labels.multiple });
     await userEvent.type(multiple, "React");
     await userEvent.click(await body.findByRole("option", { name: "React" }));
     await expect(canvas.getByText("React")).toBeVisible();
     await userEvent.tab();
-    await userEvent.click(canvas.getByRole("button", { name: "Save technologies" }));
-    await expect(canvas.getByRole("status", { name: "Saved technologies" })).toHaveTextContent(
-      '{"technology":"Deno","technologies":["Bun","React"],"omitted":null}',
-    );
-    await userEvent.click(canvas.getByRole("button", { name: "Reset technologies" }));
+    await userEvent.click(canvas.getByRole("button", { name: labels.save }));
+    const output = canvas.getByRole("status", { name: labels.result });
+    await expect(output.querySelector("code")).toHaveAttribute("dir", "ltr");
+    await expect(output).toHaveTextContent('{"technology":"Deno","technologies":["Bun","React"],"omitted":null}');
+    await userEvent.click(canvas.getByRole("button", { name: labels.reset }));
     await expect(input).toHaveValue("");
     await expect(canvas.queryByText("React")).not.toBeInTheDocument();
     await expect(canvas.getByText("Bun")).toBeVisible();
     await expect(form.checkValidity()).toBe(false);
-  },
+    await expect(output).toBeEmptyDOMElement();
+  };
+}
+
+export const FormSubmissionAndReset: Story = {
+  render: () => <TechnologyForm language="en" />,
+  play: testTechnologyForm("en"),
 };
 
 export const RightToLeftForm: Story = {
-  ...FormSubmissionAndReset,
+  render: () => <TechnologyForm language="ar" />,
+  play: testTechnologyForm("ar"),
   decorators: [
     (Story) => (
       <DirectionProvider direction="rtl">

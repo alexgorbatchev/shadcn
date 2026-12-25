@@ -20,7 +20,9 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
 } from "../../DropdownMenu";
-import { SearchIcon, CopyIcon } from "lucide-react";
+import { SearchIcon, CopyIcon, EyeIcon, RotateCcwIcon, SaveIcon, SendIcon } from "lucide-react";
+import { SubmissionResult } from "./helpers";
+import { Kbd } from "../../Kbd";
 import { expect, fn, waitFor, within } from "storybook/test";
 
 const meta: Meta<typeof InputGroup> = {
@@ -35,7 +37,9 @@ const meta: Meta<typeof InputGroup> = {
         <SearchIcon aria-hidden />
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">
-        <InputGroupText>⌘K</InputGroupText>
+        <Kbd dir="ltr" aria-label="Command K">
+          ⌘K
+        </Kbd>
       </InputGroupAddon>
     </InputGroup>
   ),
@@ -211,14 +215,15 @@ export const Textarea: Story = {
         <Field>
           <InputGroup {...args}>
             <InputGroupTextarea name="comment" aria-label="Comment" placeholder="Write a comment" />
-            <InputGroupAddon align="block-end">
+            <InputGroupAddon align="block-end" className="flex-wrap justify-between gap-x-4 gap-y-2">
               <InputGroupText>Markdown supported</InputGroupText>
               <InputGroupButton type="submit" variant="default" size="sm">
+                <SendIcon aria-hidden="true" data-icon="inline-start" />
                 Post
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
-          <output aria-label="Posted comment">{result}</output>
+          <SubmissionResult label="Posted comment" value={result} format="text" />
         </Field>
       </form>
     );
@@ -275,7 +280,7 @@ export const LinkAddon: Story = {
     <InputGroup {...args}>
       <InputGroupInput aria-label="Help search" />
       <InputGroupAddon align="inline-end">
-        <a href="#input-group-help" onClick={(event) => event.preventDefault()}>
+        <a className="underline" href="#input-group-help" onClick={(event) => event.preventDefault()}>
           Search help
         </a>
       </InputGroupAddon>
@@ -284,9 +289,15 @@ export const LinkAddon: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const link = canvas.getByRole("link", { name: "Search help" });
-    await userEvent.click(link);
+    const input = canvas.getByRole("textbox", { name: "Help search" });
+    await userEvent.click(input);
+    await userEvent.tab();
     await expect(link).toHaveFocus();
-    await expect(canvas.getByRole("textbox", { name: "Help search" })).not.toHaveFocus();
+    await expect(input).not.toHaveFocus();
+    const { lineHeight, outlineStyle, outlineWidth } = getComputedStyle(link);
+    await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(Number.parseFloat(lineHeight) - 0.5);
+    await expect(outlineStyle).toBe("solid");
+    await expect(outlineWidth).toBe("2px");
   },
 };
 export const NativeInputCallbacks: Story = {
@@ -391,6 +402,7 @@ export const FormSubmissionAndReset: Story = {
     return (
       <form
         aria-label="Group form"
+        onReset={() => setResult("")}
         onSubmit={(event) => {
           event.preventDefault();
           setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
@@ -402,7 +414,10 @@ export const FormSubmissionAndReset: Story = {
             <InputGroup {...args}>
               <InputGroupInput id={id} name="name" defaultValue="alex" required />
               <InputGroupAddon align="inline-end">
-                <InputGroupButton>Preview</InputGroupButton>
+                <InputGroupButton>
+                  <EyeIcon aria-hidden="true" data-icon="inline-start" />
+                  Preview
+                </InputGroupButton>
               </InputGroupAddon>
             </InputGroup>
           </Field>
@@ -411,12 +426,18 @@ export const FormSubmissionAndReset: Story = {
           </InputGroup>
           <InputGroup>
             <InputGroupTextarea aria-label="Profile notes" name="notes" defaultValue="Initial notes" />
-            <InputGroupAddon align="block-end">
-              <InputGroupButton type="submit">Save group</InputGroupButton>
-              <InputGroupButton type="reset">Reset group</InputGroupButton>
+            <InputGroupAddon align="block-end" className="flex-wrap">
+              <InputGroupButton type="submit" variant="default" size="sm">
+                <SaveIcon aria-hidden="true" data-icon="inline-start" />
+                Save group
+              </InputGroupButton>
+              <InputGroupButton type="reset" variant="outline" size="sm">
+                <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+                Reset group
+              </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
-          <output aria-label="Saved group">{result}</output>
+          <SubmissionResult label="Saved group" value={result} />
         </FieldGroup>
       </form>
     );
@@ -436,6 +457,7 @@ export const FormSubmissionAndReset: Story = {
       '{"name":"blair","notes":"Updated notes"}',
     );
     await userEvent.click(canvas.getByRole("button", { name: "Reset group" }));
+    await expect(canvas.getByRole("status", { name: "Saved group" })).toBeEmptyDOMElement();
     await expect(input).toHaveValue("alex");
     await expect(canvas.getByRole("textbox", { name: "Profile notes" })).toHaveValue("Initial notes");
   },
@@ -480,11 +502,28 @@ export const ReadOnly: Story = {
 };
 export const RTL: Story = {
   args: { dir: "rtl", density: "comfortable" },
-  play: async (context) => {
-    await Search.play?.(context);
-    const canvas = within(context.canvasElement);
-    const input = canvas.getByRole("textbox", { name: "Search" });
-    const addon = canvas.getByRole("group", { name: "Search adornment" });
+  render: (args) => (
+    <InputGroup {...args} lang="ar" aria-label="البحث عن المشاريع">
+      <InputGroupInput aria-label="بحث" placeholder="ابحث عن مشروع" dir="auto" />
+      <InputGroupAddon aria-label="أيقونة البحث">
+        <SearchIcon aria-hidden />
+      </InputGroupAddon>
+      <InputGroupAddon align="inline-end">
+        <Kbd dir="ltr" aria-label="Command K">
+          ⌘K
+        </Kbd>
+      </InputGroupAddon>
+    </InputGroup>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox", { name: "بحث" });
+    const addon = canvas.getByRole("group", { name: "أيقونة البحث" });
+    await userEvent.click(addon);
+    await expect(input).toHaveFocus();
+    await userEvent.type(input, "Project alpha");
+    await expect(input).toHaveValue("Project alpha");
+    await expect(getComputedStyle(canvas.getByText("⌘K")).direction).toBe("ltr");
     await expect(addon.getBoundingClientRect().left).toBeGreaterThanOrEqual(input.getBoundingClientRect().right);
     const icon = addon.querySelector("svg") as SVGSVGElement;
     await expect(addon.getBoundingClientRect().right - icon.getBoundingClientRect().right).toBe(8);

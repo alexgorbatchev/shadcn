@@ -1532,6 +1532,13 @@
   }
 }
 
+/* Keep the error border visible while showing which invalid field has keyboard focus. */
+@utility field-error-focus {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+  transition-property: background-color, border-color, color, box-shadow;
+}
+
 /* Trim half-leading and descender space from control labels so leading/trailing icons align optically with the
    cap-height-to-baseline ink box rather than hanging below the baseline. */
 @utility control-text-trim {

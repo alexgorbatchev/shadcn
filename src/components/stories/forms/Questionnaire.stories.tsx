@@ -1,3 +1,5 @@
+import { RotateCcwIcon } from "lucide-react";
+import { SubmissionResult } from "./helpers";
 import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useId, useMemo, useState } from "react";
@@ -41,7 +43,7 @@ function Survey({
 }: SurveyCompositionProps): ReactElement {
   const [result, setResult] = useState("");
   return (
-    <>
+    <div className="flex flex-col gap-3">
       <Questionnaire
         {...props}
         onSubmit={(event) => {
@@ -89,8 +91,8 @@ function Survey({
           <QuestionnaireSubmit>Save plan</QuestionnaireSubmit>
         </QuestionnaireActions>
       </Questionnaire>
-      <output aria-label="Saved answers">{result}</output>
-    </>
+      <SubmissionResult label="Saved answers" value={result} />
+    </div>
   );
 }
 
@@ -124,8 +126,11 @@ export const MultiStep: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Next" }));
     await expect(progress).toHaveAttribute("aria-valuenow", "3");
     await userEvent.click(canvas.getByRole("radio", { name: "Start now" }));
-    await userEvent.click(canvas.getByRole("button", { name: "Save plan" }));
-    await expect(canvas.getByLabelText("Saved answers")).toHaveTextContent(
+    const save = canvas.getByRole("button", { name: "Save plan" });
+    await userEvent.click(save);
+    const result = canvas.getByRole("status", { name: "Saved answers" });
+    await expect(result.getBoundingClientRect().top).toBeGreaterThan(save.getBoundingClientRect().bottom + 4);
+    await expect(result).toHaveTextContent(
       '[["project","library"],["context","source"],["context","tests"],["schedule","now"]]',
     );
     await expect(args.onSubmit).toHaveBeenCalledOnce();
@@ -348,8 +353,11 @@ function ResumedSurvey(args: SurveyProps): ReactElement {
         <QuestionnairePrevious />
         <QuestionnaireNext />
         <QuestionnaireSubmit />
-        <Button type="reset">Reset draft</Button>
       </QuestionnaireActions>
+      <Button type="reset" variant="outline" className="self-start">
+        <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+        Reset draft
+      </Button>
     </Questionnaire>
   );
 }

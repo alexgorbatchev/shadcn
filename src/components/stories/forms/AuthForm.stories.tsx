@@ -1,3 +1,5 @@
+import { LogInIcon } from "lucide-react";
+import { ButtonLink } from "../../ButtonLink";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, within, waitFor } from "storybook/test";
 import { AuthForm } from "../../AuthForm";
@@ -114,13 +116,29 @@ export const ServerError: Story = {
 export const Disabled: Story = {
   args: {
     disabled: true,
-    footer: <a href="#terms">Terms of service</a>,
-    alternativeActions: <a href="#provider">Continue with provider</a>,
+    footer: (
+      <ButtonLink href="#terms" size="inline" variant="link" className="underline">
+        Terms of service
+      </ButtonLink>
+    ),
+    alternativeActions: (
+      <ButtonLink href="#provider" variant="outline" className="self-start">
+        <LogInIcon aria-hidden="true" data-icon="inline-start" />
+        Continue with provider
+      </ButtonLink>
+    ),
   },
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
+    const provider = canvas.getByRole("link", { name: "Continue with provider" });
     await expect(canvas.getByRole("textbox", { name: "Email" })).toBeDisabled();
     await expect(canvas.getByRole("button", { name: "Sign in" })).toBeDisabled();
-    await expect(canvas.getByRole("link", { name: "Terms of service" })).toHaveAttribute("href", "#terms");
+    const footer = canvas.getByRole("link", { name: "Terms of service" });
+    await expect(footer).toHaveAttribute("href", "#terms");
+    await expect(getComputedStyle(footer).textDecorationLine).toBe("underline");
+    await userEvent.tab();
+    await expect(provider).toHaveFocus();
+    await userEvent.tab();
+    await expect(footer).toHaveFocus();
   },
 };

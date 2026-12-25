@@ -39,10 +39,10 @@ function FilterBar({
       aria-label={label}
       disabled={disabled}
       data-density={density}
-      className="flex min-w-0 flex-wrap items-center gap-2"
+      className="@container/filter-bar flex min-w-0 flex-wrap items-center gap-2"
     >
       <SearchField
-        className="w-auto min-w-48 flex-1"
+        className="w-auto min-w-0 grow basis-full @lg/filter-bar:basis-52"
         label={`Search ${label}`}
         placeholder={searchPlaceholder}
         value={search}

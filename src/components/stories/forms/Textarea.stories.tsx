@@ -1,3 +1,5 @@
+import { SubmissionResult } from "./helpers";
+import { RotateCcwIcon, SaveIcon, SendIcon } from "lucide-react";
 import { useId, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Textarea } from "../../Textarea";
@@ -163,14 +165,37 @@ export const RightToLeft: Story = {
     await Default.play?.(context);
   },
 };
+const messageLabels = {
+  ltr: {
+    form: "Message form",
+    field: "Message",
+    description: "Share an update with your team.",
+    send: "Send message",
+    sent: "Sent message",
+    sample: ["First line", "Second line"],
+  },
+  rtl: {
+    form: "نموذج الرسالة",
+    field: "الرسالة",
+    description: "شارك تحديثًا مع فريقك.",
+    send: "إرسال الرسالة",
+    sent: "الرسالة المرسلة",
+    sample: ["السطر الأول", "السطر الثاني"],
+  },
+};
+
 export const WithSubmitButton: Story = {
   render: function Render(args) {
     const id = useId();
     const [message, setMessage] = useState("");
+    const isRtl = args.dir === "rtl";
+    const labels = messageLabels[isRtl ? "rtl" : "ltr"];
     return (
       <form
-        aria-label="Message form"
-        className="w-80"
+        aria-label={labels.form}
+        dir={isRtl ? "rtl" : "ltr"}
+        lang={isRtl ? "ar" : undefined}
+        className="w-full max-w-80"
         onSubmit={(event) => {
           event.preventDefault();
           setMessage(String(new FormData(event.currentTarget).get("message")));
@@ -178,32 +203,50 @@ export const WithSubmitButton: Story = {
       >
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor={`${id}-message`}>Message</FieldLabel>
-            <Textarea {...args} id={`${id}-message`} name="message" required aria-describedby={`${id}-help`} />
-            <FieldDescription id={`${id}-help`}>Share an update with your team.</FieldDescription>
+            <FieldLabel htmlFor={`${id}-message`}>{labels.field}</FieldLabel>
+            <Textarea
+              {...args}
+              id={`${id}-message`}
+              name="message"
+              dir="auto"
+              required
+              aria-describedby={`${id}-help`}
+            />
+            <FieldDescription id={`${id}-help`}>{labels.description}</FieldDescription>
           </Field>
-          <Button type="submit">Send message</Button>
-          <output aria-label="Sent message">{message}</output>
+          <div>
+            <Button type="submit">
+              <SendIcon aria-hidden="true" data-icon="inline-start" />
+              {labels.send}
+            </Button>
+          </div>
+          <SubmissionResult label={labels.sent} value={message} format="text" />
         </FieldGroup>
       </form>
     );
   },
-  play: async ({ canvasElement, userEvent }) => {
+  play: async ({ canvasElement, args, userEvent }) => {
     const canvas = within(canvasElement);
-    const input = canvas.getByRole("textbox", { name: "Message" }) as HTMLTextAreaElement;
-    await userEvent.click(canvas.getByRole("button", { name: "Send message" }));
+    const labels = messageLabels[args.dir === "rtl" ? "rtl" : "ltr"];
+    const input = canvas.getByRole("textbox", { name: labels.field }) as HTMLTextAreaElement;
+    const send = canvas.getByRole("button", { name: labels.send });
+    const output = canvas.getByRole("status", { name: labels.sent });
+    await userEvent.click(send);
     await expect(input.checkValidity()).toBe(false);
-    await expect(canvas.getByRole("status", { name: "Sent message" })).toHaveTextContent("");
-    await userEvent.type(input, "First line{Enter}Second line");
+    await expect(output).toBeEmptyDOMElement();
+    await userEvent.type(input, labels.sample.join("{Enter}"));
     await userEvent.tab();
-    await expect(canvas.getByRole("button", { name: "Send message" })).toHaveFocus();
+    await expect(send).toHaveFocus();
     await userEvent.keyboard("{Enter}");
-    await expect(canvas.getByRole("status", { name: "Sent message" })).toHaveTextContent("First line Second line");
-    await expect(input).toHaveAccessibleDescription("Share an update with your team.");
+    const message = output.querySelector("[dir=auto]")!;
+    await expect(message.textContent).toBe(labels.sample.join("\n"));
+    await expect(getComputedStyle(message).whiteSpace).toBe("pre-wrap");
+    await expect(input).toHaveAccessibleDescription(labels.description);
   },
 };
 export const RightToLeftSubmitButton: Story = {
   ...WithSubmitButton,
+  args: { dir: "rtl" },
   decorators: [
     (Story) => (
       <div dir="rtl">
@@ -215,21 +258,38 @@ export const RightToLeftSubmitButton: Story = {
 export const FormSubmissionAndReset: Story = {
   render: function Render(args) {
     const [result, setResult] = useState("");
+    const id = useId();
     return (
       <form
         aria-label="Notes form"
+        className="w-full max-w-md"
+        onReset={() => setResult("")}
         onSubmit={(event) => {
           event.preventDefault();
           setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
         }}
       >
-        <Field>
-          <Textarea {...args} name="notes" aria-label="Project notes" defaultValue="Initial notes" required />
-          <Textarea name="omitted" aria-label="Disabled notes" disabled defaultValue="hidden" />
-          <Button type="submit">Save notes</Button>
-          <Button type="reset">Reset notes</Button>
-        </Field>
-        <output aria-label="Saved notes">{result}</output>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor={id}>Project notes</FieldLabel>
+            <Textarea {...args} id={id} name="notes" defaultValue="Initial notes" required />
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={id + "-disabled"}>Disabled notes</FieldLabel>
+            <Textarea id={id + "-disabled"} name="omitted" disabled defaultValue="hidden" />
+          </Field>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="submit">
+              <SaveIcon aria-hidden="true" data-icon="inline-start" />
+              Save notes
+            </Button>
+            <Button type="reset" variant="outline">
+              <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+              Reset notes
+            </Button>
+          </div>
+          <SubmissionResult label="Saved notes" value={result} />
+        </FieldGroup>
       </form>
     );
   },
@@ -243,6 +303,7 @@ export const FormSubmissionAndReset: Story = {
     await expect(canvas.getByRole("status", { name: "Saved notes" })).toHaveTextContent('{"notes":"Updated notes"}');
     await userEvent.click(canvas.getByRole("button", { name: "Reset notes" }));
     await expect(input).toHaveValue("Initial notes");
+    await expect(canvas.getByRole("status", { name: "Saved notes" })).toBeEmptyDOMElement();
     await expect(input.checkValidity()).toBe(true);
   },
 };

@@ -167,9 +167,17 @@ export function ThemeControlsExample(): ReactElement {
   );
 }
 
-type ComboboxMultipleExampleProps = ComponentProps<typeof Combobox<string, true>> & IDensityProps;
+type ComboboxMultipleExampleProps = ComponentProps<typeof Combobox<string, true>> &
+  IDensityProps & { inputId?: string; inputLabel?: string; placeholder?: string; emptyMessage?: string };
 
-export function ComboboxMultipleExample({ density, ...props }: ComboboxMultipleExampleProps): ReactElement {
+export function ComboboxMultipleExample({
+  density,
+  inputId,
+  inputLabel = "Technologies",
+  placeholder = "Add technology",
+  emptyMessage = "No matches.",
+  ...props
+}: ComboboxMultipleExampleProps): ReactElement {
   const anchor = useComboboxAnchor();
   return (
     <Combobox items={fixture_technologies} multiple defaultValue={["Bun", "React"]} {...props}>
@@ -180,13 +188,13 @@ export function ComboboxMultipleExample({ density, ...props }: ComboboxMultipleE
               {values.map((value) => (
                 <ComboboxChip key={value}>{value}</ComboboxChip>
               ))}
-              <ComboboxChipsInput aria-label="Technologies" placeholder="Add technology" />
+              <ComboboxChipsInput id={inputId} aria-label={inputLabel} placeholder={placeholder} />
             </>
           )}
         </ComboboxValue>
       </ComboboxChips>
       <ComboboxContent anchor={anchor}>
-        <ComboboxEmpty>No matches.</ComboboxEmpty>
+        <ComboboxEmpty>{emptyMessage}</ComboboxEmpty>
         <ComboboxGroup>
           <ComboboxList>
             {(item: string) => (

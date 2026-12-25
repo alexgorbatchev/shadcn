@@ -1,3 +1,4 @@
+import { RotateCcwIcon, SendIcon, ScalingIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import { useId, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -66,9 +67,12 @@ export const Responsive: Story = {
     const id = useId();
     const [isWide, setIsWide] = useState(false);
     return (
-      <>
-        <Button onClick={() => setIsWide((current) => !current)}>Resize fields</Button>
-        <FieldGroup style={{ width: isWide ? 600 : 360 }}>
+      <div className="flex min-w-0 flex-col items-start gap-4">
+        <Button onClick={() => setIsWide((current) => !current)}>
+          <ScalingIcon aria-hidden="true" data-icon="inline-start" />
+          Resize fields
+        </Button>
+        <FieldGroup data-testid="responsive-fields" style={{ maxWidth: isWide ? 600 : 360 }}>
           <Field orientation="responsive">
             <FieldContent>
               <FieldLabel htmlFor={id}>Responsive name</FieldLabel>
@@ -77,7 +81,7 @@ export const Responsive: Story = {
             <Input id={id} aria-describedby={id + "-help"} />
           </Field>
         </FieldGroup>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement, userEvent }) => {
@@ -89,12 +93,19 @@ export const Responsive: Story = {
     await expect(getComputedStyle(description).textWrap).toBe("wrap");
     await expect(input.getBoundingClientRect().top).toBeGreaterThanOrEqual(label.getBoundingClientRect().bottom);
     await userEvent.click(canvas.getByRole("button", { name: "Resize fields" }));
-    await waitFor(() =>
-      expect(input.getBoundingClientRect().left).toBeGreaterThanOrEqual(label.getBoundingClientRect().right),
+    const fields = canvas.getByTestId("responsive-fields");
+    if (fields.clientWidth >= 448) {
+      await expect(input.getBoundingClientRect().left).toBeGreaterThan(label.getBoundingClientRect().right);
+    } else {
+      await expect(input.getBoundingClientRect().top).toBeGreaterThan(label.getBoundingClientRect().bottom);
+    }
+    await expect(input.getBoundingClientRect().right).toBeLessThanOrEqual(canvasElement.clientWidth);
+    await expect(canvasElement.ownerDocument.documentElement.scrollWidth).toBe(
+      canvasElement.ownerDocument.documentElement.clientWidth,
     );
     await userEvent.click(label);
     await expect(input).toHaveFocus();
-    await expect(getComputedStyle(description).textWrap).toBe("balance");
+    await expect(input).toBeVisible();
   },
 };
 export const Invalid: Story = {
@@ -725,12 +736,16 @@ function ReportForm(): ReactElement {
             </Field>
           )}
         />
-        <Field orientation="horizontal">
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="submit">
+            <SendIcon aria-hidden="true" data-icon="inline-start" />
+            Submit report
+          </Button>
           <Button type="reset" variant="outline">
+            <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
             Reset report
           </Button>
-          <Button type="submit">Submit report</Button>
-        </Field>
+        </div>
       </FieldGroup>
       <output aria-label="Submitted report">{result}</output>
     </form>

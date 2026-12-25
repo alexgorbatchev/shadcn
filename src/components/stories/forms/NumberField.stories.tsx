@@ -1,3 +1,4 @@
+import { ScalingIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState, type ReactElement } from "react";
 import { expect, fn, within } from "storybook/test";
@@ -71,9 +72,17 @@ export const Formatted: Story = {
 function DensityExample(): ReactElement {
   const [compact, setCompact] = useState(false);
   return (
-    <>
-      <Button onClick={() => setCompact(!compact)}>Toggle density</Button>
-      <NumberField id="density-number" density={compact ? "compact" : "comfortable"} defaultValue={3}>
+    <div className="flex flex-col items-start gap-4">
+      <Button onClick={() => setCompact((current) => !current)}>
+        <ScalingIcon aria-hidden="true" data-icon="inline-start" />
+        Toggle density
+      </Button>
+      <NumberField
+        className="w-full gap-2"
+        id="density-number"
+        density={compact ? "compact" : "comfortable"}
+        defaultValue={3}
+      >
         <NumberFieldScrubArea>
           <label htmlFor="density-number">Review rounds</label>
           <NumberFieldScrubAreaCursor />
@@ -84,7 +93,7 @@ function DensityExample(): ReactElement {
           <NumberFieldIncrement aria-label="More rounds" />
         </NumberFieldGroup>
       </NumberField>
-    </>
+    </div>
   );
 }
 export const DensityAndScrub: Story = {

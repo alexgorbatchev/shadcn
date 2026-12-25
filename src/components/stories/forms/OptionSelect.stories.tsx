@@ -1,3 +1,4 @@
+import { CheckIcon, SaveIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useId, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
@@ -98,10 +99,13 @@ export const DescribedTrigger: Story = {
 function ControlledExample() {
   const [value, setValue] = useState("bun");
   return (
-    <>
+    <div className="flex flex-col items-start gap-3">
       <OptionSelect aria-label="Runtime" options={options} value={value} onValueChange={setValue} />
-      <Button onClick={() => setValue("node")}>Use Node.js</Button>
-    </>
+      <Button onClick={() => setValue("node")}>
+        <CheckIcon aria-hidden="true" data-icon="inline-start" />
+        Use Node.js
+      </Button>
+    </div>
   );
 }
 
@@ -109,8 +113,14 @@ export const Controlled: Story = {
   render: () => <ControlledExample />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Use Node.js" }));
-    await expect(canvas.getByRole("combobox", { name: "Runtime" })).toHaveTextContent("Node.js");
+    const trigger = canvas.getByRole("combobox", { name: "Runtime" });
+    const action = canvas.getByRole("button", { name: "Use Node.js" });
+    trigger.focus();
+    await userEvent.tab();
+    await expect(action).toHaveFocus();
+    await expect(action.getBoundingClientRect().top).toBeGreaterThan(trigger.getBoundingClientRect().bottom + 4);
+    await userEvent.keyboard("{Enter}");
+    await expect(trigger).toHaveTextContent("Node.js");
   },
 };
 
@@ -119,19 +129,26 @@ const onSubmit = fn();
 export const SubmitsWithAForm: Story = {
   render: (args) => (
     <form
+      className="flex flex-col items-start gap-3"
       onSubmit={(event) => {
         event.preventDefault();
         onSubmit(new FormData(event.currentTarget).get("runtime"));
       }}
     >
       <OptionSelect {...args} name="runtime" />
-      <Button type="submit">Save</Button>
+      <Button type="submit">
+        <SaveIcon aria-hidden="true" data-icon="inline-start" />
+        Save
+      </Button>
     </form>
   ),
   args: { defaultValue: "" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Save" }));
+    const save = canvas.getByRole("button", { name: "Save" });
+    const trigger = canvas.getByRole("combobox", { name: "Runtime" });
+    await expect(save.getBoundingClientRect().top).toBeGreaterThan(trigger.getBoundingClientRect().bottom + 4);
+    await userEvent.click(save);
     await expect(onSubmit).toHaveBeenLastCalledWith("");
     await userEvent.click(canvas.getByRole("combobox", { name: "Runtime" }));
     await userEvent.click(await within(canvasElement.ownerDocument.body).findByRole("option", { name: "Bun" }));

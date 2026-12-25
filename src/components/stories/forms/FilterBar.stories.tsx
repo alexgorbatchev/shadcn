@@ -58,7 +58,7 @@ export const Default: Story = {
     await userEvent.type(c.getByRole("searchbox"), "roadmap");
     await chooseOption(c.getByRole("combobox", { name: "Status" }), "Active");
     await expect(c.getByLabelText("Filters")).toHaveTextContent("roadmap active");
-    await userEvent.click(c.getByRole("button", { name: "Clear filters" }));
+    await userEvent.click(await c.findByRole("button", { name: "Clear filters" }));
     await expect(c.getByRole("searchbox")).toHaveValue("");
     await expect(c.getByRole("combobox", { name: "Status" })).toHaveTextContent("All status");
     await expect(c.getByRole("combobox", { name: "When" })).toHaveTextContent("Any time");

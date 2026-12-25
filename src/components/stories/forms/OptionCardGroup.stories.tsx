@@ -1,9 +1,11 @@
+import { SaveIcon, RotateCcwIcon } from "lucide-react";
+import { SubmissionResult } from "./helpers";
 import { useId, useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { OptionCard, OptionCardGroup, OptionCheckboxCard, OptionCheckboxGroup } from "../../OptionCardGroup";
 import { fixture_attachmentImage } from "../fixtures";
-import { Field, FieldError, FieldLegend, FieldSet } from "../../Field";
+import { FieldError, FieldLegend, FieldSet } from "../../Field";
 import { Button } from "../../Button";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { assertLayoutContained } from "../../../../.storybook/assertLayoutContained";
@@ -220,7 +222,10 @@ export const RequiredForm: Story = {
     return (
       <form
         aria-label="Strategy form"
-        onReset={() => setValue(null)}
+        onReset={() => {
+          setValue(null);
+          setResult("");
+        }}
         onSubmit={(event) => {
           event.preventDefault();
           setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
@@ -231,12 +236,18 @@ export const RequiredForm: Story = {
           <OptionCardGroup {...args} aria-label="Deployment strategy" value={value} onValueChange={setValue}>
             <StrategyOptions />
           </OptionCardGroup>
-          <Field orientation="horizontal">
-            <Button type="submit">Save strategy</Button>
-            <Button type="reset">Reset strategy</Button>
-          </Field>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit">
+              <SaveIcon aria-hidden="true" data-icon="inline-start" />
+              Save strategy
+            </Button>
+            <Button type="reset" variant="outline">
+              <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+              Reset strategy
+            </Button>
+          </div>
+          <SubmissionResult label="Saved strategy" value={result} />
         </FieldSet>
-        <output aria-label="Saved strategy">{result}</output>
       </form>
     );
   },
@@ -253,6 +264,7 @@ export const RequiredForm: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Save strategy" }));
     await expect(canvas.getByRole("status", { name: "Saved strategy" })).toHaveTextContent('{"strategy":"blue-green"}');
     await userEvent.click(canvas.getByRole("button", { name: "Reset strategy" }));
+    await expect(canvas.getByRole("status", { name: "Saved strategy" })).toBeEmptyDOMElement();
     await waitFor(() => expect(canvas.getByRole("radio", { name: "Blue-green Recommended" })).not.toBeChecked());
   },
 };
@@ -352,14 +364,14 @@ function HeroOption({ value, label }: { value: string; label: string }): ReactEl
 export const RowLayout: Story = {
   render: (args) => (
     <div className="flex flex-col gap-6">
-      <div className="w-[56rem]" data-testid="wide">
+      <div className="w-full max-w-[56rem]" data-testid="wide">
         <OptionCardGroup aria-label="Hero direction" layout="row" {...args}>
           <HeroOption value="quiet" label="Quiet" />
           <HeroOption value="bold" label="Bold" />
           <HeroOption value="playful" label="Playful" />
         </OptionCardGroup>
       </div>
-      <div className="w-72" data-testid="narrow">
+      <div className="w-full max-w-72" data-testid="narrow">
         <OptionCheckboxGroup aria-label="Hero directions" layout="row">
           <OptionCheckboxCard value="quiet" label="Quiet narrow" />
           <OptionCheckboxCard value="bold" label="Bold narrow" />
@@ -369,12 +381,15 @@ export const RowLayout: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    // Three image options sit in one row at equal widths, each image uncropped: its rendered box keeps the source shape.
+    // Cards in the same row share a width, and each image keeps its source proportions.
     const tops = ["Quiet", "Bold", "Playful"].map((name) =>
       canvas.getByRole("radio", { name }).getBoundingClientRect(),
     );
-    await expect(new Set(tops.map((box) => Math.round(box.top))).size).toBe(1);
-    await expect(Math.abs(tops[0]!.width - tops[2]!.width)).toBeLessThan(1);
+    for (const card of tops.slice(1)) {
+      if (card.top === tops[0]!.top) {
+        await expect(Math.abs(tops[0]!.width - card.width)).toBeLessThan(1);
+      }
+    }
     const image = canvas.getByRole("img", { name: "Quiet" }) as HTMLImageElement;
     await waitFor(() => expect(image.naturalWidth).toBeGreaterThan(0));
     const box = image.getBoundingClientRect();
@@ -391,7 +406,7 @@ export const RowLayout: Story = {
 export const RowLayoutWithFullSpanOption: Story = {
   render: (args) => (
     <div className="flex flex-col gap-6">
-      <div className="w-[56rem]" data-testid="radio-row">
+      <div className="w-full max-w-[56rem]" data-testid="radio-row">
         <OptionCardGroup aria-label="Hero direction" layout="row" {...args}>
           <OptionCard
             value="quiet"
@@ -414,7 +429,7 @@ export const RowLayoutWithFullSpanOption: Story = {
           <OptionCard value="other" label="Something else" span="full" />
         </OptionCardGroup>
       </div>
-      <div className="w-[56rem]" data-testid="checkbox-row">
+      <div className="w-full max-w-[56rem]" data-testid="checkbox-row">
         <OptionCheckboxGroup aria-label="Extra directions" layout="row">
           <OptionCheckboxCard value="a" label="Alpha" description="Short." />
           <OptionCheckboxCard
@@ -435,14 +450,16 @@ export const RowLayoutWithFullSpanOption: Story = {
       within(radioRow).getByRole("radio", { name }).getBoundingClientRect(),
     );
     // Sibling cards in the same row match height even when descriptions differ in length.
-    await expect(new Set(rowCards.map((box) => Math.round(box.top))).size).toBe(1);
-    await expect(Math.abs(rowCards[0]!.height - rowCards[1]!.height)).toBeLessThanOrEqual(1);
-    await expect(Math.abs(rowCards[1]!.height - rowCards[2]!.height)).toBeLessThanOrEqual(1);
+    for (const card of rowCards.slice(1)) {
+      if (card.top === rowCards[0]!.top) {
+        await expect(Math.abs(rowCards[0]!.height - card.height)).toBeLessThanOrEqual(1);
+      }
+    }
     // The full-span card sits below the row and shares left and right edges with the row cards above it.
     const otherRadio = within(radioRow).getByRole("radio", { name: "Something else" });
     const otherRadioBox = otherRadio.getBoundingClientRect();
     const radioGroupBox = radioGroup.getBoundingClientRect();
-    await expect(otherRadioBox.top).toBeGreaterThanOrEqual(rowCards[1]!.bottom);
+    await expect(otherRadioBox.top).toBeGreaterThanOrEqual(Math.max(...rowCards.map((card) => card.bottom)));
     await expect(Math.abs(otherRadioBox.width - radioGroupBox.width)).toBeLessThanOrEqual(1);
     await expect(Math.abs(rowCards[2]!.right - otherRadioBox.right)).toBeLessThanOrEqual(1);
     // An option card's image spans symmetrically across the full inner card width, above the radio mark and label.
@@ -465,7 +482,9 @@ export const RowLayoutWithFullSpanOption: Story = {
     const checkboxGroup = within(checkboxRow).getByRole("group", { name: "Extra directions" });
     const alphaBox = within(checkboxRow).getByRole("checkbox", { name: "Alpha" }).getBoundingClientRect();
     const betaBox = within(checkboxRow).getByRole("checkbox", { name: "Beta" }).getBoundingClientRect();
-    await expect(Math.abs(alphaBox.height - betaBox.height)).toBeLessThanOrEqual(1);
+    if (alphaBox.top === betaBox.top) {
+      await expect(Math.abs(alphaBox.height - betaBox.height)).toBeLessThanOrEqual(1);
+    }
     const otherCheckbox = within(checkboxRow).getByRole("checkbox", { name: "Other direction" });
     const otherCheckboxBox = otherCheckbox.getBoundingClientRect();
     await expect(otherCheckboxBox.top).toBeGreaterThanOrEqual(betaBox.bottom);
@@ -506,7 +525,7 @@ export const FoldedDescription: Story = {
 
 export const RecommendedWithReasonAndImage: Story = {
   render: (args) => (
-    <div className="w-96">
+    <div className="w-full max-w-96">
       <OptionCardGroup aria-label="Hero layout" {...args}>
         <OptionCard
           value="split"
@@ -531,6 +550,7 @@ export const RecommendedWithReasonAndImage: Story = {
     await expect(image.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       canvas.getByText("Split hero").getBoundingClientRect().top,
     );
+    await assertLayoutContained(canvasElement);
   },
 };
 

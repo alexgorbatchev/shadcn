@@ -1,9 +1,12 @@
 import { SearchIcon, XIcon } from "lucide-react";
+import { page, userEvent } from "vitest/browser";
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
 import type { Density } from "../../density/types";
 import { ColorPicker } from "../color-picker/ColorPicker";
 import { DensityProvider } from "../DensityProvider";
+import { FilterBar } from "../FilterBar";
+import { OptionSelect } from "../OptionSelect";
 import { ImagePicker } from "../ImagePicker";
 import { Input } from "../Input";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../InputGroup";
@@ -65,25 +68,50 @@ test.each(DENSITIES)("a textarea that starts at one line is as tall as an input 
   expect(getComputedStyle(line).lineHeight).toBe(getComputedStyle(screen.getByLabelText("Block").element()).lineHeight);
 });
 
-test.each(["#ffffff", "#000000", "#ff0000"])("the colour thumbs stay inside the picker at %s", async (color) => {
+test.each(["#ffffff", "#000000", "#ff0000", "#00ff00"])(
+  "the colour thumbs stay inside the picker at %s",
+  async (color) => {
+    const screen = await render(
+      <ThemeProvider forcedTheme="light">
+        <ColorPicker label="Accent" defaultValue={color} />
+      </ThemeProvider>,
+    );
+    const picker = query(screen.container, ".react-colorful").getBoundingClientRect();
+    const thumbs = [...screen.container.querySelectorAll(".react-colorful__pointer")].map((thumb) =>
+      thumb.getBoundingClientRect(),
+    );
+    expect(thumbs).toHaveLength(2);
+    for (const thumb of thumbs) {
+      expect(thumb.left).toBeGreaterThanOrEqual(picker.left - 0.5);
+      expect(thumb.right).toBeLessThanOrEqual(picker.right + 0.5);
+      expect(thumb.top).toBeGreaterThanOrEqual(picker.top - 0.5);
+      expect(thumb.bottom).toBeLessThanOrEqual(picker.bottom + 0.5);
+    }
+    const [saturation, hue] = thumbs;
+    expect(saturation?.bottom).toBeLessThanOrEqual(hue?.top ?? 0);
+  },
+);
+
+test("keyboard focus identifies the transparent alpha thumb and the arrow changes opacity", async () => {
   const screen = await render(
     <ThemeProvider forcedTheme="light">
-      <ColorPicker label="Accent" defaultValue={color} />
+      <ColorPicker label="Accent" alpha defaultValue="#ffffff00" />
     </ThemeProvider>,
   );
-  const picker = query(screen.container, ".react-colorful").getBoundingClientRect();
-  const thumbs = [...screen.container.querySelectorAll(".react-colorful__pointer")].map((thumb) =>
-    thumb.getBoundingClientRect(),
-  );
-  expect(thumbs).toHaveLength(2);
-  for (const thumb of thumbs) {
-    expect(thumb.left).toBeGreaterThanOrEqual(picker.left - 0.5);
-    expect(thumb.right).toBeLessThanOrEqual(picker.right + 0.5);
-    expect(thumb.top).toBeGreaterThanOrEqual(picker.top - 0.5);
-    expect(thumb.bottom).toBeLessThanOrEqual(picker.bottom + 0.5);
-  }
-  const [saturation, hue] = thumbs;
-  expect(saturation?.bottom).toBeLessThanOrEqual(hue?.top ?? 0);
+  const alpha = screen.getByRole("slider", { name: "Alpha" });
+  const hex = screen.getByRole("textbox", { name: "Accent hex" });
+  await userEvent.click(hex);
+  await userEvent.tab({ shift: true });
+
+  await expect.element(alpha).toHaveFocus();
+  await expect.element(alpha).toHaveAttribute("aria-valuenow", "0");
+  const thumb = query(alpha.element(), ".react-colorful__alpha-pointer");
+  expect(getComputedStyle(thumb).outlineWidth).toBe("2px");
+  expect(getComputedStyle(thumb).outlineOffset).toBe("2px");
+
+  await userEvent.keyboard("{ArrowRight}");
+  await expect.element(alpha).toHaveAttribute("aria-valuenow", "5");
+  await expect.element(hex).toHaveValue("#ffffff0d");
 });
 
 test("an image picker's actions end where its picture ends", async () => {
@@ -102,4 +130,50 @@ test("an image picker's actions end where its picture ends", async () => {
   expect(actions).toHaveLength(2);
   expect(Math.abs(Math.min(...actions.map((action) => action.left)) - picture.left)).toBeLessThanOrEqual(1);
   expect(Math.abs(Math.max(...actions.map((action) => action.right)) - picture.right)).toBeLessThanOrEqual(1);
+});
+
+test("a 390px filter bar keeps the search hint on a full row", async () => {
+  const screen = await render(
+    <ThemeProvider forcedTheme="light">
+      <div style={{ width: 342 }}>
+        <FilterBar
+          label="Projects"
+          searchPlaceholder="Project or client name"
+          search=""
+          onSearchChange={noop}
+          filters={[{ id: "status", label: "Status", options: [{ value: "active", label: "Active" }] }]}
+          value={{}}
+          onValueChange={noop}
+        />
+      </div>
+    </ThemeProvider>,
+  );
+  const search = screen.getByRole("searchbox", { name: "Search Projects" }).element();
+  const status = screen.getByRole("combobox", { name: "Status" }).element();
+  const frame = query(screen.container, '[data-slot="search-field"]').getBoundingClientRect();
+
+  expect(frame.width).toBeCloseTo(342);
+  expect(status.getBoundingClientRect().top).toBeGreaterThan(frame.bottom);
+  expect(search).toHaveAttribute("placeholder", "Project or client name");
+});
+
+test("a full-width option select popup leaves space at both viewport edges", async () => {
+  const { innerWidth, innerHeight } = window;
+  await page.viewport(390, 640);
+  try {
+    const screen = await render(
+      <ThemeProvider forcedTheme="light">
+        <OptionSelect width="full" aria-label="Status" options={[{ value: "active", label: "Active" }]} />
+      </ThemeProvider>,
+    );
+    const trigger = screen.getByRole("combobox", { name: "Status" });
+    await userEvent.click(trigger);
+    await expect.element(page.getByRole("listbox")).toBeVisible();
+    const list = page.getByRole("listbox").element();
+    const popup = list.closest('[data-slot="select-content"]') ?? list;
+    await expect.poll(() => popup.getBoundingClientRect().left).toBeGreaterThanOrEqual(4);
+    expect(popup.getBoundingClientRect().right).toBeLessThanOrEqual(386);
+  } finally {
+    await page.viewport(innerWidth, innerHeight);
+  }
 });

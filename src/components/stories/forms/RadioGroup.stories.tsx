@@ -1,3 +1,5 @@
+import { SaveIcon, RotateCcwIcon } from "lucide-react";
+import { SubmissionResult } from "./helpers";
 import { useId, useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -258,7 +260,10 @@ export const RequiredForm: Story = {
     return (
       <form
         aria-label="Frequency form"
-        onReset={() => setValue(null)}
+        onReset={() => {
+          setValue(null);
+          setResult("");
+        }}
         onSubmit={(event) => {
           event.preventDefault();
           setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
@@ -269,12 +274,18 @@ export const RequiredForm: Story = {
           <RadioGroup {...args} aria-label="Update frequency" value={value} onValueChange={setValue}>
             <FrequencyOptions />
           </RadioGroup>
-          <Field orientation="horizontal">
-            <Button type="submit">Save frequency</Button>
-            <Button type="reset">Reset frequency</Button>
-          </Field>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit">
+              <SaveIcon aria-hidden="true" data-icon="inline-start" />
+              Save frequency
+            </Button>
+            <Button type="reset" variant="outline">
+              <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+              Reset frequency
+            </Button>
+          </div>
+          <SubmissionResult label="Saved frequency" value={result} />
         </FieldSet>
-        <output aria-label="Saved frequency">{result}</output>
       </form>
     );
   },
@@ -290,6 +301,7 @@ export const RequiredForm: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Save frequency" }));
     await expect(canvas.getByRole("status", { name: "Saved frequency" })).toHaveTextContent('{"frequency":"weekly"}');
     await userEvent.click(canvas.getByRole("button", { name: "Reset frequency" }));
+    await expect(canvas.getByRole("status", { name: "Saved frequency" })).toBeEmptyDOMElement();
     await expect(canvas.getByRole("radio", { name: "Weekly" })).not.toBeChecked();
     await expect(form.checkValidity()).toBe(false);
   },
@@ -302,20 +314,24 @@ export const ExternalFormAndRefs: Story = {
     return (
       <FieldSet>
         <FieldLegend>Update frequency</FieldLegend>
+        <RadioGroup {...args} name="frequency" form={formId} aria-label="Update frequency">
+          <FrequencyOptions />
+        </RadioGroup>
         <form
           id={formId}
+          className="flex flex-col items-start gap-3"
           aria-label="External frequency form"
           onSubmit={(event) => {
             event.preventDefault();
             setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
           }}
         >
-          <Button type="submit">Save external frequency</Button>
-          <output aria-label="Saved external frequency">{result}</output>
+          <Button type="submit">
+            <SaveIcon aria-hidden="true" data-icon="inline-start" />
+            Save external frequency
+          </Button>
+          <SubmissionResult label="Saved external frequency" value={result} />
         </form>
-        <RadioGroup {...args} name="frequency" form={formId} aria-label="Update frequency">
-          <FrequencyOptions />
-        </RadioGroup>
       </FieldSet>
     );
   },
@@ -327,7 +343,11 @@ export const ExternalFormAndRefs: Story = {
     const input = group.querySelector('input[type="radio"][value="weekly"]');
     await expect(input).toBeChecked();
     await waitFor(() => expect(args.inputRef).toHaveBeenLastCalledWith(input));
-    await userEvent.click(canvas.getByRole("button", { name: "Save external frequency" }));
+    const save = canvas.getByRole("button", { name: "Save external frequency" });
+    await userEvent.click(save);
+    const result = canvas.getByRole("status", { name: "Saved external frequency" });
+    await expect(save.getBoundingClientRect().top).toBeGreaterThan(group.getBoundingClientRect().bottom);
+    await expect(result.getBoundingClientRect().top).toBeGreaterThan(save.getBoundingClientRect().bottom + 4);
     await expect(canvas.getByRole("status", { name: "Saved external frequency" })).toHaveTextContent(
       '{"frequency":"weekly"}',
     );

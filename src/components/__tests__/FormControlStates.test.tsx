@@ -17,9 +17,9 @@ import {
   ComboboxValue,
 } from "../Combobox";
 import { DensityProvider } from "../DensityProvider";
-import { Field, FieldDescription, FieldGroup, FieldLabel } from "../Field";
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from "../Field";
 import { Input } from "../Input";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "../InputGroup";
+import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea } from "../InputGroup";
 import { Kbd } from "../Kbd";
 import { NumberField, NumberFieldGroup, NumberFieldInput } from "../NumberField";
 import { OptionSelect } from "../OptionSelect";
@@ -136,7 +136,7 @@ test.each(THEMES)("every disabled field looks like a disabled outline button in 
   }
 });
 
-test("focus has one weight on every field, lighter than the invalid state", async () => {
+test("valid fields draw equally prominent focus indicators", async () => {
   const screen = await render(
     <ThemeProvider forcedTheme="light">
       <style>{"* { transition: none !important; }"}</style>
@@ -147,9 +147,6 @@ test("focus has one weight on every field, lighter than the invalid state", asyn
       <Combobox items={RUNTIMES}>
         <ComboboxInput aria-label="Combobox" />
       </Combobox>
-      <InputGroup>
-        <InputGroupInput aria-label="Invalid" aria-invalid />
-      </InputGroup>
     </ThemeProvider>,
   );
   const input = screen.getByLabelText("Input", { exact: true }).element();
@@ -166,12 +163,108 @@ test("focus has one weight on every field, lighter than the invalid state", asyn
     expect(document.activeElement, name).toBe(control);
     expect(ringOf(control.closest(frame)), name).toBe(weight);
   }
-  const invalid = screen.getByLabelText("Invalid").element();
-  const invalidRing = ringOf(invalid.closest('[data-slot="input-group"]'));
-  expect(invalidRing).not.toBe(weight);
-  await userEvent.click(invalid);
-  expect(ringOf(invalid.closest('[data-slot="input-group"]'))).toBe(invalidRing);
 });
+
+const INVALID_FOCUS_CONFIGURATIONS = [
+  ["devhost", "light"],
+  ["devhost", "dark"],
+  ["shadcn", "light"],
+  ["shadcn", "dark"],
+  ["nord", "light"],
+  ["nord", "dark"],
+] as const;
+
+test.each(INVALID_FOCUS_CONFIGURATIONS)(
+  "keyboard focus moves between invalid fields in %s %s",
+  async (preset, forcedTheme) => {
+    const screen = await render(
+      <ThemeProvider preset={preset} forcedTheme={forcedTheme}>
+        <FieldGroup className="p-2">
+          <Input aria-label="Invalid input" aria-invalid />
+          <Select items={OPTIONS}>
+            <SelectTrigger aria-label="Invalid select" aria-invalid>
+              <SelectValue />
+            </SelectTrigger>
+          </Select>
+          <Textarea aria-label="Invalid textarea" aria-invalid />
+          <Combobox>
+            <ComboboxInput aria-label="Invalid combobox" aria-invalid showTrigger={false} />
+          </Combobox>
+          <Combobox multiple defaultValue={["TypeScript", "JavaScript"]}>
+            <ComboboxChips className="max-w-36">
+              <ComboboxValue>
+                {(values: string[]) => (
+                  <>
+                    {values.map((value) => (
+                      <ComboboxChip key={value}>{value}</ComboboxChip>
+                    ))}
+                    <ComboboxChipsInput aria-label="Invalid multiple combobox" aria-invalid />
+                  </>
+                )}
+              </ComboboxValue>
+            </ComboboxChips>
+          </Combobox>
+          <OptionSelect options={OPTIONS} aria-label="Invalid option select" aria-invalid />
+          <InputGroup>
+            <InputGroupInput aria-label="Invalid grouped input" aria-invalid />
+          </InputGroup>
+          <InputGroup>
+            <InputGroupTextarea
+              aria-label="Invalid grouped textarea"
+              aria-invalid
+              defaultValue={"First line\nSecond line"}
+            />
+          </InputGroup>
+          <Field data-invalid>
+            <Input aria-label="Invalid project name" aria-invalid aria-describedby="project-error" />
+            <FieldError id="project-error">Enter a project name.</FieldError>
+          </Field>
+        </FieldGroup>
+      </ThemeProvider>,
+    );
+    const firstChip = screen.getByText("TypeScript").element().getBoundingClientRect();
+    const secondChip = screen.getByText("JavaScript").element().getBoundingClientRect();
+    expect(secondChip.top).toBeGreaterThan(firstChip.top);
+
+    const controls = [
+      [screen.getByLabelText("Invalid input").element(), null],
+      [screen.getByRole("combobox", { name: "Invalid select", exact: true }).element(), null],
+      [screen.getByLabelText("Invalid textarea").element(), null],
+      [screen.getByLabelText("Invalid combobox", { exact: true }).element(), "input-group"],
+      [screen.getByLabelText("Invalid multiple combobox").element(), "combobox-chips"],
+      [screen.getByRole("combobox", { name: "Invalid option select" }).element(), null],
+      [screen.getByLabelText("Invalid grouped input").element(), "input-group"],
+      [screen.getByLabelText("Invalid grouped textarea").element(), "input-group"],
+      [screen.getByLabelText("Invalid project name").element(), null],
+    ] as const;
+
+    let previousFrame: Element | null = null;
+    for (const [control, slot] of controls) {
+      const frame = slot ? control.closest(`[data-slot="${slot}"]`) : control;
+      expect(frame).not.toBeNull();
+      expect(control).toHaveAttribute("aria-invalid", "true");
+      const rest = getComputedStyle(frame!);
+      const errorBorder = rest.borderTopColor;
+      expect(rest.outlineStyle, control.getAttribute("aria-label") ?? control.id).toBe("none");
+
+      await userEvent.tab();
+
+      expect(control).toHaveFocus();
+      const focused = getComputedStyle(frame!);
+      expect(focused.borderTopColor).toBe(errorBorder);
+      expect(focused.outlineStyle).toBe("solid");
+      expect(focused.outlineWidth).toBe("2px");
+      expect(focused.outlineOffset).toBe("2px");
+      expect(focused.outlineColor, control.getAttribute("aria-label") ?? control.id).not.toBe(errorBorder);
+      if (previousFrame) expect(getComputedStyle(previousFrame).outlineStyle).toBe("none");
+      previousFrame = frame;
+    }
+
+    await expect
+      .element(screen.getByLabelText("Invalid project name"))
+      .toHaveAccessibleDescription("Enter a project name.");
+  },
+);
 
 test.each(DENSITIES)("a select's value lines up with an input's in %s density", async (density) => {
   const screen = await render(

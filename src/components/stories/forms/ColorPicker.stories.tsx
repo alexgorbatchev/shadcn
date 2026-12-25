@@ -25,7 +25,7 @@ export const Default: Story = {
   },
 };
 export const Alpha: Story = {
-  args: { alpha: true, defaultValue: "#ff000000" },
+  args: { alpha: true, defaultValue: "#ffffff00" },
   play: async ({ canvasElement, userEvent, args }) => {
     const c = within(canvasElement);
     const input = c.getByRole("textbox");
@@ -33,6 +33,13 @@ export const Alpha: Story = {
     await userEvent.type(input, "11223300");
     await expect(input).toHaveValue("#11223300");
     await expect(args.onValueChange).toHaveBeenLastCalledWith("#11223300");
+    const alpha = c.getByRole("slider", { name: "Alpha" });
+    await userEvent.tab({ shift: true });
+    await expect(alpha).toHaveFocus();
+    await expect(alpha).toHaveAttribute("aria-valuenow", "0");
+    const thumb = alpha.firstElementChild!;
+    await expect(getComputedStyle(thumb).outlineStyle).toBe("solid");
+    await expect(getComputedStyle(thumb).outlineWidth).toBe("2px");
   },
 };
 export const Controlled: Story = {

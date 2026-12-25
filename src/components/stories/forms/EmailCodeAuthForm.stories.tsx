@@ -1,3 +1,5 @@
+import { LogInIcon } from "lucide-react";
+import { ButtonLink } from "../../ButtonLink";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { EmailCodeAuthForm } from "../../input-otp/EmailCodeAuthForm";
@@ -187,16 +189,32 @@ export const Disabled: Story = {
     disabled: true,
     title: "Join the workspace",
     description: "Use the address your invitation was sent to.",
-    footer: <a href="#help">Need help?</a>,
-    alternativeActions: <a href="#provider">Continue with provider</a>,
+    footer: (
+      <ButtonLink href="#help" size="inline" variant="link" className="underline">
+        Need help?
+      </ButtonLink>
+    ),
+    alternativeActions: (
+      <ButtonLink href="#provider" variant="outline" className="self-start">
+        <LogInIcon aria-hidden="true" data-icon="inline-start" />
+        Continue with provider
+      </ButtonLink>
+    ),
   },
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
+    const provider = canvas.getByRole("link", { name: "Continue with provider" });
     await expect(canvas.getByRole("form", { name: "Join the workspace" })).toBeVisible();
     await expect(canvas.getByText("Use the address your invitation was sent to.")).toBeVisible();
     await expect(canvas.getByRole("textbox", { name: "Email" })).toBeDisabled();
     await expect(canvas.getByRole("button", { name: "Send code" })).toBeDisabled();
     await expect(canvas.getByRole("link", { name: "Continue with provider" })).toHaveAttribute("href", "#provider");
-    await expect(canvas.getByRole("link", { name: "Need help?" })).toHaveAttribute("href", "#help");
+    const footer = canvas.getByRole("link", { name: "Need help?" });
+    await expect(footer).toHaveAttribute("href", "#help");
+    await expect(getComputedStyle(footer).textDecorationLine).toBe("underline");
+    await userEvent.tab();
+    await expect(provider).toHaveFocus();
+    await userEvent.tab();
+    await expect(footer).toHaveFocus();
   },
 };

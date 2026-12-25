@@ -1,3 +1,5 @@
+import { SubmissionResult } from "./helpers";
+import { RotateCcwIcon, SaveIcon } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -323,11 +325,26 @@ export const DisabledItem: Story = {
 export const Invalid: Story = {
   render: function Render(args) {
     const id = useId();
+    const [hasRequiredRuntime, setHasRequiredRuntime] = useState(false);
+    const errorId = hasRequiredRuntime ? undefined : `${id}-error`;
     return (
-      <Field data-invalid>
+      <Field data-invalid={hasRequiredRuntime ? undefined : true}>
         <FieldLabel htmlFor={id}>Runtime</FieldLabel>
-        <Select {...args}>
-          <SelectTrigger id={id} aria-invalid aria-describedby={`${id}-error`} aria-errormessage={`${id}-error`}>
+        <Select
+          {...args}
+          onValueChange={(value, details) => {
+            args.onValueChange?.(value, details);
+            if (!details.isCanceled) {
+              setHasRequiredRuntime(Array.isArray(value) ? value.includes("deno") : value === "deno");
+            }
+          }}
+        >
+          <SelectTrigger
+            id={id}
+            aria-invalid={!hasRequiredRuntime}
+            aria-describedby={errorId}
+            aria-errormessage={errorId}
+          >
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -342,16 +359,23 @@ export const Invalid: Story = {
             </SelectGroup>
           </SelectContent>
         </Select>
-        <FieldError id={`${id}-error`}>Choose a runtime.</FieldError>
+        {errorId && <FieldError id={errorId}>Choose Deno for this project.</FieldError>}
       </Field>
     );
   },
   play: async (context) => {
     const trigger = within(context.canvasElement).getByRole("combobox", { name: "Runtime" });
-    await expect(trigger).toHaveAccessibleDescription("Choose a runtime.");
-    await expect(trigger).toHaveAccessibleErrorMessage("Choose a runtime.");
+    await expect(trigger).toHaveAccessibleDescription("Choose Deno for this project.");
+    await expect(trigger).toHaveAccessibleErrorMessage("Choose Deno for this project.");
     await expect(trigger).toHaveAttribute("aria-invalid", "true");
     await Default.play?.(context);
+    await expect(trigger).toHaveAccessibleErrorMessage("Choose Deno for this project.");
+    await context.userEvent.click(trigger);
+    const body = within(context.canvasElement.ownerDocument.body);
+    await context.userEvent.click(await body.findByRole("option", { name: "Deno" }));
+    await expect(trigger).toHaveTextContent("Deno");
+    await expect(trigger).toHaveAttribute("aria-invalid", "false");
+    await expect(trigger).not.toHaveAccessibleErrorMessage();
   },
 };
 export const NativeRenderAndRef: Story = {
@@ -575,6 +599,7 @@ export const FormSubmissionAndReset: Story = {
         onReset={() => {
           setRuntime(null);
           setRuntimes(["bun"]);
+          setResult("");
         }}
         onSubmit={(event) => {
           event.preventDefault();
@@ -613,36 +638,50 @@ export const FormSubmissionAndReset: Story = {
               </SelectContent>
             </Select>
           </Field>
-          <Select<string, true>
-            name="runtimes"
-            multiple
-            value={runtimes}
-            onValueChange={setRuntimes}
-            items={fixture_runtimes}
-          >
-            <SelectTrigger aria-label="Supported runtimes">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {fixture_runtimes
-                  .filter((item) => item.value !== null)
-                  .map((item) => (
-                    <SelectItem key={item.value} value={item.value}>
-                      {item.label}
-                    </SelectItem>
-                  ))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <Select name="omitted" disabled defaultValue="deno" items={fixture_runtimes}>
-            <SelectTrigger aria-label="Disabled runtime">
-              <SelectValue />
-            </SelectTrigger>
-          </Select>
-          <Button type="submit">Save runtimes</Button>
-          <Button type="reset">Reset runtimes</Button>
-          <output aria-label="Saved runtimes">{result}</output>
+          <Field>
+            <FieldLabel htmlFor={id + "-supported"}>Supported runtimes</FieldLabel>
+            <Select<string, true>
+              name="runtimes"
+              multiple
+              value={runtimes}
+              onValueChange={setRuntimes}
+              items={fixture_runtimes}
+            >
+              <SelectTrigger id={id + "-supported"}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {fixture_runtimes
+                    .filter((item) => item.value !== null)
+                    .map((item) => (
+                      <SelectItem key={item.value} value={item.value}>
+                        {item.label}
+                      </SelectItem>
+                    ))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={id + "-disabled"}>Disabled runtime</FieldLabel>
+            <Select name="omitted" disabled defaultValue="deno" items={fixture_runtimes}>
+              <SelectTrigger id={id + "-disabled"}>
+                <SelectValue />
+              </SelectTrigger>
+            </Select>
+          </Field>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="submit">
+              <SaveIcon aria-hidden="true" data-icon="inline-start" />
+              Save runtimes
+            </Button>
+            <Button type="reset" variant="outline">
+              <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+              Reset runtimes
+            </Button>
+          </div>
+          <SubmissionResult label="Saved runtimes" value={result} />
         </FieldGroup>
       </form>
     );
@@ -672,6 +711,7 @@ export const FormSubmissionAndReset: Story = {
     await expect(canvas.getByRole("combobox", { name: "Required runtime" })).toHaveTextContent("Select a runtime");
     await expect(canvas.getByRole("combobox", { name: "Supported runtimes" })).toHaveTextContent("Bun");
     await expect(form.checkValidity()).toBe(false);
+    await expect(canvas.getByRole("status", { name: "Saved runtimes" })).toBeEmptyDOMElement();
   },
 };
 
