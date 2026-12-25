@@ -42,7 +42,7 @@ export const Disabled: Story = {
 function ControlledExample(): ReactElement {
   const [value, setValue] = useState<Date | undefined>(new Date(2026, 9, 9));
   return (
-    <>
+    <div className="flex flex-wrap items-center gap-control-gap">
       <DatePicker
         label="Controlled date"
         value={value}
@@ -50,11 +50,11 @@ function ControlledExample(): ReactElement {
         name="date"
         calendarProps={{ defaultMonth: new Date(2026, 9) }}
       />
-      <Button onClick={() => setValue(undefined)}>
+      <Button variant="outline" onClick={() => setValue(undefined)}>
         <XIcon data-icon="inline-start" />
         Clear date
       </Button>
-    </>
+    </div>
   );
 }
 export const Controlled: Story = {
@@ -88,7 +88,7 @@ export const Range: Story = {
 };
 export const FormValues: Story = {
   render: () => (
-    <form aria-label="Dates">
+    <form aria-label="Dates" className="flex flex-wrap items-center gap-control-gap">
       <DatePicker label="Appointment" name="appointment" defaultValue={new Date(2026, 9, 9)} />
       <DateRangePicker
         label="Period"

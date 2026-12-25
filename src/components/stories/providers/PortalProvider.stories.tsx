@@ -111,7 +111,15 @@ export const DialogContainer: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
-    await waitFor(() => expect(canvas.getByRole("dialog", { name: "Scoped dialog" })).toBeVisible());
+    const dialog = await canvas.findByRole("dialog", { name: "Scoped dialog" });
+    await waitFor(() => expect(dialog).toBeVisible());
+    const title = within(dialog).getByRole("heading", { name: "Scoped dialog" });
+    const close = within(dialog).getByRole("button", { name: "Close" }).getBoundingClientRect();
+    const { paddingTop, lineHeight } = getComputedStyle(title);
+    const firstLine = title.getBoundingClientRect().top + parseFloat(paddingTop) + parseFloat(lineHeight) / 2;
+    await expect(Math.abs(close.top + close.height / 2 - firstLine)).toBeLessThan(1);
+    const frame = dialog.getBoundingClientRect();
+    await expect(close.top - frame.top).toBeCloseTo(frame.bottom - close.bottom, 0);
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(canvas.queryByRole("dialog")).not.toBeInTheDocument());
   },

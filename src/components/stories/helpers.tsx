@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { useEffect } from "react";
 import { useId, useRef } from "react";
 import { casual, strict } from "chrono-node/en";
-import { CalendarIcon, Trash2Icon } from "lucide-react";
+import { CalendarIcon, CheckIcon, PencilIcon, Trash2Icon, XIcon } from "lucide-react";
 import { Calendar } from "../calendar/Calendar";
 import { Field, FieldError, FieldGroup, FieldLabel } from "../Field";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../InputGroup";
@@ -93,7 +93,10 @@ export function ResponsiveDrawerExample(): ReactElement {
     <div className="flex flex-col items-start gap-4">
       {isDesktop ? (
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
-          <DialogTrigger render={<Button variant="outline" />}>Edit responsive profile</DialogTrigger>
+          <DialogTrigger render={<Button variant="outline" />}>
+            <PencilIcon data-icon="inline-start" />
+            Edit responsive profile
+          </DialogTrigger>
           <DialogContent>
             <DialogHeader>
               <DialogTitle>Responsive profile</DialogTitle>
@@ -102,15 +105,22 @@ export function ResponsiveDrawerExample(): ReactElement {
             {form}
             <DialogFooter>
               <Button type="submit" form={id + "-form"}>
+                <CheckIcon data-icon="inline-start" />
                 Save profile
               </Button>
-              <DialogClose render={<Button variant="outline" />}>Cancel</DialogClose>
+              <DialogClose render={<Button variant="outline" />}>
+                <XIcon data-icon="inline-start" />
+                Cancel
+              </DialogClose>
             </DialogFooter>
           </DialogContent>
         </Dialog>
       ) : (
         <Drawer open={isOpen} onOpenChange={setIsOpen} showSwipeHandle>
-          <DrawerTrigger render={<Button variant="outline" />}>Edit responsive profile</DrawerTrigger>
+          <DrawerTrigger render={<Button variant="outline" />}>
+            <PencilIcon data-icon="inline-start" />
+            Edit responsive profile
+          </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>Responsive profile</DrawerTitle>
@@ -119,9 +129,13 @@ export function ResponsiveDrawerExample(): ReactElement {
             {form}
             <DrawerFooter>
               <Button type="submit" form={id + "-form"}>
+                <CheckIcon data-icon="inline-start" />
                 Save profile
               </Button>
-              <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+              <DrawerClose render={<Button variant="outline" />}>
+                <XIcon data-icon="inline-start" />
+                Cancel
+              </DrawerClose>
             </DrawerFooter>
           </DrawerContent>
         </Drawer>
@@ -200,14 +214,20 @@ export function DeleteConfirmationExample(props: ComponentProps<typeof AlertDial
           if (!details.isCanceled) setIsOpen(open);
         }}
       >
-        <AlertDialogTrigger render={<Button variant="destructive" />}>Delete project</AlertDialogTrigger>
+        <AlertDialogTrigger render={<Button variant="destructive" />}>
+          <Trash2Icon data-icon="inline-start" />
+          Delete project
+        </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this project?</AlertDialogTitle>
             <AlertDialogDescription>This demonstration only changes local story state.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogCancel>
+              <XIcon data-icon="inline-start" />
+              Cancel
+            </AlertDialogCancel>
             <AlertDialogAction
               variant="destructive"
               onClick={() => {

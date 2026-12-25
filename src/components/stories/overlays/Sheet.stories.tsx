@@ -249,14 +249,16 @@ export const Payload: Story = {
     <Sheet<string>>
       {({ payload }) => (
         <>
-          <SheetTrigger<string> payload="Alpha" render={<Button />}>
-            <PencilIcon data-icon="inline-start" />
-            Edit Alpha
-          </SheetTrigger>
-          <SheetTrigger<string> payload="Beta" render={<Button />}>
-            <PencilIcon data-icon="inline-start" />
-            Edit Beta
-          </SheetTrigger>
+          <div className="flex flex-wrap items-center gap-control-gap">
+            <SheetTrigger<string> payload="Alpha" render={<Button variant="outline" />}>
+              <PencilIcon data-icon="inline-start" />
+              Edit Alpha
+            </SheetTrigger>
+            <SheetTrigger<string> payload="Beta" render={<Button variant="outline" />}>
+              <PencilIcon data-icon="inline-start" />
+              Edit Beta
+            </SheetTrigger>
+          </div>
           <SheetContent>
             <SheetHeader>
               <SheetTitle>Edit {payload?.toUpperCase()}</SheetTitle>

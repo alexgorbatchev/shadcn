@@ -26,9 +26,11 @@ const meta: Meta<CalendarStoryProps> = {
   render: function Render(args) {
     const [date, setDate] = useState<Date | undefined>(new Date(2026, 9, 8));
     return (
-      <div>
+      <div className="flex flex-col items-start gap-control-gap">
         <Calendar {...args} mode="single" selected={date} onSelect={setDate} />
-        <output aria-label="Selected day">{date?.getDate()}</output>
+        <output aria-label="Selected day" className="text-muted-foreground">
+          {date ? `Selected day: ${date.getDate()}` : "No day selected"}
+        </output>
       </div>
     );
   },
@@ -173,14 +175,11 @@ function PricedCalendarDayButton({
   ...props
 }: ComponentProps<typeof CalendarDayButton>): ReactElement {
   const isWeekend = day.date.getDay() === 0 || day.date.getDay() === 6;
+  const price = modifiers.outside ? undefined : isWeekend ? "$120" : "$100";
   return (
-    <CalendarDayButton day={day} modifiers={modifiers} {...props} className="flex-col gap-1">
+    <CalendarDayButton day={day} modifiers={modifiers} {...props} aria-description={price} className="flex-col gap-1">
       {children}
-      {!modifiers.outside && (
-        <span className={cn("text-xs", !modifiers.selected && "text-muted-foreground")}>
-          {isWeekend ? "$120" : "$100"}
-        </span>
-      )}
+      <span className={cn("min-h-[1lh] text-xs", !modifiers.selected && "text-muted-foreground")}>{price}</span>
     </CalendarDayButton>
   );
 }
@@ -194,6 +193,14 @@ export const CustomCellSize: Story = {
     await expect(day.getBoundingClientRect().height).toBe(48);
     await expect(day.closest("td")!.getBoundingClientRect().width).toBe(48);
     await expect(day).toHaveTextContent("$100");
+    await expect(day).toHaveAccessibleDescription("$100");
+    const outsideDay = canvas.getByRole("button", { name: /September 30th/ });
+    const firstPricedDay = canvas.getByRole("button", { name: /October 1st/ });
+    const firstTextLine = canvasElement.ownerDocument.createRange();
+    firstTextLine.selectNode(outsideDay.firstChild!);
+    const outsideDayLine = firstTextLine.getBoundingClientRect().top;
+    firstTextLine.selectNode(firstPricedDay.firstChild!);
+    await expect(firstTextLine.getBoundingClientRect().top).toBeCloseTo(outsideDayLine, 0);
     // The mark under today lies below the price, whose text box reaches a descent below its digits.
     const today = canvas.getByRole("button", { name: /^Today, / });
     const mark = getComputedStyle(today, "::after");
@@ -288,7 +295,7 @@ export const TimeZone: Story = {
   render: function Render(args) {
     const [date, setDate] = useState<Date | undefined>(new TZDate(2026, 9, 8, "Pacific/Kiritimati"));
     return (
-      <div>
+      <div className="flex flex-col items-start gap-control-gap">
         <Calendar
           {...args}
           mode="single"
@@ -298,10 +305,26 @@ export const TimeZone: Story = {
           selected={date}
           onSelect={setDate}
         />
-        <output aria-label="Selected instant">{date?.toISOString()}</output>
-        <output aria-label="Selected zoned date">
-          {date && new Intl.DateTimeFormat("en-US", { timeZone: "Pacific/Kiritimati", dateStyle: "long" }).format(date)}
-        </output>
+        <dl className="grid max-w-full gap-2 text-sm">
+          <div>
+            <dt className="text-muted-foreground">Pacific/Kiritimati date</dt>
+            <dd>
+              <output aria-label="Selected zoned date">
+                {date
+                  ? new Intl.DateTimeFormat("en-US", { timeZone: "Pacific/Kiritimati", dateStyle: "long" }).format(date)
+                  : "No day selected"}
+              </output>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">ISO timestamp</dt>
+            <dd className="wrap-anywhere">
+              <output dir="ltr" aria-label="Selected instant">
+                {date?.toISOString()}
+              </output>
+            </dd>
+          </div>
+        </dl>
       </div>
     );
   },

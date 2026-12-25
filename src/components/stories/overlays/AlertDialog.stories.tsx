@@ -19,7 +19,7 @@ import {
   AlertDialogOverlay,
 } from "../../AlertDialog";
 import { DeleteConfirmationExample } from "../helpers";
-import { Button } from "../../Button";
+import { Button, buttonVariants } from "../../Button";
 import { DensityProvider } from "../../DensityProvider";
 import { DirectionProvider } from "../../DirectionProvider";
 import {
@@ -35,6 +35,7 @@ import {
   Rows3Icon,
   ShieldCheckIcon,
   UserIcon,
+  UserMinusIcon,
   XIcon,
 } from "lucide-react";
 
@@ -109,7 +110,7 @@ function PermissionConfirmationExample({
   const [permission, setPermission] = useState("Notifications unchanged.");
   return (
     <DirectionProvider direction={direction}>
-      <div dir={direction}>
+      <div dir={direction} className="flex flex-col items-start gap-control-gap">
         <AlertDialog
           open={isOpen}
           onOpenChange={(open, details) => {
@@ -148,7 +149,9 @@ function PermissionConfirmationExample({
             </AlertDialogFooter>
           </AlertDialogContent>
         </AlertDialog>
-        <output aria-label="Permission state">{permission}</output>
+        <output aria-label="Permission state" className="text-muted-foreground">
+          {permission}
+        </output>
       </div>
     </DirectionProvider>
   );
@@ -342,7 +345,7 @@ export const CancelledClosing: Story = {
 export const NativeCallbacks: Story = {
   render: (args) => (
     <AlertDialog {...args}>
-      <AlertDialogTrigger render={<Button />} className={(state) => (state.open ? "w-64" : "w-48")}>
+      <AlertDialogTrigger render={<Button />} className={(state) => (state.open ? "min-w-64" : "min-w-48")}>
         <ShieldCheckIcon data-icon="inline-start" />
         Callback confirmation
       </AlertDialogTrigger>
@@ -360,7 +363,7 @@ export const NativeCallbacks: Story = {
   ),
   play: async ({ canvasElement, userEvent }) => {
     const trigger = within(canvasElement).getByRole("button", { name: "Callback confirmation" });
-    await expect(trigger.getBoundingClientRect().width).toBe(192);
+    await expect(trigger.getBoundingClientRect().width).toBeGreaterThanOrEqual(192);
     await userEvent.click(trigger);
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("alertdialog", {
       name: "Callback confirmation title",
@@ -531,13 +534,16 @@ export const CustomFocusAndNativeRender: Story = {
       finalRef = useRef<HTMLButtonElement>(null),
       popupRef = useRef<HTMLDivElement>(null);
     return (
-      <>
-        <Button ref={finalRef}>
+      <div className="flex flex-wrap items-center gap-control-gap">
+        <Button ref={finalRef} variant="outline">
           <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
           Return target
         </Button>
         <AlertDialog {...args}>
-          <AlertDialogTrigger render={<button type="button" />}>Custom confirmation</AlertDialogTrigger>
+          <AlertDialogTrigger render={<button type="button" className={buttonVariants()} />}>
+            <ShieldCheckIcon aria-hidden="true" data-icon="inline-start" />
+            <span>Custom confirmation</span>
+          </AlertDialogTrigger>
           <AlertDialogContent render={<section />} ref={popupRef} initialFocus={cancelRef} finalFocus={finalRef}>
             <AlertDialogTitle>Custom confirmation title</AlertDialogTitle>
             <AlertDialogAction>
@@ -554,12 +560,14 @@ export const CustomFocusAndNativeRender: Story = {
             </Button>
           </AlertDialogContent>
         </AlertDialog>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Custom confirmation" }));
+    const trigger = canvas.getByRole("button", { name: "Custom confirmation" });
+    await expect(trigger.tagName).toBe("BUTTON");
+    await userEvent.click(trigger);
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("alertdialog", {
       name: "Custom confirmation title",
     });
@@ -577,8 +585,16 @@ export const Payload: Story = {
     <AlertDialog<string>>
       {({ payload }) => (
         <>
-          <AlertDialogTrigger<string> payload="Alex">Remove Alex</AlertDialogTrigger>
-          <AlertDialogTrigger<string> payload="Blair">Remove Blair</AlertDialogTrigger>
+          <div className="flex flex-wrap items-center gap-control-gap">
+            <AlertDialogTrigger<string> payload="Alex" render={<Button variant="destructive" />}>
+              <UserMinusIcon data-icon="inline-start" />
+              Remove Alex
+            </AlertDialogTrigger>
+            <AlertDialogTrigger<string> payload="Blair" render={<Button variant="destructive" />}>
+              <UserMinusIcon data-icon="inline-start" />
+              Remove Blair
+            </AlertDialogTrigger>
+          </div>
           <AlertDialogContent>
             <AlertDialogTitle>Remove {payload}?</AlertDialogTitle>
             <AlertDialogCancel>
@@ -603,7 +619,7 @@ export const Controlled: Story = {
   render: function Render() {
     const [isOpen, setIsOpen] = useState(false);
     return (
-      <>
+      <div className="flex flex-col items-start gap-control-gap">
         <Button onClick={() => setIsOpen(true)}>
           <ExternalLinkIcon data-icon="inline-start" />
           Open controlled confirmation
@@ -617,8 +633,10 @@ export const Controlled: Story = {
             </AlertDialogCancel>
           </AlertDialogContent>
         </AlertDialog>
-        <output aria-label="Confirmation state">{String(isOpen)}</output>
-      </>
+        <output className="text-muted-foreground" aria-label="Confirmation state">
+          {isOpen ? "Open" : "Closed"}
+        </output>
+      </div>
     );
   },
   play: async ({ canvasElement, userEvent }) => {
@@ -628,10 +646,10 @@ export const Controlled: Story = {
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("alertdialog", {
       name: "Controlled confirmation",
     });
-    await expect(status).toHaveTextContent("true");
+    await expect(status).toHaveTextContent("Open");
     await userEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
-    await expect(status).toHaveTextContent("false");
+    await expect(status).toHaveTextContent("Closed");
   },
 };
 
@@ -677,14 +695,16 @@ export const DetachedTriggers: Story = {
     const [handle] = useState(() => AlertDialogPrimitive.createHandle<string>());
     return (
       <>
-        <AlertDialogTrigger handle={handle} payload="Alex" render={<Button />}>
-          <UserIcon data-icon="inline-start" />
-          Detached Alex
-        </AlertDialogTrigger>
-        <AlertDialogTrigger handle={handle} payload="Blair" render={<Button />}>
-          <UserIcon data-icon="inline-start" />
-          Detached Blair
-        </AlertDialogTrigger>
+        <div className="flex flex-wrap items-center gap-control-gap">
+          <AlertDialogTrigger handle={handle} payload="Alex" render={<Button variant="outline" />}>
+            <UserIcon data-icon="inline-start" />
+            Detached Alex
+          </AlertDialogTrigger>
+          <AlertDialogTrigger handle={handle} payload="Blair" render={<Button variant="outline" />}>
+            <UserIcon data-icon="inline-start" />
+            Detached Blair
+          </AlertDialogTrigger>
+        </div>
         <AlertDialog handle={handle}>
           {({ payload }) => (
             <AlertDialogContent>

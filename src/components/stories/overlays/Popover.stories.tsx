@@ -176,14 +176,16 @@ export const Payload: Story = {
     <Popover<string>>
       {({ payload }) => (
         <>
-          <PopoverTrigger<string> payload="Alex" render={<Button />}>
-            <ExternalLinkIcon data-icon="inline-start" />
-            View Alex
-          </PopoverTrigger>
-          <PopoverTrigger<string> payload="Blair" render={<Button />}>
-            <ExternalLinkIcon data-icon="inline-start" />
-            View Blair
-          </PopoverTrigger>
+          <div className="flex flex-wrap items-center gap-control-gap">
+            <PopoverTrigger<string> payload="Alex" render={<Button variant="outline" />}>
+              <ExternalLinkIcon data-icon="inline-start" />
+              View Alex
+            </PopoverTrigger>
+            <PopoverTrigger<string> payload="Blair" render={<Button variant="outline" />}>
+              <ExternalLinkIcon data-icon="inline-start" />
+              View Blair
+            </PopoverTrigger>
+          </div>
           <PopoverContent>
             <PopoverTitle>Profile: {payload?.toUpperCase()}</PopoverTitle>
           </PopoverContent>
@@ -481,8 +483,8 @@ export const CustomFocusAndNativeRender: Story = {
     const finalRef = useRef<HTMLButtonElement>(null);
     const id = useId();
     return (
-      <>
-        <Button ref={finalRef}>
+      <div className="flex flex-wrap items-center gap-control-gap">
+        <Button ref={finalRef} variant="outline">
           <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
           Return destination
         </Button>
@@ -503,7 +505,7 @@ export const CustomFocusAndNativeRender: Story = {
             </PopoverPrimitive.Close>
           </PopoverContent>
         </Popover>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {

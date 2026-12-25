@@ -68,7 +68,10 @@ function ToastContent({ className, ...props }: ToastPrimitive.Content.Props): Re
     <ToastPrimitive.Content
       data-slot="toast-content"
       className={(state) =>
-        cn("flex items-center gap-control-gap p-panel", typeof className === "function" ? className(state) : className)
+        cn(
+          "flex items-center gap-control-gap p-panel text-sm leading-normal",
+          typeof className === "function" ? className(state) : className,
+        )
       }
       {...props}
     />
@@ -80,7 +83,10 @@ function ToastTitle({ className, ...props }: ToastPrimitive.Title.Props): ReactE
     <ToastPrimitive.Title
       data-slot="toast-title"
       className={(state) =>
-        cn("text-sm font-medium text-trim-cap", typeof className === "function" ? className(state) : className)
+        cn(
+          "text-sm leading-normal font-medium wrap-anywhere",
+          typeof className === "function" ? className(state) : className,
+        )
       }
       {...props}
     />
@@ -92,7 +98,10 @@ function ToastDescription({ className, ...props }: ToastPrimitive.Description.Pr
     <ToastPrimitive.Description
       data-slot="toast-description"
       className={(state) =>
-        cn("text-sm text-muted-foreground", typeof className === "function" ? className(state) : className)
+        cn(
+          "text-sm wrap-anywhere text-muted-foreground",
+          typeof className === "function" ? className(state) : className,
+        )
       }
       {...props}
     />
@@ -135,6 +144,7 @@ function ToastClose({
       className={(state) =>
         cn(
           "relative shrink-0 text-muted-foreground hover:text-foreground",
+          "[[data-slot=toast-action]+&]:ms-[max(0px,calc((46px-var(--ag-control-h))/2-var(--ag-control-gap)))]",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -171,7 +181,10 @@ function ToastList(): ReactElement {
       {toasts.map((toastItem) => (
         <Toast key={toastItem.id} toast={toastItem}>
           <ToastContent>
-            <span data-slot="toast-icon" className="shrink-0 empty:hidden [&_svg]:size-4">
+            <span
+              data-slot="toast-icon"
+              className="mt-[calc((1lh-1rem)/2)] shrink-0 self-start empty:hidden [&_svg]:size-4"
+            >
               <ToastIcon type={toastItem.type} />
             </span>
             <div className="flex min-w-0 flex-1 flex-col gap-1">

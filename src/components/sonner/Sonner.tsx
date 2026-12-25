@@ -98,28 +98,44 @@ function Sonner({
           classNames: {
             ...toastOptions?.classNames,
             toast: cn(
-              "flex w-full items-center gap-control-gap rounded-md border border-frame-edge bg-popover p-panel text-sm text-popover-foreground shadow-frame outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "flex w-full items-center gap-control-gap rounded-md border border-frame-edge bg-popover p-panel text-sm leading-normal text-popover-foreground shadow-frame outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "max-[360px]:has-[>[data-button]]:flex-wrap",
               "data-[expanded=false]:data-[front=false]:[&>*]:opacity-0 data-[expanded=false]:data-[front=false]:[--y:translateY(calc(var(--lift-amount)*var(--toasts-before)))]!",
               toastOptions?.classNames?.toast,
             ),
             title: cn("font-medium", toastOptions?.classNames?.title),
             description: cn("text-muted-foreground!", toastOptions?.classNames?.description),
-            content: cn("flex min-w-0 flex-1 flex-col gap-1", toastOptions?.classNames?.content),
-            icon: cn("relative flex size-4 shrink-0 [&_svg]:size-4", toastOptions?.classNames?.icon),
+            content: cn(
+              "flex min-w-0 flex-1 flex-col gap-1",
+              "max-[360px]:[[data-sonner-toast]:has(>[data-button])>&]:basis-full",
+              "max-[360px]:[[data-sonner-toast]:has(>[data-button])>[data-icon]+&]:basis-[calc(100%-1rem-var(--ag-control-gap))]",
+              toastOptions?.classNames?.content,
+            ),
+            icon: cn(
+              "relative mt-[calc((1lh-1rem)/2)] flex size-4 shrink-0 self-start [&_svg]:size-4",
+              toastOptions?.classNames?.icon,
+            ),
             loader: cn(
               "[&.sonner-loader[data-visible=false]]:[transform:translate(-50%,-50%)]",
               toastOptions?.classNames?.loader,
             ),
             actionButton: cn(
               buttonVariants({ variant: "outline", size: "sm" }),
-              "ml-auto",
+              "ms-auto",
               toastOptions?.classNames?.actionButton,
             ),
-            cancelButton: cn(buttonVariants({ variant: "ghost", size: "sm" }), toastOptions?.classNames?.cancelButton),
+            cancelButton: cn(
+              buttonVariants({ variant: "ghost", size: "sm" }),
+              "max-[360px]:[[data-sonner-toast]:not(:has(>[data-action]))>&]:ms-auto",
+              toastOptions?.classNames?.cancelButton,
+            ),
             closeButton: cn(
-              buttonVariants({ variant: "ghost", size: "icon-sm" }),
+              buttonVariants({ variant: "outline", size: "icon-sm", hitArea: "large" }),
               "relative order-last shrink-0 [&_svg]:size-4",
-              "border-transparent! bg-transparent! text-inherit! hover:bg-muted! hover:text-foreground! focus-visible:border-ring!",
+              "[[data-sonner-toast]:has(>[data-button])>&]:ms-[max(0px,calc((46px-var(--ag-control-h))/2-var(--ag-control-gap)))]",
+              "border-input! bg-popover! text-muted-foreground! hover:bg-muted! hover:text-foreground! focus-visible:border-ring!",
+              // Sonner writes data-disabled="false" on its enabled close button.
+              "data-[disabled=false]:border-solid!",
               toastOptions?.classNames?.closeButton,
             ),
           },

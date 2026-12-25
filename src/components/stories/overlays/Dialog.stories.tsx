@@ -31,7 +31,7 @@ import {
   DialogPortal,
   DialogOverlay,
 } from "../../Dialog";
-import { Button } from "../../Button";
+import { Button, buttonVariants } from "../../Button";
 import { Field, FieldLabel, FieldGroup } from "../../Field";
 import { Input } from "../../Input";
 import { DensityProvider } from "../../DensityProvider";
@@ -290,8 +290,8 @@ export const Open: Story = {
 export const NonModal: Story = {
   args: { modal: false },
   render: (args) => (
-    <>
-      <Button>
+    <div className="flex flex-wrap items-center gap-control-gap">
+      <Button variant="outline">
         <PlayIcon data-icon="inline-start" />
         Outside action
       </Button>
@@ -306,7 +306,7 @@ export const NonModal: Story = {
           <Input aria-label="Name" />
         </DialogContent>
       </Dialog>
-    </>
+    </div>
   ),
   play: async ({ canvasElement, userEvent, args }) => {
     const canvas = within(canvasElement);
@@ -388,7 +388,7 @@ export const Controlled: Story = {
   render: function Render() {
     const [isOpen, setIsOpen] = useState(false);
     return (
-      <>
+      <div className="flex flex-col items-start gap-control-gap">
         <Button onClick={() => setIsOpen(true)}>
           <PencilIcon data-icon="inline-start" />
           Show controlled editor
@@ -399,8 +399,10 @@ export const Controlled: Story = {
             <DialogFooter showCloseButton />
           </DialogContent>
         </Dialog>
-        <output aria-label="Dialog state">{String(isOpen)}</output>
-      </>
+        <output className="text-muted-foreground" aria-label="Dialog state">
+          {isOpen ? "Open" : "Closed"}
+        </output>
+      </div>
     );
   },
   play: async ({ canvasElement, userEvent }) => {
@@ -408,10 +410,10 @@ export const Controlled: Story = {
     const status = canvas.getByRole("status", { name: "Dialog state" });
     await userEvent.click(canvas.getByRole("button", { name: "Show controlled editor" }));
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Controlled profile" });
-    await expect(status).toHaveTextContent("true");
+    await expect(status).toHaveTextContent("Open");
     await userEvent.click(within(dialog).getByRole("button", { name: "Close" }));
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
-    await expect(status).toHaveTextContent("false");
+    await expect(status).toHaveTextContent("Closed");
   },
 };
 export const OutsideDismissal: Story = {
@@ -577,13 +579,16 @@ export const CustomFocusAndNativeRender: Story = {
     const finalRef = useRef<HTMLButtonElement>(null);
     const popupRef = useRef<HTMLDivElement>(null);
     return (
-      <>
-        <Button ref={finalRef}>
+      <div className="flex flex-wrap items-center gap-control-gap">
+        <Button ref={finalRef} variant="outline">
           <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180" />
           Return target
         </Button>
         <Dialog {...args}>
-          <DialogTrigger render={<button type="button" />}>Custom focus editor</DialogTrigger>
+          <DialogTrigger render={<button type="button" className={buttonVariants()} />}>
+            <PencilIcon aria-hidden="true" data-icon="inline-start" />
+            <span>Custom focus editor</span>
+          </DialogTrigger>
           <DialogContent render={<section />} ref={popupRef} initialFocus={inputRef} finalFocus={finalRef}>
             <DialogTitle>Custom focus profile</DialogTitle>
             <Input ref={inputRef} aria-label="Preferred field" />
@@ -597,12 +602,14 @@ export const CustomFocusAndNativeRender: Story = {
             </Button>
           </DialogContent>
         </Dialog>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Custom focus editor" }));
+    const trigger = canvas.getByRole("button", { name: "Custom focus editor" });
+    await expect(trigger.tagName).toBe("BUTTON");
+    await userEvent.click(trigger);
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", {
       name: "Custom focus profile",
     });
@@ -681,8 +688,16 @@ export const Payload: Story = {
     <Dialog<string>>
       {({ payload }) => (
         <>
-          <DialogTrigger<string> payload="Alex">Edit Alex</DialogTrigger>
-          <DialogTrigger<string> payload="Blair">Edit Blair</DialogTrigger>
+          <div className="flex flex-wrap items-center gap-control-gap">
+            <DialogTrigger<string> payload="Alex" render={<Button variant="outline" />}>
+              <PencilIcon data-icon="inline-start" />
+              Edit Alex
+            </DialogTrigger>
+            <DialogTrigger<string> payload="Blair" render={<Button variant="outline" />}>
+              <PencilIcon data-icon="inline-start" />
+              Edit Blair
+            </DialogTrigger>
+          </div>
           <DialogContent>
             <DialogTitle>Edit {payload}</DialogTitle>
             <DialogClose render={<Button />}>
@@ -710,23 +725,27 @@ export const FocusTrapWithoutScrollLock: Story = {
   render: function Render(args) {
     const [count, setCount] = useState(0);
     return (
-      <>
-        <Button onClick={() => setCount(count + 1)}>
-          <PlusIcon data-icon="inline-start" />
-          Outside counter
-        </Button>
-        <output aria-label="Outside count">{count}</output>
+      <div className="flex flex-col items-start gap-control-gap">
         <Dialog {...args} modal="trap-focus" disablePointerDismissal>
-          <DialogTrigger render={<Button />}>
-            <ExternalLinkIcon data-icon="inline-start" />
-            Open focus trap
-          </DialogTrigger>
+          <div className="flex flex-wrap gap-control-gap">
+            <Button variant="outline" onClick={() => setCount(count + 1)}>
+              <PlusIcon data-icon="inline-start" />
+              Outside counter
+            </Button>
+            <DialogTrigger render={<Button />}>
+              <ExternalLinkIcon data-icon="inline-start" />
+              Open focus trap
+            </DialogTrigger>
+          </div>
           <DialogContent>
             <DialogTitle>Focus trap</DialogTitle>
             <Input aria-label="Trapped field" />
           </DialogContent>
         </Dialog>
-      </>
+        <output aria-label="Outside count" className="text-muted-foreground">
+          Outside count: {count}
+        </output>
+      </div>
     );
   },
   play: async ({ canvasElement, userEvent }) => {
@@ -785,7 +804,7 @@ export const NativeForm: Story = {
       [saved, setSaved] = useState("");
     const id = useId();
     return (
-      <>
+      <div className="flex flex-col items-start gap-control-gap">
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger render={<Button />}>
             <ExternalLinkIcon data-icon="inline-start" />
@@ -805,19 +824,23 @@ export const NativeForm: Story = {
                 <FieldLabel htmlFor={id}>Name</FieldLabel>
                 <Input id={id} name="name" required defaultValue="Alex" />
               </Field>
-              <Button type="reset">
-                <RotateCcwIcon data-icon="inline-start" />
-                Reset name
-              </Button>
-              <Button type="submit">
-                <CheckIcon data-icon="inline-start" />
-                Save profile
-              </Button>
+              <div className="mt-control-gap flex flex-wrap gap-control-gap">
+                <Button type="reset" variant="outline">
+                  <RotateCcwIcon data-icon="inline-start" />
+                  Reset name
+                </Button>
+                <Button type="submit">
+                  <CheckIcon data-icon="inline-start" />
+                  Save profile
+                </Button>
+              </div>
             </form>
           </DialogContent>
         </Dialog>
-        <output aria-label="Saved name">{saved}</output>
-      </>
+        <output aria-label="Saved name" className="text-muted-foreground">
+          {saved && `Saved name: ${saved}`}
+        </output>
+      </div>
     );
   },
   play: async ({ canvasElement, userEvent }) => {
@@ -844,14 +867,16 @@ export const DetachedTriggers: Story = {
     const [handle] = useState(() => DialogPrimitive.createHandle<string>());
     return (
       <>
-        <DialogTrigger handle={handle} payload="Alex" render={<Button />}>
-          <UserIcon data-icon="inline-start" />
-          Detached Alex
-        </DialogTrigger>
-        <DialogTrigger handle={handle} payload="Blair" render={<Button />}>
-          <UserIcon data-icon="inline-start" />
-          Detached Blair
-        </DialogTrigger>
+        <div className="flex flex-wrap items-center gap-control-gap">
+          <DialogTrigger handle={handle} payload="Alex" render={<Button variant="outline" />}>
+            <UserIcon data-icon="inline-start" />
+            Detached Alex
+          </DialogTrigger>
+          <DialogTrigger handle={handle} payload="Blair" render={<Button variant="outline" />}>
+            <UserIcon data-icon="inline-start" />
+            Detached Blair
+          </DialogTrigger>
+        </div>
         <Dialog handle={handle}>
           {({ payload }) => (
             <DialogContent>

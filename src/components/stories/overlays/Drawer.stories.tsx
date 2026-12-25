@@ -245,14 +245,16 @@ export const Payload: Story = {
     <Drawer<string>>
       {({ payload }) => (
         <>
-          <DrawerTrigger<string> payload="Alpha" render={<Button />}>
-            <EyeIcon data-icon="inline-start" />
-            Review Alpha
-          </DrawerTrigger>
-          <DrawerTrigger<string> payload="Beta" render={<Button />}>
-            <EyeIcon data-icon="inline-start" />
-            Review Beta
-          </DrawerTrigger>
+          <div className="flex flex-wrap items-center gap-control-gap">
+            <DrawerTrigger<string> payload="Alpha" render={<Button variant="outline" />}>
+              <EyeIcon data-icon="inline-start" />
+              Review Alpha
+            </DrawerTrigger>
+            <DrawerTrigger<string> payload="Beta" render={<Button variant="outline" />}>
+              <EyeIcon data-icon="inline-start" />
+              Review Beta
+            </DrawerTrigger>
+          </div>
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>Review {payload?.toUpperCase()}</DrawerTitle>

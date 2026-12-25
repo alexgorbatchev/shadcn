@@ -9,12 +9,13 @@ import {
   PlusIcon,
   Trash2Icon,
   TriangleAlertIcon,
+  Undo2Icon,
   UploadIcon,
   XIcon,
 } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentProps } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "../../Button";
 import { DirectionProvider } from "../../DirectionProvider";
@@ -103,8 +104,15 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole("button", { name: "Create toast" }));
-    await waitFor(() => expect(body.getByRole("heading", { name: "Saved" })).toBeVisible());
+    const title = await body.findByRole("heading", { name: "Saved" });
+    await waitFor(() => expect(title).toBeVisible());
     await expect(body.getByText("Your changes are saved.")).toBeVisible();
+    const icon = title
+      .closest("[data-slot=toast]")!
+      .querySelector("[data-slot=toast-icon] svg")!
+      .getBoundingClientRect();
+    const firstLine = title.getBoundingClientRect().top + parseFloat(getComputedStyle(title).lineHeight) / 2;
+    await expect(Math.abs(icon.top + icon.height / 2 - firstLine)).toBeLessThan(1);
     await userEvent.keyboard("{F6}");
     await expect(body.getByRole("region", { name: "Notifications" })).toHaveFocus();
     await userEvent.click(body.getByRole("button", { name: "Close toast" }));
@@ -174,7 +182,7 @@ export const UpdateInPlace: Story = {
     const [id, setId] = useState<string>();
     return (
       <ToastToaster toastManager={manager} timeout={0}>
-        <div className="flex gap-control-gap">
+        <div className="flex flex-wrap gap-control-gap">
           <Button
             onClick={() => setId(manager.add({ id: "export-progress", title: "Preparing export", type: "loading" }))}
           >
@@ -182,6 +190,7 @@ export const UpdateInPlace: Story = {
             Start export
           </Button>
           <Button
+            variant="outline"
             disabled={!id}
             onClick={() =>
               id &&
@@ -196,6 +205,7 @@ export const UpdateInPlace: Story = {
             Complete export
           </Button>
           <Button
+            variant="outline"
             disabled={!id}
             onClick={() => manager.add({ id, title: "Export downloaded", description: "report.csv", type: "info" })}
           >
@@ -232,22 +242,32 @@ export const Lifecycle: Story = {
   render: function Render() {
     const [manager] = useState(() => createToastManager());
     const [events, setEvents] = useState<string[]>([]);
+    const attempt = useRef(0);
     return (
       <ToastToaster toastManager={manager}>
-        <Button
-          onClick={() =>
-            manager.add({
-              title: "Temporary notification",
-              timeout: 800,
-              onClose: () => setEvents((previous) => [...previous, "Closed"]),
-              onRemove: () => setEvents((previous) => [...previous, "Removed"]),
-            })
-          }
-        >
-          <PlusIcon data-icon="inline-start" />
-          Create temporary notification
-        </Button>
-        <output aria-label="Lifecycle events">{events.join(", ") || "Waiting"}</output>
+        <div className="flex flex-col items-start gap-control-gap">
+          <Button
+            onClick={() => {
+              const currentAttempt = ++attempt.current;
+              const record = (event: string) => {
+                if (attempt.current === currentAttempt) setEvents((previous) => [...previous, event]);
+              };
+              setEvents([]);
+              manager.add({
+                title: "Temporary notification",
+                timeout: 800,
+                onClose: () => record("Closed"),
+                onRemove: () => record("Removed"),
+              });
+            }}
+          >
+            <PlusIcon data-icon="inline-start" />
+            Create temporary notification
+          </Button>
+          <output aria-label="Lifecycle events" className="text-sm text-muted-foreground">
+            Lifecycle events: {events.join(", ") || "Waiting"}
+          </output>
+        </div>
       </ToastToaster>
     );
   },
@@ -317,28 +337,38 @@ function ToastButton() {
 export const Action: Story = {
   render: function Render() {
     const [manager] = useState(() => createToastManager());
-    const [isUndone, setUndone] = useState(false);
+    const [result, setResult] = useState<string>();
     return (
       <ToastToaster toastManager={manager} timeout={0}>
-        <Button
-          onClick={() => {
-            const id = manager.add({
-              title: "File deleted",
-              type: "warning",
-              actionProps: {
-                children: "Undo",
-                onClick: () => {
-                  setUndone(true);
-                  manager.close(id);
+        <div className="flex flex-col items-start gap-control-gap">
+          <Button
+            onClick={() => {
+              setResult("Deleted");
+              const id = manager.add({
+                title: "File deleted",
+                type: "warning",
+                actionProps: {
+                  children: (
+                    <>
+                      <Undo2Icon aria-hidden="true" data-icon="inline-start" />
+                      <span>Undo</span>
+                    </>
+                  ),
+                  onClick: () => {
+                    setResult("Restored");
+                    manager.close(id);
+                  },
                 },
-              },
-            });
-          }}
-        >
-          <Trash2Icon data-icon="inline-start" />
-          Delete file
-        </Button>
-        <output aria-label="Result">{isUndone ? "Restored" : "Deleted"}</output>
+              });
+            }}
+          >
+            <Trash2Icon data-icon="inline-start" />
+            Delete file
+          </Button>
+          <output aria-label="Result" className="text-sm text-muted-foreground empty:hidden">
+            {result}
+          </output>
+        </div>
       </ToastToaster>
     );
   },
@@ -348,6 +378,12 @@ export const Action: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Delete file" }));
     await userEvent.click(await body.findByRole("button", { name: "Undo" }));
     await expect(canvas.getByLabelText("Result")).toHaveTextContent("Restored");
+    await waitFor(() => expect(body.queryByRole("heading", { name: "File deleted" })).toBeNull());
+    await userEvent.click(canvas.getByRole("button", { name: "Delete file" }));
+    await expect(canvas.getByLabelText("Result")).toHaveTextContent("Deleted");
+    await waitFor(() => expect(body.getByRole("heading", { name: "File deleted" })).toBeVisible());
+    await userEvent.keyboard("{F6}");
+    await userEvent.click(await body.findByRole("button", { name: "Close toast" }));
     await waitFor(() => expect(body.queryByRole("heading", { name: "File deleted" })).toBeNull());
   },
 };
@@ -440,7 +476,7 @@ function UploadToast() {
   const [upload] = useState(() => Promise.withResolvers<string>());
   return (
     <ToastToaster toastManager={manager} timeout={0}>
-      <div className="flex gap-control-gap">
+      <div className="flex flex-wrap gap-control-gap">
         <Button
           onClick={() => {
             void manager
@@ -455,11 +491,11 @@ function UploadToast() {
           <UploadIcon data-icon="inline-start" />
           Start upload
         </Button>
-        <Button onClick={() => upload.resolve("report.csv")}>
+        <Button variant="outline" onClick={() => upload.resolve("report.csv")}>
           <CheckIcon data-icon="inline-start" />
           Complete upload
         </Button>
-        <Button onClick={() => upload.reject(new Error("Upload failed"))}>
+        <Button variant="outline" onClick={() => upload.reject(new Error("Upload failed"))}>
           <XIcon data-icon="inline-start" />
           Fail upload
         </Button>

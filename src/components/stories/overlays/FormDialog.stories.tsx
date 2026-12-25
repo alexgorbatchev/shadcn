@@ -8,6 +8,23 @@ import { Input } from "../../Input";
 import { Button } from "../../Button";
 import { fixture_formDialogAction } from "./fixtures";
 
+function ProjectFormExample({ trigger, ...args }: ComponentProps<typeof FormDialog> & { trigger: ReactElement }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>{trigger}</Button>
+      <FormDialog
+        {...args}
+        open={open}
+        onOpenChange={(next) => {
+          args.onOpenChange(next);
+          setOpen(next);
+        }}
+      />
+    </>
+  );
+}
+
 const meta: Meta<typeof FormDialog> = {
   title: "@alexgorbatchev/shadcn/components/overlays/FormDialog",
   component: FormDialog,
@@ -21,25 +38,17 @@ const meta: Meta<typeof FormDialog> = {
     onSubmit: fn((event) => event.preventDefault()),
     children: <Input aria-label="Project name" defaultValue="Example" />,
   },
-  render: function Example(args): ReactElement {
-    const [open, setOpen] = useState(false);
-    return (
-      <>
-        <Button onClick={() => setOpen(true)}>
+  render: (args) => (
+    <ProjectFormExample
+      {...args}
+      trigger={
+        <>
           <PencilIcon data-icon="inline-start" />
-          Edit project
-        </Button>
-        <FormDialog
-          {...args}
-          open={open}
-          onOpenChange={(next) => {
-            args.onOpenChange(next);
-            setOpen(next);
-          }}
-        />
-      </>
-    );
-  },
+          <span>Edit project</span>
+        </>
+      }
+    />
+  ),
 };
 export default meta;
 type Story = StoryObj<typeof FormDialog>;
@@ -120,11 +129,24 @@ export const DoneOnly: Story = {
 export const SubmitIcon: Story = {
   args: {
     title: "Add project",
+    description: "Name the project to add.",
+    children: <Input aria-label="Project name" />,
     submitLabel: "Add project",
     submitIcon: <PlusIcon aria-hidden="true" data-icon="inline-start" />,
   },
+  render: (args) => (
+    <ProjectFormExample
+      {...args}
+      trigger={
+        <>
+          <PlusIcon data-icon="inline-start" />
+          <span>Add project</span>
+        </>
+      }
+    />
+  ),
   play: async ({ canvasElement, userEvent }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Edit project" }));
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Add project" }));
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Add project" });
     const submit = within(dialog).getByRole("button", { name: "Add project" });
     await waitFor(() => expect(submit).toBeVisible());

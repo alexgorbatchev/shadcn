@@ -403,27 +403,37 @@ export const Controlled: Story = {
   render: function Render(args) {
     const [isOpen, setIsOpen] = useState(false);
     return (
-      <>
-        <Button onClick={() => setIsOpen(!isOpen)}>
-          <EyeIcon data-icon="inline-start" />
-          Toggle preview
-        </Button>
-        <HoverCard
-          {...args}
-          triggerId="controlled-profile"
-          open={isOpen}
-          onOpenChange={(open, details) => {
-            args.onOpenChange?.(open, details);
-            setIsOpen(open);
-          }}
-        >
-          <HoverCardTrigger id="controlled-profile" href="#profile" delay={0} closeDelay={0}>
-            Controlled profile
-          </HoverCardTrigger>
-          <HoverCardContent>Controlled preview</HoverCardContent>
-        </HoverCard>
-        <output aria-label="Preview state">{String(isOpen)}</output>
-      </>
+      <div className="flex flex-col items-start gap-control-gap">
+        <div className="flex flex-wrap items-center gap-control-gap">
+          <Button onClick={() => setIsOpen(!isOpen)}>
+            <EyeIcon data-icon="inline-start" />
+            Toggle preview
+          </Button>
+          <HoverCard
+            {...args}
+            triggerId="controlled-profile"
+            open={isOpen}
+            onOpenChange={(open, details) => {
+              args.onOpenChange?.(open, details);
+              setIsOpen(open);
+            }}
+          >
+            <HoverCardTrigger
+              id="controlled-profile"
+              href="#profile"
+              delay={0}
+              closeDelay={0}
+              className="rounded-sm px-2 py-1 text-primary underline underline-offset-4"
+            >
+              Controlled profile
+            </HoverCardTrigger>
+            <HoverCardContent>Controlled preview</HoverCardContent>
+          </HoverCard>
+        </div>
+        <output className="text-muted-foreground" aria-label="Preview state">
+          {isOpen ? "Preview open" : "Preview closed"}
+        </output>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -433,9 +443,9 @@ export const Controlled: Story = {
     await userEvent.click(toggle);
     const popup = await body.findByText("Controlled preview");
     await waitFor(() => expect(popup).toBeVisible());
-    await expect(canvas.getByLabelText("Preview state")).toHaveTextContent("true");
+    await expect(canvas.getByLabelText("Preview state")).toHaveTextContent("Preview open");
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(popup).not.toBeInTheDocument());
-    await expect(canvas.getByLabelText("Preview state")).toHaveTextContent("false");
+    await expect(canvas.getByLabelText("Preview state")).toHaveTextContent("Preview closed");
   },
 };

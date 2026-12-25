@@ -4,17 +4,26 @@ import {
   DownloadIcon,
   ExternalLinkIcon,
   PlusIcon,
+  ShieldCheckIcon,
   Trash2Icon,
+  Undo2Icon,
   UploadIcon,
   XIcon,
 } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Button } from "../../Button";
 import { Sonner, toast } from "../../sonner/Sonner";
 import { DirectionProvider } from "../../DirectionProvider";
 import { Item, ItemContent, ItemTitle, ItemDescription, ItemActions } from "../../Item";
+
+const undoLabel = (
+  <>
+    <Undo2Icon aria-hidden="true" data-icon="inline-start" />
+    <span>Undo</span>
+  </>
+);
 
 const meta: Meta<typeof Sonner> = {
   title: "@alexgorbatchev/shadcn/components/feedback/Sonner",
@@ -22,24 +31,27 @@ const meta: Meta<typeof Sonner> = {
   tags: ["autodocs", "test"],
   args: { id: "sonner-story", closeButton: true, duration: Infinity },
   render: function Render(args) {
-    const [isUndone, setUndone] = useState(false);
+    const [result, setResult] = useState<string>();
     return (
-      <>
+      <div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args} />
         <Button
-          onClick={() =>
+          onClick={() => {
+            setResult("Saved");
             toast.success("Saved", {
               toasterId: args.id,
               description: "Your changes are saved.",
-              action: { label: "Undo", onClick: () => setUndone(true) },
-            })
-          }
+              action: { label: undoLabel, onClick: () => setResult("Undone") },
+            });
+          }}
         >
           <CheckIcon data-icon="inline-start" />
           Save changes
         </Button>
-        <output aria-label="Result">{isUndone ? "Undone" : "Saved"}</output>
-      </>
+        <output aria-label="Result" className="text-sm text-muted-foreground empty:hidden">
+          {result}
+        </output>
+      </div>
     );
   },
 };
@@ -51,8 +63,20 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Save changes" }));
     await waitFor(() => expect(canvas.getByText("Your changes are saved.")).toBeVisible());
+    const title = canvas.getByText("Saved", { selector: "[data-title]" });
+    const icon = title.closest("[data-sonner-toast]")!.querySelector("[data-icon] svg")!.getBoundingClientRect();
+    const firstLine = title.getBoundingClientRect().top + parseFloat(getComputedStyle(title).lineHeight) / 2;
+    await expect(Math.abs(icon.top + icon.height / 2 - firstLine)).toBeLessThan(1);
+    const close = canvas.getByRole("button", { name: "Close toast" });
+    await expect(close).toBeEnabled();
+    await waitFor(() => expect(getComputedStyle(close).opacity).toBe("1"));
+    await expect(parseFloat(getComputedStyle(close, "::before").width)).toBeGreaterThanOrEqual(44);
     await userEvent.click(canvas.getByRole("button", { name: "Undo" }));
     await expect(canvas.getByLabelText("Result")).toHaveTextContent("Undone");
+    await waitFor(() => expect(canvas.queryByText("Your changes are saved.")).toBeNull());
+    await userEvent.click(canvas.getByRole("button", { name: "Save changes" }));
+    await expect(canvas.getByLabelText("Result")).toHaveTextContent("Saved");
+    await userEvent.click(await canvas.findByRole("button", { name: "Close toast" }));
     await waitFor(() => expect(canvas.queryByText("Your changes are saved.")).toBeNull());
   },
 };
@@ -70,7 +94,7 @@ export const Compact: Story = {
 };
 export const Variants: Story = {
   render: (args) => (
-    <>
+    <div className="flex flex-wrap gap-control-gap">
       <Sonner {...args} />
       <Button
         onClick={() => {
@@ -82,11 +106,11 @@ export const Variants: Story = {
         <PlusIcon data-icon="inline-start" />
         Create notifications
       </Button>
-      <Button onClick={() => toast.dismiss()}>
+      <Button variant="outline" onClick={() => toast.dismiss()}>
         <XIcon data-icon="inline-start" />
         Dismiss notifications
       </Button>
-    </>
+    </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -106,7 +130,7 @@ export const PromiseSuccess: Story = {
   render: function Render(args) {
     const [upload] = useState(() => Promise.withResolvers<string>());
     return (
-      <>
+      <div className="flex flex-wrap gap-control-gap">
         <Sonner {...args} />
         <Button
           onClick={() =>
@@ -121,15 +145,15 @@ export const PromiseSuccess: Story = {
           <UploadIcon data-icon="inline-start" />
           Start upload
         </Button>
-        <Button onClick={() => upload.resolve("report.csv")}>
+        <Button variant="outline" onClick={() => upload.resolve("report.csv")}>
           <CheckIcon data-icon="inline-start" />
           Complete upload
         </Button>
-        <Button onClick={() => upload.reject(new Error("Upload failed"))}>
+        <Button variant="outline" onClick={() => upload.reject(new Error("Upload failed"))}>
           <XIcon data-icon="inline-start" />
           Fail upload
         </Button>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -159,23 +183,35 @@ export const PromiseError: Story = {
 
 export const Cancel: Story = {
   render: function Render(args) {
-    const [isCancelled, setCancelled] = useState(false);
+    const [result, setResult] = useState<string>();
     return (
-      <>
+      <div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args} />
         <Button
-          onClick={() =>
+          onClick={() => {
+            setResult("Awaiting decision");
             toast("Delete report?", {
               toasterId: args.id,
-              cancel: { label: "Keep report", onClick: () => setCancelled(true) },
-            })
-          }
+              cancel: {
+                label: (
+                  <>
+                    <ShieldCheckIcon aria-hidden="true" data-icon="inline-start" />
+                    <span>Keep report</span>
+                  </>
+                ),
+                onClick: () => setResult("Report kept"),
+              },
+              onDismiss: () => setResult("Request dismissed"),
+            });
+          }}
         >
           <Trash2Icon data-icon="inline-start" />
           Request deletion
         </Button>
-        <output aria-label="Deletion result">{isCancelled ? "Report kept" : "Awaiting decision"}</output>
-      </>
+        <output aria-label="Deletion result" className="text-sm text-muted-foreground empty:hidden">
+          {result}
+        </output>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -184,6 +220,10 @@ export const Cancel: Story = {
     await userEvent.click(await canvas.findByRole("button", { name: "Keep report" }));
     await expect(canvas.getByLabelText("Deletion result")).toHaveTextContent("Report kept");
     await waitFor(() => expect(canvas.queryByText("Delete report?")).toBeNull());
+    await userEvent.click(canvas.getByRole("button", { name: "Request deletion" }));
+    await expect(canvas.getByLabelText("Deletion result")).toHaveTextContent("Awaiting decision");
+    await userEvent.click(await canvas.findByRole("button", { name: "Close toast" }));
+    await waitFor(() => expect(canvas.queryByText("Delete report?")).toBeNull());
   },
 };
 
@@ -191,7 +231,7 @@ export const UpdateInPlace: Story = {
   render: function Render(args) {
     const [uploadId, setUploadId] = useState<string | number>();
     return (
-      <>
+      <div className="flex flex-wrap gap-control-gap">
         <Sonner {...args} />
         <Button onClick={() => setUploadId(toast.loading("Uploading report", { toasterId: args.id }))}>
           <UploadIcon data-icon="inline-start" />
@@ -209,7 +249,7 @@ export const UpdateInPlace: Story = {
           <CheckIcon data-icon="inline-start" />
           Complete upload
         </Button>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -257,7 +297,7 @@ export const InheritedDirection: Story = {
 export const CollapsedStack: Story = {
   args: { expand: false },
   render: (args) => (
-    <>
+    <div className="flex flex-wrap gap-control-gap">
       <Sonner {...args} />
       <Button
         onClick={() => {
@@ -269,11 +309,11 @@ export const CollapsedStack: Story = {
         <PlusIcon data-icon="inline-start" />
         Create stack
       </Button>
-      <Button onClick={() => toast.dismiss()}>
+      <Button variant="outline" onClick={() => toast.dismiss()}>
         <XIcon data-icon="inline-start" />
         Dismiss stack
       </Button>
-    </>
+    </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
@@ -306,24 +346,32 @@ export const AutoDismiss: Story = {
     const [autoClosedId, setAutoClosedId] = useState<string | number>();
     const [dismissedId, setDismissedId] = useState<string | number>();
     return (
-      <>
+      <div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args} />
         <Button
-          onClick={() =>
+          onClick={() => {
+            setAutoClosedId(undefined);
+            setDismissedId(undefined);
             toast("Callback notification", {
               id: "callback-notification",
               toasterId: args.id,
               onAutoClose: (notification) => setAutoClosedId(notification.id),
               onDismiss: (notification) => setDismissedId(notification.id),
-            })
-          }
+            });
+          }}
         >
           <PlusIcon data-icon="inline-start" />
           Create notification
         </Button>
-        <output aria-label="Automatic close result">{autoClosedId ?? "Not closed automatically"}</output>
-        <output aria-label="Dismiss result">{dismissedId ?? "Not dismissed"}</output>
-      </>
+        <div className="flex flex-col gap-1 text-sm wrap-anywhere text-muted-foreground">
+          <p>
+            Automatic close: <output aria-label="Automatic close result">{autoClosedId ?? "None"}</output>
+          </p>
+          <p>
+            Manual dismissal: <output aria-label="Dismiss result">{dismissedId ?? "None"}</output>
+          </p>
+        </div>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -334,7 +382,7 @@ export const AutoDismiss: Story = {
       () => expect(canvas.getByLabelText("Automatic close result")).toHaveTextContent("callback-notification"),
       { timeout: 3000 },
     );
-    await expect(canvas.getByLabelText("Dismiss result")).toHaveTextContent("Not dismissed");
+    await expect(canvas.getByLabelText("Dismiss result")).toHaveTextContent("None");
     await waitFor(() => expect(canvas.queryByText("Callback notification")).toBeNull());
   },
 };
@@ -347,7 +395,7 @@ export const ManualDismiss: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Create notification" }));
     await userEvent.click(await canvas.findByRole("button", { name: "Close toast" }));
     await expect(canvas.getByLabelText("Dismiss result")).toHaveTextContent("callback-notification");
-    await expect(canvas.getByLabelText("Automatic close result")).toHaveTextContent("Not closed automatically");
+    await expect(canvas.getByLabelText("Automatic close result")).toHaveTextContent("None");
     await waitFor(() => expect(canvas.queryByText("Callback notification")).toBeNull());
   },
 };
@@ -356,10 +404,11 @@ export const CustomContent: Story = {
   render: function Render(args) {
     const [isReportOpen, setReportOpen] = useState(false);
     return (
-      <>
+      <div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args} />
         <Button
-          onClick={() =>
+          onClick={() => {
+            setReportOpen(false);
             toast.custom(
               (id) => (
                 <Item size="xs">
@@ -383,14 +432,16 @@ export const CustomContent: Story = {
                 </Item>
               ),
               { toasterId: args.id },
-            )
-          }
+            );
+          }}
         >
           <DownloadIcon data-icon="inline-start" />
           Export report
         </Button>
-        <output aria-label="Report result">{isReportOpen ? "Report opened" : "Report closed"}</output>
-      </>
+        <output aria-label="Report result" className="text-sm text-muted-foreground">
+          {isReportOpen ? "Report opened" : "Report closed"}
+        </output>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -407,32 +458,52 @@ export const CustomContent: Story = {
 
 export const PauseOnHover: Story = {
   render: function Render(args) {
-    const [isUploadClosed, setUploadClosed] = useState(false);
-    const [isBackgroundClosed, setBackgroundClosed] = useState(false);
+    const [isUploadClosed, setUploadClosed] = useState<boolean>();
+    const [isBackgroundClosed, setBackgroundClosed] = useState<boolean>();
+    const attempt = useRef(0);
     const uploadHost = `${args.id}-uploads`;
     const backgroundHost = `${args.id}-background`;
     return (
-      <>
+      <div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args} id={uploadHost} position="bottom-right" containerAriaLabel="Upload notifications" />
         <Sonner {...args} id={backgroundHost} position="top-left" containerAriaLabel="Background notifications" />
         <Button
           onClick={() => {
-            toast("Upload saved", { toasterId: uploadHost, duration: 500, onAutoClose: () => setUploadClosed(true) });
+            const currentAttempt = ++attempt.current;
+            const closeUpload = () => {
+              if (attempt.current === currentAttempt) setUploadClosed(true);
+            };
+            const closeBackground = () => {
+              if (attempt.current === currentAttempt) setBackgroundClosed(true);
+            };
+            setUploadClosed(false);
+            setBackgroundClosed(false);
+            toast("Upload saved", {
+              toasterId: uploadHost,
+              duration: 500,
+              onAutoClose: closeUpload,
+              onDismiss: closeUpload,
+            });
             toast("Background job complete", {
               toasterId: backgroundHost,
               duration: 1000,
-              onAutoClose: () => setBackgroundClosed(true),
+              onAutoClose: closeBackground,
+              onDismiss: closeBackground,
             });
           }}
         >
           <PlusIcon data-icon="inline-start" />
           Create notifications
         </Button>
-        <output aria-label="Upload close result">{isUploadClosed ? "Upload closed" : "Upload open"}</output>
-        <output aria-label="Background close result">
-          {isBackgroundClosed ? "Background closed" : "Background open"}
-        </output>
-      </>
+        {isUploadClosed !== undefined && (
+          <div className="flex flex-col gap-1 text-sm text-muted-foreground">
+            <output aria-label="Upload close result">{isUploadClosed ? "Upload closed" : "Upload open"}</output>
+            <output aria-label="Background close result">
+              {isBackgroundClosed ? "Background closed" : "Background open"}
+            </output>
+          </div>
+        )}
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -460,21 +531,28 @@ export const AnnouncedByApplication: Story = {
   render: function Render(args) {
     const [announcement, setAnnouncement] = useState("");
     return (
-      <>
+      <div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args} />
-        <div aria-live="polite" data-testid="application-announcer">
-          {announcement}
-        </div>
         <Button
           onClick={() => {
-            toast("Archived Pricing", { toasterId: args.id, action: { label: "Undo", onClick() {} } });
+            toast("Archived Pricing", {
+              toasterId: args.id,
+              action: { label: undoLabel, onClick: () => setAnnouncement("Restored Pricing.") },
+            });
             setAnnouncement("Archived Pricing. Undo is in Notifications.");
           }}
         >
           <ArchiveIcon data-icon="inline-start" />
           Archive page
         </Button>
-      </>
+        <div
+          aria-live="polite"
+          data-testid="application-announcer"
+          className="text-sm text-muted-foreground empty:-mt-control-gap"
+        >
+          {announcement}
+        </div>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
