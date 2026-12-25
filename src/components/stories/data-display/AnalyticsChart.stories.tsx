@@ -17,7 +17,7 @@ const meta: Meta<typeof AnalyticsChart> = {
     ],
     series: [
       { key: "revenue", label: "Revenue", type: "bar" },
-      { key: "signups", label: "Signups", type: "area", axis: "secondary" },
+      { key: "signups", label: "Signups", type: "line", axis: "secondary" },
     ],
     showDots: true,
     valueFormatter: (value) => `$${value}`,
@@ -108,8 +108,16 @@ export const Default: Story = {
         const popup = box(status);
         const legend = within(region).getByText("Signups", { selector: "[data-slot=chart-legend] span" });
         expect(box(chart).bottom - box(legend).bottom).toBeGreaterThanOrEqual(8);
-        const dots = chart.querySelectorAll(".recharts-area-dot");
+        const plot = box(chart.querySelector(".recharts-cartesian-grid")!);
+        expect(plot.bottom - popup.bottom).toBeGreaterThanOrEqual(2);
+        const guide = [...chart.querySelectorAll(".recharts-tooltip-cursor, .recharts-reference-line-line")].at(-1)!;
+        const surface = surfaceBehind(guide);
+        expect(contrast(paint(getComputedStyle(guide).stroke, surface), surface)).toBeGreaterThanOrEqual(3);
+        const dots = chart.querySelectorAll(".recharts-area-dot, .recharts-line-dot");
         expect(dots).toHaveLength(4);
+        const march = box(dots[2]!);
+        const position = box(guide);
+        expect(Math.abs(position.left + position.width / 2 - march.left - march.width / 2)).toBeLessThan(1);
         for (const dot of dots) {
           const bounds = paintedMarker(dot, 2);
           const gap = Math.max(
@@ -382,18 +390,36 @@ export const DatedSeriesOnPhone: Story = {
     await context.userEvent.keyboard("{ArrowLeft}");
     const tooltip = await c.findByRole("status");
     await expect(tooltip).toHaveTextContent("420 min");
-    await waitFor(() => {
-      const popup = box(tooltip);
-      const dots = [...chart.querySelectorAll(".recharts-line-dot")].map(box);
-      const active = chart.querySelector(".recharts-active-dot circle")!;
-      const neighbour = chart.querySelectorAll(".recharts-line-dot").item(1);
-      expect(paintedMarker(neighbour).left - paintedMarker(active).right).toBeGreaterThanOrEqual(0.5);
-      const outline = getComputedStyle(active);
-      const surface = surfaceBehind(active);
-      expect(contrast(paint(outline.stroke, surface), surface)).toBeGreaterThanOrEqual(3);
-      expect(Number.parseFloat(outline.strokeWidth)).toBeGreaterThanOrEqual(1);
-      expect(popup.top).toBeGreaterThan(Math.max(...dots.map((dot) => dot.bottom)));
-      expect(popup.bottom).toBeLessThan(box(chart.querySelector(".recharts-xAxis-tick-labels")!).top);
-    });
+    const region = c.getByRole("region", { name: "Sleep duration" });
+    const previousWidth = region.style.maxWidth;
+    try {
+      region.style.maxWidth = "272px";
+      await waitFor(() => expect(box(chart).width).toBeLessThanOrEqual(273));
+      // The scale updates before the markers and tooltip consume the new coordinates.
+      await waitFor(() => {
+        const dots = chart.querySelectorAll(".recharts-line-dot");
+        expect(box(dots[1]!).left - box(dots[0]!).left).toBeLessThan(5);
+      });
+      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      await waitFor(() => {
+        const popup = box(tooltip);
+        const dots = [...chart.querySelectorAll(".recharts-line-dot")].map(box);
+        const active = chart.querySelector(".recharts-active-dot circle")!;
+        const neighbour = chart.querySelectorAll(".recharts-line-dot").item(1);
+        const marker = paintedMarker(active);
+        expect(marker.width).toBeGreaterThanOrEqual(5);
+        expect(paintedMarker(neighbour).left - marker.right).toBeGreaterThanOrEqual(0.5);
+        const guide = box(chart.querySelector(".recharts-reference-line-line")!);
+        expect(popup.left - guide.right).toBeGreaterThanOrEqual(4);
+        const outline = getComputedStyle(active);
+        const surface = surfaceBehind(active);
+        expect(contrast(paint(outline.stroke, surface), surface)).toBeGreaterThanOrEqual(3);
+        expect(Number.parseFloat(outline.strokeWidth)).toBeGreaterThanOrEqual(1);
+        expect(popup.top).toBeGreaterThan(Math.max(...dots.map((dot) => dot.bottom)));
+        expect(popup.bottom).toBeLessThan(box(chart.querySelector(".recharts-xAxis-tick-labels")!).top);
+      });
+    } finally {
+      region.style.maxWidth = previousWidth;
+    }
   },
 };

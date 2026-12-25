@@ -13,6 +13,7 @@ import {
   useChartWidth,
   useIsTooltipActive,
   usePlotArea,
+  useXAxisScale,
   useXAxisTicks,
   useYAxisScale,
 } from "recharts";
@@ -183,12 +184,12 @@ interface ISeriesMarksProps {
 /** Keep neighbouring samples distinct even while a larger active marker is drawn on top. */
 function SeriesMarks({ item, color, showDots, count, hasCasing }: ISeriesMarksProps): ReactElement {
   const spacing = usePointSpacing(count);
-  const dot = showDots && { r: Math.max(0.75, Math.min(3, spacing / 4, (spacing - 3.1) / 2)) };
+  // Reserve a two-pixel gap between samples. When even a one-pixel core
+  // won't fit, show only the selected reading against the line.
+  const dot = showDots && spacing >= 4 && { r: Math.max(0.5, Math.min(3, spacing / 4, (spacing - 3.5) / 2)) };
+  const activeRadius = dot ? Math.min(4, spacing - dot.r - 1.75) : 4;
   const strokeProps = {
-    activeDot:
-      showDots && spacing < 10
-        ? { r: Math.max(1.25, Math.min(4, spacing / 2 - 0.75)), stroke: "var(--foreground)", strokeWidth: 1 }
-        : true,
+    activeDot: showDots && spacing < 10 ? { r: activeRadius, stroke: "var(--foreground)", strokeWidth: 1 } : true,
     stroke: color,
     strokeWidth: hasCasing ? 2 : 1,
     strokeDasharray: hasCasing && !showDots ? "6 4" : undefined,
@@ -232,8 +233,17 @@ function MeasurementTooltip({
   const y = typeof value === "number" ? scale?.(value) : undefined;
 
   // Recharts can retain the old keyboard coordinate on resize. Place the guide by category.
-  const maxWidth = area && Math.max(0, area.width - 8);
-  const x = area && active && active.x > area.x + area.width ? area.x + 4 : undefined;
+  const xScale = useXAxisScale();
+  const guide = series && label != null ? xScale?.(label) : undefined;
+  const maxWidth = area && Math.max(0, area.width - 16);
+  let x = area && active && active.x > area.x + area.width ? area.x + 4 : undefined;
+  if (area && size && guide != null) {
+    // The measured client width excludes the two border pixels. Try the right
+    // side first, then the left, and stay inside the plot at either endpoint.
+    const width = size.width + 2;
+    const end = area.x + area.width - width - 4;
+    x = guide + 8 <= end ? guide + 8 : Math.max(area.x + 4, guide - width - 8);
+  }
   // Anchor beside the series, away from the active marker. Use the nearest clear edge
   // when the entire series fits on one side. Otherwise prioritise the selected reading.
   let top: number | undefined;
@@ -253,19 +263,38 @@ function MeasurementTooltip({
   const offsetY = density === "compact" ? 18 : 12;
   return (
     <>
-      {series && visible && label != null && (
-        <ReferenceLine x={label} yAxisId={axis} stroke="var(--muted-foreground)" strokeDasharray="3 3" />
+      {visible && label != null && (
+        <>
+          {/* A contrasting edge keeps the guide visible across both the bars and the plot. */}
+          {!series && (
+            <ReferenceLine
+              x={label}
+              yAxisId={axis}
+              stroke="var(--background)"
+              strokeWidth={3}
+              strokeDasharray="4 4"
+              zIndex={320}
+            />
+          )}
+          <ReferenceLine
+            x={label}
+            yAxisId={axis}
+            stroke={series ? "var(--muted-foreground)" : "var(--foreground)"}
+            strokeDasharray="4 4"
+            zIndex={321}
+          />
+        </>
       )}
       <ChartTooltip
         content={
           <ChartTooltipContent
             htmlProps={series ? { ref: setTooltip } : undefined}
-            className="min-w-0 gap-0.5 px-1.5 py-1 wrap-anywhere shadow-xs [&>div]:gap-0.5"
+            className="min-w-0 gap-0.5 px-1.5 py-[3px] wrap-anywhere shadow-xs [&>div]:gap-0.5"
             itemStyle={{ columnGap: 4 }}
             valueFormatter={valueFormatter}
           />
         }
-        cursor={series ? false : undefined}
+        cursor={false}
         offset={{ x: 10, y: offsetY }}
         position={{ x, y: top }}
         wrapperStyle={{ maxWidth, translate }}
