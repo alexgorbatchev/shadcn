@@ -51,6 +51,7 @@ type AnalyticsChartProps = IDensityProps & {
 const INDEX_TICK_MARGIN = 11;
 /** The smallest gap between index labels, with both endpoints taking priority. */
 const INDEX_TICK_GAP = 6;
+const DATE_TICK_GAP = 4;
 
 /** Space above the plot, so the highest value label centres on its line instead of being pushed inside the chart. */
 const PLOT_MARGIN = { top: 12, right: 12, bottom: 5, left: 12 };
@@ -115,15 +116,35 @@ function IndexAxis({
       Math.min(area.width / 4, Math.max(0, String(row?.[index] ?? "").length * 4 + 8 - gutter));
     return { left: inset(data[0], area.x), right: inset(data.at(-1), width - area.x - area.width) };
   }, [area, width, data, hasBars, index]);
+  // Thin equally wide dates across the whole range, keeping both endpoints. Greedy
+  // thinning can leave the last interval nearly twice as wide as the others.
+  const dates = useMemo(() => {
+    if (!area || area.width <= 0 || !padding || data.length < 3) return undefined;
+    const domain = data.map((row) => row[index]);
+    if (!domain.every((value): value is string => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value)))
+      return undefined;
+    const span = area.width - padding.left - padding.right;
+    // At the largest density each ten-character date takes up to 72px.
+    const step = span / (domain.length - 1);
+    const stride = Math.ceil((72 + DATE_TICK_GAP) / step);
+    const intervals = Math.max(1, Math.floor((domain.length - 1) / stride));
+    const ticks = Array.from(
+      { length: intervals + 1 },
+      (_, i) => domain[Math.round((i * (domain.length - 1)) / intervals)]!,
+    );
+    return { domain, ticks };
+  }, [area, data, index, padding]);
   return (
     <XAxis
       dataKey={index}
+      domain={dates?.domain}
+      ticks={dates?.ticks}
       padding={padding}
       tickLine={{ stroke: "var(--muted-foreground)" }}
       tickSize={5}
       axisLine={false}
       interval="preserveStartEnd"
-      minTickGap={INDEX_TICK_GAP}
+      minTickGap={dates ? DATE_TICK_GAP : INDEX_TICK_GAP}
       tickMargin={INDEX_TICK_MARGIN}
     />
   );
@@ -220,9 +241,10 @@ function SeriesMarks({ item, color, showDots, count, hasCasing }: ISeriesMarksPr
 function MeasurementTooltip({
   data,
   series,
+  hasBars,
   valueFormatter,
 }: Pick<ComponentProps<typeof ChartTooltipContent>, "valueFormatter"> &
-  Pick<AnalyticsChartProps, "data"> & { series?: AnalyticsSeries }): ReactElement {
+  Pick<AnalyticsChartProps, "data"> & { series?: AnalyticsSeries; hasBars: boolean }): ReactElement {
   const { density } = useChart();
   const [tooltip, setTooltip] = useState<HTMLDivElement | null>(null);
   const size = useElementSize(tooltip);
@@ -239,7 +261,8 @@ function MeasurementTooltip({
 
   // Recharts can retain the old keyboard coordinate on resize. Place the guide by category.
   const xScale = useXAxisScale();
-  const guide = series && label != null ? xScale?.(label) : undefined;
+  const singleTrace = series && !hasBars;
+  const guide = singleTrace && label != null ? xScale?.(label) : undefined;
   const maxWidth = area && Math.max(0, area.width - 16);
   let x = area && active && active.x > area.x + area.width ? area.x + 4 : undefined;
   if (area && size && guide != null) {
@@ -256,7 +279,7 @@ function MeasurementTooltip({
   if (area && y != null && range && scale) {
     const high = scale(range.high) ?? y;
     const low = scale(range.low) ?? y;
-    const clearance = (size?.height ?? 0) + 14; // border, plot inset and marker gap
+    const clearance = (size?.height ?? 0) + 12; // 2px border, 2px plot inset and 8px marker gap
     const aboveFits = high - area.y >= clearance;
     const belowFits = area.y + area.height - low >= clearance;
     const below =
@@ -271,7 +294,7 @@ function MeasurementTooltip({
       {visible && label != null && (
         <>
           {/* A contrasting edge keeps the guide visible across both the bars and the plot. */}
-          {!series && (
+          {!singleTrace && (
             <ReferenceLine
               x={label}
               yAxisId={axis}
@@ -284,7 +307,7 @@ function MeasurementTooltip({
           <ReferenceLine
             x={label}
             yAxisId={axis}
-            stroke={series ? "var(--muted-foreground)" : "var(--foreground)"}
+            stroke={singleTrace ? "var(--muted-foreground)" : "var(--foreground)"}
             strokeDasharray="4 4"
             zIndex={321}
           />
@@ -324,7 +347,8 @@ function AnalyticsChart({
   const primary = series.filter((item) => item.axis !== "secondary");
   const secondary = series.filter((item) => item.axis === "secondary");
   const hasBars = series.some((item) => item.type === "bar");
-  const hasCasing = hasBars && series.some((item) => item.type !== "bar");
+  const traces = series.filter((item) => item.type !== "bar");
+  const hasCasing = hasBars && traces.length > 0;
   const casingStyle: ICasingStyle | undefined = hasCasing ? { "--chart-casing": `url("#${casingId}")` } : undefined;
   const config = Object.fromEntries(
     series.map((item) => [
@@ -374,7 +398,8 @@ function AnalyticsChart({
         })}
         <MeasurementTooltip
           data={data}
-          series={series.length === 1 && !hasBars ? series[0] : undefined}
+          series={traces.length === 1 ? traces[0] : undefined}
+          hasBars={hasBars}
           valueFormatter={(value, item) => {
             const formatter = secondary.some(({ key }) => key === item.dataKey)
               ? secondaryValueFormatter

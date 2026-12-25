@@ -106,34 +106,36 @@ export const Default: Story = {
     try {
       region.style.maxWidth = "272px";
       await waitFor(() => expect(box(chart).width).toBeLessThanOrEqual(273));
-      await userEvent.keyboard("{ArrowRight}");
-      await waitFor(() => {
-        const status = c.getByRole("status");
-        expect(status).toHaveTextContent("Mar");
-        const popup = box(status);
-        const legend = within(region).getByText("Signups", { selector: "[data-slot=chart-legend] span" });
-        expect(box(chart).bottom - box(legend).bottom).toBeGreaterThanOrEqual(8);
-        const plot = box(chart.querySelector(".recharts-cartesian-grid")!);
-        expect(plot.bottom - popup.bottom).toBeGreaterThanOrEqual(2);
-        const guide = [...chart.querySelectorAll(".recharts-tooltip-cursor, .recharts-reference-line-line")].at(-1)!;
-        const surface = surfaceBehind(guide);
-        expect(contrast(paint(getComputedStyle(guide).stroke, surface), surface)).toBeGreaterThanOrEqual(3);
-        const dots = chart.querySelectorAll(".recharts-area-dot, .recharts-line-dot");
-        expect(dots).toHaveLength(4);
-        const march = box(dots[2]!);
-        const position = box(guide);
-        expect(Math.abs(position.left + position.width / 2 - march.left - march.width / 2)).toBeLessThan(1);
-        for (const dot of dots) {
-          const bounds = paintedMarker(dot, 2);
-          const gap = Math.max(
-            popup.left - bounds.right,
-            bounds.left - popup.right,
-            popup.top - bounds.bottom,
-            bounds.top - popup.bottom,
-          );
-          expect(gap).toBeGreaterThanOrEqual(2);
-        }
-      });
+      for (const [i, month] of ["Jan", "Feb", "Mar", "Apr"].entries()) {
+        await userEvent.keyboard(i === 0 ? "{ArrowLeft}" : "{ArrowRight}");
+        await waitFor(() => {
+          const status = c.getByRole("status");
+          expect(status).toHaveTextContent(month);
+          const popup = box(status);
+          const legend = within(region).getByText("Signups", { selector: "[data-slot=chart-legend] span" });
+          expect(box(chart).bottom - box(legend).bottom).toBeGreaterThanOrEqual(8);
+          const plot = box(chart.querySelector(".recharts-cartesian-grid")!);
+          expect(plot.bottom - popup.bottom).toBeGreaterThanOrEqual(2);
+          const guide = [...chart.querySelectorAll(".recharts-tooltip-cursor, .recharts-reference-line-line")].at(-1)!;
+          const surface = surfaceBehind(guide);
+          expect(contrast(paint(getComputedStyle(guide).stroke, surface), surface)).toBeGreaterThanOrEqual(3);
+          const dots = chart.querySelectorAll(".recharts-area-dot, .recharts-line-dot");
+          expect(dots).toHaveLength(4);
+          const selected = box(dots[i]!);
+          const position = box(guide);
+          expect(Math.abs(position.left + position.width / 2 - selected.left - selected.width / 2)).toBeLessThan(1);
+          for (const dot of dots) {
+            const bounds = paintedMarker(dot, 2);
+            const gap = Math.max(
+              popup.left - bounds.right,
+              bounds.left - popup.right,
+              popup.top - bounds.bottom,
+              bounds.top - popup.bottom,
+            );
+            expect(gap).toBeGreaterThanOrEqual(2);
+          }
+        });
+      }
     } finally {
       region.style.maxWidth = previousWidth;
     }
@@ -146,6 +148,17 @@ export const Default: Story = {
     await expect(chart).toHaveFocus();
     await expectKeyboardOutline(chart);
   },
+};
+
+/** The touch legend and tooltip are taller. Leave all four signups markers visible. */
+export const TouchComparison: Story = {
+  ...Default,
+  args: { density: "touch" },
+  render: (args) => (
+    <div className="w-full max-w-[272px]">
+      <AnalyticsChart {...args} />
+    </div>
+  ),
 };
 
 export const MissingMeasurements: Story = {
@@ -218,6 +231,16 @@ export const MissingMeasurements: Story = {
       expect(chart.getBoundingClientRect().width).toBeCloseTo(region.getBoundingClientRect().width, 0),
     );
   },
+};
+
+export const MissingMeasurementsOnTouch: Story = {
+  ...MissingMeasurements,
+  args: { ...MissingMeasurements.args, density: "touch" },
+  render: (args) => (
+    <div className="w-full max-w-[272px]">
+      <AnalyticsChart {...args} />
+    </div>
+  ),
 };
 
 async function expectTooltipInside(chart: HTMLElement, tooltip: HTMLElement): Promise<void> {
@@ -343,6 +366,10 @@ async function expectReadableDatedChart(canvasElement: HTMLElement): Promise<voi
     if (!previous || !current) continue;
     await expect(box(current).left - box(previous).right).toBeGreaterThanOrEqual(4);
   }
+  // Adjacent intervals can differ by one day when the sample count isn't divisible by the tick count.
+  const distances = xLabels.slice(1).map((label, i) => box(label).left - box(xLabels[i]!).left);
+  const day = (box(xLabels.at(-1)!).left - box(xLabels[0]!).left) / (nights.length - 1);
+  await expect(Math.max(...distances) - Math.min(...distances)).toBeLessThanOrEqual(day + 1);
   const firstDate = xLabels[0];
   if (!firstDate) throw new Error("No date labels");
   // The lowest value label sits clear above the date labels, so the first date, centred on the first point, never
