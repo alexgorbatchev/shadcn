@@ -539,7 +539,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <BarChart accessibilityLayer data={data} margin={{ top: 20 }}>
         <XAxis dataKey="month" reversed={args.dir === "rtl"}/>
         <Bar dataKey="desktop" fill="var(--color-desktop)" isAnimationActive={false}>
-          <LabelList dataKey="desktop" position="top" className="fill-(--color-desktop)"/>
+          <LabelList dataKey="desktop" position="top" fill="var(--color-desktop)"/>
         </Bar>
       </BarChart>
     </ChartContainer>)
@@ -554,7 +554,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <BarChart accessibilityLayer data={data} margin={{ top: 20 }}>
         <XAxis dataKey="month" reversed={args.dir === "rtl"}/>
         <Bar dataKey="desktop" fill="var(--color-desktop)" isAnimationActive={false}>
-          <LabelList dataKey="desktop" position="top" className="fill-(--color-desktop)"/>
+          <LabelList dataKey="desktop" position="top" fill="var(--color-desktop)"/>
         </Bar>
       </BarChart>
     </ChartContainer>),

@@ -178,7 +178,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             },
         }));
         const [isVisible, setVisible] = useState(true);
-        return (<div className="flex w-[900px] flex-col gap-4">
+        return (<div className="flex w-[900px] max-w-full flex-col gap-4">
         <Button onClick={() => setVisible(!isVisible)}>
           {isVisible ? <EyeOffIcon data-icon="inline-start"/> : <EyeIcon data-icon="inline-start"/>}
           {isVisible ? "Hide panels" : "Show panels"}
@@ -223,7 +223,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Example(args) {
         const [open, setOpen] = useState(true);
-        return (<div className="h-96 w-[900px]">
+        return (<div className="h-96 w-[900px] max-w-full">
         <SplitView {...args} sidebarPosition="end" sidebarOpen={open} layout="fill" sidebar={<h2>Discussion</h2>}>
           <Button onClick={() => setOpen(!open)}>
             <MessageSquareIcon data-icon="inline-start"/>
@@ -277,7 +277,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const key = useId();
         const [open, setOpen] = useState(false);
         const [expanded, setExpanded] = useState(false);
-        return (<div className="flex h-96 w-[1000px] flex-col gap-2">
+        return (<div className="flex h-96 w-[1000px] max-w-full flex-col gap-2">
         <div className="flex gap-2">
           <Button onClick={() => setOpen(!open)}>
             {open ? <XIcon data-icon="inline-start"/> : <ExternalLinkIcon data-icon="inline-start"/>}
@@ -302,7 +302,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Example(args) {
         const [open, setOpen] = useState(false);
-        return (<div className="flex h-96 w-[600px] flex-col gap-2">
+        return (<div className="flex h-96 w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(!open)}>
           {open ? (<ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180"/>) : (<ExternalLinkIcon data-icon="inline-start"/>)}
           {open ? "Back to content" : "Open dock"}
@@ -321,7 +321,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Example(args) {
         const [open, setOpen] = useState(false);
-        return (<div className="flex h-96 w-[600px] flex-col gap-2">
+        return (<div className="flex h-96 w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(!open)}>
           {open ? <XIcon data-icon="inline-start"/> : <ExternalLinkIcon data-icon="inline-start"/>}
           {open ? "Close tags" : "Open tags"}
@@ -341,7 +341,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Example(args) {
         const key = useId();
         const [expanded, setExpanded] = useState(false);
-        return (<div className="flex h-96 w-[600px] flex-col gap-2">
+        return (<div className="flex h-96 w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setExpanded(!expanded)}>
           {expanded ? <Undo2Icon data-icon="inline-start"/> : <Maximize2Icon data-icon="inline-start"/>}
           {expanded ? "Restore height" : "Expand"}
@@ -373,7 +373,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             {open ? "Close dock" : "Open dock"}
           </Button>
         </div>
-        <div className={isWideFrame ? "h-80 w-[1000px]" : "h-80 w-[300px]"}>
+        <div className={isWideFrame ? "h-80 w-[1000px] max-w-full" : "h-80 w-[300px] max-w-full"}>
           <SplitView {...args} storageKey={key} sidebarLabel="Dock" resizeLabel="Resize dock" sidebarPosition="end" sidebarOpen={open} defaultSidebarSize={400} minSidebarSize={320} maxSidebarSize="60%" layout="fill" sidebar={<h2>Review</h2>}>
             <p>Workspace</p>
           </SplitView>
@@ -389,7 +389,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Example(args) {
         const [open, setOpen] = useState(false);
-        return (<div className="flex w-[600px] flex-col gap-2">
+        return (<div className="flex w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(true)}>
           <PanelLeftOpenIcon data-icon="inline-start"/>
           Pages
@@ -413,7 +413,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Example(args) {
         const [open, setOpen] = useState(false);
         const [expanded, setExpanded] = useState(false);
-        return (<div className="flex w-[600px] flex-col gap-2">
+        return (<div className="flex w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(true)}>
           <MessageSquareIcon data-icon="inline-start"/>
           Comments
@@ -442,7 +442,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Example(args) {
         const [open, setOpen] = useState(false);
         const [expanded, setExpanded] = useState(false);
-        return (<div className="flex w-[600px] flex-col gap-2">
+        return (<div className="flex w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(true)}>
           <MessageSquareIcon data-icon="inline-start"/>
           Comment on region
@@ -466,7 +466,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Example(args) {
         const [open, setOpen] = useState(false);
-        return (<div className="flex w-[600px] flex-col gap-2">
+        return (<div className="flex w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setOpen(true)}>
           <PanelLeftOpenIcon data-icon="inline-start"/>
           Open navigation

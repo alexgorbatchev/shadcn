@@ -1364,6 +1364,8 @@ var specialKeys = {
   minus: /^(NumpadSubtract|Minus)$/,
   control: /^(ControlLeft|ControlRight)$/,
   shift: /^(ShiftLeft|ShiftRight)$/,
+  alt: /^(AltLeft|AltRight)$/,
+  meta: /^(MetaLeft|MetaRight)$/,
   metaorcontrol: /^(MetaLeft|MetaRight|ControlLeft|ControlRight)$/,
   enter: /^(Enter|NumpadEnter)$/
 };
@@ -1769,17 +1771,22 @@ var getInsertionIndex = (children, childIndex, draggedItems) => {
   return childIndex - numberOfDragItemsBeforeTarget;
 };
 var getTargetPlacement = (e, item, tree, canMakeChild) => {
-  var _a, _b, _c, _d, _e;
+  var _a, _b, _c, _d, _e, _f, _g;
   const config = tree.getConfig();
   if (!config.canReorder) {
     return canMakeChild ? { type: 2 } : { type: 1 };
   }
-  const bb = (_a = item.getElement()) == null ? undefined : _a.getBoundingClientRect();
+  const element = item.getElement();
+  const bb = element == null ? undefined : element.getBoundingClientRect();
   const topPercent = bb ? (e.clientY - bb.top) / bb.height : 0.5;
-  const leftPixels = bb ? e.clientX - bb.left : 0;
+  const isRtl = (_c = config.isRtl) != null ? _c : element ? ((_b = (_a = element.ownerDocument) == null ? undefined : _a.defaultView) == null ? undefined : _b.getComputedStyle(element).direction) === "rtl" : false;
+  let inlineStartPixels = 0;
+  if (bb) {
+    inlineStartPixels = isRtl ? bb.right - e.clientX : e.clientX - bb.left;
+  }
   const targetDropCategory = getItemDropCategory(item);
-  const reorderAreaPercentage = !canMakeChild ? 0.5 : (_b = config.reorderAreaPercentage) != null ? _b : 0.3;
-  const indent = (_c = config.indent) != null ? _c : 20;
+  const reorderAreaPercentage = !canMakeChild ? 0.5 : (_d = config.reorderAreaPercentage) != null ? _d : 0.3;
+  const indent = (_e = config.indent) != null ? _e : 20;
   const makeChildType = canMakeChild ? 2 : 1;
   if (targetDropCategory === 1) {
     if (topPercent < reorderAreaPercentage) {
@@ -1788,14 +1795,14 @@ var getTargetPlacement = (e, item, tree, canMakeChild) => {
     return { type: makeChildType };
   }
   if (targetDropCategory === 2) {
-    if (leftPixels < item.getItemMeta().level * indent) {
+    if (inlineStartPixels < item.getItemMeta().level * indent) {
       if (topPercent < 0.5) {
         return { type: 0 };
       }
-      const minLevel = (_e = (_d = item.getItemBelow()) == null ? undefined : _d.getItemMeta().level) != null ? _e : 0;
+      const minLevel = (_g = (_f = item.getItemBelow()) == null ? undefined : _f.getItemMeta().level) != null ? _g : 0;
       return {
         type: 3,
-        reparentLevel: Math.max(minLevel, Math.floor(leftPixels / indent))
+        reparentLevel: Math.max(minLevel, Math.floor(inlineStartPixels / indent))
       };
     }
   }

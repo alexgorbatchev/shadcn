@@ -161,20 +161,15 @@ function SplitView({
   const portalSlots = isHydrated ? slots : null;
   const [storedWidth] = useState(() => readSidebarWidth(storage, storageKey));
   const openSize = useRef(storedWidth ?? defaultSidebarSize);
-  const pendingOpenSize = useRef(null);
   const groupRef = useRef(null);
   useEffect(() => {
     const panel = sidebarRef.current;
     if (!isWide || !panel)
       return;
-    if (sidebarOpen) {
-      if (panel.isCollapsed()) {
-        pendingOpenSize.current = openSize.current;
-        panel.expand();
-      }
-      return;
-    }
-    panel.collapse();
+    if (sidebarOpen)
+      panel.resize(openSize.current);
+    else
+      panel.collapse();
   }, [isWide, sidebarOpen, sidebarRef]);
   const unexpandedSize = useRef(null);
   const unexpandedStripSize = useRef(null);
@@ -221,18 +216,10 @@ function SplitView({
   const sidebarPanel = /* @__PURE__ */ jsx(ResizablePanel2, {
     id: "sidebar",
     panelRef: sidebarRef,
-    collapsible: true,
+    collapsible: !sidebarOpen,
     collapsedSize: 0,
     onResize: (size) => {
-      if (!sidebarOpen)
-        return;
-      const pending = pendingOpenSize.current;
-      if (pending !== null && size.inPixels > 0) {
-        pendingOpenSize.current = null;
-        sidebarRef.current?.resize(pending);
-      } else if (pending === null && size.inPixels === 0)
-        sidebarRef.current?.resize(minSidebarSize);
-      else if (pending === null)
+      if (sidebarOpen && size.inPixels > 0)
         openSize.current = size.inPixels;
     },
     defaultSize: openSize.current,

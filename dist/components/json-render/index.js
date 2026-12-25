@@ -191,7 +191,7 @@ import {
 } from "../../chunk-pbrnzbzh.js";
 import {
   componentDefinitions2
-} from "../../chunk-vqamn9rm.js";
+} from "../../chunk-hkr93r4y.js";
 import"../../chunk-5mydsjp3.js";
 
 // src/components/json-render/JsonCard.tsx

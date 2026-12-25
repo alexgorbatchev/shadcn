@@ -149,9 +149,9 @@ class Help {
       if (!removeShort && !removeLong) {
         visibleOptions.push(helpOption);
       } else if (helpOption.long && !removeLong) {
-        visibleOptions.push(cmd.createOption(helpOption.long, helpOption.description));
+        visibleOptions.push(cmd.createOption(helpOption.long, helpOption.description).helpGroup(helpOption.helpGroupHeading));
       } else if (helpOption.short && !removeShort) {
-        visibleOptions.push(cmd.createOption(helpOption.short, helpOption.description));
+        visibleOptions.push(cmd.createOption(helpOption.short, helpOption.description).helpGroup(helpOption.helpGroupHeading));
       }
     }
     if (this.sortOptions) {
@@ -463,7 +463,7 @@ class Option {
     this.description = description || "";
     this.required = flags.includes("<");
     this.optional = flags.includes("[");
-    this.variadic = /\w\.\.\.[>\]]$/.test(flags);
+    this.variadic = /\p{ID_Continue}\.\.\.[>\]]$/u.test(flags);
     this.mandatory = false;
     const optionFlags = splitOptionFlags(flags);
     this.short = optionFlags.shortFlag;
@@ -1135,7 +1135,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
   getOptionValueSourceWithGlobals(key) {
     let source;
     this._getCommandAndAncestors().forEach((cmd) => {
-      if (cmd.getOptionValueSource(key) !== undefined) {
+      if (Object.hasOwn(cmd._optionValueSources, key)) {
         source = cmd.getOptionValueSource(key);
       }
     });
@@ -1551,7 +1551,7 @@ Expecting one of '${allowedValues.join("', '")}'`);
       return arg.length > 1 && arg[0] === "-";
     }
     const negativeNumberArg = (arg) => {
-      if (!/^-(\d+|\d*\.\d+)(e[+-]?\d+)?$/.test(arg))
+      if (!/^-(\d+|\d*\.\d+)([eE][+-]?\d+)?$/.test(arg))
         return false;
       return !this._getCommandAndAncestors().some((cmd) => cmd.options.map((opt) => opt.short).some((short) => /^-\d$/.test(short)));
     };
@@ -2018,16 +2018,16 @@ function incrementNodeInspectorPort(args) {
     let debugHost = "127.0.0.1";
     let debugPort = "9229";
     let match;
-    if ((match = arg.match(/^(--inspect(-brk)?)$/)) !== null) {
+    if ((match = arg.match(/^(--inspect(-brk|-wait)?)$/)) !== null) {
       debugOption = match[1];
-    } else if ((match = arg.match(/^(--inspect(-brk|-port)?)=([^:]+)$/)) !== null) {
+    } else if ((match = arg.match(/^(--inspect(-brk|-port|-wait)?)=(\[[^\]]+\]|[^:]+)$/)) !== null) {
       debugOption = match[1];
       if (/^\d+$/.test(match[3])) {
         debugPort = match[3];
       } else {
         debugHost = match[3];
       }
-    } else if ((match = arg.match(/^(--inspect(-brk|-port)?)=([^:]+):(\d+)$/)) !== null) {
+    } else if ((match = arg.match(/^(--inspect(-brk|-port|-wait)?)=(\[[^\]]+\]|[^:]+):(\d+)$/)) !== null) {
       debugOption = match[1];
       debugHost = match[3];
       debugPort = match[4];
@@ -3133,141 +3133,139 @@ var package_default = {
   },
   devDependencies: {
     "@alexgorbatchev/storybook-test-runner-bun": "1.1.6",
-    "@assistant-ui/ai-sdk": "0.0.20",
-    "@assistant-ui/generative-ui": "0.0.12",
-    "@assistant-ui/react": "0.15.38",
-    "@assistant-ui/react-markdown": "0.14.26",
-    "@assistant-ui/react-mcp": "0.1.29",
-    "@assistant-ui/react-syntax-highlighter": "0.14.7",
-    "@assistant-ui/store": "0.3.25",
-    "@base-ui/react": "^1.9.0",
-    "@base-ui/utils": "0.5.0",
+    "@assistant-ui/ai-sdk": "0.0.26",
+    "@assistant-ui/generative-ui": "0.0.20",
+    "@assistant-ui/react": "0.16.0",
+    "@assistant-ui/react-markdown": "0.14.31",
+    "@assistant-ui/react-mcp": "0.1.33",
+    "@assistant-ui/react-syntax-highlighter": "0.14.8",
+    "@assistant-ui/store": "0.3.26",
+    "@base-ui/react": "^1.10.0",
+    "@base-ui/utils": "0.6.0",
     "@date-fns/tz": "1.5.0",
-    "@daypicker/persian": "^10.0.2",
-    "@daypicker/react": "^10.0.2",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@headless-tree/core": "1.8.0",
-    "@headless-tree/react": "1.8.0",
-    "@hookform/resolvers": "5.9.1",
-    "@json-render/core": "0.21.1",
-    "@json-render/react": "0.21.1",
-    "@playwright/test": "1.65.2",
+    "@daypicker/persian": "^10.0.3",
+    "@daypicker/react": "^10.0.3",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@headless-tree/core": "1.8.1",
+    "@headless-tree/react": "1.8.1",
+    "@hookform/resolvers": "7.0.29",
+    "@json-render/core": "0.24.0",
+    "@json-render/react": "0.24.0",
+    "@playwright/test": "1.66.1",
     "@shadcn/react": "0.3.1",
     "@storybook/addon-a11y": "^11.1.0",
     "@storybook/addon-docs": "^11.1.0",
     "@storybook/react-vite": "^11.1.0",
-    "@tailwindcss/vite": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.5",
     "@tanstack/hotkeys": "1.1.0",
-    "@tanstack/react-store": "0.11.2",
-    "@tanstack/react-table": "9.2.8",
-    "@tanstack/react-virtual": "3.14.13",
-    "@tanstack/table-core": "9.2.8",
+    "@tanstack/react-store": "0.11.4",
+    "@tanstack/react-table": "9.3.8",
+    "@tanstack/react-virtual": "3.15.4",
+    "@tanstack/table-core": "9.3.8",
     "@testing-library/react": "^16.3.3",
-    "@tiptap/core": "3.32.0",
-    "@tiptap/pm": "3.32.0",
-    "@tiptap/react": "3.32.0",
-    "@tiptap/starter-kit": "3.32.0",
+    "@tiptap/core": "3.35.3",
+    "@tiptap/pm": "3.35.3",
+    "@tiptap/react": "3.35.3",
+    "@tiptap/starter-kit": "3.35.3",
     "@types/bun": "^1.4.2",
     "@types/cssesc": "3.0.2",
-    "@types/istanbul-lib-coverage": "2.0.6",
-    "@types/istanbul-lib-source-maps": "^4.0.4",
-    "@types/leaflet": "^1.9.22",
-    "@types/react": "^19.3.0",
+    "@types/leaflet": "^1.9.23",
+    "@types/react": "^19.3.4",
     "@types/react-big-calendar": "1.16.3",
     "@types/react-dom": "^19.3.0",
     "@types/react-syntax-highlighter": "^15.5.13",
-    "@typescript/native": "npm:typescript@^7.0.2",
-    "@vitejs/plugin-react": "^6.1.2",
-    "@vitest/browser": "4.1.11",
-    "@vitest/browser-playwright": "^4.1.6",
-    "@vitest/coverage-istanbul": "4.1.11",
-    "@vitest/coverage-v8": "^4.1.6",
-    anser: "2.3.5",
-    "axe-core": "4.14.0",
+    "@typescript/native": "npm:typescript@^7.1.2",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "^5.1.2",
+    "@vitest/coverage-istanbul": "5.1.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vitest/istanbul-lib-coverage": "2.2.0",
+    "@vitest/istanbul-lib-source-maps": "2.2.0",
+    anser: "2.4.0",
+    "axe-core": "4.14.1",
     "beautiful-mermaid": "^1.1.3",
     bun: "1.4.2",
     "bun-plugin-tailwind": "^0.1.2",
-    "chrono-node": "^2.10.2",
+    "chrono-node": "^2.10.3",
     "class-variance-authority": "^0.7.1",
     clsx: "^2.1.1",
     cmdk: "^1.1.1",
     "colorjs.io": "0.7.1",
-    commander: "^15.0.0",
+    commander: "^15.1.0",
     cssesc: "3.0.0",
     "date-fns": "4.4.0",
-    diff: "9.0.0",
+    diff: "10.0.1",
     "embla-carousel-autoplay": "8.6.0",
     "embla-carousel-react": "^8.6.0",
-    "es-toolkit": "1.52.0",
+    "es-toolkit": "1.54.0",
     execa: "10.2.1",
-    "heat-graph": "0.0.25",
+    "heat-graph": "0.0.30",
     "input-otp": "1.5.0",
-    "istanbul-lib-coverage": "3.2.2",
-    "istanbul-lib-source-maps": "^5.0.6",
     leaflet: "^1.9.4",
-    "lucide-react": "^1.53.0",
-    "monocart-coverage-reports": "2.13.2",
-    motion: "14.0.0",
-    oxfmt: "^0.72.0",
-    oxlint: "^1.87.0",
-    "parse-diff": "0.12.0",
-    playwright: "1.65.2",
+    "lucide-react": "^1.96.0",
+    "monocart-coverage-reports": "3.3.3",
+    motion: "15.0.3",
+    oxfmt: "^0.84.0",
+    oxlint: "^1.99.0",
+    "parse-diff": "0.14.0",
+    playwright: "1.66.1",
     "react-big-calendar": "1.20.0",
-    "react-colorful": "5.8.1",
-    "react-dropzone": "20.1.4",
-    "react-hook-form": "7.89.0",
-    "react-image-crop": "11.1.2",
+    "react-colorful": "5.9.0",
+    "react-dropzone": "20.2.3",
+    "react-hook-form": "7.94.0",
+    "react-image-crop": "12.0.1",
     "react-markdown": "^10.1.0",
-    "react-resizable-panels": "^4.14.3",
-    "react-shiki": "^0.11.2",
+    "react-resizable-panels": "^4.28.1",
+    "react-shiki": "^0.11.3",
     "react-syntax-highlighter": "^16.1.2",
-    recharts: "3.8.0",
+    recharts: "3.11.3",
     "remark-gfm": "^4.0.1",
-    shiki: "^4.5.0",
+    shiki: "^4.8.2",
     sonner: "2.0.8",
     storybook: "^11.1.0",
-    "strip-ansi": "7.2.0",
-    "tailwind-merge": "^3.7.0",
-    tailwindcss: "^4.3.3",
-    "ts-unused": "github:alexgorbatchev/ts-unused#41bf5ea9a39874bf6e166de9327a13cc19695926",
-    "tw-animate-css": "^1.4.0",
+    "strip-ansi": "8.0.0",
+    "tailwind-merge": "^3.7.3",
+    tailwindcss: "^4.3.5",
+    "ts-unused": "github:alexgorbatchev/ts-unused#a1a920fc1ba8cdc77656dc187b84445ca8e392fb",
+    "tw-animate-css": "^1.5.0",
     typescript: "npm:@typescript/typescript6@^6.0.2",
     "usehooks-ts": "^3.1.1",
-    vite: "^8.3.4",
+    vite: "^8.4.6",
     "vite-plugin-istanbul": "^9.0.1",
-    vitest: "^4.1.6",
+    vitest: "^5.1.2",
     "vitest-browser-react": "^2.3.0",
-    zod: "4.6.5",
-    zustand: "5.0.15"
+    zod: "4.6.7",
+    zustand: "5.1.1"
   },
   peerDependencies: {
-    "@assistant-ui/ai-sdk": "0.0.20",
-    "@assistant-ui/generative-ui": "0.0.12",
-    "@assistant-ui/react": "0.15.38",
-    "@assistant-ui/react-markdown": "0.14.26",
-    "@assistant-ui/react-mcp": "0.1.29",
-    "@assistant-ui/react-syntax-highlighter": "0.14.7",
-    "@assistant-ui/store": "^0.3.25",
-    "@base-ui/react": "^1.9.0",
-    "@base-ui/utils": "0.5.0",
+    "@assistant-ui/ai-sdk": "0.0.26",
+    "@assistant-ui/generative-ui": "0.0.20",
+    "@assistant-ui/react": "0.16.0",
+    "@assistant-ui/react-markdown": "0.14.31",
+    "@assistant-ui/react-mcp": "0.1.33",
+    "@assistant-ui/react-syntax-highlighter": "0.14.8",
+    "@assistant-ui/store": "^0.3.26",
+    "@base-ui/react": "^1.10.0",
+    "@base-ui/utils": "0.6.0",
     "@date-fns/tz": "^1.5.0",
-    "@daypicker/persian": "^10.0.2",
-    "@daypicker/react": "^10.0.2",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@headless-tree/core": "^1.8.0",
-    "@headless-tree/react": "^1.8.0",
-    "@json-render/core": "0.21.1",
-    "@json-render/react": "0.21.1",
+    "@daypicker/persian": "^10.0.3",
+    "@daypicker/react": "^10.0.3",
+    "@fontsource-variable/jetbrains-mono": "^6.0.0",
+    "@headless-tree/core": "^1.8.1",
+    "@headless-tree/react": "^1.8.1",
+    "@json-render/core": "0.24.0",
+    "@json-render/react": "0.24.0",
     "@shadcn/react": "0.3.1",
     "@tanstack/hotkeys": "1.1.0",
-    "@tanstack/react-table": "9.2.8",
-    "@tanstack/react-virtual": "^3.14.13",
-    "@tiptap/core": "^3.32.0",
-    "@tiptap/pm": "^3.32.0",
-    "@tiptap/react": "^3.32.0",
-    "@tiptap/starter-kit": "^3.32.0",
+    "@tanstack/react-table": "9.3.8",
+    "@tanstack/react-virtual": "^3.15.4",
+    "@tiptap/core": "^3.35.3",
+    "@tiptap/pm": "^3.35.3",
+    "@tiptap/react": "^3.35.3",
+    "@tiptap/starter-kit": "^3.35.3",
     "@types/react-big-calendar": "^1.16.3",
-    anser: "2.3.5",
+    anser: "2.4.0",
     "beautiful-mermaid": "^1.1.3",
     "class-variance-authority": "^0.7.1",
     clsx: "^2.1.1",
@@ -3275,32 +3273,32 @@ var package_default = {
     "colorjs.io": "0.7.1",
     cssesc: "3.0.0",
     "date-fns": "^4.4.0",
-    diff: "9.0.0",
+    diff: "10.0.1",
     "embla-carousel-react": "^8.6.0",
-    "es-toolkit": "1.52.0",
-    "heat-graph": "0.0.25",
+    "es-toolkit": "1.54.0",
+    "heat-graph": "0.0.30",
     "input-otp": "1.5.0",
     leaflet: "^1.9.4",
-    "lucide-react": "^1.53.0",
-    "parse-diff": "0.12.0",
+    "lucide-react": "^1.96.0",
+    "parse-diff": "0.14.0",
     react: "^19.3.0",
-    "react-colorful": "^5.8.1",
+    "react-colorful": "^5.9.0",
     "react-dom": "^19.3.0",
-    "react-dropzone": "^20.1.4",
-    "react-image-crop": "^11.1.2",
+    "react-dropzone": "^20.2.3",
+    "react-image-crop": "^12.0.1",
     "react-markdown": "^10.1.0",
-    "react-resizable-panels": "^4.14.3",
-    "react-shiki": "^0.11.2",
+    "react-resizable-panels": "^4.28.1",
+    "react-shiki": "^0.11.3",
     "react-syntax-highlighter": "^16.1.2",
-    recharts: "3.8.0",
+    recharts: "3.11.3",
     "remark-gfm": "^4.0.1",
-    shiki: "^4.5.0",
+    shiki: "^4.8.2",
     sonner: "2.0.8",
-    "strip-ansi": "7.2.0",
-    "tailwind-merge": "^3.7.0",
-    "tw-animate-css": "^1.4.0",
+    "strip-ansi": "8.0.0",
+    "tailwind-merge": "^3.7.3",
+    "tw-animate-css": "^1.5.0",
     "usehooks-ts": "^3.1.1",
-    zustand: "5.0.15"
+    zustand: "5.1.1"
   },
   peerDependenciesMeta: {
     recharts: {
@@ -3483,10 +3481,9 @@ var package_default = {
     "@shadcn/react@0.3.1": "patches/@shadcn%2Freact@0.3.1.patch",
     "sonner@2.0.8": "patches/sonner@2.0.8.patch",
     "input-otp@1.5.0": "patches/input-otp@1.5.0.patch",
-    "@vitest/coverage-istanbul@4.1.11": "patches/@vitest%2Fcoverage-istanbul@4.1.11.patch",
     "uncontrollable@7.2.1": "patches/uncontrollable@7.2.1.patch",
-    "@headless-tree/core@1.8.0": "patches/@headless-tree%2Fcore@1.8.0.patch",
-    "@base-ui/react@1.9.0": "patches/@base-ui%2Freact@1.9.0.patch",
+    "storybook@11.1.0": "patches/storybook@11.1.0.patch",
+    "@headless-tree/core@1.8.1": "patches/@headless-tree%2Fcore@1.8.1.patch",
     "@alexgorbatchev/storybook-test-runner-bun@1.1.6": "patches/@alexgorbatchev%2Fstorybook-test-runner-bun@1.1.6.patch"
   }
 };
