@@ -138,13 +138,27 @@ test("an open selection popup never widens the page during a phone resize", asyn
         return context.measureText(input.placeholder).width <= input.clientWidth;
       });
       expect(promptFits).toBe(true);
+      if (width === 390) {
+        const last = chips.locator('[data-slot="combobox-chip"]').last();
+        expect((await last.boundingBox())?.y).toBe((await field.boundingBox())?.y);
+      }
     }
+    await page.evaluate(() => {
+      document.documentElement.style.fontSize = "200%";
+    });
+    const checkmark = popup.locator("[aria-selected=true] svg").first();
+    await checkmark.waitFor();
+    expect(
+      await checkmark.evaluate(
+        (mark) => mark.getBoundingClientRect().width / Number.parseFloat(getComputedStyle(mark).fontSize),
+      ),
+    ).toBeLessThanOrEqual(1.25);
     await page.keyboard.press("Escape");
     await popup.waitFor({ state: "hidden" });
   });
 }, 30_000);
 
-test("the final filter and the tempo buttons clear the pinned edges on short touch screens", async () => {
+test("the final filter and the first group label clear the pinned edges on short touch screens", async () => {
   await checkStory(
     "alexgorbatchev-shadcn-components-data-display-datagridfilters--default&globals=density:touch",
     async (page) => {
@@ -158,7 +172,7 @@ test("the final filter and the tempo buttons clear the pinned edges on short tou
         const edges = viewport.getBoundingClientRect();
         return Math.min(
           edges.bottom - input.getBoundingClientRect().bottom,
-          viewport.querySelector("button")!.getBoundingClientRect().top - edges.top,
+          viewport.querySelector("[role=group]")!.getBoundingClientRect().top - edges.top,
         );
       });
       expect(clearance).toBeGreaterThanOrEqual(2);

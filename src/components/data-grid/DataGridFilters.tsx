@@ -67,7 +67,7 @@ function DataGridRangeFilterControl<T extends RowData>({
   const update = (next: DataGridRange): void =>
     column.setFilterValue(next[0] === null && next[1] === null ? undefined : next);
   return (
-    <div role="group" aria-labelledby={labelId} className="grid gap-1.5">
+    <div role="group" aria-labelledby={labelId} className="grid gap-1.5 [@media(max-height:600px)]:gap-1">
       <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-xs">
         <span id={labelId} className="font-medium text-foreground">
           {label}
@@ -181,7 +181,7 @@ function DataGridOptionsFilterControl<T extends RowData>({
     </>
   );
   return (
-    <div className="grid gap-1.5">
+    <div className="grid gap-1.5 [@media(max-height:600px)]:gap-1">
       <span id={labelId} className="text-xs font-medium text-muted-foreground">
         {label}
       </span>
@@ -284,7 +284,7 @@ export function DataGridFilters<T extends RowData>({
       </Subscribe>
       <PopoverContent
         align="end"
-        className="max-h-(--available-height) w-80 max-w-(--available-width) [@media(max-height:600px)]:gap-2"
+        className="max-h-(--available-height) w-80 max-w-(--available-width) [@media(max-height:600px)]:gap-2 [@media(max-height:600px)]:py-2"
       >
         <PopoverHeader>
           <PopoverTitle>{label}</PopoverTitle>
@@ -294,7 +294,7 @@ export function DataGridFilters<T extends RowData>({
             <>
               {/* Leave room for the scrollbar and the focused field's outer ring. */}
               <ScrollArea className="-my-1 -ms-1 -me-2.5 flex-1 border-y border-transparent data-overflow-y-start:border-t-border data-overflow-y-end:border-b-border [&>[data-slot=scroll-area-viewport]]:scroll-py-3">
-                <div className="grid gap-3 py-1 ps-1 pe-2.5 group-data-has-overflow-y/scroll-area:pe-4 [@media(max-height:600px)]:gap-2">
+                <div className="grid gap-3 py-1 ps-1 pe-2.5 group-data-has-overflow-y/scroll-area:pe-4 [@media(max-height:600px)]:gap-1.5">
                   {table.getAllLeafColumns().map((column) => {
                     const filter = column.columnDef.meta?.filter;
                     if (!filter) return null;

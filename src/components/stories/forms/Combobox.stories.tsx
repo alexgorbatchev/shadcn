@@ -1,4 +1,5 @@
 import { CheckIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
+import { contrast, paint, surfaceBehind } from "../../../../.storybook/controlBoundary";
 import { SubmissionResult } from "./helpers";
 import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -611,8 +612,16 @@ export const CompactMultiple: Story = {
     );
     await userEvent.type(input, "Deno");
     const body = within(canvasElement.ownerDocument.body);
-    await expect(await body.findByRole("option", { name: "Deno" })).toBeVisible();
-    await userEvent.keyboard("{ArrowDown}{Enter}");
+    const option = await body.findByRole("option", { name: "Deno" });
+    await expect(option).toBeVisible();
+    await userEvent.keyboard("{ArrowDown}");
+    await waitFor(() => expect(input).toHaveAttribute("aria-activedescendant", option.id));
+    const style = getComputedStyle(option);
+    const background = surfaceBehind(option);
+    await expect(style.outlineStyle).toBe("solid");
+    await expect(style.outlineWidth).toBe("2px");
+    await expect(contrast(paint(style.outlineColor, background), background)).toBeGreaterThanOrEqual(3);
+    await userEvent.keyboard("{Enter}");
     await expect(canvas.getByText("Deno")).toBeVisible();
   },
 };

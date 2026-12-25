@@ -198,7 +198,7 @@ function ComboboxItem({ density, className, children, ...props }: ComboboxItemPr
       data-slot="combobox-item"
       className={(state) =>
         cn(
-          "relative flex min-h-(--ag-item-min-h) w-full cursor-default items-center gap-2 rounded-md py-1 pe-[calc(max(4px,var(--ag-control-x)-4px)+1.5rem)] ps-[calc(var(--ag-control-x)-4px)] text-base outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim",
+          "relative flex min-h-(--ag-item-min-h) w-full cursor-default items-center gap-2 rounded-md py-1 pe-[calc(max(4px,var(--ag-control-x)-4px)+1.5rem)] ps-[calc(var(--ag-control-x)-4px)] text-base outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-highlighted:outline-solid data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:outline-muted-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -211,7 +211,7 @@ function ComboboxItem({ density, className, children, ...props }: ComboboxItemPr
           <span className="pointer-events-none absolute end-[max(4px,calc(var(--ag-control-x)-4px))] flex size-4 items-center justify-center" />
         }
       >
-        <CheckIcon className="pointer-events-none" />
+        <CheckIcon className="pointer-events-none size-[min(1rem,16px)]" />
       </ComboboxPrimitive.ItemIndicator>
     </ComboboxPrimitive.Item>
   );
@@ -355,7 +355,7 @@ function ComboboxChipsInput({ density, className, ...props }: ComboboxChipsInput
       size={props.placeholder?.length || 8}
       className={(state) =>
         cn(
-          "h-tag max-w-full min-w-[min(100%,4rem)] flex-auto bg-transparent py-0 text-base leading-none text-ellipsis outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed disabled:text-muted-foreground",
+          "h-tag field-sizing-content max-w-full min-w-[min(100%,4rem)] flex-auto bg-transparent py-0 text-base leading-none text-ellipsis outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed disabled:text-muted-foreground",
           typeof className === "function" ? className(state) : className,
         )
       }
