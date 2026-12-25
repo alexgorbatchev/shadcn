@@ -28,7 +28,9 @@ export default defineConfig({
     : {
         webServer: {
           cwd: resolve(import.meta.dirname, ".."),
-          command: `bun ./node_modules/.bin/storybook dev --ci --host 127.0.0.1 --port ${port} --exact-port`,
+          // Storybook needs its native Node HTTP streams during long-running tests.
+          command: `node ./node_modules/.bin/storybook dev --ci --host 127.0.0.1 --port ${port} --exact-port`,
+          env: process.env.NO_COLOR ? { FORCE_COLOR: "0" } : {},
           url: `${url}/index.json`,
           reuseExistingServer: false,
           timeout: 120_000,
