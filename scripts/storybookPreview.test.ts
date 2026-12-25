@@ -104,6 +104,7 @@ test("narrow examples keep their controls and fixed comparisons inside the page"
     await checkStory(`alexgorbatchev-shadcn-components-${story}`, async (page) => {
       await page.getByText(label, { exact: true }).first().waitFor();
       await page.setViewportSize({ width: 320, height: 844 });
+      await waitForStory(page);
       await page.evaluate(() => document.fonts.ready);
       expect({ story, width: await page.evaluate(() => document.documentElement.scrollWidth) }).toEqual({
         story,

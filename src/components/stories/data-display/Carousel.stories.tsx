@@ -519,10 +519,17 @@ export const CustomNavigation: Story = {
     await userEvent.click(later);
     await waitFor(() => expect(earlier).toBeEnabled());
     await expect(earlier.getBoundingClientRect().width).toBeLessThan(disabledWidth);
-    const first = canvas.getByRole("group", { name: "First" });
-    const position = first.getBoundingClientRect().x;
+    // A resize can move the whole carousel between clicks. Check the visible project inside it.
+    const viewport = canvasElement.querySelector('[data-slot="carousel-content"]')!;
+    const expectProject = (name: string) => {
+      const frame = viewport.getBoundingClientRect();
+      const project = canvas.getByText(name, { exact: true }).getBoundingClientRect();
+      expect(project.left).toBeCloseTo(frame.left, 0);
+      expect(project.right).toBeCloseTo(frame.right, 0);
+    };
+    await waitFor(() => expectProject("Second"));
     await userEvent.click(earlier);
-    await expect(first.getBoundingClientRect().x).toBe(position);
+    await waitFor(() => expectProject("Second"));
     await userEvent.click(canvas.getByRole("button", { name: "Lock navigation" }));
     await expect(earlier).toBeDisabled();
     await expect(later).toBeDisabled();
@@ -532,7 +539,7 @@ export const CustomNavigation: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Allow earlier project" }));
     await userEvent.click(earlier);
     await waitFor(() => expect(earlier).toBeDisabled());
-    await expect(first.getBoundingClientRect().x).toBeGreaterThan(position);
+    await waitFor(() => expectProject("First"));
   },
 };
 
