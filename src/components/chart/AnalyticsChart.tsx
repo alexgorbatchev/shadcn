@@ -277,17 +277,24 @@ function MeasurementTooltip({
     if (sideWidth >= area.width * 0.65) maxWidth = Math.min(area.width - 16, sideWidth);
   }
   let x = area && active && active.x > area.x + area.width ? area.x + 4 : undefined;
-  if (area && size && guide != null) {
-    // The measured client width excludes the two border pixels. Try the right
-    // side first, then the left, and stay inside the plot at either endpoint.
-    const width = size.width + 2;
-    const end = area.x + area.width - width - 4;
-    x = guide + 8 <= end ? guide + 8 : Math.max(area.x + 4, guide - width - 8);
+  let horizontal: string | undefined;
+  if (area && guide != null) {
+    // Use the measurement to pick a side, but clamp against the live border box.
+    // A reflow can change the tooltip width a frame before ResizeObserver fires.
+    const right = area.x + area.width - 4;
+    const width = size ? size.width + 2 : (maxWidth ?? 0);
+    if (guide + 8 + width <= right) {
+      x = guide + 8;
+      horizontal = `min(0px, calc(${right - x}px - 100%))`;
+    } else {
+      x = guide - 8;
+      horizontal = `max(${area.x + 4 - x}px, -100%)`;
+    }
   }
   // Anchor beside the series, away from the active marker. Use the nearest clear edge
   // when the entire series fits on one side. Otherwise prioritise the selected reading.
   let top: number | undefined;
-  let translate: string | undefined;
+  let translate = horizontal;
   if (area && y != null && range && scale) {
     const high = scale(range.high) ?? y;
     const low = scale(range.low) ?? y;
@@ -297,7 +304,7 @@ function MeasurementTooltip({
     const below =
       aboveFits === belowFits ? (aboveFits ? low - y <= y - high : y < area.y + area.height / 2) : belowFits;
     top = below ? (belowFits ? low : y) + 8 : (aboveFits ? high : y) - 8;
-    if (!below) translate = "0 -100%";
+    if (!below) translate = `${horizontal ?? "0"} -100%`;
   }
   // The keyboard cursor stays at mid-height. A compact legend leaves a taller plot below it.
   const offsetY = density === "compact" ? 18 : 12;

@@ -107,6 +107,18 @@ export const Default: Story = {
     await userEvent.keyboard("{ArrowRight}");
     await waitFor(() => expect(within(tooltip).getByText("Feb")).toBeVisible());
     await expect(within(tooltip).getByText("$24,580")).toBeVisible();
+    // When a narrow tooltip reflows, its first wider frame must fit before ResizeObserver fires.
+    const width = tooltip.style.width;
+    const initial = tooltip.getBoundingClientRect();
+    try {
+      tooltip.style.width = `${initial.width - 48}px`;
+      await waitFor(() => expect(tooltip.getBoundingClientRect().left).toBeGreaterThan(initial.left + 24));
+    } finally {
+      tooltip.style.width = width;
+    }
+    const restored = tooltip.getBoundingClientRect();
+    await expect(restored.width).toBeCloseTo(initial.width, 0);
+    await expect(restored.right).toBeLessThan(chart.getBoundingClientRect().right - 2);
     await expect(c.getByText("$0", { selector: "tspan" })).toBeVisible();
     const lastTick = c.getByText("Feb", { selector: "tspan" });
     await expect(chart.getBoundingClientRect().right - lastTick.getBoundingClientRect().right).toBeGreaterThanOrEqual(
