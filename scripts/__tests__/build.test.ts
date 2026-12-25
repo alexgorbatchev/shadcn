@@ -52,6 +52,12 @@ test("release tarball includes the current README", async () => {
   expect(await readme.text()).toBe(await Bun.file("README.md").text());
 });
 
+test("release tarball excludes project patches, including those kept for older consumers", async () => {
+  const archive = new Bun.Archive(await Bun.file(`${consumerRoot}/package.tgz`).bytes());
+  const files = await archive.files();
+  expect([...files.keys()].filter((path) => path.endsWith(".patch"))).toEqual([]);
+});
+
 test("release tarball includes the LLM index and every linked reference", async () => {
   const archive = new Bun.Archive(await Bun.file(`${consumerRoot}/package.tgz`).bytes());
   const files = await archive.files();
