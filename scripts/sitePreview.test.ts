@@ -235,6 +235,59 @@ test("navigation retains the saved palette before the app bundle arrives", async
   });
 }, 20_000);
 
+test("search stays beside the wordmark and its shortcut fits the button", async () => {
+  await check("", async (page) => {
+    const search = page.getByRole("button", { name: /Search docs/, disabled: false });
+    await search.waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [390, 521, 528, 760, 761, 767, 768, 951, 1050]) {
+      await page.setViewportSize({ width, height: 920 });
+      await checkWidth(page);
+      const brand = await page.locator(".wordmark").boundingBox();
+      const button = await search.boundingBox();
+      assert(button && brand);
+      expect(button.y).toBeLessThan(brand.y + brand.height);
+      const key = await search.locator("kbd").boundingBox();
+      if (key) expect(key.x + key.width).toBeLessThan(button.x + button.width);
+    }
+  });
+}, 20_000);
+
+test("the request chart paints a single tint beneath the curve while inspecting values", async () => {
+  await check("", async (page) => {
+    await page.setViewportSize({ width: 528, height: 920 });
+    await page.getByRole("button", { name: "Touch", exact: true }).click();
+    for (const days of [30, 7]) {
+      await page.getByRole("button", { name: `${days}d`, exact: true }).click();
+      const chart = page.getByRole("region", { name: `Daily requests over ${days} days` });
+      const area = chart.locator(".recharts-area-area");
+      await area.scrollIntoViewIfNeeded();
+      await page.evaluate(() => document.fonts.ready);
+      const lastDay = await chart.getByText("Jun 30", { exact: true }).boundingBox();
+      const plot = await chart.locator(".recharts-surface").boundingBox();
+      assert(lastDay && plot);
+      expect(lastDay.x + lastDay.width).toBeLessThan(plot.x + plot.width);
+      const box = await area.boundingBox();
+      assert(box);
+      await page.mouse.move(box.x + box.width * (1 - 4 / (days - 1)), box.y + 5);
+      const tooltip = chart.locator("[data-slot=chart-tooltip]");
+      await tooltip.getByText("Jun 26").waitFor();
+      expect(await tooltip.innerText()).toContain("644");
+      const paint = await area.evaluate((path) => {
+        if (!(path instanceof SVGGeometryElement)) throw new Error("Expected an SVG area");
+        const { x, y, height } = path.getBBox();
+        const style = getComputedStyle(path);
+        return {
+          tinted: CSS.supports("color", style.fill) && Number(style.fillOpacity) > 0 && Number(style.fillOpacity) < 1,
+          above: path.isPointInFill(new DOMPoint(x + 1, y + 1)),
+          below: path.isPointInFill(new DOMPoint(x + 1, y + height - 1)),
+        };
+      });
+      expect(paint).toEqual({ tinted: true, above: false, below: true });
+    }
+  });
+}, 20_000);
+
 test("the showcase changes the real chart, controls, date and palette and fits a phone", async () => {
   await check("", async (page) => {
     await page.getByRole("button", { name: /Search docs/, disabled: false }).waitFor();

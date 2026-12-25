@@ -47,13 +47,7 @@ export function Activity(): ReactElement {
         aria-label={`Daily requests over ${range} days`}
         config={{ requests: { label: "Requests", color: "var(--primary)" } }}
       >
-        <AreaChart data={data} margin={{ left: 10, right: 15, top: 8, bottom: 0 }}>
-          <defs>
-            <linearGradient id="requests-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="var(--primary)" stopOpacity={0.36} />
-              <stop offset="100%" stopColor="var(--primary)" stopOpacity={0.02} />
-            </linearGradient>
-          </defs>
+        <AreaChart data={data} margin={{ left: 24, right: 24, top: 8, bottom: 0 }}>
           <CartesianGrid vertical={false} strokeDasharray="3 4" stroke="var(--border)" />
           <XAxis dataKey="day" tickLine={false} axisLine={false} tickMargin={10} minTickGap={22} />
           <ChartTooltip content={<ChartTooltipContent />} />
@@ -61,7 +55,8 @@ export function Activity(): ReactElement {
             type="monotone"
             strokeWidth={2}
             stroke="var(--primary)"
-            fill="url(#requests-fill)"
+            fill="var(--primary)"
+            fillOpacity={0.1}
             dataKey="requests"
             isAnimationActive={false}
           />
