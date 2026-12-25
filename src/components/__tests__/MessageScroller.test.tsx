@@ -78,7 +78,7 @@ function ServerTranscript({ defaultScrollPosition }: ServerTranscriptProps): Rea
   );
 }
 
-test.each([
+const openingPositions = [
   { position: "start", visibility: "visible", expected: 0, measure: (viewport: HTMLElement) => viewport.scrollTop },
   {
     position: "end",
@@ -94,7 +94,27 @@ test.each([
       viewport.querySelector<HTMLElement>('[data-message-id="server-6"]')!.getBoundingClientRect().top -
       viewport.getBoundingClientRect().top,
   },
-] as const)(
+] as const;
+
+test.each(openingPositions)(
+  "a transcript mounted in a hidden panel opens at $position when revealed",
+  async ({ position, expected, measure }) => {
+    const screen = await render(
+      <div hidden data-testid="panel">
+        <ServerTranscript defaultScrollPosition={position} />
+      </div>,
+    );
+    const panel = screen.getByTestId("panel").element() as HTMLElement;
+    const viewport = panel.querySelector<HTMLElement>('[role="region"]')!;
+    expect(viewport.clientHeight).toBe(0);
+    panel.hidden = false;
+    await expect.poll(() => viewport.clientHeight).toBeGreaterThan(0);
+    await expect.poll(() => measure(viewport)).toBeCloseTo(expected, 0);
+    await expect.poll(() => getComputedStyle(viewport).visibility).toBe("visible");
+  },
+);
+
+test.each(openingPositions)(
   "server markup hydrates its $position opening position",
   async ({ position, visibility, expected, measure }) => {
     await document.fonts.ready;
