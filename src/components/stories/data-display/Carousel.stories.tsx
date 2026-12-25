@@ -481,7 +481,7 @@ export const CustomNavigation: Story = {
           <CarouselControls className="flex-wrap gap-3">
             <CarouselPrevious
               size="content"
-              className={(state) => (state.disabled ? "w-40" : "w-32")}
+              className={(state) => (state.disabled ? "w-44" : "w-40")}
               disabled={isLocked}
               onClick={(event) => {
                 if (isCancelled) event.preventDefault();
@@ -494,7 +494,7 @@ export const CustomNavigation: Story = {
                 Earlier project
               </IconText>
             </CarouselPrevious>
-            <CarouselNext size="content" variant="secondary" className={() => "w-32"} disabled={isLocked}>
+            <CarouselNext size="content" variant="secondary" className={() => "w-40"} disabled={isLocked}>
               <IconText
                 className="text-start"
                 startEnhancer={<ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />}
@@ -532,6 +532,7 @@ export const CustomNavigation: Story = {
     const firstLine = range.getClientRects()[0]!;
     const arrow = later.querySelector("svg")!.getBoundingClientRect();
     await expect(Math.max(firstLine.left - arrow.right, arrow.left - firstLine.right)).toBeLessThanOrEqual(12);
+    await expect(later.getBoundingClientRect().height).toBe(earlier.getBoundingClientRect().height);
     const disabledWidth = earlier.getBoundingClientRect().width;
     await userEvent.click(later);
     await waitFor(() => expect(earlier).toBeEnabled());

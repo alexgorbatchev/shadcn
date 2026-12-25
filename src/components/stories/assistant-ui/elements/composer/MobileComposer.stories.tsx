@@ -1,7 +1,13 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
-import { boundaryContrast, minimumBoundaryContrast } from "../../../../../../.storybook/controlBoundary.js";
+import {
+  boundaryContrast,
+  contrast,
+  minimumBoundaryContrast,
+  paint,
+  surfaceBehind,
+} from "../../../../../../.storybook/controlBoundary.js";
 import { MobileComposer } from "../../../../assistant-ui/elements/MobileComposer.js";
 
 const meta: Meta<typeof MobileComposer> = {
@@ -81,6 +87,11 @@ export const OverflowActions: Story = {
     const last = within(menu).getByRole("menuitem", { name: "Translate" });
     await userEvent.keyboard("{End}");
     await waitFor(() => expect(last).toHaveFocus());
+    const style = getComputedStyle(last);
+    await expect(style.outlineStyle).toBe("solid");
+    await expect(style.outlineWidth).toBe("2px");
+    const fill = paint(style.backgroundColor, surfaceBehind(last));
+    await expect(contrast(paint(style.outlineColor, fill), fill)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
     await userEvent.keyboard("{Enter}");
     await expect(args.onAction).toHaveBeenCalledWith("Translate");
     await waitFor(() => expect(more).toHaveFocus());
