@@ -603,6 +603,9 @@ export const CompactMultiple: Story = {
     const input = canvas.getByRole("combobox", { name: "Technologies" });
     const chips = input.closest("[data-slot=combobox-chips]");
     await expect(chips).not.toBeNull();
+    for (const remove of canvas.getAllByRole("button", { name: "Remove item" })) {
+      await expect(getComputedStyle(remove).borderInlineStartColor).not.toBe("rgba(0, 0, 0, 0)");
+    }
     await expect(chips?.getBoundingClientRect().height).toBe(
       canvas.getByRole("textbox", { name: "Reference control" }).getBoundingClientRect().height,
     );

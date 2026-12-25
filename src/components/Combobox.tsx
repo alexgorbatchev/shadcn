@@ -333,7 +333,7 @@ function ComboboxChip({
       {wrapControlText(children)}
       {showRemove && (
         <ComboboxPrimitive.ChipRemove
-          render={<Button variant="ghost" size="icon-xs" />}
+          render={<Button variant="outline" size="icon-xs" />}
           className="size-tag text-muted-foreground"
           data-slot="combobox-chip-remove"
           aria-label={removeLabel}
@@ -352,9 +352,10 @@ function ComboboxChipsInput({ density, className, ...props }: ComboboxChipsInput
     <ComboboxPrimitive.Input
       data-density={density}
       data-slot="combobox-chip-input"
+      size={props.placeholder?.length || 8}
       className={(state) =>
         cn(
-          "h-tag min-w-16 flex-1 bg-transparent py-0 text-base leading-none text-ellipsis outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed disabled:text-muted-foreground",
+          "h-tag max-w-full min-w-[min(100%,4rem)] flex-auto bg-transparent py-0 text-base leading-none text-ellipsis outline-none placeholder:text-faint-foreground disabled:cursor-not-allowed disabled:text-muted-foreground",
           typeof className === "function" ? className(state) : className,
         )
       }

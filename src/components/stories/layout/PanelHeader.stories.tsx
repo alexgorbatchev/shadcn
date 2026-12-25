@@ -78,6 +78,11 @@ export const Default: Story = {
     await expect(commentButton.getBoundingClientRect().left).toBe(headingBox.left);
     await userEvent.tab();
     await userEvent.tab();
+    await expect(commentButton).toHaveFocus();
+    // Leave visible space beyond the primary action's offset focus outline.
+    await expect(
+      regionButton.getBoundingClientRect().left - commentButton.getBoundingClientRect().right,
+    ).toBeGreaterThanOrEqual(6);
     await userEvent.tab();
     await expect(regionButton).toHaveFocus();
     await userEvent.hover(closeButton);

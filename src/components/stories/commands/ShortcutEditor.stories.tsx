@@ -32,13 +32,13 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const { canvas, body, dialog } = await openEditor(canvasElement);
     const home = dialog.getByRole("button", { name: "Change G then H for Go home" });
-    if (home.closest("li")!.getBoundingClientRect().width < 320) {
-      for (const command of ["Rename", "Go home", "Delete"]) {
-        const label = dialog.getByText(command, { exact: true });
-        const add = dialog.getByRole("button", { name: `Add a shortcut for ${command}` });
-        await expect(add.getBoundingClientRect().top).toBeGreaterThanOrEqual(getFirstLine(label).bottom);
-      }
+    const rename = dialog.getByText("Rename", { exact: true });
+    const add = dialog.getByRole("button", { name: "Add a shortcut for Rename" });
+    const row = add.closest("li")!;
+    if (row.clientWidth >= 240) {
+      await expect(getOffsetFromFirstLine(add, rename)).toBeLessThanOrEqual(2);
     }
+    await expect(add.getBoundingClientRect().left).toBeGreaterThanOrEqual(getFirstLine(rename).right);
     await userEvent.click(home);
     const field = await dialog.findByRole("textbox", { name: "New shortcut for Go home" });
     await waitFor(() => expect(field).toHaveFocus());
@@ -141,6 +141,21 @@ export const Panel: Story = {
     const edge = canvas.getByRole("searchbox").closest("[data-slot=search-field]") ?? canvas.getByRole("searchbox");
     const add = canvas.getByRole("button", { name: "Add a shortcut for Duplicate" });
     await expect(add.getBoundingClientRect().right).toBeCloseTo(edge.getBoundingClientRect().right, 0);
+    const list = add.closest("ul")!;
+    const previousWidth = list.style.width;
+    try {
+      list.style.width = "256px";
+      await expect(getOffsetFromFirstLine(add, canvas.getByText("Duplicate", { exact: true }))).toBeLessThanOrEqual(2);
+      // The larger hit targets extend into the padding beside the list.
+      const bounds = list.getBoundingClientRect();
+      for (const button of within(list).getAllByRole("button")) {
+        const box = button.getBoundingClientRect();
+        expect(box.left).toBeGreaterThanOrEqual(bounds.left);
+        expect(box.right).toBeLessThanOrEqual(bounds.right);
+      }
+    } finally {
+      list.style.width = previousWidth;
+    }
     const optionCommand = canvas.getByText("Set color", { exact: true });
     const optionAdd = canvas.getByRole("button", { name: "Add a shortcut for Set color" });
     await expect(getOffsetFromFirstLine(optionAdd, optionCommand)).toBeLessThanOrEqual(2);

@@ -65,7 +65,10 @@ function PanelHeader({
         )}
       </div>
       {toolbar != null && (
-        <div data-slot="panel-header-toolbar" className="flex min-w-0 flex-wrap items-center gap-control-gap">
+        <div
+          data-slot="panel-header-toolbar"
+          className="flex min-w-0 flex-wrap items-center gap-[max(6px,var(--ag-control-gap))]"
+        >
           {toolbar}
         </div>
       )}
