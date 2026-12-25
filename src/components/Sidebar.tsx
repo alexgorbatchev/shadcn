@@ -517,14 +517,20 @@ function SidebarMenuItem({ density, className, ...props }: ComponentProps<"li"> 
   );
 }
 
+const sidebarActiveMarkerClassName =
+  "data-active:after:pointer-events-none data-active:after:absolute data-active:after:inset-y-1 data-active:after:start-0 data-active:after:border-s-2 data-active:after:border-current";
+
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button relative flex min-h-(--ag-target-min) w-full items-center gap-control-gap overflow-hidden rounded-sm px-control-x py-1 text-start text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] motion-reduce:transition-none group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:size-control! group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:[&>span]:sr-only hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:z-10 focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>svg]:shrink-0 [&>span:last-child]:min-w-0 [&>span:last-child]:overflow-x-clip [&>span:last-child]:overflow-y-visible [&>span:last-child]:text-ellipsis [&>span:last-child]:whitespace-nowrap control-text-trim",
+  cn(
+    "peer/menu-button group/menu-button relative flex min-h-(--ag-target-min) w-full items-center gap-control-gap overflow-hidden rounded-sm px-control-x py-1 text-start text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] motion-reduce:transition-none group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:size-control! group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:[&>span]:sr-only hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:z-10 focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>svg]:shrink-0 [&>span:last-child]:min-w-0 [&>span:last-child]:overflow-x-clip [&>span:last-child]:overflow-y-visible [&>span:last-child]:text-ellipsis [&>span:last-child]:whitespace-nowrap control-text-trim",
+    sidebarActiveMarkerClassName,
+  ),
   {
     variants: {
       variant: {
         default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         outline:
-          "bg-background shadow-[0_0_0_1px_var(--sidebar-border,var(--border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent,var(--accent))] focus-visible:shadow-none",
+          "border border-input bg-background hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:border-sidebar-ring focus-visible:ring-1 focus-visible:ring-inset",
       },
       size: {
         default: "h-control text-sm",
@@ -759,7 +765,8 @@ function SidebarMenuSubButton({
     props: mergeProps<"a">(
       {
         className: cn(
-          "flex h-control-sm min-h-(--ag-target-min) min-w-0 items-center gap-control-gap overflow-hidden rounded-sm px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>span:last-child]:min-w-0 [&>span:last-child]:overflow-x-clip [&>span:last-child]:overflow-y-visible [&>span:last-child]:text-ellipsis [&>span:last-child]:whitespace-nowrap [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground control-text-trim",
+          "relative flex h-control-sm min-h-(--ag-target-min) min-w-0 items-center gap-control-gap overflow-hidden rounded-sm px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground [&>span:last-child]:min-w-0 [&>span:last-child]:overflow-x-clip [&>span:last-child]:overflow-y-visible [&>span:last-child]:text-ellipsis [&>span:last-child]:whitespace-nowrap [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground control-text-trim",
+          sidebarActiveMarkerClassName,
           className,
         ),
         children: wrapControlText(children),

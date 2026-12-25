@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { CommandButton } from "../../shortcuts/CommandButton";
 import { ShortcutEditor, ShortcutEditorPanel } from "../../shortcuts/ShortcutEditor";
-import { getOffsetFromFirstLine } from "../geometry";
+import { getFirstLine, getOffsetFromFirstLine } from "../geometry";
 import { CommandStory } from "./helpers";
 
 const meta: Meta<typeof ShortcutEditor> = {
@@ -31,7 +31,15 @@ async function openEditor(canvasElement: HTMLElement) {
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const { canvas, body, dialog } = await openEditor(canvasElement);
-    await userEvent.click(dialog.getByRole("button", { name: "Change G then H for Go home" }));
+    const home = dialog.getByRole("button", { name: "Change G then H for Go home" });
+    if (home.closest("li")!.getBoundingClientRect().width < 320) {
+      for (const command of ["Rename", "Go home", "Delete"]) {
+        const label = dialog.getByText(command, { exact: true });
+        const add = dialog.getByRole("button", { name: `Add a shortcut for ${command}` });
+        await expect(add.getBoundingClientRect().top).toBeGreaterThanOrEqual(getFirstLine(label).bottom);
+      }
+    }
+    await userEvent.click(home);
     const field = await dialog.findByRole("textbox", { name: "New shortcut for Go home" });
     await waitFor(() => expect(field).toHaveFocus());
     await expect(dialog.getByRole("button", { name: "Save" })).toBeDisabled();

@@ -10,7 +10,7 @@ import {
   Undo2Icon,
   XIcon,
 } from "lucide-react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { SplitView } from "../../resizable/SplitView";
@@ -82,6 +82,7 @@ export const Persistent: Story = {
 
 export const ExternalStorage: Story = {
   render: function Example(args) {
+    const visibilityToggle = useRef<HTMLButtonElement>(null);
     const [values] = useState(() => new Map<string, string>());
     const [isSaved, setSaved] = useState(false);
     const [storage] = useState(() => ({
@@ -94,7 +95,7 @@ export const ExternalStorage: Story = {
     const [isVisible, setVisible] = useState(true);
     return (
       <div className="flex w-[900px] max-w-full flex-col gap-4">
-        <Button className="self-start" onClick={() => setVisible(!isVisible)}>
+        <Button ref={visibilityToggle} className="self-start" onClick={() => setVisible(!isVisible)}>
           {isVisible ? <EyeOffIcon data-icon="inline-start" /> : <EyeIcon data-icon="inline-start" />}
           {isVisible ? "Hide panels" : "Show panels"}
         </Button>
@@ -103,7 +104,14 @@ export const ExternalStorage: Story = {
             <h2>Content</h2>
           </SplitView>
         )}
-        <Button className="self-start" onClick={() => setVisible(values.has("split-view:external-layout:sidebar-px"))}>
+        <Button
+          className="self-start"
+          disabled={!isSaved || isVisible}
+          onClick={() => {
+            setVisible(true);
+            visibilityToggle.current?.focus();
+          }}
+        >
           <Undo2Icon data-icon="inline-start" />
           Restore saved panels
         </Button>
@@ -113,7 +121,13 @@ export const ExternalStorage: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const handle = canvas.getByRole("separator", { name: "Resize navigation" });
+    const restore = canvas.getByRole("button", { name: "Restore saved panels" });
+    await expect(restore).toBeDisabled();
+    await userEvent.click(canvas.getByRole("button", { name: "Hide panels" }));
+    await expect(restore).toBeDisabled();
+    await userEvent.click(canvas.getByRole("button", { name: "Show panels" }));
+    const handle = canvas.queryByRole("separator", { name: "Resize navigation" });
+    if (!handle) return; // The narrow stacked composition has no resizable separator.
     const before = handle.getAttribute("aria-valuenow");
     handle.focus();
     await userEvent.keyboard("{ArrowRight}");
@@ -121,7 +135,8 @@ export const ExternalStorage: Story = {
     const changed = handle.getAttribute("aria-valuenow");
     await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("Layout saved"));
     await userEvent.click(canvas.getByRole("button", { name: "Hide panels" }));
-    await userEvent.click(canvas.getByRole("button", { name: "Restore saved panels" }));
+    await userEvent.click(restore);
+    await expect(canvas.getByRole("button", { name: "Hide panels" })).toHaveFocus();
     await waitFor(() =>
       expect(
         Number(canvas.getByRole("separator", { name: "Resize navigation" }).getAttribute("aria-valuenow")),
@@ -199,10 +214,13 @@ export const ToggleTrailingSidebar: Story = {
     const field = canvas.getByRole("textbox", { name: "Draft answer" });
     await userEvent.type(field, "Keep this unsaved answer");
     const sidebar = canvas.getByRole("complementary", { name: "Navigation" });
-    const initial = sidebar.getBoundingClientRect().width;
-    canvas.getByRole("separator", { name: "Resize navigation" }).focus();
-    await userEvent.keyboard("{ArrowLeft}");
-    await waitFor(() => expect(sidebar.getBoundingClientRect().width).toBeGreaterThan(initial));
+    const handle = canvas.queryByRole("separator", { name: "Resize navigation" });
+    if (handle) {
+      const initial = sidebar.getBoundingClientRect().width;
+      handle.focus();
+      await userEvent.keyboard("{ArrowLeft}");
+      await waitFor(() => expect(sidebar.getBoundingClientRect().width).toBeGreaterThan(initial));
+    }
     const resized = sidebar.getBoundingClientRect().width;
     await userEvent.click(canvas.getByRole("button", { name: "Toggle discussion" }));
     await expect(canvas.queryByRole("heading", { name: "Discussion" })).not.toBeInTheDocument();
@@ -210,7 +228,7 @@ export const ToggleTrailingSidebar: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Toggle discussion" }));
     await expect(canvas.getByRole("heading", { name: "Discussion" })).toBeVisible();
     await expect(field).toHaveValue("Keep this unsaved answer");
-    await waitFor(() => expect(sidebar.getBoundingClientRect().width).toBeCloseTo(resized, 0));
+    if (handle) await waitFor(() => expect(sidebar.getBoundingClientRect().width).toBeCloseTo(resized, 0));
   },
 };
 

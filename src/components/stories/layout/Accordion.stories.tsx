@@ -235,7 +235,7 @@ export const DynamicContent: Story = {
               Show more details
             </Button>
             {hasMore && (
-              <p className="mt-control-gap">
+              <p className="mt-3">
                 Additional details.
                 <br />
                 Second line.
@@ -256,12 +256,15 @@ export const DynamicContent: Story = {
     const canvas = within(canvasElement);
     const panel = canvas.getByRole("region", { name: "Details" });
     const initialHeight = panel.getBoundingClientRect().height;
-    await userEvent.click(canvas.getByRole("button", { name: "Show more details" }));
+    const button = canvas.getByRole("button", { name: "Show more details" });
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(panel.getBoundingClientRect().height).toBeGreaterThan(initialHeight));
     const paragraph = within(panel).getByText(/Additional details/);
-    const button = canvas.getByRole("button", { name: "Show more details" });
     await expect(paragraph.getBoundingClientRect().top - button.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(
-      4,
+      8,
     );
     await waitFor(() =>
       expect(paragraph.getBoundingClientRect().bottom).toBeLessThanOrEqual(panel.getBoundingClientRect().bottom),

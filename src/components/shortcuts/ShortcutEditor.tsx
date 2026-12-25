@@ -90,7 +90,7 @@ function ShortcutForm({ row: { entry, label }, current, onSave, onClose }: IShor
   };
 
   return (
-    <div data-slot="shortcut-form" className="flex w-full flex-col gap-2">
+    <div data-slot="shortcut-form" className="col-span-full flex w-full flex-col gap-2">
       <div className="flex flex-wrap items-center gap-2">
         <div className="min-w-40 flex-1">
           <ShortcutInput
@@ -219,7 +219,7 @@ export function ShortcutEditorPanel(): ReactElement {
               <Text render={<h3 />} size="xs" tone="muted" weight="medium">
                 {heading}
               </Text>
-              <ul className="divide-y divide-border">
+              <ul className="@container/shortcuts divide-y divide-border">
                 {rows.map((row) => {
                   const { entry, label } = row;
                   const isChanged = keymap[entry.id] !== undefined;
@@ -227,10 +227,14 @@ export function ShortcutEditorPanel(): ReactElement {
                     <li
                       key={entry.id}
                       data-command-id={entry.id}
-                      className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 py-1.5"
+                      className="grid min-w-0 items-start gap-x-4 gap-y-1 py-1.5 @min-[20rem]/shortcuts:grid-cols-[minmax(8rem,1fr)_minmax(0,max-content)]"
                     >
-                      <span className="flex min-w-0 flex-1 basis-32 flex-col">
-                        <Text render={<span />} size="sm" className="pt-[max(0px,calc((var(--ag-control-h)-1lh)/2))]">
+                      <span className="flex min-w-0 flex-col">
+                        <Text
+                          render={<span />}
+                          size="sm"
+                          className="@min-[20rem]/shortcuts:pt-[max(0px,calc((var(--ag-control-h)-1lh)/2))]"
+                        >
                           {label}
                         </Text>
                         {entry.options && words.length === 0 && (
@@ -239,7 +243,7 @@ export function ShortcutEditorPanel(): ReactElement {
                           </Text>
                         )}
                       </span>
-                      <span className="ms-auto flex flex-wrap items-center justify-end gap-1">
+                      <span className="flex min-w-0 flex-wrap items-center justify-end gap-1">
                         {entry.shortcuts.map((shortcut) => (
                           <Button
                             key={shortcut}

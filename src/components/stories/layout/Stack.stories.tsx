@@ -207,7 +207,7 @@ export const GrowingPane: Story = {
     <Stack {...args}>
       <Text>Fixed</Text>
       <Stack grow render={<section aria-label="Remaining space" />}>
-        <Text truncate>A very long description that must shrink to the remaining width instead of overflowing</Text>
+        <Text>A long description wraps within the remaining space instead of overflowing the row.</Text>
       </Stack>
     </Stack>
   ),
@@ -215,7 +215,7 @@ export const GrowingPane: Story = {
     const pane = within(canvasElement).getByRole("region", { name: "Remaining space" });
     const canvas = within(canvasElement);
     const fixed = canvas.getByText("Fixed").getBoundingClientRect();
-    const text = canvas.getByText(/A very long description/).getBoundingClientRect();
+    const text = canvas.getByText(/A long description/).getBoundingClientRect();
     const container = pane.parentElement!;
     const bounds = container.getBoundingClientRect();
     const inset = getComputedStyle(container);

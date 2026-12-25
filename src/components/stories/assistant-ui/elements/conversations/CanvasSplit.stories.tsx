@@ -89,7 +89,10 @@ function panesOf(canvasElement: HTMLElement): { root: DOMRect; thread: HTMLEleme
 export const FillSideBySide: Story = {
   decorators: [
     (Story) => (
-      <div className="relative left-1/2 h-[400px] w-[min(960px,calc(100vw-3rem))] -translate-x-1/2" data-scroll="none">
+      <div
+        className="relative left-1/2 h-[504px] w-[min(960px,calc(100vw-3rem))] -translate-x-1/2 min-[816px]:h-[400px]"
+        data-scroll="none"
+      >
         <Story />
       </div>
     ),
@@ -98,18 +101,23 @@ export const FillSideBySide: Story = {
   play: async ({ canvasElement }) => {
     const { root, thread, body } = panesOf(canvasElement);
     await expect(root.width).toBeLessThanOrEqual(canvasElement.ownerDocument.documentElement.clientWidth);
-    await expect(root.height).toBeCloseTo(400, 0);
     const threadBounds = thread.getBoundingClientRect();
     if (canvasElement.ownerDocument.documentElement.clientWidth >= 816) {
       await expect(root.width).toBeGreaterThanOrEqual(768);
+      await expect(root.height).toBeCloseTo(400, 0);
       await expect(threadBounds.width).toBeGreaterThanOrEqual(320);
       await expect(threadBounds.width).toBeLessThanOrEqual(440);
       await expect(threadBounds.height).toBeCloseTo(400, 0);
       await expect(body.getBoundingClientRect().left).toBeGreaterThanOrEqual(threadBounds.right - 1);
     } else {
       await expect(body.getBoundingClientRect().top).toBeGreaterThanOrEqual(threadBounds.bottom);
+      await expect(within(thread).getByText("Message 5").getBoundingClientRect().bottom).toBeLessThan(
+        threadBounds.bottom,
+      );
     }
     await expect(body.getBoundingClientRect().bottom).toBeCloseTo(root.bottom, 0);
+    // The keyboard focus frame sits beyond the last visible row of the scroll viewport.
+    await expect(body.offsetHeight - body.clientHeight - body.clientTop).toBeGreaterThanOrEqual(2);
     await expect(thread.scrollHeight).toBeGreaterThan(thread.clientHeight);
     await expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
     body.scrollTop = body.scrollHeight;

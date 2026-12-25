@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { ActivityIcon, HomeIcon, PlayIcon, SearchIcon, SettingsIcon, UserIcon } from "lucide-react";
+import { useState } from "react";
 import { expect, fn, within, waitFor } from "storybook/test";
 import { AnalyticsProvider } from "../../analytics/index.js";
 import { ClientRouterLink } from "../helpers";
@@ -117,12 +118,36 @@ export const Scrolling: Story = {
 };
 
 export const RouterLinks: Story = {
-  args: {
-    navigation: [
-      { id: "plans", label: "Plans", render: <ClientRouterLink to="/plans" onNavigate={navigate} />, active: true },
-      { id: "settings", label: "Settings", render: <ClientRouterLink to="/settings" onNavigate={navigate} /> },
-      { id: "help", label: "Help", href: "#help" },
-    ],
+  render: function RouterExample(args) {
+    const [route, setRoute] = useState("/plans");
+    const titles = [
+      { id: "plans", label: "Plans" },
+      { id: "settings", label: "Settings" },
+    ];
+    const onNavigate = (destination: string): void => {
+      navigate(destination);
+      setRoute(destination);
+    };
+    return (
+      <AppShell
+        {...args}
+        navigation={[
+          ...titles.map(({ id, label }) => ({
+            id,
+            label,
+            render: <ClientRouterLink to={`/${id}`} onNavigate={onNavigate} />,
+            active: route === `/${id}`,
+          })),
+          { id: "help", label: "Help", href: "#help" },
+        ]}
+      >
+        {route === "/plans" ? (
+          <PageHeader title="Plans" description="Review the plans for your workspace." />
+        ) : (
+          <PageHeader title="Settings" description="Manage your workspace preferences." />
+        )}
+      </AppShell>
+    );
   },
   decorators: [
     (Story) => (
@@ -132,17 +157,22 @@ export const RouterLinks: Story = {
     ),
   ],
   play: async ({ canvasElement, userEvent }) => {
-    const navigation = within(within(canvasElement).getByRole("navigation", { name: "Primary navigation" }));
+    const canvas = within(canvasElement);
+    const navigation = within(canvas.getByRole("navigation", { name: "Primary navigation" }));
     const plans = navigation.getByRole("link", { name: "Plans" });
     const settings = navigation.getByRole("link", { name: "Settings" });
     await expect(plans).toHaveAttribute("href", "/plans");
     await expect(plans).toHaveAttribute("data-router-link");
     await expect(plans).toHaveAttribute("aria-current", "page");
     await expect(plans).toHaveAttribute("data-active");
+    await expect(canvas.getByRole("heading", { name: "Plans" })).toBeVisible();
     await expect(settings).not.toHaveAttribute("aria-current");
     await expect(navigation.getByRole("link", { name: "Help" })).not.toHaveAttribute("data-router-link");
     await userEvent.click(settings);
     await expect(navigate).toHaveBeenCalledWith("/settings");
+    await expect(settings).toHaveAttribute("aria-current", "page");
+    await expect(plans).not.toHaveAttribute("aria-current");
+    await expect(canvas.getByRole("heading", { name: "Settings" })).toBeVisible();
     await waitFor(() =>
       expect(trackNavigation).toHaveBeenCalledWith(
         expect.objectContaining({ name: "ui.activate", component: "AppShell" }),
@@ -425,11 +455,12 @@ export const PhoneTabs: Story = {
 export const PhoneTabsOnHiddenDestination: Story = {
   args: {
     navigation: [
-      { id: "home", label: "Home", href: "#home" },
+      { id: "home", label: "Home", href: "#home", icon: <HomeIcon /> },
       { id: "settings", label: "Settings", href: "#settings", active: true },
     ],
     topBar: false,
     header: "Settings",
+    children: <PageHeader title="Workspace settings" description="Manage your workspace preferences." />,
     tabs: ["home"],
   },
   globals: { viewport: { value: "phone", isRotated: false } },
@@ -439,6 +470,7 @@ export const PhoneTabsOnHiddenDestination: Story = {
     // A header keeps the top bar on narrow screens, without the sidebar toggle.
     await expect(main.querySelector("header")).toBeVisible();
     await expect(within(main.querySelector("header")!).getByText("Settings")).toBeVisible();
+    await expect(canvas.getByRole("heading", { name: "Workspace settings" })).toBeVisible();
     await expect(canvas.queryByRole("button", { name: "Toggle Sidebar" })).toBeNull();
     const more = canvas.getByRole("button", { name: "More" });
     await expect(more).toHaveAttribute("data-active");

@@ -1,5 +1,6 @@
 import { assertSidebarLayoutCycle } from "./helpers";
 import { assertLayoutContained } from "../../../../.storybook/assertLayoutContained";
+import { boundaryContrast, minimumBoundaryContrast } from "../../../../.storybook/controlBoundary";
 import type { Input } from "@base-ui/react/input";
 import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -61,12 +62,12 @@ import { getFirstLine, getOffsetFromFirstLine } from "../geometry";
 
 type LayoutProps = ComponentProps<typeof Sidebar>;
 
-function Toolbar(): ReactElement {
+function Toolbar({ alwaysVisible }: { alwaysVisible: boolean }): ReactElement {
   const { state, openMobile, isMobile, setOpen, setOpenMobile } = useSidebar();
   return (
     <div className="flex min-w-0 flex-col items-start gap-2 p-2">
-      <SidebarTrigger />
-      <div className="flex flex-wrap gap-2">
+      <SidebarTrigger className={alwaysVisible ? "max-md:hidden" : undefined} />
+      <div className={cn("flex flex-wrap gap-2", alwaysVisible && "max-md:hidden")}>
         <Button onClick={() => setOpen(false)}>
           <Minimize2Icon data-icon="inline-start" />
           Collapse desktop
@@ -75,15 +76,23 @@ function Toolbar(): ReactElement {
           <Maximize2Icon data-icon="inline-start" />
           Expand desktop
         </Button>
-        <Button onClick={() => setOpenMobile(true)}>
-          <PanelLeftOpenIcon data-icon="inline-start" />
-          Open mobile
-        </Button>
+        {!alwaysVisible && (
+          <Button onClick={() => setOpenMobile(true)}>
+            <PanelLeftOpenIcon data-icon="inline-start" />
+            Open mobile
+          </Button>
+        )}
       </div>
       <output aria-label="Sidebar state" className="min-w-0 wrap-anywhere">
         <span className="block">Viewport: {isMobile ? "Mobile" : "Desktop"}</span>
-        <span className="block">Desktop navigation: {state === "expanded" ? "Expanded" : "Collapsed"}</span>
-        <span className="block">Mobile navigation: {openMobile ? "Open" : "Closed"}</span>
+        {alwaysVisible ? (
+          <span className="block">Navigation: Always visible</span>
+        ) : (
+          <>
+            <span className="block">Desktop navigation: {state === "expanded" ? "Expanded" : "Collapsed"}</span>
+            <span className="block">Mobile navigation: {openMobile ? "Open" : "Closed"}</span>
+          </>
+        )}
       </output>
     </div>
   );
@@ -170,7 +179,7 @@ function Layout(args: LayoutProps): ReactElement {
         <SidebarRail aria-label="Toggle navigation rail" />
       </Sidebar>
       <SidebarInset>
-        <Toolbar />
+        <Toolbar alwaysVisible={args.collapsible === "none"} />
       </SidebarInset>
     </>
   );
@@ -385,6 +394,8 @@ export const NativeRenderContracts: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const destination = canvas.getByRole("link", { name: "Custom destination" });
+    const action = canvas.getByRole("button", { name: "Native action" });
+    await expect(boundaryContrast(action)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
     await expect(destination).toHaveAttribute("aria-current", "page");
     await userEvent.click(canvas.getByRole("button", { name: "Focus destination" }));
     await expect(destination).toHaveFocus();
@@ -393,7 +404,7 @@ export const NativeRenderContracts: Story = {
         "Custom destination",
       ),
     );
-    await userEvent.click(canvas.getByRole("button", { name: "Native action" }));
+    await userEvent.click(action);
     await expect(canvas.getByRole("status", { name: "Action result" })).toHaveTextContent("Action selected");
     await userEvent.click(canvas.getByRole("button", { name: "Native group action" }));
     await expect(canvas.getByRole("status", { name: "Action result" })).toHaveTextContent("Group selected");
@@ -464,7 +475,9 @@ export const NonCollapsible: Story = {
     const canvas = within(canvasElement);
     const panel = canvas.getByRole("complementary", { name: "Project navigation" });
     const width = panel.getBoundingClientRect().width;
-    await userEvent.click(canvas.getByRole("button", { name: "Toggle Sidebar" }));
+    const toggle = canvas.queryByRole("button", { name: "Toggle Sidebar" });
+    if (toggle) await userEvent.click(toggle);
+    await expect(canvas.getByRole("status", { name: "Sidebar state" })).toHaveTextContent("Navigation: Always visible");
     await expect(canvas.getByRole("link", { name: "Documents" })).toBeVisible();
     await expect(panel.getBoundingClientRect().width).toBe(width);
   },
@@ -504,7 +517,7 @@ export const NestedTheme: Story = {
   globals: { theme: "dark", preset: "default" },
   render: (args) => (
     <div data-theme="light" data-testid="Sidebar--nested-theme" className="bg-background text-foreground">
-      <SidebarProvider>
+      <SidebarProvider className="max-md:flex-col">
         <Layout {...args} />
       </SidebarProvider>
     </div>
@@ -515,6 +528,7 @@ export const NestedTheme: Story = {
     const panel = canvas.getByRole("complementary", { name: "Project navigation" });
     await expect(themed).not.toBe(getComputedStyle(canvasElement.ownerDocument.body).backgroundColor);
     await expect(getComputedStyle(panel).backgroundColor).toBe(themed);
+    await assertLayoutContained(canvasElement);
   },
 };
 

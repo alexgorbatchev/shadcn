@@ -41,6 +41,10 @@ export const Horizontal: Story = {
     await expect(separator).toHaveAttribute("aria-orientation", isNarrow ? "horizontal" : "vertical");
     await userEvent.tab();
     await expect(separator).toHaveFocus();
+    const grip = separator.querySelector<HTMLElement>("[data-slot=resizable-handle-grip]")!;
+    await waitFor(() =>
+      expect(getComputedStyle(grip).backgroundColor).toBe(getComputedStyle(separator, "::before").backgroundColor),
+    );
     const primary = canvasElement.querySelector<HTMLElement>('[data-slot="resizable-panel"]');
     const dimension = isNarrow ? "height" : "width";
     const initialSize = primary?.getBoundingClientRect()[dimension] ?? 0;
