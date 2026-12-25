@@ -1,7 +1,7 @@
 import { Button } from "../../Button.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
-import { FileTextIcon, ImageIcon, PaperclipIcon, type LucideIcon } from "lucide-react";
+import { ArrowUpRightIcon, FileTextIcon, ImageIcon, PaperclipIcon, type LucideIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { field } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
@@ -31,6 +31,7 @@ export function MessageAttachments({ attachments, onOpen, ...props }: IMessageAt
       {attachments.map((item) => {
         const KindIcon = KIND_ICONS[item.kind];
         const thumbnail = item.kind === "image" ? item.image : undefined;
+        const EndIcon = onOpen ? ArrowUpRightIcon : thumbnail ? KindIcon : undefined;
         const content = (
           <span className="flex w-full min-w-0 items-start gap-2.5">
             <span
@@ -52,9 +53,9 @@ export function MessageAttachments({ attachments, onOpen, ...props }: IMessageAt
                 {item.pages !== undefined && ` · ${item.pages} pages`}
               </span>
             </span>
-            {thumbnail ? (
+            {EndIcon ? (
               <RowIcon text="base">
-                <KindIcon aria-hidden="true" className="size-4 text-muted-foreground" />
+                <EndIcon aria-hidden="true" className="size-4 text-muted-foreground" />
               </RowIcon>
             ) : null}
           </span>

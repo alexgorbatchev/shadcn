@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import image from "../fixtures/sample.svg?url";
 import { MessageAttachments } from "../../../../assistant-ui/elements/MessageAttachments.js";
-import { expectCentredOn, expectInside, expectSameStart } from "../geometry.js";
+import { expectCentredOn, expectInOrder, expectInside, expectSameStart } from "../geometry.js";
 const meta: Meta<typeof MessageAttachments> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/MessageAttachments",
   component: MessageAttachments,
@@ -34,6 +34,10 @@ export const Open: Story = {
       const row = canvas.getByRole("button", { name: new RegExp(name) });
       await expectInside(canvas.getByText(name), row);
       await expectInside(canvas.getByText(size), row);
+      const open = Array.from(row.querySelectorAll("svg")).at(-1)!;
+      await expectInOrder(canvas.getByText(name), open);
+      await expectInside(open, row);
+      await expectCentredOn(open, canvas.getByText(name));
     }
     await expectInside(canvasElement.querySelector("img")!, canvas.getByRole("button", { name: /Preview/ }));
     await expectSameStart(...["Preview", "Report.pdf", "Archive.zip"].map((name) => canvas.getByText(name)));
