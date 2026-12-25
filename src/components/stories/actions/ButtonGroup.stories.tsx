@@ -39,6 +39,16 @@ import {
   PopoverDescription,
 } from "../../Popover";
 import { fixture_runtimes } from "../fixtures";
+import { boundaryContrast, minimumBoundaryContrast } from "../../../../.storybook/controlBoundary";
+
+async function expectGroupFocus(control: HTMLElement): Promise<void> {
+  await expect(control).toHaveFocus();
+  const style = getComputedStyle(control);
+  await expect(style.outlineStyle).toBe("solid");
+  await expect(Number.parseFloat(style.outlineWidth)).toBe(2);
+  await expect(Number.parseFloat(style.outlineOffset)).toBe(1);
+  await expect(boundaryContrast(control)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+}
 
 const onSave = fn();
 const meta: Meta<typeof ButtonGroup> = {
@@ -101,7 +111,7 @@ export const Horizontal: Story = {
     await userEvent.click(group.getByRole("button", { name: "Save" }));
     await expect(onSave).toHaveBeenCalledOnce();
     await userEvent.tab();
-    await expect(group.getByRole("button", { name: "More" })).toHaveFocus();
+    await expectGroupFocus(group.getByRole("button", { name: "More" }));
   },
 };
 export const Vertical: Story = { ...Horizontal, args: { orientation: "vertical" } };
@@ -293,7 +303,10 @@ export const SmallButtons: Story = {
           Archive
         </Button>
       </ButtonGroup>
-      <Button variant="outline">Default size</Button>
+      <Button variant="outline">
+        <SaveIcon aria-hidden="true" data-icon="inline-start" />
+        Default size
+      </Button>
     </div>
   ),
   play: async ({ canvasElement, userEvent }) => {
@@ -322,7 +335,10 @@ export const LargeButtons: Story = {
           Archive
         </Button>
       </ButtonGroup>
-      <Button variant="outline">Default size</Button>
+      <Button variant="outline">
+        <SaveIcon aria-hidden="true" data-icon="inline-start" />
+        Default size
+      </Button>
     </div>
   ),
   play: async ({ canvasElement, userEvent }) => {
@@ -379,7 +395,7 @@ export const SplitDropdown: Story = {
     await userEvent.keyboard("{Enter}");
     await expect(canvas.getByRole("status", { name: "Save result" })).toHaveTextContent("Saved as copy");
     await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
-    await expect(trigger).toHaveFocus();
+    await expectGroupFocus(trigger);
   },
 };
 

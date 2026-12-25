@@ -9,11 +9,13 @@ import {
   ChevronDownIcon,
   CommandIcon,
   CornerDownLeftIcon,
+  FocusIcon,
   ImportIcon,
   LockOpenIcon,
   LogInIcon,
   RefreshCwIcon,
   SaveIcon,
+  ScanTextIcon,
   SendIcon,
   XIcon,
 } from "lucide-react";
@@ -21,6 +23,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Colla
 import { Alert, AlertDescription } from "../../Alert";
 import { Kbd } from "../../Kbd";
 import { Input } from "../../Input";
+import { IconText } from "../../IconText";
 import {
   boundaryContrast,
   focusIndicatorContrasts,
@@ -160,7 +163,23 @@ export const Plain: Story = {
     await expect(getComputedStyle(button).backgroundColor).toBe("rgba(0, 0, 0, 0)");
   },
 };
-export const Destructive: Story = { tags: ["visual"], ...Default, args: { variant: "destructive" } };
+export const Destructive: Story = {
+  ...Default,
+  args: { variant: "destructive" },
+  play: async ({ canvasElement, args, userEvent }) => {
+    const button = within(canvasElement).getByRole("button", { name: "Save changes" });
+    const restingBorder = getComputedStyle(button).borderTopColor;
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    await waitFor(() => expect(button.getAnimations()).toHaveLength(0));
+    await expect(getComputedStyle(button).borderTopColor).toBe(restingBorder);
+    const contrasts = focusIndicatorContrasts(button);
+    await expect(contrasts).toHaveLength(3);
+    await expect(Math.min(...contrasts)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+    await userEvent.keyboard(" {Enter}");
+    await expect(args.onClick).toHaveBeenCalledTimes(2);
+  },
+};
 export const Success: Story = { ...Default, args: { variant: "success" } };
 export const Warning: Story = { ...Default, args: { variant: "warning" } };
 export const Link: Story = { ...Default, args: { variant: "link" } };
@@ -217,6 +236,7 @@ export const Loading: Story = {
 export const LoadingWithIcon: Story = {
   render: function Example({ onClick }): ReactElement {
     const [isLoading, setIsLoading] = useState(false);
+    const startLoading = () => setIsLoading(true);
     return (
       <div className="flex flex-col items-start gap-2">
         <div className="flex gap-2">
@@ -224,7 +244,7 @@ export const LoadingWithIcon: Story = {
             loading={isLoading}
             onClick={(event) => {
               onClick?.(event);
-              setIsLoading(true);
+              startLoading();
             }}
           >
             <RefreshCwIcon data-testid="Button--leading" data-icon="inline-start" />
@@ -236,14 +256,14 @@ export const LoadingWithIcon: Story = {
             Finish
           </Button>
         </div>
-        <Button loading={isLoading} size="icon-xs" variant="ghost" aria-label="Reconnect">
+        <Button loading={isLoading} size="icon-xs" variant="outline" aria-label="Reconnect" onClick={startLoading}>
           <RefreshCwIcon data-testid="Button--only" />
         </Button>
-        <Button loading={isLoading} size="sm" variant="outline">
+        <Button loading={isLoading} size="sm" variant="outline" onClick={startLoading}>
           <RefreshCwIcon data-testid="Button--unmarked" />
           Refresh
         </Button>
-        <Button loading={isLoading} size="sm" variant="outline" aria-label="Sync">
+        <Button loading={isLoading} size="sm" variant="outline" aria-label="Sync" onClick={startLoading}>
           <RefreshCwIcon data-testid="Button--sole" />
         </Button>
       </div>
@@ -284,6 +304,12 @@ export const LoadingWithIcon: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Finish" }));
     await expect(button).not.toHaveAttribute("aria-busy");
     await expect(canvas.getByTestId("Button--leading")).toBeVisible();
+    await userEvent.tab();
+    await expect(iconButton).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    await expect(iconButton).toHaveAttribute("aria-busy", "true");
+    await expect(iconButton).toHaveFocus();
+    await userEvent.click(canvas.getByRole("button", { name: "Finish" }));
   },
 };
 /** Submitting again, by the button or by Enter in a field, waits until the first submission finishes. */
@@ -597,10 +623,12 @@ export const ContentHeight: Story = {
   ],
   render: (args) => (
     <Button {...args}>
-      <span className="flex min-w-0 flex-col items-start">
+      <IconText startEnhancer={<ScanTextIcon aria-hidden="true" data-icon="inline-start" />}>
         <span>Use selected context</span>
-        <span>Include the current page and annotations</span>
-      </span>
+        <span className="mt-1 block text-xs font-normal text-muted-foreground">
+          Include the current page and annotations
+        </span>
+      </IconText>
     </Button>
   ),
   play: async ({ canvasElement, args, userEvent }) => {
@@ -624,6 +652,7 @@ export const OutlineInsideDestructiveAlert: Story = {
   render: (args) => (
     <div className="flex flex-col gap-3">
       <Button type="button" variant="outline" size="sm">
+        <RefreshCwIcon aria-hidden="true" data-icon="inline-start" />
         Baseline outline
       </Button>
       <Alert variant="destructive">
@@ -699,6 +728,7 @@ export const FocusIndicatorDark: Story = {
     <div className="flex flex-wrap items-center gap-4 p-panel">
       {filledVariants.map((variant) => (
         <Button key={variant} variant={variant}>
+          <FocusIcon aria-hidden="true" data-icon="inline-start" />
           {`Focus ${variant}`}
         </Button>
       ))}

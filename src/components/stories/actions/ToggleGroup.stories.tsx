@@ -7,6 +7,7 @@ import { useState } from "react";
 import { AnalyticsProvider } from "../../analytics/index.js";
 import { Button } from "../../Button.js";
 import { CheckIcon } from "lucide-react";
+import { contrast, minimumBoundaryContrast, paint, surfaceBehind } from "../../../../.storybook/controlBoundary";
 
 const trackRequiredChange = fn();
 const submitRequiredForm = fn();
@@ -92,6 +93,7 @@ export const RequiredSingle: Story = {
   },
 };
 export const RequiredControlled: Story = {
+  args: { variant: "outline" },
   beforeEach: () => {
     submitRequiredForm.mockClear();
   },
@@ -132,6 +134,10 @@ export const RequiredControlled: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Italic" }));
     await userEvent.keyboard("{Enter}");
     await expect(canvas.getByRole("button", { name: "Italic" })).toHaveAttribute("aria-pressed", "true");
+    const bold = canvas.getByRole("button", { name: "Bold" });
+    const surface = surfaceBehind(bold);
+    const border = paint(getComputedStyle(bold).borderTopColor, surface);
+    await expect(contrast(border, surface)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
     await expect(args.onValueChange).toHaveBeenLastCalledWith(["italic"], expect.anything());
     await expect(args.onValueChange).toHaveBeenCalledTimes(1);
     await expect(submitRequiredForm).not.toHaveBeenCalled();

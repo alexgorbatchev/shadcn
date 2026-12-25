@@ -33,7 +33,7 @@ const buttonVariants = cva(
           "border-input bg-muted text-foreground hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_10%)]",
         ghost: "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground ",
         destructive:
-          "border-destructive bg-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground focus-visible:border-destructive/40 focus-visible:ring-destructive",
+          "border-destructive bg-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-1 focus-visible:ring-offset-background",
         success:
           "bg-success text-success-foreground hover:bg-success/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         warning:

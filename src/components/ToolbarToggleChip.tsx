@@ -134,7 +134,7 @@ export function ToolbarToggleChip({
       className={cn(
         buttonVariants({ variant: "outline", size: hideLabel ? "icon-sm" : "sm" }),
         "bg-secondary/70 text-muted-foreground hover:text-foreground",
-        "data-disabled:focus-visible:border-ring",
+        "data-disabled:focus-visible:border-muted-foreground data-disabled:focus-visible:ring-2",
         !hideLabel && "gap-control-gap ps-control-icon-x",
         "data-[pressed=true]:border-primary data-[pressed=true]:bg-primary/15 data-[pressed=true]:text-foreground",
         "data-[pressed=mixed]:border-dashed data-[pressed=mixed]:border-primary data-[pressed=mixed]:bg-primary/5 data-[pressed=mixed]:text-foreground",

@@ -96,5 +96,6 @@ export const StaysNearShortSelection: Story = {
       expect(rect.top - selected.bottom).toBeLessThan(12);
     });
     doc.getSelection()?.removeAllRanges();
+    await waitFor(() => expect(canvasElement.querySelector('[data-slot="selection-action"]')).toBeNull());
   },
 };

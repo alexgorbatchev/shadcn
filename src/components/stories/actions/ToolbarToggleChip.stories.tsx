@@ -4,6 +4,7 @@ import { expect, fn, waitFor, within } from "storybook/test";
 import { Toolbar } from "../../Toolbar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../Select";
 import { ToolbarToggleChip, type ToggleChipPressed } from "../../ToolbarToggleChip";
+import { focusIndicatorContrasts, minimumBoundaryContrast } from "../../../../.storybook/controlBoundary";
 
 const meta: Meta<typeof ToolbarToggleChip> = {
   title: "@alexgorbatchev/shadcn/components/actions/ToolbarToggleChip",
@@ -13,7 +14,7 @@ const meta: Meta<typeof ToolbarToggleChip> = {
   render: function Example(args): ReactElement {
     const [pressed, setPressed] = useState<ToggleChipPressed>(args.pressed);
     return (
-      <Toolbar aria-label="Tags">
+      <Toolbar aria-label="Tags" className="flex-wrap">
         <ToolbarToggleChip
           {...args}
           pressed={pressed}
@@ -31,12 +32,34 @@ const meta: Meta<typeof ToolbarToggleChip> = {
 };
 export default meta;
 type Story = StoryObj<typeof ToolbarToggleChip>;
+
+async function expectNarrowToolbarFits(toolbar: HTMLElement, controls: HTMLElement[]): Promise<void> {
+  const density = toolbar.getAttribute("data-density");
+  const width = toolbar.style.width;
+  toolbar.dataset.density = "touch";
+  toolbar.style.width = "272px";
+  try {
+    const bounds = toolbar.getBoundingClientRect();
+    for (const control of controls) {
+      const box = control.getBoundingClientRect();
+      await expect(box.right).toBeLessThanOrEqual(bounds.right);
+      await expect(box.bottom).toBeLessThanOrEqual(bounds.bottom);
+    }
+  } finally {
+    toolbar.style.width = width;
+    if (density === null) delete toolbar.dataset.density;
+    else toolbar.dataset.density = density;
+  }
+}
+
 export const Mixed: Story = {
   play: async ({ canvasElement, userEvent, args }) => {
     const canvas = within(canvasElement);
     const chip = canvas.getByRole("button", { name: "Dark · 2 of 3" });
+    const bright = canvas.getByRole("button", { name: "Bright" });
     await expect(chip).toHaveAttribute("aria-pressed", "mixed");
     await expect(chip).toHaveAttribute("aria-keyshortcuts", "K");
+    await expectNarrowToolbarFits(canvas.getByRole("toolbar", { name: "Tags" }), [chip, bright]);
     // Activating a mixed chip presses it for every target.
     await userEvent.click(chip);
     await expect(args.onPressedChange).toHaveBeenLastCalledWith(true);
@@ -45,7 +68,7 @@ export const Mixed: Story = {
     await userEvent.keyboard("{Enter}");
     await expect(args.onPressedChange).toHaveBeenLastCalledWith(false);
     await userEvent.keyboard("{ArrowRight}");
-    await expect(canvas.getByRole("button", { name: "Bright" })).toHaveFocus();
+    await expect(bright).toHaveFocus();
   },
 };
 export const KeepsFocusAndSpace: Story = {
@@ -123,7 +146,11 @@ export const DisabledWithReason: Story = {
     const restingBorder = getComputedStyle(chip).borderTopColor;
     await userEvent.tab();
     await expect(chip).toHaveFocus();
-    await waitFor(() => expect(getComputedStyle(chip).borderTopColor).not.toBe(restingBorder));
+    await waitFor(() => {
+      const contrasts = focusIndicatorContrasts(chip);
+      expect(contrasts.at(-1) ?? 0).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+    });
+    await expect(getComputedStyle(chip).borderTopColor).toBe(restingBorder);
     await expect(getComputedStyle(chip).borderTopStyle).toBe("dashed");
     await expect(chip).toHaveAccessibleDescription("One track at a time for now");
     await userEvent.keyboard("{Enter}");
@@ -161,7 +188,7 @@ export const BesideSelect: Story = {
     const [onlyMine, setOnlyMine] = useState(false);
     const [order, setOrder] = useState("page");
     return (
-      <Toolbar aria-label="Filter and sort">
+      <Toolbar aria-label="Filter and sort" className="flex-wrap">
         <ToolbarToggleChip pressed={onlyNew} onPressedChange={setOnlyNew}>
           New
         </ToolbarToggleChip>
@@ -187,6 +214,11 @@ export const BesideSelect: Story = {
     const canvas = within(canvasElement);
     const mine = canvas.getByRole("button", { name: "Mine" });
     const select = canvas.getByRole("combobox", { name: "Sort order" });
+    await expectNarrowToolbarFits(canvas.getByRole("toolbar", { name: "Filter and sort" }), [
+      canvas.getByRole("button", { name: "New" }),
+      mine,
+      select,
+    ]);
     // An unpressed chip keeps the corners of the controls beside it and shows an off-state indicator.
     await expect(getComputedStyle(mine).borderTopLeftRadius).toBe(getComputedStyle(select).borderTopLeftRadius);
     await expect(mine.querySelector("[data-slot='toolbar-toggle-chip-indicator']")).toBeInTheDocument();
