@@ -661,6 +661,9 @@ export const TypesetTables: Story = {
     await expect(region).toHaveAccessibleDescription("Scroll sideways for more columns");
     await expect(getComputedStyle(region).overflowX).toBe("auto");
     await expect(region.scrollWidth).toBeGreaterThan(region.clientWidth);
+    for (const header of within(region).getAllByRole("columnheader")) {
+      await expect(header.getBoundingClientRect().width).toBeLessThanOrEqual(region.clientWidth);
+    }
     // Only the edge that hides more content fades, so the box reads as scrollable.
     const fade = (side: "start" | "end") =>
       Number.parseFloat(getComputedStyle(region).getPropertyValue(`--typeset-scroll-fade-${side}`));

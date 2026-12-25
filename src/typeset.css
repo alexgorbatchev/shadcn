@@ -394,6 +394,7 @@
        fades follow the box's own scroll position on any surface colour; a box
        with nothing to scroll has no timeline and shows no fade. */
     &:where(.typeset-scroll) {
+      container-type: inline-size;
       overflow-x: auto;
       margin-block-start: var(--typeset-flow);
       scroll-padding-inline: 2em;
@@ -409,7 +410,7 @@
     }
     &:where(.typeset-scroll:focus-visible) {
       mask-image: none;
-      outline-offset: -2px;
+      outline-offset: 2px;
     }
     &:where(.typeset-scroll:has(:focus-visible)) {
       mask-image: none;
@@ -426,6 +427,13 @@
       text-align: start;
       white-space: nowrap;
       padding: 0.65em 1em;
+    }
+    /* Scroll between columns, but wrap the prose inside a single column to the reader's viewport. */
+    &:where(.typeset-scroll :is(th, td)) {
+      box-sizing: border-box;
+      max-inline-size: 100cqi;
+      overflow-wrap: anywhere;
+      white-space: normal;
     }
     &:where(:is(tbody, tfoot) :is(td, th)) {
       padding: 0.75em 1em;

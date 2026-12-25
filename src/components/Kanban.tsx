@@ -798,7 +798,12 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
                             data-scroll="none"
                           >
                             <div>{renderItem ? renderItem(item) : <h3 className="font-medium">{item.title}</h3>}</div>
-                            <div className={cn("flex flex-wrap items-center gap-1", fill && "@max-3xl:*:scroll-mt-10")}>
+                            <div
+                              className={cn(
+                                "flex flex-wrap items-center gap-1",
+                                fill && "@max-3xl:[&_button]:scroll-mt-10",
+                              )}
+                            >
                               <OptionSelect
                                 aria-label={`Move ${item.title} to`}
                                 size="sm"
@@ -811,28 +816,30 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
                                   disabled: Boolean(canMove && !canMove(item, target.id)),
                                 }))}
                               />
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="icon-sm"
-                                hitArea="large"
-                                aria-label={`Move ${item.title} up`}
-                                disabled={disabled || index === 0}
-                                onClick={() => move(item.id, column.id, cards[index - 1]?.id)}
-                              >
-                                <ArrowUpIcon />
-                              </Button>
-                              <Button
-                                type="button"
-                                variant="outline"
-                                size="icon-sm"
-                                hitArea="large"
-                                aria-label={`Move ${item.title} down`}
-                                disabled={disabled || index === cards.length - 1}
-                                onClick={() => move(cards[index + 1]!.id, column.id, item.id)}
-                              >
-                                <ArrowDownIcon />
-                              </Button>
+                              <span className="inline-flex gap-1">
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="icon-sm"
+                                  hitArea="large"
+                                  aria-label={`Move ${item.title} up`}
+                                  disabled={disabled || index === 0}
+                                  onClick={() => move(item.id, column.id, cards[index - 1]?.id)}
+                                >
+                                  <ArrowUpIcon />
+                                </Button>
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  size="icon-sm"
+                                  hitArea="large"
+                                  aria-label={`Move ${item.title} down`}
+                                  disabled={disabled || index === cards.length - 1}
+                                  onClick={() => move(cards[index + 1]!.id, column.id, item.id)}
+                                >
+                                  <ArrowDownIcon />
+                                </Button>
+                              </span>
                             </div>
                           </DragSource>
                         </DropTarget>

@@ -7,6 +7,7 @@ import { Button } from "../../Button";
 import { Kanban, type KanbanItem } from "../../Kanban";
 import { Text } from "../../Text";
 import { chooseOption } from "../helpers";
+import { ScrollableExample } from "../ScrollableExample";
 const columns = [
   { id: "todo", label: "To do" },
   { id: "doing", label: "In progress" },
@@ -46,6 +47,18 @@ const meta: Meta<StoryArgs> = {
 };
 export default meta;
 type Story = StoryAnnotations<ReactRenderer, StoryArgs>;
+
+// These examples demonstrate side-by-side columns even when the Docs frame is narrower than the board.
+const wideBoard = {
+  parameters: { wide: true },
+  decorators: [
+    (Story) => (
+      <ScrollableExample label="Wide board preview" hint="Scroll to see all three columns">
+        <Story />
+      </ScrollableExample>
+    ),
+  ],
+} satisfies Story;
 export const Default: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const c = within(canvasElement);
@@ -201,6 +214,7 @@ export const ReadOnlyNarrow: Story = {
   },
 };
 export const ReadOnlyWide: Story = {
+  ...wideBoard,
   render: () => <ReadOnlyExample width={1000} />,
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
@@ -230,6 +244,7 @@ export const ReadOnlyDescribed: Story = {
   },
 };
 export const Wide: Story = {
+  ...wideBoard,
   render: () => (
     <div style={{ width: 1000 }}>
       <Example />
@@ -318,6 +333,7 @@ async function expectColumnsReachEnd(canvasElement: HTMLElement): Promise<void> 
   }
 }
 export const ReadOnlyFill: Story = {
+  ...wideBoard,
   render: () => <FillExample width={1000} />,
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
@@ -343,6 +359,7 @@ async function expectShortColumnsReachEnd(canvasElement: HTMLElement): Promise<v
   }
 }
 export const ReadOnlyFillShort: Story = {
+  ...wideBoard,
   render: () => <FillExample width={1000} items={readOnlyItems} />,
   play: async ({ canvasElement }) => expectShortColumnsReachEnd(canvasElement),
 };
@@ -352,8 +369,15 @@ export const FillShort: Story = {
     const c = within(canvasElement);
     const board = c.getByRole("region", { name: "Sprint board" });
     const page = c.getByTestId("page");
-    page.style.width = "342px";
     try {
+      // The two relative move actions stay together when the column selector needs a full line.
+      for (const width of ["224px", "272px", "342px"]) {
+        page.style.width = width;
+        const up = c.getByRole("button", { name: "Move Review up" }).getBoundingClientRect();
+        const down = c.getByRole("button", { name: "Move Review down" }).getBoundingClientRect();
+        await expect(up.top).toBeCloseTo(down.top, 0);
+        await expect(down.right).toBeLessThanOrEqual(board.getBoundingClientRect().right);
+      }
       await expect(board.scrollHeight).toBeGreaterThan(board.clientHeight);
       const last = c.getByRole("combobox", { name: "Move Review to" });
       await userEvent.tab({ shift: true });
@@ -392,6 +416,7 @@ export const ReadOnlyFillNarrow: Story = {
   },
 };
 export const Fill: Story = {
+  ...wideBoard,
   render: () => <FillExample width={1000} isEditable />,
   play: async ({ canvasElement }) => expectColumnsReachEnd(canvasElement),
 };
@@ -639,6 +664,7 @@ export const MovableNarrow: Story = {
   },
 };
 export const MovableWide: Story = {
+  ...wideBoard,
   render: () => <MovableExample width={1000} />,
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);

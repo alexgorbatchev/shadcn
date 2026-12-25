@@ -198,7 +198,7 @@ function Gantt<T extends GanttTask>({
                   return (
                     <TableRow key={task.id}>
                       <TableHead scope="row" className="sticky start-0 z-10 bg-card">
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1 @max-[25rem]:flex-wrap @max-[25rem]:py-1">
                           <Button
                             type="button"
                             variant="link"
@@ -206,7 +206,7 @@ function Gantt<T extends GanttTask>({
                             align="start"
                             truncate
                             title={task.title}
-                            className="-ms-1 flex-1 px-[calc(0.25rem-1px)]"
+                            className="-ms-1 flex-1 px-[calc(0.25rem-1px)] @max-[25rem]:flex-[0_0_100%]"
                             onClick={() => onTaskSelect(task)}
                           >
                             {task.title}

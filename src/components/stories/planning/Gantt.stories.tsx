@@ -118,8 +118,12 @@ export const KeyboardTimeline: Story = {
     const design = c.getByRole("button", { name: /^Design: / });
     const build = c.getByRole("button", { name: /^Build: / });
     try {
-      for (const width of ["340px", "700px"]) {
+      for (const width of ["240px", "340px", "700px"]) {
         timeline.parentElement!.style.width = width;
+        for (const name of ["Design", "Build"]) {
+          const label = within(c.getByRole("button", { name })).getByText(name);
+          await expect(label.scrollWidth).toBeLessThanOrEqual(label.clientWidth);
+        }
         if (width === "340px") {
           await waitFor(() =>
             expect(

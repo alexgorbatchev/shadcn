@@ -437,11 +437,12 @@ function DataGridPagination<T extends RowData>({ table }: { table: DataGridTable
   const outsideFilter = selected - table.getFilteredSelectedRowModel().rows.length;
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
-      <span role="status">
-        {selected} selected
-        {outsideFilter > 0 &&
-          (outsideFilter === selected ? " outside this filter" : ` (${outsideFilter} outside this filter)`)}
-        {" · "}
+      <span role="status" className="flex flex-wrap items-baseline gap-x-3">
+        <span>
+          {selected} selected
+          {outsideFilter > 0 &&
+            (outsideFilter === selected ? " outside this filter" : ` (${outsideFilter} outside this filter)`)}
+        </span>{" "}
         <span className="whitespace-nowrap">
           Page {table.state.pagination.pageIndex + 1} of {Math.max(1, table.getPageCount())}
         </span>
