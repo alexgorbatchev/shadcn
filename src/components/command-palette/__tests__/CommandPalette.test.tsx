@@ -21,6 +21,26 @@ async function renderPalette(commands: ICommands): Promise<void> {
   await expect.element(page.getByRole("combobox")).toHaveFocus();
 }
 
+test("narrow results show the full instruction and mark the active command", async () => {
+  await page.viewport(320, 568);
+  const commands = createCommands({ context: () => undefined, platform: "linux" });
+  const description = "Hold the key to keep walking and release it to stop.";
+  commands.add([
+    { id: "walk", label: "Walk", description, run: () => undefined },
+    { id: "stop", label: "Stop", run: () => undefined },
+  ]);
+  await renderPalette(commands);
+  const instruction = page.getByText(description).element();
+  expect.soft(instruction.scrollWidth).toBeLessThanOrEqual(instruction.clientWidth);
+  const walk = page.getByRole("option", { name: /Walk/ });
+  await expect.element(walk).toHaveAttribute("aria-selected", "true");
+  await expect.element(walk).toHaveStyle({ outlineWidth: "2px", outlineStyle: "solid" });
+  await userEvent.keyboard("{ArrowDown}");
+  await expect.element(walk).toHaveAttribute("aria-selected", "false");
+  await expect.element(walk).toHaveStyle({ outlineStyle: "none" });
+  await expect.element(page.getByRole("option", { name: "Stop" })).toHaveStyle({ outlineWidth: "2px" });
+});
+
 test("a command chosen in the palette runs once the focus is back where it was", async () => {
   const run = vi.fn<(focused: string | null | undefined) => void>();
   const commands = createCommands({ context: () => undefined, platform: "linux" });

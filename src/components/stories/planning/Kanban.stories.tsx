@@ -537,7 +537,10 @@ function MovableExample({ width, disabled = false }: { width?: number | string; 
         disabled={disabled}
         onItemsChange={(next, move) => {
           setItems(next);
-          setMoves((current) => [...current, `${move.item.title} → ${move.columnId} before ${move.beforeId ?? "end"}`]);
+          const destination = columns.find((column) => column.id === move.columnId)!.label;
+          const before = next.find((item) => item.id === move.beforeId);
+          const position = before ? `before ${before.title} in` : "to the end of";
+          setMoves((current) => [...current, `${move.item.title} moved ${position} ${destination}.`]);
         }}
         getMoveRefusal={(item, target) => {
           if (target.columnId === "done" && item.id !== "c") return "Only reviewed work goes to Done";
@@ -549,7 +552,7 @@ function MovableExample({ width, disabled = false }: { width?: number | string; 
       />
       {moves.length > 0 && (
         <output aria-label="Moves" className="min-w-0 wrap-anywhere text-sm text-muted-foreground">
-          {moves.join("; ")}
+          {moves.join(" ")}
         </output>
       )}
       <output aria-label="Refused" className="min-w-0 wrap-anywhere text-sm empty:sr-only">
@@ -581,7 +584,7 @@ export const Movable: Story = {
     await userEvent.keyboard("{Alt>}{ArrowUp}{/Alt}");
     await expect(getColumnTitles(c, "To do")).toEqual(["Build", "Design"]);
     await expect(c.getByRole("group", { name: "Build" })).toHaveFocus();
-    await expect(c.getByRole("status", { name: "Moves" })).toHaveTextContent("Build → todo before a");
+    await expect(c.getByRole("status", { name: "Moves" })).toHaveTextContent("Build moved before Design in To do.");
     // Alt+Up on the first card moves nowhere.
     await userEvent.keyboard("{Alt>}{ArrowUp}{/Alt}");
     await expect(getColumnTitles(c, "To do")).toEqual(["Build", "Design"]);
@@ -592,6 +595,7 @@ export const Movable: Story = {
     await expect(getColumnTitles(c, "In progress")).toEqual(["Review", "Ship", "Build"]);
     await expect(c.getByRole("group", { name: "Build" })).toHaveFocus();
     await expect(c.getByLabelText("In progress count")).toHaveTextContent("3");
+    await expect(c.getByRole("status", { name: "Moves" })).toHaveTextContent("Build moved to the end of In progress.");
     // A refused move stays put and says why under the column's heading, and tells the consumer once.
     await userEvent.keyboard("{Meta>}{Shift>}{ArrowRight}{/Shift}{/Meta}");
     const done = c.getByRole("region", { name: "Done" });

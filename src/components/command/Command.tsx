@@ -311,6 +311,7 @@ function CommandItem({
       data-disabled-reason={disabledReason ? "" : undefined}
       className={cn(
         "group/command-item relative flex min-h-(--command-item-h) cursor-default items-center gap-control-gap rounded-sm px-control-x text-sm outline-none select-none [--command-item-h:var(--ag-control-h)] data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-muted data-[selected=true]:text-foreground data-disabled-reason:data-[disabled=true]:pointer-events-auto data-disabled-reason:data-[disabled=true]:opacity-100 data-disabled-reason:data-[disabled=true]:text-muted-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:size-4 control-text-trim",
+        "data-[selected=true]:outline-solid data-[selected=true]:outline-2 data-[selected=true]:-outline-offset-2 data-[selected=true]:outline-ring",
         // The content brings its own space, so the first line sits where the only line of a one-line row does and a row
         // of several lines grows. Icons and shortcuts stay beside that first line.
         "[&>[data-slot=control-label]]:my-[calc((var(--command-item-h)-1cap)/2)] [&>:not(svg,[data-slot])]:my-[max(2px,calc((var(--command-item-h)-1lh)/2))] [&>svg]:mt-[calc((var(--command-item-h)-1rem)/2)] [&>svg]:self-start",

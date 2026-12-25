@@ -44,7 +44,10 @@ interface IPaletteItemContentProps {
 
 function PaletteItemContent({ item, icon }: IPaletteItemContentProps): ReactElement {
   const { entry, parentLabel, matchedKeyword } = item;
-  const note = cn("truncate text-xs text-muted-foreground", icon && "ps-[calc(1rem+var(--ag-control-gap))]");
+  const note = cn(
+    "wrap-anywhere whitespace-normal text-xs text-muted-foreground",
+    icon && "ps-[calc(1rem+var(--ag-control-gap))]",
+  );
   return (
     <span className="flex min-w-0 flex-1 flex-col">
       <span className="flex min-w-0 items-center gap-control-gap">
