@@ -683,6 +683,12 @@ test("Docs keeps open model menus inside their examples", async () => {
     const option = preview.getByRole("menuitem", { name: /Deep model/ });
     await option.waitFor();
     expect(await option.evaluate((item) => item.getBoundingClientRect().bottom <= innerHeight)).toBe(true);
+    const trigger = preview.getByRole("button", { name: "Regenerate with a different model" });
+    const menu = preview.getByRole("menu");
+    const button = await trigger.boundingBox();
+    const popup = await menu.boundingBox();
+    assert(button && popup);
+    expect(popup.y - (button.y + button.height)).toBeGreaterThanOrEqual(3);
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
   } finally {
     await page.close();
@@ -1016,6 +1022,70 @@ test("Docs fits long names and types in the visible part of a phone properties t
     await page.close();
   }
 }, 30_000);
+
+test("Docs keeps both switch choices readable in each state", async () => {
+  assert(browser);
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  page.setDefaultTimeout(8000);
+  try {
+    for (const theme of ["dark", "light"]) {
+      await page.goto(
+        `${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-navigation-command--docs&globals=theme:${theme}`,
+      );
+      const control = page.getByRole("switch", { name: "loop" });
+      await control.waitFor({ state: "attached" });
+      for (const toggle of [false, true]) {
+        if (toggle) await control.locator("..").click();
+        const pairs = await control.evaluate((element) => {
+          const paint = document.createElement("canvas").getContext("2d")!;
+          function pixel(color: string) {
+            paint.fillStyle = color;
+            paint.fillRect(0, 0, 1, 1);
+            const [r, g, b] = paint.getImageData(0, 0, 1, 1).data;
+            return [r!, g!, b!] as const;
+          }
+          const label = element.parentElement!;
+          return [...label.querySelectorAll("span")].map((option) => {
+            pixel(getComputedStyle(label).backgroundColor);
+            const surface = pixel(getComputedStyle(option).backgroundColor);
+            return [pixel(getComputedStyle(option).color), surface] as const;
+          });
+        });
+        expect(pairs).toHaveLength(2);
+        for (const [ink, surface] of pairs) expect(contrast(ink, surface)).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  } finally {
+    await page.close();
+  }
+}, 25_000);
+
+test("phone comparison controls share their right inset without clipping a label", async () => {
+  assert(browser);
+  const page = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: "reduce" });
+  page.setDefaultTimeout(8000);
+  try {
+    await page.goto(
+      `${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-data-display-imagecomparison--docs`,
+    );
+    const controls = page.locator(".docs-story").first().getByRole("group", { name: "Comparison controls" });
+    await controls.getByRole("button", { name: "Hold to show before" }).waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    const edges = await controls.evaluate((group) =>
+      [...group.querySelectorAll("button:last-child")].map((button) => ({
+        end: group.getBoundingClientRect().right - button.getBoundingClientRect().right,
+        overflow: button.scrollWidth - button.clientWidth,
+      })),
+    );
+    expect(edges.length).toBeGreaterThanOrEqual(4);
+    for (const edge of edges) {
+      expect(edge.end).toBeGreaterThanOrEqual(7.5);
+      expect(edge.overflow).toBeLessThanOrEqual(1);
+    }
+  } finally {
+    await page.close();
+  }
+}, 20_000);
 
 test("Docs keeps wide controls inside the table on small and large screens", async () => {
   if (!browser) throw new Error("Preview browser was not started");

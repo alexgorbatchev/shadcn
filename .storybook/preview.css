@@ -282,6 +282,17 @@
   mask: var(--docs-add-value);
 }
 
+#storybook-docs .docblock-argstable label[aria-disabled="false"]:has(> input[role="switch"]) > span {
+  color: inherit;
+}
+
+#storybook-docs .docblock-argstable label > input[role="switch"]:checked ~ span:last-child,
+#storybook-docs .docblock-argstable label > input[role="switch"]:not(:checked) + span {
+  box-shadow: inset 0 0 0 1px currentColor;
+  font-weight: 600;
+}
+
+#storybook-docs .docblock-argstable label:has(> input[role="switch"]:focus-visible),
 #storybook-docs .docblock-argstable :is(textarea, select, input, button):focus-visible,
 #storybook-docs .sbdocs-content button[aria-label="Reset controls"]:focus-visible {
   outline: 2px solid currentColor;

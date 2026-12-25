@@ -102,7 +102,10 @@ const tightControlClasses =
 // On a phone a segmented control fills its line, sharing the extra width so its longest option still fits.
 const segmentClasses = cn("w-full *:grow @md:w-fit @md:*:grow-0", tightControlClasses);
 // The modes need 322px with their icons and the zoom pair nearly as much; on a narrower stage their labels keep the line.
-const iconSegmentClasses = cn(segmentClasses, "@max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden");
+const iconSegmentClasses = cn(
+  segmentClasses,
+  "@max-[16rem]:*:[--ag-control-x:6px]! @max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden",
+);
 // A small button's own gap is narrower than a segment's; the controls stand side by side, so they share the wider one.
 const buttonClasses = cn("grow gap-control-gap @md:grow-0", tightControlClasses);
 

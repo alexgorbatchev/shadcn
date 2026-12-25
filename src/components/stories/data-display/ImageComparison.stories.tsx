@@ -123,7 +123,7 @@ const meta: Meta<typeof ImageComparison> = {
     docs: {
       description: {
         component:
-          "Import `ImageComparison` from `@alexgorbatchev/shadcn/image-viewer`. Give its container a height and pass `before` and `after` images with `src`, `alt` and optional `crossOrigin`.",
+          "Import `ImageComparison` from `@alexgorbatchev/shadcn/image-viewer` and set a height on its container. Pass `before` and `after` images with `src`, `alt` and optional `crossOrigin`.",
       },
     },
   },

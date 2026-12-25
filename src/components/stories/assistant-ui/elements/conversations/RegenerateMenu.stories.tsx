@@ -13,6 +13,12 @@ export default meta;
 type Story = StoryObj<typeof RegenerateMenu>;
 export const Default: Story = {
   parameters: { docs: { story: { inline: false, height: "224px" } } },
+  // Reserve the open menu's space below its trigger in the vertically centered preview.
+  render: (args) => (
+    <div className="pb-28">
+      <RegenerateMenu {...args} />
+    </div>
+  ),
   args: {
     options: [
       { id: "fast", label: "Fast model", detail: "Short answers" },
