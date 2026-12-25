@@ -22,7 +22,7 @@ const meta: Meta<typeof ContextDisplayRuntimeRoot> = {
           <ChartPieIcon aria-hidden="true" data-icon="inline-start" />
           Usage
         </ContextDisplayTrigger>
-        <ContextDisplayContent />
+        <ContextDisplayContent side="bottom" />
       </ContextDisplayRuntimeRoot>
     </NativeRuntimeFixture>
   ),

@@ -21,7 +21,7 @@ const Default: Story = {
     await expect(canvas.getByRole("checkbox", { name: "Select Parent" })).toBeChecked();
     await expect(canvas.getByRole("checkbox", { name: "Select Child" })).not.toBeChecked();
     await expect(canvas.getByRole("checkbox", { name: "Select Disabled" })).not.toBeChecked();
-    await userEvent.click(canvas.getByRole("button", { name: "Filter disabled" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Show disabled rows" }));
     await expect(all).toHaveAttribute("aria-disabled", "true");
     await expect(all).not.toBePartiallyChecked();
     await userEvent.click(canvas.getByRole("button", { name: "Clear filter" }));

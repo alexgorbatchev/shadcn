@@ -75,7 +75,7 @@ export function SelectionControls({
       </div>
       <Button onClick={() => table.getColumn("name")?.setFilterValue("Disabled")}>
         <ListFilterIcon aria-hidden="true" data-icon="inline-start" />
-        Filter disabled
+        Show disabled rows
       </Button>
       <Button onClick={() => table.setColumnFilters([])}>
         <XIcon aria-hidden="true" data-icon="inline-start" />

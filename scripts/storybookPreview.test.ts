@@ -761,10 +761,25 @@ test("Docs keeps phone properties compact without showing React internals", asyn
         (el) => el.getBoundingClientRect().bottom - el.querySelector("table")!.getBoundingClientRect().bottom,
       );
       expect(bottomGap).toBeLessThanOrEqual(16);
+      await view.evaluate((element) => {
+        element.scrollLeft = element.scrollWidth;
+      });
+      const defaults = view.getByRole("columnheader", { name: "Default" });
+      expect((await defaults.boundingBox())!.x).toBeGreaterThanOrEqual((await view.boundingBox())!.x);
       if (component === "composerattachmentchip") {
+        const tree = row.locator(".rejt-tree");
+        expect(await tree.evaluate((element) => element.scrollHeight - element.clientHeight)).toBeLessThanOrEqual(1);
         await row.getByRole("button", { name: "Edit attachment as JSON" }).click();
         const editor = row.getByRole("textbox");
         await editor.fill((await editor.inputValue()).replace("Layout.tsx", "Example.tsx"));
+        const longestLineFits = await editor.evaluate((element: HTMLTextAreaElement) => {
+          const style = getComputedStyle(element);
+          const width = element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+          const context = document.createElement("canvas").getContext("2d")!;
+          context.font = style.font;
+          return element.value.split("\n").every((line) => context.measureText(line).width <= width);
+        });
+        expect(longestLineFits).toBe(true);
         await editor.press("Tab");
         await page.locator(".docs-story").first().getByText("Example.tsx").waitFor({ timeout: 5000 });
       }
@@ -787,6 +802,10 @@ test("Docs sizes closed usage and labels row selection on a phone", async () => 
     await usage.hover();
     const dialog = example.getByRole("dialog", { name: "Context usage" });
     await dialog.waitFor();
+    const popup = (await dialog.boundingBox())!;
+    const canvas = (await example.boundingBox())!;
+    expect(popup.y).toBeGreaterThanOrEqual(canvas.y);
+    expect(popup.y + popup.height).toBeLessThanOrEqual(canvas.y + canvas.height);
     const readable = await dialog.evaluate((element) => {
       const { left, right, top, bottom } = element.getBoundingClientRect();
       const x = (left + right) / 2;

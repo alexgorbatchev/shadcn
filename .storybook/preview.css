@@ -27,6 +27,11 @@
   z-index: 1;
 }
 
+/* Leave room for the usage breakdown while it is open, without a tall empty canvas at rest. */
+#storybook-docs .docs-story:has([data-slot="context-display-popover"][data-open]) [data-story-frame] {
+  padding-block-end: 11rem;
+}
+
 #storybook-docs .docs-story [data-theme] {
   background-color: var(--background);
 }
@@ -37,10 +42,76 @@
 
 /* Keep the whole data set editable without sizing the property row to its longest example. */
 #storybook-docs .docblock-argstable .rejt-tree {
+  min-width: 0;
+  min-height: 0;
   max-height: 7rem;
+  margin-left: 0;
   overflow: auto;
   scrollbar-gutter: stable;
   padding: 2px;
+  border: 1px solid color-mix(in srgb, currentColor 60%, transparent);
+  border-radius: 3px;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+/* The Storybook JSON editor otherwise wraps each short key and value onto separate lines. */
+#storybook-docs .rejt-tree :is(.rejt-name, .rejt-accordion-button, .rejt-not-collapsed-delimiter) {
+  line-height: 1.0625rem;
+}
+
+#storybook-docs .rejt-tree .rejt-not-collapsed-list {
+  margin-inline-start: 0.5rem;
+}
+
+#storybook-docs .rejt-tree .rejt-value-node:not(:has(input, textarea)) {
+  display: flex;
+  align-items: center;
+
+  .rejt-name {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .rejt-value {
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    padding: 0 2px;
+    margin: 0;
+  }
+
+  &:is(:hover, :focus-within) .rejt-value {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .rejt-minus-menu {
+    flex-shrink: 0;
+    margin-left: 0;
+  }
+}
+
+#storybook-docs
+  .docblock-argstable
+  button[aria-label^="Edit "]:is([aria-label$=" as JSON"], [aria-label$=" with the object editor"]) {
+  margin-inline-end: 0;
+  color: inherit;
+  border: 1px solid currentColor;
+}
+
+#storybook-docs button[aria-label="Incomplete code snippet"] {
+  padding-inline: 5px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  gap: 4px;
+  margin-inline-end: 0;
+
+  &::after {
+    content: "Partial code";
+    font: inherit;
+  }
 }
 
 #storybook-docs [aria-label="Component properties"][aria-describedby] {
@@ -87,7 +158,9 @@
   #storybook-docs .docblock-argstable {
     --name-col: clamp(10rem, 47cqi, 10.25rem);
     --description-col: max(7.875rem, 100cqi - var(--name-col) - 3px);
-    width: calc(var(--name-col) + var(--description-col) + 20rem);
+    --value-cols: clamp(16rem, 100cqi - 4px, 20rem);
+    --default-col: clamp(4rem, 100cqi - 15.25rem, 6rem);
+    width: calc(var(--name-col) + var(--description-col) + var(--value-cols));
     min-width: 0;
     table-layout: fixed;
   }
@@ -110,13 +183,40 @@
     width: var(--description-col);
   }
   #storybook-docs .docblock-argstable th:nth-child(3) {
-    width: 6rem;
+    width: var(--default-col);
   }
   #storybook-docs .docblock-argstable th:nth-child(4) {
-    width: 14rem;
+    width: calc(var(--value-cols) - var(--default-col));
+  }
+  #storybook-docs .docblock-argstable :is(td, th):nth-child(n + 3) {
+    padding-inline: 0.25rem;
+  }
+
+  /* Give each JSON line the full control column. The editor switch sits below it. */
+  #storybook-docs .docblock-argstable div:has(> button[aria-label$=" with the object editor"]) {
+    flex-direction: column;
+    gap: 0.375rem;
+    align-items: stretch;
+    & > button {
+      align-self: end;
+    }
+    & > div {
+      width: 100%;
+      min-width: 0;
+    }
+    & textarea {
+      padding-inline: 4px;
+      font-size: 0.6875rem;
+      line-height: 1.5;
+    }
   }
 }
 @media (width < 30rem) {
+  #storybook-docs :has(> button[aria-label="Incomplete code snippet"]) > button {
+    padding-inline: 4px;
+    font-size: 0.75rem;
+  }
+
   /* Put each description and its type below the name, leaving the rest of the table scrollable. */
   #storybook-docs .docblock-argstable {
     --name-col: 3.5rem;

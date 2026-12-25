@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ChartPieIcon } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { ContextDisplayRoot } from "../../../../assistant-ui/elements/ContextDisplayRoot.js";
 import { ContextDisplayTrigger } from "../../../../assistant-ui/elements/ContextDisplayTrigger.js";
@@ -14,8 +15,11 @@ const meta: Meta<typeof ContextDisplayRoot> = {
   },
   render: (args) => (
     <ContextDisplayRoot {...args}>
-      <ContextDisplayTrigger aria-label="Context usage">Usage</ContextDisplayTrigger>
-      <ContextDisplayContent />
+      <ContextDisplayTrigger aria-label="Context usage">
+        <ChartPieIcon aria-hidden="true" data-icon="inline-start" />
+        Usage
+      </ContextDisplayTrigger>
+      <ContextDisplayContent side="bottom" />
     </ContextDisplayRoot>
   ),
 };

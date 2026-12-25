@@ -57,7 +57,7 @@ function expectSharedCentre(title: HTMLElement, button: HTMLElement): Promise<vo
   );
 }
 
-/** The title's first line shares its centre with the action, whichever of the two is taller. */
+/** The action aligns with the title’s first line when they fit side by side. On narrow screens it moves below the description. */
 export const TitleBesideTallerAction: Story = {
   globals: { density: "touch" },
   play: async ({ canvasElement }) => {

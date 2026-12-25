@@ -33,7 +33,7 @@ const Default: Story = {
     await userEvent.tab();
     await expect(canvas.getByRole("checkbox", { name: "Select Sibling" })).toHaveFocus();
     await userEvent.tab();
-    await expect(canvas.getByRole("button", { name: "Filter disabled" })).toHaveFocus();
+    await expect(canvas.getByRole("button", { name: "Show disabled rows" })).toHaveFocus();
     await expect(disabled).toHaveAttribute("aria-disabled", "true");
     await userEvent.click(disabled);
     await expect(disabled).not.toBeChecked();
@@ -49,7 +49,7 @@ export const OutsideTabOrder: Story = {
     canvas.getByRole("checkbox", { name: "Select all filtered rows" }).focus();
     await userEvent.tab();
     // Every row checkbox is skipped, so the first control after them takes focus.
-    await expect(canvas.getByRole("button", { name: "Filter disabled" })).toHaveFocus();
+    await expect(canvas.getByRole("button", { name: "Show disabled rows" })).toHaveFocus();
     await userEvent.click(child);
     await expect(child).toBeChecked();
   },
