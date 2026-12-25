@@ -18,7 +18,7 @@ export function NumberRollScene(props: ComponentProps<typeof NumberRoll>): React
       <NumberPreview>
         {isVisible && <NumberRoll {...props} value={value} duration={duration} role="status" aria-label="Amount" />}
       </NumberPreview>
-      <div className="grid w-fit gap-2 @min-[20rem]:grid-cols-2">
+      <div className="grid w-fit gap-2 @min-[26rem]:grid-cols-2">
         <Button variant="outline" align="start" onClick={() => setValue(1000)}>
           <PlusIcon data-icon="inline-start" />
           Increase amount

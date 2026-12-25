@@ -169,7 +169,7 @@ export const InlineFilesAndImages: Story = {
 
 export const CustomPartGroups: Story = {
   render: (args) => (
-    <NativeRuntimeFixture initialMessages={fixture_groupedMessage}>
+    <NativeRuntimeFixture fitContent initialMessages={fixture_groupedMessage}>
       <Thread {...args} components={{ ReasoningGroup: ThreadReasoningFixture, ToolGroup: ThreadToolsFixture }} />
     </NativeRuntimeFixture>
   ),
@@ -180,6 +180,11 @@ export const CustomPartGroups: Story = {
     await userEvent.click(await within(canvasElement.ownerDocument.body).findByText("Review tools (1)"));
     await userEvent.click(canvas.getByRole("button", { name: "Used tool: inspect_service" }));
     await waitFor(() => expect(canvas.getByText("Result:")).toBeVisible());
+    await waitFor(() => {
+      const more = canvas.getByRole("button", { name: "More" }).getBoundingClientRect();
+      const composer = canvas.getByRole("textbox", { name: "Message input" }).getBoundingClientRect();
+      expect(more.bottom).toBeLessThan(composer.top);
+    });
   },
 };
 

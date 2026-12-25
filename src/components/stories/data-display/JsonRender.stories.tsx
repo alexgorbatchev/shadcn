@@ -169,7 +169,7 @@ export const Overlays: Story = {
     );
     await userEvent.unhover(canvas.getByRole("button", { name: "Help trigger" }));
     await userEvent.keyboard("{Escape}");
-    for (const name of ["Show popover", "Open menu"]) {
+    for (const name of ["Help trigger", "Show popover", "Open menu"]) {
       const trigger = canvas.getByRole("button", { name });
       const icon = trigger.querySelector("svg");
       await expect(icon).toBeVisible();

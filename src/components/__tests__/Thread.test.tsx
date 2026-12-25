@@ -137,6 +137,8 @@ test("tool and action buttons clear the docked composer in a phone thread", asyn
       await expect.element(tooltip).toBeVisible();
       const hint = tooltip.element().getBoundingClientRect();
       const more = screen.getByRole("button", { name: "More" }).element().getBoundingClientRect();
+      // A hint beside the whole group must not point at the neighbouring More button.
+      expect(tooltip.element().querySelector("svg")).toBeNull();
       expect(hint.left).toBeGreaterThan(more.right);
       expect(hint.top).toBeGreaterThan(more.top);
       expect(hint.bottom).toBeLessThan(more.bottom);

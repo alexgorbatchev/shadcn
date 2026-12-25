@@ -26,8 +26,10 @@ import {
 } from "../../carousel/Carousel";
 import { Card, CardContent } from "../../Card";
 import { DirectionProvider } from "../../DirectionProvider";
+import { IconText } from "../../IconText";
 import { Input } from "../../Input";
 import { Button } from "../../Button";
+import { getOffsetFromFirstLine } from "../geometry";
 import { CarouselGalleryExample } from "../helpers";
 
 const meta: Meta<typeof Carousel> = {
@@ -485,12 +487,14 @@ export const CustomNavigation: Story = {
                 if (isCancelled) event.preventDefault();
               }}
             >
-              <ChevronLeftIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
-              Earlier project
+              <IconText startEnhancer={<ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180" />}>
+                Earlier project
+              </IconText>
             </CarouselPrevious>
             <CarouselNext size="content" variant="secondary" className={() => "w-32"} disabled={isLocked}>
-              <ChevronRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
-              Later project
+              <IconText startEnhancer={<ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />}>
+                Later project
+              </IconText>
             </CarouselNext>
           </CarouselControls>
         </Carousel>
@@ -515,6 +519,8 @@ export const CustomNavigation: Story = {
     const later = canvas.getByRole("button", { name: "Later project" });
     await expect(earlier).toBeDisabled();
     await waitFor(() => expect(later).toBeEnabled());
+    await document.fonts.ready;
+    await expect(getOffsetFromFirstLine(later.querySelector("svg")!, later)).toBeLessThan(2);
     const disabledWidth = earlier.getBoundingClientRect().width;
     await userEvent.click(later);
     await waitFor(() => expect(earlier).toBeEnabled());

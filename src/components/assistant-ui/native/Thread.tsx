@@ -219,14 +219,32 @@ const ThreadRoot: FC<ThreadRootContract> = ({
     const footer = footerRef.current;
     if (!viewport || !content || !footer) return;
 
+    let previousEnd = 0;
+    let previousFooterHeight: number | undefined;
     const measure = () => {
       // A shallow panel can fit the reply and a single-row composer together.
-      viewport.toggleAttribute("data-short-viewport", viewport.clientHeight <= 160);
+      const short = viewport.clientHeight <= 160;
+      viewport.toggleAttribute("data-short-viewport", short);
       const footerHeight = footer.offsetHeight;
       // Keep room for a 44px touch target and its focus ring on both sides.
       const isDocked = viewport.clientHeight - footerHeight >= (isEmpty ? 0 : 52);
       viewport.toggleAttribute("data-composer-docked", isDocked);
       viewport.style.setProperty("--thread-footer-inset", isDocked ? `${footerHeight}px` : "0px");
+      // In a short panel the composer can cover the entire reply on a density change.
+      // Preserve the actual end position only if the reader was already there.
+      const end = viewport.scrollHeight - viewport.clientHeight;
+      if (
+        short &&
+        !isEmpty &&
+        viewportProps?.autoScroll !== false &&
+        previousFooterHeight !== undefined &&
+        footerHeight !== previousFooterHeight &&
+        Math.abs(viewport.scrollTop - previousEnd) <= 1
+      ) {
+        viewport.scrollTop = end;
+      }
+      previousEnd = end;
+      previousFooterHeight = footerHeight;
     };
 
     const revealFocus = () => {
@@ -286,7 +304,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
       viewport.removeEventListener("wheel", onScrollGesture);
       viewport.removeEventListener("pointerdown", onScrollGesture);
     };
-  }, [isEmpty]);
+  }, [isEmpty, viewportProps?.autoScroll]);
 
   return (
     <ThreadPrimitive.Root
@@ -917,7 +935,7 @@ function AssistantReplyAction({
       >
         {children}
       </TooltipTrigger>
-      <TooltipContent anchor={anchor} side="inline-end" className="py-0.5 data-closed:animate-none">
+      <TooltipContent anchor={anchor} hideArrow side="inline-end" className="py-0.5 data-closed:animate-none">
         {tooltip}
       </TooltipContent>
     </Tooltip>

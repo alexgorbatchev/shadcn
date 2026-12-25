@@ -71,6 +71,14 @@ export const Running: Story = {
     await expect(args.onSend).not.toHaveBeenCalled();
     await expect(canvas.queryByText("return to send")).not.toBeInTheDocument();
     await expect(canvas.queryByRole("button", { name: "Explain" })).not.toBeInTheDocument();
+    const group = canvas.getByRole("textbox", { name: "Message" }).closest('[role="group"]')!.getBoundingClientRect();
+    for (const name of ["Add an attachment", "Stop"]) {
+      const button = canvas.getByRole("button", { name }).getBoundingClientRect();
+      const edge = Math.min(button.left - group.left, group.right - button.right);
+      await expect(edge).toBeGreaterThanOrEqual(3);
+      await expect(button.top - group.top).toBeCloseTo(edge, 0);
+      await expect(group.bottom - button.bottom).toBeCloseTo(edge, 0);
+    }
     await userEvent.click(canvas.getByRole("button", { name: "Stop" }));
     await expect(args.onStop).toHaveBeenCalledTimes(1);
   },

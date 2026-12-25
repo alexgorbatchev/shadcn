@@ -1,7 +1,7 @@
 import type { JSX, ComponentProps } from "react";
 import { ArrowUpIcon, MicIcon, PlusIcon, SquareIcon } from "lucide-react";
 import { Button } from "../../Button.js";
-import { InputGroup, InputGroupAddon, InputGroupInput } from "../../InputGroup.js";
+import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../../InputGroup.js";
 
 export function MobileComposer({
   value,
@@ -34,7 +34,7 @@ export function MobileComposer({
       )}
       <InputGroup>
         <InputGroupAddon align="inline-start">
-          <Button
+          <InputGroupButton
             variant="outline"
             size="icon-sm"
             aria-label="Add an attachment"
@@ -42,7 +42,7 @@ export function MobileComposer({
             onClick={onAttach}
           >
             <PlusIcon aria-hidden="true" />
-          </Button>
+          </InputGroupButton>
         </InputGroupAddon>
         <InputGroupInput
           value={value}
@@ -67,14 +67,15 @@ export function MobileComposer({
         <InputGroupAddon align="inline-end">
           {value === "" && <MicIcon aria-hidden="true" />}
           {(onSend || onStop) && (
-            <Button
+            <InputGroupButton
+              variant="default"
               size="icon-sm"
               aria-label={running ? "Stop" : "Send"}
               onClick={running ? onStop : onSend}
               disabled={running ? !onStop : !canSend}
             >
               {running ? <SquareIcon aria-hidden="true" /> : <ArrowUpIcon aria-hidden="true" />}
-            </Button>
+            </InputGroupButton>
           )}
         </InputGroupAddon>
       </InputGroup>

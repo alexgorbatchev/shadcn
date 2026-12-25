@@ -25,7 +25,11 @@
   min-width: 38rem;
 }
 
-/* The component properties table scrolls independently. Keep common type names intact. */
+/* Keep common property names and type names intact in the independently scrolling table. */
+#storybook-docs .docblock-argstable td:first-child {
+  min-width: 10rem;
+}
+
 #storybook-docs .docblock-argstable td:nth-child(2) {
   min-width: 17rem;
 }

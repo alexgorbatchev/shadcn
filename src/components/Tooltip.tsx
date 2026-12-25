@@ -34,13 +34,15 @@ function TooltipTrigger<Payload>({ ...props }: TooltipPrimitive.Trigger.Props<Pa
   return <TooltipPrimitive.Trigger<Payload> data-slot="tooltip-trigger" {...props} />;
 }
 
-type TooltipContentProps = TooltipPrimitive.Popup.Props &
-  Pick<TooltipPrimitive.Positioner.Props, "align" | "alignOffset" | "anchor" | "side" | "sideOffset"> &
+type TooltipContentProps = TooltipPrimitive.Popup.Props & {
+  /** Omit the pointer when a shared anchor spans several controls. */ hideArrow?: boolean;
+} & Pick<TooltipPrimitive.Positioner.Props, "align" | "alignOffset" | "anchor" | "side" | "sideOffset"> &
   IDensityProps;
 
 function TooltipContent({
   density,
   className,
+  hideArrow = false,
   side = "top",
   sideOffset = 8,
   align = "center",
@@ -86,21 +88,23 @@ function TooltipContent({
           >
             {children}
             {/* The arrow's base covers the popup's border, so one outline runs around both. */}
-            <TooltipPrimitive.Arrow
-              className={cn(
-                "h-[7px] w-3",
-                "data-[side=bottom]:-top-[6px] data-[side=top]:-bottom-[6px] data-[side=top]:rotate-180",
-                "data-[side=left]:-right-[8.5px] data-[side=left]:rotate-90",
-                "data-[side=right]:-left-[8.5px] data-[side=right]:-rotate-90",
-                "data-[side=inline-end]:-start-[8.5px] ltr:data-[side=inline-end]:-rotate-90 rtl:data-[side=inline-end]:rotate-90",
-                "data-[side=inline-start]:-end-[8.5px] ltr:data-[side=inline-start]:rotate-90 rtl:data-[side=inline-start]:-rotate-90",
-              )}
-            >
-              <svg viewBox="0 0 12 7" className="block h-full w-full">
-                <path d="M0 7 6 1 12 7Z" className="fill-popover" />
-                <path d="M0 6.5h.5L6 1l5.5 5.5h.5" className="fill-none stroke-frame-edge" />
-              </svg>
-            </TooltipPrimitive.Arrow>
+            {!hideArrow && (
+              <TooltipPrimitive.Arrow
+                className={cn(
+                  "h-[7px] w-3",
+                  "data-[side=bottom]:-top-[6px] data-[side=top]:-bottom-[6px] data-[side=top]:rotate-180",
+                  "data-[side=left]:-right-[8.5px] data-[side=left]:rotate-90",
+                  "data-[side=right]:-left-[8.5px] data-[side=right]:-rotate-90",
+                  "data-[side=inline-end]:-start-[8.5px] ltr:data-[side=inline-end]:-rotate-90 rtl:data-[side=inline-end]:rotate-90",
+                  "data-[side=inline-start]:-end-[8.5px] ltr:data-[side=inline-start]:rotate-90 rtl:data-[side=inline-start]:-rotate-90",
+                )}
+              >
+                <svg viewBox="0 0 12 7" className="block h-full w-full">
+                  <path d="M0 7 6 1 12 7Z" className="fill-popover" />
+                  <path d="M0 6.5h.5L6 1l5.5 5.5h.5" className="fill-none stroke-frame-edge" />
+                </svg>
+              </TooltipPrimitive.Arrow>
+            )}
           </TooltipPrimitive.Popup>
         </TooltipPrimitive.Positioner>
       </PortalProvider>

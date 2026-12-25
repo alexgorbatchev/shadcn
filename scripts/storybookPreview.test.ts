@@ -76,6 +76,51 @@ test("standalone preview serves the LLM index and all linked pages", async () =>
   }
 }, 30_000);
 
+test("the short conversation follows its latest reply on a density change unless the reader scrolled back", async () => {
+  await checkStory(
+    "alexgorbatchev-shadcn-components-assistant-ui-native-conversations-thread--short-conversation-viewport&globals=density:comfortable",
+    async (page) => {
+      await waitForStory(page);
+      const viewport = page.locator('[data-slot="aui_thread-viewport"]');
+      const updateDensity = async (density: string) => {
+        await page.evaluate(async (density) => {
+          const preview = window.__STORYBOOK_PREVIEW__ as PreviewWeb<Renderer>;
+          await preview.onUpdateGlobals({ globals: { density } });
+          await document.fonts.ready;
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        }, density);
+      };
+      await page.setViewportSize({ width: 390, height: 844 });
+      await updateDensity("touch");
+      const more = await page.getByRole("button", { name: "More" }).boundingBox();
+      const composer = await page.getByRole("textbox", { name: "Message input" }).boundingBox();
+      assert(more && composer);
+      expect(more.y + more.height).toBeLessThan(composer.y);
+      await viewport.evaluate((element) => element.scrollTo({ top: 0, behavior: "instant" }));
+      await updateDensity("comfortable");
+      expect(await viewport.evaluate((element) => element.scrollTop)).toBe(0);
+    },
+  );
+}, 30_000);
+
+test("the touch animation controls fit at phone width", async () => {
+  await checkStory(
+    "alexgorbatchev-shadcn-components-assistant-ui-elements-data-visualization-numberroll--upward-trend&globals=density:touch",
+    async (page) => {
+      await waitForStory(page);
+      await page.setViewportSize({ width: 390, height: 844 });
+      const button = page.getByRole("button", { name: "Finish animation" });
+      const inset = await button.evaluate(async (element) => {
+        await document.fonts.ready;
+        const content = document.createRange();
+        content.selectNodeContents(element);
+        return element.getBoundingClientRect().right - content.getBoundingClientRect().right;
+      });
+      expect(inset).toBeGreaterThanOrEqual(4);
+    },
+  );
+}, 30_000);
+
 test("a focused verification code stays inside the page when the viewport narrows", async () => {
   await checkStory("alexgorbatchev-shadcn-components-forms-inputotp--default", async (page) => {
     const code = page.getByRole("textbox", { name: "Verification code" });
@@ -480,6 +525,17 @@ test("Docs keeps wide controls inside the table on small and large screens", asy
       const hint = page.getByText("Scroll sideways to see all columns");
       if (width === 390) {
         await hint.waitFor();
+        const names = table.locator("tbody td:first-child").filter({ hasText: /^(placeholder|onChange|analytics)$/ });
+        expect(await names.count()).toBe(3);
+        for (const cell of await names.all()) {
+          const lines = await cell.evaluate((element) => {
+            const range = document.createRange();
+            const text = document.createTreeWalker(element, NodeFilter.SHOW_TEXT).nextNode()!;
+            range.selectNodeContents(text);
+            return range.getClientRects().length;
+          });
+          expect(lines).toBe(1);
+        }
         const viewport = page.getByRole("region", { name: "Component properties" });
         await viewport.focus();
         await page.keyboard.press("ArrowRight");
