@@ -74,10 +74,22 @@ function moveThroughReasons(
 /** Brings the highlighted item, and its group heading when it leads the group, into view as cmdk does. */
 function revealSelected(root: HTMLElement | null, value: string): void {
   const item = value ? root?.querySelector<HTMLElement>(`${ITEM}[data-value="${CSS.escape(value)}"]`) : null;
-  if (!item) return;
-  if (item.parentElement?.firstChild === item)
-    item.closest('[cmdk-group=""]')?.querySelector('[cmdk-group-heading=""]')?.scrollIntoView({ block: "nearest" });
-  item.scrollIntoView({ block: "nearest" });
+  const list = item?.closest<HTMLElement>('[cmdk-list=""]');
+  if (!item || !list) return;
+  const heading =
+    item.parentElement?.firstChild === item
+      ? item.closest('[cmdk-group=""]')?.querySelector('[cmdk-group-heading=""]')
+      : null;
+  // A controlled highlight can change while the entire palette is offscreen.
+  // Scroll only its list so mounting a palette never moves the document.
+  const viewport = list.getBoundingClientRect();
+  const padding = getComputedStyle(list);
+  const top = viewport.top + (parseFloat(padding.scrollPaddingTop) || 0);
+  const bottom = viewport.bottom - (parseFloat(padding.scrollPaddingBottom) || 0);
+  const row = item.getBoundingClientRect();
+  const start = heading?.getBoundingClientRect().top ?? row.top;
+  if (row.bottom > bottom) list.scrollTop += row.bottom - bottom;
+  else if (start < top) list.scrollTop -= Math.min(top - start, bottom - row.bottom);
 }
 
 /**
@@ -119,10 +131,16 @@ function Command({
   const [refusals, setRefusals] = useState(0);
   const root = useRef<HTMLDivElement>(null);
   const mergedRef = useMergedRefs(ref, root);
-  // cmdk scrolls before a controlled highlight applies, so the newly highlighted item is revealed here instead.
-  useLayoutEffect(() => revealSelected(root.current, value), [value]);
+  // cmdk calls scrollIntoView on the initial selection, scrolling every ancestor.
+  // Apply a supplied value after registration, before paint, then reveal it in the list alone.
+  const [ready, setReady] = useState(!value);
+  useLayoutEffect(() => {
+    if (!ready) setReady(true);
+    else revealSelected(root.current, value);
+  }, [ready, value]);
   useEffect(() => (root.current ? followActiveOption(root.current) : undefined), []);
   const select = (next: string): void => {
+    if (!ready) return;
     if (valueProp === undefined) setOwnValue(next);
     else if (next !== valueProp) setRefusals((count) => count + 1);
     onValueChange?.(next);
@@ -140,7 +158,7 @@ function Command({
       loop={loop}
       // cmdk moves its own highlight before it asks, such as to nothing when no listed item is enabled, and never
       // learns that the owner kept the old one. It trims the value, so a space makes it read an unchanged one again.
-      value={refusals % 2 ? `${value} ` : value}
+      value={!ready ? "" : refusals % 2 ? `${value} ` : value}
       onValueChange={select}
       onKeyDown={(event) => {
         onKeyDown?.(event);
