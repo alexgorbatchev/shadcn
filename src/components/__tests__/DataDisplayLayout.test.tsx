@@ -178,7 +178,11 @@ test("the open scale menu covers the chart's pinned task column", async () => {
   const menu = screen.getByRole("listbox").element();
   await Promise.all(menu.getAnimations({ subtree: true }).map((animation) => animation.finished));
   // Every pinned cell the menu overlaps lies under it.
-  const area = menu.getBoundingClientRect();
+  const area = menu.closest("[data-slot=select-content]")!.getBoundingClientRect();
+  const trigger = screen.getByRole("combobox", { name: "Timeline zoom" }).element().getBoundingClientRect();
+  expect(area.width).toBeCloseTo(trigger.width, 0);
+  // The trigger is flush with the viewport. Base UI reserves 5px at that edge for the popup.
+  expect(area.right).toBeCloseTo(document.documentElement.clientWidth - 5, 0);
   const covered = pinned.flatMap((cell) => {
     const box = cell.getBoundingClientRect();
     const x = (Math.max(box.left, area.left) + Math.min(box.right, area.right)) / 2;

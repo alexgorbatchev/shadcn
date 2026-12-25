@@ -119,17 +119,20 @@ function Gantt<T extends GanttTask>({
     <DragDropProvider>
       <section aria-label={label} data-density={density} data-scroll="none" className="grid min-w-0 gap-3">
         <div className="flex items-center justify-between gap-3">
-          <h2 className="font-semibold">{label}</h2>
-          <OptionSelect
-            aria-label="Timeline zoom"
-            value={zoom}
-            onValueChange={setZoom}
-            options={[
-              { value: "day", label: "Day scale" },
-              { value: "week", label: "Week scale" },
-              { value: "month", label: "Month scale" },
-            ]}
-          />
+          <h2 className="min-w-0 font-semibold wrap-anywhere">{label}</h2>
+          <div className="w-44 max-w-[75%] shrink-0">
+            <OptionSelect
+              width="full"
+              aria-label="Timeline zoom"
+              value={zoom}
+              onValueChange={setZoom}
+              options={[
+                { value: "day", label: "Day scale" },
+                { value: "week", label: "Week scale" },
+                { value: "month", label: "Month scale" },
+              ]}
+            />
+          </div>
         </div>
         <ScrollAreaPrimitive.Root className="group/timeline relative min-w-0">
           <ScrollAreaPrimitive.Viewport
