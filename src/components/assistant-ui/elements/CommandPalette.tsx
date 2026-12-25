@@ -1,3 +1,4 @@
+import type { LucideIcon } from "lucide-react";
 import type { JSX, ComponentProps } from "react";
 import {
   Command,
@@ -13,6 +14,7 @@ import { Kbd, KbdGroup } from "../../Kbd.js";
 export interface IPaletteCommand {
   id: string;
   label: string;
+  icon?: LucideIcon;
   group: string;
   keys: readonly string[];
 }
@@ -55,6 +57,7 @@ export function CommandPalette({
                     disabled={!onRun}
                     onSelect={() => onRun?.(command.id)}
                   >
+                    {command.icon && <command.icon aria-hidden="true" />}
                     {command.label}
                     {command.keys.length > 0 && (
                       <CommandShortcut>

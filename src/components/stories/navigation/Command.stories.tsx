@@ -5,7 +5,9 @@ import {
   AudioLinesIcon,
   CalendarIcon,
   ExternalLinkIcon,
+  FilePlusIcon,
   FileSymlinkIcon,
+  LifeBuoyIcon,
   SettingsIcon,
   TagsIcon,
   Trash2Icon,
@@ -68,21 +70,25 @@ function CommandExample({ args, isRtl = false }: { args: ComponentProps<typeof C
           <CommandEmpty>{copy.empty}</CommandEmpty>
           <CommandGroup heading={copy.workspace}>
             <CommandItem value="new-file" keywords={[copy.create]} onSelect={setAction} touchTarget>
+              <FilePlusIcon aria-hidden="true" />
               {copy["new-file"]}
               <CommandShortcut>
                 <bdi dir="ltr">Ctrl+N</bdi>
               </CommandShortcut>
             </CommandItem>
             <CommandItem value="delete" disabled>
+              <Trash2Icon aria-hidden="true" />
               {copy.delete}
             </CommandItem>
             <CommandItem value="settings" onSelect={setAction}>
+              <SettingsIcon aria-hidden="true" />
               {copy.settings}
             </CommandItem>
           </CommandGroup>
           <CommandSeparator />
           <CommandGroup heading={copy.help}>
             <CommandItem value="support" onSelect={setAction}>
+              <LifeBuoyIcon aria-hidden="true" />
               {copy.support}
             </CommandItem>
           </CommandGroup>

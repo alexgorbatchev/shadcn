@@ -12,7 +12,7 @@ import {
   PaginationPrevious,
 } from "../../Pagination";
 import { boundaryContrast, minimumBoundaryContrast } from "../../../../.storybook/controlBoundary";
-import { getFirstLine } from "../geometry";
+import { getFirstLine, getMiddle } from "../geometry";
 
 const meta: Meta<typeof Pagination> = {
   title: "@alexgorbatchev/shadcn/components/navigation/Pagination",
@@ -70,7 +70,9 @@ export const Default: Story = {
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-        <output aria-label="Current page">{page}</output>
+        <output aria-label="Current page" className="mt-2 block text-center text-sm text-muted-foreground">
+          Page {page} of 3
+        </output>
       </div>
     );
   },
@@ -78,19 +80,25 @@ export const Default: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("navigation", { name: "pagination" })).toBeVisible();
     await expect(canvas.getByRole("link", { name: "1" })).toHaveAttribute("aria-current", "page");
-    const word = getFirstLine(canvas.getByRole("link", { name: "Go to previous page" }));
-    await expect(getFirstLine(canvas.getByRole("link", { name: "1" })).bottom).toBeCloseTo(word.bottom, 0);
+    const previous = canvas.getByRole("link", { name: "Go to previous page" });
+    const first = canvas.getByRole("link", { name: "1" });
+    if (matchMedia("(min-width: 40rem)").matches) {
+      await expect(getFirstLine(first).bottom).toBeCloseTo(getFirstLine(previous).bottom, 0);
+    } else {
+      const arrow = previous.querySelector("svg");
+      await expect(arrow).toBeVisible();
+      await expect(getMiddle(arrow!.getBoundingClientRect())).toBeCloseTo(getMiddle(first.getBoundingClientRect()), 0);
+    }
     await userEvent.click(canvas.getByRole("link", { name: "2" }));
-    await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("2");
+    await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("Page 2 of 3");
     await expect(canvas.getByRole("link", { name: "2" })).toHaveAttribute("aria-current", "page");
     await userEvent.click(canvas.getByRole("link", { name: "Go to next page" }));
-    await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("3");
+    await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("Page 3 of 3");
     await expect(canvas.getByRole("link", { name: "Go to next page" })).toHaveAttribute("aria-disabled", "true");
-    const previous = canvas.getByRole("link", { name: "Go to previous page" });
     await userEvent.click(previous);
-    await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("2");
+    await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("Page 2 of 3");
     await userEvent.click(previous);
-    await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("1");
+    await expect(canvas.getByRole("status", { name: "Current page" })).toHaveTextContent("Page 1 of 3");
     await expect(previous).toHaveAttribute("aria-disabled", "true");
   },
 };

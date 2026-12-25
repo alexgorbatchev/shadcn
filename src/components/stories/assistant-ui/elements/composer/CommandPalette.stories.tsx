@@ -1,3 +1,4 @@
+import { DownloadIcon, MessageSquarePlusIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
@@ -9,9 +10,15 @@ const meta: Meta<typeof CommandPalette> = {
   tags: ["autodocs", "test"],
   args: {
     commands: [
-      { id: "new", label: "New conversation", group: "Conversations", keys: ["Ctrl", "N"] },
-      { id: "export", label: "Export conversation", group: "Conversations", keys: [] },
-      { id: "settings", label: "Open settings", group: "Settings", keys: ["Ctrl", ","] },
+      {
+        id: "new",
+        icon: MessageSquarePlusIcon,
+        label: "New conversation",
+        group: "Conversations",
+        keys: ["Ctrl", "N"],
+      },
+      { id: "export", icon: DownloadIcon, label: "Export conversation", group: "Conversations", keys: [] },
+      { id: "settings", icon: SettingsIcon, label: "Open settings", group: "Settings", keys: ["Ctrl", ","] },
     ],
     query: "",
     activeId: "new",
@@ -45,6 +52,12 @@ export const SearchAndRun: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByRole("combobox", { name: "Type a command" });
+    const first = canvas.getByRole("option", { name: /New conversation/ });
+    const icon = first.querySelector("svg");
+    await expect(icon).toBeVisible();
+    await expect(icon!.getBoundingClientRect().right).toBeLessThan(
+      canvas.getByText("New conversation").getBoundingClientRect().left,
+    );
     await userEvent.click(input);
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(args.onRun).toHaveBeenCalledWith("export");

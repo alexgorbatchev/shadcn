@@ -266,10 +266,16 @@ function WorkspaceLayout(args: LayoutProps): ReactElement {
           </SidebarMenu>
         </SidebarFooter>
       </Sidebar>
-      <SidebarInset>
-        <SidebarTrigger />
-        <output aria-label="Current workspace">{workspace}</output>
-        <output aria-label="Account result">{account}</output>
+      <SidebarInset className="items-start justify-start gap-2 p-panel">
+        <div className="flex min-w-0 items-center gap-2">
+          <SidebarTrigger />
+          <output aria-label="Current workspace" className="font-medium">
+            {workspace}
+          </output>
+        </div>
+        <output aria-label="Account result" className="text-sm text-muted-foreground">
+          {account}
+        </output>
       </SidebarInset>
     </SidebarProvider>
   );
