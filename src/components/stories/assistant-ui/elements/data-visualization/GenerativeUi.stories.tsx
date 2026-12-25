@@ -67,7 +67,13 @@ export const MapRoute: Story = {
     const canvas = within(canvasElement);
     const region = canvas.getByRole("region", { name: "Map of 2 places" });
     await waitFor(() => expect(region).not.toHaveAttribute("aria-busy", "true"));
-    await waitFor(() => expect(region.querySelectorAll("svg.leaflet-zoom-animated path")).toHaveLength(1));
+    await waitFor(() => {
+      const paths = Array.from(region.querySelectorAll<SVGPathElement>("svg.leaflet-zoom-animated path"));
+      const routes = paths.filter((path) => getComputedStyle(path).pointerEvents !== "none");
+      expect(routes).toHaveLength(1);
+      expect(routes[0]?.getTotalLength()).toBeGreaterThan(0);
+      expect(new Set(paths.map((path) => path.getAttribute("d"))).size).toBe(1);
+    });
     const paris = within(canvas.getByRole("list")).getByRole("button", { name: "Paris" });
     await userEvent.click(paris);
     await expect(paris).toHaveAttribute("aria-current", "true");

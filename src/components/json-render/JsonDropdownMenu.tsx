@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { useBoundProp } from "@json-render/react";
 import { type BaseComponentProps } from "@json-render/react";
-import { ChevronDownIcon } from "lucide-react";
+import { ChevronDownIcon, MenuIcon } from "lucide-react";
 import { Button } from "../../index.js";
 import { DropdownMenu as DropdownMenuPrimitive } from "../../index.js";
 import { DropdownMenuContent } from "../../index.js";
@@ -25,6 +25,7 @@ export const JsonDropdownMenu = ({ props, bindings, emit }: BaseComponentProps<J
     return (
       <DropdownMenuPrimitive>
         <DropdownMenuTrigger render={<Button variant="outline" />}>
+          <MenuIcon aria-hidden="true" data-icon="inline-start" />
           {props.label}
           <ChevronDownIcon data-icon="inline-end" aria-hidden="true" />
         </DropdownMenuTrigger>

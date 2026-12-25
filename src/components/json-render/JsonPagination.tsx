@@ -24,6 +24,9 @@ export const JsonPagination = ({ props, bindings, emit }: BaseComponentProps<Jso
         <PaginationItem>
           <PaginationPrevious
             href="#"
+            aria-disabled={currentPage <= 1}
+            data-disabled={currentPage <= 1 ? "" : undefined}
+            tabIndex={currentPage <= 1 ? -1 : undefined}
             onClick={(e) => {
               e.preventDefault();
               if (currentPage > 1) {
@@ -57,6 +60,9 @@ export const JsonPagination = ({ props, bindings, emit }: BaseComponentProps<Jso
         <PaginationItem>
           <PaginationNext
             href="#"
+            aria-disabled={currentPage >= totalPages}
+            data-disabled={currentPage >= totalPages ? "" : undefined}
+            tabIndex={currentPage >= totalPages ? -1 : undefined}
             onClick={(e) => {
               e.preventDefault();
               if (currentPage < totalPages) {

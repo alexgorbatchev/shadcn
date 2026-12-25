@@ -24,6 +24,7 @@ import { BanIcon, CopyIcon, EyeIcon, FocusIcon, RotateCcwIcon, SaveIcon, SearchI
 import { SubmissionResult } from "./helpers";
 import { Kbd } from "../../Kbd";
 import { expect, fn, waitFor, within } from "storybook/test";
+import { focusIndicatorContrasts } from "../../../../.storybook/controlBoundary";
 
 const meta: Meta<typeof InputGroup> = {
   title: "@alexgorbatchev/shadcn/components/forms/InputGroup",
@@ -79,6 +80,11 @@ export const ControlFill: Story = {
     for (const name of ["Search", "Notes"]) {
       const control = canvas.getByRole("textbox", { name });
       await expect(getComputedStyle(control).backgroundColor).toBe("rgba(0, 0, 0, 0)");
+      control.focus();
+      await expect(control).toHaveFocus();
+      const group = canvas.getByRole("group", { name: `Project ${name.toLowerCase()}` });
+      await expect(focusIndicatorContrasts(group)).toHaveLength(2);
+      await expect(focusIndicatorContrasts(control)).toHaveLength(1);
     }
     // An icon button inside the field draws no box of its own.
     await expect(getComputedStyle(canvas.getByRole("button", { name: "Copy search" })).borderTopColor).toBe(

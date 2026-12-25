@@ -167,7 +167,7 @@ function InputGroupInput({ density, className, ...props }: InputGroupInputProps)
       className={(state) =>
         cn(
           // Browser spinners would be a second, foreign kind of button inside the group.
-          "flex-1 [appearance:textfield] rounded-none border-0 bg-transparent shadow-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ring-0 focus-visible:ring-0 [&[readonly]:not(:disabled)]:bg-transparent",
+          "flex-1 [appearance:textfield] rounded-none border-0 bg-transparent shadow-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none ring-0 focus-visible:not-aria-invalid:ring-0 [&[readonly]:not(:disabled)]:bg-transparent",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -184,7 +184,7 @@ function InputGroupTextarea({ density, className, ...props }: InputGroupTextarea
       density={density}
       data-slot="input-group-control"
       className={cn(
-        "flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:ring-0 [&[readonly]:not(:disabled)]:bg-transparent",
+        "flex-1 resize-none rounded-none border-0 bg-transparent py-2 shadow-none ring-0 focus-visible:not-aria-invalid:ring-0 [&[readonly]:not(:disabled)]:bg-transparent",
         className,
       )}
       {...props}

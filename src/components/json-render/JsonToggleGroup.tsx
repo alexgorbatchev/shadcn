@@ -1,5 +1,6 @@
 import { useId, useState } from "react";
 import { CheckIcon } from "lucide-react";
+import { JsonActionIcon } from "./JsonActionIcon.js";
 import { useBoundProp } from "@json-render/react";
 import { useFieldValidation } from "@json-render/react";
 import { type BaseComponentProps } from "@json-render/react";
@@ -71,7 +72,11 @@ export const JsonToggleGroup = ({ props, bindings, emit }: BaseComponentProps<Js
       >
         {items.map((item) => (
           <ToggleGroupItem key={item.value} value={item.value}>
-            {selected.includes(item.value) && <CheckIcon aria-hidden="true" data-slot="toggle-group-item-check" />}
+            {selected.includes(item.value) ? (
+              <CheckIcon aria-hidden="true" data-slot="toggle-group-item-check" />
+            ) : (
+              <JsonActionIcon name={item.icon} />
+            )}
             {item.label}
           </ToggleGroupItem>
         ))}

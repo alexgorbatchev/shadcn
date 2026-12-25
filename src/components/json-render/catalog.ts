@@ -4,6 +4,11 @@ import { z } from "zod";
 // Shared validation schemas used across form components
 // =============================================================================
 
+const actionIconSchema = z
+  .enum(["panel-top", "panel-bottom", "trash", "refresh-cw", "pin"])
+  .nullish()
+  .describe("Leading action icon.");
+
 const validationCheckSchema = z
   .array(
     z.object({
@@ -395,7 +400,7 @@ export const componentDefinitions = {
   Button: {
     props: z.object({
       label: z.string(),
-      icon: z.enum(["panel-top", "panel-bottom", "trash", "refresh-cw"]).nullish().describe("Leading action icon."),
+      icon: actionIconSchema,
       variant: z.enum(["primary", "secondary", "danger"]).nullable(),
       disabled: z.boolean().nullable(),
     }),
@@ -446,6 +451,7 @@ export const componentDefinitions = {
         z.object({
           label: z.string(),
           value: z.string(),
+          icon: actionIconSchema,
         }),
       ),
       type: z.enum(["single", "multiple"]).nullable(),

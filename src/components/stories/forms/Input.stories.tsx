@@ -257,7 +257,12 @@ export const FormSubmissionAndReset: Story = {
     );
     await userEvent.click(canvas.getByRole("button", { name: "Reset profile" }));
     await expect(input).toHaveValue("alex@example.com");
-    await expect(canvas.getByRole("status", { name: "Saved profile" })).toBeEmptyDOMElement();
+    const result = canvas.getByRole("status", { name: "Saved profile" });
+    await expect(result).toBeEmptyDOMElement();
+    await userEvent.click(canvas.getByRole("button", { name: "Save profile" }));
+    await expect(result).toHaveTextContent('{"email":"alex@example.com"}');
+    await userEvent.click(canvas.getByRole("button", { name: "Reset profile" }));
+    await expect(result).toBeEmptyDOMElement();
   },
 };
 

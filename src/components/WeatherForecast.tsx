@@ -33,7 +33,9 @@ function WeatherForecast({
       data-density={density}
       className={cn(
         "grid min-w-0 gap-panel-sm",
-        variant === "strip" && "grid-cols-[repeat(auto-fill,minmax(6rem,1fr))]",
+        variant === "strip"
+          ? "grid-cols-[repeat(auto-fill,minmax(6rem,1fr))]"
+          : "grid-cols-[auto_minmax(0,max-content)_minmax(0,1fr)]",
         className,
       )}
       {...props}
@@ -45,6 +47,7 @@ function WeatherForecast({
           unit={unit}
           locale={locale}
           variant={variant === "strip" ? "compact" : "default"}
+          className={variant === "list" ? "col-span-full grid-cols-subgrid" : undefined}
           render={<li />}
         />
       ))}

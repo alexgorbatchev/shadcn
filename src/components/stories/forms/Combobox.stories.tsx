@@ -892,7 +892,7 @@ function testTechnologyForm(language: keyof typeof technologyFormLabels): NonNul
     await userEvent.tab();
     await userEvent.click(canvas.getByRole("button", { name: labels.save }));
     const output = canvas.getByRole("status", { name: labels.result });
-    await expect(output.querySelector("code")).toHaveAttribute("dir", "ltr");
+    await expect(output.closest("code")).toHaveAttribute("dir", "ltr");
     await expect(output).toHaveTextContent('{"technology":"Deno","technologies":["Bun","React"],"omitted":null}');
     await userEvent.click(canvas.getByRole("button", { name: labels.reset }));
     await expect(input).toHaveValue("");

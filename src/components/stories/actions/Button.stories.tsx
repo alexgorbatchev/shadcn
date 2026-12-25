@@ -7,6 +7,8 @@ import {
   BookmarkIcon,
   CheckIcon,
   ChevronDownIcon,
+  CommandIcon,
+  CornerDownLeftIcon,
   ImportIcon,
   LockOpenIcon,
   LogInIcon,
@@ -660,7 +662,11 @@ export const ExtraSmallPairWithKbd: Story = {
       <Button type="button" variant="default" size="xs">
         <SendIcon aria-hidden="true" data-icon="inline-start" />
         Post comment
-        <Kbd>⌘⏎</Kbd>
+        <Kbd className="gap-0.5">
+          <span className="sr-only">Command Enter</span>
+          <CommandIcon aria-hidden="true" className="size-3.5 max-h-full" strokeWidth={2.5} />
+          <CornerDownLeftIcon aria-hidden="true" className="size-3.5 max-h-full" strokeWidth={2.5} />
+        </Kbd>
       </Button>
     </div>
   ),
@@ -669,6 +675,13 @@ export const ExtraSmallPairWithKbd: Story = {
     const cancel = canvas.getByRole("button", { name: "Cancel" });
     const post = canvas.getByRole("button", { name: /Post comment/ });
     const kbd = post.querySelector<HTMLElement>("[data-slot='kbd']")!;
+    await expect(post).toHaveAccessibleName("Post comment Command Enter");
+    const keys = kbd.querySelectorAll("svg");
+    await expect(keys).toHaveLength(2);
+    for (const key of keys) {
+      await expect(key.getBoundingClientRect().height).toBeGreaterThanOrEqual(12);
+      await expect(key.getBoundingClientRect().height).toBeLessThanOrEqual(kbd.clientHeight);
+    }
     await expect(getComputedStyle(post).backgroundClip).toBe("border-box");
     await expect(post.getBoundingClientRect().height).toBeCloseTo(cancel.getBoundingClientRect().height, 1);
     await expect(post.getBoundingClientRect().height - kbd.getBoundingClientRect().height).toBeGreaterThanOrEqual(2);

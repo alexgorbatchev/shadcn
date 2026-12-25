@@ -92,7 +92,7 @@ function ControlBoundaryGallery(): ReactElement {
             <ItalicIcon />
           </ToolbarButton>
           <ToolbarLink data-boundary="Toolbar link" href="#help">
-            <CircleQuestionMarkIcon data-icon="inline-start" />
+            <CircleQuestionMarkIcon aria-hidden="true" data-icon="inline-start" />
             Help
           </ToolbarLink>
         </ToolbarGroup>

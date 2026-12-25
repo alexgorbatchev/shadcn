@@ -238,7 +238,7 @@ export const WithSubmitButton: Story = {
     await userEvent.tab();
     await expect(send).toHaveFocus();
     await userEvent.keyboard("{Enter}");
-    const message = output.querySelector("[dir=auto]")!;
+    const message = output.closest("[dir=auto]")!;
     await expect(message.textContent).toBe(labels.sample.join("\n"));
     await expect(getComputedStyle(message).whiteSpace).toBe("pre-wrap");
     await expect(input).toHaveAccessibleDescription(labels.description);

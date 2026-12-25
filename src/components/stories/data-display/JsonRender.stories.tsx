@@ -168,6 +168,14 @@ export const Overlays: Story = {
     );
     await userEvent.unhover(canvas.getByRole("button", { name: "Help trigger" }));
     await userEvent.keyboard("{Escape}");
+    for (const name of ["Show popover", "Open menu"]) {
+      const trigger = canvas.getByRole("button", { name });
+      const icon = trigger.querySelector("svg");
+      await expect(icon).toBeVisible();
+      const range = document.createRange();
+      range.selectNodeContents(canvas.getByText(name));
+      await expect(icon!.getBoundingClientRect().right).toBeLessThanOrEqual(range.getBoundingClientRect().left);
+    }
     await userEvent.click(canvas.getByRole("button", { name: "Show popover" }));
     await waitFor(() => expect(within(document.body).getByText("Popover content")).toBeVisible());
     await userEvent.keyboard("{Escape}");
@@ -447,13 +455,21 @@ export const PaginationAndDialog: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("link", { name: "Go to next page" }));
     await expect(canvas.getByRole("link", { name: "2" })).toHaveAttribute("aria-current", "page");
+    const previous = canvas.getByRole("link", { name: "Go to previous page" });
+    await expect(previous).not.toHaveAttribute("aria-disabled", "true");
     await userEvent.click(canvas.getByRole("link", { name: "20" }));
+    const next = canvas.getByRole("link", { name: "Go to next page" });
+    await expect(next).toHaveAttribute("aria-disabled", "true");
+    await expect(next.tabIndex).toBe(-1);
     await userEvent.click(canvas.getByRole("link", { name: "Go to next page" }));
     await expect(canvas.getByRole("link", { name: "20" })).toHaveAttribute("aria-current", "page");
     await userEvent.click(canvas.getByRole("link", { name: "Go to previous page" }));
     await expect(canvas.getByRole("link", { name: "19" })).toHaveAttribute("aria-current", "page");
+    await expect(next).not.toHaveAttribute("aria-disabled", "true");
     await userEvent.click(canvas.getByRole("link", { name: "1" }));
-    await userEvent.click(canvas.getByRole("link", { name: "Go to previous page" }));
+    await expect(previous).toHaveAttribute("aria-disabled", "true");
+    await expect(previous.tabIndex).toBe(-1);
+    await userEvent.click(previous);
     await expect(canvas.getByRole("link", { name: "1" })).toHaveAttribute("aria-current", "page");
     await userEvent.click(canvas.getByRole("button", { name: "Open dialog" }));
     await waitFor(() => expect(within(document.body).getByRole("dialog", { name: "Confirm import" })).toBeVisible());
@@ -576,7 +592,7 @@ export const InitialSelections: Story = {
             ],
           },
         },
-        toggles: { type: "ToggleGroup", props: { value: "", items: [{ label: "Pin", value: "pin" }] } },
+        toggles: { type: "ToggleGroup", props: { value: "", items: [{ label: "Pin", value: "pin", icon: "pin" }] } },
         pagination: { type: "Pagination", props: { totalPages: 3 } },
         slider: { type: "Slider", props: { value: 20 } },
         accordion: { type: "Accordion", props: { items: [{ title: "Single details", content: "Single expanded" }] } },
@@ -601,8 +617,10 @@ export const InitialSelections: Story = {
     await expect(canvas.getByRole("tab", { name: "Two" })).toHaveAttribute("aria-selected", "true");
     await userEvent.click(canvas.getByRole("tab", { name: "One" }));
     await expect(canvas.getByRole("tab", { name: "One" })).toHaveAttribute("aria-selected", "true");
-    await userEvent.click(canvas.getByRole("button", { name: "Pin" }));
-    await expect(canvas.getByRole("button", { name: "Pin" })).toHaveAttribute("aria-pressed", "true");
+    const pin = canvas.getByRole("button", { name: "Pin" });
+    await expect(pin.querySelector("svg")).toBeVisible();
+    await userEvent.click(pin);
+    await expect(pin).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(canvas.getByRole("button", { name: "Pin" }));
     await expect(canvas.getByRole("button", { name: "Pin" })).toHaveAttribute("aria-pressed", "false");
     await userEvent.click(canvas.getByRole("link", { name: "Go to next page" }));

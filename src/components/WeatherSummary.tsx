@@ -100,8 +100,10 @@ function WeatherSummary({
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex min-w-0 text-foreground",
-          isCompact ? "flex-col items-center gap-1 text-center" : "items-start gap-panel-sm",
+          "min-w-0 text-foreground",
+          isCompact
+            ? "flex flex-col items-center gap-1 text-center"
+            : "grid grid-cols-[auto_minmax(0,max-content)_minmax(0,1fr)] items-start gap-panel-sm",
           className,
         ),
         children: (
@@ -113,10 +115,22 @@ function WeatherSummary({
                 className={cn("text-muted-foreground", isCompact ? "size-6" : "size-[1lh]")}
               />
             </span>
-            <div className={cn("flex min-w-0 flex-col gap-0.5", isCompact && "items-center")}>
+            <div
+              className={cn(
+                "min-w-0 gap-y-0.5 wrap-anywhere",
+                isCompact
+                  ? "flex flex-col items-center"
+                  : "col-span-2 grid grid-cols-subgrid gap-x-2 [&>*]:col-span-full",
+              )}
+            >
               <div className="text-sm font-medium break-words">{label}</div>
               <div className={cn("text-sm text-muted-foreground", isCompact && "sr-only")}>{conditionLabel}</div>
-              <div className="flex flex-wrap items-baseline gap-x-2 text-sm tabular-nums">
+              <div
+                className={cn(
+                  "items-baseline gap-x-2 text-sm tabular-nums",
+                  isCompact ? "flex flex-wrap" : "grid grid-cols-subgrid",
+                )}
+              >
                 <span>
                   <span className="sr-only">High </span>
                   <span className="font-medium">{highText}</span>

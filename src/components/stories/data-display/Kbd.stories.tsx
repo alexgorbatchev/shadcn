@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { CheckIcon, ListMusicIcon, PlayIcon, SaveIcon } from "lucide-react";
+import { CheckIcon, CornerDownLeftIcon, ListMusicIcon, PencilIcon, PlayIcon, SaveIcon } from "lucide-react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Kbd, KbdGroup } from "../../Kbd";
 import { Button } from "../../Button";
@@ -38,18 +38,31 @@ export const Shortcut: Story = {
   },
 };
 
+function EnterHint() {
+  return (
+    <>
+      <span className="sr-only">Enter</span>
+      <CornerDownLeftIcon aria-hidden="true" className="size-4 max-h-full" strokeWidth={2.5} />
+    </>
+  );
+}
+
 const onAccept = fn();
 export const InButton: Story = {
   render: () => (
     <Button variant="outline" onClick={onAccept}>
       <CheckIcon data-icon="inline-start" />
-      Accept <Kbd data-icon="inline-end">⏎</Kbd>
+      Accept
+      <Kbd data-icon="inline-end" className="text-foreground">
+        <EnterHint />
+      </Kbd>
     </Button>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const button = canvas.getByRole("button", { name: "Accept ⏎" });
-    await expect(canvas.getByText("⏎").tagName).toBe("KBD");
+    const button = canvas.getByRole("button", { name: "Accept Enter" });
+    const hint = button.querySelector("kbd");
+    await expect(hint?.querySelector("svg")?.getBoundingClientRect().height).toBeGreaterThanOrEqual(12);
     await userEvent.tab();
     await expect(button).toHaveFocus();
     await userEvent.keyboard("{Enter}");
@@ -63,15 +76,18 @@ export const InDisabledButton: Story = {
       {(["default", "success", "warning", "outline"] as const).map((variant) => (
         <Button key={variant} variant={variant} disabled>
           <CheckIcon data-icon="inline-start" />
-          Accept <Kbd>⏎</Kbd>
+          Accept{" "}
+          <Kbd>
+            <EnterHint />
+          </Kbd>
         </Button>
       ))}
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const hints = within(canvasElement).getAllByText("⏎");
+    const hints = canvasElement.querySelectorAll("kbd");
     await expect(hints).toHaveLength(4);
-    const [filled, , , outline] = hints.map((hint) => getComputedStyle(hint));
+    const [filled, , , outline] = Array.from(hints, (hint) => getComputedStyle(hint));
     await expect(filled.color).toBe(outline.color);
     await expect(filled.backgroundColor).toBe(outline.backgroundColor);
   },
@@ -92,6 +108,7 @@ export const InMenuItem: Story = {
         </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuItem>
+            <PencilIcon aria-hidden="true" data-icon="inline-start" />
             Edit
             <DropdownMenuShortcut>
               <Kbd>E</Kbd>
@@ -112,6 +129,8 @@ export const InMenuItem: Story = {
     await expect(Math.max(middle.left - first.right, middle.top - first.bottom)).toBeGreaterThanOrEqual(4);
     await expect(Math.max(last.left - middle.right, last.top - middle.bottom)).toBeGreaterThanOrEqual(4);
     await userEvent.click(menu);
+    const edit = await body.findByRole("menuitem", { name: /Edit/ });
+    await waitFor(() => expect(edit.querySelector("svg")).toBeVisible());
     const hint = getComputedStyle(await body.findByText("E"));
     await expect(hint.color).toBe(reference.color);
     await expect(hint.backgroundColor).toBe(reference.backgroundColor);
