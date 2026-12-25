@@ -248,25 +248,34 @@ test.each(densities)(
   },
 );
 
-test("an end-aligned sortable header's icon ends on the same edge as the numbers below it", async () => {
+test("sortable headers show control boundaries and align with the cells below", async () => {
   const screen = await render(
     <Table aria-label="Files">
       <TableHeader>
         <TableRow>
-          <TableHead textAlign="end">
-            <TableSortButton>Size</TableSortButton>
+          <TableHead>
+            <TableSortButton>Name</TableSortButton>
+          </TableHead>
+          <TableHead textAlign="end" aria-sort="descending">
+            <TableSortButton direction="desc">Size</TableSortButton>
           </TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow>
+          <TableCell>README.md</TableCell>
           <TableCell textAlign="end">1,204</TableCell>
         </TableRow>
       </TableBody>
     </Table>,
   );
+  const name = screen.getByRole("button", { name: "Name" }).element();
+  expect(getComputedStyle(name).borderInlineStartWidth).toBe("1px");
+  expect(textBox(name).left).toBeCloseTo(textBox(screen.getByRole("cell", { name: "README.md" }).element()).left, 1);
+  const size = screen.getByRole("button", { name: "Size" }).element();
+  expect(size.closest("th")?.getAttribute("aria-sort")).toBe("descending");
   // The drawing inside the icon, not the icon's box, is what lines up.
-  const strokes = [...screen.getByRole("button", { name: "Size" }).element().querySelectorAll("svg path")];
+  const strokes = [...size.querySelectorAll("svg path")];
   expect(strokes.length).toBeGreaterThan(0);
   const drawingRight = Math.max(...strokes.map((stroke) => stroke.getBoundingClientRect().right));
   const numberRight = textBox(screen.getByRole("cell", { name: "1,204" }).element()).right;

@@ -52,6 +52,8 @@ export const Default: Story = {
     await chooseOption(c.getByRole("combobox", { name: "Timeline zoom" }), "Week scale");
     await expect(c.getByRole("table")).toBeVisible();
     await chooseOption(c.getByRole("combobox"), "Month scale");
+    const design = c.getByRole("button", { name: /^Design: October 20th.*50% complete/ });
+    await expect(within(design).getByText("Design")).not.toBeVisible();
     // Each weekly label starts on the grid line of its own day.
     for (const [label, date] of [
       ["Oct 20", "2026-10-20"],
@@ -130,9 +132,13 @@ export const KeyboardTimeline: Story = {
           await waitFor(() => {
             const start = sticky.getBoundingClientRect().right;
             const end = timeline.getBoundingClientRect().right;
-            const box = bar.getBoundingClientRect();
+            const focus = bar.querySelector<HTMLElement>('[data-slot="gantt-bar-focus"]');
+            expect(focus).not.toBeNull();
+            const box = focus!.getBoundingClientRect();
+            expect(box.width).toBeGreaterThan(0);
             expect(box.left).toBeGreaterThanOrEqual(start - 1);
-            expect(box.left + Math.min(box.width, end - start) - 2).toBeLessThanOrEqual(end);
+            expect(box.right).toBeLessThan(end);
+            expect(getComputedStyle(focus!).outlineWidth).toBe("2px");
           });
         }
       }

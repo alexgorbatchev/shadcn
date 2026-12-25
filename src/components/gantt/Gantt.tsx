@@ -35,19 +35,18 @@ type GanttProps<T extends GanttTask> = IDensityProps & {
   onTaskSelect: (task: T) => void;
   onTaskChange?: (task: T) => void;
 };
-const TASK_COLUMN_WIDTH = 224;
-/** The space between the pinned task column and the label of a bar that starts behind it. */
-const LABEL_INSET = 8;
+const TASK_COLUMN_WIDTH = "var(--gantt-task-width)";
 
 /** Reveals the whole bar if it fits, or its leading edge if the date viewport is narrower. */
-function revealTimelineBar(viewport: HTMLElement, bar: HTMLElement): void {
+function revealTimelineBar(viewport: HTMLElement, taskColumn: HTMLElement, bar: HTMLElement): void {
   const bounds = viewport.getBoundingClientRect();
   const box = bar.getBoundingClientRect();
   const rtl = getComputedStyle(viewport).direction === "rtl";
   const contentLeft = bounds.left + viewport.clientLeft;
   const contentRight = contentLeft + viewport.clientWidth;
-  const start = rtl ? contentRight - TASK_COLUMN_WIDTH - box.right : box.left - contentLeft - TASK_COLUMN_WIDTH;
-  const available = viewport.clientWidth - TASK_COLUMN_WIDTH;
+  const taskWidth = taskColumn.getBoundingClientRect().width;
+  const start = rtl ? contentRight - taskWidth - box.right : box.left - contentLeft - taskWidth;
+  const available = viewport.clientWidth - taskWidth;
   const delta = start < 0 || box.width > available ? start - 2 : Math.max(0, start + box.width + 2 - available);
   if (delta !== 0) viewport.scrollLeft += rtl ? -delta : delta;
 }
@@ -136,15 +135,15 @@ function Gantt<T extends GanttTask>({
           data-gantt-timeline=""
           tabIndex={0}
           // Isolated, so the pinned task column stays below menus and dialogs opened over the chart.
-          className="isolate max-h-[65vh] overflow-auto rounded-sm border border-border"
-          style={{ scrollPaddingInlineStart: TASK_COLUMN_WIDTH + 2 }}
+          className="@container isolate max-h-[65vh] overflow-auto rounded-sm border border-border"
         >
           {/* The day columns keep exact widths, so header, grid and bars share their lines; the last column takes the rest. */}
           <Table
             aria-label={label}
             layout="fixed"
             scrollContainer="parent"
-            style={{ minWidth: TASK_COLUMN_WIDTH + days * width }}
+            className="[--gantt-task-width:min(224px,45cqw)]"
+            style={{ minWidth: `calc(${TASK_COLUMN_WIDTH} + ${days * width}px)` }}
           >
             <TableColumnGroup>
               <TableColumn width={TASK_COLUMN_WIDTH} />
@@ -275,26 +274,28 @@ function Gantt<T extends GanttTask>({
                             }
                             aria-label={`${task.title}: ${format(new TZDate(task.start, timeZone), "PPP")} to ${format(new TZDate(task.end, timeZone), "PPP")}${task.progress === undefined ? "" : `, ${task.progress}% complete`}`}
                             onFocus={(event) => {
-                              const viewport = event.currentTarget.closest<HTMLElement>("[data-gantt-timeline]");
-                              if (viewport) revealTimelineBar(viewport, event.currentTarget);
+                              const bar = event.currentTarget;
+                              const viewport = bar.closest<HTMLElement>("[data-gantt-timeline]");
+                              const taskColumn = bar.closest("tr")?.querySelector("th");
+                              if (viewport && taskColumn) revealTimelineBar(viewport, taskColumn, bar);
                             }}
-                            // Clipped without becoming a scroll container, so the label can stick to the timeline.
-                            className="absolute inset-y-0 my-auto overflow-clip border border-input px-1.5 text-xs data-dragging:opacity-50"
+                            // The sticky inner surface paints the focus outline within the visible part of a wide bar.
+                            className="group/gantt-bar absolute inset-y-0 my-auto overflow-clip border border-input p-0 text-xs focus-visible:border-input focus-visible:ring-0 data-dragging:opacity-50"
                             style={{ insetInlineStart: left * width + 2, width: (right - left) * width - 4 }}
                           >
                             {task.progress !== undefined && (
-                              <span
-                                aria-hidden="true"
-                                className="absolute inset-y-0 start-0 bg-primary/15"
-                                style={{ width: `${Math.max(0, Math.min(100, task.progress))}%` }}
-                              />
+                              <span aria-hidden="true" className="absolute inset-x-[3px] bottom-[3px]">
+                                <span
+                                  className="block h-[3px] bg-primary forced-colors:bg-[Highlight]"
+                                  style={{ width: `${Math.max(0, Math.min(100, task.progress))}%` }}
+                                />
+                              </span>
                             )}
-                            {/* A long bar scrolled past its start keeps its label in view, beside the pinned task column. */}
                             <span
-                              className="sticky min-w-0 truncate"
-                              style={{ insetInlineStart: TASK_COLUMN_WIDTH + LABEL_INSET }}
+                              data-slot="gantt-bar-focus"
+                              className="@container/gantt-bar sticky start-(--gantt-task-width) flex h-full w-full max-w-[calc(100cqw-var(--gantt-task-width)-4px)] items-center rounded-xs px-1.5 group-focus-visible/gantt-bar:outline-2 group-focus-visible/gantt-bar:-outline-offset-2 group-focus-visible/gantt-bar:outline-ring forced-colors:group-focus-visible/gantt-bar:outline-[Highlight]"
                             >
-                              {task.title}
+                              <span className="hidden min-w-0 truncate @min-[3rem]/gantt-bar:block">{task.title}</span>
                             </span>
                           </DragSource>
                         )}

@@ -12,6 +12,7 @@ import {
   syncDataLoaderFeature,
   hotkeysCoreFeature,
   selectionFeature,
+  type ItemInstance,
 } from "../../tree";
 import { Button } from "../../Button";
 import {
@@ -21,10 +22,12 @@ import {
   ContextMenuGroup,
   ContextMenuItem,
 } from "../../ContextMenu";
+import { DropdownMenu, DropdownMenuContent } from "../../DropdownMenu";
 import { IconText } from "../../IconText";
 import { InlineEdit } from "../../InlineEdit";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { TreeItemStatus } from "../../tree";
+import type { MenuPoint } from "../../../menu/types";
 type Item = {
   name: string;
   children?: string[];
@@ -100,11 +103,72 @@ function LinkExample() {
     </div>
   );
 }
+function ConstrainedRow({ item }: { item: ItemInstance<Item> }) {
+  const row = useRef<HTMLDivElement>(null);
+  const [point, setPoint] = useState<MenuPoint>();
+  const name = item.getItemName();
+  const openActions = () => {
+    const box = row.current?.getBoundingClientRect();
+    if (box) setPoint({ clientX: box.left, clientY: box.top, height: box.height });
+  };
+  const width = "max-w-[min(22rem,calc(100vw-1rem))]";
+  const inspect = (
+    <ContextMenuGroup>
+      <ContextMenuItem onClick={action}>
+        <IconText startEnhancer={<ScanSearchIcon aria-hidden="true" />}>Inspect {name}</IconText>
+      </ContextMenuItem>
+    </ContextMenuGroup>
+  );
+  return (
+    <DropdownMenu open={point !== undefined} onOpenChange={(open) => !open && setPoint(undefined)}>
+      <ContextMenu>
+        <ContextMenuTrigger
+          render={
+            <TreeItem
+              ref={row}
+              item={item}
+              preserveFileExtension
+              expandOn="disclosure"
+              description="1234"
+              descriptionLabel="1234 files"
+              onKeyDown={(event) => {
+                if (
+                  event.target !== event.currentTarget ||
+                  (event.key !== "ContextMenu" && !(event.shiftKey && event.key === "F10"))
+                )
+                  return;
+                event.preventDefault();
+                openActions();
+              }}
+              actions={
+                <TreeItemAction
+                  aria-label={`Actions for ${name}`}
+                  aria-haspopup="menu"
+                  aria-expanded={point !== undefined}
+                  onClick={openActions}
+                >
+                  <EllipsisIcon />
+                </TreeItemAction>
+              }
+            />
+          }
+        />
+        <ContextMenuContent className={width}>{inspect}</ContextMenuContent>
+      </ContextMenu>
+      <DropdownMenuContent point={point} className={width} finalFocus={row}>
+        {inspect}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 function Example({ isComposed = false, isConstrained = false }: { isComposed?: boolean; isConstrained?: boolean }) {
   const tree = useTree<Item>({
     rootItemId: "root",
-    getItemName: (item) =>
-      isConstrained ? `${item.getItemData().name} with a very long descriptive name` : item.getItemData().name,
+    getItemName: (item) => {
+      const { name } = item.getItemData();
+      return isConstrained ? name.replace(/(\.[^.]+)?$/, " with a very long descriptive name$1") : name;
+    },
     isItemFolder: (item) => Boolean(item.getItemData().children),
     dataLoader: {
       getItem: (id) => {
@@ -122,47 +186,36 @@ function Example({ isComposed = false, isConstrained = false }: { isComposed?: b
       label="Project files"
       variant={isComposed ? "sidebar" : "default"}
       renderItem={
-        isComposed
-          ? (item) => (
-              <ContextMenu>
-                <ContextMenuTrigger
-                  render={
-                    <TreeItem
-                      item={item}
-                      expandOn={isConstrained ? "disclosure" : "doubleClick"}
-                      {...(isConstrained
-                        ? {
-                            description: "1234",
-                            descriptionLabel: "1234 files",
-                            actions: (
-                              <TreeItemAction aria-label={`Actions for ${item.getItemName()}`} onClick={action}>
-                                <EllipsisIcon />
-                              </TreeItemAction>
-                            ),
-                          }
-                        : {
-                            endEnhancer: (
-                              <Button size="sm" variant="ghost" onClick={action}>
-                                <EllipsisIcon data-icon="inline-start" />
-                                Actions for {item.getItemName()}
-                              </Button>
-                            ),
-                          })}
-                    />
-                  }
-                />
-                <ContextMenuContent className={isConstrained ? "max-w-[min(22rem,calc(100vw-1rem))]" : undefined}>
-                  <ContextMenuGroup>
-                    <ContextMenuItem onClick={action}>
-                      <IconText startEnhancer={<ScanSearchIcon aria-hidden="true" />}>
-                        Inspect {item.getItemName()}
-                      </IconText>
-                    </ContextMenuItem>
-                  </ContextMenuGroup>
-                </ContextMenuContent>
-              </ContextMenu>
-            )
-          : undefined
+        isConstrained
+          ? (item) => <ConstrainedRow item={item} />
+          : isComposed
+            ? (item) => (
+                <ContextMenu>
+                  <ContextMenuTrigger
+                    render={
+                      <TreeItem
+                        item={item}
+                        endEnhancer={
+                          <Button size="sm" variant="ghost" onClick={action}>
+                            <EllipsisIcon data-icon="inline-start" />
+                            Actions for {item.getItemName()}
+                          </Button>
+                        }
+                      />
+                    }
+                  />
+                  <ContextMenuContent>
+                    <ContextMenuGroup>
+                      <ContextMenuItem onClick={action}>
+                        <IconText startEnhancer={<ScanSearchIcon aria-hidden="true" />}>
+                          Inspect {item.getItemName()}
+                        </IconText>
+                      </ContextMenuItem>
+                    </ContextMenuGroup>
+                  </ContextMenuContent>
+                </ContextMenu>
+              )
+            : undefined
       }
     />
   );
@@ -266,11 +319,14 @@ export const ConstrainedRows: Story = {
     await expect(row).toHaveAccessibleDescription("1234 files");
     const actions = within(row).getByLabelText("Actions for Source with a very long descriptive name");
     await expect(actions).toHaveAttribute("tabindex", "-1");
-    await expect(
-      canvas.getByText("Source with a very long descriptive name", { exact: true }).getBoundingClientRect().left,
-    ).toBe(
-      canvas.getByText("README.md with a very long descriptive name", { exact: true }).getBoundingClientRect().left,
-    );
+    const file = canvas.getByRole("treeitem", { name: "README with a very long descriptive name.md" });
+    const fileName = within(file).getByTitle("README with a very long descriptive name.md");
+    const stem = within(fileName).getByText("README with a very long descriptive name");
+    const extension = within(fileName).getByText(".md");
+    const folderName = within(row).getByText("Source with a very long descriptive name");
+    await expect(fileName.getBoundingClientRect().left).toBe(folderName.getBoundingClientRect().left);
+    await expect(stem.scrollWidth).toBeGreaterThan(stem.clientWidth);
+    await expect(extension.getBoundingClientRect().right).toBeLessThanOrEqual(fileName.getBoundingClientRect().right);
     await expect(count.getBoundingClientRect().right).toBeLessThanOrEqual(tree.getBoundingClientRect().right);
     await expect(actions.getBoundingClientRect().right).toBeLessThanOrEqual(tree.getBoundingClientRect().right);
     await userEvent.click(row);
@@ -285,9 +341,18 @@ export const ConstrainedRows: Story = {
     await waitFor(() => expect(disclosure.getAnimations()).toHaveLength(0));
     await expect(getComputedStyle(disclosure).backgroundColor).toBe("rgba(0, 0, 0, 0)");
     await expect(row).toHaveAttribute("aria-expanded", "true");
-    await expect(canvas.getByRole("treeitem", { name: "Button.tsx with a very long descriptive name" })).toBeVisible();
+    await expect(canvas.getByRole("treeitem", { name: "Button with a very long descriptive name.tsx" })).toBeVisible();
     await userEvent.click(within(row).getByLabelText("Collapse Source with a very long descriptive name"));
     await expect(row).toHaveAttribute("aria-expanded", "false");
+    file.focus();
+    await userEvent.keyboard("{Shift>}{F10}{/Shift}");
+    await expect(
+      await within(canvasElement.ownerDocument.body).findByRole("menuitem", {
+        name: "Inspect README with a very long descriptive name.md",
+      }),
+    ).toBeVisible();
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(file).toHaveFocus());
   },
 };
 export const Default: Story = {

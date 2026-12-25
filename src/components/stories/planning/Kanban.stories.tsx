@@ -1,4 +1,4 @@
-import { PlusIcon, XIcon } from "lucide-react";
+import { ArrowUpIcon, PlusIcon, XIcon } from "lucide-react";
 import type { Meta, ReactRenderer } from "@storybook/react-vite";
 import type { StoryAnnotations } from "storybook/internal/types";
 import { expect, fireEvent, waitFor, within } from "storybook/test";
@@ -358,13 +358,22 @@ export const FillShort: Story = {
       const last = c.getByRole("combobox", { name: "Move Review to" });
       await userEvent.tab({ shift: true });
       await expect(last).toHaveFocus();
+      const previous = c.getByRole("heading", { name: "To do" });
       await waitFor(() => {
         const bounds = board.getBoundingClientRect();
         const control = last.getBoundingClientRect();
         expect(control.left).toBeGreaterThanOrEqual(bounds.left);
         expect(control.right).toBeLessThanOrEqual(bounds.right);
         expect(control.bottom).toBeLessThanOrEqual(bounds.bottom);
+        expect(previous.getBoundingClientRect().bottom).toBeLessThanOrEqual(bounds.top);
       });
+      await userEvent.tab({ shift: true });
+      await expect(c.getByRole("button", { name: "Move Build up" })).toHaveFocus();
+      await waitFor(() =>
+        expect(c.getByRole("heading", { name: "Build" }).getBoundingClientRect().top).toBeGreaterThanOrEqual(
+          board.getBoundingClientRect().top,
+        ),
+      );
       await expect(page.scrollTop).toBe(0);
     } finally {
       page.style.width = "1000px";
@@ -574,15 +583,24 @@ export const Movable: Story = {
     await expect(c.getByRole("group", { name: "Ship" })).toHaveFocus();
   },
 };
-export const MovableRefusalClearsOnLeave: Story = {
-  render: () => (
-    <>
+function MovableRefusalExample() {
+  const board = useRef<HTMLDivElement>(null);
+  return (
+    <div ref={board}>
       <MovableExample />
-      <button type="button" className="mt-3 rounded-sm border border-input bg-background px-control-x py-control-y">
-        After the board
-      </button>
-    </>
-  ),
+      <Button
+        className="mt-3"
+        variant="outline"
+        onClick={() => board.current?.querySelector<HTMLElement>('[data-kanban-card][tabindex="0"]')?.focus()}
+      >
+        <ArrowUpIcon />
+        Return to board
+      </Button>
+    </div>
+  );
+}
+export const MovableRefusalClearsOnLeave: Story = {
+  render: () => <MovableRefusalExample />,
   play: async ({ canvasElement, userEvent }) => {
     const c = within(canvasElement);
     await userEvent.tab();
@@ -590,8 +608,10 @@ export const MovableRefusalClearsOnLeave: Story = {
     await userEvent.keyboard("{Control>}{Shift>}{ArrowRight}{/Shift}{/Control}");
     await expect(c.getByText("Only reviewed work goes to Done")).toBeVisible();
     await userEvent.tab();
-    await expect(c.getByRole("button", { name: "After the board" })).toHaveFocus();
+    await expect(c.getByRole("button", { name: "Return to board" })).toHaveFocus();
     await expect(c.queryByText("Only reviewed work goes to Done")).toBeNull();
+    await userEvent.keyboard("{Enter}");
+    await expect(c.getByRole("group", { name: "Design" })).toHaveFocus();
   },
 };
 export const MovableDisabled: Story = {

@@ -49,6 +49,8 @@ type TreeItemProps<T> = useRender.ComponentProps<"div", TreeItemState> &
      * starts where the icon was; a tree whose disclosure already tells folders from leaves needs no icon.
      */
     hasIcon?: boolean;
+    /** Keep a file's final extension visible when its plain-text label truncates. */
+    preserveFileExtension?: boolean;
     /**
      * Calls attention to the row with the `warning` tone: a 2 px warning bar on its leading edge and a warning-coloured
      * start icon, such as a lightning bolt for something live. The row takes no fill, so fills keep meaning selection, and
@@ -217,6 +219,7 @@ export function TreeItem<T>({
   isDimmed = false,
   isUnread = false,
   hasIcon = true,
+  preserveFileExtension = false,
   tone = "default",
   selectionStyle = "subtle",
   leading,
@@ -234,13 +237,19 @@ export function TreeItem<T>({
   const hasDescription = (description !== undefined && description !== null) || Boolean(descriptionLabel);
   const describedBy = [hasDescription && descriptionId, dropHint?.open && hintId].filter(Boolean).join(" ");
   const registered = item.getProps();
+  const labelText = children ?? item.getItemName();
+  const fileName =
+    preserveFileExtension && !isEditing && !item.isFolder() && typeof labelText === "string" ? labelText : undefined;
+  const extensionIndex = fileName?.lastIndexOf(".") ?? -1;
+  const extension =
+    fileName && extensionIndex > 0 && extensionIndex < fileName.length - 1 ? fileName.slice(extensionIndex) : null;
   const nativeProps: typeof registered = {
     ...registered,
     // One Tab stop per tree, even while a collapsed ancestor or a filter hides the focused item.
     ...(tabStop === undefined ? {} : { tabIndex: item.getId() === tabStop ? 0 : -1 }),
     // The name is the visible label (Label in Name): icons, the disclosure, the description and actions are hidden
     // from it. An endEnhancer's text and an editor sit inside the row, so those rows keep the item name as a label.
-    "aria-label": endEnhancer || isEditing ? registered["aria-label"] : undefined,
+    "aria-label": endEnhancer || isEditing ? registered["aria-label"] : fileName,
     "aria-describedby": describedBy || undefined,
   };
   const activate = useAnalyticsCallback<[MouseEvent<HTMLElement>]>(
@@ -294,9 +303,22 @@ export function TreeItem<T>({
       )}
       <div
         data-slot="tree-item-label"
-        className={cn("min-w-0 flex-1 truncate", !isEditing && "text-trim-cap", isUnread && "font-semibold")}
+        title={fileName}
+        className={cn(
+          "min-w-0 flex-1 truncate",
+          extension && "flex",
+          !isEditing && "text-trim-cap",
+          isUnread && "font-semibold",
+        )}
       >
-        {children ?? item.getItemName()}
+        {extension && fileName ? (
+          <>
+            <span className="min-w-0 truncate">{fileName.slice(0, extensionIndex)}</span>
+            <span className="max-w-1/2 shrink-0 truncate">{extension}</span>
+          </>
+        ) : (
+          labelText
+        )}
       </div>
     </>
   );

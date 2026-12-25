@@ -16,6 +16,7 @@ import {
   type DataGridFeatures,
   type DataGridRow,
 } from "../../data-grid";
+import { getDataGridColumnLabel } from "../../data-grid/DataGrid";
 import {
   VirtualDataGrid,
   useDataGridRowCursor,
@@ -178,17 +179,17 @@ export function VirtualDataGridExample({
     }),
   );
   const rowCursor = useDataGridRowCursor(table, cursor);
+  const hiddenLabels = hiddenIds.flatMap((id) => {
+    const column = table.getColumn(id);
+    return column ? [getDataGridColumnLabel(column)] : [];
+  });
   return (
     <div
       className={height === "fill" ? "flex h-full min-h-0 min-w-0 flex-col gap-3" : "grid min-w-0 gap-3"}
       style={{ width, maxWidth: responsive ? "100%" : undefined }}
     >
       <div className="flex shrink-0 justify-end">
-        <DataGridColumnOptions
-          table={table}
-          presentation={columnOptionsPresentation}
-          hiddenLabels={hiddenIds.map((id) => table.getColumn(id)?.columnDef.meta?.label ?? id)}
-        />
+        <DataGridColumnOptions table={table} presentation={columnOptionsPresentation} hiddenLabels={hiddenLabels} />
       </div>
       {cursor && (
         <p role="status" aria-label="Cursor">

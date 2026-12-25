@@ -192,19 +192,33 @@ export const FittedColumns: Story = {
 
 export const PreferredFillWidth: Story = {
   render: () => (
-    <VirtualDataGridExample files={fixture_gridFiles} width={420} responsive fitColumns preferredFillSize={240} />
+    <VirtualDataGridExample
+      files={fixture_gridFiles}
+      width={420}
+      responsive
+      fitColumns
+      preferredFillSize={240}
+      showFittedColumnsInPicker
+    />
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
     const name = canvas.getByRole("columnheader", { name: "Name" });
     await waitFor(() => expect(name.getBoundingClientRect().width).toBeGreaterThanOrEqual(240));
-    await expect(canvas.getByText("Hidden to fit: Size.", { exact: true })).toBeVisible();
+    await expect(canvas.queryByRole("columnheader", { name: "Size" })).not.toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Columns" }));
-    const choices = within(await page.findByRole("list", { name: "Columns" }));
-    await expect(choices.getByRole("checkbox", { name: "Size" })).toBeChecked();
-    await userEvent.click(choices.getByRole("button", { name: "Move Size earlier" }));
-    await userEvent.click(choices.getByRole("button", { name: "Move Size earlier" }));
+    const menu = await page.findByRole("dialog", { name: "Columns" });
+    const choices = within(menu).getByRole("list", { name: "Columns" });
+    await expect(menu).toHaveAccessibleDescription(
+      "Hidden to fit: Size. Widen the table or move a column earlier in this list.",
+    );
+    await expect(within(choices).getByRole("checkbox", { name: "Size" })).toBeChecked();
+    await userEvent.click(within(choices).getByRole("button", { name: "Move Size earlier" }));
+    await userEvent.click(within(choices).getByRole("button", { name: "Move Size earlier" }));
+    await expect(menu).toHaveAccessibleDescription(
+      "Hidden to fit: Kind. Widen the table or move a column earlier in this list.",
+    );
     await expect(canvas.getByRole("columnheader", { name: "Size" })).toBeVisible();
     await expect(canvas.queryByRole("columnheader", { name: "Kind" })).not.toBeInTheDocument();
     await expect(name.getBoundingClientRect().width).toBeGreaterThanOrEqual(240);

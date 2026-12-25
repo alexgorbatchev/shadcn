@@ -35,16 +35,19 @@ export const Default: Story = {
           .closest("[data-slot=number-field-group]")!
           .getBoundingClientRect().right,
     ).toBeCloseTo(0, 0);
-    // Placeholders suggest the range of present values, formatted like the bounds.
-    await expect(panel.getByRole("textbox", { name: "Minimum Tempo" })).toHaveAttribute("placeholder", "122");
-    await expect(panel.getByRole("textbox", { name: "Maximum Tempo" })).toHaveAttribute("placeholder", "140");
-    await expect(panel.getByRole("textbox", { name: "Minimum Year" })).toHaveAttribute("placeholder", "1998");
+    const minTempo = panel.getByRole("textbox", { name: "Minimum Tempo" });
+    await expect(minTempo).toHaveValue("");
+    await expect(minTempo).toHaveAccessibleDescription("Available: 122–140");
+    await expect(panel.getByRole("textbox", { name: "Maximum Tempo" })).toHaveValue("");
+    await expect(panel.getByRole("textbox", { name: "Minimum Year" })).toHaveAccessibleDescription(
+      "Available: 1998–2021",
+    );
 
     await userEvent.type(panel.getByRole("textbox", { name: "Minimum Tempo" }), "125");
     await waitFor(() => expect(rowNames(canvasElement)).toEqual(["Ember", "Drift", "Signal"]));
     await expect(canvas.getByRole("button", { name: "Filters 1 active", hidden: true })).toBeVisible();
     // The year range now suggests only the recordings the tempo filter leaves.
-    await expect(panel.getByRole("textbox", { name: "Minimum Year" })).toHaveAttribute("placeholder", "2004");
+    await expect(panel.getByRole("textbox", { name: "Minimum Year" })).toHaveAccessibleDescription(/^Available: 2004/);
 
     await userEvent.click(panel.getByRole("combobox", { name: "Genre" }));
     await expect((await page.findAllByRole("option")).map((option) => option.textContent)).toEqual([
@@ -96,7 +99,9 @@ export const CombinedWithSearch: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Filters 1 active" }));
     const panel = within(await page.findByRole("dialog", { name: "Filters" }));
     // Counts and suggestions follow the search as well as the other filters.
-    await expect(panel.getByRole("textbox", { name: "Maximum Tempo" })).toHaveAttribute("placeholder", "126.4");
+    await expect(panel.getByRole("textbox", { name: "Maximum Tempo" })).toHaveAccessibleDescription(
+      /^Available: .*126\.4$/,
+    );
     await userEvent.click(panel.getByRole("combobox", { name: "Genre" }));
     await expect((await page.findAllByRole("option")).map((option) => option.textContent)).toEqual([
       "Ambient 0",

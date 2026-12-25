@@ -28,6 +28,40 @@ test("narrow filter toolbar gives search its own row and keeps both sides of the
   }
 });
 
+test("tabbing to Tags at 200% text size reveals the entire control and allows a selection", async () => {
+  await page.viewport(640, 800);
+  const root = document.documentElement;
+  const fontSize = root.style.fontSize;
+  root.style.fontSize = "200%";
+  try {
+    const screen = await render(
+      <div className="p-6">
+        <FilteredDataGridExample recordings={fixture_gridRecordings} />
+      </div>,
+    );
+    await screen.getByRole("button", { name: "Filters" }).click();
+    const panel = screen.getByRole("dialog", { name: "Filters" });
+    const year = panel.getByRole("textbox", { name: "Maximum Year" });
+    const tags = panel.getByRole("combobox", { name: "Tags" });
+    year.element().focus();
+    await userEvent.tab();
+    await expect.element(tags).toHaveFocus();
+    const trigger = panel.getByRole("button", { name: "Show Tags choices" });
+    const viewport = trigger.element().closest('[data-slot="scroll-area-viewport"]')!;
+    const visible = viewport.getBoundingClientRect();
+    const control = trigger.element().getBoundingClientRect();
+    expect(control.left).toBeGreaterThanOrEqual(visible.left);
+    expect(control.right).toBeLessThanOrEqual(visible.right);
+    expect(control.bottom).toBeLessThanOrEqual(visible.bottom);
+    await trigger.click();
+    await screen.getByRole("option", { name: "Vocal 3" }).click();
+    await expect.element(panel.getByRole("button", { name: "Remove Vocal" })).toBeVisible();
+  } finally {
+    root.style.fontSize = fontSize;
+    await page.viewport(1200, 900);
+  }
+});
+
 test("Escape closes the options and the filter panel without discarding multiple picks", async () => {
   const screen = await render(<FilteredDataGridExample recordings={fixture_gridRecordings} />);
   await screen.getByRole("button", { name: "Filters" }).click();

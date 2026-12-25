@@ -118,10 +118,11 @@ const LONG_PRESS_MS = 500;
 /** How far a touch may move, in CSS pixels, before it counts as a scroll rather than a long-press. */
 const LONG_PRESS_SLOP = 10;
 // A sticky heading covers the cards scrolling under it with the column's own fill: the page background under the
-// panel's translucent muted layer, reaching over the panel's padding and the gap below it. A stacked read-only column
-// has no panel, so its heading covers them with the page background alone.
+// panel's translucent muted layer, reaching over the panel's padding and the gap below it. Stacked editable headings
+// scroll with their cards, so the previous count does not pin above the next column during keyboard navigation.
 const stickyPanelHeaderClassName =
-  "sticky top-0 z-10 -mx-3 -mt-3 -mb-3 rounded-t-sm bg-background bg-linear-to-b from-muted/30 to-muted/30 px-3 pt-3 pb-3";
+  "@3xl:sticky @3xl:top-0 @3xl:z-10 @3xl:-mx-3 @3xl:-mt-3 @3xl:-mb-3 @3xl:rounded-t-sm @3xl:bg-background @3xl:bg-linear-to-b @3xl:from-muted/30 @3xl:to-muted/30 @3xl:px-3 @3xl:pt-3 @3xl:pb-3";
+// A stacked read-only column has no panel, so its sticky heading covers cards with the page background alone.
 const stickyReadOnlyHeaderClassName =
   "sticky top-0 z-10 -mb-3 bg-background pb-3 @3xl:-mx-3 @3xl:-mt-3 @3xl:rounded-t-sm @3xl:bg-linear-to-b @3xl:from-muted/30 @3xl:to-muted/30 @3xl:px-3 @3xl:pt-3";
 // Columns stack in narrow containers and sit side by side from 48rem, sharing the width and scrolling sideways only
@@ -796,7 +797,7 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
                             data-scroll="none"
                           >
                             <div>{renderItem ? renderItem(item) : <h3 className="font-medium">{item.title}</h3>}</div>
-                            <div className="flex flex-wrap items-center gap-1">
+                            <div className={cn("flex flex-wrap items-center gap-1", fill && "@max-3xl:*:scroll-mt-10")}>
                               <OptionSelect
                                 aria-label={`Move ${item.title} to`}
                                 size="sm"

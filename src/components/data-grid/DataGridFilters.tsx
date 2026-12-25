@@ -57,18 +57,27 @@ function DataGridRangeFilterControl<T extends RowData>({
 }: IDataGridRangeFilterControlProps<T>): ReactElement {
   const labelId = useId();
   const reasonId = useId();
+  const availableId = useId();
   const [min, max] = readDataGridRange(column.getFilterValue());
   const available = column.getFacetedMinMaxValues();
   const formatter = useMemo(() => new Intl.NumberFormat(undefined, filter.format), [filter.format]);
+  const availableLabel = available?.map((bound) => formatter.format(bound));
   const isDisabled = disabledReason !== undefined;
-  const describedBy = isDisabled ? reasonId : undefined;
+  const describedBy = [available && availableId, isDisabled && reasonId].filter(Boolean).join(" ") || undefined;
   const update = (next: DataGridRange): void =>
     column.setFilterValue(next[0] === null && next[1] === null ? undefined : next);
   return (
     <div role="group" aria-labelledby={labelId} className="grid gap-1.5">
-      <span id={labelId} className="text-xs font-medium text-muted-foreground">
-        {label}
-      </span>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2 text-xs">
+        <span id={labelId} className="font-medium text-foreground">
+          {label}
+        </span>
+        {availableLabel && (
+          <span id={availableId} className="text-muted-foreground">
+            Available: {[...new Set(availableLabel)].join("–")}
+          </span>
+        )}
+      </div>
       {filter.presets && (
         <div className="flex flex-wrap gap-1">
           {filter.presets.map((preset) => {
@@ -100,11 +109,7 @@ function DataGridRangeFilterControl<T extends RowData>({
         >
           <NumberFieldGroup>
             <DataGridRangeBound>Min</DataGridRangeBound>
-            <NumberFieldInput
-              aria-label={`Minimum ${label}`}
-              aria-describedby={describedBy}
-              placeholder={available ? formatter.format(available[0]) : undefined}
-            />
+            <NumberFieldInput aria-label={`Minimum ${label}`} aria-describedby={describedBy} />
           </NumberFieldGroup>
         </NumberField>
         <NumberField
@@ -116,11 +121,7 @@ function DataGridRangeFilterControl<T extends RowData>({
         >
           <NumberFieldGroup>
             <DataGridRangeBound>Max</DataGridRangeBound>
-            <NumberFieldInput
-              aria-label={`Maximum ${label}`}
-              aria-describedby={describedBy}
-              placeholder={available ? formatter.format(available[1]) : undefined}
-            />
+            <NumberFieldInput aria-label={`Maximum ${label}`} aria-describedby={describedBy} />
           </NumberFieldGroup>
         </NumberField>
       </div>
