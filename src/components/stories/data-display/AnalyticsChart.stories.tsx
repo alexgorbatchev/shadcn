@@ -128,6 +128,20 @@ export const MissingMeasurements: Story = {
     await waitFor(() => expect(c.getByRole("status")).toHaveTextContent("8 hours"));
     await expectTooltipInside(chart, c.getByRole("status"));
     await expectIndexLabelsInside(chart);
+
+    const region = c.getByRole("region", { name: "Sleep duration" });
+    const previousWidth = region.style.maxWidth;
+    try {
+      region.style.maxWidth = "240px";
+      await waitFor(() => expect(chart.getBoundingClientRect().width).toBeLessThanOrEqual(241));
+      await expectTooltipInside(chart, c.getByRole("status"));
+      await expect(c.getByRole("status")).toHaveTextContent("8 hours");
+    } finally {
+      region.style.maxWidth = previousWidth;
+    }
+    await waitFor(() =>
+      expect(chart.getBoundingClientRect().width).toBeCloseTo(region.getBoundingClientRect().width, 0),
+    );
   },
 };
 

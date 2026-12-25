@@ -1,4 +1,14 @@
-import { Area, Bar, CartesianGrid, ComposedChart, Line, XAxis, YAxis, usePlotArea } from "recharts";
+import {
+  Area,
+  Bar,
+  CartesianGrid,
+  ComposedChart,
+  Line,
+  XAxis,
+  YAxis,
+  useActiveTooltipCoordinate,
+  usePlotArea,
+} from "recharts";
 import { useId, type ComponentProps, type CSSProperties, type ReactElement } from "react";
 import type { IDensityProps } from "../../density/types.js";
 import { Chart, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "./Chart.js";
@@ -144,7 +154,10 @@ function MeasurementTooltip({ content }: Pick<ComponentProps<typeof ChartTooltip
   const area = usePlotArea();
   // Recharts clamps the left edge to the plot. Leave space for the right edge when neither side fits.
   const maxWidth = area && Math.max(0, area.width - 8);
-  return <ChartTooltip content={content} wrapperStyle={{ maxWidth }} isAnimationActive={false} />;
+  // A keyboard selection can retain its old coordinate after the plot shrinks.
+  const active = useActiveTooltipCoordinate();
+  const position = area && active && active.x > area.x + area.width ? { x: area.x + 4 } : undefined;
+  return <ChartTooltip content={content} position={position} wrapperStyle={{ maxWidth }} isAnimationActive={false} />;
 }
 
 function AnalyticsChart({
