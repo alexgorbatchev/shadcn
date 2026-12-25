@@ -63,7 +63,7 @@ function Slider<Value extends number | readonly number[] = number | readonly num
           <SliderPrimitive.Indicator
             data-slot="slider-range"
             data-indeterminate={indeterminate ? "" : undefined}
-            className="bg-primary select-none data-disabled:bg-muted-foreground data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full data-indeterminate:opacity-0"
+            className="bg-track-primary select-none data-disabled:bg-track-muted data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full data-indeterminate:opacity-0"
           />
         </SliderPrimitive.Track>
         {Array.from({ length: thumbCount }, (_, index) => (

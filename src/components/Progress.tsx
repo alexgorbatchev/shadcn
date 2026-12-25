@@ -8,11 +8,11 @@ type ProgressTone = "primary" | "success" | "warning" | "destructive" | "muted";
 type ProgressProps = ProgressPrimitive.Root.Props & IDensityProps & { tone?: ProgressTone };
 
 const progressToneClasses: Record<ProgressTone, string> = {
-  primary: "[--progress-color:var(--primary)]",
-  success: "[--progress-color:var(--success)]",
-  warning: "[--progress-color:var(--warning)]",
-  destructive: "[--progress-color:var(--destructive)]",
-  muted: "[--progress-color:var(--muted-foreground)]",
+  primary: "[--progress-color:var(--track-primary)]",
+  success: "[--progress-color:var(--track-success)]",
+  warning: "[--progress-color:var(--track-warning)]",
+  destructive: "[--progress-color:var(--track-destructive)]",
+  muted: "[--progress-color:var(--track-muted)]",
 };
 
 function Progress({ density, className, children, value, tone = "primary", ...props }: ProgressProps): ReactElement {
@@ -65,11 +65,11 @@ function ProgressIndicator({ density, className, ...props }: ProgressIndicatorPr
       data-slot="progress-indicator"
       className={(state) =>
         cn(
-          "h-full bg-[var(--progress-color,var(--primary))] transition-[width] motion-reduce:transition-none",
+          "h-full bg-[var(--progress-color,var(--track-primary))] transition-[width] motion-reduce:transition-none",
           // With no value, a third of the bar crosses the track from start to end and rests past its end; with reduced
           // motion the whole track shows still stripes, which no percentage looks like.
           "data-indeterminate:ms-[100%] data-indeterminate:w-1/3 data-indeterminate:shrink-0 data-indeterminate:animate-in data-indeterminate:slide-in-from-start-[400%] data-indeterminate:repeat-infinite data-indeterminate:duration-1500 data-indeterminate:ease-in-out",
-          "motion-reduce:data-indeterminate:ms-0 motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:bg-transparent motion-reduce:data-indeterminate:bg-[repeating-linear-gradient(90deg,var(--progress-color,var(--primary))_0_8px,transparent_8px_16px)]",
+          "motion-reduce:data-indeterminate:ms-0 motion-reduce:data-indeterminate:w-full motion-reduce:data-indeterminate:animate-none motion-reduce:data-indeterminate:bg-transparent motion-reduce:data-indeterminate:bg-[repeating-linear-gradient(90deg,var(--progress-color,var(--track-primary))_0_8px,transparent_8px_16px)]",
           typeof className === "function" ? className(state) : className,
         )
       }

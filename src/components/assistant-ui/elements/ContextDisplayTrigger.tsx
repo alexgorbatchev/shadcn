@@ -12,10 +12,10 @@ export function ContextDisplayTrigger(props: ContextDisplayTriggerProps): ReactE
         <AnalyticsNamedButton
           component="ContextDisplayTrigger"
           type="button"
-          variant="ghost"
+          variant="outline"
           size="sm"
           data-slot="context-display-trigger"
-          className="text-muted-foreground tabular-nums"
+          className="text-muted-foreground tabular-nums hover:border-ring hover:bg-background aria-expanded:border-ring aria-expanded:bg-background"
         />
       }
       {...props}

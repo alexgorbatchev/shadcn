@@ -29,7 +29,10 @@ export function DiffViewerLine({
       {showLineNumbers && (
         <span
           data-slot="diff-viewer-line-number"
-          className="text-muted-foreground w-10 shrink-0 px-2 text-end tabular-nums select-none"
+          className={cn(
+            "w-10 shrink-0 px-2 text-end tabular-nums select-none",
+            diffLineTextVariants({ type: line.type }),
+          )}
         >
           {line.type === "marker"
             ? ""

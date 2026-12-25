@@ -78,7 +78,7 @@ function MeterIndicator({
       data-slot="meter-indicator"
       className={(state) =>
         cn(
-          "h-full bg-primary transition-[width] motion-reduce:transition-none group-data-[tone=destructive]/meter:bg-destructive",
+          "h-full bg-track-primary transition-[width] motion-reduce:transition-none group-data-[tone=destructive]/meter:bg-track-destructive",
           typeof className === "function" ? className(state) : className,
         )
       }

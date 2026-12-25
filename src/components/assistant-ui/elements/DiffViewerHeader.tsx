@@ -65,7 +65,7 @@ export function DiffViewerHeader({
         {children}
       </div>
       {copyable && copyText && (
-        <CopyButton value={copyText} label={`Copy diff of ${displayName}`} variant="ghost" size="icon-sm" />
+        <CopyButton value={copyText} label={`Copy diff of ${displayName}`} hitArea="large" size="icon-sm" />
       )}
     </div>
   );

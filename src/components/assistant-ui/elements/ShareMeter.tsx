@@ -9,12 +9,11 @@ interface IShareMeterProps {
   size?: "default" | "compact";
 }
 const TONE_CLASSES = {
-  primary: "bg-primary",
-  success: "bg-success",
-  warning: "bg-warning",
-  destructive: "bg-destructive",
-  // The track is a grey of its own, so the neutral fill is the text colour.
-  muted: "bg-foreground",
+  primary: "bg-track-primary",
+  success: "bg-track-success",
+  warning: "bg-track-warning",
+  destructive: "bg-track-destructive",
+  muted: "bg-track-muted",
 } as const;
 export function ShareMeter({
   label,
@@ -33,8 +32,7 @@ export function ShareMeter({
       value={announced(clamp(percentage, 0, 100))}
       className={size === "compact" ? "inline-flex w-16 shrink-0 align-middle" : "w-full"}
     >
-      {/* The compact meter sits in a trigger whose hover and open fill is the ordinary track colour. */}
-      <MeterTrack className={size === "compact" ? "bg-input" : undefined}>
+      <MeterTrack>
         <MeterIndicator className={TONE_CLASSES[tone]} />
       </MeterTrack>
     </Meter>

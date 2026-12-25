@@ -34,6 +34,11 @@
   --color-input: var(--input);
   --color-field: var(--field);
   --color-track: var(--track);
+  --color-track-primary: var(--track-primary);
+  --color-track-success: var(--track-success);
+  --color-track-warning: var(--track-warning);
+  --color-track-destructive: var(--track-destructive);
+  --color-track-muted: var(--track-muted);
   --color-ring: var(--ring);
   --color-frame-edge: var(--frame-edge);
   --color-frame-halo: var(--frame-halo);
@@ -238,7 +243,7 @@
     --border: #c7ccd4;
     --input: #747c88;
     --field: var(--background);
-    --track: #8d95a1;
+    --track: #89919d;
     --ring: #b8168c;
     --frame-edge: rgb(0 0 0 / 0.42);
     --media-edge: var(--input);
@@ -283,7 +288,7 @@
       --border: #c7ccd4;
       --input: #747c88;
       --field: var(--background);
-      --track: #8d95a1;
+      --track: #89919d;
       --ring: #b8168c;
       --frame-edge: rgb(0 0 0 / 0.42);
       --media-edge: var(--input);
@@ -970,6 +975,25 @@
     --chart-3: #956900;
     --chart-4: #5f3356;
     --chart-5: #4e966f;
+  }
+
+  /* Indicator fills meet the middle tone of the empty track, so they need more contrast than
+     the same colours on the page. The two lightest dark-mode tracks need a lighter fill. */
+  :root,
+  [data-theme],
+  [data-theme-preset] {
+    --track-contrast: light-dark(black, white) 46%;
+    --track-primary: color-mix(in srgb, var(--primary), var(--track-contrast));
+    --track-success: color-mix(in srgb, var(--success), var(--track-contrast));
+    --track-warning: color-mix(in srgb, var(--warning), var(--track-contrast));
+    --track-destructive: color-mix(in srgb, var(--destructive), var(--track-contrast));
+    --track-muted: color-mix(in srgb, var(--muted-foreground), var(--track-contrast));
+  }
+  [data-theme-preset="monokai"][data-theme="dark"] {
+    --track-contrast: white 53%;
+  }
+  [data-theme-preset="nord"][data-theme="dark"] {
+    --track-contrast: white 63%;
   }
 
   /* With Increase contrast (prefers-contrast: more), dividers and card and table borders take the input border colour,

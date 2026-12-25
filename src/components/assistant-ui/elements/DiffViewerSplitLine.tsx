@@ -36,7 +36,13 @@ export function DiffViewerSplitLine({
         )}
       >
         {showLineNumbers && (
-          <span className="text-muted-foreground w-10 shrink-0 px-2 text-end tabular-nums select-none">
+          <span
+            data-slot="diff-viewer-line-number"
+            className={cn(
+              "w-10 shrink-0 px-2 text-end tabular-nums select-none",
+              diffLineTextVariants({ type: left?.type ?? "empty" }),
+            )}
+          >
             {left?.oldLineNumber ?? ""}
           </span>
         )}
@@ -53,7 +59,13 @@ export function DiffViewerSplitLine({
         className={cn("flex w-1/2", diffLineVariants({ type: right?.type ?? "empty" }))}
       >
         {showLineNumbers && (
-          <span className="text-muted-foreground w-10 shrink-0 px-2 text-end tabular-nums select-none">
+          <span
+            data-slot="diff-viewer-line-number"
+            className={cn(
+              "w-10 shrink-0 px-2 text-end tabular-nums select-none",
+              diffLineTextVariants({ type: right?.type ?? "empty" }),
+            )}
+          >
             {right?.newLineNumber ?? ""}
           </span>
         )}

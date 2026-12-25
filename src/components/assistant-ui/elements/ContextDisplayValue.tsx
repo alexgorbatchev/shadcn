@@ -28,7 +28,7 @@ export function ContextDisplayValue({ variant }: IContextDisplayValueProps): Rea
   return (
     <span data-testid="ContextDisplayValue" className="flex items-center gap-1.5">
       <svg aria-hidden="true" width={18} height={18} viewBox="0 0 18 18" className="-rotate-90">
-        <circle cx={9} cy={9} r={7.75} fill="none" strokeWidth={2.5} className="stroke-border" />
+        <circle cx={9} cy={9} r={7.75} fill="none" strokeWidth={2.5} className="stroke-track" />
         <circle
           cx={9}
           cy={9}

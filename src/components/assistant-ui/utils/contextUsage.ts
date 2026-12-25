@@ -28,9 +28,9 @@ const getUsageSeverity = (percent: number): UsageSeverity => {
 
 export const getStrokeColor = (percent: number): string => {
   const severity = getUsageSeverity(percent);
-  if (severity === "critical") return "stroke-destructive";
-  if (severity === "warning") return "stroke-warning";
-  return "stroke-foreground";
+  if (severity === "critical") return "stroke-track-destructive";
+  if (severity === "warning") return "stroke-track-warning";
+  return "stroke-track-primary";
 };
 
 export const getPercentColor = (percent: number): string => {

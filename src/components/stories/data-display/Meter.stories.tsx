@@ -63,7 +63,7 @@ export const NativeStateCallbacks: Story = {
       <MeterLabel className={() => "font-medium"}>Queue capacity</MeterLabel>
       <MeterValue className={() => "font-medium"} />
       <MeterTrack className={() => "h-2"}>
-        <MeterIndicator className={() => "bg-primary"} />
+        <MeterIndicator className={() => "rounded-sm"} />
       </MeterTrack>
     </Meter>
   ),
@@ -92,7 +92,7 @@ export const Destructive: Story = {
     const meter = canvas.getByRole("meter", { name: "Destination has insufficient space" });
     const indicator = meter.querySelector("[data-slot='meter-indicator']");
     const swatch = document.createElement("span");
-    swatch.style.backgroundColor = "var(--color-destructive)";
+    swatch.style.backgroundColor = "var(--track-destructive)";
     meter.appendChild(swatch);
     try {
       await expect(meter).toHaveAttribute("data-tone", "destructive");
