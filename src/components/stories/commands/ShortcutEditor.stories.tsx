@@ -144,6 +144,21 @@ export const Panel: Story = {
     const optionCommand = canvas.getByText("Set color", { exact: true });
     const optionAdd = canvas.getByRole("button", { name: "Add a shortcut for Set color" });
     await expect(getOffsetFromFirstLine(optionAdd, optionCommand)).toBeLessThanOrEqual(2);
+    const root = canvasElement.ownerDocument.documentElement;
+    const previous = root.style.fontSize;
+    try {
+      root.style.fontSize = "200%";
+      const command = canvas.getByText("Duplicate", { exact: true });
+      if (add.closest("li")!.clientWidth >= 320) {
+        expect(getOffsetFromFirstLine(add, command)).toBeLessThanOrEqual(2);
+      }
+      for (const control of [add, preset, edge]) {
+        const icon = control.querySelector("svg")!;
+        expect(icon.getBoundingClientRect().height + 4).toBeLessThanOrEqual(control.getBoundingClientRect().height);
+      }
+    } finally {
+      root.style.fontSize = previous;
+    }
     await userEvent.click(preset);
     await userEvent.click(await body.findByRole("option", { name: "Vim" }));
     await waitFor(() => expect(canvas.getByRole("button", { name: "Change X for Delete" })).toBeVisible());

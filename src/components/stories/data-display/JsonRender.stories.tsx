@@ -913,6 +913,22 @@ export const GridReflow: Story = {
         await expect(badge.getBoundingClientRect().right).toBeLessThanOrEqual(cell.getBoundingClientRect().right);
         await expect(badge.scrollWidth).toBeLessThanOrEqual(badge.clientWidth);
       }
+      const viewport = within(canvasElement).getByRole("region", { name: `Grid at ${width}px` });
+      const frame = viewport.parentElement!;
+      frame.style.maxWidth = "272px";
+      try {
+        await waitFor(() => {
+          const thumb = frame.querySelector("[data-slot=scroll-area-thumb]");
+          expect(thumb).toBeVisible();
+          expect(thumb!.getBoundingClientRect().width).toBeLessThan(viewport.clientWidth);
+        });
+        viewport.scrollLeft = viewport.scrollWidth;
+        expect(viewport.scrollLeft).toBeGreaterThan(0);
+        expect(section!.getBoundingClientRect().right).toBeLessThanOrEqual(viewport.getBoundingClientRect().right);
+      } finally {
+        viewport.scrollLeft = 0;
+        frame.style.removeProperty("max-width");
+      }
     }
   },
 };

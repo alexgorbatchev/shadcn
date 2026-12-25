@@ -49,6 +49,7 @@ export default meta;
 type Story = StoryAnnotations<ReactRenderer, StoryArgs>;
 
 // These examples demonstrate side-by-side columns even when the Docs frame is narrower than the board.
+const wideBoardWidth = "max(1000px, 48rem)";
 const wideBoard = {
   parameters: { wide: true },
   decorators: [
@@ -132,7 +133,7 @@ function getCardBoundaryContrast(card: HTMLElement, column: HTMLElement): number
   const around = luminance(fill);
   return (Math.max(outline, around) + 0.05) / (Math.min(outline, around) + 0.05);
 }
-function ReadOnlyExample({ width, isDescribed = false }: { width?: number; isDescribed?: boolean }) {
+function ReadOnlyExample({ width, isDescribed = false }: { width?: number | string; isDescribed?: boolean }) {
   const [opened, setOpened] = useState("nothing");
   return (
     <div style={width ? { width } : undefined}>
@@ -215,7 +216,7 @@ export const ReadOnlyNarrow: Story = {
 };
 export const ReadOnlyWide: Story = {
   ...wideBoard,
-  render: () => <ReadOnlyExample width={1000} />,
+  render: () => <ReadOnlyExample width={wideBoardWidth} />,
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     const todo = c.getByRole("region", { name: "To do" }).getBoundingClientRect();
@@ -230,6 +231,15 @@ export const ReadOnlyWide: Story = {
     // A card is a control: its outline keeps 3:1 against the column's fill, so it reads as a target.
     const column = c.getByRole("region", { name: "To do" });
     await expect(getCardBoundaryContrast(c.getByRole("group", { name: "Design" }), column)).toBeGreaterThanOrEqual(3);
+    const root = canvasElement.ownerDocument.documentElement;
+    const previous = root.style.fontSize;
+    try {
+      root.style.fontSize = "200%";
+      const next = c.getByRole("region", { name: "In progress" });
+      expect(next.getBoundingClientRect().top).toBe(column.getBoundingClientRect().top);
+    } finally {
+      root.style.fontSize = previous;
+    }
   },
 };
 export const ReadOnlyDescribed: Story = {
@@ -246,7 +256,7 @@ export const ReadOnlyDescribed: Story = {
 export const Wide: Story = {
   ...wideBoard,
   render: () => (
-    <div style={{ width: 1000 }}>
+    <div style={{ width: wideBoardWidth }}>
       <Example />
     </div>
   ),
@@ -271,7 +281,7 @@ function FillExample({
   isEditable = false,
   items: initialItems = manyItems,
 }: {
-  width: number;
+  width: number | string;
   responsive?: boolean;
   isEditable?: boolean;
   items?: KanbanItem[];
@@ -334,7 +344,7 @@ async function expectColumnsReachEnd(canvasElement: HTMLElement): Promise<void> 
 }
 export const ReadOnlyFill: Story = {
   ...wideBoard,
-  render: () => <FillExample width={1000} />,
+  render: () => <FillExample width={wideBoardWidth} />,
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     const board = c.getByRole("region", { name: "Sprint board" });
@@ -360,7 +370,7 @@ async function expectShortColumnsReachEnd(canvasElement: HTMLElement): Promise<v
 }
 export const ReadOnlyFillShort: Story = {
   ...wideBoard,
-  render: () => <FillExample width={1000} items={readOnlyItems} />,
+  render: () => <FillExample width={wideBoardWidth} items={readOnlyItems} />,
   play: async ({ canvasElement }) => expectShortColumnsReachEnd(canvasElement),
 };
 export const FillShort: Story = {
@@ -417,7 +427,7 @@ export const ReadOnlyFillNarrow: Story = {
 };
 export const Fill: Story = {
   ...wideBoard,
-  render: () => <FillExample width={1000} isEditable />,
+  render: () => <FillExample width={wideBoardWidth} isEditable />,
   play: async ({ canvasElement }) => expectColumnsReachEnd(canvasElement),
 };
 const longTitle =
@@ -508,7 +518,7 @@ export const ItemTooltipTouchMoves: Story = {
 };
 // A board whose cards move by dragging and by keys (`moveControls={false}`): Done takes only reviewed work, and In
 // progress keeps its own order, so both refuse some moves with a reason.
-function MovableExample({ width, disabled = false }: { width?: number; disabled?: boolean }) {
+function MovableExample({ width, disabled = false }: { width?: number | string; disabled?: boolean }) {
   const [items, setItems] = useState<KanbanItem[]>([
     { id: "a", title: "Design", columnId: "todo" },
     { id: "b", title: "Build", columnId: "todo" },
@@ -665,7 +675,7 @@ export const MovableNarrow: Story = {
 };
 export const MovableWide: Story = {
   ...wideBoard,
-  render: () => <MovableExample width={1000} />,
+  render: () => <MovableExample width={wideBoardWidth} />,
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
     // Every column reaches the row's end, so a short column takes a drop below its last card.

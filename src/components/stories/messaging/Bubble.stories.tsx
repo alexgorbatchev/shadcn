@@ -596,20 +596,26 @@ export const TypesetTables: Story = {
         <thead>
           <tr>
             <th scope="col">Description</th>
-            <th scope="col">Result</th>
+            <th scope="col" className="w-px ps-2 pe-0">
+              Result
+            </th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>A normal sentence wraps within the document width.</td>
-            <td>Verified</td>
+            <td className="ps-2 pe-0 whitespace-nowrap">Verified</td>
           </tr>
         </tbody>
       </table>
-      <div id="wide-findings-help" className="flex items-start gap-2 text-sm">
-        <ArrowLeftRightIcon aria-hidden="true" className="mt-[0.125rem] size-4 shrink-0" />
+      <IconText
+        id="wide-findings-help"
+        inline={false}
+        className="text-sm"
+        startEnhancer={<ArrowLeftRightIcon aria-hidden="true" />}
+      >
         Scroll sideways for more columns
-      </div>
+      </IconText>
       <div
         className="typeset-scroll"
         role="region"
@@ -635,7 +641,7 @@ export const TypesetTables: Story = {
                     if (event.currentTarget.matches(":focus-visible")) {
                       event.currentTarget.scrollIntoView({
                         block: "nearest",
-                        inline: "nearest",
+                        inline: "center",
                         behavior: "instant",
                       });
                     }
@@ -656,6 +662,8 @@ export const TypesetTables: Story = {
     const document = canvas.getByRole("article", { name: "Responsive findings" });
     const wrapped = canvas.getByRole("table", { name: "Wrapped findings" });
     await expect(getComputedStyle(wrapped).display).toBe("table");
+    const [description, result] = within(wrapped).getAllByRole("cell");
+    expect(description!.getBoundingClientRect().width).toBeGreaterThan(result!.getBoundingClientRect().width * 1.5);
     await expect(wrapped.getBoundingClientRect().width).toBeLessThanOrEqual(document.getBoundingClientRect().width + 1);
     const region = canvas.getByRole("region", { name: "Wide findings" });
     await expect(region).toHaveAccessibleDescription("Scroll sideways for more columns");

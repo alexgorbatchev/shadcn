@@ -52,11 +52,13 @@ function ThreadComposerActionFixture(): ReactElement {
       tooltip={label}
       type="button"
       variant="outline"
-      className="@min-[21rem]:w-auto @min-[21rem]:gap-control-gap @min-[21rem]:px-control-x"
+      className="w-auto gap-[3px] px-[3px] text-xs @min-[360px]:gap-control-gap @min-[360px]:px-control-x @min-[360px]:text-sm"
       onClick={() => setHasContext(true)}
     >
       <Icon aria-hidden="true" data-icon="inline-start" />
-      <span className="hidden @min-[21rem]:block">{label}</span>
+      <span className="@min-[264px]:hidden">{hasContext ? "Added" : "Add"}</span>
+      <span className="hidden @min-[264px]:block @min-[360px]:hidden">Context</span>
+      <span className="hidden @min-[360px]:block">{label}</span>
     </TooltipIconButton>
   );
 }

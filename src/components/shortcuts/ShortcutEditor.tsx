@@ -230,13 +230,13 @@ export function ShortcutEditorPanel(): ReactElement {
                     <li
                       key={entry.id}
                       data-command-id={entry.id}
-                      className="grid min-w-0 items-start gap-x-4 gap-y-1 py-1.5 @min-[20rem]/shortcuts:grid-cols-[minmax(8rem,1fr)_minmax(0,max-content)]"
+                      className="grid min-w-0 items-start gap-x-4 gap-y-1 py-1.5 @min-[320px]/shortcuts:grid-cols-[minmax(128px,1fr)_minmax(0,max-content)]"
                     >
                       <span className="flex min-w-0 flex-col">
                         <Text
                           render={<span />}
                           size="sm"
-                          className="@min-[20rem]/shortcuts:pt-[max(0px,calc((var(--ag-control-h)-1lh)/2))]"
+                          className="@min-[320px]/shortcuts:pt-[max(0px,calc((var(--ag-control-h)-1lh)/2))]"
                         >
                           {label}
                         </Text>

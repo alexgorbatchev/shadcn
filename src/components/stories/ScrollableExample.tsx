@@ -1,3 +1,6 @@
+import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
+import { IconText } from "../IconText";
+import { ScrollBar } from "../ScrollArea";
 import { ArrowLeftRightIcon } from "lucide-react";
 import { type ReactElement, type ReactNode, useId, useLayoutEffect, useRef, useState } from "react";
 
@@ -31,23 +34,30 @@ export function ScrollableExample({
   return (
     <div className="min-w-0">
       {overflows && (
-        <div id={hintId} className="flex items-start gap-2 text-sm">
-          <ArrowLeftRightIcon className="mt-[0.125rem] size-4 shrink-0" aria-hidden="true" />
+        <IconText
+          id={hintId}
+          inline={false}
+          className="text-sm"
+          startEnhancer={<ArrowLeftRightIcon aria-hidden="true" />}
+        >
           {hint}
-        </div>
+        </IconText>
       )}
-      <div
-        ref={viewport}
-        role="region"
-        aria-label={label}
-        aria-describedby={overflows ? hintId : undefined}
-        tabIndex={overflows ? 0 : undefined}
-        className="overflow-x-auto p-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
-      >
-        <div ref={content} className="min-w-min">
-          {children}
-        </div>
-      </div>
+      <ScrollAreaPrimitive.Root className="group/example relative min-w-0">
+        <ScrollAreaPrimitive.Viewport
+          ref={viewport}
+          role="region"
+          aria-label={label}
+          aria-describedby={overflows ? hintId : undefined}
+          tabIndex={overflows ? 0 : -1}
+          className="overflow-x-auto p-0.5 group-data-has-overflow-x/example:pb-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+        >
+          <ScrollAreaPrimitive.Content ref={content} className="min-w-min">
+            {children}
+          </ScrollAreaPrimitive.Content>
+        </ScrollAreaPrimitive.Viewport>
+        <ScrollBar orientation="horizontal" className="mx-0.5 mb-0.5" />
+      </ScrollAreaPrimitive.Root>
     </div>
   );
 }

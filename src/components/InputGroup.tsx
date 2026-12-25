@@ -27,7 +27,7 @@ function InputGroup({ density, className, ...props }: InputGroupProps): ReactEle
 }
 
 const inputGroupAddonVariants = cva(
-  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none [&>kbd]:rounded-sm [&>svg:not([class*='size-'])]:size-4 control-text-trim [&>a[href]]:[text-box:normal]",
+  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none [&>kbd]:rounded-sm [&>svg:not([class*='size-'])]:size-[min(1rem,16px)] control-text-trim [&>a[href]]:[text-box:normal]",
   {
     variants: {
       align: {
@@ -96,7 +96,7 @@ const inputGroupButtonVariants = cva(
   {
     variants: {
       size: {
-        xs: "h-[var(--button-h,calc(var(--ag-control-h)-4px))] gap-1 px-1.5 [&>svg:not([class*='size-'])]:size-3.5",
+        xs: "h-[var(--button-h,calc(var(--ag-control-h)-4px))] gap-1 px-1.5 [&>svg:not([class*='size-'])]:size-[min(0.875rem,14px)]",
         sm: "h-[var(--button-h,calc(var(--ag-control-h)-2px))] px-[var(--button-x,var(--ag-control-x))]",
         "icon-xs": "size-[var(--button-h,calc(var(--ag-control-h)-4px))] p-0 has-[>svg]:p-0",
         "icon-sm": "size-[var(--button-h,calc(var(--ag-control-h)-2px))] p-0 has-[>svg]:p-0",
@@ -147,7 +147,7 @@ function InputGroupText({ density, className, children, ...props }: InputGroupTe
     <span
       data-density={density}
       className={cn(
-        "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 control-text-trim",
+        "flex items-center gap-2 text-sm text-muted-foreground [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-[min(1rem,16px)] control-text-trim",
         className,
       )}
       {...props}

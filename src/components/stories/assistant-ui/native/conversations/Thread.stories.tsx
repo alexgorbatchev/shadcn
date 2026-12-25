@@ -70,16 +70,18 @@ export const ConsumerControls: Story = {
       });
     };
     try {
-      fixture.style.maxWidth = "240px";
-      for (const name of ["Context added", "Send Message"]) {
-        const rect = canvas.getByRole("button", { name }).getBoundingClientRect();
-        expect(rect.left).toBeGreaterThan(shell.getBoundingClientRect().left);
-        expect(rect.right).toBeLessThan(shell.getBoundingClientRect().right);
+      for (const width of [240, 272, 342]) {
+        fixture.style.maxWidth = `${width}px`;
+        const context = canvas.getByRole("button", { name: "Context added" });
+        expect(context.innerText.trim()).not.toBe("");
+        for (const name of ["Add Attachment", "Context added", "Send Message"]) {
+          const rect = canvas.getByRole("button", { name }).getBoundingClientRect();
+          expect(rect.left).toBeGreaterThan(shell.getBoundingClientRect().left);
+          expect(rect.right).toBeLessThan(shell.getBoundingClientRect().right);
+          expect(rect.top).toBeCloseTo(context.getBoundingClientRect().top, 0);
+        }
+        await expectReplyClear();
       }
-      const context = canvas.getByRole("button", { name: "Context added" });
-      const send = canvas.getByRole("button", { name: "Send Message" });
-      expect(context.getBoundingClientRect().top).toBeCloseTo(send.getBoundingClientRect().top, 0);
-      await expectReplyClear();
     } finally {
       fixture.style.removeProperty("max-width");
     }

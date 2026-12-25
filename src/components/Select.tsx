@@ -76,14 +76,16 @@ function SelectTrigger({ density, className, size = "default", children, ...prop
       data-size={size}
       className={(state) =>
         cn(
-          "relative touch-target flex w-fit max-w-full items-center justify-between gap-control-gap rounded-sm border border-input bg-field py-2 pe-control-icon-x ps-control-x text-base whitespace-nowrap transition-colors outline-none select-none focus-visible:not-aria-invalid:border-ring focus-visible:not-aria-invalid:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-dashed disabled:border-muted-foreground disabled:bg-transparent disabled:text-muted-foreground data-readonly:not-data-disabled:bg-muted data-readonly:not-data-disabled:not-focus-visible:not-aria-invalid:border-border aria-invalid:border-destructive aria-invalid:focus-visible:field-error-focus data-placeholder:text-faint-foreground data-[size=default]:h-control data-[size=sm]:h-control-sm data-[size=sm]:rounded-sm data-[size=sm]:text-sm *:data-[slot=select-value]:overflow-x-clip *:data-[slot=select-value]:overflow-y-visible *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-control-gap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+          "relative touch-target flex w-fit max-w-full items-center justify-between gap-control-gap rounded-sm border border-input bg-field py-2 pe-control-icon-x ps-control-x text-base whitespace-nowrap transition-colors outline-none select-none focus-visible:not-aria-invalid:border-ring focus-visible:not-aria-invalid:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:border-dashed disabled:border-muted-foreground disabled:bg-transparent disabled:text-muted-foreground data-readonly:not-data-disabled:bg-muted data-readonly:not-data-disabled:not-focus-visible:not-aria-invalid:border-border aria-invalid:border-destructive aria-invalid:focus-visible:field-error-focus data-placeholder:text-faint-foreground data-[size=default]:h-control data-[size=sm]:h-control-sm data-[size=sm]:rounded-sm data-[size=sm]:text-sm *:data-[slot=select-value]:overflow-x-clip *:data-[slot=select-value]:overflow-y-visible *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-control-gap [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[min(1rem,16px)]",
           typeof className === "function" ? className(state) : className,
         )
       }
       {...props}
     >
       {children}
-      <SelectPrimitive.Icon render={<ChevronDownIcon className="pointer-events-none size-4 text-muted-foreground" />} />
+      <SelectPrimitive.Icon
+        render={<ChevronDownIcon className="pointer-events-none size-[min(1rem,16px)] text-muted-foreground" />}
+      />
     </SelectPrimitive.Trigger>
   );
 }
