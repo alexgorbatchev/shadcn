@@ -5,7 +5,7 @@ NewPasswordForm sets or changes the password of an account the app already knows
 Story: @alexgorbatchev/shadcn/components/forms/NewPasswordForm
 Source: src/components/stories/forms/NewPasswordForm.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/NewPasswordForm.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/forms/NewPasswordForm.stories.tsx)
 
 ## Public imports
 

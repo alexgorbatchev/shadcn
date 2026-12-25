@@ -5,7 +5,7 @@ Stack arranges children along one axis without consumer classes. `gap` and `padd
 Story: @alexgorbatchev/shadcn/components/layout/Stack
 Source: src/components/stories/layout/Stack.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/Stack.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/layout/Stack.stories.tsx)
 
 ## Public imports
 

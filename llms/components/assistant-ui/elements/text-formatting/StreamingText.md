@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/text-formatting/StreamingText
 Source: src/components/stories/assistant-ui/elements/text-formatting/StreamingText.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/text-formatting/StreamingText.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/assistant-ui/elements/text-formatting/StreamingText.stories.tsx)
 
 ## Public imports
 

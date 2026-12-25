@@ -1,11 +1,11 @@
 # ControlBoundaries
 
-Every interactive control's resting boundary, and every pressed toggle's state, measures at least 3:1 against its surface in the current theme. The contrast suite runs it in light and dark.
+Compare the outlines of the default Later and Cancel buttons with the small Close button. Control boundaries and pressed states must have at least 3:1 contrast against the background in both light and dark themes.
 
 Story: @alexgorbatchev/shadcn/components/forms/ControlBoundaries
 Source: src/components/stories/forms/ControlBoundaries.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/ControlBoundaries.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/forms/ControlBoundaries.stories.tsx)
 
 ## Public imports
 
@@ -18,7 +18,24 @@ import { Button, ButtonGroup, Checkbox, Input, OptionCard, OptionCardGroup, Radi
 ```tsx
 import { useState } from "react";
 import type { ReactElement } from "react";
-import { ChevronsUpDownIcon, EllipsisIcon } from "lucide-react";
+import {
+  ArchiveIcon,
+  BoldIcon,
+  BookOpenIcon,
+  ChevronsUpDownIcon,
+  CircleQuestionMarkIcon,
+  ClockIcon,
+  EllipsisIcon,
+  FileTextIcon,
+  ItalicIcon,
+  MessageSquareIcon,
+  MessageSquarePlusIcon,
+  RulerIcon,
+  ScanTextIcon,
+  SearchIcon,
+  SendIcon,
+  XIcon,
+} from "lucide-react";
 ```
 
 ## Default component
@@ -59,8 +76,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<ButtonGroup size="sm" aria-label="Comment actions">
-      <Button>Comment on whole page</Button>
-      <Button variant="outline">Comment on…</Button>
+      <Button>
+        <MessageSquarePlusIcon data-icon="inline-start"/>
+        Comment on whole page
+      </Button>
+      <Button variant="outline">
+        <MessageSquareIcon data-icon="inline-start"/>
+        Comment on…
+      </Button>
       <Button variant="outline" size="icon-sm" aria-label="More">
         <EllipsisIcon />
       </Button>

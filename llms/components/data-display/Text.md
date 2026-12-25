@@ -5,7 +5,7 @@ Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg), `
 Story: @alexgorbatchev/shadcn/components/data-display/Text
 Source: src/components/stories/data-display/Text.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Text.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/data-display/Text.stories.tsx)
 
 ## Public imports
 

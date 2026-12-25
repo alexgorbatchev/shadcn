@@ -514,7 +514,7 @@ For virtualized history, use `MessageScrollerViewport` as the virtualizer's scro
 
 To animate a sent row, the `AnimatedNewTurn` example uses `motion.create(MessageScrollerItem)` from Motion, preserving its ref, stable `messageId` and `scrollAnchor`. Animate transform and opacity with a tween; keep the streamed reply in a regular row. Anchoring uses the row's layout position, so its entrance translation does not change the target. Disable the entrance when the reader prefers reduced motion. Motion is an optional application dependency; the component package does not import it.
 
-Server-rendered transcripts opening at `end` or `last-anchor` remain hidden through `data-pending-scroll` until hydration applies their position; `start` remains visible. Keep the same transcript and opening position on the server and client. The [upstream guide](https://ui.shadcn.com/docs/components/base/message-scroller#avoiding-a-flash-on-reload) also describes an optional application-owned inline script for first-paint `end` positioning; that script is outside this package's verified hydration path.
+Server-rendered transcripts opening at `end` or `last-anchor` remain hidden through `data-pending-scroll` until hydration applies their position. If a transcript mounts inside a hidden panel, it applies the opening position when the panel first has a measurable height. The `start` position stays visible. Keep the same transcript and opening position on the server and client. The [upstream guide](https://ui.shadcn.com/docs/components/base/message-scroller#avoiding-a-flash-on-reload) also describes an optional application-owned inline script for first-paint `end` positioning. That script is outside this package's verified hydration path.
 
 Import the scroller parts and hooks together from `@alexgorbatchev/shadcn/message-scroller`. Its bundled native implementation preserves both caller root refs and the frame's scroll-state attributes; hooks imported directly from a separate `@shadcn/react/message-scroller` module use a different provider context. `scrollToMessage(id)` can queue a permalink before transcript rows mount; a true result means accepted or queued, rather than already visible. After rows mount, an unknown ID returns false. Anchors can mark system events as well as replies. The current-anchor hook retains the most recent anchor that has reached its tracking boundary, even after that row scrolls above the viewport.
 
@@ -788,7 +788,7 @@ The preview shows compact individual badges, up to five labels followed by `+N m
 
 # Documentation preview
 
-Run `just preview-site` in this repository to build and serve the complete documentation site. `just build-site` writes the static site to `.tmp/site/`, including Storybook under `storybook/`. Run `just test-site` after the build to check the site under a project subpath. For component development, `just storybook` still opens the standalone development server.
+Run `just preview-site` in this repository to build and serve the complete documentation site. `just build-site` writes the static site to `.tmp/site/`, including Storybook under `storybook/`. Run `just test-site` after the build to check the site under a project subpath. For component development, `just storybook` starts the standalone development server. Storybook opens on **Kitchen Sink**, where you can compare controls, charts, tables and alerts across presets, color modes and densities. **Reset** restores the examples and keeps your toolbar settings.
 
 # Devhost Preview
 

@@ -1,9 +1,9 @@
 # SelectionAction
 
-Story: Actions/SelectionAction
+Story: @alexgorbatchev/shadcn/components/actions/SelectionAction
 Source: src/components/stories/actions/SelectionAction.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/actions/SelectionAction.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/actions/SelectionAction.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,7 @@ import { Button, SelectionAction } from "@alexgorbatchev/shadcn";
 ```tsx
 import { useEffect, useRef, useState } from "react";
 import type { ReactElement } from "react";
+import { MessageSquarePlusIcon } from "lucide-react";
 ```
 
 ## Component props

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/messaging/Marker
 Source: src/components/stories/messaging/Marker.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/messaging/Marker.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/messaging/Marker.stories.tsx)
 
 ## Public imports
 

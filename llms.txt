@@ -7,7 +7,7 @@ Generated from the public package exports and Storybook sources.
 ## Guide
 
 - [Setup and usage](./llms/setup.md)
-- [Published JSON catalog](https://alexgorbatchev.github.io/shadcn/catalog.json) — check its version before using it. The relative links here describe version 0.0.262.
+- [Published JSON catalog](https://alexgorbatchev.github.io/shadcn/catalog.json) — check its version before using it. The relative links here describe version 0.0.263.
 
 ## actions
 
@@ -421,7 +421,7 @@ Generated from the public package exports and Storybook sources.
 - [Checkbox](./llms/components/forms/Checkbox.md)
 - [ColorPicker](./llms/components/forms/ColorPicker.md)
 - [Combobox](./llms/components/forms/Combobox.md)
-- [ControlBoundaries](./llms/components/forms/ControlBoundaries.md): Every interactive control's resting boundary, and every pressed toggle's state, measures at least 3:1 against its surface in the current theme. The contrast suite runs it in light and dark.
+- [ControlBoundaries](./llms/components/forms/ControlBoundaries.md): Compare the outlines of the default Later and Cancel buttons with the small Close button. Control boundaries and pressed states must have at least 3:1 contrast against the background in both light and dark themes.
 - [EmailCodeAuthForm](./llms/components/forms/EmailCodeAuthForm.md): EmailCodeAuthForm is passwordless sign-in in two steps. Import it from `@alexgorbatchev/shadcn/input-otp`. The email step calls `onRequestCode(email)`; when it resolves, the code step shows an InputOTP for a numeric code of `codeLength` digits (default 6) with one-time-code autofill. Completing the code or pressing Verify calls `onVerifyCode(email, code)` once. Resend code calls `onRequestCode` again and announces the new code; Use a different email returns to the first step. Rejected promises show their message and keep the current step; buttons show pending state while a handler runs. Both steps are `method="post"` forms whose ids and names stay stable across loads, built from `idPrefix` (default `email-code-auth-form`), and the email field uses `autocomplete="username"`. The consumer owns sending, verifying, rate limits, and navigation after success.
 - [EventForm](./llms/components/forms/EventForm.md)
 - [Field](./llms/components/forms/Field.md)
@@ -536,3 +536,7 @@ Generated from the public package exports and Storybook sources.
 - [ScrollGuard](./llms/components/providers/ScrollGuard.md): ThemeProvider mounts ScrollGuard automatically in development. Mark any HTML element with data-scroll="none" to reject accidental scrolling on that element. Place intentional scrolling in a nested ScrollArea or native scroll viewport. Errors identify the offending element and axis. Production builds install no observers.
 - [ThemeProvider](./llms/components/providers/ThemeProvider.md): The preview decorator owns one document-wide ThemeProvider. These controls change its persisted preference. The theme toolbar can force a palette on any other story.
 - [ThemeToggle](./llms/components/providers/ThemeToggle.md): Chooses the light, dark or system color theme of the surrounding `ThemeProvider`.
+
+## showcase
+
+- [KitchenSink](./llms/components/showcase/KitchenSink.md): Try form controls, overlays, charts, tables and feedback together in the active theme.

@@ -5,7 +5,7 @@ Import from `@alexgorbatchev/shadcn/image-viewer`. A two-option toggle for Image
 Story: @alexgorbatchev/shadcn/components/data-display/ImageZoomToggle
 Source: src/components/stories/data-display/ImageZoomToggle.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/ImageZoomToggle.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/data-display/ImageZoomToggle.stories.tsx)
 
 ## Public imports
 

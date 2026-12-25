@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/drag-drop/DragDropProvider
 Source: src/components/stories/drag-drop/DragDropProvider.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/drag-drop/DragDropProvider.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/drag-drop/DragDropProvider.stories.tsx)
 
 ## Public imports
 

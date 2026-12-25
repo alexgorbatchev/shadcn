@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/Button
 Source: src/components/stories/actions/Button.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/actions/Button.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/actions/Button.stories.tsx)
 
 ## Public imports
 
@@ -150,7 +150,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { variant: "plain", "aria-expanded": true }
+    args: {
+        variant: "plain",
+        size: "icon",
+        hitArea: "large",
+        "aria-label": "Bookmarks",
+        "aria-expanded": true,
+        children: <BookmarkIcon aria-hidden/>,
+    }
 }
 ```
 

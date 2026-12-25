@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/Combobox
 Source: src/components/stories/forms/Combobox.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/Combobox.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/forms/Combobox.stories.tsx)
 
 ## Public imports
 

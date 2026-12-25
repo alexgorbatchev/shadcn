@@ -5,7 +5,7 @@ Grid lays out equal columns without consumer classes. `columns` is 1–6 or 12, 
 Story: @alexgorbatchev/shadcn/components/layout/Grid
 Source: src/components/stories/layout/Grid.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/Grid.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/layout/Grid.stories.tsx)
 
 ## Public imports
 

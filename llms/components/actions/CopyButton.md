@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/CopyButton
 Source: src/components/stories/actions/CopyButton.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/actions/CopyButton.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/actions/CopyButton.stories.tsx)
 
 ## Public imports
 

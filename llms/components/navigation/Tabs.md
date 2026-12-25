@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/navigation/Tabs
 Source: src/components/stories/navigation/Tabs.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/Tabs.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/navigation/Tabs.stories.tsx)
 
 ## Public imports
 

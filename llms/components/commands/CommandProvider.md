@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/commands/CommandProvider
 Source: src/components/stories/commands/CommandProvider.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/commands/CommandProvider.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/commands/CommandProvider.stories.tsx)
 
 ## Public imports
 

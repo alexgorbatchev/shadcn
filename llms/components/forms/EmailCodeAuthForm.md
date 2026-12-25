@@ -5,7 +5,7 @@ EmailCodeAuthForm is passwordless sign-in in two steps. Import it from `@alexgor
 Story: @alexgorbatchev/shadcn/components/forms/EmailCodeAuthForm
 Source: src/components/stories/forms/EmailCodeAuthForm.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/EmailCodeAuthForm.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/forms/EmailCodeAuthForm.stories.tsx)
 
 ## Public imports
 

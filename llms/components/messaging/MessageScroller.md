@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/messaging/MessageScroller
 Source: src/components/stories/messaging/MessageScroller.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/messaging/MessageScroller.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/messaging/MessageScroller.stories.tsx)
 
 ## Public imports
 
@@ -171,7 +171,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<MessageScrollerProvider defaultScrollPosition="start">
-      <div className="h-64 w-96">
+      <div className="h-64 w-full max-w-96">
         <MessageScroller>
           <MessageScrollerViewport>
             <MessageScrollerContent>
@@ -180,7 +180,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 </MessageScrollerItem>))}
             </MessageScrollerContent>
           </MessageScrollerViewport>
-          <MessageScrollerButton behavior="instant" onClick={customButtonClick} ref={customButtonRef} render={<Button variant="outline" size="sm"/>}>
+          <MessageScrollerButton behavior="instant" onClick={customButtonClick} ref={customButtonRef} render={<Button variant="outline" size="sm" hitArea="large"/>}>
+            <ArrowDownIcon data-icon="inline-start"/>
             Jump to latest
           </MessageScrollerButton>
         </MessageScroller>
@@ -212,7 +213,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<MessageScrollerProvider defaultScrollPosition="last-anchor" scrollPreviousItemPeek={24}>
-      <div className="h-64 w-96">
+      <div className="h-64 w-full max-w-96">
         <MessageScroller>
           <MessageScrollerViewport>
             <MessageScrollerContent className="gap-4 p-4">

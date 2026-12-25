@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/sources-research/InlineCitation
 Source: src/components/stories/assistant-ui/elements/sources-research/InlineCitation.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/sources-research/InlineCitation.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/assistant-ui/elements/sources-research/InlineCitation.stories.tsx)
 
 ## Public imports
 

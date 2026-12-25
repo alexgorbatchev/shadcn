@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/Carousel
 Source: src/components/stories/data-display/Carousel.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Carousel.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/data-display/Carousel.stories.tsx)
 
 ## Public imports
 

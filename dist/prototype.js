@@ -2051,7 +2051,7 @@ var program = new Command;
 // package.json
 var package_default = {
   name: "@alexgorbatchev/shadcn",
-  version: "0.0.262",
+  version: "0.0.263",
   description: "Sharp, monospace React components with compact, comfortable, and touch densities.",
   homepage: "https://alexgorbatchev.github.io/shadcn/",
   license: "MIT",
@@ -3132,7 +3132,7 @@ var package_default = {
     registry: "https://registry.npmjs.org/"
   },
   devDependencies: {
-    "@alexgorbatchev/storybook-test-runner-bun": "1.0.5",
+    "@alexgorbatchev/storybook-test-runner-bun": "1.1.6",
     "@assistant-ui/ai-sdk": "0.0.20",
     "@assistant-ui/generative-ui": "0.0.12",
     "@assistant-ui/react": "0.15.38",
@@ -3487,7 +3487,8 @@ var package_default = {
     "storybook@10.6.1": "patches/storybook@10.6.1.patch",
     "uncontrollable@7.2.1": "patches/uncontrollable@7.2.1.patch",
     "@headless-tree/core@1.8.0": "patches/@headless-tree%2Fcore@1.8.0.patch",
-    "@base-ui/react@1.9.0": "patches/@base-ui%2Freact@1.9.0.patch"
+    "@base-ui/react@1.9.0": "patches/@base-ui%2Freact@1.9.0.patch",
+    "@alexgorbatchev/storybook-test-runner-bun@1.1.6": "patches/@alexgorbatchev%2Fstorybook-test-runner-bun@1.1.6.patch"
   }
 };
 

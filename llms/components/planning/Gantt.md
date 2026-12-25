@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/planning/Gantt
 Source: src/components/stories/planning/Gantt.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/planning/Gantt.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/planning/Gantt.stories.tsx)
 
 ## Public imports
 

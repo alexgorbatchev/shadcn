@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/layout/AppShell
 Source: src/components/stories/layout/AppShell.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/AppShell.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/layout/AppShell.stories.tsx)
 
 ## Public imports
 

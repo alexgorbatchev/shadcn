@@ -5,7 +5,7 @@ ReadMore folds long content to `maxHeight` with a More button that unfolds it fo
 Story: @alexgorbatchev/shadcn/components/layout/ReadMore
 Source: src/components/stories/layout/ReadMore.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/ReadMore.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/layout/ReadMore.stories.tsx)
 
 ## Public imports
 

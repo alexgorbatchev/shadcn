@@ -283,7 +283,7 @@ function st({ autoScroll: e = false, defaultScrollPosition: t = "end", scrollEdg
       k.current = null, ae() && Z();
     }));
   }, [Z, ae]), ue = f2.useCallback(() => {
-    if (!t || L.current || E.current === 0)
+    if (!t || L.current || E.current === 0 || !T.current?.clientHeight)
       return false;
     let s = false;
     if (t === "last-anchor") {
@@ -337,6 +337,10 @@ function st({ autoScroll: e = false, defaultScrollPosition: t = "end", scrollEdg
       u.current === "following-bottom" && o.current ? D({ behavior: "auto" }) : (N(), O());
     })(), Z();
   }, [ue, Z, N, ae, ve, O, se, D]), Ce = f2.useCallback(() => {
+    if (ue()) {
+      Z();
+      return;
+    }
     if (u.current === "following-bottom" && o.current) {
       D({ behavior: "auto" });
       return;
@@ -347,7 +351,7 @@ function st({ autoScroll: e = false, defaultScrollPosition: t = "end", scrollEdg
       return;
     }
     oe(), O();
-  }, [Te, oe, O, D]), Pe = f2.useCallback(() => {
+  }, [Te, oe, O, D, ue, Z]), Pe = f2.useCallback(() => {
     let s = T.current;
     if (!(!s || !y.hasListeners())) {
       if (typeof IntersectionObserver > "u") {

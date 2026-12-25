@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/agents-tasks/TaskCard
 Source: src/components/stories/assistant-ui/native/agents-tasks/TaskCard.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/agents-tasks/TaskCard.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/assistant-ui/native/agents-tasks/TaskCard.stories.tsx)
 
 ## Public imports
 

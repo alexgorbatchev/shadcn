@@ -1,6 +1,6 @@
 {
   "name": "@alexgorbatchev/shadcn",
-  "version": "0.0.262",
+  "version": "0.0.263",
   "description": "Sharp, monospace React components with compact, comfortable, and touch densities.",
   "homepage": "https://alexgorbatchev.github.io/shadcn/",
   "license": "MIT",
@@ -1081,7 +1081,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "devDependencies": {
-    "@alexgorbatchev/storybook-test-runner-bun": "1.0.5",
+    "@alexgorbatchev/storybook-test-runner-bun": "1.1.6",
     "@assistant-ui/ai-sdk": "0.0.20",
     "@assistant-ui/generative-ui": "0.0.12",
     "@assistant-ui/react": "0.15.38",

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/ConfirmationDialog
 Source: src/components/stories/overlays/ConfirmationDialog.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/overlays/ConfirmationDialog.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/overlays/ConfirmationDialog.stories.tsx)
 
 ## Public imports
 

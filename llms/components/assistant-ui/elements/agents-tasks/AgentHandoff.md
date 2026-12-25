@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/agents-tasks/AgentHandoff
 Source: src/components/stories/assistant-ui/elements/agents-tasks/AgentHandoff.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/agents-tasks/AgentHandoff.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/assistant-ui/elements/agents-tasks/AgentHandoff.stories.tsx)
 
 ## Public imports
 

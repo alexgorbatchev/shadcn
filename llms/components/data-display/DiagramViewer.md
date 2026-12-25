@@ -5,7 +5,7 @@ Import from `@alexgorbatchev/shadcn/image-viewer`. `DiagramViewer` renders a liv
 Story: @alexgorbatchev/shadcn/components/data-display/DiagramViewer
 Source: src/components/stories/data-display/DiagramViewer.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/DiagramViewer.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/data-display/DiagramViewer.stories.tsx)
 
 ## Public imports
 

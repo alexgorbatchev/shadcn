@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/media-voice/VoiceMuteButton
 Source: src/components/stories/assistant-ui/native/media-voice/VoiceMuteButton.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/media-voice/VoiceMuteButton.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.263/src/components/stories/assistant-ui/native/media-voice/VoiceMuteButton.stories.tsx)
 
 ## Public imports
 
