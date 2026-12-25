@@ -72,6 +72,27 @@ async function pixelsIn(page: Page, clip: { x: number; y: number; width: number;
   );
 }
 
+test("the line and dot in the light chart legend are visible at phone width", async () => {
+  await checkStory(
+    "alexgorbatchev-shadcn-components-data-display-analyticschart--default&globals=theme:light",
+    async (page) => {
+      await page.setViewportSize({ width: 320, height: 515 });
+      await waitForStory(page);
+      const mark = await page.locator('[data-slot="chart-legend"] [data-slot="chart-series-mark"] svg').boundingBox();
+      if (!mark) throw new Error("Missing line series mark");
+      const pixels = await pixelsIn(page, {
+        x: Math.round(mark.x),
+        y: Math.round(mark.y),
+        width: Math.round(mark.width),
+        height: Math.round(mark.height),
+      });
+      const background = pixels[0]!;
+      const visible = pixels.filter((pixel) => contrast(pixel, background) >= minimumBoundaryContrast);
+      expect(visible.length).toBeGreaterThanOrEqual(Math.floor(mark.width));
+    },
+  );
+});
+
 test("the selected month stays visible over the revenue bar", async () => {
   await checkStory("alexgorbatchev-shadcn-components-data-display-analyticschart--default", async (page) => {
     await page.setViewportSize({ width: 320, height: 515 });

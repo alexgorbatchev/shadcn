@@ -106,9 +106,7 @@ test("keeps the shadcn preset when controlled mode and density change", async ()
   expect(document.documentElement.dataset.themePreset).toBe("shadcn");
 });
 
-const colorPresets = THEME_PRESETS.map(({ value }) => value).filter(
-  (value) => value !== "default" && value !== "shadcn",
-);
+const colorPresets = THEME_PRESETS.map(({ value }) => value);
 
 function Swatches(): ReactElement {
   return (
@@ -152,7 +150,7 @@ test.each(colorPresets.flatMap((preset) => (["light", "dark"] as const).map((the
     const failures = [...container.querySelectorAll<HTMLElement>("[data-swatch]")]
       .map((swatch) => {
         const ratio = contrast(paint(getComputedStyle(swatch).backgroundColor, surface), surface);
-        return [swatch.dataset["swatch"], Number(ratio.toFixed(2))] as const;
+        return [swatch.dataset["swatch"], ratio] as const;
       })
       .filter(([, ratio]) => ratio < minimumBoundaryContrast);
     expect(failures).toEqual([]);

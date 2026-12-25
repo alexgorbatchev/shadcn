@@ -163,6 +163,11 @@ function usePointSpacing(count: number): number {
 /** Above the bars (300) and below the lines (400), so a bar never hides an area's line. */
 const AREA_LAYER = 350;
 
+// Keep the line and dot legible at the legend's 12px size.
+function TraceMark(): ReactElement {
+  return <GitCommitHorizontalIcon size={12} absoluteStrokeWidth />;
+}
+
 interface ICasingStyle extends CSSProperties {
   "--chart-casing"?: string;
 }
@@ -362,7 +367,7 @@ function AnalyticsChart({
   const config = Object.fromEntries(
     series.map((item) => [
       item.key,
-      { label: item.label, icon: hasCasing && item.type !== "bar" ? GitCommitHorizontalIcon : undefined },
+      { label: item.label, icon: hasCasing && item.type !== "bar" ? TraceMark : undefined },
     ]),
   );
   const axes = [
