@@ -88,6 +88,7 @@ export default defineConfig({
     attachmentsDir: ".tmp/native-browser-attachments",
     include: [
       "src/components/__tests__/!(Carousel).test.tsx",
+      "src/components/carousel/__tests__/Carousel.test.tsx",
       "src/components/data-grid/__tests__/*.test.ts",
       "src/components/image-viewer/__tests__/*.test.{ts,tsx}",
       "src/components/text-diff/__tests__/*.test.ts",
@@ -129,7 +130,10 @@ export default defineConfig({
           include: ["src/components/__tests__/Carousel.test.tsx"],
           provider: playwright({ contextOptions: { reducedMotion: "reduce" } }),
         },
-        { browser: "webkit", include: ["src/components/__tests__/Drawer.test.tsx"] },
+        {
+          browser: "webkit",
+          include: ["src/components/__tests__/Drawer.test.tsx", "src/components/carousel/__tests__/Carousel.test.tsx"],
+        },
       ],
     },
   },

@@ -1,4 +1,14 @@
-import { CheckIcon, ChevronsRightIcon, LockIcon, LockOpenIcon, PlayIcon, PlusIcon, SquareIcon } from "lucide-react";
+import {
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronsRightIcon,
+  LockIcon,
+  LockOpenIcon,
+  PlayIcon,
+  PlusIcon,
+  SquareIcon,
+} from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { CarouselApi } from "../../carousel/types";
 import type { KeyboardEvent } from "react";
@@ -319,7 +329,7 @@ export const Api: Story = {
     }, [api]);
     return (
       <div className="flex flex-col items-start gap-panel p-12">
-        <Carousel {...args} setApi={setApi} className="w-64">
+        <Carousel {...args} setApi={setApi} className="w-64 max-w-full">
           <CarouselContent>
             {Array.from({ length: count }, (_, index) => (
               <CarouselItem key={index} aria-label={`${index + 1} of ${count}`}>
@@ -332,9 +342,9 @@ export const Api: Story = {
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
-        <div className="flex gap-control-gap">
+        <div className="flex max-w-full flex-wrap gap-3">
           <Button disabled={!api} onClick={() => api?.scrollTo(snaps - 1, true)}>
-            <ChevronsRightIcon aria-hidden="true" data-icon="inline-start" />
+            <ChevronsRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
             Go to last project
           </Button>
           <Button onClick={() => setCount(count + 1)}>
@@ -456,9 +466,11 @@ export const CustomNavigation: Story = {
               if (isCancelled) event.preventDefault();
             }}
           >
+            <ChevronLeftIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
             Earlier project
           </CarouselPrevious>
           <CarouselNext size="default" variant="secondary" className={() => "w-32"} disabled={isLocked}>
+            <ChevronRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
             Later project
           </CarouselNext>
         </Carousel>

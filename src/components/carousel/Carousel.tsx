@@ -1,6 +1,6 @@
 import { useAnalytics } from "../../hooks/useAnalytics.js";
 import type { ComponentProps, KeyboardEvent, ReactElement } from "react";
-import type { CarouselProps } from "./types.js";
+import type { CarouselApi, CarouselProps } from "./types.js";
 import { useCallback, useEffect, useEffectEvent, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { useDirection } from "@base-ui/react/direction-provider";
@@ -9,6 +9,29 @@ import { CarouselContext } from "./CarouselContext.js";
 import { useCarousel } from "./hooks/useCarousel.js";
 import { cn } from "../../utils/cn.js";
 import { Button } from "../Button.js";
+
+function revealClippedFocus(api: NonNullable<CarouselApi>, { target }: FocusEvent): boolean {
+  if (!(target instanceof Element) || !target.matches(":focus-visible")) return true;
+
+  const { axis, slideRegistry } = api.internalEngine();
+  const viewport = api.rootNode().getBoundingClientRect();
+  const field = target.getBoundingClientRect();
+  const visible =
+    axis.scroll === "x"
+      ? field.left >= viewport.left && field.right <= viewport.right
+      : field.top >= viewport.top && field.bottom <= viewport.bottom;
+  if (visible) return true;
+
+  const slide = api.slideNodes().findIndex((node) => node.contains(target));
+  const snap = slideRegistry.findIndex((group) => group.includes(slide));
+  if (snap === -1 || snap === api.selectedScrollSnap()) return true;
+
+  // The default Embla handler only runs within 10 ms of Tab. Reveal clipped keyboard focus even after that window.
+  api.emit("slideFocusStart");
+  api.scrollTo(snap, true);
+  api.emit("slideFocus");
+  return false;
+}
 
 function Carousel({
   analytics,
@@ -31,6 +54,7 @@ function Carousel({
       ...opts,
       direction,
       axis: orientation === "horizontal" ? "x" : "y",
+      watchFocus: opts?.watchFocus ?? revealClippedFocus,
       breakpoints: {
         ...opts?.breakpoints,
         "(prefers-reduced-motion: reduce)": {
@@ -122,7 +146,8 @@ function Carousel({
 function CarouselContent({ className, ...props }: ComponentProps<"div">): ReactElement {
   const { carouselRef, orientation } = useCarousel();
   return (
-    <div ref={carouselRef} data-slot="carousel-content" className="overflow-hidden">
+    // Embla moves the track on Tab. A scrollable clip would also scroll to the newly focused descendant.
+    <div ref={carouselRef} data-slot="carousel-content" className="flow-root overflow-clip">
       <div
         className={cn(
           "flex",
