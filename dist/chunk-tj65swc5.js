@@ -3093,7 +3093,8 @@ function StarRating2({
       onValueChange(draft);
     setDraft(null);
   };
-  const stars = clearable && !readOnly ? [1, 2, 3, 4, 5, 0] : [1, 2, 3, 4, 5];
+  const showUnrated = clearable && (!readOnly || isConfirm && draft === 0);
+  const stars = showUnrated ? [1, 2, 3, 4, 5, 0] : [1, 2, 3, 4, 5];
   const rootClassName = cn2("inline-flex w-fit shrink-0 items-center gap-0.5", readOnly && "rounded-sm bg-muted ring-1 ring-border");
   const starProps = (star) => ({
     "aria-label": star === 0 ? "Unrated" : `${star} ${star === 1 ? "star" : "stars"}`,
