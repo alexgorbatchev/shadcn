@@ -199,6 +199,10 @@ export const AnimatedNewTurn: Story = {
       expect(turn.getBoundingClientRect().top).toBeCloseTo(viewport.getBoundingClientRect().top + 32, 0),
     );
     const top = turn.getBoundingClientRect().top;
+    const prompt = within(turn).getByText("Review request 0");
+    const lines = document.createRange();
+    lines.selectNodeContents(prompt);
+    await expect(prompt.clientHeight - lines.getBoundingClientRect().height).toBeLessThan(16);
     await userEvent.click(canvas.getByRole("button", { name: "Stream animated reply" }));
     await canvas.findByText("Review detail 0");
     expect(canvas.getByRole("article", { name: "Sent turn 0" })).toBe(turn);
@@ -271,6 +275,9 @@ export const InterruptedResponse: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Receive chunk" }));
     await canvas.findByText("Received chunk 1");
     await assertAtEnd(viewport);
+    const latest = reply.getBoundingClientRect();
+    await expect(latest.top).toBeGreaterThanOrEqual(viewport.getBoundingClientRect().top);
+    await expect(latest.bottom).toBeLessThanOrEqual(viewport.getBoundingClientRect().bottom);
   },
 };
 

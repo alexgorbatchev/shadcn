@@ -51,14 +51,10 @@ export function StreamingTranscript({
                     aria-label={`Reply ${index}`}
                   >
                     <Bubble variant="muted">
-                      <BubbleContent>
-                        <p className="h-20">Reply {index}. Select this response to review it.</p>
+                      <BubbleContent className="space-y-2">
+                        <p>Reply {index}. Select this response to review it.</p>
                         {index === 7 &&
-                          Array.from({ length: chunks }, (_, chunk) => (
-                            <p className="h-20" key={chunk}>
-                              Received chunk {chunk}
-                            </p>
-                          ))}
+                          Array.from({ length: chunks }, (_, chunk) => <p key={chunk}>Received chunk {chunk}</p>)}
                       </BubbleContent>
                     </Bubble>
                   </MessageScrollerItem>

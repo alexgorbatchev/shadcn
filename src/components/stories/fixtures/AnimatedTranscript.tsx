@@ -59,7 +59,7 @@ export function AnimatedTranscript({ onUpdate, ref }: AnimatedTranscriptProps): 
                   <MessageScrollerItem key={`history-${index}`} messageId={`animation-history-${index}`}>
                     <Bubble variant="muted">
                       <BubbleContent>
-                        <p className="h-20">Saved exchange {index}</p>
+                        <p>Saved exchange {index}</p>
                       </BubbleContent>
                     </Bubble>
                   </MessageScrollerItem>
@@ -79,7 +79,7 @@ export function AnimatedTranscript({ onUpdate, ref }: AnimatedTranscriptProps): 
                     >
                       <Bubble>
                         <BubbleContent>
-                          <p className="h-20">Review request {index}</p>
+                          <p>Review request {index}</p>
                         </BubbleContent>
                       </Bubble>
                     </MotionMessageScrollerItem>
@@ -89,12 +89,10 @@ export function AnimatedTranscript({ onUpdate, ref }: AnimatedTranscriptProps): 
                       aria-label={`Streamed reply ${index}`}
                     >
                       <Bubble variant="muted">
-                        <BubbleContent>
-                          <p className="h-20">Reviewing request {index}</p>
+                        <BubbleContent className="space-y-2">
+                          <p>Reviewing request {index}</p>
                           {Array.from({ length: chunks }, (_, chunk) => (
-                            <p className="h-20" key={chunk}>
-                              Review detail {chunk}
-                            </p>
+                            <p key={chunk}>Review detail {chunk}</p>
                           ))}
                         </BubbleContent>
                       </Bubble>
