@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/commands/CommandPalette
 Source: src/components/stories/commands/CommandPalette.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/commands/CommandPalette.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/commands/CommandPalette.stories.tsx)
 
 ## Public imports
 

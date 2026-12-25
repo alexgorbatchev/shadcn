@@ -5,7 +5,7 @@ Import from `@alexgorbatchev/shadcn/image-viewer`. Outlines a region over an ima
 Story: @alexgorbatchev/shadcn/components/data-display/ImageRegionMarker
 Source: src/components/stories/data-display/ImageRegionMarker.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/ImageRegionMarker.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/data-display/ImageRegionMarker.stories.tsx)
 
 ## Public imports
 

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/providers/ThemeToggle
 Source: src/components/stories/providers/ThemeToggle.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/ThemeToggle.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/providers/ThemeToggle.stories.tsx)
 
 ## Public imports
 

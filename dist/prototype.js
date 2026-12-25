@@ -2051,7 +2051,7 @@ var program = new Command;
 // package.json
 var package_default = {
   name: "@alexgorbatchev/shadcn",
-  version: "0.0.263",
+  version: "0.0.264",
   description: "Sharp, monospace React components with compact, comfortable, and touch densities.",
   homepage: "https://alexgorbatchev.github.io/shadcn/",
   license: "MIT",
@@ -2066,7 +2066,6 @@ var package_default = {
     "dist",
     "llms",
     "llms.txt",
-    "patches",
     "LICENSE",
     "THIRD_PARTY_NOTICES.md",
     "assistant-ui-catalog.json",
@@ -3227,7 +3226,7 @@ var package_default = {
     "strip-ansi": "8.0.0",
     "tailwind-merge": "^3.7.3",
     tailwindcss: "^4.3.5",
-    "ts-unused": "github:alexgorbatchev/ts-unused#a1a920fc1ba8cdc77656dc187b84445ca8e392fb",
+    "ts-unused": "github:alexgorbatchev/ts-unused#05b1a932e19ad2b66c71fc31c10889f1107f3d5f",
     "tw-animate-css": "^1.5.0",
     typescript: "npm:@typescript/typescript6@^6.0.2",
     "usehooks-ts": "^3.1.1",

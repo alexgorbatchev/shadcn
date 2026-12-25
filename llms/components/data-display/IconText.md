@@ -5,7 +5,7 @@ IconText optically aligns leading (`startEnhancer`) and trailing (`endEnhancer`)
 Story: @alexgorbatchev/shadcn/components/data-display/IconText
 Source: src/components/stories/data-display/IconText.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/IconText.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/data-display/IconText.stories.tsx)
 
 ## Public imports
 

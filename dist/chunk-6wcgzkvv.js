@@ -13,7 +13,7 @@ import {
 } from "./chunk-7pg736ez.js";
 import {
   Slider2
-} from "./chunk-7cw1m0k0.js";
+} from "./chunk-d4j2579f.js";
 import {
   ReadOnlySegments
 } from "./chunk-hcfjpezk.js";

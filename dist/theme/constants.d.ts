@@ -1,7 +1,8 @@
+export declare const DEFAULT_THEME_PRESET = "default";
 /** Every design preset, in display order. Pass a `value` to `ThemeProvider`, or the whole list to `OptionSelect` for a picker. */
 export declare const THEME_PRESETS: readonly [{
-    readonly value: "devhost";
-    readonly label: "Devhost";
+    readonly value: "default";
+    readonly label: "Default";
 }, {
     readonly value: "shadcn";
     readonly label: "shadcn (Neutral)";

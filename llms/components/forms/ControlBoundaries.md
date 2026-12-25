@@ -5,7 +5,7 @@ Compare the outlines of the default Later and Cancel buttons with the small Clos
 Story: @alexgorbatchev/shadcn/components/forms/ControlBoundaries
 Source: src/components/stories/forms/ControlBoundaries.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/ControlBoundaries.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/forms/ControlBoundaries.stories.tsx)
 
 ## Public imports
 

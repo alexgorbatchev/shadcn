@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/ErrorState
 Source: src/components/stories/assistant-ui/elements/states-settings/ErrorState.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/ErrorState.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/assistant-ui/elements/states-settings/ErrorState.stories.tsx)
 
 ## Public imports
 

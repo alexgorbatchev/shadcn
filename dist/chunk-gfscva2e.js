@@ -215,7 +215,7 @@ import {
 import {
   claimAudioPlayback2,
   isPlaybackBlocked
-} from "./chunk-f4tqy589.js";
+} from "./chunk-wc7jy3q9.js";
 import {
   SearchField2
 } from "./chunk-khyab9xh.js";
@@ -1466,6 +1466,21 @@ function LayoutGuard2({ ownerDocument }) {
 import { useMemo } from "react";
 import { useIsomorphicLayoutEffect, useTernaryDarkMode } from "usehooks-ts";
 
+// src/theme/constants.ts
+var DEFAULT_THEME_PRESET = "default";
+var THEME_PRESETS2 = [
+  { value: DEFAULT_THEME_PRESET, label: "Default" },
+  { value: "shadcn", label: "shadcn (Neutral)" },
+  { value: "blueprint", label: "Blueprint" },
+  { value: "bottle", label: "Bottle" },
+  { value: "aubergine", label: "Aubergine" },
+  { value: "walnut", label: "Walnut" },
+  { value: "signal", label: "Signal" },
+  { value: "tokyo-night", label: "Tokyo Night" },
+  { value: "monokai", label: "Monokai" },
+  { value: "nord", label: "Nord" }
+];
+
 // src/utils/observeScrollGuards.ts
 function throwViolation2(error) {
   throw error;
@@ -1534,7 +1549,7 @@ function StoredThemeProvider({
   defaultTheme = "system",
   storageKey = "shadcn-alexgorbatchev-theme",
   forcedTheme,
-  preset = "devhost"
+  preset = DEFAULT_THEME_PRESET
 }) {
   const { isDarkMode, ternaryDarkMode, setTernaryDarkMode } = useTernaryDarkMode({
     defaultValue: defaultTheme,
@@ -1574,7 +1589,7 @@ function ControlledThemeProvider({
   children,
   controlledTheme,
   forcedTheme,
-  preset = "devhost"
+  preset = DEFAULT_THEME_PRESET
 }) {
   const isDark = useMediaQuery2("(prefers-color-scheme: dark)");
   const { theme, setTheme } = controlledTheme;
@@ -1635,19 +1650,6 @@ function ThemeToggle2({
     }, mode))
   });
 }
-// src/theme/constants.ts
-var THEME_PRESETS2 = [
-  { value: "devhost", label: "Devhost" },
-  { value: "shadcn", label: "shadcn (Neutral)" },
-  { value: "blueprint", label: "Blueprint" },
-  { value: "bottle", label: "Bottle" },
-  { value: "aubergine", label: "Aubergine" },
-  { value: "walnut", label: "Walnut" },
-  { value: "signal", label: "Signal" },
-  { value: "tokyo-night", label: "Tokyo Night" },
-  { value: "monokai", label: "Monokai" },
-  { value: "nord", label: "Nord" }
-];
 // src/components/AspectRatio.tsx
 import { jsx as jsx14 } from "react/jsx-runtime";
 function AspectRatio2({ ratio, className, style, ...props }) {
@@ -6643,4 +6645,4 @@ function SelectionAction2({
   }, [anchor, host]);
   return host ? createPortal(children, host) : null;
 }
-export { ButtonLink2, FormDialog2, LinkDialog2, Accordion2, AccordionItem2, AccordionTrigger2, AccordionContent2, OptionCardGroup2, OptionCheckboxGroup2, OptionCard2, OptionCheckboxCard2, PageMessage2, ActionBar2, ActionBarRow2, ErrorSummary2, ErrorSummaryItem2, Outline2, OutlineSection2, OutlineItem2, TreeDiagram2, JsonViewer2, DensityProvider2, collectLayoutViolations2, LayoutGuard2, ScrollGuard2, ThemeProvider2, useReducedMotion2, ThemeToggle2, THEME_PRESETS2, AspectRatio2, LoadState2, Avatar2, AvatarImage2, AvatarFallback2, AvatarBadge2, AvatarGroup2, AvatarGroupCount2, Breadcrumb2, BreadcrumbList2, BreadcrumbItem2, BreadcrumbLink2, BreadcrumbPage2, BreadcrumbSeparator2, BreadcrumbEllipsis2, ItemGroup2, ItemSeparator2, Item2, ItemMedia2, ItemContent2, ItemTitle2, ItemDescription2, ItemActions2, ItemLink2, ItemHeader2, ItemFooter2, Pagination2, PaginationContent2, PaginationItem2, PaginationLink2, PaginationPrevious2, PaginationNext2, PaginationEllipsis2, Menubar2, MenubarMenu2, MenubarGroup2, MenubarPortal2, MenubarTrigger2, MenubarContent2, MenubarItem2, MenubarCheckboxItem2, MenubarRadioGroup2, MenubarRadioItem2, MenubarLabel2, MenubarSeparator2, MenubarShortcut2, MenubarSub2, MenubarSubTrigger2, MenubarSubContent2, NavigationMenu2, NavigationMenuList2, NavigationMenuItem2, navigationMenuTriggerStyle2, NavigationMenuTrigger2, NavigationMenuContent2, NavigationMenuPositioner2, NavigationMenuLink2, NavigationMenuIndicator2, ToastProvider2, ToastPortal2, ToastViewport2, Toast2, ToastContent2, ToastTitle2, ToastDescription2, ToastAction2, ToastClose2, ToastToaster2, createToastManager2, useToastManager2, markerVariants2, Marker2, MarkerIcon2, MarkerContent2, MessageGroup2, Message2, MessageAvatar2, MessageContent2, MessageHeader2, MessageFooter2, MessageThread2, MessageThreadSummary2, MessageThreadReplies2, Attachment2, AttachmentMedia2, AttachmentContent2, AttachmentTitle2, AttachmentDescription2, AttachmentActions2, AttachmentAction2, AttachmentTrigger2, AttachmentGroup2, InlineEdit2, StarRating2, ReviewList2, ChoiceTable2, ImagePicker2, ToolbarToggleChip2, Stepper2, StepperList2, StepperTrigger2, StepperIndicator2, StepperContent2, useScrollRestoration2, useScrollViewport2, AppShellDock2, AppShellStickyColumn2, AppShell2, Stack2, Grid2, GridItem2, Container2, Heading2, HighlightedText2, quoteVariants2, Quote2, ReadMore2, SkipLink2, ConnectionStatus2, AudioClipButton2, WeatherSummary2, WeatherForecast2, PageHeader2, PanelHeader3, PageIntro2, WorkspaceSwitcher2, AccountMenu2, StatCard2, AuthForm2, NewPasswordForm2, SettingsSection2, TagInput2, FilterChip2, FilterBar2, BarList2, StatusTracker2, DashboardLayout2, BillingUsage2, RelativeTime2, formatRelativeTime2, formatDuration2, formatBytes2, SelectionAction2 };
+export { ButtonLink2, FormDialog2, LinkDialog2, Accordion2, AccordionItem2, AccordionTrigger2, AccordionContent2, OptionCardGroup2, OptionCheckboxGroup2, OptionCard2, OptionCheckboxCard2, PageMessage2, ActionBar2, ActionBarRow2, ErrorSummary2, ErrorSummaryItem2, Outline2, OutlineSection2, OutlineItem2, TreeDiagram2, JsonViewer2, DensityProvider2, collectLayoutViolations2, LayoutGuard2, THEME_PRESETS2, ScrollGuard2, ThemeProvider2, useReducedMotion2, ThemeToggle2, AspectRatio2, LoadState2, Avatar2, AvatarImage2, AvatarFallback2, AvatarBadge2, AvatarGroup2, AvatarGroupCount2, Breadcrumb2, BreadcrumbList2, BreadcrumbItem2, BreadcrumbLink2, BreadcrumbPage2, BreadcrumbSeparator2, BreadcrumbEllipsis2, ItemGroup2, ItemSeparator2, Item2, ItemMedia2, ItemContent2, ItemTitle2, ItemDescription2, ItemActions2, ItemLink2, ItemHeader2, ItemFooter2, Pagination2, PaginationContent2, PaginationItem2, PaginationLink2, PaginationPrevious2, PaginationNext2, PaginationEllipsis2, Menubar2, MenubarMenu2, MenubarGroup2, MenubarPortal2, MenubarTrigger2, MenubarContent2, MenubarItem2, MenubarCheckboxItem2, MenubarRadioGroup2, MenubarRadioItem2, MenubarLabel2, MenubarSeparator2, MenubarShortcut2, MenubarSub2, MenubarSubTrigger2, MenubarSubContent2, NavigationMenu2, NavigationMenuList2, NavigationMenuItem2, navigationMenuTriggerStyle2, NavigationMenuTrigger2, NavigationMenuContent2, NavigationMenuPositioner2, NavigationMenuLink2, NavigationMenuIndicator2, ToastProvider2, ToastPortal2, ToastViewport2, Toast2, ToastContent2, ToastTitle2, ToastDescription2, ToastAction2, ToastClose2, ToastToaster2, createToastManager2, useToastManager2, markerVariants2, Marker2, MarkerIcon2, MarkerContent2, MessageGroup2, Message2, MessageAvatar2, MessageContent2, MessageHeader2, MessageFooter2, MessageThread2, MessageThreadSummary2, MessageThreadReplies2, Attachment2, AttachmentMedia2, AttachmentContent2, AttachmentTitle2, AttachmentDescription2, AttachmentActions2, AttachmentAction2, AttachmentTrigger2, AttachmentGroup2, InlineEdit2, StarRating2, ReviewList2, ChoiceTable2, ImagePicker2, ToolbarToggleChip2, Stepper2, StepperList2, StepperTrigger2, StepperIndicator2, StepperContent2, useScrollRestoration2, useScrollViewport2, AppShellDock2, AppShellStickyColumn2, AppShell2, Stack2, Grid2, GridItem2, Container2, Heading2, HighlightedText2, quoteVariants2, Quote2, ReadMore2, SkipLink2, ConnectionStatus2, AudioClipButton2, WeatherSummary2, WeatherForecast2, PageHeader2, PanelHeader3, PageIntro2, WorkspaceSwitcher2, AccountMenu2, StatCard2, AuthForm2, NewPasswordForm2, SettingsSection2, TagInput2, FilterChip2, FilterBar2, BarList2, StatusTracker2, DashboardLayout2, BillingUsage2, RelativeTime2, formatRelativeTime2, formatDuration2, formatBytes2, SelectionAction2 };

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/code-diffs/SyntaxHighlighter
 Source: src/components/stories/assistant-ui/native/code-diffs/SyntaxHighlighter.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/code-diffs/SyntaxHighlighter.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/assistant-ui/native/code-diffs/SyntaxHighlighter.stories.tsx)
 
 ## Public imports
 

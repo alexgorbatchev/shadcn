@@ -5,7 +5,7 @@ AuthForm is a carded sign-in, sign-up, or reset-password form that calls `onSubm
 Story: @alexgorbatchev/shadcn/components/forms/AuthForm
 Source: src/components/stories/forms/AuthForm.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/AuthForm.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/forms/AuthForm.stories.tsx)
 
 ## Public imports
 

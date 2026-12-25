@@ -7,7 +7,7 @@ Generated from the public package exports and Storybook sources.
 ## Guide
 
 - [Setup and usage](./llms/setup.md)
-- [Published JSON catalog](https://alexgorbatchev.github.io/shadcn/catalog.json) — check its version before using it. The relative links here describe version 0.0.263.
+- [Published JSON catalog](https://alexgorbatchev.github.io/shadcn/catalog.json) — check its version before using it. The relative links here describe version 0.0.264.
 
 ## actions
 

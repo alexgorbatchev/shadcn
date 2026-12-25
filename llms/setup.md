@@ -7,7 +7,7 @@
 >
 > Resolve the index's relative links from `node_modules/@alexgorbatchev/shadcn/`.
 
-`@alexgorbatchev/shadcn` is a standalone React component library for Bun applications that need the sharp, monospace devhost design language. Consuming apps do not depend on the devhost project.
+`@alexgorbatchev/shadcn` is a standalone React component library for Bun applications. The default design pairs monospace text with sharp corners and a magenta accent.
 
 Try the [live examples](https://alexgorbatchev.github.io/shadcn/), [get started](https://alexgorbatchev.github.io/shadcn/docs/), or [search the component catalog](https://alexgorbatchev.github.io/shadcn/components/). The same site hosts [agent resources](https://alexgorbatchev.github.io/shadcn/agents/) and [Storybook](https://alexgorbatchev.github.io/shadcn/storybook/).
 
@@ -58,7 +58,7 @@ Base UI 1.10.0 includes the dialog focus fix. If you're upgrading from 1.9.0, re
 }
 ```
 
-Package preparation and contributor commands are documented in [AGENTS.md](https://github.com/alexgorbatchev/shadcn/blob/main/AGENTS.md#commands).
+Package preparation and contributor commands are documented in [AGENTS.md](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/AGENTS.md#commands).
 
 ## Optional features
 
@@ -96,7 +96,7 @@ Import shared controls and providers from `@alexgorbatchev/shadcn`. Import the f
 | `/event-calendar`      | EventCalendar, EventForm and native calendar APIs                                                         | `bun add date-fns@^4.4.0`; TypeScript: `bun add -d @types/react-big-calendar@^1.16.3`               |
 | `/gantt`               | Gantt and Roadmap                                                                                         | `bun add date-fns@^4.4.0 @date-fns/tz@^1.5.0`                                                       |
 
-Import `@alexgorbatchev/shadcn/event-calendar.css` for EventCalendar, and `react-image-crop/dist/ReactCrop.css` for ImageCrop. The root also provides application shells, dashboard and billing layouts, authentication/settings forms, account/workspace controls, Kanban, facets, tags, number fields, toolbars, meters, stat cards and status displays. See the [component catalog reference](https://github.com/alexgorbatchev/shadcn/blob/main/docs/internal/component-catalog.md) for source groups, native APIs, dependency costs and consumer responsibilities.
+Import `@alexgorbatchev/shadcn/event-calendar.css` for EventCalendar, and `react-image-crop/dist/ReactCrop.css` for ImageCrop. The root also provides application shells, dashboard and billing layouts, authentication/settings forms, account/workspace controls, Kanban, facets, tags, number fields, toolbars, meters, stat cards and status displays. See the [component catalog reference](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/docs/internal/component-catalog.md) for source groups, native APIs, dependency costs and consumer responsibilities.
 
 For example:
 
@@ -108,7 +108,7 @@ import { Carousel, CarouselContent, CarouselItem } from "@alexgorbatchev/shadcn/
 
 A production install of this package adds no third-party packages: every library is an optional peer that consumers install themselves, or is bundled into the package. Core peers are listed under Installation; feature peers are listed per entry point above. The patched `sonner`, `input-otp`, `@shadcn/react`, and Headless Tree runtimes, and the calendar with its patched `uncontrollable` wrapper, are bundled so consumers receive the fixes even when their package manager does not apply Bun patches. Install their upstream peers for the types the declarations reference; the tree runtime stays behind `/tree` and the calendar runtime behind `/event-calendar`. Import tree hooks and features from this package's `/tree` entry point so they use the bundled native implementation. Install `@base-ui/utils` at the exact version `@base-ui/react` requires, so the portal components share Base UI's own ref merging without a second copy. Shared providers work across entry points.
 
-The optional assistant-ui catalog provides presentational families under `/assistant-ui/<family>` and runtime adapters under `/assistant-ui/native/<family>`. For example, import `ApprovalCard` from `@alexgorbatchev/shadcn/assistant-ui/approval-card`. Add `@alexgorbatchev/shadcn/assistant-ui.css` to your stylesheet. Native threads require an actual assistant-ui runtime and the selected family's optional peers. See the [assistant-ui reference](https://github.com/alexgorbatchev/shadcn/blob/main/docs/internal/assistant-ui.md) for imports, dependency-bearing styles, source inventory, and the SelectionToolbar isolation limitation.
+The optional assistant-ui catalog provides presentational families under `/assistant-ui/<family>` and runtime adapters under `/assistant-ui/native/<family>`. For example, import `ApprovalCard` from `@alexgorbatchev/shadcn/assistant-ui/approval-card`. Add `@alexgorbatchev/shadcn/assistant-ui.css` to your stylesheet. Native threads require an actual assistant-ui runtime and the selected family's optional peers. See the [assistant-ui reference](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/docs/internal/assistant-ui.md) for imports, dependency-bearing styles, source inventory, and the SelectionToolbar isolation limitation.
 
 For embedded surfaces, import `PortalProvider` from the package root and pass the real overlay `container`. Dialogs, alerts, sheets, drawers, menus, navigation popups, comboboxes, selects, hover cards, tooltips, popovers, and Base UI toasts inherit that container. The container applies to the outermost popup: a popup opened inside another one, such as a select in a dialog, renders inside that popup's portal, where a modal dialog counts it as inside the dialog and keeps it reachable by assistive technology and the pointer. Native portal props can still supply an explicit container override.
 
@@ -186,7 +186,7 @@ function Settings({ transport, consent }: { transport: IAnalyticsTransport; cons
 }
 ```
 
-The transport implements `track(event)` and may return a promise. The app owns vendor SDKs, identity, consent, and delivery. Components emit semantic UI events without extracting labels, values, URLs, or user content. Use `analytics={false}` for a control or a disabled scope for a subtree. Display components require explicit `AnalyticsImpression` observation. See the [event contract and catalog coverage](https://github.com/alexgorbatchev/shadcn/blob/main/docs/internal/analytics.md).
+The transport implements `track(event)` and may return a promise. The app owns vendor SDKs, identity, consent, and delivery. Components emit semantic UI events without extracting labels, values, URLs, or user content. Use `analytics={false}` for a control or a disabled scope for a subtree. Display components require explicit `AnalyticsImpression` observation. See the [event contract and catalog coverage](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/docs/internal/analytics.md).
 
 # Quick Start
 
@@ -277,7 +277,7 @@ An independent production Vite consumer installed from the archive verifies RTL 
 | `ThemeProvider.defaultTheme`    | `"light" \| "dark" \| "system"`                      | `"system"`                      | Initial preference when storage has no saved value.                      |
 | `ThemeProvider.storageKey`      | `string`                                             | `"shadcn-alexgorbatchev-theme"` | Local storage key for the preference.                                    |
 | `ThemeProvider.forcedTheme`     | `"light" \| "dark"`                                  | unset                           | Overrides the displayed palette without changing the saved preference.   |
-| `ThemeProvider.preset`          | `ThemePreset`, one of the names below                | `"devhost"`                     | Document-wide design preset, independent of color mode and density.      |
+| `ThemeProvider.preset`          | `ThemePreset`, one of the names below                | `"default"`                     | Document-wide design preset, independent of color mode and density.      |
 | `DensityProvider.density`       | `"compact" \| "comfortable" \| "desktop" \| "touch"` | `"comfortable"`                 | Density for descendants and their portals.                               |
 | `DensityProvider.touchOnMobile` | `boolean`                                            | `false`                         | Selects touch density below 48rem or when the primary pointer is coarse. |
 | Component `density`             | `"compact" \| "comfortable" \| "desktop" \| "touch"` | inherited                       | Local override on styled components that expose the prop.                |
@@ -298,7 +298,7 @@ Choose a theme by name with the `preset` prop. Every preset ships in `theme.css`
 
 | Preset        | Look                                                                                         |
 | :------------ | :------------------------------------------------------------------------------------------- |
-| `devhost`     | The default: neutral blue-gray with a magenta accent, monospace text, sharp corners          |
+| `default`     | Neutral blue-gray with a magenta accent, monospace text and sharp corners                    |
 | `shadcn`      | shadcn Neutral, with system sans-serif text and rounded corners                              |
 | `blueprint`   | Navy or pale blue with a sky-blue accent                                                     |
 | `bottle`      | Bottle green or pale green with a copper accent                                              |
@@ -331,7 +331,7 @@ const [preset, setPreset] = useState<ThemePreset>("nord");
 </ThemeProvider>;
 ```
 
-Use `<ThemeProvider preset="shadcn" defaultTheme="system">` for the [default shadcn Neutral palette](https://ui.shadcn.com/docs/theming), system sans-serif text, and its rounded corner scale. The default `devhost` preset uses the package's monospace design and sharp corners. The Neutral preset follows upstream's token values with one exception: its light focus ring is `oklch(0.556 0 0)` instead of upstream's `oklch(0.708 0 0)`, because upstream's measures about 2.6:1 on white and a focus indicator needs at least 3:1 (WCAG 2.2 SC 1.4.11). Code retains the monospace font. Density, component composition, and package-specific status colors do not change with the `shadcn` preset.
+Use `<ThemeProvider preset="shadcn" defaultTheme="system">` for the [default shadcn Neutral palette](https://ui.shadcn.com/docs/theming), system sans-serif text, and its rounded corner scale. Omit `preset` or set `preset="default"` to use monospace text and sharp corners. The Neutral preset follows upstream's token values with one exception: its light focus ring is `oklch(0.556 0 0)` instead of upstream's `oklch(0.708 0 0)`, because upstream's measures about 2.6:1 on white and a focus indicator needs at least 3:1 (WCAG 2.2 SC 1.4.11). Code retains the monospace font. Density, component composition, and package-specific status colors do not change with the `shadcn` preset.
 
 The preset is controlled by the prop; changing it updates the document without changing the saved color-mode preference. Persist that prop in your application if needed. Storybook exposes the same choice in its **Design** toolbar. For a page styled before React mounts, set `data-theme-preset` to the preset's name and `data-theme="light"` or `"dark"` on `<html>` to match the provider.
 
@@ -380,7 +380,7 @@ The runner creates a new directory and rejects existing destinations. It does no
 | `skill`                        | `-h, --help`                                       | Print the agent skill installation instructions.                                    |
 | Root                           | `-V, --version`, `-h, --help`                      | Show the package version or command tree.                                           |
 
-Use `AGENT=1` for concise agent output. Read the [prototype agent skill](https://github.com/alexgorbatchev/shadcn/blob/main/skills/shadcn-prototype/SKILL.md) for the complete workflow, URL parameters, environment, and error handling. The generated recipes are runnable consumer examples; the Storybook excerpts below remain component references.
+Use `AGENT=1` for concise agent output. Read the [prototype agent skill](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/skills/shadcn-prototype/SKILL.md) for the complete workflow, URL parameters, environment, and error handling. The generated recipes are runnable consumer examples; the Storybook excerpts below remain component references.
 
 # LLM Documentation
 
@@ -817,4 +817,4 @@ Storybook binds to IPv4 loopback and allows the configured hostname in both Stor
 
 # License
 
-[MIT](https://github.com/alexgorbatchev/shadcn/blob/main/LICENSE). See [third-party notices](https://github.com/alexgorbatchev/shadcn/blob/main/THIRD_PARTY_NOTICES.md) for component and font attribution.
+[MIT](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/LICENSE). See [third-party notices](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/THIRD_PARTY_NOTICES.md) for component and font attribution.

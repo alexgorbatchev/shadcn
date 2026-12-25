@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/Item
 Source: src/components/stories/data-display/Item.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Item.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/data-display/Item.stories.tsx)
 
 ## Public imports
 

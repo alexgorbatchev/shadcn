@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/dates/Calendar
 Source: src/components/stories/dates/Calendar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/dates/Calendar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/dates/Calendar.stories.tsx)
 
 ## Public imports
 

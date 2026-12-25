@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/providers/DirectionProvider
 Source: src/components/stories/providers/DirectionProvider.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/DirectionProvider.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/providers/DirectionProvider.stories.tsx)
 
 ## Public imports
 

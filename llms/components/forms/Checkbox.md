@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/Checkbox
 Source: src/components/stories/forms/Checkbox.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/Checkbox.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/forms/Checkbox.stories.tsx)
 
 ## Public imports
 

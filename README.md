@@ -7,7 +7,7 @@
 >
 > Resolve the index's relative links from `node_modules/@alexgorbatchev/shadcn/`.
 
-`@alexgorbatchev/shadcn` is a standalone React component library for Bun applications that need the sharp, monospace devhost design language. Consuming apps do not depend on the devhost project.
+`@alexgorbatchev/shadcn` is a standalone React component library for Bun applications. The default design pairs monospace text with sharp corners and a magenta accent.
 
 Try the [live examples](https://alexgorbatchev.github.io/shadcn/), [get started](https://alexgorbatchev.github.io/shadcn/docs/), or [search the component catalog](https://alexgorbatchev.github.io/shadcn/components/). The same site hosts [agent resources](https://alexgorbatchev.github.io/shadcn/agents/) and [Storybook](https://alexgorbatchev.github.io/shadcn/storybook/).
 
@@ -277,7 +277,7 @@ An independent production Vite consumer installed from the archive verifies RTL 
 | `ThemeProvider.defaultTheme`    | `"light" \| "dark" \| "system"`                      | `"system"`                      | Initial preference when storage has no saved value.                      |
 | `ThemeProvider.storageKey`      | `string`                                             | `"shadcn-alexgorbatchev-theme"` | Local storage key for the preference.                                    |
 | `ThemeProvider.forcedTheme`     | `"light" \| "dark"`                                  | unset                           | Overrides the displayed palette without changing the saved preference.   |
-| `ThemeProvider.preset`          | `ThemePreset`, one of the names below                | `"devhost"`                     | Document-wide design preset, independent of color mode and density.      |
+| `ThemeProvider.preset`          | `ThemePreset`, one of the names below                | `"default"`                     | Document-wide design preset, independent of color mode and density.      |
 | `DensityProvider.density`       | `"compact" \| "comfortable" \| "desktop" \| "touch"` | `"comfortable"`                 | Density for descendants and their portals.                               |
 | `DensityProvider.touchOnMobile` | `boolean`                                            | `false`                         | Selects touch density below 48rem or when the primary pointer is coarse. |
 | Component `density`             | `"compact" \| "comfortable" \| "desktop" \| "touch"` | inherited                       | Local override on styled components that expose the prop.                |
@@ -298,7 +298,7 @@ Choose a theme by name with the `preset` prop. Every preset ships in `theme.css`
 
 | Preset        | Look                                                                                         |
 | :------------ | :------------------------------------------------------------------------------------------- |
-| `devhost`     | The default: neutral blue-gray with a magenta accent, monospace text, sharp corners          |
+| `default`     | Neutral blue-gray with a magenta accent, monospace text and sharp corners                    |
 | `shadcn`      | shadcn Neutral, with system sans-serif text and rounded corners                              |
 | `blueprint`   | Navy or pale blue with a sky-blue accent                                                     |
 | `bottle`      | Bottle green or pale green with a copper accent                                              |
@@ -331,7 +331,7 @@ const [preset, setPreset] = useState<ThemePreset>("nord");
 </ThemeProvider>;
 ```
 
-Use `<ThemeProvider preset="shadcn" defaultTheme="system">` for the [default shadcn Neutral palette](https://ui.shadcn.com/docs/theming), system sans-serif text, and its rounded corner scale. The default `devhost` preset uses the package's monospace design and sharp corners. The Neutral preset follows upstream's token values with one exception: its light focus ring is `oklch(0.556 0 0)` instead of upstream's `oklch(0.708 0 0)`, because upstream's measures about 2.6:1 on white and a focus indicator needs at least 3:1 (WCAG 2.2 SC 1.4.11). Code retains the monospace font. Density, component composition, and package-specific status colors do not change with the `shadcn` preset.
+Use `<ThemeProvider preset="shadcn" defaultTheme="system">` for the [default shadcn Neutral palette](https://ui.shadcn.com/docs/theming), system sans-serif text, and its rounded corner scale. Omit `preset` or set `preset="default"` to use monospace text and sharp corners. The Neutral preset follows upstream's token values with one exception: its light focus ring is `oklch(0.556 0 0)` instead of upstream's `oklch(0.708 0 0)`, because upstream's measures about 2.6:1 on white and a focus indicator needs at least 3:1 (WCAG 2.2 SC 1.4.11). Code retains the monospace font. Density, component composition, and package-specific status colors do not change with the `shadcn` preset.
 
 The preset is controlled by the prop; changing it updates the document without changing the saved color-mode preference. Persist that prop in your application if needed. Storybook exposes the same choice in its **Design** toolbar. For a page styled before React mounts, set `data-theme-preset` to the preset's name and `data-theme="light"` or `"dark"` on `<html>` to match the provider.
 

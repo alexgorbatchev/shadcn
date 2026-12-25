@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/navigation/NavigationMenu
 Source: src/components/stories/navigation/NavigationMenu.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/NavigationMenu.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/navigation/NavigationMenu.stories.tsx)
 
 ## Public imports
 

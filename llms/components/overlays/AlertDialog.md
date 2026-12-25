@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/AlertDialog
 Source: src/components/stories/overlays/AlertDialog.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/AlertDialog.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/overlays/AlertDialog.stories.tsx)
 
 ## Public imports
 

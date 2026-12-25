@@ -9,7 +9,7 @@ import {
 } from "./chunk-6w7x45f2.js";
 import {
   AudioPlayer2
-} from "./chunk-f4tqy589.js";
+} from "./chunk-wc7jy3q9.js";
 import {
   VideoPlayer2
 } from "./chunk-ap8wqwwk.js";

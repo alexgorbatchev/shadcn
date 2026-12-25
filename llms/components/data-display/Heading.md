@@ -5,7 +5,7 @@ Heading renders `h1`–`h6` from the required `level` so the document outline st
 Story: @alexgorbatchev/shadcn/components/data-display/Heading
 Source: src/components/stories/data-display/Heading.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Heading.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/data-display/Heading.stories.tsx)
 
 ## Public imports
 

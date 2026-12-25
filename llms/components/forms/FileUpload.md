@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/FileUpload
 Source: src/components/stories/forms/FileUpload.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/FileUpload.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/forms/FileUpload.stories.tsx)
 
 ## Public imports
 

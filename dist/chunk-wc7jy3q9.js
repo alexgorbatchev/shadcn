@@ -9,7 +9,7 @@ import {
 } from "./chunk-6w7x45f2.js";
 import {
   Slider2
-} from "./chunk-7cw1m0k0.js";
+} from "./chunk-d4j2579f.js";
 import {
   formatMediaDuration
 } from "./chunk-paecwede.js";

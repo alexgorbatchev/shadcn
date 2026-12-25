@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/forms/Slider
 Source: src/components/stories/forms/Slider.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/Slider.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/forms/Slider.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { Slider, DirectionProvider, Button, Field, FieldGroup } from "@alexgorbatchev/shadcn";
+import { Slider, DensityProvider, DirectionProvider, Button, Field, FieldGroup } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -60,6 +60,19 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### Densities
+
+```tsx
+{
+    render: (args) => (<div className="grid gap-4">
+      {(["compact", "comfortable", "desktop", "touch"] as const).map((density) => (<DensityProvider key={density} density={density}>
+          <span className="capitalize">{density}</span>
+          <Slider {...args} getAriaLabel={() => density}/>
+        </DensityProvider>))}
+    </div>)
+}
+```
+
 ### Range
 
 ```tsx
@@ -88,7 +101,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { orientation: "vertical", className: "h-48" }
+    args: { orientation: "vertical", className: "h-48 w-fit", density: "touch" }
 }
 ```
 

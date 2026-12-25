@@ -5,7 +5,7 @@ WeatherForecast renders several WeatherSummary days as a list named by `label`. 
 Story: @alexgorbatchev/shadcn/components/data-display/WeatherForecast
 Source: src/components/stories/data-display/WeatherForecast.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/WeatherForecast.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/data-display/WeatherForecast.stories.tsx)
 
 ## Public imports
 
