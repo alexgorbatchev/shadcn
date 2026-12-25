@@ -28,7 +28,7 @@ export function createStorybookViteConfig(viteConfig: UserConfig, options: IStor
         ? "build"
         : "tests";
   const isTestBuild = isTestSuite && options.configType === "PRODUCTION";
-  return mergeConfig(viteConfig, {
+  const config = mergeConfig(viteConfig, {
     cacheDir: `${options.rootDirectory}/.cache/storybook/${cacheSubdirectory}`,
     base: isDevelopmentPreview ? developmentAssetBase : viteConfig.base,
     plugins: [
@@ -58,4 +58,10 @@ export function createStorybookViteConfig(viteConfig: UserConfig, options: IStor
     },
     resolve: { alias: { "@": `${options.rootDirectory}/src` } },
   });
+  // Storybook shares its HTTP server with Vite. Behind devhost the browser sees the proxy's port instead.
+  const ws = config.server?.ws;
+  if (isDevelopmentPreview && options.allowedHosts.length && ws && ws.server && ws.port === options.port) {
+    ws.port = undefined;
+  }
+  return config;
 }

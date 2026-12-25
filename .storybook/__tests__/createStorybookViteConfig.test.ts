@@ -1,8 +1,11 @@
 import { createTestDirectory } from "../../scripts/createTestDirectory";
 import { expect, test } from "bun:test";
+import { strict as assert } from "node:assert";
 import { once } from "node:events";
 import { mkdir, rm } from "node:fs/promises";
+import { createServer as createHttpServer } from "node:http";
 import { pathToFileURL } from "node:url";
+import { chromium } from "playwright";
 import { build, createLogger, createServer } from "vite";
 import { createStorybookViteConfig } from "../createStorybookViteConfig.ts";
 import { runConsumerCommand } from "../../scripts/__tests__/helpers.js";
@@ -155,6 +158,41 @@ test("the development server watches sources but not generated files or linked w
     await rm(root, { recursive: true, force: true });
   }
 });
+
+test("the routed preview opens the Vite socket on the browser's port", async () => {
+  const root = await createTestDirectory("storybook-socket");
+  await using host = createHttpServer();
+  const server = await createServer({
+    configFile: false,
+    ...createStorybookViteConfig(
+      {
+        root,
+        server: { middlewareMode: true, hmr: { server: host, port: 6006 } },
+        optimizeDeps: { noDiscovery: true },
+      },
+      { configType: "DEVELOPMENT", port: 6006, rootDirectory: root, allowedHosts: ["preview.example.test"] },
+    ),
+  });
+  try {
+    await Bun.write(`${root}/iframe.html`, "<html><head></head><body>Preview</body></html>");
+    host.on("request", server.middlewares);
+    host.listen(0, "127.0.0.1");
+    await once(host, "listening");
+    const address = host.address();
+    assert(address && typeof address !== "string");
+    await using browser = await chromium.launch();
+    const page = await browser.newPage();
+    const socket = Promise.withResolvers<URL>();
+    await page.routeWebSocket("**/*", (route) => socket.resolve(new URL(route.url())));
+    await page.goto(`http://127.0.0.1:${address.port}/__storybook/6006/iframe.html`);
+    const url = await socket.promise;
+    expect(url.host).toBe(new URL(page.url()).host);
+    expect(url.pathname).toBe("/__storybook/6006/");
+  } finally {
+    await server.close();
+    await rm(root, { recursive: true, force: true });
+  }
+}, 15_000);
 
 test("test suites use a persistent per-suite cache and unminified development test builds", () => {
   const devSuite = createStorybookViteConfig(
