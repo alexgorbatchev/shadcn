@@ -28,47 +28,55 @@ import { Bubble, BubbleContent } from "../../Bubble";
 import { Marker, MarkerContent } from "../../Marker";
 import { AnimatedTranscript, StreamingTranscript, VirtualizedTranscript } from "../fixtures";
 
-function Controls(): ReactElement {
+function Controls({ isSystemMarker = false }: { isSystemMarker?: boolean }): ReactElement {
   const { scrollToStart, scrollToEnd, scrollToMessage } = useMessageScroller();
   const { start, end } = useMessageScrollerScrollable();
   const { currentAnchorId, visibleMessageIds } = useMessageScrollerVisibility();
   const [isFound, setIsFound] = useState<boolean | null>(null);
+  const availableEdges = [start && "Start", end && "End"].filter(Boolean).join(", ");
   return (
     <>
       <div className="flex flex-wrap gap-2 *:grow">
-        <Button onClick={() => scrollToStart()}>
+        <Button variant="outline" onClick={() => scrollToStart()}>
           <ArrowUpIcon data-icon="inline-start" />
           First reply
         </Button>
-        <Button onClick={() => scrollToEnd()}>
+        <Button variant="outline" onClick={() => scrollToEnd()}>
           <ArrowDownIcon data-icon="inline-start" />
           Latest reply
         </Button>
-        <Button variant="outline" onClick={() => setIsFound(scrollToMessage("row-4", { align: "start" }))}>
+        <Button
+          variant="outline"
+          onClick={() => setIsFound(scrollToMessage(isSystemMarker ? "handoff" : "row-4", { align: "start" }))}
+        >
           <SearchIcon data-icon="inline-start" />
-          Find reply 4
+          {isSystemMarker ? "Find handoff" : "Find reply 4"}
         </Button>
-        <Button variant="outline" onClick={() => setIsFound(scrollToMessage("missing"))}>
-          <SearchIcon data-icon="inline-start" />
-          Find missing reply
-        </Button>
+        {!isSystemMarker && (
+          <Button variant="outline" onClick={() => setIsFound(scrollToMessage("missing"))}>
+            <SearchIcon data-icon="inline-start" />
+            Find missing reply
+          </Button>
+        )}
       </div>
-      <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1 text-sm text-muted-foreground [&_dd]:wrap-anywhere [&_dd]:text-foreground">
-        <dt>Can scroll to</dt>
+      <dl className="bg-muted grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1.5 rounded-md p-3 text-sm">
+        <dt className="text-muted-foreground">Can scroll to</dt>
         <dd>
-          <output aria-label="Available edges">
-            {[start && "Start", end && "End"].filter(Boolean).join(", ") || "Neither"}
+          <output aria-label="Available edges">{availableEdges || "Neither"}</output>
+        </dd>
+        <dt className="text-muted-foreground">Current anchor</dt>
+        <dd>
+          <output aria-label="Current anchor" className="wrap-anywhere">
+            {currentAnchorId ?? "None"}
           </output>
         </dd>
-        <dt>Current anchor</dt>
+        <dt className="text-muted-foreground">Visible replies</dt>
         <dd>
-          <output aria-label="Current anchor">{currentAnchorId ?? "None"}</output>
+          <output aria-label="Visible replies" className="wrap-anywhere">
+            {visibleMessageIds.join(", ") || "None"}
+          </output>
         </dd>
-        <dt>Visible replies</dt>
-        <dd>
-          <output aria-label="Visible replies">{visibleMessageIds.join(", ") || "None"}</output>
-        </dd>
-        <dt>Search result</dt>
+        <dt className="text-muted-foreground">Search result</dt>
         <dd>
           <output aria-label="Search result">
             {isFound === null ? "Not searched" : isFound ? "Found" : "Not found"}
@@ -98,7 +106,7 @@ function Transcript({
   const [streamCount, setStreamCount] = useState(initialStreamCount);
   return (
     <MessageScrollerProvider {...providerProps}>
-      <div className="flex w-full max-w-96 flex-col gap-4">
+      <div className="flex w-full max-w-96 min-w-0 flex-col gap-4">
         <div className="h-64">
           <MessageScroller density={density} ref={rootRef} role="group" aria-label="Transcript frame">
             <MessageScrollerViewport ref={viewportRef} preserveScrollOnPrepend={preserveScrollOnPrepend}>
@@ -140,7 +148,7 @@ function Transcript({
             <PlayIcon data-icon="inline-start" />
             Stream reply
           </Button>
-          <Button variant="outline" onClick={() => setRows([...rows, rows.length])}>
+          <Button onClick={() => setRows([...rows, rows.length])}>
             <PlusIcon data-icon="inline-start" />
             Append turn
           </Button>
@@ -349,7 +357,7 @@ export const CommandsAndVisibility: Story = {
     const canvas = await getTranscriptCanvas(canvasElement);
     const viewport = canvas.getByRole("region", { name: "Messages" });
     await userEvent.click(canvas.getByRole("button", { name: "Find reply 4" }));
-    await expect(canvas.getByLabelText("Search result")).toHaveTextContent("Found");
+    await expect(canvas.getByLabelText("Search result")).toHaveTextContent(/^Found$/);
     await waitFor(() =>
       expect(canvas.getByLabelText("Visible replies").textContent?.split(", ")).toEqual(
         expect.arrayContaining(["row-4"]),
@@ -450,7 +458,7 @@ const customButtonRef = fn();
 export const CustomControl: Story = {
   render: () => (
     <MessageScrollerProvider defaultScrollPosition="start">
-      <div className="h-64 w-full max-w-96">
+      <div className="h-64 w-96">
         <MessageScroller>
           <MessageScrollerViewport>
             <MessageScrollerContent>
@@ -465,9 +473,8 @@ export const CustomControl: Story = {
             behavior="instant"
             onClick={customButtonClick}
             ref={customButtonRef}
-            render={<Button variant="outline" size="sm" hitArea="large" />}
+            render={<Button variant="outline" size="sm" />}
           >
-            <ArrowDownIcon data-icon="inline-start" />
             Jump to latest
           </MessageScrollerButton>
         </MessageScroller>
@@ -512,7 +519,7 @@ function SavedThread(): ReactElement {
   const [hasRows, setHasRows] = useState(false);
   const [isQueued, setIsQueued] = useState<boolean | null>(null);
   return (
-    <div className="flex w-full max-w-96 flex-col gap-4">
+    <div className="flex w-96 flex-col gap-4">
       <Button onClick={() => setIsQueued(scrollToMessage("saved-4", { align: "start", behavior: "instant" }))}>
         <ExternalLinkIcon data-icon="inline-start" />
         Open saved permalink
@@ -573,37 +580,39 @@ export const QueuedPermalink: Story = {
 export const SystemMarkerAnchor: Story = {
   render: () => (
     <MessageScrollerProvider defaultScrollPosition="last-anchor" scrollPreviousItemPeek={24}>
-      <div className="h-64 w-full max-w-96">
-        <MessageScroller>
-          <MessageScrollerViewport>
-            <MessageScrollerContent className="gap-4 p-4">
-              {[0, 1, 2].map((index) => (
-                <MessageScrollerItem key={index} messageId={`earlier-${index}`}>
-                  <Bubble variant="muted">
+      <div className="flex w-full max-w-96 min-w-0 flex-col gap-4">
+        <div className="h-64">
+          <MessageScroller>
+            <MessageScrollerViewport>
+              <MessageScrollerContent className="gap-4 p-4">
+                {[0, 1, 2].map((index) => (
+                  <MessageScrollerItem key={index} messageId={`earlier-${index}`}>
+                    <Bubble variant="muted">
+                      <BubbleContent>
+                        <p className="h-20">Earlier reply {index}</p>
+                      </BubbleContent>
+                    </Bubble>
+                  </MessageScrollerItem>
+                ))}
+                <MessageScrollerItem messageId="handoff" scrollAnchor role="article" aria-label="Team handoff">
+                  <Marker variant="separator">
+                    <MarkerContent>Alex joined the review</MarkerContent>
+                  </Marker>
+                </MessageScrollerItem>
+                <MessageScrollerItem messageId="handoff-reply">
+                  <Bubble>
                     <BubbleContent>
-                      <p className="h-20">Earlier reply {index}</p>
+                      <p className="h-80">The review continues with Alex.</p>
                     </BubbleContent>
                   </Bubble>
                 </MessageScrollerItem>
-              ))}
-              <MessageScrollerItem messageId="handoff" scrollAnchor role="article" aria-label="Team handoff">
-                <Marker variant="separator">
-                  <MarkerContent>Alex joined the review</MarkerContent>
-                </Marker>
-              </MessageScrollerItem>
-              <MessageScrollerItem messageId="handoff-reply">
-                <Bubble>
-                  <BubbleContent>
-                    <p className="h-80">The review continues with Alex.</p>
-                  </BubbleContent>
-                </Bubble>
-              </MessageScrollerItem>
-            </MessageScrollerContent>
-          </MessageScrollerViewport>
-          <MessageScrollerButton behavior="instant" />
-        </MessageScroller>
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+            <MessageScrollerButton behavior="instant" />
+          </MessageScroller>
+        </div>
+        <Controls isSystemMarker />
       </div>
-      <Controls />
     </MessageScrollerProvider>
   ),
   play: async ({ canvasElement }) => {

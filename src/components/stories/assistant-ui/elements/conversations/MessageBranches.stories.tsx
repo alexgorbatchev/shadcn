@@ -26,12 +26,35 @@ type Story = StoryObj<typeof MessageBranches>;
 export const Navigation: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Show previous response" }));
+    const previous = canvas.getByRole("button", { name: "Show previous response" });
+    const first = canvas.getByText("First response");
+    await waitFor(() =>
+      expect(previous.getBoundingClientRect().top - first.getBoundingClientRect().bottom).toBeLessThan(16),
+    );
+    await userEvent.click(previous);
     await waitFor(() => expect(canvas.getByText("Second response")).toBeVisible());
     await expect(args.onIndexChange).toHaveBeenLastCalledWith(1);
     await userEvent.click(canvas.getByRole("button", { name: "Show next response" }));
     await waitFor(() => expect(canvas.getByText("First response")).toBeVisible());
     await expect(args.onIndexChange).toHaveBeenLastCalledWith(0);
+  },
+};
+export const RightToLeft: Story = {
+  args: { dir: "rtl", variants: ["الرد الأول.", "الرد الثاني."] },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const previous = canvas.getByRole("button", { name: "Show previous response" });
+    const next = canvas.getByRole("button", { name: "Show next response" });
+    const count = canvas.getByText("1 / 2");
+    expect(previous.getBoundingClientRect().left).toBeGreaterThan(count.getBoundingClientRect().left);
+    expect(next.getBoundingClientRect().left).toBeLessThan(count.getBoundingClientRect().left);
+    expect(getComputedStyle(count).direction).toBe("ltr");
+    expect(getComputedStyle(next.querySelector("svg")!).rotate).toBe("180deg");
+    await userEvent.click(next);
+    await waitFor(() => expect(canvas.getByText("الرد الثاني.")).toBeVisible());
+    await expect(canvas.getByText("2 / 2")).toBeVisible();
+    await userEvent.click(previous);
+    await waitFor(() => expect(canvas.getByText("الرد الأول.")).toBeVisible());
   },
 };
 export const Single: Story = {

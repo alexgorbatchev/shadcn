@@ -31,6 +31,11 @@ export const QuotedReply: Story = {
   args: { ...Default.args, toolbarVisible: false, quoted: "The selected request" },
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
+    const quoted = canvas.getByText("replying to");
+    const selection = canvas.getByText("request", { exact: true });
+    await waitFor(() =>
+      expect(quoted.getBoundingClientRect().top - selection.getBoundingClientRect().bottom).toBeLessThan(24),
+    );
     await waitFor(() => expect(canvas.getByText("The selected request")).toBeVisible());
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
   },

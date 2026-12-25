@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { useEffect } from "react";
 import { useId, useRef } from "react";
 import { casual, strict } from "chrono-node/en";
-import { CalendarIcon, CheckIcon, PencilIcon, Trash2Icon, XIcon } from "lucide-react";
+import { CalendarIcon, CheckIcon, PencilIcon, PlusIcon, Trash2Icon, XIcon } from "lucide-react";
 import { Calendar } from "../calendar/Calendar";
 import { Field, FieldError, FieldGroup, FieldLabel } from "../Field";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../InputGroup";
@@ -374,8 +374,11 @@ export function TypesetRhythmExample(): ReactElement {
 export function TypesetStreamingExample(): ReactElement {
   const [isAppended, setIsAppended] = useState(false);
   return (
-    <div>
-      <Button onClick={() => setIsAppended(true)}>Append response</Button>
+    <div className="flex w-72 max-w-full flex-col gap-3">
+      <Button className="self-start" variant="outline" onClick={() => setIsAppended(true)}>
+        <PlusIcon aria-hidden="true" data-icon="inline-start" />
+        Append response
+      </Button>
       <article className="typeset" aria-label="Streaming response">
         <p>First completed block.</p>
         <p>Second completed block.</p>

@@ -19,7 +19,10 @@ type Story = StoryObj<typeof MessagePair>;
 export const Actions: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("button", { name: "Copy response" }));
+    const response = canvas.getByText("First");
+    const copy = canvas.getByRole("button", { name: "Copy response" });
+    expect(copy.getBoundingClientRect().top - response.getBoundingClientRect().bottom).toBeLessThan(16);
+    await userEvent.click(copy);
     await expect(args.onCopy).toHaveBeenCalledTimes(1);
     await userEvent.click(canvas.getByRole("button", { name: "Regenerate response" }));
     await expect(args.onRegenerate).toHaveBeenCalledTimes(1);
@@ -30,6 +33,9 @@ export const Streaming: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText("second")).toBeVisible());
+    const current = canvas.getByText("second").getBoundingClientRect();
+    const copy = canvas.getByRole("button", { name: "Copy response" }).getBoundingClientRect();
+    expect(copy.top - current.bottom).toBeGreaterThan(32);
     await expect(canvas.queryByText("final")).not.toBeInTheDocument();
   },
 };

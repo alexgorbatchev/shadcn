@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
+import { CircleAlertIcon, PlusIcon, RotateCwIcon, SquareIcon } from "lucide-react";
 import { Button } from "../../Button";
 import { Bubble, BubbleContent } from "../../Bubble";
 import {
@@ -19,11 +20,23 @@ export function StreamingTranscript({
   return (
     <MessageScrollerProvider autoScroll>
       <div className="flex w-full max-w-96 flex-col gap-4">
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={() => setChunks((count) => count + 1)}>Receive chunk</Button>
-          <Button onClick={() => setStatus("Stopped")}>Stop response</Button>
-          <Button onClick={() => setStatus("Error")}>Fail response</Button>
-          <Button onClick={() => setStatus("Streaming")}>Retry response</Button>
+        <div className="flex flex-wrap gap-3">
+          <Button onClick={() => setChunks((count) => count + 1)}>
+            <PlusIcon aria-hidden="true" data-icon="inline-start" />
+            Receive chunk
+          </Button>
+          <Button variant="outline" onClick={() => setStatus("Stopped")}>
+            <SquareIcon aria-hidden="true" data-icon="inline-start" />
+            Stop response
+          </Button>
+          <Button variant="outline" onClick={() => setStatus("Error")}>
+            <CircleAlertIcon aria-hidden="true" data-icon="inline-start" />
+            Fail response
+          </Button>
+          <Button variant="outline" onClick={() => setStatus("Streaming")}>
+            <RotateCwIcon aria-hidden="true" data-icon="inline-start" />
+            Retry response
+          </Button>
         </div>
         <output aria-label="Response status">{status}</output>
         <div className="h-64">

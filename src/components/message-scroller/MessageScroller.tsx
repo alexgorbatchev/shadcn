@@ -17,7 +17,10 @@ function MessageScroller({ density, className, ...props }: MessageScrollerProps)
     <MessageScrollerPrimitive.Root
       data-slot="message-scroller"
       data-density={density}
-      className={cn("group/message-scroller relative flex size-full min-h-0 flex-col overflow-hidden", className)}
+      className={cn(
+        "group/message-scroller relative grid size-full min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden has-[>[data-slot=message-scroller-button]]:grid-cols-[minmax(0,1fr)_minmax(3.5rem,max-content)]",
+        className,
+      )}
       {...props}
     />
   );
@@ -29,7 +32,7 @@ function MessageScrollerViewport({ density, className, ...props }: MessageScroll
       data-slot="message-scroller-viewport"
       data-density={density}
       className={cn(
-        "size-full min-h-0 min-w-0 scroll-fade-b [scrollbar-width:thin] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain contain-content data-autoscrolling:[scrollbar-color:transparent_transparent] data-pending-scroll:invisible",
+        "col-start-1 row-start-1 size-full min-h-0 min-w-0 scroll-fade-b [scrollbar-width:thin] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain contain-content focus-visible:-outline-offset-2 data-autoscrolling:[scrollbar-color:transparent_transparent] data-pending-scroll:invisible",
         className,
       )}
       {...props}
@@ -97,7 +100,7 @@ function MessageScrollerButton({
       direction={direction}
       behavior={isReducedMotion ? "instant" : behavior}
       className={cn(
-        "absolute left-1/2 -translate-x-1/2 border-input bg-background text-foreground transition-opacity duration-120 motion-reduce:transition-none hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:opacity-0 data-[active=true]:opacity-100 data-[direction=end]:bottom-4 data-[direction=start]:top-4 data-[direction=start]:[&_svg]:rotate-180",
+        "col-start-2 row-start-1 m-3 justify-self-center border-input bg-background text-foreground transition-opacity duration-120 motion-reduce:transition-none hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:opacity-0 data-[active=true]:opacity-100 data-[direction=end]:self-end data-[direction=start]:self-start",
         className,
       )}
       render={render ?? <Button density={density} variant={variant} size={size} hitArea="large" />}
@@ -106,7 +109,7 @@ function MessageScrollerButton({
     >
       {children ?? (
         <>
-          <ArrowDownIcon aria-hidden="true" />
+          <ArrowDownIcon aria-hidden="true" className={direction === "start" ? "rotate-180" : undefined} />
           <span className="sr-only">{direction === "end" ? "Scroll to end" : "Scroll to start"}</span>
         </>
       )}

@@ -22,6 +22,7 @@ import { UserBubble } from "../elements/UserBubble.js";
 import { Button } from "../../Button.js";
 import { Skeleton } from "../../Skeleton.js";
 import { cn } from "../../../utils/cn.js";
+import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
 import {
   ActionBarMorePrimitive,
   ActionBarPrimitive,
@@ -206,13 +207,35 @@ const ThreadRoot: FC<ThreadRootContract> = ({
 }) => {
   const { Welcome = ThreadWelcome } = useContext(ThreadComponentsContext);
   const isCentered = isEmpty && emptyComposerPosition === "center";
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
+  const mergedViewportRef = useMergedRefs(viewportRef, viewportProps?.ref);
+  useLayoutEffect(() => {
+    const viewport = viewportRef.current;
+    const footer = footerRef.current;
+    if (!viewport || !footer) return;
+
+    const measure = () => {
+      const footerHeight = footer.offsetHeight;
+      // Keep room for a 44px touch target and its focus ring on both sides.
+      const isDocked = viewport.clientHeight - footerHeight >= (isEmpty ? 0 : 52);
+      viewport.toggleAttribute("data-composer-docked", isDocked);
+      viewport.style.setProperty("--thread-footer-inset", isDocked ? `${footerHeight}px` : "0px");
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(viewport);
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, [isEmpty]);
+
   return (
     <ThreadPrimitive.Root
       render={
         <div
           className={cn(
-            "aui-root aui-thread-root bg-background @container flex h-full flex-col",
-            "[--thread-max-width:704px] [--composer-bg:var(--secondary)] [--composer-radius:var(--radius-md)] [--composer-padding:6px]",
+            "aui-root aui-thread-root bg-background @container flex h-full min-h-0 flex-col",
+            "[--thread-max-width:704px] [--composer-radius:var(--radius-md)] [--composer-padding:6px]",
           )}
         />
       }
@@ -220,14 +243,42 @@ const ThreadRoot: FC<ThreadRootContract> = ({
       <ThreadPrimitive.Viewport
         turnAnchor="top"
         {...viewportProps}
+        ref={mergedViewportRef}
         data-slot="aui_thread-viewport"
-        render={<div className="relative flex flex-1 flex-col overflow-x-auto overflow-y-scroll scroll-smooth" />}
+        render={
+          <div className="group/thread-viewport relative flex min-h-0 flex-1 flex-col overflow-auto scroll-pt-1 [scroll-padding-bottom:calc(var(--thread-footer-inset,0px)+4px)] focus-visible:-outline-offset-2" />
+        }
       >
         <div
           className={cn(
-            "mx-auto flex w-full max-w-(--thread-max-width) flex-1 flex-col px-4 pt-4",
+            "mx-auto flex min-h-full w-full max-w-(--thread-max-width) flex-none flex-col px-3 pt-4 @sm:px-4",
             isCentered && "justify-center",
           )}
+          onFocus={(event) => {
+            const viewport = viewportRef.current;
+            const footer = footerRef.current;
+            const focused = event.target;
+            if (!viewport || !footer || !focused.matches(":focus-visible")) return;
+            const inFooter = footer.contains(focused);
+            // Native focus scrolling ignores the sticky footer. Read its position after the browser scrolls.
+            requestAnimationFrame(() => {
+              if (focused.ownerDocument.activeElement !== focused || !viewport.contains(focused)) return;
+              const docked = viewport.hasAttribute("data-composer-docked");
+              const viewportRect = viewport.getBoundingClientRect();
+              const top = viewportRect.top + 4;
+              const bottom = (docked && !inFooter ? footer.getBoundingClientRect().top : viewportRect.bottom) - 4;
+              const shell = inFooter && !docked ? focused.closest('[data-slot="aui_composer-shell"]') : null;
+              const target = (
+                shell && shell.getBoundingClientRect().height <= bottom - top ? shell : focused
+              ).getBoundingClientRect();
+              if (target.top < top || target.bottom > bottom) {
+                viewport.scrollBy({
+                  top: target.top < top ? target.top - top : target.bottom - bottom,
+                  behavior: "instant",
+                });
+              }
+            });
+          }}
         >
           <AuiIf condition={isNewChatView}>
             <Welcome />
@@ -238,24 +289,32 @@ const ThreadRoot: FC<ThreadRootContract> = ({
 
           <ThreadLoadEarlier />
 
-          <div data-slot="aui_message-group" className="mb-14 flex flex-col gap-y-6 empty:hidden">
+          <div data-slot="aui_message-group" className="mb-3 flex flex-col gap-y-6 pb-1 empty:hidden">
             <ThreadPrimitive.Messages>{() => <ThreadMessage />}</ThreadPrimitive.Messages>
           </div>
 
           <div aria-hidden="true" className={cn(!isCentered && "flex-1")} />
           <ThreadPrimitive.ViewportFooter
+            ref={footerRef}
             render={
               <div
                 className={cn(
-                  "aui-thread-viewport-footer bg-background sticky bottom-0 flex flex-col gap-4 overflow-visible pb-4 md:pb-6",
+                  "aui-thread-viewport-footer bg-background relative bottom-0 z-10 flex shrink-0 flex-col gap-4 overflow-visible py-1 pb-4 group-data-composer-docked/thread-viewport:sticky md:pb-6",
                   !isCentered && "rounded-t-(--composer-radius)",
                 )}
               />
             }
           >
-            <ThreadScrollToBottom />
             <ThreadFollowupSuggestions />
-            <Composer autoFocus={autoFocus} inputRef={composerInputRef} />
+            <div
+              className={cn(
+                "grid grid-cols-[minmax(0,1fr)] items-end",
+                !isEmpty && "grid-cols-[minmax(0,1fr)_44px] gap-1",
+              )}
+            >
+              <Composer autoFocus={autoFocus} inputRef={composerInputRef} />
+              {!isEmpty && <ThreadScrollToBottom />}
+            </div>
             <AuiIf condition={(s) => isNewChatView(s) && s.composer.isEmpty}>
               <ThreadSuggestions />
             </AuiIf>
@@ -423,7 +482,7 @@ const ThreadScrollToBottom: FC = () => {
         tooltip="Scroll to bottom"
         variant="default"
         hitArea="large"
-        className="absolute end-0 bottom-full mb-2 disabled:invisible"
+        className="mb-2 justify-self-center disabled:invisible"
       >
         <ArrowDownIcon aria-hidden="true" className="size-4 shrink-0" />
       </TooltipIconButton>
@@ -484,7 +543,7 @@ const Composer: FC<{
         render={
           <div
             data-slot="aui_composer-shell"
-            className="border-frame-edge focus-within:border-foreground/25 data-[dragging=true]:border-ring flex w-full cursor-text flex-col gap-2 rounded-(--composer-radius) border bg-(--composer-bg) p-(--composer-padding) transition-[border-color] data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))]"
+            className="border-input bg-field ring-ring data-[dragging=true]:border-ring flex w-full cursor-text flex-col gap-2 rounded-(--composer-radius) border p-(--composer-padding) transition-[border-color] has-[>textarea:focus-visible]:border-ring has-[>textarea:focus-visible]:ring-1 data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))] motion-reduce:transition-none forced-colors:has-[>textarea:focus-visible]:outline-2 forced-colors:has-[>textarea:focus-visible]:outline-solid"
           />
         }
       >
@@ -717,11 +776,11 @@ const AssistantActionBar: FC = () => {
       hideWhenRunning
       autohide="not-last"
       render={
-        <div className="aui-assistant-action-bar-root text-muted-foreground animate-in fade-in col-start-3 row-start-2 -ms-1 flex gap-control-gap duration-200" />
+        <div className="aui-assistant-action-bar-root text-muted-foreground animate-in fade-in col-start-3 row-start-2 -ms-1 flex flex-wrap gap-control-gap duration-200" />
       }
     >
       <ActionBarPrimitive.Copy asChild>
-        <TooltipIconButton tooltip="Copy">
+        <TooltipIconButton tooltip="Copy" variant="secondary">
           <AuiIf condition={(s) => s.message.isCopied}>
             <CheckIcon aria-hidden="true" className="size-4 shrink-0" />
           </AuiIf>
@@ -732,24 +791,24 @@ const AssistantActionBar: FC = () => {
       </ActionBarPrimitive.Copy>
       <AuiIf condition={(s) => s.thread.capabilities.feedback}>
         <ActionBarPrimitive.FeedbackPositive asChild>
-          <TooltipIconButton tooltip="Helpful">
+          <TooltipIconButton tooltip="Helpful" variant="secondary">
             <ThumbsUpIcon aria-hidden="true" className="size-4 shrink-0" />
           </TooltipIconButton>
         </ActionBarPrimitive.FeedbackPositive>
         <ActionBarPrimitive.FeedbackNegative asChild>
-          <TooltipIconButton tooltip="Not helpful">
+          <TooltipIconButton tooltip="Not helpful" variant="secondary">
             <ThumbsDownIcon aria-hidden="true" className="size-4 shrink-0" />
           </TooltipIconButton>
         </ActionBarPrimitive.FeedbackNegative>
       </AuiIf>
       <ActionBarPrimitive.Reload asChild>
-        <TooltipIconButton tooltip="Refresh">
+        <TooltipIconButton tooltip="Refresh" variant="secondary">
           <RefreshCwIcon aria-hidden="true" className="size-4 shrink-0" />
         </TooltipIconButton>
       </ActionBarPrimitive.Reload>
       <ActionBarMorePrimitive.Root>
         <ActionBarMorePrimitive.Trigger asChild>
-          <TooltipIconButton tooltip="More">
+          <TooltipIconButton tooltip="More" variant="secondary">
             <MoreHorizontalIcon aria-hidden="true" className="size-4 shrink-0" />
           </TooltipIconButton>
         </ActionBarMorePrimitive.Trigger>
@@ -900,15 +959,15 @@ const BranchPicker: FC<BranchPickerPrimitive.Root.Props> = ({ className, ...rest
     >
       <BranchPickerPrimitive.Previous asChild>
         <TooltipIconButton tooltip="Previous">
-          <ChevronLeftIcon aria-hidden="true" className="size-4 shrink-0" />
+          <ChevronLeftIcon aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
         </TooltipIconButton>
       </BranchPickerPrimitive.Previous>
-      <span>
+      <bdi dir="ltr">
         <BranchPickerPrimitive.Number /> / <BranchPickerPrimitive.Count />
-      </span>
+      </bdi>
       <BranchPickerPrimitive.Next asChild>
         <TooltipIconButton tooltip="Next">
-          <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0" />
+          <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0 rtl:rotate-180" />
         </TooltipIconButton>
       </BranchPickerPrimitive.Next>
     </BranchPickerPrimitive.Root>

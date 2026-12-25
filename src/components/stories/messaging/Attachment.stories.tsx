@@ -235,13 +235,18 @@ export const NativeButton: Story = {
     triggerClick.mockClear();
     formSubmit.mockClear();
     const trigger = within(canvasElement).getByRole("button", { name: "Open attachment" });
+    const surface = trigger.parentElement!;
+    const restingBorder = getComputedStyle(surface).borderTopColor;
     trigger.focus();
     await userEvent.keyboard("{Enter}");
     await userEvent.keyboard(" ");
     await expect(triggerClick).toHaveBeenCalledTimes(2);
     await expect(formSubmit).not.toHaveBeenCalled();
     await expect(triggerRef).toHaveBeenCalledWith(trigger);
-    await expect(getComputedStyle(trigger.parentElement!).boxShadow).not.toBe("none");
+    await waitFor(() => {
+      expect(getComputedStyle(surface).borderTopColor).not.toBe(restingBorder);
+      expect(getComputedStyle(surface).boxShadow).toMatch(/0px 0px 0px 1px/);
+    });
   },
 };
 const nativeLinkClick = fn((event: MouseEvent<HTMLAnchorElement>) => event.preventDefault());

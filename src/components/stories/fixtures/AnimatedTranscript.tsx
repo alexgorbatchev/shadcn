@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactElement } from "react";
 import { Fragment, useState } from "react";
 import { motion } from "motion/react";
+import { PlayIcon, SearchIcon, SendIcon } from "lucide-react";
 import { useMediaQuery } from "usehooks-ts";
 import { useMessageScroller } from "../../message-scroller/hooks/useMessageScroller";
 import { Button } from "../../Button";
@@ -19,7 +20,12 @@ type AnimatedTranscriptProps = Pick<ComponentProps<typeof MotionMessageScrollerI
 
 function AnimatedTranscriptControls(): ReactElement {
   const { scrollToMessage } = useMessageScroller();
-  return <Button onClick={() => scrollToMessage("animated-0", { align: "start" })}>Find sent turn</Button>;
+  return (
+    <Button variant="outline" onClick={() => scrollToMessage("animated-0", { align: "start" })}>
+      <SearchIcon aria-hidden="true" data-icon="inline-start" />
+      Find sent turn
+    </Button>
+  );
 }
 
 export function AnimatedTranscript({ onUpdate, ref }: AnimatedTranscriptProps): ReactElement {
@@ -28,14 +34,19 @@ export function AnimatedTranscript({ onUpdate, ref }: AnimatedTranscriptProps): 
   return (
     <MessageScrollerProvider scrollPreviousItemPeek={16}>
       <div className="flex w-full max-w-96 flex-col gap-4">
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={() => setTurns((values) => [...values, 0])}>Send animated turn</Button>
+        <div className="flex flex-wrap gap-3">
+          <Button onClick={() => setTurns((values) => [...values, 0])}>
+            <SendIcon aria-hidden="true" data-icon="inline-start" />
+            Send animated turn
+          </Button>
           <Button
+            variant="outline"
             disabled={turns.length === 0}
             onClick={() =>
               setTurns((values) => values.map((chunks, index) => (index === values.length - 1 ? chunks + 1 : chunks)))
             }
           >
+            <PlayIcon aria-hidden="true" data-icon="inline-start" />
             Stream animated reply
           </Button>
           <AnimatedTranscriptControls />

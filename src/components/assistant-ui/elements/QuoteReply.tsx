@@ -50,26 +50,24 @@ export function QuoteReply({
         <span className="text-muted-foreground">{after}</span>
       </p>
 
-      <div className="flex min-h-9 items-start">
-        {toolbarVisible && onAction && (
-          <div
-            className={cn(
-              floating,
-              "fade-in slide-in-from-top-1 animate-in flex flex-wrap items-center gap-2 rounded-md p-1.5 duration-200",
-            )}
-          >
-            {actions.map((action) => {
-              const Glyph = ICON[action.icon];
-              return (
-                <Button key={action.key} type="button" onClick={() => onAction(action.key)} variant="ghost">
-                  <Glyph aria-hidden="true" data-icon="inline-start" />
-                  {action.label}
-                </Button>
-              );
-            })}
-          </div>
-        )}
-      </div>
+      {toolbarVisible && onAction && actions.length > 0 && (
+        <div
+          className={cn(
+            floating,
+            "fade-in slide-in-from-top-1 animate-in flex flex-wrap items-center gap-2 self-start rounded-md p-1.5 duration-200",
+          )}
+        >
+          {actions.map((action) => {
+            const Glyph = ICON[action.icon];
+            return (
+              <Button key={action.key} type="button" onClick={() => onAction(action.key)} variant="ghost">
+                <Glyph aria-hidden="true" data-icon="inline-start" />
+                {action.label}
+              </Button>
+            );
+          })}
+        </div>
+      )}
 
       {quoted && (
         <div className="fade-in slide-in-from-bottom-1 animate-in flex flex-col gap-1 duration-300">

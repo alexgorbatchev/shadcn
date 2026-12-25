@@ -9,7 +9,7 @@ import { cn } from "../utils/cn.js";
 import { Button } from "./Button.js";
 
 const attachmentVariants = cva(
-  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-md border bg-card text-card-foreground transition-colors motion-reduce:transition-none focus-within:ring-1 focus-within:ring-ring has-[>:is(a,button):not(:disabled,[aria-disabled=true])]:hover:bg-muted/50 data-[state=error]:border-destructive data-[state=idle]:border-dashed has-[>[data-slot=attachment-trigger]:is(:disabled,[aria-disabled=true])]:border-dashed has-[>[data-slot=attachment-trigger]:is(:disabled,[aria-disabled=true])]:border-muted-foreground has-[>[data-slot=attachment-trigger]:is(:disabled,[aria-disabled=true])]:text-muted-foreground",
+  "group/attachment relative flex w-fit max-w-full min-w-0 shrink-0 flex-wrap rounded-md border bg-card text-card-foreground transition-colors motion-reduce:transition-none has-[>[data-slot=attachment-trigger]:focus-visible]:border-ring has-[>[data-slot=attachment-trigger]:focus-visible]:border-solid has-[>[data-slot=attachment-trigger]:focus-visible]:ring-1 has-[>[data-slot=attachment-trigger]:focus-visible]:ring-ring has-[>:is(a,button):not(:disabled,[aria-disabled=true])]:hover:bg-muted/50 data-[state=error]:border-destructive data-[state=idle]:border-dashed has-[>[data-slot=attachment-trigger]:is(:disabled,[aria-disabled=true])]:border-dashed has-[>[data-slot=attachment-trigger]:is(:disabled,[aria-disabled=true])]:border-muted-foreground has-[>[data-slot=attachment-trigger]:is(:disabled,[aria-disabled=true])]:text-muted-foreground",
   {
     variants: {
       size: {
@@ -156,7 +156,13 @@ function AttachmentTrigger({
   return useRender({
     defaultTagName: "button",
     props: mergeProps<"button">(
-      { type: render ? type : (type ?? "button"), className: cn("absolute inset-0 z-10 outline-none", className) },
+      {
+        type: render ? type : (type ?? "button"),
+        className: cn(
+          "absolute inset-0 z-10 outline-none forced-colors:focus-visible:outline-2 forced-colors:focus-visible:outline-solid",
+          className,
+        ),
+      },
       { ...props, onClick },
     ),
     render,

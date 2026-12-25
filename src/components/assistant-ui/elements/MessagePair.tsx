@@ -41,7 +41,7 @@ export function MessagePair({
         <p className="max-w-[80%] self-end text-end text-sm leading-relaxed">{userMessage}</p>
       )}
       <div className="group/message flex flex-col items-start">
-        <p className="min-h-[68px] text-sm leading-relaxed">
+        <p className={cn("text-sm leading-relaxed", streaming && "min-h-[68px]")}>
           {shown.map((word, index) => {
             const fresh = streaming && shown.length - 1 - index < 2;
             return (

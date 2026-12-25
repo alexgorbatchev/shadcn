@@ -4,6 +4,7 @@ import { Thread } from "../../../../assistant-ui/native/Thread.js";
 import { Button } from "../../../../Button.js";
 import type { ThreadMessageLike } from "@assistant-ui/react";
 import type { ThreadGroupPart } from "../../../../assistant-ui/native/Thread.js";
+import { CheckIcon, ListIcon, PaperclipIcon, TextCursorInputIcon } from "lucide-react";
 
 const image = `data:image/svg+xml;base64,${btoa('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" fill="navy"/></svg>')}`;
 
@@ -44,7 +45,12 @@ interface IThreadGroupFixtureProps {
 function ThreadComposerActionFixture(): ReactElement {
   const [hasContext, setHasContext] = useState(false);
   return (
-    <Button type="button" onClick={() => setHasContext(true)}>
+    <Button type="button" variant="outline" onClick={() => setHasContext(true)}>
+      {hasContext ? (
+        <CheckIcon aria-hidden="true" data-icon="inline-start" />
+      ) : (
+        <PaperclipIcon aria-hidden="true" data-icon="inline-start" />
+      )}
       {hasContext ? "Context added" : "Add context"}
     </Button>
   );
@@ -53,8 +59,8 @@ function ThreadComposerActionFixture(): ReactElement {
 function ThreadUserTextFixture({ text }: TextMessagePartProps): ReactElement {
   return (
     <details>
-      <summary>Expand user text</summary>
-      {text}
+      <summary className="cursor-pointer">Expand user text</summary>
+      <p className="mt-2">{text}</p>
     </details>
   );
 }
@@ -64,8 +70,16 @@ export function ThreadConsumerControlsFixture(): ReactElement {
   const viewportRef = useRef<HTMLDivElement>(null);
   return (
     <>
-      <Button onClick={() => inputRef.current?.focus()}>Focus composer</Button>
-      <Button onClick={() => viewportRef.current?.focus()}>Focus transcript</Button>
+      <div className="flex flex-wrap gap-3 pb-3">
+        <Button variant="outline" onClick={() => inputRef.current?.focus()}>
+          <TextCursorInputIcon aria-hidden="true" data-icon="inline-start" />
+          Focus composer
+        </Button>
+        <Button variant="outline" onClick={() => viewportRef.current?.focus()}>
+          <ListIcon aria-hidden="true" data-icon="inline-start" />
+          Focus transcript
+        </Button>
+      </div>
       <Thread
         autoFocus={false}
         emptyComposerPosition="bottom"

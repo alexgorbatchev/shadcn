@@ -4,7 +4,8 @@ import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server.browser";
 import { expect, test, vi } from "vitest";
 import { render } from "vitest-browser-react";
-import { commands, userEvent } from "vitest/browser";
+import { commands, page, userEvent } from "vitest/browser";
+import { DensityProvider } from "../DensityProvider";
 import { StreamingTranscript } from "../stories/fixtures";
 import {
   MessageScroller,
@@ -198,3 +199,70 @@ test("selecting response text releases live following", async () => {
     .toBe(false);
   await expect.poll(() => viewport.scrollTop).toBeCloseTo(position, 0);
 });
+
+test.each(["ltr", "rtl"] as const)(
+  "touch jump controls stay outside %s messages during and after scrolling",
+  async (direction) => {
+    await page.viewport(390, 700);
+    const screen = await render(
+      <DensityProvider density="touch">
+        <div dir={direction} className="h-64 w-full max-w-[390px]">
+          <MessageScrollerProvider defaultScrollPosition="end">
+            <MessageScroller>
+              <MessageScrollerViewport>
+                <MessageScrollerContent className="gap-4 p-4">
+                  {Array.from({ length: 20 }, (_, index) => (
+                    <MessageScrollerItem key={index} messageId={String(index)}>
+                      <p className="h-32">Reply {index}. Select this response to review it.</p>
+                    </MessageScrollerItem>
+                  ))}
+                </MessageScrollerContent>
+              </MessageScrollerViewport>
+              <MessageScrollerButton direction="start" />
+              <MessageScrollerButton direction="end" />
+            </MessageScroller>
+          </MessageScrollerProvider>
+        </div>
+      </DensityProvider>,
+    );
+    const viewport = screen.getByRole("region", { name: "Messages" }).element();
+    const start = screen.getByRole("button", { name: "Scroll to start", includeHidden: true }).element() as HTMLElement;
+    const end = screen.getByRole("button", { name: "Scroll to end", includeHidden: true }).element();
+    const bottomDistance = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop;
+    const outside = (button: Element): boolean => {
+      const rect = button.getBoundingClientRect();
+      const content = viewport.getBoundingClientRect();
+      return direction === "rtl" ? rect.right + 4 <= content.left : rect.left >= content.right + 4;
+    };
+    const jump = async (trigger: () => Promise<void>, distance: () => number): Promise<void> => {
+      const positions = new Set<number>();
+      let staysOutside = true;
+      const monitor = () => {
+        positions.add(viewport.scrollTop);
+        staysOutside &&= outside(start) && outside(end);
+      };
+      viewport.addEventListener("scroll", monitor);
+      try {
+        await trigger();
+        await expect.poll(distance).toBeLessThanOrEqual(1);
+        await expect.poll(() => viewport.hasAttribute("data-autoscrolling")).toBe(false);
+      } finally {
+        viewport.removeEventListener("scroll", monitor);
+      }
+      expect(positions.size).toBeGreaterThan(1);
+      expect(staysOutside).toBe(true);
+      expect(outside(start) && outside(end)).toBe(true);
+    };
+    await expect.poll(bottomDistance).toBeLessThanOrEqual(1);
+    await expect.poll(() => start.hasAttribute("inert")).toBe(false);
+    expect(outside(start) && outside(end)).toBe(true);
+    start.focus();
+    await jump(
+      () => userEvent.keyboard("{Enter}"),
+      () => viewport.scrollTop,
+    );
+    await expect.poll(() => end.hasAttribute("inert")).toBe(false);
+    end.setAttribute("data-touch-target", "");
+    await jump(() => commands.nativeTouch("[data-touch-target]", [[{ x: 0, y: 0 }]]), bottomDistance);
+  },
+);

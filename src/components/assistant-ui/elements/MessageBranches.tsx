@@ -31,7 +31,7 @@ export function MessageBranches({ variants, index, onIndexChange, ...props }: IM
     >
       <p
         key={activeIndex}
-        className="fade-in slide-in-from-bottom-1 animate-in text-foreground/90 min-h-[68px] text-sm leading-relaxed duration-300 motion-reduce:animate-none"
+        className="fade-in slide-in-from-bottom-1 animate-in text-foreground/90 text-sm leading-relaxed duration-300 motion-reduce:animate-none"
       >
         {message}
       </p>
@@ -44,11 +44,11 @@ export function MessageBranches({ variants, index, onIndexChange, ...props }: IM
           variant="ghost"
           size="icon"
         >
-          <ChevronLeftIcon aria-hidden="true" />
+          <ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180" />
         </Button>
-        <span className={cn(mono, "text-muted-foreground tabular-nums")}>
+        <bdi dir="ltr" className={cn(mono, "text-muted-foreground tabular-nums")}>
           {variants.length === 0 ? "0 / 0" : `${activeIndex + 1} / ${variants.length}`}
-        </span>
+        </bdi>
         <Button
           type="button"
           aria-label="Show next response"
@@ -57,7 +57,7 @@ export function MessageBranches({ variants, index, onIndexChange, ...props }: IM
           variant="ghost"
           size="icon"
         >
-          <ChevronRightIcon aria-hidden="true" />
+          <ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />
         </Button>
       </div>
     </div>

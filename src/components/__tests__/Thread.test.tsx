@@ -1,0 +1,223 @@
+import type { ReactElement } from "react";
+import { expect, test } from "vitest";
+import { render } from "vitest-browser-react";
+import { commands, page, userEvent } from "vitest/browser";
+import { THEME_PRESETS } from "../../theme/constants";
+import { Thread } from "../assistant-ui/native/Thread";
+import { DensityProvider } from "../DensityProvider";
+import { NativeRuntimeFixture } from "../stories/assistant-ui/native/helpers";
+import {
+  fixture_groupedMessage,
+  ThreadReasoningFixture,
+  ThreadToolsFixture,
+} from "../stories/assistant-ui/native/fixtures/thread";
+import { NativeTaskFixture } from "../stories/assistant-ui/native/fixtures/nz/NativeTaskFixture";
+import { ThemeProvider } from "../ThemeProvider";
+import "../../../.storybook/preview.css";
+
+function threadViewport(root: ParentNode): HTMLElement {
+  const viewport = root.querySelector<HTMLElement>('[data-slot="aui_thread-viewport"]');
+  if (!viewport) throw new Error("Missing thread viewport");
+  return viewport;
+}
+
+async function settleScroll(viewport: HTMLElement): Promise<void> {
+  let previous = Number.NaN;
+  let stableFrames = 0;
+  while (stableFrames < 4) {
+    await new Promise(requestAnimationFrame);
+    const position = viewport.scrollTop;
+    stableFrames = position === previous ? stableFrames + 1 : 0;
+    previous = position;
+  }
+}
+
+function actionIsExposed(action: Element, viewport: HTMLElement): boolean {
+  const rect = action.getBoundingClientRect();
+  const visible = viewport.getBoundingClientRect();
+  if (rect.top < visible.top + 2 || rect.bottom > visible.bottom - 2) return false;
+  const middle = (rect.left + rect.right) / 2;
+  return [rect.top + 1, (rect.top + rect.bottom) / 2, rect.bottom - 1].every((y) =>
+    action.contains(document.elementFromPoint(middle, y)),
+  );
+}
+
+function ShortThread(): ReactElement {
+  return (
+    <ThemeProvider forcedTheme="dark">
+      <DensityProvider density="touch">
+        <NativeRuntimeFixture
+          initialMessages={[
+            { role: "user", content: "A small chat panel." },
+            { role: "assistant", content: "Ready to help." },
+          ]}
+        >
+          <div style={{ height: 140, width: 300, flexShrink: 0 }}>
+            <Thread />
+          </div>
+        </NativeRuntimeFixture>
+      </DensityProvider>
+    </ThemeProvider>
+  );
+}
+
+test("keyboard focus reveals the complete transcript actions in a 140px touch thread", async () => {
+  await page.viewport(390, 700);
+  const screen = await render(<ShortThread />);
+  const input = screen.getByRole("textbox", { name: "Message input" });
+  await expect.element(input).toHaveFocus();
+  const viewport = threadViewport(input.element().ownerDocument);
+  for (const name of ["More", "Refresh", "Copy"]) {
+    await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+    const action = screen.getByRole("button", { name, exact: true });
+    await expect.element(action).toHaveFocus();
+    await settleScroll(viewport);
+    expect(actionIsExposed(action.element(), viewport), name).toBe(true);
+  }
+  for (const name of ["Refresh", "More"]) {
+    await userEvent.keyboard("{Tab}");
+    const action = screen.getByRole("button", { name, exact: true });
+    await expect.element(action).toHaveFocus();
+    await settleScroll(viewport);
+    expect(actionIsExposed(action.element(), viewport), name).toBe(true);
+  }
+  await userEvent.keyboard("{Tab}");
+  await expect.element(input).toHaveFocus();
+  await settleScroll(viewport);
+  expect(actionIsExposed(input.element(), viewport)).toBe(true);
+});
+
+test("tool and action buttons clear the docked composer in a phone thread", async () => {
+  await page.viewport(390, 700);
+  const screen = await render(
+    <DensityProvider density="touch">
+      <NativeRuntimeFixture initialMessages={fixture_groupedMessage}>
+        <Thread components={{ ReasoningGroup: ThreadReasoningFixture, ToolGroup: ThreadToolsFixture }} />
+      </NativeRuntimeFixture>
+    </DensityProvider>,
+  );
+  await screen.getByText("Review reasoning (1)").click();
+  await screen.getByText("Review tools (1)").click();
+  await screen.getByRole("button", { name: "Used tool: inspect_service" }).click();
+  const input = screen.getByRole("textbox", { name: "Message input" });
+  (input.element() as HTMLElement).focus();
+  const viewport = threadViewport(input.element().ownerDocument);
+  for (const name of ["More", "Refresh", "Used tool: inspect_service"]) {
+    await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+    const action = screen.getByRole("button", { name, exact: true });
+    await expect.element(action).toHaveFocus();
+    await settleScroll(viewport);
+    expect(actionIsExposed(action.element(), viewport), name).toBe(true);
+  }
+});
+
+test.each(["ltr", "rtl"] as const)("the sixth task is tappable beside the jump control in %s", async (direction) => {
+  await page.viewport(390, 700);
+  const screen = await render(
+    <ThemeProvider forcedTheme="dark">
+      <DensityProvider density="compact">
+        <div dir={direction} style={{ width: 390 }}>
+          <NativeTaskFixture group />
+        </div>
+      </DensityProvider>
+    </ThemeProvider>,
+  );
+  await screen.getByRole("button", { name: "Show 2 more" }).click();
+  const sixth = screen.getByRole("button", { name: /Inspect service 6/ });
+  const input = screen.getByRole("textbox", { name: "Message input" });
+  (input.element() as HTMLElement).focus();
+  const viewport = threadViewport(input.element().ownerDocument);
+  for (const name of ["More", "Refresh"]) {
+    await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+    const action = screen.getByRole("button", { name, exact: true });
+    await expect.element(action).toHaveFocus();
+    await settleScroll(viewport);
+    expect(actionIsExposed(action.element(), viewport), name).toBe(true);
+  }
+  await userEvent.keyboard("{Shift>}{Tab}{/Shift}");
+  await expect.element(sixth).toHaveFocus();
+  await settleScroll(viewport);
+  expect(actionIsExposed(sixth.element(), viewport)).toBe(true);
+  const jump = screen
+    .getByRole("button", { name: "Scroll to bottom", includeHidden: true })
+    .element()
+    .getBoundingClientRect();
+  const task = sixth.element().getBoundingClientRect();
+  const intersects =
+    task.left < jump.right && task.right > jump.left && task.top < jump.bottom && task.bottom > jump.top;
+  expect(intersects).toBe(false);
+  sixth.element().setAttribute("data-touch-target", "");
+  await commands.nativeTouch("[data-touch-target]", [[{ x: 0, y: 0 }]]);
+  await expect.element(sixth).toHaveAttribute("aria-expanded", "true");
+});
+
+function luminance(channels: Uint8ClampedArray): number {
+  const linear = (channel: number): number => {
+    const value = channel / 255;
+    return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+  };
+  return 0.2126 * linear(channels[0]!) + 0.7152 * linear(channels[1]!) + 0.0722 * linear(channels[2]!);
+}
+
+function contrast(first: number, second: number): number {
+  return (Math.max(first, second) + 0.05) / (Math.min(first, second) + 0.05);
+}
+
+/** Sample the painted top centre of the composer, including the surrounding surface. */
+async function composerEdge(root: Element, shell: Element): Promise<{ border: number; ring: number }> {
+  const image = new Image();
+  image.src = `data:image/png;base64,${await page.screenshot({ element: root, save: false })}`;
+  await image.decode();
+  const surface = root.getBoundingClientRect();
+  const field = shell.getBoundingClientRect();
+  const canvas = document.createElement("canvas");
+  canvas.width = image.width;
+  canvas.height = image.height;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) throw new Error("Missing canvas context");
+  context.drawImage(image, 0, 0);
+  const x = Math.floor((field.left - surface.left + field.width / 2) * (image.width / surface.width));
+  const sample = (offset: number): number =>
+    luminance(
+      context.getImageData(x, Math.floor((field.top - surface.top + offset) * (image.height / surface.height)), 1, 1)
+        .data,
+    );
+  return { border: contrast(sample(0.1), sample(-3)), ring: contrast(sample(-0.9), sample(-3)) };
+}
+
+const modes = ["light", "dark"] as const;
+const combinations = THEME_PRESETS.flatMap(({ value: preset }) => modes.map((mode) => ({ preset, mode })));
+
+test.each(combinations)(
+  "the composer paints its full keyboard focus edge in $mode $preset",
+  async ({ mode, preset }) => {
+    await page.viewport(480, 650);
+    const screen = await render(
+      <ThemeProvider forcedTheme={mode} preset={preset}>
+        <NativeRuntimeFixture>
+          <Thread autoFocus={false} />
+        </NativeRuntimeFixture>
+      </ThemeProvider>,
+    );
+    const input = screen.getByRole("textbox", { name: "Message input" });
+    await expect.element(input).toBeVisible();
+    await document.fonts.ready;
+    const root = screen.getByTestId("NativeRuntimeFixture").element();
+    const shell = input.element().parentElement!;
+    const resting = await composerEdge(root, shell);
+    await userEvent.keyboard("{Tab}");
+    await expect.element(input).toHaveFocus();
+    await expect.poll(() => composerEdge(root, shell).then(({ ring }) => ring)).toBeGreaterThanOrEqual(3);
+    const focused = await composerEdge(root, shell);
+    await userEvent.keyboard("{Tab}");
+    await expect.element(screen.getByRole("button", { name: "Add Attachment" })).toHaveFocus();
+    await expect.poll(() => composerEdge(root, shell).then(({ ring }) => ring)).toBeLessThan(1.1);
+    const toolbar = await composerEdge(root, shell);
+    console.info(
+      `composer ${preset}/${mode} rest=${resting.border.toFixed(2)} focus=${focused.border.toFixed(2)}/${focused.ring.toFixed(2)} toolbar=${toolbar.border.toFixed(2)}`,
+    );
+    expect(resting.border).toBeGreaterThanOrEqual(3);
+    expect(focused.border).toBeGreaterThanOrEqual(3);
+    expect(toolbar.border).toBeGreaterThanOrEqual(3);
+  },
+);

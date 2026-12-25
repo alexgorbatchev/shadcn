@@ -1,14 +1,16 @@
-import { EyeIcon, ThumbsUpIcon } from "lucide-react";
+import { EyeIcon, RotateCwIcon, ThumbsUpIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactElement } from "react";
 import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "../../Bubble";
 import { Button } from "../../Button";
+import { IconText } from "../../IconText";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible";
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../Tooltip";
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "../../Popover";
 import { TypesetDocumentExample, TypesetRhythmExample, TypesetStreamingExample } from "../helpers";
+import { fixture_avatarImage } from "../fixtures";
 
 const meta: Meta<typeof Bubble> = {
   title: "@alexgorbatchev/shadcn/components/messaging/Bubble",
@@ -221,7 +223,7 @@ export const Action: Story = {
   render: () => (
     <Bubble variant="tinted">
       <BubbleContent onClick={bubbleAction} ref={contentRef} render={<button type="button" onClick={renderedAction} />}>
-        Retry request
+        <IconText startEnhancer={<RotateCwIcon aria-hidden="true" />}>Retry request</IconText>
       </BubbleContent>
     </Bubble>
   ),
@@ -423,21 +425,96 @@ export const Typeset: Story = {
 export const TypesetRtl: Story = {
   ...Typeset,
   render: (args) => (
-    <div dir="rtl" className="w-full max-w-2xl">
+    <div dir="rtl" lang="ar" className="w-full max-w-2xl">
       <Bubble {...args} className="w-full">
         <BubbleContent className="w-full">
-          <TypesetDocumentExample />
+          <article className="typeset" aria-label="مراجعة التغييرات">
+            <h1>مراجعة التغييرات</h1>
+            <p>تؤكد الفحوص أن الوثائق جاهزة للنشر.</p>
+            <h2>النتائج</h2>
+            <p>
+              راجع <a href="#rtl-review-notes">ملاحظات التنفيذ</a> قبل المتابعة.
+            </p>
+            <h3>التفاصيل</h3>
+            <p>
+              <strong>حافظ على بنية المستند.</strong> يُبرز <mark>النص المحدد</mark> الملاحظات المهمة، ويعرض{" "}
+              <bdi lang="en" dir="ltr">
+                HTML report
+              </bdi>{" "}
+              النتائج. استخدم عينة من{" "}
+              <bdi dir="ltr">
+                H<sub>2</sub>O
+              </bdi>{" "}
+              للتحقق من تنسيق الصيغ.
+            </p>
+            <h4>خطوات التحقق</h4>
+            <ol>
+              <li>افتح التقرير.</li>
+              <li>قارن النتيجة بالنسخة السابقة.</li>
+              <li>سجّل النتيجة النهائية.</li>
+            </ol>
+            <ul className="contains-task-list">
+              <li className="task-list-item">
+                <input type="checkbox" aria-label="اكتملت المراجعة" defaultChecked />
+                اكتملت المراجعة
+              </li>
+            </ul>
+            <h5>نتيجة الفحص</h5>
+            <blockquote>
+              <p>حافظت النسخة الجديدة على ترتيب الفقرات.</p>
+            </blockquote>
+            <p>
+              شغّل <code dir="ltr">bun run build</code>، ثم اضغط{" "}
+              <bdi lang="en" dir="ltr">
+                <kbd>Ctrl</kbd> + <kbd>Enter</kbd>
+              </bdi>
+              .
+            </p>
+            <pre dir="ltr" aria-label="مثال برمجي">
+              <code>{'const result = "verified";\nconsole.log(result);'}</code>
+            </pre>
+            <details>
+              <summary>إظهار ملاحظات التنفيذ</summary>
+              <p id="rtl-review-notes">تفتح الملاحظات بلوحة المفاتيح أيضاً.</p>
+            </details>
+            <figure>
+              <img src={fixture_avatarImage} alt="صورة توضيحية للمراجع" width="64" height="64" />
+              <figcaption>صورة المراجع</figcaption>
+            </figure>
+            <table>
+              <caption>الفحوص المكتملة</caption>
+              <thead>
+                <tr>
+                  <th scope="col">الفحص</th>
+                  <th scope="col">النتيجة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">المصدر</th>
+                  <td>
+                    <bdi dir="ltr">2 / 3</bdi>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
         </BubbleContent>
       </Bubble>
     </div>
   ),
   play: async (context) => {
-    await assertTypesetDocument(context.canvasElement);
-    const doc = within(context.canvasElement).getByRole("article", { name: "Rendered document" });
-    const quote = within(doc).getByText("New content should preserve the earlier layout.").parentElement!;
+    const doc = within(context.canvasElement).getByRole("article", { name: "مراجعة التغييرات" });
+    const content = within(doc);
+    const quote = content.getByText("حافظت النسخة الجديدة على ترتيب الفقرات.").parentElement!;
     await expect(getComputedStyle(quote).direction).toBe("rtl");
     await expect(Number.parseFloat(getComputedStyle(quote).borderRightWidth)).toBeGreaterThan(0);
     await expect(Number.parseFloat(getComputedStyle(quote).borderLeftWidth)).toBe(0);
+    const { left: ctrl } = content.getByText("Ctrl").getBoundingClientRect();
+    const { left: enter } = content.getByText("Enter").getBoundingClientRect();
+    expect(ctrl).toBeLessThan(enter);
+    await context.userEvent.click(content.getByText("إظهار ملاحظات التنفيذ"));
+    await expect(content.getByText("تفتح الملاحظات بلوحة المفاتيح أيضاً.")).toBeVisible();
   },
 };
 export const TypesetRhythm: Story = {
@@ -568,11 +645,23 @@ export const TypesetTables: Story = {
     await userEvent.tab();
     await expect(region).toHaveFocus();
     await userEvent.tab();
-    await expect(canvas.getByRole("link", { name: "Open final findings" })).toHaveFocus();
+    const link = canvas.getByRole("link", { name: "Open final findings" });
+    await expect(link).toHaveFocus();
     await waitFor(() => expect(region.scrollLeft).toBeGreaterThan(0));
     region.scrollLeft = region.scrollWidth;
     await waitFor(() => expect(fade("end")).toBe(0));
     await expect(fade("start")).toBeGreaterThan(0);
+    await userEvent.tab({ shift: true });
+    await expect(region).toHaveFocus();
+    await userEvent.tab();
+    await expect(link).toHaveFocus();
+    link.scrollIntoView({ block: "nearest", inline: "center" });
+    await waitFor(() => {
+      const visible = region.getBoundingClientRect();
+      const target = link.getBoundingClientRect();
+      expect(target.left).toBeGreaterThan(visible.left + 2);
+      expect(target.right).toBeLessThan(visible.right - 2);
+    });
   },
 };
 export const TypesetStreaming: Story = {
@@ -584,13 +673,15 @@ export const TypesetStreaming: Story = {
     const cell = canvas.getByRole("cell", { name: "Initial finding" });
     await expect(Number.parseFloat(getComputedStyle(second).marginBlockStart)).toBeGreaterThan(0);
     await expect(Number.parseFloat(getComputedStyle(cell).borderTopWidth)).toBeGreaterThan(0);
+    const append = canvas.getByRole("button", { name: "Append response" });
+    expect(first.getBoundingClientRect().top - append.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(8);
     const before = {
       first: first.getBoundingClientRect().toJSON(),
       second: second.getBoundingClientRect().toJSON(),
       margin: getComputedStyle(second).marginBlockEnd,
       border: getComputedStyle(cell).borderTopWidth,
     };
-    await userEvent.click(canvas.getByRole("button", { name: "Append response" }));
+    await userEvent.click(append);
     await expect(canvas.getByText("Appended block.")).toBeVisible();
     await expect(canvas.getByRole("cell", { name: "Appended finding" })).toBeVisible();
     await expect(first.getBoundingClientRect().toJSON()).toEqual(before.first);

@@ -1,4 +1,5 @@
 import { useState, type JSX } from "react";
+import { PlusIcon } from "lucide-react";
 import { Button } from "../../../../../Button.js";
 import { ScrollAnchor, type IScrollAnchorMessage } from "../../../../../assistant-ui/elements/ScrollAnchor.js";
 export function ScrollAnchorFixture(): JSX.Element {
@@ -15,25 +16,30 @@ export function ScrollAnchorFixture(): JSX.Element {
     if (next) setUnreadCount(0);
   };
   return (
-    <section aria-label="Conversation demo">
+    <section aria-label="Conversation demo" className="flex w-full max-w-sm flex-col gap-3">
       <ScrollAnchor
         messages={messages}
         isFollowing={isFollowing}
         unreadCount={unreadCount}
         onFollowingChange={changeFollowing}
       />
-      <Button
-        onClick={() => {
-          setMessages((current) => [
-            ...current,
-            { role: "assistant", text: `Message ${current.length + 1}: New source result received.` },
-          ]);
-          if (!isFollowing) setUnreadCount((current) => current + 1);
-        }}
-      >
-        Append a message
-      </Button>
-      <output>{isFollowing ? "Following latest messages" : "Following paused"}</output>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button
+          onClick={() => {
+            setMessages((current) => [
+              ...current,
+              { role: "assistant", text: `Message ${current.length + 1}: New source result received.` },
+            ]);
+            if (!isFollowing) setUnreadCount((current) => current + 1);
+          }}
+        >
+          <PlusIcon aria-hidden="true" data-icon="inline-start" />
+          Append a message
+        </Button>
+        <output className="text-muted-foreground text-sm">
+          {isFollowing ? "Following latest messages" : "Following paused"}
+        </output>
+      </div>
     </section>
   );
 }
