@@ -95,6 +95,35 @@ export const Default: Story = {
     await expect(tooltip.getByText("$200")).toBeVisible();
     await expect(tooltip.getByText("50")).toBeVisible();
     await expect(tooltip.queryByText("Total")).not.toBeInTheDocument();
+    // On a phone, the active month can put the tooltip right against a different month's marker.
+    const region = c.getByRole("region", { name: "Revenue and signups" });
+    const previousWidth = region.style.maxWidth;
+    try {
+      region.style.maxWidth = "272px";
+      await waitFor(() => expect(box(chart).width).toBeLessThanOrEqual(273));
+      await userEvent.keyboard("{ArrowRight}");
+      await waitFor(() => {
+        const status = c.getByRole("status");
+        expect(status).toHaveTextContent("Mar");
+        const popup = box(status);
+        const legend = within(region).getByText("Signups", { selector: "[data-slot=chart-legend] span" });
+        expect(box(chart).bottom - box(legend).bottom).toBeGreaterThanOrEqual(8);
+        const dots = chart.querySelectorAll(".recharts-area-dot");
+        expect(dots).toHaveLength(4);
+        for (const dot of dots) {
+          const bounds = paintedMarker(dot, 2);
+          const gap = Math.max(
+            popup.left - bounds.right,
+            bounds.left - popup.right,
+            popup.top - bounds.bottom,
+            bounds.top - popup.bottom,
+          );
+          expect(gap).toBeGreaterThanOrEqual(2);
+        }
+      });
+    } finally {
+      region.style.maxWidth = previousWidth;
+    }
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(c.queryByRole("status")).not.toBeInTheDocument());
     await expectKeyboardOutline(chart);
@@ -253,6 +282,14 @@ function box(element: Element): DOMRect {
   return element.getBoundingClientRect();
 }
 
+// Firefox includes SVG strokes in the client rectangle. Derive the painted edge from the
+// centre and radius so the stroke and optional contrast casing count exactly once.
+function paintedMarker(mark: Element, casing = 0): DOMRect {
+  const { left, width, top, height } = box(mark);
+  const radius = Number(mark.getAttribute("r")) + Number.parseFloat(getComputedStyle(mark).strokeWidth) / 2 + casing;
+  return new DOMRect(left + width / 2 - radius, top + height / 2 - radius, radius * 2, radius * 2);
+}
+
 /**
  * Measures a dated single-series chart: both endpoint labels visible and dates clear of each other and of
  * the value labels, markers apart, no legend repeating the series, a value axis fitted to the data, and axis text in
@@ -283,14 +320,9 @@ async function expectReadableDatedChart(canvasElement: HTMLElement): Promise<voi
   // touches it.
   const lowestValueBottom = Math.max(...yLabels.map((label) => box(label).bottom));
   await expect(box(firstDate).top - lowestValueBottom).toBeGreaterThanOrEqual(2);
-  // Markers never run together: neighbours keep a 2 px gap between their painted edges, strokes included (a circle's
-  // bounding box leaves its stroke out).
+  // Neighbours keep a two-pixel gap between painted edges.
   const marks = [...chart.querySelectorAll(".recharts-line-dot")];
-  const edges = marks.map((mark) => {
-    const centre = Number(mark.getAttribute("cx"));
-    const reach = Number(mark.getAttribute("r")) + Number.parseFloat(getComputedStyle(mark).strokeWidth) / 2;
-    return { left: centre - reach, right: centre + reach };
-  });
+  const edges = marks.map((mark) => paintedMarker(mark));
   for (let i = 1; i < edges.length; i += 1) {
     const [previous, current] = [edges[i - 1], edges[i]];
     if (!previous || !current) continue;
@@ -355,13 +387,11 @@ export const DatedSeriesOnPhone: Story = {
       const dots = [...chart.querySelectorAll(".recharts-line-dot")].map(box);
       const active = chart.querySelector(".recharts-active-dot circle")!;
       const neighbour = chart.querySelectorAll(".recharts-line-dot").item(1);
-      const paintedGap =
-        box(neighbour).left -
-        box(active).right -
-        (Number.parseFloat(getComputedStyle(neighbour).strokeWidth) +
-          Number.parseFloat(getComputedStyle(active).strokeWidth)) /
-          2;
-      expect(paintedGap).toBeGreaterThanOrEqual(0.5);
+      expect(paintedMarker(neighbour).left - paintedMarker(active).right).toBeGreaterThanOrEqual(0.5);
+      const outline = getComputedStyle(active);
+      const surface = surfaceBehind(active);
+      expect(contrast(paint(outline.stroke, surface), surface)).toBeGreaterThanOrEqual(3);
+      expect(Number.parseFloat(outline.strokeWidth)).toBeGreaterThanOrEqual(1);
       expect(popup.top).toBeGreaterThan(Math.max(...dots.map((dot) => dot.bottom)));
       expect(popup.bottom).toBeLessThan(box(chart.querySelector(".recharts-xAxis-tick-labels")!).top);
     });

@@ -17,6 +17,7 @@ import {
   useYAxisScale,
 } from "recharts";
 import { useId, useMemo, useState, type ComponentProps, type CSSProperties, type ReactElement } from "react";
+import { useChart } from "./hooks/useChart.js";
 import { useElementSize } from "../image-viewer/hooks/useElementSize.js";
 import type { IDensityProps } from "../../density/types.js";
 import { Chart, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent } from "./Chart.js";
@@ -184,7 +185,10 @@ function SeriesMarks({ item, color, showDots, count, hasCasing }: ISeriesMarksPr
   const spacing = usePointSpacing(count);
   const dot = showDots && { r: Math.max(0.75, Math.min(3, spacing / 4, (spacing - 3.1) / 2)) };
   const strokeProps = {
-    activeDot: { r: Math.max(1.5, Math.min(4, spacing / 2 - 0.5)), strokeWidth: 0 },
+    activeDot:
+      showDots && spacing < 10
+        ? { r: Math.max(1.25, Math.min(4, spacing / 2 - 0.75)), stroke: "var(--foreground)", strokeWidth: 1 }
+        : true,
     stroke: color,
     strokeWidth: hasCasing ? 2 : 1,
     strokeDasharray: hasCasing && !showDots ? "6 4" : undefined,
@@ -213,6 +217,7 @@ function MeasurementTooltip({
   valueFormatter,
 }: Pick<ComponentProps<typeof ChartTooltipContent>, "valueFormatter"> &
   Pick<AnalyticsChartProps, "data"> & { series?: AnalyticsSeries }): ReactElement {
+  const { density } = useChart();
   const [tooltip, setTooltip] = useState<HTMLDivElement | null>(null);
   const size = useElementSize(tooltip);
   const range = useMemo(() => series && valueRange(data, [series.key]), [data, series]);
@@ -244,6 +249,8 @@ function MeasurementTooltip({
     top = below ? (belowFits ? low : y) + 8 : (aboveFits ? high : y) - 8;
     if (!below) translate = "0 -100%";
   }
+  // The keyboard cursor stays at mid-height. A compact legend leaves a taller plot below it.
+  const offsetY = density === "compact" ? 18 : 12;
   return (
     <>
       {series && visible && label != null && (
@@ -253,12 +260,13 @@ function MeasurementTooltip({
         content={
           <ChartTooltipContent
             htmlProps={series ? { ref: setTooltip } : undefined}
-            className="min-w-0 gap-1 px-1.5 py-1 wrap-anywhere"
+            className="min-w-0 gap-0.5 px-1.5 py-1 wrap-anywhere shadow-xs [&>div]:gap-0.5"
             itemStyle={{ columnGap: 4 }}
             valueFormatter={valueFormatter}
           />
         }
         cursor={series ? false : undefined}
+        offset={{ x: 10, y: offsetY }}
         position={{ x, y: top }}
         wrapperStyle={{ maxWidth, translate }}
         isAnimationActive={false}
@@ -336,7 +344,7 @@ function AnalyticsChart({
           }}
         />
         {/* A single series is named by the chart's own title, so only two or more get a legend. */}
-        {series.length > 1 && <ChartLegend content={<ChartLegendContent />} />}
+        {series.length > 1 && <ChartLegend content={<ChartLegendContent className="pb-1.5" />} />}
         {series.map((item, i) =>
           item.type === "bar" ? (
             <Bar
