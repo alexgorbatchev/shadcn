@@ -84,7 +84,7 @@ export const RefusedShortcut: Story = {
     await expect(dialog.getByRole("button", { name: "Save" })).toBeDisabled();
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(field).not.toBeInTheDocument());
-    await expect(dialog.getByRole("button", { name: "Change Delete for Delete" })).toHaveFocus();
+    await waitFor(() => expect(dialog.getByRole("button", { name: "Change Delete for Delete" })).toHaveFocus());
     await userEvent.click(dialog.getByRole("button", { name: "Change Backspace for Delete" }));
     await userEvent.click(await dialog.findByRole("button", { name: "Remove" }));
     await expect(dialog.queryByRole("button", { name: "Change Backspace for Delete" })).toBeNull();
