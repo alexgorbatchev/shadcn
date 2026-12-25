@@ -173,6 +173,7 @@ export const Destructive: Story = {
     await expect(button).toHaveFocus();
     await waitFor(() => expect(button.getAnimations()).toHaveLength(0));
     await expect(getComputedStyle(button).borderTopColor).toBe(restingBorder);
+    await expect(getComputedStyle(button).boxShadow).not.toContain(restingBorder);
     const contrasts = focusIndicatorContrasts(button);
     await expect(contrasts).toHaveLength(3);
     await expect(Math.min(...contrasts)).toBeGreaterThanOrEqual(minimumBoundaryContrast);

@@ -15,6 +15,7 @@ const buttonGroupVariants = cva(
     "flex w-fit items-stretch [--ag-target-inline:0px] *:focus-visible:relative *:focus-visible:z-10 has-[>[data-slot=button-group]]:gap-2 has-[select[aria-hidden=true]:last-child]:[&>[data-slot=select-trigger]:last-of-type]:rounded-e-sm [&>[data-slot=select-trigger]:not([class*='w-'])]:w-fit [&>input]:flex-1",
     // The outline crosses the shared seam. The background on either side separates it from a filled neighbour.
     "[&>[data-slot]:focus-visible:not([aria-invalid=true])]:outline-2 [&>[data-slot]:focus-visible:not([aria-invalid=true])]:outline-solid [&>[data-slot]:focus-visible:not([aria-invalid=true])]:outline-ring [&>[data-slot]:focus-visible:not([aria-invalid=true])]:outline-offset-1",
+    "[&>[data-slot]:focus-visible:not([aria-invalid=true]):not([data-variant=destructive])]:border-transparent",
     "[&>[data-slot]:focus-visible:not([aria-invalid=true])]:ring-4 [&>[data-slot]:focus-visible:not([aria-invalid=true])]:ring-background [&>[data-slot]:focus-visible:not([aria-invalid=true])]:ring-offset-0",
   ],
   {

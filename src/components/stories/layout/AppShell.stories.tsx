@@ -114,6 +114,13 @@ export const Scrolling: Story = {
     await expect(viewport!.scrollHeight).toBeGreaterThan(viewport!.clientHeight);
     viewport!.scrollTop = viewport!.scrollHeight;
     await waitFor(() => expect(viewport!.scrollTop).toBeGreaterThan(0));
+    await waitFor(() => {
+      const thumb = viewport!.parentElement!.querySelector("[data-slot=scroll-area-thumb]")!;
+      expect(thumb).toBeVisible();
+      const bounds = viewport!.getBoundingClientRect();
+      expect(bounds.right - thumb.getBoundingClientRect().right).toBeGreaterThanOrEqual(2);
+      expect(bounds.bottom - thumb.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(2);
+    });
   },
 };
 
@@ -222,7 +229,7 @@ export const Dock: Story = {
               Play
             </Button>
             <Text tabular>
-              Playback time <bdi>08:12:00</bdi>
+              Playback time <bdi>08:12</bdi>
             </Text>
           </Stack>
         </AppShellDock>
@@ -234,6 +241,12 @@ export const Dock: Story = {
     const viewport = canvas
       .getByRole("main", { name: "Application" })
       .querySelector("[data-slot=scroll-area-viewport]")!;
+    const triggers = canvas.getAllByRole("button", { name: "Toggle Sidebar" });
+    for (const trigger of triggers) {
+      const style = getComputedStyle(trigger);
+      expect(parseFloat(style.borderTopWidth)).toBeGreaterThan(0);
+      expect(style.borderTopColor).not.toBe("rgba(0, 0, 0, 0)");
+    }
     const dock = canvas.getByRole("region", { name: "Player" });
     await expect(dock.getBoundingClientRect().bottom).toBeCloseTo(viewport.getBoundingClientRect().bottom, 0);
   },

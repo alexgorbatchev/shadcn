@@ -23,6 +23,8 @@ test("keyboard focus paints a continuous line through the resize grip", async ()
   const grip = rail.querySelector("[data-slot=resizable-handle-grip]")!;
   const focusColor = (): string => getComputedStyle(rail, "::before").backgroundColor;
   await expect.poll(() => getComputedStyle(grip).backgroundColor).toBe(focusColor());
+  await expect.poll(() => getComputedStyle(grip).borderTopColor).not.toBe(focusColor());
+  expect(getComputedStyle(grip).boxShadow).not.toBe("none");
 });
 
 test("resizable panels stay stationary while an explicit nested ScrollArea can scroll", async () => {

@@ -25,7 +25,7 @@ const buttonVariants = cva(
         // Filled variants paint up to their edge, where a theme may set the ring to the fill colour. A background-coloured
         // offset separates the ring from the fill so focus reads against both the fill and the surface.
         default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         outline:
           // A link to the current page in a set of outline links, such as a view switch, reads as selected, as a pressed Toggle does.
           "border-input bg-background text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground aria-[current=page]:border-primary aria-[current=page]:bg-primary/15",
@@ -33,11 +33,11 @@ const buttonVariants = cva(
           "border-input bg-muted text-foreground hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_10%)]",
         ghost: "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground ",
         destructive:
-          "border-destructive bg-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-destructive focus-visible:ring-offset-1 focus-visible:ring-offset-background",
+          "border-destructive bg-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-offset-background",
         success:
-          "bg-success text-success-foreground hover:bg-success/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "bg-success text-success-foreground hover:bg-success/90 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         warning:
-          "bg-warning text-warning-foreground hover:bg-warning/90 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "bg-warning text-warning-foreground hover:bg-warning/90 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         // The shadcn and signal presets have a near-black or white primary colour in at least one mode, which alone does
         // not tell a link from text.
         link: "text-primary underline-offset-4 hover:underline in-data-[theme-preset=shadcn]:underline in-data-[theme-preset=signal]:underline",

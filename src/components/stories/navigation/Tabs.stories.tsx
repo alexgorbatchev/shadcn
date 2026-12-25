@@ -49,10 +49,13 @@ export const Default: Story = {
     const unavailable = canvas.getByRole("tab", { name: "Unavailable" });
     await expect(unavailable).toHaveFocus();
     await expect(unavailable).toHaveAttribute("aria-disabled", "true");
+    await expect(getComputedStyle(unavailable).opacity).toBe("1");
     await userEvent.keyboard("{Enter} ");
     await expect(settings).toHaveAttribute("aria-selected", "true");
     await userEvent.keyboard("{ArrowRight}");
     await expect(overview).toHaveFocus();
+    await waitFor(() => expect(getComputedStyle(settings, "::after").opacity).toBe("1"));
+    await expect(getComputedStyle(overview, "::after").opacity).toBe("0");
   },
 };
 const selectedTabShowsThePage: Story["play"] = async ({ canvasElement, userEvent, globals }) => {

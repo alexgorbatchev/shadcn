@@ -19,11 +19,11 @@ const meta: Meta<typeof Resizable> = {
     return (
       <div className="h-64 w-96 max-w-full border border-border">
         <Resizable {...args} orientation={isNarrow ? "vertical" : args.orientation}>
-          <ResizablePanel id="primary" defaultSize="50%" minSize="20%" maxSize="80%">
+          <ResizablePanel id="primary" defaultSize="50%" minSize="30%" maxSize="70%">
             <div className="flex size-full items-center justify-center">Primary</div>
           </ResizablePanel>
           <ResizableHandle withHandle aria-label="Resize panels" />
-          <ResizablePanel id="secondary" defaultSize="50%" minSize="20%">
+          <ResizablePanel id="secondary" defaultSize="50%" minSize="30%">
             <div className="flex size-full items-center justify-center">Secondary</div>
           </ResizablePanel>
         </Resizable>
@@ -51,9 +51,9 @@ export const Horizontal: Story = {
       expect.objectContaining({ isUserInteraction: true }),
     );
     await userEvent.keyboard("{Home}");
-    await waitFor(() => expect(Number(separator.getAttribute("aria-valuenow"))).toBeCloseTo(20, 0));
+    await waitFor(() => expect(Number(separator.getAttribute("aria-valuenow"))).toBeCloseTo(30, 0));
     await userEvent.keyboard("{End}");
-    await waitFor(() => expect(Number(separator.getAttribute("aria-valuenow"))).toBeCloseTo(80, 0));
+    await waitFor(() => expect(Number(separator.getAttribute("aria-valuenow"))).toBeCloseTo(70, 0));
   },
 };
 export const Vertical: Story = {

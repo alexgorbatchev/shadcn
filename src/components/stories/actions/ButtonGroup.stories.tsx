@@ -47,6 +47,8 @@ async function expectGroupFocus(control: HTMLElement): Promise<void> {
   await expect(style.outlineStyle).toBe("solid");
   await expect(Number.parseFloat(style.outlineWidth)).toBe(2);
   await expect(Number.parseFloat(style.outlineOffset)).toBe(1);
+  await waitFor(() => expect(control.getAnimations()).toHaveLength(0));
+  await expect(style.borderTopColor).not.toBe(style.outlineColor);
   await expect(boundaryContrast(control)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
 }
 

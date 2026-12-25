@@ -458,7 +458,10 @@ function AppShell({
             {children}
           </div>
         ) : (
-          <ScrollArea ref={scrollAreaRef} className="min-h-0 flex-1 [&>[data-slot=scroll-area-viewport]]:ring-inset">
+          <ScrollArea
+            ref={scrollAreaRef}
+            className="min-h-0 flex-1 [&>[data-slot=scroll-area-viewport]]:ring-inset [&>[data-slot=scroll-area-scrollbar]]:me-0.5 [&>[data-slot=scroll-area-scrollbar]]:py-0.5"
+          >
             {/* At least as tall as the area, so a short page can push a dock to its bottom edge; under a dock the column
                 drops its bottom padding, which would otherwise show as a band below the dock at the end of the page. */}
             <div className="flex min-h-full min-w-0 flex-col gap-panel p-panel has-[[data-slot=app-shell-dock]]:pb-0">
