@@ -22,7 +22,9 @@ import { DirectionProvider } from "../../DirectionProvider";
 import { expect, fireEvent, fn, userEvent, waitFor, within } from "storybook/test";
 import { useState, type KeyboardEvent, type ReactElement } from "react";
 import {
+  AudioLinesIcon,
   BellIcon,
+  FileSymlinkIcon,
   Building2Icon,
   CreditCardIcon,
   FileIcon,
@@ -796,10 +798,13 @@ export const DisabledReasons: Story = {
                 onClick={() => setAction("Move")}
                 onDisabledSelect={() => setAttempts((current) => current + 1)}
               >
-                <SaveIcon />
+                <FileSymlinkIcon aria-hidden="true" />
                 Move audio file…
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setAction("Analyze")}>Analyze…</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setAction("Analyze")}>
+                <AudioLinesIcon aria-hidden="true" />
+                Analyze…
+              </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -809,7 +814,9 @@ export const DisabledReasons: Story = {
           </p>
           <p>
             Unavailable command:{" "}
-            <output aria-label="Announcements">{attempts ? `One track only (${attempts})` : "None"}</output>
+            <output aria-label="Announcements" className="inline-block">
+              {attempts ? `One track only (${attempts})` : "None"}
+            </output>
           </p>
         </div>
       </div>
@@ -865,10 +872,13 @@ export const Descriptions: Story = {
                 File tags…
               </DropdownMenuItem>
               <DropdownMenuItem description="moves the file" disabledReason="One track only">
-                <SaveIcon />
+                <FileSymlinkIcon aria-hidden="true" />
                 Move audio file…
               </DropdownMenuItem>
-              <DropdownMenuItem description="reads the audio again">Analyze…</DropdownMenuItem>
+              <DropdownMenuItem description="reads the audio again">
+                <AudioLinesIcon aria-hidden="true" />
+                Analyze…
+              </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

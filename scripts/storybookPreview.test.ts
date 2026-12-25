@@ -88,6 +88,22 @@ test("narrow examples keep their controls and fixed comparisons inside the page"
   }
 }, 45_000);
 
+test("a fixed crop skips the read-only selection when tabbing and exports the original pixels", async () => {
+  await checkStory("alexgorbatchev-shadcn-components-forms-imagecrop--export", async (page) => {
+    await page.setViewportSize({ width: 320, height: 844 });
+    const dimensions = page.getByRole("status", { name: "Export dimensions" });
+    await dimensions.filter({ hasText: "100 × 80" }).waitFor();
+    const button = page.getByRole("button", { name: "Export crop" });
+    await button.focus();
+    await page.keyboard.press("Shift+Tab");
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+    await page.keyboard.press("Tab");
+    expect(await button.evaluate((element) => element === document.activeElement)).toBe(true);
+    await page.keyboard.press("Enter");
+    await dimensions.filter({ hasText: "100 × 80" }).waitFor();
+  });
+}, 30_000);
+
 test("standalone navigation preview completes its interactions", async () => {
   await checkStory("alexgorbatchev-shadcn-components-navigation-navigationmenu--with-icons", async (page) => {
     await page.getByRole("status", { name: "Navigation destination" }).filter({ hasText: "Settings" }).waitFor();

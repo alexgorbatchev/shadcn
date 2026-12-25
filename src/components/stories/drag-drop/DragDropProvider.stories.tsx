@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { MoveIcon } from "lucide-react";
+import { GripVerticalIcon, MoveIcon, SquareDashedMousePointerIcon } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { useState, type ReactElement } from "react";
 import { DragDropProvider } from "../../DragDropProvider";
@@ -18,6 +18,7 @@ function Example(): ReactElement {
           labels={["First light"]}
           render={<Button variant="outline" />}
         >
+          <GripVerticalIcon aria-hidden="true" data-icon="inline-start" />
           Drag item
         </DragSource>
         <DropTarget
@@ -25,6 +26,7 @@ function Example(): ReactElement {
           onDrop={() => setResult("Item moved")}
           render={<Button variant="outline" />}
         >
+          <SquareDashedMousePointerIcon aria-hidden="true" data-icon="inline-start" />
           Drop here
         </DropTarget>
         <Button onClick={() => setResult("Item moved")}>

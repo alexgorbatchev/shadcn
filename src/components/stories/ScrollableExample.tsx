@@ -31,8 +31,8 @@ export function ScrollableExample({
   return (
     <div className="min-w-0">
       {overflows && (
-        <div id={hintId} className="flex items-center gap-2 text-sm">
-          <ArrowLeftRightIcon className="size-4 shrink-0" aria-hidden="true" />
+        <div id={hintId} className="flex items-start gap-2 text-sm">
+          <ArrowLeftRightIcon className="mt-[0.125rem] size-4 shrink-0" aria-hidden="true" />
           {hint}
         </div>
       )}

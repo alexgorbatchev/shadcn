@@ -1,7 +1,16 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState, type ComponentProps } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
-import { CalendarIcon, ExternalLinkIcon, SettingsIcon, UserIcon } from "lucide-react";
+import {
+  AudioLinesIcon,
+  CalendarIcon,
+  ExternalLinkIcon,
+  FileSymlinkIcon,
+  SettingsIcon,
+  TagsIcon,
+  Trash2Icon,
+  UserIcon,
+} from "lucide-react";
 import { DirectionProvider } from "../../DirectionProvider";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "../../Button";
@@ -550,6 +559,7 @@ export const DisabledReasons: Story = {
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup heading="Commands for 2 tracks">
               <CommandItem value="analyze" onSelect={() => setAction("Analyze")}>
+                <AudioLinesIcon aria-hidden="true" />
                 Analyze…
               </CommandItem>
               <CommandItem
@@ -559,12 +569,15 @@ export const DisabledReasons: Story = {
                 onSelect={setAction}
                 onDisabledSelect={() => setAnnounced("One track only")}
               >
+                <FileSymlinkIcon aria-hidden="true" />
                 Move audio file…<CommandShortcut>M</CommandShortcut>
               </CommandItem>
               <CommandItem value="delete" disabled>
+                <Trash2Icon aria-hidden="true" />
                 Delete workspace
               </CommandItem>
               <CommandItem value="tags" onSelect={() => setAction("Tags")}>
+                <TagsIcon aria-hidden="true" />
                 Tags…
               </CommandItem>
             </CommandGroup>
