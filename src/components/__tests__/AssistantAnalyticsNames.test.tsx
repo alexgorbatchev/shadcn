@@ -33,7 +33,6 @@ afterEach(() => {
 });
 
 function show(children: ReactNode): void {
-  cleanup();
   render(<AnalyticsProvider transport={{ track }}>{children}</AnalyticsProvider>);
 }
 
@@ -58,7 +57,7 @@ function SelectableMessage(): ReactNode {
   );
 }
 
-test("assistant controls built on Button report their own names, once per press", async () => {
+test("model selection and effort report their own names once per press", async () => {
   show(
     <ModelSelectorFixture defaultValue="reasoning">
       <ModelSelectorList />
@@ -68,7 +67,9 @@ test("assistant controls built on Button report their own names, once per press"
   expect.soft(await press("Choose model", "combobox")).toEqual(["ModelSelectorTrigger"]);
   expect.soft(await press("High")).toEqual(["ModelSelectorEffort"]);
   expect(reported("ui.change-request")).toEqual([]);
+});
 
+test("the context display reports its trigger once per press", async () => {
   show(
     <ContextDisplayRoot modelContextWindow={10000} usage={{ totalTokens: 7500 }}>
       <ContextDisplayTrigger>Usage</ContextDisplayTrigger>
@@ -76,7 +77,9 @@ test("assistant controls built on Button report their own names, once per press"
     </ContextDisplayRoot>,
   );
   expect.soft(await press("Usage")).toEqual(["ContextDisplayTrigger"]);
+});
 
+test("message timing reports its own name once per press", async () => {
   show(
     <MessageMetadataFixture
       messages={[
@@ -91,7 +94,9 @@ test("assistant controls built on Button report their own names, once per press"
     </MessageMetadataFixture>,
   );
   expect.soft(await press("Message timing")).toEqual(["MessageTiming"]);
+});
 
+test("the selection toolbar and quote preview report their own names once per press", async () => {
   show(
     // The quote toolbar floats above the selection, so the message needs room over it.
     <div className="pt-24">
@@ -112,7 +117,9 @@ test("assistant controls built on Button report their own names, once per press"
   window.getSelection()?.selectAllChildren(await screen.findByText("Select this answer to quote it."));
   expect.soft(await press("Quote")).toEqual(["SelectionToolbarQuote"]);
   expect.soft(await press("Dismiss quote")).toEqual(["ComposerQuotePreviewDismiss"]);
+});
 
+test("a follow-up suggestion reports its own name once per press", async () => {
   show(
     <NativeRuntimeFixture options={{ adapters: { suggestion: fixture_suggestionAdapter } }}>
       <Thread />
@@ -121,7 +128,9 @@ test("assistant controls built on Button report their own names, once per press"
   await userEvent.fill(await screen.findByRole("textbox", { name: "Message input" }), "Inspect service status");
   await userEvent.click(screen.getByRole("button", { name: "Send Message" }));
   expect.soft(await press("Recovery Next steps")).toEqual(["FollowupSuggestionsRow"]);
+});
 
+test("server controls report their own names once per press", async () => {
   show(
     <NativeRuntimeFixture config={fixture_mcpConfig}>
       <McpConfigDialog />

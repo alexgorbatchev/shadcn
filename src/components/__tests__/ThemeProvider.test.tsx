@@ -47,6 +47,7 @@ test.each(["light", "dark"] as const)(
   async (theme) => {
     const screen = await render(<ThemeExample forcedTheme={theme} />);
     const button = screen.getByRole("button", { name: "Sample action", includeHidden: true });
+    await expect.poll(() => button.element().getAnimations().length).toBe(0);
     const originalBackground = getComputedStyle(button.element()).backgroundColor;
     const originalRadius = getComputedStyle(button.element()).borderRadius;
     const originalFont = getComputedStyle(button.element()).fontFamily;
