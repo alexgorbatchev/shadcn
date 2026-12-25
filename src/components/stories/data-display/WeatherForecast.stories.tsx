@@ -52,6 +52,10 @@ export const List: Story = {
     await expect(days[1]!.getBoundingClientRect().top).toBeGreaterThan(days[0]!.getBoundingClientRect().bottom - 1);
     await expect(within(days[1]!).getByText("Drizzle")).toBeVisible();
     await expect(days[1]).toHaveTextContent("17°F");
+    const day = days[1]!;
+    const icon = day.querySelector('[data-slot="weather-summary-icon"]')!.getBoundingClientRect();
+    const label = within(day).getByText("Sat").getBoundingClientRect();
+    await expect(icon.top + icon.height / 2).toBeCloseTo(label.top + label.height / 2);
   },
 };
 

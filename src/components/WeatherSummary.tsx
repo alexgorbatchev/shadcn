@@ -101,16 +101,18 @@ function WeatherSummary({
       {
         className: cn(
           "flex min-w-0 text-foreground",
-          isCompact ? "flex-col items-center gap-1 text-center" : "items-center gap-panel-sm",
+          isCompact ? "flex-col items-center gap-1 text-center" : "items-start gap-panel-sm",
           className,
         ),
         children: (
           <>
-            <ConditionIcon
-              aria-hidden="true"
-              data-slot="weather-summary-icon"
-              className={cn("shrink-0 text-muted-foreground", isCompact ? "size-6" : "size-8")}
-            />
+            <span className={cn("flex shrink-0 items-center", !isCompact && "h-[1lh] text-sm")}>
+              <ConditionIcon
+                aria-hidden="true"
+                data-slot="weather-summary-icon"
+                className={cn("text-muted-foreground", isCompact ? "size-6" : "size-[1lh]")}
+              />
+            </span>
             <div className={cn("flex min-w-0 flex-col gap-0.5", isCompact && "items-center")}>
               <div className="text-sm font-medium break-words">{label}</div>
               <div className={cn("text-sm text-muted-foreground", isCompact && "sr-only")}>{conditionLabel}</div>

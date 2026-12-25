@@ -1,6 +1,6 @@
 import { useState, type ComponentProps, type ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, within } from "storybook/test";
+import { expect, fn, waitFor, within } from "storybook/test";
 import { Toolbar } from "../../Toolbar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../Select";
 import { ToolbarToggleChip, type ToggleChipPressed } from "../../ToolbarToggleChip";
@@ -120,8 +120,11 @@ export const DisabledWithReason: Story = {
   play: async ({ canvasElement, userEvent, args }) => {
     const canvas = within(canvasElement);
     const chip = canvas.getByRole("button", { name: "Dark" });
-    chip.focus();
+    const restingBorder = getComputedStyle(chip).borderTopColor;
+    await userEvent.tab();
     await expect(chip).toHaveFocus();
+    await waitFor(() => expect(getComputedStyle(chip).borderTopColor).not.toBe(restingBorder));
+    await expect(getComputedStyle(chip).borderTopStyle).toBe("dashed");
     await expect(chip).toHaveAccessibleDescription("One track at a time for now");
     await userEvent.keyboard("{Enter}");
     await userEvent.click(chip);

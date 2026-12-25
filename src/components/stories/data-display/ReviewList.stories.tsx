@@ -16,16 +16,21 @@ function ReviewListExample({ canHold = false }: { canHold?: boolean }): ReactEle
     id: title,
     isIncluded: included.has(title),
     checkboxLabel: `Include ${title}`,
-    content: <span>{`${title} · Minimal → Tech House`}</span>,
+    content: (
+      <span className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-x-3">
+        <span className="font-medium wrap-break-word">{title}</span>
+        <span className="text-muted-foreground wrap-break-word">Minimal → Tech House</span>
+      </span>
+    ),
     cells: [
-      <Button key="details" size="sm" variant="ghost" tabIndex={-1}>
+      <Button key="details" size="sm" variant="ghost" aria-label={`Details for ${title}`} tabIndex={-1}>
         <InfoIcon aria-hidden="true" data-icon="inline-start" />
-        {`Details for ${title}`}
+        Details
       </Button>,
     ],
   }));
   return (
-    <div className="flex w-[480px] flex-col gap-2">
+    <div className="flex w-full max-w-[480px] flex-col gap-2">
       {canHold && (
         <Button onClick={() => setHeld(!isHeld)}>
           {isHeld ? (
@@ -71,14 +76,14 @@ function includedTitles(canvasElement: HTMLElement): string {
 }
 
 function cellOf(canvasElement: HTMLElement, title: string): HTMLElement | null {
-  return within(canvasElement).getByText(`${title} · Minimal → Tech House`).closest("[role='gridcell']");
+  return within(canvasElement).getByText(title).closest("[role='gridcell']");
 }
 
 /** A click only moves the cursor; the tick, Mod+click and Shift change what the plan includes. */
 export const PointerGestures: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByText("Signal Path · Minimal → Tech House"));
+    await userEvent.click(canvas.getByText("Signal Path"));
     await expect(includedTitles(canvasElement)).toBe(TITLES.join(", "));
     await expect(cellOf(canvasElement, "Signal Path")).toHaveFocus();
     // The tick toggles its row and makes it the anchor.
@@ -86,12 +91,12 @@ export const PointerGestures: Story = {
     await expect(canvas.getByRole("checkbox", { name: "Include Signal Path" })).not.toBeChecked();
     // Shift+click sets the range from the anchor to the anchor's state: excluded.
     await userEvent.keyboard("{Shift>}");
-    await userEvent.click(canvas.getByText("Night Groove · Minimal → Tech House"));
+    await userEvent.click(canvas.getByText("Night Groove"));
     await userEvent.keyboard("{/Shift}");
     await expect(includedTitles(canvasElement)).toBe("Undertow Signal, Glass Steps");
     // Mod+click toggles one row.
     await userEvent.keyboard("{Control>}");
-    await userEvent.click(canvas.getByText("Harbour Lights · Minimal → Tech House"));
+    await userEvent.click(canvas.getByText("Harbour Lights"));
     await userEvent.keyboard("{/Control}");
     await expect(canvas.getByRole("checkbox", { name: "Include Harbour Lights" })).toBeChecked();
     // Leaving a row out quiets its text, not its button, which still works.
@@ -111,7 +116,7 @@ async function expectAlignedRow(canvasElement: HTMLElement): Promise<void> {
   const checkbox = within(canvasElement).getByRole("checkbox", { name: "Include Undertow Signal" });
   if (!cell) throw new Error("Expected a content cell");
   const text = document.createRange();
-  text.selectNodeContents(within(cell).getByText(/^Undertow Signal/));
+  text.selectNodeContents(within(cell).getByText("Undertow Signal"));
   const line = text.getClientRects()[0];
   if (!line) throw new Error("Expected a line of text");
   const box = checkbox.getBoundingClientRect();
@@ -121,7 +126,19 @@ async function expectAlignedRow(canvasElement: HTMLElement): Promise<void> {
 
 export const Comfortable: Story = {
   globals: { density: "comfortable" },
-  play: async ({ canvasElement }) => expectAlignedRow(canvasElement),
+  play: async ({ canvasElement }) => {
+    await expectAlignedRow(canvasElement);
+    const canvas = within(canvasElement);
+    const changes = canvas.getAllByText("Minimal → Tech House");
+    const actions = canvas.getAllByRole("button", { name: /^Details for / });
+    for (const change of changes) {
+      await expect(change.getBoundingClientRect().left).toBeCloseTo(changes[0]!.getBoundingClientRect().left);
+    }
+    for (const action of actions) {
+      await expect(action).toHaveTextContent("Details");
+      await expect(action.getBoundingClientRect().left).toBeCloseTo(actions[0]!.getBoundingClientRect().left);
+    }
+  },
 };
 
 export const Compact: Story = {
@@ -181,9 +198,9 @@ export const HeldTicks: Story = {
     await expect(second.closest("[role='gridcell']")).toHaveFocus();
     await userEvent.click(second);
     await userEvent.keyboard("{Control>}");
-    await userEvent.click(canvas.getByText("Harbour Lights · Minimal → Tech House"));
+    await userEvent.click(canvas.getByText("Harbour Lights"));
     await userEvent.keyboard("{/Control}{Shift>}");
-    await userEvent.click(canvas.getByText("Night Groove · Minimal → Tech House"));
+    await userEvent.click(canvas.getByText("Night Groove"));
     await userEvent.keyboard("{/Shift}");
     await expect(includedTitles(canvasElement)).toBe(TITLES.slice(1).join(", "));
 

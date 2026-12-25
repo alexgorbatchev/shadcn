@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within } from "storybook/test";
 import { StatCard } from "../../StatCard";
+import { ButtonLink } from "../../ButtonLink";
 const meta: Meta<typeof StatCard> = {
   title: "@alexgorbatchev/shadcn/components/data-display/StatCard",
   component: StatCard,
@@ -11,7 +12,11 @@ const meta: Meta<typeof StatCard> = {
     change: "+12%",
     changeIntent: "positive",
     description: "Compared with the previous month.",
-    children: <a href="#revenue">View revenue report</a>,
+    children: (
+      <ButtonLink href="#revenue" size="inline" variant="link" className="underline">
+        View revenue report
+      </ButtonLink>
+    ),
   },
 };
 export default meta;

@@ -1,32 +1,40 @@
 import { CheckIcon, PlayIcon } from "lucide-react";
+import { useId } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { AnalyticsProvider, AnalyticsScope } from "../../analytics/index.js";
 import { Button } from "../../Button.js";
 import { Input } from "../../Input.js";
+import { Field, FieldLabel } from "../../Field.js";
 
 const meta: Meta<typeof AnalyticsProvider> = {
   title: "@alexgorbatchev/shadcn/components/providers/AnalyticsProvider",
   component: AnalyticsProvider,
   tags: ["autodocs", "test"],
   args: { transport: { track: fn() }, enabled: true },
-  render: (args) => (
-    <AnalyticsProvider {...args}>
-      <AnalyticsScope name="preferences" properties={{ surface: "settings" }}>
-        <div className="grid max-w-sm gap-3">
-          <Input aria-label="Display name" analytics={{ id: "display-name" }} />
-          <Button analytics={{ id: "save-preferences" }}>
-            <CheckIcon data-icon="inline-start" />
-            Save preferences
-          </Button>
-          <Button analytics={false} variant="outline">
-            <PlayIcon data-icon="inline-start" />
-            Untracked action
-          </Button>
-        </div>
-      </AnalyticsScope>
-    </AnalyticsProvider>
-  ),
+  render: (args) => {
+    const inputId = useId();
+    return (
+      <AnalyticsProvider {...args}>
+        <AnalyticsScope name="preferences" properties={{ surface: "settings" }}>
+          <div className="grid max-w-sm gap-3">
+            <Field>
+              <FieldLabel htmlFor={inputId}>Display name</FieldLabel>
+              <Input id={inputId} analytics={{ id: "display-name" }} />
+            </Field>
+            <Button analytics={{ id: "save-preferences" }}>
+              <CheckIcon data-icon="inline-start" />
+              Save preferences
+            </Button>
+            <Button analytics={false} variant="outline">
+              <PlayIcon data-icon="inline-start" />
+              Untracked action
+            </Button>
+          </div>
+        </AnalyticsScope>
+      </AnalyticsProvider>
+    );
+  },
 };
 export default meta;
 type Story = StoryObj<typeof AnalyticsProvider>;

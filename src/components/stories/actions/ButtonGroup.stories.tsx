@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { PlayIcon, SendIcon, XIcon } from "lucide-react";
 import type { Separator } from "@base-ui/react/separator";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
@@ -211,6 +212,7 @@ export const NestedInputGroup: Story = {
           <ButtonGroup {...args} aria-label="Message composer">
             <ButtonGroup aria-label="Message actions">
               <Button variant="outline" onClick={() => setMessage("")}>
+                <XIcon aria-hidden="true" data-icon="inline-start" />
                 Clear
               </Button>
             </ButtonGroup>
@@ -219,6 +221,7 @@ export const NestedInputGroup: Story = {
                 <InputGroupInput aria-label="Message" value={message} onValueChange={setMessage} />
                 <InputGroupAddon align="inline-end" aria-label="Send action">
                   <InputGroupButton disabled={!message} onClick={() => setSent(message)}>
+                    <SendIcon aria-hidden="true" data-icon="inline-start" />
                     Send
                   </InputGroupButton>
                 </InputGroupAddon>
@@ -363,6 +366,7 @@ export const WithSelect: Story = {
         </SelectContent>
       </Select>
       <Button variant="outline" onClick={onSave}>
+        <PlayIcon aria-hidden="true" data-icon="inline-start" />
         Run
       </Button>
     </ButtonGroup>

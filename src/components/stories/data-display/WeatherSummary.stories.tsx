@@ -87,11 +87,11 @@ export const ProbabilityClamped: Story = {
 
 export const AllConditions: Story = {
   render: (args) => (
-    <>
+    <div className="flex flex-col gap-panel-sm">
       {CONDITIONS.map((condition) => (
         <WeatherSummary key={condition} {...args} label={condition} condition={condition} />
       ))}
-    </>
+    </div>
   ),
   play: async ({ canvasElement }) => {
     const icons = [...canvasElement.querySelectorAll("[data-slot=weather-summary-icon]")];

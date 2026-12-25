@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { MouseEvent } from "react";
-import { BookmarkIcon, CheckIcon, ClockIcon } from "lucide-react";
+import { BookmarkIcon, CheckIcon, ClipboardCheckIcon, ClockIcon } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Badge } from "../../Badge";
 import { Spinner } from "../../Spinner";
@@ -96,6 +96,7 @@ export const NativeAction: Story = {
   args: { onClick: fn(), ref: fn() },
   render: (args) => (
     <Badge {...args} render={<button type="button" ref={renderedRef} onClick={renderedAction} />}>
+      <ClipboardCheckIcon aria-hidden="true" data-icon="inline-start" />
       Review status
     </Badge>
   ),

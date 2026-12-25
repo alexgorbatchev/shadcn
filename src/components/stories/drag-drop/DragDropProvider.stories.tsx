@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { MoveIcon } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { useState, type ReactElement } from "react";
 import { DragDropProvider } from "../../DragDropProvider";
@@ -26,7 +27,10 @@ function Example(): ReactElement {
         >
           Drop here
         </DropTarget>
-        <Button onClick={() => setResult("Item moved")}>Move item without dragging</Button>
+        <Button onClick={() => setResult("Item moved")}>
+          <MoveIcon aria-hidden="true" data-icon="inline-start" />
+          Move item without dragging
+        </Button>
         <output aria-label="Drop result">{result}</output>
       </div>
     </DragDropProvider>

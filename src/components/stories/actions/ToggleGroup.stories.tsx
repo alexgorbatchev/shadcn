@@ -6,6 +6,7 @@ import { Field, FieldLabel, FieldDescription } from "../../Field";
 import { useState } from "react";
 import { AnalyticsProvider } from "../../analytics/index.js";
 import { Button } from "../../Button.js";
+import { CheckIcon } from "lucide-react";
 
 const trackRequiredChange = fn();
 const submitRequiredForm = fn();
@@ -98,6 +99,7 @@ export const RequiredControlled: Story = {
     const [value, setValue] = useState<[string]>(["bold"]);
     return (
       <form
+        className="flex flex-col items-start gap-3"
         onSubmit={(event) => {
           event.preventDefault();
           submitRequiredForm(value);
@@ -118,7 +120,10 @@ export const RequiredControlled: Story = {
           <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
           <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
         </ToggleGroup>
-        <Button type="submit">Apply formatting</Button>
+        <Button type="submit">
+          <CheckIcon aria-hidden="true" data-icon="inline-start" />
+          Apply formatting
+        </Button>
       </form>
     );
   },

@@ -167,7 +167,7 @@ export const Sizes: Story = {
 
 export const CompactDensity: Story = {
   render: (args) => (
-    <div className="flex items-center gap-4">
+    <div className="flex flex-wrap items-center gap-4">
       <ButtonLink {...args} density="compact">
         Compact link
       </ButtonLink>
@@ -336,7 +336,7 @@ export const FullWidthStartAligned: Story = {
   args: { fullWidth: true, align: "start", variant: "outline", children: "Open settings" },
   decorators: [
     (Story) => (
-      <section aria-label="Link area" className="w-96">
+      <section aria-label="Link area" className="w-full max-w-96">
         <Story />
       </section>
     ),

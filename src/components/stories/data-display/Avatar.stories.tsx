@@ -246,7 +246,7 @@ export const Dropdown: Story = {
   render: (args) => (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="ghost" aria-label="Account menu" />}>
-        <Avatar>
+        <Avatar size="control">
           <AvatarImage src={fixture_avatarImage} alt="Alex" />
           <AvatarFallback>AG</AvatarFallback>
         </Avatar>
@@ -262,7 +262,12 @@ export const Dropdown: Story = {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
     const trigger = canvas.getByRole("button", { name: "Account menu" });
-    await expect(await canvas.findByRole("img", { name: "Alex" })).toBeVisible();
+    const image = await canvas.findByRole("img", { name: "Alex" });
+    await expect(image).toBeVisible();
+    const buttonBounds = trigger.getBoundingClientRect();
+    const imageBounds = image.getBoundingClientRect();
+    await expect(imageBounds.top).toBeGreaterThan(buttonBounds.top);
+    await expect(imageBounds.bottom).toBeLessThan(buttonBounds.bottom);
     await userEvent.tab();
     await expect(trigger).toHaveFocus();
     await userEvent.keyboard("{ArrowDown}");

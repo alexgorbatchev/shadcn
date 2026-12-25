@@ -2,7 +2,16 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button, buttonVariants } from "../../Button";
 import { expect, fn, waitFor, within } from "storybook/test";
 
-import { ArrowRightIcon, BookmarkIcon, ChevronDownIcon, RefreshCwIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  BookmarkIcon,
+  ChevronDownIcon,
+  ImportIcon,
+  LockOpenIcon,
+  RefreshCwIcon,
+  SendIcon,
+  XIcon,
+} from "lucide-react";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible";
 import { Alert, AlertDescription } from "../../Alert";
 import { Kbd } from "../../Kbd";
@@ -20,17 +29,23 @@ const submitted = fn((event: FormEvent<HTMLFormElement>) => event.preventDefault
 function DisabledReasonForm({ onClick }: Pick<ComponentProps<typeof Button>, "onClick">): ReactElement {
   const [isProtected, setProtected] = useState(true);
   return (
-    <form onSubmit={submitted}>
+    <form onSubmit={submitted} className="flex flex-col gap-control-gap">
       <p id="import-guidance">Choose audio files to import.</p>
-      <Button
-        type="submit"
-        disabledReason={isProtected ? disabledReason : undefined}
-        aria-describedby="import-guidance"
-        onClick={onClick}
-      >
-        Import tracks
-      </Button>
-      <Button onClick={() => setProtected(false)}>Enable import</Button>
+      <div className="flex flex-wrap gap-3">
+        <Button
+          type="submit"
+          disabledReason={isProtected ? disabledReason : undefined}
+          aria-describedby="import-guidance"
+          onClick={onClick}
+        >
+          <ImportIcon aria-hidden="true" data-icon="inline-start" />
+          Import tracks
+        </Button>
+        <Button type="button" onClick={() => setProtected(false)}>
+          <LockOpenIcon aria-hidden="true" data-icon="inline-start" />
+          Enable import
+        </Button>
+      </div>
     </form>
   );
 }
@@ -546,14 +561,14 @@ export const ContentHeight: Story = {
   args: { size: "content", variant: "outline", align: "start", fullWidth: true },
   decorators: [
     (Story) => (
-      <section aria-label="Choice area" className="w-96">
+      <section aria-label="Choice area" className="w-full max-w-96">
         <Story />
       </section>
     ),
   ],
   render: (args) => (
     <Button {...args}>
-      <span className="flex flex-col items-start">
+      <span className="flex min-w-0 flex-col items-start">
         <span>Use selected context</span>
         <span>Include the current page and annotations</span>
       </span>
@@ -586,7 +601,10 @@ export const OutlineInsideDestructiveAlert: Story = {
         <AlertDescription>
           <div className="flex flex-col items-start gap-2">
             <p>Could not deliver the update.</p>
-            <Button {...args} />
+            <Button {...args}>
+              <RefreshCwIcon aria-hidden="true" data-icon="inline-start" />
+              {args.children}
+            </Button>
           </div>
         </AlertDescription>
       </Alert>
@@ -607,11 +625,13 @@ export const OutlineInsideDestructiveAlert: Story = {
 /** Solid primary and outline xs buttons match height edge-to-edge, and Kbd adapts cleanly inside solid xs buttons. */
 export const ExtraSmallPairWithKbd: Story = {
   render: () => (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
       <Button type="button" variant="outline" size="xs">
+        <XIcon aria-hidden="true" data-icon="inline-start" />
         Cancel
       </Button>
       <Button type="button" variant="default" size="xs">
+        <SendIcon aria-hidden="true" data-icon="inline-start" />
         Post comment
         <Kbd>⌘⏎</Kbd>
       </Button>
