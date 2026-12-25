@@ -13,17 +13,20 @@ export const Default: Story = {
   play: async ({ canvasElement, userEvent, args }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
-    await userEvent.click(canvas.getByRole("button", { name: "Account menu for Alex" }));
-    await userEvent.click(await page.findByRole("menuitem", { name: "Profile" }));
-    await expect(args.onAction).toHaveBeenLastCalledWith("profile");
-    await waitFor(() => expect(page.queryByRole("menu")).toBeNull());
-    await userEvent.click(canvas.getByRole("button", { name: "Account menu for Alex" }));
-    await userEvent.click(await page.findByRole("menuitem", { name: "Settings" }));
-    await expect(args.onAction).toHaveBeenLastCalledWith("settings");
-    await waitFor(() => expect(page.queryByRole("menu")).toBeNull());
-    await userEvent.click(canvas.getByRole("button", { name: "Account menu for Alex" }));
-    await userEvent.click(await page.findByRole("menuitem", { name: "Sign out" }));
-    await expect(args.onAction).toHaveBeenLastCalledWith("sign-out");
+    const trigger = canvas.getByRole("button", { name: "Account menu for Alex" });
+    for (const [name, action] of [
+      ["Profile", "profile"],
+      ["Settings", "settings"],
+      ["Sign out", "sign-out"],
+    ] as const) {
+      await userEvent.click(trigger);
+      const menu = await page.findByRole("menu");
+      await userEvent.click(within(menu).getByRole("menuitem", { name }));
+      await expect(args.onAction).toHaveBeenLastCalledWith(action);
+      // The menu can still contain clickable items during its exit transition.
+      await waitFor(() => expect(menu).not.toBeInTheDocument());
+    }
+    await expect(args.onAction).toHaveBeenCalledTimes(3);
   },
 };
 /** The avatar stays inside the button at every density, clear of its border. */
