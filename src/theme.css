@@ -62,6 +62,7 @@
   --radius-lg: var(--radius);
   --radius-xl: var(--ag-radius-xl);
   --spacing-control: var(--ag-control-h);
+  --spacing-slider: max(var(--ag-slider-thumb), var(--ag-target-min));
   --spacing-control-xs: calc(var(--ag-control-h) - 4px);
   --spacing-control-sm: calc(var(--ag-control-h) - 2px);
   --spacing-control-frame: var(--ag-control-h);
@@ -102,6 +103,7 @@
     --ag-target-min-width: auto;
     --ag-target-basis: 0%;
     --ag-control-h: 28px;
+    --ag-slider-thumb: 18px;
     --ag-control-x: 10px;
     --ag-control-y: 6px;
     --ag-switch-w: 40px;
@@ -991,6 +993,7 @@
     --ag-target-min-width: auto;
     --ag-target-basis: 0%;
     --ag-control-h: 28px;
+    --ag-slider-thumb: 18px;
     --ag-control-x: 10px;
     --ag-control-y: 6px;
     --ag-switch-w: 40px;
@@ -1021,6 +1024,7 @@
     --ag-target-min-width: auto;
     --ag-target-basis: 0%;
     --ag-control-h: 20px;
+    --ag-slider-thumb: 12px;
     --ag-control-x: 6px;
     --ag-control-y: 4px;
     --ag-switch-w: 28px;
@@ -1051,6 +1055,7 @@
     --ag-target-min-width: auto;
     --ag-target-basis: 0%;
     --ag-control-h: 34px;
+    --ag-slider-thumb: 20px;
     --ag-control-x: 12px;
     --ag-control-y: 8px;
     --ag-switch-w: 40px;
@@ -1079,6 +1084,7 @@
     --ag-target-min-width: var(--ag-target-min);
     --ag-target-basis: auto;
     --ag-control-h: 38px;
+    --ag-slider-thumb: 24px;
     --ag-control-x: 18px;
     --ag-control-y: 8px;
     --ag-switch-w: 40px;

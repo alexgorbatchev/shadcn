@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Slider } from "../../Slider";
+import { DensityProvider } from "../../DensityProvider";
 import { DirectionProvider } from "../../DirectionProvider";
 import { Button } from "../../Button";
 import { Field, FieldGroup } from "../../Field";
@@ -51,6 +52,40 @@ export const Default: Story = {
     await expect(args.onValueCommitted).toHaveBeenLastCalledWith(51, expect.objectContaining({ reason: "keyboard" }));
   },
 };
+export const Densities: Story = {
+  render: (args) => (
+    <div className="grid gap-4">
+      {(["compact", "comfortable", "desktop", "touch"] as const).map((density) => (
+        <DensityProvider key={density} density={density}>
+          <span className="capitalize">{density}</span>
+          <Slider {...args} getAriaLabel={() => density} />
+        </DensityProvider>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = await getSliderCanvas(canvasElement);
+    for (const [name, size] of Object.entries({ compact: 12, comfortable: 18, desktop: 20, touch: 24 })) {
+      const input = canvas.getByRole("slider", { name });
+      const thumb = input.closest("[data-slot=slider-thumb]") as HTMLElement;
+      const bounds = thumb.getBoundingClientRect();
+      await expect(bounds.width).toBe(size);
+      await expect(bounds.height).toBe(size);
+      const root = input.closest("[data-slot=slider]") as HTMLElement;
+      await expect(root.getBoundingClientRect().height).toBeGreaterThanOrEqual(name === "touch" ? 44 : size);
+      if (name === "touch") {
+        const x = bounds.left + bounds.width / 2;
+        const y = bounds.top + bounds.height / 2;
+        await expect(canvasElement.ownerDocument.elementFromPoint(x + 21, y - 21)).toBe(thumb);
+      }
+      await userEvent.tab();
+      await userEvent.keyboard("{End}");
+      await waitFor(() =>
+        expect(thumb.getBoundingClientRect().right).toBeCloseTo(root.getBoundingClientRect().right, 0),
+      );
+    }
+  },
+};
 export const Range: Story = {
   args: { defaultValue: [25, 75], getAriaLabel: (index) => (index === 0 ? "Minimum volume" : "Maximum volume") },
   play: async ({ canvasElement, userEvent, args }) => {
@@ -99,13 +134,16 @@ export const Stepped: Story = {
   },
 };
 export const Vertical: Story = {
-  args: { orientation: "vertical", className: "h-48" },
+  args: { orientation: "vertical", className: "h-48 w-fit", density: "touch" },
   play: async ({ canvasElement, userEvent }) => {
     const input = (await getSliderCanvas(canvasElement)).getByRole("slider", { name: "Volume" });
     const root = input.closest("[data-slot=slider]") as HTMLElement;
     const track = root.querySelector("[data-slot=slider-track]") as HTMLElement;
     await expect(track.getBoundingClientRect().width).toBe(4);
     await expect(track.getBoundingClientRect().height).toBe(192);
+    const thumb = root.querySelector("[data-slot=slider-thumb]") as HTMLElement;
+    await expect(thumb.getBoundingClientRect().width).toBe(24);
+    await expect(root.getBoundingClientRect().width).toBeGreaterThanOrEqual(44);
     await expect(input).toHaveAttribute("aria-orientation", "vertical");
     await userEvent.tab();
     await userEvent.keyboard("{ArrowUp}");
