@@ -11,6 +11,7 @@ const meta: Meta<typeof DashboardLayout> = {
   title: "@alexgorbatchev/shadcn/components/layout/DashboardLayout",
   component: DashboardLayout,
   tags: ["autodocs", "test"],
+  argTypes: { actions: { control: false }, children: { control: false }, footer: { control: false } },
   parameters: { layout: "padded" },
   args: {
     title: "Overview",

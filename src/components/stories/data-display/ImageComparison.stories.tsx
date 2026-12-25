@@ -137,6 +137,8 @@ const meta: Meta<typeof ImageComparison> = {
     onShowDifferencesChange: fn(),
   },
   argTypes: {
+    before: { control: false, description: `Before image. Example: ${BEFORE_ALT}.` },
+    after: { control: false, description: `After image. Example: ${AFTER_ALT}.` },
     defaultMode: { control: "inline-radio", options: ["toggle", "swipe", "side-by-side"] },
     defaultOrientation: { control: "inline-radio", options: ["horizontal", "vertical"] },
     defaultZoom: { control: "inline-radio", options: ["fit", 1, 2] },

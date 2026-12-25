@@ -2,11 +2,16 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button, buttonVariants } from "../../Button";
 import { expect, fn, waitFor, within } from "storybook/test";
 
-import { ArrowRightIcon, BookmarkIcon, RefreshCwIcon, SaveIcon } from "lucide-react";
+import { ArrowRightIcon, BookmarkIcon, ChevronDownIcon, RefreshCwIcon } from "lucide-react";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible";
 import { Alert, AlertDescription } from "../../Alert";
 import { Kbd } from "../../Kbd";
 import { Input } from "../../Input";
-import { focusIndicatorContrasts, minimumBoundaryContrast } from "../../../../.storybook/controlBoundary";
+import {
+  boundaryContrast,
+  focusIndicatorContrasts,
+  minimumBoundaryContrast,
+} from "../../../../.storybook/controlBoundary";
 import { useState, type ReactElement, type FormEvent, type ComponentProps } from "react";
 
 const disabledReason = "Close the editor before importing tracks.";
@@ -34,15 +39,7 @@ const meta: Meta<typeof Button> = {
   title: "@alexgorbatchev/shadcn/components/actions/Button",
   component: Button,
   tags: ["autodocs", "test"],
-  args: {
-    children: (
-      <>
-        <SaveIcon aria-hidden data-icon="inline-start" />
-        Save changes
-      </>
-    ),
-    onClick: fn(),
-  },
+  args: { children: "Save changes", onClick: fn() },
   argTypes: {
     variant: {
       control: "select",
@@ -96,23 +93,34 @@ export const HoverPrimaryLight: Story = {
 export const Outline: Story = { tags: ["visual"], ...Default, args: { variant: "outline" } };
 export const Secondary: Story = { ...Default, args: { variant: "secondary" } };
 export const Ghost: Story = { ...Default, args: { variant: "ghost" } };
+/** The surrounding header supplies the frame. The button stays transparent even when expanded. */
 export const Plain: Story = {
   args: {
     variant: "plain",
     size: "icon",
     hitArea: "large",
     "aria-label": "Bookmarks",
-    "aria-expanded": true,
     children: <BookmarkIcon aria-hidden />,
   },
+  render: (args) => (
+    <Collapsible defaultOpen>
+      <div className="flex w-fit rounded-sm border border-input">
+        <CollapsibleTrigger render={<Button {...args} />} />
+      </div>
+      <CollapsibleContent className="pt-2 text-sm">No bookmarks yet.</CollapsibleContent>
+    </Collapsible>
+  ),
   play: async ({ canvasElement, args, userEvent }) => {
     const button = within(canvasElement).getByRole("button");
+    await expect(button).toHaveAttribute("aria-expanded", "true");
+    await expect(boundaryContrast(button)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
     await expect(getComputedStyle(button).backgroundColor).toBe("rgba(0, 0, 0, 0)");
     await userEvent.hover(button);
     await waitFor(() => expect(button.getAnimations()).toHaveLength(0));
     await expect(getComputedStyle(button).backgroundColor).toBe("rgba(0, 0, 0, 0)");
     await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledTimes(1);
+    await expect(button).toHaveAttribute("aria-expanded", "false");
     await userEvent.unhover(button);
     await userEvent.tab();
     await userEvent.tab({ shift: true });

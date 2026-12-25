@@ -13,3 +13,28 @@
 #storybook-docs {
   isolation: isolate;
 }
+
+/* Scroll the controls together with their reset button. Storybook positions the
+   button against the table's parent, which must be as wide as the columns. */
+#storybook-docs .sbdocs-content div:has(> div > .docblock-argstable) {
+  overflow-x: auto;
+  padding-inline: 2px;
+}
+
+#storybook-docs .sbdocs-content div:has(> .docblock-argstable) {
+  min-width: min-content;
+}
+
+#storybook-docs .docblock-argstable {
+  min-width: 38rem;
+}
+
+#storybook-docs .docblock-argstable td {
+  overflow-wrap: anywhere;
+}
+
+@media (width < 40rem) {
+  #storybook-docs .sbdocs-wrapper {
+    padding: 2rem 1rem;
+  }
+}

@@ -10,7 +10,7 @@ import {
   EllipsisIcon,
   FileTextIcon,
   ItalicIcon,
-  MessageSquareIcon,
+  ReplyIcon,
   MessageSquarePlusIcon,
   RulerIcon,
   ScanTextIcon,
@@ -203,7 +203,7 @@ function SiblingHeightDetection(): ReactElement {
   return (
     <div className="flex flex-col gap-3 p-panel">
       {/* Toggle Close between the matching small size and the larger default size. */}
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <Button size="sm">
           <SendIcon data-icon="inline-start" />
           Post comment
@@ -243,11 +243,11 @@ export const GroupSizeSharesOneHeight: Story = {
     <ButtonGroup size="sm" aria-label="Comment actions">
       <Button>
         <MessageSquarePlusIcon data-icon="inline-start" />
-        Comment on whole page
+        Comment
       </Button>
       <Button variant="outline">
-        <MessageSquareIcon data-icon="inline-start" />
-        Comment on…
+        <ReplyIcon data-icon="inline-start" />
+        Reply
       </Button>
       <Button variant="outline" size="icon-sm" aria-label="More">
         <EllipsisIcon />

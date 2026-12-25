@@ -243,6 +243,65 @@ test("standalone Docs keeps control boundary demonstrations interactive without 
   }
 }, 30_000);
 
+test("inline Docs checks leave neighbouring examples interactive", async () => {
+  if (!browser) throw new Error("Preview browser was not started");
+  const page = await browser.newPage();
+  page.setDefaultTimeout(10_000);
+  try {
+    for (const [component, example] of [
+      ["actions-button", "plain"],
+      ["forms-controlboundaries", "borderless-text-buttons-are-reported"],
+    ]) {
+      const prefix = `alexgorbatchev-shadcn-components-${component}`;
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=${prefix}--docs`);
+      const button = page.locator(`#story--${prefix}--${example}`).getByRole("button").first();
+      await button.waitFor();
+      await button.click();
+      await page.locator(`#story--${prefix}--default`).getByRole("button").first().waitFor();
+      expect(
+        await page
+          .locator(".docs-story")
+          .filter({ hasText: /^(?:Assertion|Type|Reference)?Error:/ })
+          .count(),
+      ).toBe(0);
+    }
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+test("Docs keeps wide controls inside the table on small and large screens", async () => {
+  if (!browser) throw new Error("Preview browser was not started");
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  page.setDefaultTimeout(10_000);
+  try {
+    for (const [component, width] of [
+      ["forms-input", 390],
+      ["data-display-imagecomparison", 1152],
+      ["layout-pageheader", 1152],
+    ] as const) {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-${component}--docs`);
+      const table = page.locator(".docblock-argstable");
+      await table.getByRole("cell").first().waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
+      expect(await table.innerText()).not.toMatch(/data:image|\$\$typeof/);
+      const reset = page.getByRole("button", { name: "Reset controls", exact: true });
+      await reset.scrollIntoViewIfNeeded();
+      expect(await page.evaluate(() => window.scrollX)).toBe(0);
+      const heading = await table.getByRole("columnheader", { name: "Control", exact: true }).boundingBox();
+      const icon = await reset.boundingBox();
+      if (!heading || !icon) throw new Error("Missing Docs controls header");
+      expect(icon.x).toBeGreaterThan(heading.x);
+      expect(icon.x + icon.width).toBeLessThanOrEqual(heading.x + heading.width);
+      await reset.click();
+    }
+  } finally {
+    await page.close();
+  }
+}, 45_000);
+
 test("standalone native thread renders and accepts its composer draft", async () => {
   await checkStory(
     "alexgorbatchev-shadcn-components-assistant-ui-native-conversations-thread--bottom-composer",

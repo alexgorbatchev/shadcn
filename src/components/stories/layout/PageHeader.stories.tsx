@@ -17,6 +17,7 @@ const meta: Meta<typeof PageHeader> = {
   title: "@alexgorbatchev/shadcn/components/layout/PageHeader",
   component: PageHeader,
   tags: ["autodocs", "test"],
+  argTypes: { actions: { control: false }, breadcrumbs: { control: false } },
   args: {
     title: "Projects",
     description: "Manage your team's work.",

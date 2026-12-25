@@ -4,6 +4,7 @@ import { ThemedDocsContainer } from "./components/ThemedDocsContainer";
 import { expect } from "storybook/test";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
 import { DEFAULT_THEME_PRESET, THEME_PRESETS } from "../src/theme/constants";
+import { PortalProvider } from "../src/components/PortalProvider";
 import { findBorderlessTextButtons } from "./controlBoundary";
 import { findMismatchedSiblingHeights } from "./controlHeights";
 import "./preview.css";
@@ -91,7 +92,13 @@ const preview: Preview = {
             : "comfortable"
         }
       >
-        <Story />
+        {context.viewMode === "docs" ? (
+          <PortalProvider container={context.canvasElement}>
+            <Story />
+          </PortalProvider>
+        ) : (
+          <Story />
+        )}
       </PreviewFrame>
     ),
   ],
