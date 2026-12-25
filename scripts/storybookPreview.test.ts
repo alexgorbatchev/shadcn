@@ -333,16 +333,18 @@ test("Docs keeps long imports and heading links in view on phones", async () => 
   const page = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: "reduce" });
   page.setDefaultTimeout(10_000);
   try {
-    await page.goto(`${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-media-audioplayer--docs`);
-    const link = page.getByRole("link", { name: "Copy heading URL to address bar" }).first();
-    await link.waitFor();
-    await page.evaluate(() => document.fonts.ready);
-    await link.focus();
-    const box = await link.boundingBox();
-    if (!box) throw new Error("Missing Docs heading link");
-    expect(box.x).toBeGreaterThanOrEqual(2);
-    expect(box.x + box.width).toBeLessThanOrEqual(318);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    for (const id of ["components-media-audioplayer", "compositions-typeset"]) {
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-${id}--docs`);
+      const link = page.getByRole("link", { name: "Copy heading URL to address bar" }).first();
+      await link.waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      await link.focus();
+      const box = await link.boundingBox();
+      if (!box) throw new Error("Missing Docs heading link");
+      expect(box.x).toBeGreaterThanOrEqual(2);
+      expect(box.x + box.width).toBeLessThanOrEqual(318);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    }
   } finally {
     await page.close();
   }

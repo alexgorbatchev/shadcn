@@ -456,8 +456,8 @@
   background: var(--muted);
   padding: 1rem;
   font: 13px/1.7 var(--ag-font-mono);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
+  white-space: pre;
+  overflow-x: auto;
 }
 .crumbs,
 .resource-links {

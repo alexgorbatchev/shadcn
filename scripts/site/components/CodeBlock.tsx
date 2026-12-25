@@ -13,7 +13,7 @@ export function CodeBlock({ label, code }: ICodeBlockProps): ReactElement {
         <span>{label}</span>
         <CopyButton size="icon" hitArea="large" variant="ghost" label={`Copy ${label}`} value={code} />
       </div>
-      <pre>
+      <pre tabIndex={0} role="region" aria-label={`${label} code`}>
         <code>{code}</code>
       </pre>
     </div>

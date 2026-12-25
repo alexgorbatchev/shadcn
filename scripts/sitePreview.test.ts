@@ -447,6 +447,24 @@ test("keyboard search opens an interactive example with code, imports and the ag
     expect(await save.locator("svg").isVisible()).toBe(true);
     await page.getByRole("tab", { name: "Code" }).click();
     const snippet = await copy(page, "Copy Default");
+    const desktop = page.viewportSize()!;
+    await page.setViewportSize({ width: 390, height: 844 });
+    const example = page.getByRole("tabpanel", { name: "Code" }).locator("pre");
+    const dimensions = await example.evaluate((block) => {
+      const line = parseFloat(getComputedStyle(block).lineHeight);
+      const range = document.createRange();
+      range.selectNodeContents(block.querySelector("code")!);
+      return {
+        lines: Math.round(range.getBoundingClientRect().height / line),
+        overflow: document.documentElement.scrollWidth - innerWidth,
+      };
+    });
+    expect(dimensions.overflow).toBe(0);
+    expect(dimensions.lines).toBe(snippet.trimEnd().split("\n").length);
+    await example.focus();
+    await page.keyboard.press("ArrowRight");
+    await page.waitForFunction((block) => block && block.scrollLeft > 0, await example.elementHandle());
+    await page.setViewportSize(desktop);
     expect(snippet).toContain('import { Button } from "@alexgorbatchev/shadcn";');
     expect(snippet).toContain('import { SaveIcon } from "lucide-react";');
     expect(snippet).toContain('<SaveIcon aria-hidden data-icon="inline-start" />');
