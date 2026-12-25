@@ -41,7 +41,7 @@ export function MemoryChips({ chips, onForget, ...props }: IMemoryChipsProps): J
             )}
           >
             <span className="min-w-0 break-words">
-              <span className="text-muted-foreground">{MEMORY_CHANGE_LABEL[chip.change]}: </span>
+              <span className="font-medium text-foreground">{MEMORY_CHANGE_LABEL[chip.change]}: </span>
               {chip.text}
             </span>
             {onForget && (

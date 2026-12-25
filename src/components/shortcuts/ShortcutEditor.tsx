@@ -186,7 +186,10 @@ export function ShortcutEditorPanel(): ReactElement {
   };
 
   return (
-    <div data-slot="shortcut-editor" className="flex min-h-0 flex-1 flex-col gap-panel">
+    <div
+      data-slot="shortcut-editor"
+      className="flex min-h-0 flex-1 flex-col gap-panel pe-[max(0px,1rem-var(--ag-panel-padding))]"
+    >
       {presets.length > 0 && (
         <Field orientation="horizontal">
           <FieldLabel htmlFor={presetFieldId}>Shortcuts to start from</FieldLabel>
@@ -214,9 +217,9 @@ export function ShortcutEditorPanel(): ReactElement {
       {/* Leave space for both the thumb and a focus ring on the last action. */}
       <ScrollArea
         ref={list}
-        className="-ms-1 -me-[min(1rem,var(--ag-panel-padding))] min-h-0 flex-1 border-y border-transparent data-overflow-y-start:border-t-border data-overflow-y-end:border-b-border [&>[data-slot=scroll-area-viewport]]:scroll-py-3"
+        className="-ms-1 -me-4 min-h-0 flex-1 border-y border-transparent data-overflow-y-start:border-t-border data-overflow-y-end:border-b-border [&>[data-slot=scroll-area-viewport]]:scroll-py-3"
       >
-        <div className="flex flex-col gap-panel ps-1 pe-[min(1rem,var(--ag-panel-padding))] group-data-has-overflow-y/scroll-area:pe-4">
+        <div className="flex flex-col gap-panel ps-1 pe-4">
           {groups.map(({ heading, rows }) => (
             <section key={heading} aria-label={heading} className="flex flex-col gap-1">
               <Text render={<h3 />} size="xs" tone="muted" weight="medium">

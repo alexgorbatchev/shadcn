@@ -405,7 +405,7 @@ export const PopupInput: Story = {
     await userEvent.keyboard("{Enter}");
     const input = await body.findByRole("combobox", { name: "Filter technologies" });
     await expect(args.triggerClassName).toHaveBeenCalledWith(expect.objectContaining({ open: true, disabled: false }));
-    await expect(input).toHaveFocus();
+    await waitFor(() => expect(input).toHaveFocus());
     await userEvent.type(input, "Deno");
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(trigger).toHaveTextContent("Deno");

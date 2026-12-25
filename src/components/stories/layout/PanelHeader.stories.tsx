@@ -32,7 +32,7 @@ const meta: Meta<typeof PanelHeader> = {
             </Button>
           }
         />
-        <TooltipContent side="inline-start">
+        <TooltipContent align="end">
           Close comments <Kbd>Esc</Kbd>
         </TooltipContent>
       </Tooltip>
@@ -51,7 +51,7 @@ const meta: Meta<typeof PanelHeader> = {
     ),
   },
   render: (args) => (
-    <div className="max-w-sm border border-border p-panel">
+    <div className="mt-6 max-w-sm border border-border p-panel">
       <PanelHeader {...args} />
     </div>
   ),
@@ -85,7 +85,7 @@ export const Default: Story = {
     await waitFor(async () => {
       const popup = tooltip();
       await expect(popup).toHaveTextContent("Close comments Esc");
-      await expect(popup!.getBoundingClientRect().bottom).toBeLessThan(regionButton.getBoundingClientRect().top - 2);
+      await expect(popup!.getBoundingClientRect().bottom).toBeLessThan(heading.getBoundingClientRect().top - 2);
     });
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(tooltip()).not.toBeInTheDocument());
