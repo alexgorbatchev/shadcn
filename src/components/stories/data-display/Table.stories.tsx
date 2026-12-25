@@ -167,49 +167,57 @@ const invoiceFeatures = tableFeatures({
   sortFns: { alphanumeric: sortFn_alphanumeric },
 });
 const invoiceColumnHelper = createColumnHelper<typeof invoiceFeatures, InvoiceRecord>();
-const invoiceColumns = invoiceColumnHelper.columns([
-  invoiceColumnHelper.display({
-    id: "selection",
-    enableHiding: false,
-    enableSorting: false,
-    header: ({ table }) => (
-      <Checkbox
-        aria-label="Select page"
-        checked={table.getIsAllPageRowsSelected()}
-        indeterminate={!table.getIsAllPageRowsSelected() && table.getIsSomePageRowsSelected()}
-        onCheckedChange={(checked, details) => table.getToggleAllPageRowsSelectedHandler()(details.event)}
-      />
-    ),
-    cell: ({ row }) => (
-      <Checkbox
-        aria-label={"Select " + row.original.email}
-        checked={row.getIsSelected()}
-        disabled={!row.getCanSelect()}
-        onCheckedChange={(checked, details) => row.getToggleSelectedHandler()(details.event)}
-      />
-    ),
-  }),
-  invoiceColumnHelper.accessor("email", {
-    header: ({ column }) => (
-      <TableSortButton direction={column.getIsSorted() || undefined} onClick={column.getToggleSortingHandler()}>
-        Email
-      </TableSortButton>
-    ),
-    cell: (context) => context.getValue(),
-    filterFn: "includesString",
-    sortFn: "alphanumeric",
-  }),
-  invoiceColumnHelper.accessor("amount", {
-    header: ({ column }) => (
-      <TableSortButton direction={column.getIsSorted() || undefined} onClick={column.getToggleSortingHandler()}>
-        Amount
-      </TableSortButton>
-    ),
-    cell: (context) =>
-      new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(context.getValue()),
-    sortDescFirst: false,
-  }),
-]);
+function buildInvoiceColumns(isRtl: boolean) {
+  return invoiceColumnHelper.columns([
+    invoiceColumnHelper.display({
+      id: "selection",
+      enableHiding: false,
+      enableSorting: false,
+      header: ({ table }) => (
+        <Checkbox
+          aria-label={isRtl ? "تحديد فواتير الصفحة" : "Select page"}
+          checked={table.getIsAllPageRowsSelected()}
+          indeterminate={!table.getIsAllPageRowsSelected() && table.getIsSomePageRowsSelected()}
+          onCheckedChange={(checked, details) => table.getToggleAllPageRowsSelectedHandler()(details.event)}
+        />
+      ),
+      cell: ({ row }) => (
+        <Checkbox
+          aria-label={(isRtl ? "تحديد " : "Select ") + row.original.email}
+          checked={row.getIsSelected()}
+          disabled={!row.getCanSelect()}
+          onCheckedChange={(checked, details) => row.getToggleSelectedHandler()(details.event)}
+        />
+      ),
+    }),
+    invoiceColumnHelper.accessor("email", {
+      header: ({ column }) => (
+        <TableSortButton direction={column.getIsSorted() || undefined} onClick={column.getToggleSortingHandler()}>
+          {isRtl ? "البريد الإلكتروني" : "Email"}
+        </TableSortButton>
+      ),
+      cell: (context) => <bdi dir="ltr">{context.getValue()}</bdi>,
+      filterFn: "includesString",
+      sortFn: "alphanumeric",
+    }),
+    invoiceColumnHelper.accessor("amount", {
+      header: ({ column }) => (
+        <TableSortButton direction={column.getIsSorted() || undefined} onClick={column.getToggleSortingHandler()}>
+          {isRtl ? "المبلغ" : "Amount"}
+        </TableSortButton>
+      ),
+      cell: (context) => (
+        <bdi dir="ltr">
+          {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(context.getValue())}
+        </bdi>
+      ),
+      sortDescFirst: false,
+    }),
+  ]);
+}
+
+const invoiceColumns = buildInvoiceColumns(false);
+const rtlInvoiceColumns = buildInvoiceColumns(true);
 
 type InvoiceRowActionsProps = { invoice: InvoiceRecord };
 function InvoiceRowActions({ invoice }: InvoiceRowActionsProps): ReactElement {
@@ -221,7 +229,7 @@ function InvoiceRowActions({ invoice }: InvoiceRowActionsProps): ReactElement {
       <DropdownMenu>
         <DropdownMenuTrigger
           ref={triggerRef}
-          render={<Button variant="ghost" size="icon-sm" />}
+          render={<Button variant="outline" size="icon-sm" hitArea="large" />}
           aria-label={"Actions for " + invoice.email}
         >
           <MoreHorizontalIcon aria-hidden />
@@ -271,12 +279,21 @@ const invoiceActionColumns = invoiceColumnHelper.columns([
     cell: ({ row }) => <InvoiceRowActions invoice={row.original} />,
   }),
 ]);
-type InvoiceTableProps = ComponentProps<typeof Table> & { records?: InvoiceRecord[]; hasRowActions?: boolean };
-function InvoiceTable({ records = fixture_invoices, hasRowActions = false, ...args }: InvoiceTableProps): ReactElement {
+type InvoiceTableProps = ComponentProps<typeof Table> & {
+  records?: InvoiceRecord[];
+  hasRowActions?: boolean;
+  isRtl?: boolean;
+};
+function InvoiceTable({
+  records = fixture_invoices,
+  hasRowActions = false,
+  isRtl = false,
+  ...args
+}: InvoiceTableProps): ReactElement {
   const id = useId();
   const table = useTable({
     features: invoiceFeatures,
-    columns: hasRowActions ? invoiceActionColumns : invoiceColumns,
+    columns: isRtl ? rtlInvoiceColumns : hasRowActions ? invoiceActionColumns : invoiceColumns,
     data: records,
     getRowId: (record) => record.id,
     initialState: { pagination: { pageIndex: 0, pageSize: 2 } },
@@ -284,12 +301,18 @@ function InvoiceTable({ records = fixture_invoices, hasRowActions = false, ...ar
   const emailColumn = table.getColumn("email");
   const emailFilter = emailColumn?.getFilterValue();
   const amountColumn = table.getColumn("amount");
+  const pageRows = table.getRowModel().rows;
+  const pageSelected = pageRows.filter((row) => row.getIsSelected()).length;
+  const totalSelected = table.getSelectedRowModel().rows.length;
+  const currentPage = table.state.pagination.pageIndex + 1;
+  const pageCount = Math.max(table.getPageCount(), 1);
   return (
     <FieldGroup>
       <Field>
-        <FieldLabel htmlFor={id + "-filter"}>Filter emails</FieldLabel>
+        <FieldLabel htmlFor={id + "-filter"}>{isRtl ? "تصفية البريد الإلكتروني" : "Filter emails"}</FieldLabel>
         <Input
           id={id + "-filter"}
+          dir="ltr"
           value={typeof emailFilter === "string" ? emailFilter : ""}
           onChange={(event) => emailColumn?.setFilterValue(event.target.value)}
         />
@@ -300,10 +323,10 @@ function InvoiceTable({ records = fixture_invoices, hasRowActions = false, ...ar
           checked={amountColumn?.getIsVisible() ?? false}
           onCheckedChange={(checked) => amountColumn?.toggleVisibility(checked)}
         />
-        <FieldLabel htmlFor={id + "-visibility"}>Show amount</FieldLabel>
+        <FieldLabel htmlFor={id + "-visibility"}>{isRtl ? "إظهار المبلغ" : "Show amount"}</FieldLabel>
       </Field>
       <Table {...args}>
-        <TableCaption>Customer invoices</TableCaption>
+        <TableCaption>{isRtl ? "فواتير العملاء" : "Customer invoices"}</TableCaption>
         <TableHeader>
           {table.getHeaderGroups().map((group) => (
             <TableRow key={group.id}>
@@ -348,22 +371,36 @@ function InvoiceTable({ records = fixture_invoices, hasRowActions = false, ...ar
           )}
         </TableBody>
       </Table>
-      <output aria-label="Invoice selection">{table.getSelectedRowModel().rows.length} selected</output>
-      <output aria-label="Invoice page">
-        Page {table.state.pagination.pageIndex + 1} of {Math.max(table.getPageCount(), 1)}
-      </output>
-      <Field orientation="horizontal">
-        <Button variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>
-          <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" />
-          Previous invoices
-        </Button>
-        <Button variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
-          <ArrowRightIcon aria-hidden="true" data-icon="inline-start" />
-          Next invoices
-        </Button>
-      </Field>
+      <div className="grid gap-2 text-sm">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-muted-foreground">
+          <output aria-label={isRtl ? "صفحة الفواتير" : "Invoice page"}>
+            {isRtl ? "صفحة" : "Page"} <bdi>{currentPage}</bdi> {isRtl ? "من" : "of"} <bdi>{pageCount}</bdi>
+          </output>
+          <output aria-label={isRtl ? "الفواتير المحددة" : "Invoice selection"}>
+            {isRtl ? (
+              <>
+                المحدد في هذه الصفحة <bdi>{pageSelected}</bdi>، في كل الصفحات <bdi>{totalSelected}</bdi>
+              </>
+            ) : (
+              <>
+                {pageSelected} selected here, {totalSelected} across all pages
+              </>
+            )}
+          </output>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" disabled={!table.getCanPreviousPage()} onClick={() => table.previousPage()}>
+            <ArrowLeftIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
+            {isRtl ? "الفواتير السابقة" : "Previous invoices"}
+          </Button>
+          <Button variant="outline" disabled={!table.getCanNextPage()} onClick={() => table.nextPage()}>
+            <ArrowRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
+            {isRtl ? "الفواتير التالية" : "Next invoices"}
+          </Button>
+        </div>
+      </div>
       <Field>
-        <FieldLabel htmlFor={id + "-size"}>Invoices per page</FieldLabel>
+        <FieldLabel htmlFor={id + "-size"}>{isRtl ? "الفواتير لكل صفحة" : "Invoices per page"}</FieldLabel>
         <OptionSelect
           id={id + "-size"}
           value={String(table.state.pagination.pageSize)}
@@ -451,12 +488,21 @@ export const DataTableSelection: Story = {
     await userEvent.keyboard("{Shift>}");
     await userEvent.click(canvas.getByRole("checkbox", { name: "Select drew@example.com" }));
     await userEvent.keyboard("{/Shift}");
-    await expect(canvas.getByRole("status", { name: "Invoice selection" })).toHaveTextContent("4 selected");
+    await expect(canvas.getByRole("status", { name: "Invoice selection" })).toHaveTextContent(
+      "2 selected here, 4 across all pages",
+    );
     await expect(canvas.getByRole("checkbox", { name: "Select page" })).toBeChecked();
     await userEvent.click(canvas.getByRole("button", { name: "Previous invoices" }));
     await expect(canvas.getByRole("checkbox", { name: "Select blair@example.com" })).toBeChecked();
     await userEvent.click(canvas.getByRole("checkbox", { name: "Select page" }));
-    await expect(canvas.getByRole("status", { name: "Invoice selection" })).toHaveTextContent("2 selected");
+    await expect(canvas.getByRole("status", { name: "Invoice selection" })).toHaveTextContent(
+      "0 selected here, 2 across all pages",
+    );
+    await userEvent.click(canvas.getByRole("button", { name: "Next invoices" }));
+    await expect(canvas.getByRole("status", { name: "Invoice selection" })).toHaveTextContent(
+      "2 selected here, 2 across all pages",
+    );
+    await expect(canvas.getByRole("checkbox", { name: "Select page" })).toBeChecked();
   },
 };
 
@@ -478,16 +524,16 @@ export const DataTableCompact: Story = { ...DataTableSorting, args: { density: "
 export const DataTableRightToLeft: Story = {
   render: (args) => (
     <DirectionProvider direction="rtl">
-      <div dir="rtl">
-        <InvoiceTable {...args} />
+      <div dir="rtl" lang="ar">
+        <InvoiceTable {...args} isRtl />
       </div>
     </DirectionProvider>
   ),
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const table = canvas.getByRole("table", { name: "Customer invoices" });
-    const pageCheckbox = within(table).getByRole("checkbox", { name: "Select page" });
-    const rowCheckbox = within(table).getByRole("checkbox", { name: "Select alex@example.com" });
+    const table = canvas.getByRole("table", { name: "فواتير العملاء" });
+    const pageCheckbox = within(table).getByRole("checkbox", { name: "تحديد فواتير الصفحة" });
+    const rowCheckbox = within(table).getByRole("checkbox", { name: "تحديد alex@example.com" });
     const header = pageCheckbox.closest("th")!;
     const cell = rowCheckbox.closest("td")!;
     await expect(getComputedStyle(header).paddingInlineEnd).toBe("0px");
@@ -496,11 +542,15 @@ export const DataTableRightToLeft: Story = {
     await expect(Number.parseFloat(getComputedStyle(cell).paddingInlineStart)).toBeGreaterThan(0);
     await userEvent.click(rowCheckbox);
     await expect(pageCheckbox).toHaveAttribute("aria-checked", "mixed");
-    await expect(canvas.getByRole("status", { name: "Invoice selection" })).toHaveTextContent("1 selected");
+    await expect(canvas.getByRole("status", { name: "الفواتير المحددة" })).toHaveTextContent(
+      "المحدد في هذه الصفحة 1، في كل الصفحات 1",
+    );
     await userEvent.click(pageCheckbox);
-    await expect(canvas.getByRole("status", { name: "Invoice selection" })).toHaveTextContent("2 selected");
+    await expect(canvas.getByRole("status", { name: "الفواتير المحددة" })).toHaveTextContent(
+      "المحدد في هذه الصفحة 2، في كل الصفحات 2",
+    );
     await expect(rowCheckbox).toBeChecked();
-    await userEvent.click(canvas.getByRole("button", { name: "Next invoices" }));
+    await userEvent.click(canvas.getByRole("button", { name: "الفواتير التالية" }));
     await expect(within(table).getByRole("cell", { name: "casey@example.com" })).toBeVisible();
   },
 };

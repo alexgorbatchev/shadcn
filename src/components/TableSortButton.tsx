@@ -33,8 +33,8 @@ export function TableSortButton({
       size="inline"
       className={
         compact
-          ? "-mx-1 px-1 gap-0.5 underline decoration-muted-foreground underline-offset-2 hover:decoration-current [&>svg]:size-3"
-          : "-mx-1 px-1 underline-offset-4 hover:underline"
+          ? "-mx-1 px-1 gap-0.5 underline decoration-muted-foreground underline-offset-2 hover:decoration-current [&>svg]:size-3 focus-visible:-outline-offset-2"
+          : "-mx-1 px-1 underline-offset-4 hover:underline focus-visible:-outline-offset-2"
       }
       {...props}
     >

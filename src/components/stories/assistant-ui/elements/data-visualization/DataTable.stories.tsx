@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { DataTable } from "../../../../assistant-ui/elements/DataTable.js";
 
 const meta: Meta<typeof DataTable> = {
@@ -53,6 +53,30 @@ export const Sort: Story = {
       "Bravo4",
       "Charlienone",
     ]);
+    const frame = table.parentElement!.parentElement!;
+    const originalWidth = frame.style.width;
+    try {
+      frame.style.width = "320px";
+      const cards = within(canvasElement);
+      const sortRows = await cards.findByRole("button", { name: /^Sort rows/ });
+      const firstCard = () => within(cards.getByRole("list", { name: "Rows" })).getAllByRole("listitem")[0];
+      const page = within(canvasElement.ownerDocument.body);
+      await expect(sortRows).toHaveTextContent("Count descending");
+      await expect(firstCard()).toHaveTextContent("Alpha");
+      for (const [item, label, name] of [
+        ["Clear sorting", "Sort rows", "Bravo"],
+        ["Count", "Count ascending", "Bravo"],
+        ["Count", "Count descending", "Alpha"],
+      ]) {
+        await userEvent.click(sortRows);
+        await userEvent.click(await page.findByRole("menuitem", { name: item }));
+        await waitFor(() => expect(sortRows).toHaveTextContent(label));
+        await expect(firstCard()).toHaveTextContent(name);
+      }
+    } finally {
+      frame.style.width = originalWidth;
+    }
+    await expect(await canvas.findByRole("columnheader", { name: "Count" })).toHaveAttribute("aria-sort", "descending");
     await userEvent.click(sort);
     await expect(args.onSortChange).toHaveBeenLastCalledWith(null);
   },

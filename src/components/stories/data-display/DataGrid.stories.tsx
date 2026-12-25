@@ -172,7 +172,18 @@ export const SortableHeaderMatchesPlainHeader: Story = {
     await expect(plainStyle.fontWeight).toBe("600");
     await expect(sortableStyle.textDecorationLine).toBe("none");
     // Sorting still works from the restyled header.
-    await userEvent.click(sortable);
+    const checkbox = c.getByRole("checkbox", { name: "Select all filtered rows" });
+    checkbox.focus();
+    await userEvent.tab();
+    await expect(sortable).toHaveFocus();
+    const outline = Math.max(
+      0,
+      Number.parseFloat(sortableStyle.outlineWidth) + Number.parseFloat(sortableStyle.outlineOffset),
+    );
+    await expect(sortable.getBoundingClientRect().left - outline).toBeGreaterThan(
+      checkbox.getBoundingClientRect().right,
+    );
+    await userEvent.keyboard("{Enter}");
     await expect(c.getByRole("columnheader", { name: "Name" })).toHaveAttribute("aria-sort", "ascending");
   },
 };

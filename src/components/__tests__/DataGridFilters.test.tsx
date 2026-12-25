@@ -1,8 +1,32 @@
 import { expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
+import { page, userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { FilteredDataGridExample, fixture_gridRecordings } from "../stories/fixtures";
 import "../../../.storybook/preview.css";
+
+test("narrow filter toolbar gives search its own row and keeps both sides of the popup reachable", async () => {
+  await page.viewport(320, 568);
+  try {
+    const screen = await render(
+      <div className="p-6">
+        <FilteredDataGridExample recordings={fixture_gridRecordings} />
+      </div>,
+    );
+    const search = screen.getByRole("textbox", { name: "Search recordings" }).element();
+    const filters = screen.getByRole("button", { name: "Filters" });
+    expect(search.getBoundingClientRect().bottom).toBeLessThan(filters.element().getBoundingClientRect().top);
+    await filters.click();
+    const panel = screen.getByRole("dialog", { name: "Filters" });
+    await expect.element(panel).toBeVisible();
+    await expect.poll(() => panel.element().getBoundingClientRect().right).toBeLessThan(window.innerWidth);
+    expect(panel.element().getBoundingClientRect().left).toBeGreaterThan(0);
+    await panel.getByRole("textbox", { name: "Maximum Tempo" }).fill("125");
+    await expect.element(screen.getByRole("row", { name: /Tide/, includeHidden: true })).toBeVisible();
+    await expect.element(screen.getByRole("row", { name: /Bloom/, includeHidden: true })).not.toBeInTheDocument();
+  } finally {
+    await page.viewport(1200, 900);
+  }
+});
 
 test("Escape closes the options and the filter panel without discarding multiple picks", async () => {
   const screen = await render(<FilteredDataGridExample recordings={fixture_gridRecordings} />);

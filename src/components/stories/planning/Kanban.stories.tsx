@@ -196,8 +196,8 @@ export const ReadOnlyNarrow: Story = {
     // Stacked, a column is its heading over its cards: no panel insets the cards from the board's edges.
     const card = c.getByRole("group", { name: "Design" }).getBoundingClientRect();
     const edges = board.getBoundingClientRect();
-    await expect(card.left).toBe(edges.left);
-    await expect(card.right).toBe(edges.right);
+    await expect(card.left - edges.left).toBe(1);
+    await expect(edges.right - card.right).toBe(1);
   },
 };
 export const ReadOnlyWide: Story = {
@@ -252,10 +252,12 @@ const manyItems: KanbanItem[] = [
 /** A board in a fixed-height frame, as an app gives it the space under its heading. */
 function FillExample({
   width,
+  responsive = false,
   isEditable = false,
   items: initialItems = manyItems,
 }: {
   width: number;
+  responsive?: boolean;
   isEditable?: boolean;
   items?: KanbanItem[];
 }) {
@@ -263,7 +265,11 @@ function FillExample({
   return (
     // The page around the board scrolls too and is positioned, as an app shell is, so content escaping the board would
     // make it scroll.
-    <div style={{ width, height: 320 }} className="relative flex flex-col overflow-y-auto" data-testid="page">
+    <div
+      style={{ width, height: 320, maxWidth: responsive ? "100%" : undefined }}
+      className="relative flex flex-col overflow-y-auto"
+      data-testid="page"
+    >
       <div className="flex min-h-0 flex-1 flex-col">
         <Kanban
           label="Sprint board"
@@ -341,8 +347,29 @@ export const ReadOnlyFillShort: Story = {
   play: async ({ canvasElement }) => expectShortColumnsReachEnd(canvasElement),
 };
 export const FillShort: Story = {
-  render: () => <FillExample width={1000} items={readOnlyItems} isEditable />,
-  play: async ({ canvasElement }) => expectShortColumnsReachEnd(canvasElement),
+  render: () => <FillExample width={1000} items={readOnlyItems} isEditable responsive />,
+  play: async ({ canvasElement, userEvent }) => {
+    const c = within(canvasElement);
+    const board = c.getByRole("region", { name: "Sprint board" });
+    const page = c.getByTestId("page");
+    page.style.width = "342px";
+    try {
+      await expect(board.scrollHeight).toBeGreaterThan(board.clientHeight);
+      const last = c.getByRole("combobox", { name: "Move Review to" });
+      await userEvent.tab({ shift: true });
+      await expect(last).toHaveFocus();
+      await waitFor(() => {
+        const bounds = board.getBoundingClientRect();
+        const control = last.getBoundingClientRect();
+        expect(control.left).toBeGreaterThanOrEqual(bounds.left);
+        expect(control.right).toBeLessThanOrEqual(bounds.right);
+        expect(control.bottom).toBeLessThanOrEqual(bounds.bottom);
+      });
+      await expect(page.scrollTop).toBe(0);
+    } finally {
+      page.style.width = "1000px";
+    }
+  },
 };
 export const ReadOnlyFillNarrow: Story = {
   render: () => <FillExample width={320} />,
@@ -457,7 +484,7 @@ function MovableExample({ width, disabled = false }: { width?: number; disabled?
   const [moves, setMoves] = useState<string[]>([]);
   const [refused, setRefused] = useState("");
   return (
-    <div style={width ? { width } : undefined} className="grid gap-4">
+    <div style={{ width }} className="grid min-w-0 gap-3">
       <Kanban
         label="Sprint board"
         columns={columns}
@@ -476,8 +503,14 @@ function MovableExample({ width, disabled = false }: { width?: number; disabled?
         onMoveRefused={(item, reason) => setRefused(`${item.title}: ${reason}`)}
         renderItem={(item) => <h3 className="font-medium">{item.title}</h3>}
       />
-      <output aria-label="Moves">{moves.join("; ")}</output>
-      <output aria-label="Refused">{refused}</output>
+      {moves.length > 0 && (
+        <output aria-label="Moves" className="min-w-0 wrap-anywhere text-sm text-muted-foreground">
+          {moves.join("; ")}
+        </output>
+      )}
+      <output aria-label="Refused" className="min-w-0 wrap-anywhere text-sm empty:sr-only">
+        {refused}
+      </output>
     </div>
   );
 }
@@ -544,8 +577,10 @@ export const Movable: Story = {
 export const MovableRefusalClearsOnLeave: Story = {
   render: () => (
     <>
-      <MovableExample width={1000} />
-      <button type="button">After the board</button>
+      <MovableExample />
+      <button type="button" className="mt-3 rounded-sm border border-input bg-background px-control-x py-control-y">
+        After the board
+      </button>
     </>
   ),
   play: async ({ canvasElement, userEvent }) => {
@@ -569,7 +604,7 @@ export const MovableDisabled: Story = {
     await userEvent.tab();
     await userEvent.keyboard("{Control>}{Shift>}{ArrowRight}{/Shift}{/Control}");
     await expect(getColumnTitles(c, "To do")).toEqual(["Design", "Build"]);
-    await expect(c.getByRole("status", { name: "Moves" })).toHaveTextContent("");
+    await expect(c.queryByRole("status", { name: "Moves" })).not.toBeInTheDocument();
   },
 };
 export const MovableNarrow: Story = {
@@ -612,7 +647,7 @@ function ArrivalExample() {
     return () => window.removeEventListener("keydown", arrive);
   }, []);
   return (
-    <div style={{ width: 1000 }}>
+    <div className="w-[1000px] max-w-full min-w-0">
       <Kanban label="Sprint board" columns={columns} items={items} />
     </div>
   );

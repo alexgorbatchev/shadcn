@@ -97,8 +97,9 @@ export function DataGridColumnOptions<T extends RowData>({
                           <span className="truncate">{name}</span>
                         </Label>
                         <Button
-                          variant="ghost"
+                          variant="outline"
                           size="icon-sm"
+                          hitArea="large"
                           aria-label={`Move ${name} earlier`}
                           disabled={index === 0}
                           onClick={() => move(column.id, -1)}
@@ -106,8 +107,9 @@ export function DataGridColumnOptions<T extends RowData>({
                           <ArrowUpIcon aria-hidden="true" />
                         </Button>
                         <Button
-                          variant="ghost"
+                          variant="outline"
                           size="icon-sm"
+                          hitArea="large"
                           aria-label={`Move ${name} later`}
                           disabled={index === columns.length - 1}
                           onClick={() => move(column.id, 1)}
@@ -158,7 +160,9 @@ export function DataGridColumnOptions<T extends RowData>({
           {body}
         </SheetContent>
       ) : (
-        <PopoverContent align="end">{body}</PopoverContent>
+        <PopoverContent align="end" className="max-w-(--available-width)">
+          {body}
+        </PopoverContent>
       )}
     </Root>
   );

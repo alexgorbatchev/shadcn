@@ -110,7 +110,7 @@ type KanbanProps<T extends KanbanItem> = IDensityProps & {
 };
 // The board contains the absolutely positioned content inside it, such as the visually hidden card descriptions, so
 // that content scrolls and clips with the board instead of overflowing the page around it.
-const boardClassName = "@container relative overflow-x-auto";
+const boardClassName = "@container relative overflow-x-auto scroll-p-1";
 // A filling board is the scroller itself, so its sticky column headings stay in view as its cards scroll.
 const fillClassName = "h-full min-h-0 overflow-y-auto";
 /** How long a touch holds still on a card before its tooltip opens. */
@@ -132,7 +132,8 @@ const columnClassName =
 // A read-only column is no drop target, so it outlines only what it holds: side by side, each panel ends after its last
 // card instead of stretching to the tallest column; stacked, a column is its heading over its cards, without a panel, so
 // the cards take the board's full width.
-const readOnlyGridClassName = "grid gap-6 @3xl:auto-cols-[minmax(14rem,1fr)] @3xl:grid-flow-col @3xl:gap-4";
+const readOnlyGridClassName =
+  "grid gap-6 p-px @3xl:auto-cols-[minmax(14rem,1fr)] @3xl:grid-flow-col @3xl:gap-4 @3xl:p-0";
 const readOnlyColumnClassName =
   "flex min-w-0 flex-col gap-3 @3xl:rounded-sm @3xl:border @3xl:border-border @3xl:bg-muted/30 @3xl:p-3";
 const readOnlyEndClassName = "@3xl:self-start";
@@ -423,8 +424,7 @@ function MovableColumn({ label, className, children, drop }: IColumnProps & { dr
 /**
  * The board read-only and, with `onItemsChange` and `moveControls={false}`, with cards that move by dragging and by
  * keys. Both are one Tab stop with arrow keys between cards. A card that leaves the page while it has focus, because a
- * move or new data put it in another column, takes focus back in its new place, without scrolling unless the person
- * moved it.
+ * move or new data put it in another column, takes focus back in its new place.
  */
 function Board<T extends KanbanItem>({
   label,
@@ -469,7 +469,8 @@ function Board<T extends KanbanItem>({
     // Only when nothing else has focus: a card never takes focus from another control.
     if (!card || card === document.activeElement) return;
     if (document.activeElement && document.activeElement !== document.body) return;
-    card.focus({ preventScroll: moved === undefined });
+    card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: "nearest", inline: "nearest" });
   });
   const dragging = drag?.active;
   // What the end of a drag reads: the refusal it ended over, the cards and the callback as they are then.
@@ -795,7 +796,7 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
                             data-scroll="none"
                           >
                             <div>{renderItem ? renderItem(item) : <h3 className="font-medium">{item.title}</h3>}</div>
-                            <div className="flex items-center gap-1">
+                            <div className="flex flex-wrap items-center gap-1">
                               <OptionSelect
                                 aria-label={`Move ${item.title} to`}
                                 size="sm"
@@ -810,8 +811,9 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
                               />
                               <Button
                                 type="button"
-                                variant="ghost"
+                                variant="outline"
                                 size="icon-sm"
+                                hitArea="large"
                                 aria-label={`Move ${item.title} up`}
                                 disabled={disabled || index === 0}
                                 onClick={() => move(item.id, column.id, cards[index - 1]?.id)}
@@ -820,8 +822,9 @@ function Kanban<T extends KanbanItem>(props: KanbanProps<T>): ReactElement {
                               </Button>
                               <Button
                                 type="button"
-                                variant="ghost"
+                                variant="outline"
                                 size="icon-sm"
+                                hitArea="large"
                                 aria-label={`Move ${item.title} down`}
                                 disabled={disabled || index === cards.length - 1}
                                 onClick={() => move(cards[index + 1]!.id, column.id, item.id)}

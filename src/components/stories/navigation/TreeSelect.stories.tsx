@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { ShieldBanIcon } from "lucide-react";
+import { Button } from "../../Button";
 import { useState, type ReactElement } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { TreeSelect, type ITreeSelectNode, type ITreeSelectProps } from "../../tree";
@@ -29,10 +31,18 @@ const destinations: ITreeSelectNode[] = [
 
 const choose = fn();
 
+function findDestinationLabel(nodes: readonly ITreeSelectNode[], id: string | null): string | undefined {
+  for (const node of nodes) {
+    if (node.id === id) return node.label;
+    const label = node.children && findDestinationLabel(node.children, id);
+    if (label !== undefined) return label;
+  }
+}
+
 function Picker(props: Partial<ITreeSelectProps>): ReactElement {
   const [value, setValue] = useState<string | null>("navigation");
   return (
-    <div className="w-[360px]">
+    <div className="grid w-[360px] max-w-full gap-2">
       <TreeSelect
         nodes={destinations}
         value={value}
@@ -46,7 +56,9 @@ function Picker(props: Partial<ITreeSelectProps>): ReactElement {
         }}
         {...props}
       />
-      <output aria-label="Chosen">{value}</output>
+      <output aria-label="Chosen" className="text-sm text-muted-foreground">
+        Selected destination: {findDestinationLabel(destinations, value) ?? "None"}
+      </output>
     </div>
   );
 }
@@ -94,7 +106,7 @@ export const Hierarchy: Story = {
     const homepage = within(tree).getByRole("treeitem", { name: "Homepage" });
     await userEvent.click(homepage);
     await expect(choose).toHaveBeenCalledWith("homepage");
-    await expect(canvas.getByLabelText("Chosen")).toHaveTextContent("homepage");
+    await expect(canvas.getByLabelText("Chosen")).toHaveTextContent("Selected destination: Homepage");
     await expect(homepage.querySelector("[data-slot=tree-item-marker] svg")).not.toBeNull();
     await expect(getComputedStyle(homepage).borderTopColor).not.toBe("rgba(0, 0, 0, 0)");
   },
@@ -196,9 +208,10 @@ export const RefusedChoiceUnselected: Story = {
           label="Destination"
           onValueChange={choose}
         />
-        <button type="button" onClick={() => setRefused(true)}>
+        <Button variant="outline" onClick={() => setRefused(true)}>
+          <ShieldBanIcon data-icon="inline-start" aria-hidden="true" />
           Refuse choice
-        </button>
+        </Button>
       </div>
     );
   },
@@ -213,7 +226,7 @@ export const RefusedChoiceUnselected: Story = {
     await expect(getComputedStyle(homepage).borderTopColor).toBe("rgba(0, 0, 0, 0)");
     await expect(getComputedStyle(homepage).cursor).toBe("not-allowed");
     homepage.focus();
-    // The refused row draws a thinner focus line than a choosable row's ring, but still a visible one.
+    // The refused row retains a visible focus outline without selection styling.
     await expect(getComputedStyle(homepage).outlineStyle).toBe("solid");
     await expect(getComputedStyle(homepage).boxShadow).toBe("none");
     await expect(getComputedStyle(homepage).backgroundColor).toBe("rgba(0, 0, 0, 0)");

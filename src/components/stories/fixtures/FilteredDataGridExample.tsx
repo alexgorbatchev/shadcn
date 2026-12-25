@@ -110,20 +110,22 @@ export function FilteredDataGridExample({
       label="Recordings"
       pagination={false}
       toolbar={
-        <div className="grid gap-2">
-          <div className="flex gap-2">
+        <div className="@container grid gap-2">
+          <div className="grid items-start gap-2 @sm:grid-cols-[minmax(0,1fr)_auto]">
             <Input
               aria-label="Search recordings"
               placeholder="Search recordings"
               value={typeof table.state.globalFilter === "string" ? table.state.globalFilter : ""}
               onChange={(event) => table.setGlobalFilter(event.target.value)}
             />
-            <DataGridFilters
-              table={table}
-              options={filterOptions}
-              disabledReasons={disabledReasons}
-              onOpenChange={setIsFiltersOpen}
-            />
+            <div className="justify-self-start">
+              <DataGridFilters
+                table={table}
+                options={filterOptions}
+                disabledReasons={disabledReasons}
+                onOpenChange={setIsFiltersOpen}
+              />
+            </div>
           </div>
           <DataGridFilterSummary table={table} options={filterOptions} />
           <p data-testid="FiltersPanelState" className="sr-only">

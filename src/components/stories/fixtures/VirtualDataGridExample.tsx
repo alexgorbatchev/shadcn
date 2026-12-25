@@ -84,6 +84,8 @@ interface IVirtualDataGridExampleProps {
   files: GridFile[];
   /** Fixed grid width in pixels, for responsive column checks. */
   width?: number;
+  /** Keeps the example within the surrounding preview as the viewport narrows. */
+  responsive?: boolean;
   fitColumns?: boolean;
   showFittedColumnsInPicker?: boolean;
   height?: "auto" | "fill";
@@ -101,6 +103,7 @@ interface IVirtualDataGridExampleProps {
 export function VirtualDataGridExample({
   files,
   width,
+  responsive = false,
   fitColumns = false,
   showFittedColumnsInPicker = false,
   height = "auto",
@@ -176,7 +179,10 @@ export function VirtualDataGridExample({
   );
   const rowCursor = useDataGridRowCursor(table, cursor);
   return (
-    <div className={height === "fill" ? "flex h-full min-h-0 flex-col gap-3" : "grid gap-3"} style={{ width }}>
+    <div
+      className={height === "fill" ? "flex h-full min-h-0 min-w-0 flex-col gap-3" : "grid min-w-0 gap-3"}
+      style={{ width, maxWidth: responsive ? "100%" : undefined }}
+    >
       <div className="flex shrink-0 justify-end">
         <DataGridColumnOptions
           table={table}

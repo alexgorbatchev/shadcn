@@ -21,6 +21,7 @@ import {
   ContextMenuGroup,
   ContextMenuItem,
 } from "../../ContextMenu";
+import { IconText } from "../../IconText";
 import { InlineEdit } from "../../InlineEdit";
 import { useState } from "react";
 import type { TreeItemStatus } from "../../tree";
@@ -150,11 +151,12 @@ function Example({ isComposed = false, isConstrained = false }: { isComposed?: b
                     />
                   }
                 />
-                <ContextMenuContent>
+                <ContextMenuContent className={isConstrained ? "max-w-[min(22rem,calc(100vw-1rem))]" : undefined}>
                   <ContextMenuGroup>
                     <ContextMenuItem onClick={action}>
-                      <ScanSearchIcon aria-hidden="true" />
-                      Inspect {item.getItemName()}
+                      <IconText startEnhancer={<ScanSearchIcon aria-hidden="true" />}>
+                        Inspect {item.getItemName()}
+                      </IconText>
                     </ContextMenuItem>
                   </ContextMenuGroup>
                 </ContextMenuContent>
@@ -347,58 +349,55 @@ export const ComposedRows: Story = {
 };
 
 function EditableExample() {
-  const [savedTitle, setSavedTitle] = useState("Source");
-  const [title, setTitle] = useState("Source");
-  const [isEditing, setEditing] = useState(false);
+  const [titles, setTitles] = useState<Record<string, string>>({});
+  const [edit, setEdit] = useState<{ id: string; draft: string }>();
   const tree = useTree<Item>({
     rootItemId: "root",
-    getItemName: (item) => item.getItemData().name,
+    getItemName: (item) => titles[item.getId()] ?? item.getItemData().name,
     isItemFolder: (item) => Boolean(item.getItemData().children),
     dataLoader: {
-      getItem: (id) => {
-        const item = items[id];
-        if (!item) throw new Error("Unknown tree item");
-        return id === "src" ? { ...item, name: savedTitle } : item;
-      },
+      getItem: (id) => items[id]!,
       getChildren: (id) => items[id]?.children ?? [],
     },
     features: [syncDataLoaderFeature, hotkeysCoreFeature, selectionFeature],
   });
+  const endEdit = (id: string) => setEdit((current) => (current?.id === id ? undefined : current));
   return (
     <Tree
       tree={tree}
       label="Editable files"
-      renderItem={(item) => (
-        <TreeItem
-          item={item}
-          isEditing={isEditing && item.getId() === "src"}
-          startEnhancer={<span>F</span>}
-          endEnhancer={
-            <Button size="sm" variant="ghost" onClick={() => setEditing(true)}>
-              <PencilIcon aria-hidden="true" data-icon="inline-start" />
-              Rename {item.getItemName()}
-            </Button>
-          }
-        >
-          {isEditing && item.getId() === "src" ? (
-            <InlineEdit
-              label="File title"
-              value={title}
-              onValueChange={setTitle}
-              onCommit={(value) => {
-                setSavedTitle(value);
-                setEditing(false);
-              }}
-              onCancel={() => {
-                setTitle(savedTitle);
-                setEditing(false);
-              }}
-            />
-          ) : (
-            item.getItemName()
-          )}
-        </TreeItem>
-      )}
+      renderItem={(item) => {
+        const id = item.getId();
+        const name = item.getItemName();
+        const draft = edit?.id === id ? edit : undefined;
+        return (
+          <TreeItem
+            item={item}
+            isEditing={draft !== undefined}
+            endEnhancer={
+              <Button size="sm" variant="outline" onClick={() => setEdit({ id, draft: name })}>
+                <PencilIcon aria-hidden="true" data-icon="inline-start" />
+                Rename {name}
+              </Button>
+            }
+          >
+            {draft ? (
+              <InlineEdit
+                label="File title"
+                value={draft.draft}
+                onValueChange={(value) => setEdit({ id, draft: value })}
+                onCommit={(value) => {
+                  setTitles((current) => ({ ...current, [id]: value }));
+                  endEdit(id);
+                }}
+                onCancel={() => endEdit(id)}
+              />
+            ) : (
+              name
+            )}
+          </TreeItem>
+        );
+      }}
     />
   );
 }
@@ -408,6 +407,17 @@ export const EditableRows: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const source = canvas.getByRole("treeitem", { name: "Source" });
+    await userEvent.click(canvas.getByRole("button", { name: "Rename README.md" }));
+    const fileEditor = canvas.getByRole("textbox", { name: "File title" });
+    await expect(fileEditor).toHaveFocus();
+    await expect(fileEditor).toHaveValue("README.md");
+    await expect(canvas.getByRole("treeitem", { name: "README.md" })).toHaveAttribute("draggable", "false");
+    await userEvent.clear(fileEditor);
+    await userEvent.type(fileEditor, "Guide.md");
+    await userEvent.keyboard("{Enter}");
+    await expect(fileEditor).not.toBeInTheDocument();
+    await expect(canvas.getByRole("treeitem", { name: "Guide.md" })).toBeVisible();
+    await expect(source).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: "Rename Source" }));
     const editor = canvas.getByRole("textbox", { name: "File title" });
     await expect(editor).toHaveFocus();
@@ -422,6 +432,13 @@ export const EditableRows: Story = {
     await userEvent.type(canvas.getByRole("textbox", { name: "File title" }), "Renamed");
     await userEvent.keyboard("{Enter}");
     await expect(canvas.queryByRole("textbox", { name: "File title" })).not.toBeInTheDocument();
+    await expect(canvas.getByRole("treeitem", { name: "Renamed" })).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Rename Guide.md" }));
+    await expect(canvas.getByRole("textbox", { name: "File title" })).toHaveValue("Guide.md");
+    await userEvent.clear(canvas.getByRole("textbox", { name: "File title" }));
+    await userEvent.type(canvas.getByRole("textbox", { name: "File title" }), "Unsaved.md");
+    await userEvent.keyboard("{Escape}");
+    await expect(canvas.getByRole("treeitem", { name: "Guide.md" })).toBeVisible();
     await expect(canvas.getByRole("treeitem", { name: "Renamed" })).toBeVisible();
   },
 };

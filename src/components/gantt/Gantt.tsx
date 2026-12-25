@@ -39,6 +39,19 @@ const TASK_COLUMN_WIDTH = 224;
 /** The space between the pinned task column and the label of a bar that starts behind it. */
 const LABEL_INSET = 8;
 
+/** Reveals the whole bar if it fits, or its leading edge if the date viewport is narrower. */
+function revealTimelineBar(viewport: HTMLElement, bar: HTMLElement): void {
+  const bounds = viewport.getBoundingClientRect();
+  const box = bar.getBoundingClientRect();
+  const rtl = getComputedStyle(viewport).direction === "rtl";
+  const contentLeft = bounds.left + viewport.clientLeft;
+  const contentRight = contentLeft + viewport.clientWidth;
+  const start = rtl ? contentRight - TASK_COLUMN_WIDTH - box.right : box.left - contentLeft - TASK_COLUMN_WIDTH;
+  const available = viewport.clientWidth - TASK_COLUMN_WIDTH;
+  const delta = start < 0 || box.width > available ? start - 2 : Math.max(0, start + box.width + 2 - available);
+  if (delta !== 0) viewport.scrollLeft += rtl ? -delta : delta;
+}
+
 interface ITimelineScale {
   dayWidth: number;
   /** Days between labelled ticks. */
@@ -120,9 +133,11 @@ function Gantt<T extends GanttTask>({
         <div
           role="region"
           aria-label={`${label} timeline`}
+          data-gantt-timeline=""
           tabIndex={0}
           // Isolated, so the pinned task column stays below menus and dialogs opened over the chart.
           className="isolate max-h-[65vh] overflow-auto rounded-sm border border-border"
+          style={{ scrollPaddingInlineStart: TASK_COLUMN_WIDTH + 2 }}
         >
           {/* The day columns keep exact widths, so header, grid and bars share their lines; the last column takes the rest. */}
           <Table
@@ -196,8 +211,9 @@ function Gantt<T extends GanttTask>({
                         </Button>
                         <Button
                           type="button"
-                          variant="ghost"
+                          variant="outline"
                           size="icon-xs"
+                          hitArea="large"
                           aria-label={`Move ${task.title} one day earlier`}
                           disabled={!onTaskChange}
                           onClick={() => shift(task, -1)}
@@ -206,8 +222,9 @@ function Gantt<T extends GanttTask>({
                         </Button>
                         <Button
                           type="button"
-                          variant="ghost"
+                          variant="outline"
                           size="icon-xs"
+                          hitArea="large"
                           aria-label={`Move ${task.title} one day later`}
                           disabled={!onTaskChange}
                           onClick={() => shift(task, 1)}
@@ -257,6 +274,10 @@ function Gantt<T extends GanttTask>({
                               />
                             }
                             aria-label={`${task.title}: ${format(new TZDate(task.start, timeZone), "PPP")} to ${format(new TZDate(task.end, timeZone), "PPP")}${task.progress === undefined ? "" : `, ${task.progress}% complete`}`}
+                            onFocus={(event) => {
+                              const viewport = event.currentTarget.closest<HTMLElement>("[data-gantt-timeline]");
+                              if (viewport) revealTimelineBar(viewport, event.currentTarget);
+                            }}
                             // Clipped without becoming a scroll container, so the label can stick to the timeline.
                             className="absolute inset-y-0 my-auto overflow-clip border border-input px-1.5 text-xs data-dragging:opacity-50"
                             style={{ insetInlineStart: left * width + 2, width: (right - left) * width - 4 }}

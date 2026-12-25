@@ -61,6 +61,7 @@ export const FittedColumns: Story = {
     <VirtualDataGridExample
       files={fixture_gridFiles}
       width={420}
+      responsive
       fitColumns
       preferredFillSize={240}
       showFittedColumnsInPicker
@@ -93,10 +94,25 @@ export const FittedColumns: Story = {
     const grid = canvas.getByTestId("VirtualDataGrid");
     const container = grid.parentElement;
     if (!container) throw new Error("Grid example needs a width container");
-    container.style.width = "720px";
-    await waitFor(() => expect(canvas.getByRole("columnheader", { name: "Size" })).toBeVisible());
-    await expect(button).not.toHaveAccessibleDescription();
-    await expect(size).toBeChecked();
+    const originalWidth = container.style.width;
+    try {
+      container.style.width = "720px";
+      await waitFor(() => expect(canvas.getByRole("columnheader", { name: "Size" })).toBeVisible());
+      await expect(button).not.toHaveAccessibleDescription();
+      await expect(size).toBeChecked();
+      container.style.width = "342px";
+      await waitFor(() => expect(button).toHaveAccessibleDescription("2 hidden to fit"));
+      const right = canvasElement.ownerDocument.documentElement.clientWidth;
+      await expect(button.getBoundingClientRect().right).toBeLessThanOrEqual(right);
+      await waitFor(() => expect(menu.getBoundingClientRect().right).toBeLessThanOrEqual(right));
+      await expect(menu.getBoundingClientRect().left).toBeGreaterThanOrEqual(0);
+      const move = within(menu).getByRole("button", { name: "Move Size earlier" });
+      await userEvent.click(move);
+      await expect(size).toBeChecked();
+      await expect(menu).toBeVisible();
+    } finally {
+      container.style.width = originalWidth;
+    }
   },
 };
 

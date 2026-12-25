@@ -172,21 +172,28 @@ export const FittedColumns: Story = {
     const grid = canvas.getByTestId("VirtualDataGrid");
     const container = grid.parentElement;
     if (!container) throw new Error("Grid example needs a width container");
-    container.style.width = "720px";
-    await waitFor(() => expect(canvas.queryByText("Hidden to fit: Owner.", { exact: true })).not.toBeInTheDocument());
-    await expect(reordered.getByRole("checkbox", { name: "Owner" })).toBeChecked();
-    await expect(canvas.getByRole("columnheader", { name: "Owner" })).toBeVisible();
-    await expect(canvas.getByRole("separator", { name: "Resize Kind" })).toHaveAttribute("aria-valuenow", "114");
-    container.style.width = "300px";
-    await waitFor(() => expect(name.getBoundingClientRect().width).toBeGreaterThanOrEqual(160));
-    const viewport = canvas.getByRole("region", { name: "Files" });
-    await expect(viewport.scrollWidth).toBeLessThanOrEqual(viewport.clientWidth);
-    await expect(canvas.getByRole("table").getBoundingClientRect().width).toBeLessThanOrEqual(viewport.clientWidth);
+    const originalWidth = container.style.width;
+    try {
+      container.style.width = "720px";
+      await waitFor(() => expect(canvas.queryByText("Hidden to fit: Owner.", { exact: true })).not.toBeInTheDocument());
+      await expect(reordered.getByRole("checkbox", { name: "Owner" })).toBeChecked();
+      await expect(canvas.getByRole("columnheader", { name: "Owner" })).toBeVisible();
+      await expect(canvas.getByRole("separator", { name: "Resize Kind" })).toHaveAttribute("aria-valuenow", "114");
+      container.style.width = "300px";
+      await waitFor(() => expect(name.getBoundingClientRect().width).toBeGreaterThanOrEqual(160));
+      const viewport = canvas.getByRole("region", { name: "Files" });
+      await expect(viewport.scrollWidth).toBeLessThanOrEqual(viewport.clientWidth);
+      await expect(canvas.getByRole("table").getBoundingClientRect().width).toBeLessThanOrEqual(viewport.clientWidth);
+    } finally {
+      container.style.width = originalWidth;
+    }
   },
 };
 
 export const PreferredFillWidth: Story = {
-  render: () => <VirtualDataGridExample files={fixture_gridFiles} width={420} fitColumns preferredFillSize={240} />,
+  render: () => (
+    <VirtualDataGridExample files={fixture_gridFiles} width={420} responsive fitColumns preferredFillSize={240} />
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const page = within(canvasElement.ownerDocument.body);
@@ -203,12 +210,17 @@ export const PreferredFillWidth: Story = {
     await expect(name.getBoundingClientRect().width).toBeGreaterThanOrEqual(240);
     const container = canvas.getByTestId("VirtualDataGrid").parentElement;
     if (!container) throw new Error("Grid example needs a width container");
-    container.style.width = "220px";
-    await waitFor(() => expect(name.getBoundingClientRect().width).toBe(180));
-    container.style.width = "520px";
-    await waitFor(() => expect(canvas.getByRole("columnheader", { name: "Kind" })).toBeVisible());
-    await expect(canvas.getByRole("columnheader", { name: "Size" })).toBeVisible();
-    await expect(name.getBoundingClientRect().width).toBeGreaterThanOrEqual(240);
+    const originalWidth = container.style.width;
+    try {
+      container.style.width = "220px";
+      await waitFor(() => expect(name.getBoundingClientRect().width).toBe(180));
+      container.style.width = "520px";
+      await waitFor(() => expect(canvas.getByRole("columnheader", { name: "Kind" })).toBeVisible());
+      await expect(canvas.getByRole("columnheader", { name: "Size" })).toBeVisible();
+      await expect(name.getBoundingClientRect().width).toBeGreaterThanOrEqual(240);
+    } finally {
+      container.style.width = originalWidth;
+    }
   },
 };
 

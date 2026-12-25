@@ -1,5 +1,6 @@
 import type { JSX } from "react";
 import { useEffect, useState } from "react";
+import { ArrowDownIcon, ArrowDownUpIcon, ArrowUpIcon, Undo2Icon } from "lucide-react";
 import { useIsomorphicLayoutEffect } from "../hooks/useIsomorphicLayoutEffect.js";
 import type { IDataTableProps, IDataTableSort, IDataTableColumn } from "../utils/dataTable/types.js";
 import {
@@ -14,6 +15,14 @@ import { DataTableValueCell } from "./DataTableValueCell.js";
 import { cn } from "../../../utils/cn.js";
 import { paper } from "./constants.js";
 import { TableSortButton } from "../../TableSortButton.js";
+import { Button } from "../../Button.js";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "../../DropdownMenu.js";
 import { Table, TableCaption, TableHeader, TableBody, TableRow, TableHead, TableCell } from "../../Table.js";
 export type {
   DataTableValue,
@@ -57,6 +66,11 @@ export function DataTable({
     return () => window.clearTimeout(timeout);
   }, [refreshDelay, relativeTime]);
   const sortColumn = columns.find((column) => column.key === activeSort?.key);
+  const sortableColumns = columns.filter((column) => column.sortable !== false);
+  const sortLabel =
+    sortColumn && activeSort
+      ? `${sortColumn.label} ${activeSort.direction === "asc" ? "ascending" : "descending"}`
+      : undefined;
   const collator = collatorFor(locale);
   const indexedRows = rows.map((row, index) => ({ row, index }));
   const sortedRows =
@@ -71,6 +85,13 @@ export function DataTable({
         })
       : indexedRows;
   const primaryColumn = columns.find((column) => column.priority === "primary") ?? columns[0];
+  const updateSort = (next: IDataTableSort | null, label?: string) => {
+    if (sort === undefined) setInternalSort(next);
+    setAnnouncement(
+      next ? `Sorted by ${label}, ${next.direction === "asc" ? "ascending" : "descending"}` : "Sorting cleared",
+    );
+    onSortChange?.(next);
+  };
   const changeSort = (column: IDataTableColumn) => {
     const next =
       activeSort?.key !== column.key
@@ -78,11 +99,7 @@ export function DataTable({
         : activeSort.direction === "asc"
           ? { key: column.key, direction: "desc" as const }
           : null;
-    if (sort === undefined) setInternalSort(next);
-    setAnnouncement(
-      next ? `Sorted by ${column.label}, ${next.direction === "asc" ? "ascending" : "descending"}` : "Sorting cleared",
-    );
-    onSortChange?.(next);
+    updateSort(next, column.label);
   };
   return (
     <div
@@ -147,6 +164,45 @@ export function DataTable({
           )}
         </TableBody>
       </Table>
+      {sortableColumns.length > 0 && (
+        <div className="flex border-b border-border px-panel-sm py-control-y @md:hidden">
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              render={<Button variant="outline" size="sm" truncate />}
+              aria-label={sortLabel ? `Sort rows: ${sortLabel}` : "Sort rows"}
+            >
+              <ArrowDownUpIcon data-icon="inline-start" aria-hidden="true" />
+              {sortLabel ?? "Sort rows"}
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" aria-label="Sort rows">
+              {sortableColumns.map((column) => {
+                const direction = activeSort?.key === column.key ? activeSort.direction : undefined;
+                const nextDirection = direction === "asc" ? "desc" : "asc";
+                const Icon = nextDirection === "asc" ? ArrowUpIcon : ArrowDownIcon;
+                return (
+                  <DropdownMenuItem
+                    key={column.key}
+                    aria-description={nextDirection === "asc" ? "Sort ascending" : "Sort descending"}
+                    onClick={() => updateSort({ key: column.key, direction: nextDirection }, column.label)}
+                  >
+                    <Icon aria-hidden="true" />
+                    {column.label}
+                  </DropdownMenuItem>
+                );
+              })}
+              {sortColumn && (
+                <>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={() => updateSort(null)}>
+                    <Undo2Icon aria-hidden="true" />
+                    Clear sorting
+                  </DropdownMenuItem>
+                </>
+              )}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      )}
       <ul aria-label="Rows" className="space-y-control-gap p-panel-sm @md:hidden">
         {sortedRows.length === 0 ? (
           <li className="p-control-y text-center text-sm text-muted-foreground">

@@ -281,7 +281,7 @@ export function DataGridFilters<T extends RowData>({
           </PopoverTrigger>
         )}
       </Subscribe>
-      <PopoverContent align="end" className="max-h-(--available-height) w-80">
+      <PopoverContent align="end" className="max-h-(--available-height) w-80 max-w-(--available-width)">
         <PopoverHeader>
           <PopoverTitle>{label}</PopoverTitle>
         </PopoverHeader>

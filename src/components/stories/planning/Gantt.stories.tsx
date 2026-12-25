@@ -1,6 +1,6 @@
 import type { Meta, ReactRenderer } from "@storybook/react-vite";
 import type { StoryAnnotations } from "storybook/internal/types";
-import { expect, fn, within } from "storybook/test";
+import { expect, fn, waitFor, within } from "storybook/test";
 import { useState } from "react";
 import { Gantt, type GanttTask } from "../../gantt";
 import { chooseOption } from "../helpers";
@@ -105,6 +105,40 @@ export const ReadOnly: Story = {
   render: () => <Example readOnly />,
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole("button", { name: "Move Build one day earlier" })).toBeDisabled();
+  },
+};
+export const KeyboardTimeline: Story = {
+  render: () => <Example readOnly />,
+  play: async ({ canvasElement, userEvent }) => {
+    const c = within(canvasElement);
+    const timeline = c.getByRole("region", { name: "Delivery plan timeline" });
+    const sticky = c.getByRole("columnheader", { name: "Task" });
+    const design = c.getByRole("button", { name: /^Design: / });
+    const build = c.getByRole("button", { name: /^Build: / });
+    try {
+      for (const width of ["340px", "700px"]) {
+        timeline.style.width = width;
+        timeline.scrollLeft = 0;
+        c.getByRole("button", { name: "Design" }).focus();
+        for (const [key, bar] of [
+          ["{Tab}", design],
+          ["{Tab}{Tab}", build],
+          ["{Shift>}{Tab}{Tab}{/Shift}", design],
+        ] as const) {
+          await userEvent.keyboard(key);
+          await expect(bar).toHaveFocus();
+          await waitFor(() => {
+            const start = sticky.getBoundingClientRect().right;
+            const end = timeline.getBoundingClientRect().right;
+            const box = bar.getBoundingClientRect();
+            expect(box.left).toBeGreaterThanOrEqual(start - 1);
+            expect(box.left + Math.min(box.width, end - start) - 2).toBeLessThanOrEqual(end);
+          });
+        }
+      }
+    } finally {
+      timeline.style.removeProperty("width");
+    }
   },
 };
 export const Empty: Story = {

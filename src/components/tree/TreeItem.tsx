@@ -109,8 +109,13 @@ type TreeItemActionProps = ComponentProps<typeof Button>;
  * A row's pointer shortcut for a command its item also offers through keys. It is never a Tab stop, including when a
  * menu trigger renders it, so the tree keeps one Tab stop.
  */
-export function TreeItemAction({ variant = "ghost", size = "icon-xs", ...props }: TreeItemActionProps): ReactElement {
-  return <Button variant={variant} size={size} {...props} tabIndex={-1} />;
+export function TreeItemAction({
+  variant = "outline",
+  size = "icon-xs",
+  hitArea = "large",
+  ...props
+}: TreeItemActionProps): ReactElement {
+  return <Button variant={variant} size={size} hitArea={hitArea} {...props} tabIndex={-1} />;
 }
 
 /**
@@ -373,7 +378,7 @@ export function TreeItem<T>({
           "relative flex min-h-control min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11",
           isAriaDisabled
             ? "cursor-not-allowed focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid"
-            : "hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+            : "hover:bg-accent focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset",
           (isSelected || isDropTarget || isInsideTarget) &&
             (selectionStyle === "accent" && isSelected
               ? "border-primary bg-muted/60 font-medium text-foreground"
