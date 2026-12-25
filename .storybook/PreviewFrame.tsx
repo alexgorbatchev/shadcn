@@ -13,6 +13,7 @@ interface IPreviewFrameProps {
 }
 
 export function PreviewFrame({ children, theme, density, preset }: IPreviewFrameProps): ReactElement {
+  const embedded = typeof window !== "undefined" && new URLSearchParams(window.location.search).get("embed") === "true";
   return (
     <ThemeProvider
       preset={preset}
@@ -22,7 +23,15 @@ export function PreviewFrame({ children, theme, density, preset }: IPreviewFrame
     >
       <DensityProvider density={density}>
         <TooltipProvider>
-          <div className="mx-auto w-full max-w-xl p-6 text-foreground">{children}</div>
+          <div
+            className={
+              embedded
+                ? "grid min-h-dvh w-full grid-cols-1 content-center p-4 text-foreground *:max-w-full sm:p-6 [&>:is(a,button,span,svg)]:justify-self-center"
+                : "mx-auto w-full max-w-xl p-6 text-foreground"
+            }
+          >
+            {children}
+          </div>
         </TooltipProvider>
       </DensityProvider>
     </ThemeProvider>

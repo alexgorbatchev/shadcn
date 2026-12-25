@@ -39,7 +39,7 @@ const meta: Meta<typeof Carousel> = {
     }, [api]);
     return (
       <div className="flex flex-col gap-panel p-12">
-        <Carousel {...args} setApi={setApi} className="w-64">
+        <Carousel {...args} setApi={setApi} className="w-64 max-w-full">
           <CarouselContent className={args.orientation === "vertical" ? "h-48" : undefined}>
             {Array.from({ length: 3 }, (_, index) => (
               <CarouselItem key={index} aria-label={`${index + 1} of 3`}>
