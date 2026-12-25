@@ -5,6 +5,7 @@ import { useToolbarMovedItem, useToolbarPart } from "../hooks/useToolbarPart.js"
 import { useToolbarOverflow } from "../hooks/useToolbarOverflow.js";
 import { use, useMemo, useState, type ReactElement } from "react";
 import type { IDensityProps } from "../density/types.js";
+import type { MenuPopupProps } from "../menu/types.js";
 import { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
 import { createToolbarMovedItemStore } from "../toolbar/createToolbarMovedItemStore.js";
@@ -24,6 +25,8 @@ type ToolbarProps = ToolbarPrimitive.Root.Props &
      * Names the button that opens the menu with the controls that do not fit. "More actions" by default.
      */
     overflowLabel?: string;
+    /** Distance from the overflow trigger to the menu, in pixels. Can depend on the side where the menu opens. */
+    overflowSideOffset?: MenuPopupProps["sideOffset"];
     /**
      * The element that gets focus after someone uses a control from that menu, such as the editor the toolbar works on.
      * The menu's button gets it by default, and always after Escape.
@@ -42,6 +45,7 @@ function Toolbar({
   className,
   variant = "framed",
   overflowLabel = "More actions",
+  overflowSideOffset,
   overflowFinalFocus,
   children,
   ...props
@@ -78,6 +82,7 @@ function Toolbar({
             <ToolbarOverflowMenu
               density={density}
               label={overflowLabel}
+              sideOffset={overflowSideOffset}
               overflow={overflow}
               store={store}
               menuSlotRef={menuSlotRef}

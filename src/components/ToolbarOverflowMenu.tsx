@@ -2,6 +2,7 @@ import { Children, Fragment, useRef, useSyncExternalStore, type ReactElement, ty
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
 import { EllipsisIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
+import type { MenuPopupProps } from "../menu/types.js";
 import { getToolbarPart } from "../toolbar/getToolbarPart.js";
 import type { IToolbarMovedItem, IToolbarMovedItemStore, IToolbarOverflow } from "../toolbar/types.js";
 import { cn } from "../utils/cn.js";
@@ -60,6 +61,7 @@ function ToolbarOverflowItem({ item, onChoose }: IToolbarOverflowItemProps): Rea
 
 interface IToolbarOverflowMenuProps extends IDensityProps {
   label: string;
+  sideOffset?: MenuPopupProps["sideOffset"];
   overflow: IToolbarOverflow;
   store: IToolbarMovedItemStore;
   menuSlotRef: RefObject<HTMLSpanElement | null>;
@@ -70,6 +72,7 @@ interface IToolbarOverflowMenuProps extends IDensityProps {
 export function ToolbarOverflowMenu({
   density,
   label,
+  sideOffset,
   overflow,
   store,
   menuSlotRef,
@@ -101,6 +104,7 @@ export function ToolbarOverflowMenu({
       <DropdownMenuContent
         density={density}
         align="end"
+        sideOffset={sideOffset}
         // A control may keep its name for screen readers only, beside its icon; in the menu the name is what it shows.
         className="[&_.sr-only]:not-sr-only"
         finalFocus={() => (isItemChosenRef.current ? (finalFocus?.() ?? true) : true)}

@@ -1,4 +1,4 @@
-import type { JSX, ComponentProps } from "react";
+import { useRef, type JSX, type ComponentProps } from "react";
 import { ArrowUpIcon, MicIcon, PlusIcon, SparklesIcon, SquareIcon } from "lucide-react";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "../../InputGroup.js";
 import { Toolbar, ToolbarButton } from "../../Toolbar.js";
@@ -16,6 +16,7 @@ export function MobileComposer({
   onFocus,
   ...props
 }: IMobileComposerProps): JSX.Element {
+  const toolbar = useRef<HTMLDivElement>(null);
   const canSend = !running && value !== "" && onSend !== undefined;
   return (
     <div
@@ -24,7 +25,17 @@ export function MobileComposer({
       {...props}
     >
       {!keyboardOpen && actions.length > 0 && (
-        <Toolbar variant="plain" aria-label="Message actions">
+        <Toolbar
+          ref={toolbar}
+          variant="plain"
+          aria-label="Message actions"
+          overflowSideOffset={({ side }) => {
+            // Leave the message readable when the menu opens below the actions.
+            const row = toolbar.current;
+            if (side !== "bottom" || !row?.parentElement) return 4;
+            return row.parentElement.getBoundingClientRect().bottom - row.getBoundingClientRect().bottom + 4;
+          }}
+        >
           {actions.map((action) => (
             <ToolbarButton
               key={action}

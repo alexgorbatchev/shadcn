@@ -53,6 +53,73 @@ async function waitForStory(page: Page): Promise<void> {
   });
 }
 
+/** Inspect the rendered colours, including antialiasing when a stroke straddles two pixels. */
+async function pixelsIn(page: Page, clip: { x: number; y: number; width: number; height: number }) {
+  const sample = await page.screenshot({ animations: "disabled", clip });
+  return page.evaluate(
+    async (png) => {
+      const bitmap = await createImageBitmap(new Blob([new Uint8Array(png)], { type: "image/png" }));
+      const ctx = document.createElement("canvas").getContext("2d")!;
+      ctx.drawImage(bitmap, 0, 0);
+      const pixels = ctx.getImageData(0, 0, bitmap.width, bitmap.height).data;
+      bitmap.close();
+      return Array.from(
+        { length: pixels.length / 4 },
+        (_, i) => [pixels[i * 4]!, pixels[i * 4 + 1]!, pixels[i * 4 + 2]!] as const,
+      );
+    },
+    [...sample],
+  );
+}
+
+test("the selected month stays visible over the revenue bar", async () => {
+  await checkStory("alexgorbatchev-shadcn-components-data-display-analyticschart--default", async (page) => {
+    await page.setViewportSize({ width: 320, height: 515 });
+    await waitForStory(page);
+    const chart = page.getByRole("application");
+    // The story ends on April with the tooltip dismissed. Move back and forth to expose its guide.
+    await chart.focus();
+    await page.keyboard.press("ArrowLeft");
+    await page.getByRole("status").filter({ hasText: "Mar" }).waitFor();
+    await page.keyboard.press("ArrowRight");
+    await page.getByRole("status").filter({ hasText: "Apr" }).waitFor();
+    const bar = await chart.locator(".recharts-bar-rectangle path").last().boundingBox();
+    if (!bar) throw new Error("Missing April bar");
+    // Two dash periods inside the bar, below the marker and above the tooltip.
+    const pixels = await pixelsIn(page, {
+      x: Math.round(bar.x + bar.width / 2) - 6,
+      y: Math.ceil(bar.y) + 12,
+      width: 13,
+      height: 16,
+    });
+    const barFill = pixels[0]!;
+    const visibleRows = Array.from({ length: 16 }, (_, row) =>
+      pixels.slice(row * 13 + 4, row * 13 + 9).some((pixel) => contrast(pixel, barFill) >= minimumBoundaryContrast),
+    );
+    expect(visibleRows.filter(Boolean).length).toBeGreaterThanOrEqual(6);
+  });
+}, 30_000);
+
+test("the last reading leaves a gap between the tooltip and the guide", async () => {
+  await checkStory(
+    "alexgorbatchev-shadcn-components-data-display-analyticschart--dated-series-on-phone",
+    async (page) => {
+      await page.setViewportSize({ width: 390, height: 515 });
+      await waitForStory(page);
+      const chart = page.getByRole("application");
+      const dot = await chart.locator(".recharts-line-dot").last().boundingBox();
+      if (!dot) throw new Error("Missing last measurement");
+      await page.mouse.move(dot.x + dot.width / 2, dot.y + dot.height / 2);
+      const tooltip = page.getByRole("status").filter({ hasText: "2026-10-27" });
+      await tooltip.waitFor();
+      const popup = await tooltip.boundingBox();
+      const guide = await chart.locator(".recharts-reference-line-line").last().boundingBox();
+      if (!popup || !guide) throw new Error("Missing guide or value");
+      expect(guide.x - (popup.x + popup.width)).toBeGreaterThanOrEqual(4);
+    },
+  );
+}, 30_000);
+
 for (const [story, trigger, role] of [
   ["formdialog--submit", "Edit project", "dialog"],
   ["alertdialog--default", "Delete project", "alertdialog"],
@@ -70,29 +137,21 @@ for (const [story, trigger, role] of [
       for (const [width, height] of [
         [820, 382],
         [819, 383],
+        [320, 568],
       ] as const) {
         await page.setViewportSize({ width, height });
+        const frame = await dialog.boundingBox();
+        if (!frame) throw new Error("Missing dialog");
+        expect(Math.min(frame.x, width - frame.x - frame.width)).toBeGreaterThanOrEqual(16);
         const bounds = await cancel.boundingBox();
         if (!bounds) throw new Error("Cancel was not visible");
         // A fractional translation can divide one border pixel across two rows, even with a high-contrast CSS colour.
-        const sample = await page.screenshot({
-          animations: "disabled",
-          clip: { x: Math.round(bounds.x + bounds.width / 2), y: Math.round(bounds.y) - 3, width: 1, height: 7 },
+        const column = await pixelsIn(page, {
+          x: Math.round(bounds.x + bounds.width / 2),
+          y: Math.round(bounds.y) - 3,
+          width: 1,
+          height: 7,
         });
-        const column = await page.evaluate(
-          async (png) => {
-            const bitmap = await createImageBitmap(new Blob([new Uint8Array(png)], { type: "image/png" }));
-            const ctx = document.createElement("canvas").getContext("2d")!;
-            ctx.drawImage(bitmap, 0, 0);
-            bitmap.close();
-            const pixels = ctx.getImageData(0, 0, 1, 7).data;
-            return Array.from(
-              { length: 7 },
-              (_, i) => [pixels[i * 4]!, pixels[i * 4 + 1]!, pixels[i * 4 + 2]!] as const,
-            );
-          },
-          [...sample],
-        );
         const surface = column[0]!;
         expect(Math.max(...column.map((pixel) => contrast(pixel, surface)))).toBeGreaterThanOrEqual(
           minimumBoundaryContrast,
@@ -586,6 +645,10 @@ test("Docs keeps wide controls inside the table on small and large screens", asy
       if (width <= 390) {
         await hint.waitFor();
         const button = component === "actions-button";
+        const top = await table.boundingBox();
+        const caption = await hint.boundingBox();
+        if (!top || !caption) throw new Error("Missing table caption");
+        expect(top.y - caption.y - caption.height).toBeLessThanOrEqual(16);
         const names = table.locator("tbody td:first-child").filter({
           hasText: button ? /^focusableWhenDisabled$/ : /^(placeholder|onChange|analytics|onValueChange|defaultValue)$/,
         });
@@ -609,25 +672,27 @@ test("Docs keeps wide controls inside the table on small and large screens", asy
           });
           expect(lines).toBe(1);
         }
-        if (!button) {
+        {
           const signature = table
             .getByRole("row")
-            .filter({ hasText: /^onValueChange/ })
+            .filter({ hasText: button ? /^render/ : /^onValueChange/ })
             .locator("td:nth-child(2)");
-          const fragments = await signature.evaluate((cell) => {
-            const text = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
-            const token = "isPropagationAllowed:";
-            while (text.nextNode()) {
-              const node = text.currentNode;
-              const start = node.textContent!.indexOf(token);
-              if (start < 0) continue;
-              const range = document.createRange();
-              range.setStart(node, start);
-              range.setEnd(node, start + token.length);
-              return range.getClientRects().length;
-            }
-            throw new Error("Missing event details");
-          });
+          const fragments = await signature.evaluate(
+            (cell, token) => {
+              const text = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+              while (text.nextNode()) {
+                const node = text.currentNode;
+                const start = node.textContent!.indexOf(token);
+                if (start < 0) continue;
+                const range = document.createRange();
+                range.setStart(node, start);
+                range.setEnd(node, start + token.length);
+                return range.getClientRects().length;
+              }
+              throw new Error("Missing type " + token);
+            },
+            button ? "HTMLProps" : "isPropagationAllowed:",
+          );
           expect(fragments).toBe(1);
         }
         const viewport = page.getByRole("region", { name: "Component properties" });

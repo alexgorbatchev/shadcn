@@ -21,6 +21,14 @@
   }
 }
 
+#storybook-docs [aria-label="Component properties"] .docblock-argstable {
+  margin-block-start: 0;
+}
+
+#storybook-docs [aria-label="Component properties"][aria-describedby] {
+  box-shadow: inset -2px 0 color-mix(in srgb, currentColor 32%, transparent);
+}
+
 #storybook-docs .docblock-argstable {
   min-width: 38rem;
 }
@@ -44,7 +52,9 @@
 }
 
 #storybook-docs .docblock-argstable tbody tr + tr > td {
-  border-top: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  /* WebKit can paint collapsed borders behind the table's opaque row backgrounds. */
+  border-top: none;
+  box-shadow: inset 0 1px color-mix(in srgb, currentColor 24%, transparent);
 }
 
 #storybook-docs .docs-story [data-story-frame] > button:only-child {
@@ -86,6 +96,20 @@
   }
   #storybook-docs .docblock-argstable th:nth-child(4) {
     width: 14rem;
+  }
+}
+@media (width < 30rem) {
+  /* The signature below the description can use both columns on a phone. */
+  #storybook-docs .docblock-argstable td:nth-child(2) > div + div:has(> span[class]:only-child) {
+    margin-inline-start: calc(-1 * var(--name-col));
+    padding-top: 4px;
+  }
+  #storybook-docs .docblock-argstable td:nth-child(2) > div + div > span[class]:only-child {
+    display: block;
+    font-size: 0.75rem;
+    line-height: 1.35;
+    white-space: normal;
+    padding: 3px 5px;
   }
 }
 @media (width < 23rem) {

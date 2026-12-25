@@ -132,13 +132,14 @@ function IndexAxis({
       { length: intervals + 1 },
       (_, i) => domain[Math.round((i * (domain.length - 1)) / intervals)]!,
     );
-    return { domain, ticks };
+    return { domain, ticks, crowded: span / intervals < 82 };
   }, [area, data, index, padding]);
   return (
     <XAxis
       dataKey={index}
       domain={dates?.domain}
       ticks={dates?.ticks}
+      tick={dates?.crowded ? { letterSpacing: "-0.025em" } : undefined}
       padding={padding}
       tickLine={{ stroke: "var(--muted-foreground)" }}
       tickSize={5}
@@ -263,7 +264,13 @@ function MeasurementTooltip({
   const xScale = useXAxisScale();
   const singleTrace = series && !hasBars;
   const guide = singleTrace && label != null ? xScale?.(label) : undefined;
-  const maxWidth = area && Math.max(0, area.width - 16);
+  let maxWidth = area && Math.max(0, area.width - 16);
+  if (area && guide != null) {
+    // Near either end, allow the label to wrap before it reaches the guide.
+    // In the middle keep the tooltip wide enough to read above or below the point.
+    const sideWidth = Math.max(guide - area.x, area.x + area.width - guide) - 12;
+    if (sideWidth >= area.width * 0.65) maxWidth = Math.min(area.width - 16, sideWidth);
+  }
   let x = area && active && active.x > area.x + area.width ? area.x + 4 : undefined;
   if (area && size && guide != null) {
     // The measured client width excludes the two border pixels. Try the right
@@ -300,6 +307,7 @@ function MeasurementTooltip({
               yAxisId={axis}
               stroke="var(--background)"
               strokeWidth={3}
+              shapeRendering="crispEdges"
               strokeDasharray="4 4"
               zIndex={320}
             />
@@ -308,6 +316,7 @@ function MeasurementTooltip({
             x={label}
             yAxisId={axis}
             stroke={singleTrace ? "var(--muted-foreground)" : "var(--foreground)"}
+            shapeRendering="crispEdges"
             strokeDasharray="4 4"
             zIndex={321}
           />

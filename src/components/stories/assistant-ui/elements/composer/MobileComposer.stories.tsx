@@ -87,6 +87,12 @@ export const OverflowActions: Story = {
     const last = within(menu).getByRole("menuitem", { name: "Translate" });
     await userEvent.keyboard("{End}");
     await waitFor(() => expect(last).toHaveFocus());
+    const field = canvas.getByRole("textbox", { name: "Message" }).closest('[role="group"]')!;
+    await waitFor(() => {
+      const bounds = field.getBoundingClientRect();
+      const popup = menu.getBoundingClientRect();
+      expect(Math.max(popup.top - bounds.bottom, bounds.top - popup.bottom)).toBeGreaterThanOrEqual(4);
+    });
     const style = getComputedStyle(last);
     await expect(style.outlineStyle).toBe("solid");
     await expect(style.outlineWidth).toBe("2px");

@@ -87,7 +87,7 @@ function AlertDialogContent({ density, className, size = "default", ...props }: 
         data-size={size}
         className={(state) =>
           cn(
-            "group/alert-dialog-content fixed inset-0 m-auto flex h-fit min-h-0 max-h-[calc(100dvh-2rem)] w-full flex-col gap-panel rounded-md bg-popover p-panel text-popover-foreground border border-frame-edge shadow-frame duration-120 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
+            "group/alert-dialog-content fixed inset-0 m-auto flex h-fit min-h-0 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col gap-panel rounded-md bg-popover p-panel text-popover-foreground border border-frame-edge shadow-frame duration-120 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
             typeof className === "function" ? className(state) : className,
           )
         }
