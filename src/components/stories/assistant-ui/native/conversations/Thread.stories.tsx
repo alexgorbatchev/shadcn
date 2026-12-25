@@ -116,11 +116,18 @@ export const InlineFilesAndImages: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("user-notes.txt")).toBeInTheDocument();
     await expect(canvas.getByText("assistant-notes.txt")).toBeInTheDocument();
-    await expect(canvas.getAllByRole("img")).toHaveLength(4);
+    const mediaTimeout = { timeout: 5_000 };
+    // The previews become accessible as their images load, even when the files are inline.
+    await waitFor(() => expect(canvas.getAllByRole("img")).toHaveLength(4), mediaTimeout);
     await userEvent.click(canvas.getByRole("img", { name: "user-file.svg" }));
-    await waitFor(() => expect(within(document.body).getByRole("dialog")).toBeVisible());
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole(
+      "dialog",
+      { name: "user-file.svg" },
+      mediaTimeout,
+    );
+    await waitFor(() => expect(dialog).toBeVisible(), mediaTimeout);
     await userEvent.keyboard("{Escape}");
-    await waitFor(() => expect(within(document.body).queryByRole("dialog")).not.toBeInTheDocument());
+    await waitFor(() => expect(dialog).not.toBeInTheDocument(), mediaTimeout);
   },
 };
 
