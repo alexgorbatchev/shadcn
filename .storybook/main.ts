@@ -10,6 +10,16 @@ const storybookAllowedHosts = (process.env.__VITE_ADDITIONAL_SERVER_ALLOWED_HOST
 
 const config: StorybookConfig = {
   stories: ["../src/components/stories/**/!(__screenshots__)/*.stories.tsx", "./*.mdx"],
+  storySorts: [
+    // Storybook opens the first entry. Only the showcase puts its canvas before Docs.
+    (a, b) => {
+      const first = a.tags?.includes("landing") ?? false;
+      const second = b.tags?.includes("landing") ?? false;
+      if (first !== second) return first ? -1 : 1;
+      if (first) return Number(a.type === "docs") - Number(b.type === "docs");
+      return a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: "accent" });
+    },
+  ],
   staticDirs: process.env.STORYBOOK_SUITE
     ? []
     : [
@@ -19,14 +29,8 @@ const config: StorybookConfig = {
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
   framework: "@storybook/react-vite",
   core: { disableTelemetry: true, allowedHosts: storybookAllowedHosts },
-  typescript: {
-    reactDocgen: process.env.STORYBOOK_SUITE ? false : "react-docgen-typescript",
-    reactDocgenTypescriptOptions: {
-      include: ["src/components/**/*.tsx"],
-      exclude: ["**/stories/**"],
-      fileSystemCache: { directory: ".cache/storybook/docgen" },
-    },
-  },
+  features: process.env.STORYBOOK_SUITE ? { docgenServer: false } : undefined,
+  typescript: process.env.STORYBOOK_SUITE ? { reactDocgen: false } : undefined,
   async viteFinal(viteConfig, options) {
     const config = createStorybookViteConfig(viteConfig, {
       configType: options.configType,

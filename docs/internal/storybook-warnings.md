@@ -1,12 +1,12 @@
 ---
 created_on: 2026-10-21 16:03
-last_modified: 2026-11-06 03:25
+last_modified: 2026-12-25 06:59
 status: current
 ---
 
 # Storybook toolchain and bundle budgets
 
-This reference describes the maintained Storybook configuration and its regression checks. The inspected versions are Storybook 10.6.1, Vite 8.3.4, Rolldown 1.2.13, React 19.3.0, Bun 1.4.2, and Node 26.12.0. The loader is also verified under Node 24.22.0. Recheck installed source and upstream releases before removing a dependency patch.
+This reference describes the maintained Storybook configuration and its regression checks. The loader checks target Storybook 11.1.0 with Node 26 and Bun.
 
 ## React interaction warnings
 
@@ -26,7 +26,7 @@ React Big Calendar 1.20.0 publishes classic React.createElement calls. React 19.
 
 ## Node TypeScript loader
 
-The Bun patch in `patches/storybook@10.6.1.patch` backports the synchronous loader mechanism from [Storybook PR #35337](https://github.com/storybookjs/storybook/pull/35337). On Node 26 with native hook support, it uses [`registerHooks`](https://nodejs.org/api/module.html#moduleregisterhooksoptions), synchronous file reads, and esbuild's synchronous transform. Registration shares a promise across concurrent imports. Node 24 and Bun retain their existing native registration API; Bun 1.4.2 does not expose `registerHooks`.
+Storybook 11.1.0 registers its TypeScript loader with [`registerHooks`](https://nodejs.org/api/module.html#moduleregisterhooksoptions) on Node 26 and shares the registration promise across concurrent imports. This replaces the local patch for the deprecated asynchronous registration API.
 
 Verify the actual config with deprecations treated as errors:
 
@@ -34,7 +34,7 @@ Verify the actual config with deprecations treated as errors:
 node --throw-deprecation --input-type=module -e 'import { importModule } from "storybook/internal/common"; import { pathToFileURL } from "node:url"; await importModule(pathToFileURL(".storybook/main.ts").href);'
 ```
 
-The unpatched Node 26 loader exits with `DEP0205`. The patched loader completes. Remove the patch when the supported stable Storybook release contains the fix and the regression tests pass without it. The inspected stable 10.6.3 archive still uses the deprecated call.
+The command should complete without `DEP0205`. Run `bun test ./.storybook/__tests__/createStorybookViteConfig.test.ts` to check concurrent imports under Node and Bun.
 
 Storybook resolves its project root through `import.meta.dirname`, which Node and Bun both support. Node does not expose Bun's `import.meta.dir` alias. The regression builds a source import through the real `@` alias and executes the generated module.
 
@@ -66,7 +66,7 @@ The regression builds an incompressible exported payload below the raw ceiling a
 
 ## Build scan and metadata caches
 
-The preview registers `src` and `.storybook` as its explicit Tailwind sources, avoiding unrelated repository files. Docgen uses its native file-system cache in `.cache/storybook/docgen`; the plugin validates source, dependency, compiler, and configuration changes. A production-browser smoke test verifies that Docs still renders generated component props.
+The preview registers `src` and `.storybook` as its explicit Tailwind sources. Storybook 11 generates component metadata under `services/core/docgen/`. The preview tests check the generated source path, scan public assets for local checkout paths, and verify that the Docs table renders the Button component’s `fullWidth` prop.
 
 Rolldown's [plugin timing diagnostic](https://rolldown.rs/reference/InputOptions.checks#bundlertimings) remains enabled. Cold builds can still emit this performance advisory for Tailwind and TypeScript docgen; the verified warm build emitted none. This advisory is separate from the resolved Node deprecation, React directive, and default chunk-size warnings.
 

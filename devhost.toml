@@ -2,11 +2,7 @@ name = "shadcn-alexgorbatchev"
 
 [services.storybook]
 primary = true
-command = [
-  "sh",
-  "-c",
-  "exec bun ./node_modules/.bin/storybook dev --host 127.0.0.1 --port \"$PORT\" --exact-port --ci --no-open",
-]
+command = ["sh", "-c", "exec bun ./node_modules/.bin/storybook dev --host 127.0.0.1 --port \"$PORT\" --exact-port --ci"]
 port = "auto"
 bindHost = "127.0.0.1"
 host = "shadcn"

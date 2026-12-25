@@ -1,5 +1,4 @@
 import type { Preview } from "@storybook/react-vite";
-import type { Addon_OptionsParameterV7 } from "storybook/internal/types";
 import { PreviewFrame } from "./PreviewFrame";
 import { ThemedDocsContainer } from "./components/ThemedDocsContainer";
 import { expect } from "storybook/test";
@@ -12,8 +11,7 @@ function isEmbedded(): boolean {
   return typeof window !== "undefined" && new URLSearchParams(window.location.search).get("embed") === "true";
 }
 
-// Storybook extracts the comparator as JavaScript, so give it its types from the containing object.
-const preview: Preview & { parameters: { options: Addon_OptionsParameterV7 } } = {
+const preview: Preview = {
   afterEach: ({ viewMode }) => {
     // Docs and site embeds skip play. Their state belongs to the visitor, including deliberate counterexamples.
     if (viewMode === "docs" || isEmbedded()) return;
@@ -64,16 +62,6 @@ const preview: Preview & { parameters: { options: Addon_OptionsParameterV7 } } =
     },
   },
   parameters: {
-    options: {
-      // Storybook opens the first entry. Only the showcase puts its canvas before Docs.
-      storySort: (a, b) => {
-        const first = a.tags?.includes("landing") ?? false;
-        const second = b.tags?.includes("landing") ?? false;
-        if (first !== second) return first ? -1 : 1;
-        if (first) return Number(a.type === "docs") - Number(b.type === "docs");
-        return a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: "accent" });
-      },
-    },
     docs: { container: ThemedDocsContainer },
     layout: "fullscreen",
     controls: { expanded: true },

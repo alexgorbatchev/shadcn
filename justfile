@@ -9,7 +9,7 @@ default:
     @just --list
 
 storybook *args: llm-docs
-    bun run storybook dev --host 127.0.0.1 -p 6006 --no-open "$@"
+    bun run storybook dev --host 127.0.0.1 -p 6006 "$@"
 
 build:
     bun scripts/runValidation.ts bun scripts/build.ts

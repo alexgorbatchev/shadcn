@@ -3,7 +3,6 @@ import react from "@vitejs/plugin-react";
 import { mergeConfig, type UserConfig } from "vite";
 import { STORYBOOK_BUNDLE_BUDGET } from "./constants.ts";
 import { createPreviewAssetBasePlugin } from "./plugins/createPreviewAssetBasePlugin.ts";
-import { createRelativeDocgenPathsPlugin } from "./plugins/createRelativeDocgenPathsPlugin.ts";
 import { createStorybookBundleBudgetPlugin } from "./plugins/createStorybookBundleBudgetPlugin.ts";
 
 const UNWATCHED_DIRECTORIES = [".cache", ".state", ".tmp", ".workspaces", "dist", "storybook-static"];
@@ -34,9 +33,7 @@ export function createStorybookViteConfig(viteConfig: UserConfig, options: IStor
     plugins: [
       react(),
       tailwindcss(),
-      ...(isTestSuite
-        ? []
-        : [createRelativeDocgenPathsPlugin(options.rootDirectory), createStorybookBundleBudgetPlugin()]),
+      ...(isTestSuite ? [] : [createStorybookBundleBudgetPlugin()]),
       ...(isDevelopmentPreview ? [createPreviewAssetBasePlugin(developmentAssetBase)] : []),
     ],
     ...(isTestBuild ? { define: { "process.env.NODE_ENV": JSON.stringify("development") } } : {}),

@@ -66,17 +66,18 @@ test("sidebar groups open their relocated component stories", async () => {
   try {
     await page.goto(`${origin}/?path=/story/alexgorbatchev-shadcn-components-layout-scrollarea--native-scrollbars`);
     const sidebar = page.getByRole("navigation", { name: "Stories" });
-    const actions = sidebar.getByRole("button", { name: "actions", exact: true });
-    const selection = sidebar.getByRole("button", { name: "SelectionAction", exact: true });
+    await sidebar.getByRole("row", { name: "Native Scrollbars", selected: true }).press("Home");
+    const actions = sidebar.getByRole("row", { name: "actions", exact: true });
+    const selection = sidebar.getByRole("button", { name: "Expand SelectionAction", exact: true });
     expect(await selection.isVisible()).toBe(false);
-    await actions.click();
+    await actions.getByRole("button", { name: "Expand actions", exact: true }).click();
     expect(await actions.getAttribute("aria-expanded")).toBe("true");
     await selection.click();
-    await sidebar.getByRole("link", { name: "Follows Selection In Tall Block", exact: true }).click();
+    await sidebar.getByRole("row", { name: "Follows Selection In Tall Block", exact: true }).click();
     await page.waitForURL(`${origin}/?path=/story/actions-selectionaction--follows-selection-in-tall-block`);
     await page.frameLocator("#storybook-preview-iframe").getByText("Choose this text to reveal the action.").waitFor();
-    await sidebar.getByRole("button", { name: "Button", exact: true }).click();
-    await sidebar.getByRole("link", { name: "Outline", exact: true }).click();
+    await sidebar.getByRole("button", { name: "Expand Button", exact: true }).click();
+    await sidebar.getByRole("row", { name: "Outline", exact: true }).click();
     await page
       .frameLocator("#storybook-preview-iframe")
       .getByRole("button", { name: "Save changes", exact: true })
@@ -107,17 +108,17 @@ test("native scrollbars preserve keyboard scrolling in both directions", async (
 }, 30_000);
 
 test("published component metadata keeps the source location without disclosing the checkout path", async () => {
-  const assets = new Bun.Glob("storybook-static/assets/*.js");
+  const assets = new Bun.Glob("storybook-static/**/*.{html,js,json}");
   const root = normalizePath(process.cwd()) + "/";
   const checkout = basename(root);
-  let containsButton = false;
   for await (const path of assets.scan(".")) {
     const code = await Bun.file(path).text();
     expect(code.includes(root), path).toBe(false);
     expect(code.includes(`${checkout}/src/components/`), path).toBe(false);
-    containsButton ||= code.includes("src/components/Button.tsx");
   }
-  expect(containsButton).toBe(true);
+  const id = "alexgorbatchev-shadcn-components-actions-button";
+  const metadata = await Bun.file(`storybook-static/services/core/docgen/${id}.json`).json();
+  expect(metadata.components[id].reactComponentMeta.filePath).toBe("src/components/Button.tsx");
 });
 
 test("standalone Docs renders generated props and interactive button examples", async () => {
@@ -127,7 +128,10 @@ test("standalone Docs renders generated props and interactive button examples", 
   try {
     await page.goto(`${origin}/?path=/docs/alexgorbatchev-shadcn-components-actions-button--docs`);
     const docs = page.frameLocator("#storybook-preview-iframe");
-    await docs.getByRole("cell", { name: "fullWidth", exact: true }).waitFor();
+    await docs
+      .getByRole("cell", { name: "fullWidth", exact: true })
+      .filter({ hasText: /^fullWidth$/ })
+      .waitFor();
     const plain = docs.locator('[data-story-block][id$="--plain"]');
     await plain.scrollIntoViewIfNeeded();
     await plain.getByRole("button", { name: "Bookmarks" }).click();

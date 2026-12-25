@@ -28,7 +28,7 @@ export default defineConfig({
     : {
         webServer: {
           cwd: resolve(import.meta.dirname, ".."),
-          command: `bun ./node_modules/.bin/storybook dev --ci --no-open --host 127.0.0.1 --port ${port} --exact-port`,
+          command: `bun ./node_modules/.bin/storybook dev --ci --host 127.0.0.1 --port ${port} --exact-port`,
           url: `${url}/index.json`,
           reuseExistingServer: false,
           timeout: 120_000,
