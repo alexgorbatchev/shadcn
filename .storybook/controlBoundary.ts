@@ -8,19 +8,35 @@ const invisibleContrast = 1.1;
 
 const textButtonSelector = '[data-slot="button"], [data-slot="toolbar-button"], [data-slot="toolbar-link"]';
 
-// Resolves any CSS colour, including translucent and color-mix() values, to the sRGB pixel it paints over `under`.
-export function paint(color: string, under: Rgb): Rgb {
+let paintContext: CanvasRenderingContext2D | undefined;
+const paintCache = new Map<string, Rgb>();
+
+function getPaintContext(): CanvasRenderingContext2D {
+  if (paintContext) return paintContext;
   const canvas = document.createElement("canvas");
   canvas.width = 1;
   canvas.height = 1;
   const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("A 2D canvas context is required to measure colours.");
+  paintContext = context;
+  return context;
+}
+
+// Resolves any CSS colour, including translucent and color-mix() values, to the sRGB pixel it paints over `under`.
+export function paint(color: string, under: Rgb): Rgb {
+  const key = `${color}|${under[0]},${under[1]},${under[2]}`;
+  const cached = paintCache.get(key);
+  if (cached) return cached;
+  const context = getPaintContext();
   context.fillStyle = `rgb(${under.join(" ")})`;
   context.fillRect(0, 0, 1, 1);
   context.fillStyle = color;
   context.fillRect(0, 0, 1, 1);
   const [red = 0, green = 0, blue = 0] = context.getImageData(0, 0, 1, 1).data;
-  return [red, green, blue];
+  const result: Rgb = [red, green, blue];
+  if (paintCache.size > 4096) paintCache.clear();
+  paintCache.set(key, result);
+  return result;
 }
 
 function luminance([red, green, blue]: Rgb): number {

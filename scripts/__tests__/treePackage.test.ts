@@ -5,13 +5,13 @@ import { mkdir, rm } from "node:fs/promises";
 import { chromium, expect as browserExpect, type Browser, type ConsoleMessage } from "playwright/test";
 import manifest from "../../package.json";
 import { fixture_corePeers, fixture_treePackageSource } from "./fixtures";
-import { runConsumerCommand } from "./helpers";
+import { copyPackedArchive, runConsumerCommand } from "./helpers";
 
 const consumerRoot = await createTestDirectory("tree-consumer");
 let browser: Browser;
 beforeAll(async () => {
   await mkdir(consumerRoot, { recursive: true });
-  await runConsumerCommand(["npm", "pack", "--ignore-scripts", "--pack-destination", consumerRoot], process.cwd());
+  await copyPackedArchive(consumerRoot);
   await Bun.write(
     `${consumerRoot}/package.json`,
     JSON.stringify({
@@ -27,16 +27,25 @@ beforeAll(async () => {
   );
   // npm cannot apply Bun's patches; the archive must contain the corrected native implementation.
   await runConsumerCommand(
-    ["npm", "install", "--ignore-scripts", "--omit=optional", "--legacy-peer-deps"],
+    [
+      "npm",
+      "install",
+      "--ignore-scripts",
+      "--prefer-offline",
+      "--no-audit",
+      "--no-fund",
+      "--omit=optional",
+      "--legacy-peer-deps",
+    ],
     consumerRoot,
   );
   await Bun.write(`${consumerRoot}/consumer.tsx`, fixture_treePackageSource);
   browser = await chromium.launch({ headless: true });
-}, 60_000);
+}, 120_000);
 afterAll(async () => {
   await browser?.close();
   await rm(consumerRoot, { recursive: true, force: true });
-}, 60_000);
+}, 120_000);
 
 test.each(["development", "production"])(
   "packed tree preserves native keyboard ownership without headless-tree peers in %s",

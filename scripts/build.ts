@@ -18,7 +18,8 @@ const entrypoints = await Promise.all(
 
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
-const result = await Bun.build({
+// Start native Bun builds in parallel with the synchronous TypeScript 6 declaration emit.
+const libraryBuildPromise = Bun.build({
   entrypoints,
   root: "src",
   outdir: "dist",
@@ -34,9 +35,14 @@ const result = await Bun.build({
   external: Object.keys(manifest.peerDependencies).filter((name) => !PATCHED_PEERS.includes(name)),
   minify: false,
 });
-if (!result.success) {
-  throw new AggregateError(result.logs, "Library build failed");
-}
+const prototypeBuildPromise = Bun.build({
+  entrypoints: ["cli/main.ts"],
+  outdir: "dist",
+  naming: "prototype.js",
+  target: "bun",
+  format: "esm",
+  packages: "bundle",
+});
 const parsed = ts.parseJsonConfigFileContent(config, ts.sys, process.cwd(), {
   module: ts.ModuleKind.NodeNext,
   moduleResolution: ts.ModuleResolutionKind.NodeNext,
@@ -62,37 +68,36 @@ if (diagnostics.length > 0) {
     }),
   );
 }
-await Promise.all([
-  Bun.write("dist/theme.css", Bun.file("src/theme.css")),
-  Bun.write("dist/typeset.css", Bun.file("src/typeset.css")),
-  Bun.write("dist/fonts.css", Bun.file("src/fonts.css")),
-  Bun.write("dist/assistant-ui.css", Bun.file("src/components/assistant-ui/assistant-ui.css")),
-  Bun.write("dist/generative-ui.css", Bun.file("src/components/assistant-ui/generative-ui.css")),
-  Bun.write("dist/assistant-ui/markdown.css", Bun.file("src/components/assistant-ui/markdown.css")),
-  Bun.write("dist/assistant-ui/geo-map.css", Bun.file("src/components/assistant-ui/geo-map.css")),
-]);
-await Bun.write("dist/event-calendar.css", Bun.file("src/components/event-calendar/event-calendar.css"));
-const sourceCount = await writeTailwindSources(
-  "dist",
-  Object.fromEntries(
-    Object.entries(manifest.exports).flatMap(([path, entry]) =>
-      typeof entry === "string"
-        ? []
-        : [[path === "." ? "core" : path.replace("./", ""), entry.import.replace("./dist/", "")]],
+const [result, prototypeBuild] = await Promise.all([libraryBuildPromise, prototypeBuildPromise]);
+if (!result.success) {
+  throw new AggregateError(result.logs, "Library build failed");
+}
+if (!prototypeBuild.success) throw new AggregateError(prototypeBuild.logs, "Prototype CLI build failed");
+const [, sourceCount] = await Promise.all([
+  Promise.all([
+    Bun.write("dist/theme.css", Bun.file("src/theme.css")),
+    Bun.write("dist/typeset.css", Bun.file("src/typeset.css")),
+    Bun.write("dist/fonts.css", Bun.file("src/fonts.css")),
+    Bun.write("dist/assistant-ui.css", Bun.file("src/components/assistant-ui/assistant-ui.css")),
+    Bun.write("dist/generative-ui.css", Bun.file("src/components/assistant-ui/generative-ui.css")),
+    Bun.write("dist/assistant-ui/markdown.css", Bun.file("src/components/assistant-ui/markdown.css")),
+    Bun.write("dist/assistant-ui/geo-map.css", Bun.file("src/components/assistant-ui/geo-map.css")),
+    Bun.write("dist/event-calendar.css", Bun.file("src/components/event-calendar/event-calendar.css")),
+  ]),
+  writeTailwindSources(
+    "dist",
+    Object.fromEntries(
+      Object.entries(manifest.exports).flatMap(([path, entry]) =>
+        typeof entry === "string"
+          ? []
+          : [[path === "." ? "core" : path.replace("./", ""), entry.import.replace("./dist/", "")]],
+      ),
     ),
   ),
-);
-await buildLlmDocs(process.cwd());
+]);
+if (process.env.SHADCN_SKIP_LLM_DOCS !== "1") {
+  await buildLlmDocs(process.cwd());
+}
 console.log(
   `Built ${result.outputs.length} JavaScript asset(s), exported theme/font stylesheets and ${sourceCount} Tailwind source list(s), and LLM documentation.`,
 );
-
-const prototypeBuild = await Bun.build({
-  entrypoints: ["cli/main.ts"],
-  outdir: "dist",
-  naming: "prototype.js",
-  target: "bun",
-  format: "esm",
-  packages: "bundle",
-});
-if (!prototypeBuild.success) throw new AggregateError(prototypeBuild.logs, "Prototype CLI build failed");

@@ -637,7 +637,7 @@ export const DatePickerRange: Story = {
     await expect(getComputedStyle(dialog).direction).toBe(args.dir ?? "ltr");
     const october = within(within(dialog).getByRole("grid", { name: "October 2026" }));
     await userEvent.click(october.getByRole("button", { name: "Today, Thursday, October 8th, 2026" }));
-    await expect(dialog).toBeVisible();
+    await waitFor(() => expect(dialog).toBeVisible());
     await userEvent.click(october.getByRole("button", { name: "Monday, October 12th, 2026" }));
     await expect(trigger).toHaveAccessibleName("October 8, 2026 – October 12, 2026");
     await waitFor(() => expect(dialog).not.toBeInTheDocument());

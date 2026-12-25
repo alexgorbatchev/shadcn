@@ -1,0 +1,183 @@
+diff --git a/src/runStories.ts b/src/runStories.ts
+index aa8a85c9714c0860e3f58fbc8d1709e0ec8f4247..a70cd1fe11b33549b5df34a7264f060dd4d026ca 100644
+--- a/src/runStories.ts
++++ b/src/runStories.ts
+@@ -55,11 +55,16 @@ export async function runStoriesWithBrowser(
+     );
+   };
+   const groups = new Map<string, { index: number; story: Story }[]>();
++  const sharePageAcrossSuites = options.isolation === "worker";
+   stories.forEach((story, index) => {
+-    const key = options.isolation === "component" ? story.title : String(index);
++    const key = options.suiteKey
++      ? options.suiteKey(story)
++      : options.isolation === "component" || sharePageAcrossSuites
++        ? story.title
++        : String(index);
+     groups.set(key, [...(groups.get(key) ?? []), { index, story }]);
+   });
+-  const suites = [...groups.values()];
++  const suites = [...groups.values()].sort((first, second) => second.length - first.length);
+   const pending = suites.values();
+   try {
+     const browserSession = await browser.newBrowserCDPSession();
+@@ -67,7 +72,7 @@ export async function runStoriesWithBrowser(
+     await browserSession.detach();
+     await Promise.all(
+       Array.from({ length: Math.min(workers, suites.length) }, async () => {
+-        for (const suite of pending) {
++        const runContext = async (assignedSuites: Iterable<{ index: number; story: Story }[]>) => {
+           const context = await browser.newContext({
+             extraHTTPHeaders: headers,
+             userAgent: `${userAgent} StorybookTestRunner`,
+@@ -81,6 +86,7 @@ export async function runStoriesWithBrowser(
+             if (!page) return;
+             try {
+               try {
++                await options.onPageClose?.(page);
+                 await collectCoverage(page);
+               } finally {
+                 await page.close();
+@@ -94,33 +100,35 @@ export async function runStoriesWithBrowser(
+             }
+           };
+           try {
+-            for (const { index, story } of suite) {
+-              pageStories.push(index);
+-              const started = performance.now();
+-              let error: string | undefined;
+-              try {
+-                const deadline = started + timeout;
+-                const visit = () =>
+-                  visitStory(context, story, preview, timeout, deadline, options, collectCoverage);
+-                const first = await visit();
+-                error = first.error;
+-                if (first.canRetry) {
+-                  const retry = await visit();
+-                  error =
+-                    retry.error && [retry.error, `Previous attempt: ${first.error}`].join("\n");
++            for (const suite of assignedSuites) {
++              for (const { index, story } of suite) {
++                pageStories.push(index);
++                const started = performance.now();
++                let error: string | undefined;
++                try {
++                  const deadline = started + timeout;
++                  const visit = () =>
++                    visitStory(context, story, preview, timeout, deadline, options, collectCoverage);
++                  const first = await visit();
++                  error = first.error;
++                  if (first.canRetry) {
++                    const retry = await visit();
++                    error =
++                      retry.error && [retry.error, `Previous attempt: ${first.error}`].join("\n");
++                  }
++                } catch (failure) {
++                  error = failure instanceof Error ? failure.message : String(failure);
+                 }
+-              } catch (failure) {
+-                error = failure instanceof Error ? failure.message : String(failure);
++                const duration = performance.now() - started;
++                results[index] =
++                  error === undefined
++                    ? { story, duration }
++                    : { story, duration, error: options.errorMessageFormatter?.(error) ?? error };
++                // A failed story can leave its page unbooted or mid-render. The next story
++                // then starts from a fresh page instead of inheriting that state.
++                if (error !== undefined) await closePage();
++                options.onStoryResult?.(results[index]);
+               }
+-              const duration = performance.now() - started;
+-              results[index] =
+-                error === undefined
+-                  ? { story, duration }
+-                  : { story, duration, error: options.errorMessageFormatter?.(error) ?? error };
+-              // A failed story can leave its page unbooted or mid-render. The next story of the
+-              // component then starts from a fresh page instead of inheriting that state.
+-              if (error !== undefined) await closePage();
+-              options.onStoryResult?.(results[index]);
+             }
+           } finally {
+             try {
+@@ -129,6 +137,11 @@ export async function runStoriesWithBrowser(
+               await context.close();
+             }
+           }
++        };
++        if (sharePageAcrossSuites) {
++          await runContext(pending);
++        } else {
++          for (const suite of pending) await runContext([suite]);
+         }
+       }),
+     );
+diff --git a/src/types.ts b/src/types.ts
+index 5ca73321998af66a32f1ea093a90aefc8db0682f..bf405d8b5d2c399e181d50b089ddb3c7fb9b436a 100644
+--- a/src/types.ts
++++ b/src/types.ts
+@@ -16,11 +16,15 @@ export interface RunnerOptions extends Omit<TestRunnerConfig, "preVisit" | "post
+   skipTags?: string[];
+   titlePattern?: string;
+   testNamePattern?: string;
+-  isolation?: "story" | "component";
++  isolation?: "story" | "component" | "worker";
++  /** Groups stories into serial suites; defaults to story title for component/worker isolation. */
++  suiteKey?: (story: Story) => string;
+   coverageDirectory?: string;
+   coverageFilter?: string;
+   /** Receives each completed story's outcome before batch cleanup and coverage reporting. */
+   onStoryResult?: (result: Readonly<StoryResult>) => void;
++  /** Runs before a page is closed, on both normal teardown and error recovery. */
++  onPageClose?: (page: Page) => Promise<void>;
+   preVisit?: (page: Page, story: Story) => Promise<void>;
+   postVisit?: (page: Page, story: Story) => Promise<void>;
+ }
+diff --git a/src/visitStory.ts b/src/visitStory.ts
+index b9f29daeef0613c25703e7eb96fbf5a81f86424d..7fc9f684ee4f8a772032009706c9d2c62cf36b6c 100644
+--- a/src/visitStory.ts
++++ b/src/visitStory.ts
+@@ -46,24 +46,26 @@ export async function visitStory(
+   page.on("pageerror", onError);
+   page.on("console", onConsole);
+   try {
+-    if (options.coverageDirectory && !existing) await page.coverage.startJSCoverage();
+-    const prepare = existing ? undefined : options.prepare;
+-    await waitForPreview(
+-      page,
+-      preview,
+-      deadline,
+-      rememberPreviewError,
+-      !existing && !prepare,
+-      prepare &&
+-        (() => prepare.call(options, { page, browserContext: context, testRunnerConfig: options })),
+-      async () => {
+-        try {
+-          await collectCoverage(page);
+-        } finally {
+-          await page.close();
+-        }
+-      },
+-    );
++    if (!existing) {
++      if (options.coverageDirectory) await page.coverage.startJSCoverage();
++      const prepare = options.prepare;
++      await waitForPreview(
++        page,
++        preview,
++        deadline,
++        rememberPreviewError,
++        !prepare,
++        prepare &&
++          (() => prepare.call(options, { page, browserContext: context, testRunnerConfig: options })),
++        async () => {
++          try {
++            await collectCoverage(page);
++          } finally {
++            await page.close();
++          }
++        },
++      );
++    }
+     previewReady = true;
+     page.off("console", onConsole);
+     await runHook(() => (options.preVisit ?? options.preRender)?.(page, story), timeout);

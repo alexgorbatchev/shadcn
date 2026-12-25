@@ -24,7 +24,7 @@ Use Ubuntu 24.04, the frozen lockfile, and headless Chromium when reviewing or u
 For an intentional design change:
 
 1. Run the comparison and inspect the failure images.
-2. Run `just test-visual-update` in the baseline environment. To update one component only, run `just llm-docs`, then `bun scripts/runValidation.ts bun scripts/runStorybookTests.ts visual Button.stories.tsx --update`.
+2. Run `just test-visual-update` in the baseline environment. To update one component only, run `bun scripts/runValidation.ts bun scripts/runStorybookTests.ts visual Button.stories.tsx --update`.
 3. Review every changed baseline and include the intended PNG changes with the source change. Remove stale images when stories are renamed or deleted.
 4. Run `just test-visual` again without update mode.
 
@@ -32,6 +32,6 @@ Missing baselines fail CI. Update mode is never used by CI, so an unexpected cha
 
 ## Automation
 
-`.github/workflows/visual-regression.yml` checks pull requests and pushes to `main`. It uses the Playwright container with Node 24, Just 1.58.0, the declared Bun version, and cached Bun dependency downloads. It runs `just typecheck` and `just lint`, including formatting and native Node 24 unused-code analysis with the default heap, before `just test-visual`. The npm release workflow calls the same workflow and requires it to pass before publishing. The visual recipe generates the LLM documentation assets before starting the Storybook test server. Failed runs upload `visual-regression-failures` artifacts for 14 days. These checks do not publish Storybook or npm packages; publishing remains restricted to published GitHub Releases.
+`.github/workflows/visual-regression.yml` checks pull requests and pushes to `main`. It uses the Playwright container with Node 24, Just 1.58.0, the declared Bun version, and cached Bun dependency downloads. It runs `just typecheck` and `just lint`, including formatting and native Node 24 unused-code analysis with the default heap, before `just test-visual`. The npm release workflow calls the same workflow and requires it to pass before publishing. Failed runs upload `visual-regression-failures` artifacts for 14 days. These checks do not publish Storybook or npm packages; publishing remains restricted to published GitHub Releases.
 
 Visual checks complement the existing browser, package rendering, contrast, and coverage suites. They are separate from `just check` and do not establish full catalog visual coverage.

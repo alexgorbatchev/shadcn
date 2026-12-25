@@ -1,10 +1,15 @@
 import { createTestDirectory } from "../createTestDirectory";
-import { afterAll, afterEach, beforeAll, expect, test } from "bun:test";
+import { afterAll, beforeAll, expect, test } from "bun:test";
 import assert from "node:assert/strict";
 import { mkdir, rm } from "node:fs/promises";
 import tailwind from "bun-plugin-tailwind";
 import manifest from "../../package.json";
-import { getPackageExportTargets, getInstalledRuntimeDependencies, runConsumerCommand } from "./helpers";
+import {
+  copyPackedArchive,
+  getPackageExportTargets,
+  getInstalledRuntimeDependencies,
+  runConsumerCommand,
+} from "./helpers";
 import {
   fixture_corePeerNames,
   fixture_corePeers,
@@ -23,22 +28,12 @@ import {
 const consumerRoot = await createTestDirectory("optional-consumers");
 const dependencyVersions: Record<string, string> = manifest.devDependencies;
 let consumerArchive: string;
-let completedConsumer: string | undefined;
-
-afterEach(async () => {
-  if (!completedConsumer) return;
-  await rm(completedConsumer, { recursive: true, force: true });
-  completedConsumer = undefined;
-}, 30_000);
 
 beforeAll(async () => {
   await mkdir(consumerRoot, { recursive: true });
   await Bun.write(`${consumerRoot}/tsconfig.json`, JSON.stringify({ compilerOptions: { jsx: "react-jsx" } }));
-  await runConsumerCommand(["npm", "pack", "--ignore-scripts", "--pack-destination", consumerRoot], process.cwd());
-  await Bun.write(
-    `${consumerRoot}/package.tgz`,
-    Bun.file(`${consumerRoot}/alexgorbatchev-shadcn-${manifest.version}.tgz`),
-  );
+  const archive = await copyPackedArchive(consumerRoot);
+  await Bun.write(`${consumerRoot}/package.tgz`, Bun.file(archive));
   const bytes = await Bun.file(`${consumerRoot}/package.tgz`).bytes();
   consumerArchive = `shadcn-${Bun.hash(bytes).toString(16)}.tgz`;
   await Bun.write(`${consumerRoot}/${consumerArchive}`, bytes);
@@ -161,126 +156,129 @@ test("the command core imports its keyboard library alone, so it works without R
   expect([...new Set(imports.map((entry) => entry.path))]).toEqual(["@tanstack/hotkeys"]);
 });
 
-test.each(fixture_featureConsumers)(
+test.concurrent.each(fixture_featureConsumers)(
   "packed %s consumer builds and renders with only its required peers",
   async (name, peers, source, expected) => {
     const cwd = `${consumerRoot}/${name}`;
-    // The following font-asset test still consumes the fonts installation.
-    if (name !== "fonts") completedConsumer = cwd;
-    await mkdir(cwd, { recursive: true });
-    await Bun.write(
-      `${cwd}/package.json`,
-      JSON.stringify({
-        private: true,
-        type: "module",
-        dependencies: {
-          "@alexgorbatchev/shadcn": `../${consumerArchive}`,
-          ...manifest.peerDependencies,
-          ...Object.fromEntries(fixture_optionalPeerNames.map((peer) => [peer, undefined])),
-          ...fixture_corePeers,
-          ...Object.fromEntries(peers.map((peer) => [peer, dependencyVersions[peer]])),
-        },
-        devDependencies: {
-          "@types/react": manifest.devDependencies["@types/react"],
-          "@types/react-dom": manifest.devDependencies["@types/react-dom"],
-        },
-      }),
-    );
-    await runConsumerCommand([process.execPath, "install", "--ignore-scripts"], cwd);
-    const installedRuntimeDependencies = await getInstalledRuntimeDependencies(cwd, [
-      ...fixture_corePeerNames,
-      ...peers,
-    ]);
-    for (const peer of fixture_optionalPeerNames.filter((peer) => !installedRuntimeDependencies.has(peer))) {
-      expect(await Bun.file(`${cwd}/node_modules/${peer}/package.json`).exists(), peer).toBe(false);
-    }
-    await Bun.write(`${cwd}/consumer.tsx`, source);
-    const build = await Bun.build({
-      entrypoints: [`${cwd}/consumer.tsx`],
-      tsconfig: `${consumerRoot}/tsconfig.json`,
-      target: "bun",
-      outdir: `${cwd}/out`,
-      plugins: [
-        {
-          name: "enforce-consumer-isolation",
-          setup(builder) {
-            builder.onLoad({ filter: /./ }, (args) => {
-              assert(args.path.startsWith(`${cwd}/`), `Resolved outside packed consumer: ${args.path}`);
-              return undefined;
-            });
+    try {
+      await mkdir(cwd, { recursive: true });
+      await Bun.write(
+        `${cwd}/package.json`,
+        JSON.stringify({
+          private: true,
+          type: "module",
+          dependencies: {
+            "@alexgorbatchev/shadcn": `../${consumerArchive}`,
+            ...manifest.peerDependencies,
+            ...Object.fromEntries(fixture_optionalPeerNames.map((peer) => [peer, undefined])),
+            ...fixture_corePeers,
+            ...Object.fromEntries(peers.map((peer) => [peer, dependencyVersions[peer]])),
           },
-        },
-      ],
-    });
-    expect(build.logs).toEqual([]);
-    expect(build.success).toBe(true);
-    if (name === "event-calendar") {
-      await Bun.write(`${cwd}/calendar.css`, '@import "@alexgorbatchev/shadcn/event-calendar.css";');
-      const styles = await Bun.build({
-        entrypoints: [`${cwd}/calendar.css`],
-        outdir: `${cwd}/styles`,
-        target: "browser",
+          devDependencies: {
+            "@types/react": manifest.devDependencies["@types/react"],
+            "@types/react-dom": manifest.devDependencies["@types/react-dom"],
+          },
+        }),
+      );
+      await runConsumerCommand([process.execPath, "install", "--ignore-scripts", "--prefer-offline"], cwd);
+      const installedRuntimeDependencies = await getInstalledRuntimeDependencies(cwd, [
+        ...fixture_corePeerNames,
+        ...peers,
+      ]);
+      for (const peer of fixture_optionalPeerNames.filter((peer) => !installedRuntimeDependencies.has(peer))) {
+        expect(await Bun.file(`${cwd}/node_modules/${peer}/package.json`).exists(), peer).toBe(false);
+      }
+      await Bun.write(`${cwd}/consumer.tsx`, source);
+      const build = await Bun.build({
+        entrypoints: [`${cwd}/consumer.tsx`],
+        tsconfig: `${consumerRoot}/tsconfig.json`,
+        target: "bun",
+        outdir: `${cwd}/out`,
+        plugins: [
+          {
+            name: "enforce-consumer-isolation",
+            setup(builder) {
+              builder.onLoad({ filter: /./ }, (args) => {
+                assert(args.path.startsWith(`${cwd}/`), `Resolved outside packed consumer: ${args.path}`);
+                return undefined;
+              });
+            },
+          },
+        ],
       });
-      expect(styles.success, styles.logs.map((log) => log.message).join("\n")).toBe(true);
-      expect(styles.outputs.some((output) => output.path.endsWith(".css") && output.size > 0)).toBe(true);
-    }
-    const stdout = await runConsumerCommand([process.execPath, `${cwd}/out/consumer.js`], cwd);
-    expect(Bun.stripANSI(stdout).trim()).toBe(expected);
+      expect(build.logs).toEqual([]);
+      expect(build.success).toBe(true);
+      if (name === "event-calendar") {
+        await Bun.write(`${cwd}/calendar.css`, '@import "@alexgorbatchev/shadcn/event-calendar.css";');
+        const styles = await Bun.build({
+          entrypoints: [`${cwd}/calendar.css`],
+          outdir: `${cwd}/styles`,
+          target: "browser",
+        });
+        expect(styles.success, styles.logs.map((log) => log.message).join("\n")).toBe(true);
+        expect(styles.outputs.some((output) => output.path.endsWith(".css") && output.size > 0)).toBe(true);
+      }
+      if (name === "fonts") {
+        const fontBuild = await Bun.build({
+          entrypoints: [`${cwd}/node_modules/@alexgorbatchev/shadcn/dist/fonts.css`],
+          target: "browser",
+          outdir: `${cwd}/font-out`,
+        });
+        expect(fontBuild.logs).toEqual([]);
+        expect(fontBuild.success).toBe(true);
+        const stylesheet = fontBuild.outputs.find((output) => output.path.endsWith(".css"));
+        expect(stylesheet).toBeDefined();
+        assert(stylesheet);
+        const assets = [...(await stylesheet.text()).matchAll(/data:font\/woff2;base64,([^"\s)]+)/g)];
+        expect(assets.length).toBeGreaterThan(0);
+        for (const asset of assets) {
+          expect(Buffer.from(asset[1] ?? "", "base64").byteLength).toBeGreaterThan(0);
+        }
+      }
+      const stdout = await runConsumerCommand([process.execPath, `${cwd}/out/consumer.js`], cwd);
+      expect(Bun.stripANSI(stdout).trim()).toBe(expected);
 
-    await Bun.write(
-      `${cwd}/types.tsx`,
-      fixture_packageTypeConsumerSource +
-        `\nexport { ${fixture_featureTypeExports[name]} } from "${fixture_featureTypePaths[name] ?? `@alexgorbatchev/shadcn/${name}`}";\n`,
-    );
-    await Bun.write(
-      `${cwd}/tsconfig.json`,
-      JSON.stringify({
-        compilerOptions: {
-          strict: true,
-          noEmit: true,
-          skipLibCheck: false,
-          target: "ESNext",
-          module: "NodeNext",
-          moduleResolution: "NodeNext",
-          jsx: "react-jsx",
-          types: ["react"],
-          traceResolution: true,
-        },
-        include: ["types.tsx"],
-      }),
-    );
-    const trace = await runConsumerCommand(
-      [process.execPath, `${process.cwd()}/node_modules/typescript/bin/tsc6`, "-p", `${cwd}/tsconfig.json`],
-      cwd,
-    );
-    expect(
-      trace
-        .split("\n")
-        .filter((line) => line.includes("successfully resolved to") && line.includes(`${process.cwd()}/node_modules/`)),
-    ).toEqual([]);
+      await Bun.write(
+        `${cwd}/types.tsx`,
+        fixture_packageTypeConsumerSource +
+          `\nexport { ${fixture_featureTypeExports[name]} } from "${fixture_featureTypePaths[name] ?? `@alexgorbatchev/shadcn/${name}`}";\n`,
+      );
+      await Bun.write(
+        `${cwd}/tsconfig.json`,
+        JSON.stringify({
+          compilerOptions: {
+            strict: true,
+            noEmit: true,
+            skipLibCheck: false,
+            target: "ESNext",
+            module: "NodeNext",
+            moduleResolution: "NodeNext",
+            jsx: "react-jsx",
+            types: ["react"],
+            traceResolution: true,
+          },
+          include: ["types.tsx"],
+        }),
+      );
+      const trace = await runConsumerCommand(
+        [`${process.cwd()}/node_modules/.bin/tsc`, "-p", `${cwd}/tsconfig.json`],
+        cwd,
+      );
+      expect(
+        trace
+          .split("\n")
+          .filter(
+            (line) => line.includes("successfully resolved to") && line.includes(`${process.cwd()}/node_modules/`),
+          ),
+      ).toEqual([]);
+    } finally {
+      await rm(cwd, { recursive: true, force: true });
+    }
   },
-  60_000,
+  120_000,
 );
 
-test("packed font stylesheet emits usable font assets", async () => {
-  const build = await Bun.build({
-    entrypoints: [`${consumerRoot}/fonts/node_modules/@alexgorbatchev/shadcn/dist/fonts.css`],
-    target: "browser",
-    outdir: `${consumerRoot}/fonts/out`,
-  });
-  expect(build.logs).toEqual([]);
-  expect(build.success).toBe(true);
-  const stylesheet = build.outputs.find((output) => output.path.endsWith(".css"));
-  expect(stylesheet).toBeDefined();
-  assert(stylesheet);
-  const assets = [...(await stylesheet.text()).matchAll(/data:font\/woff2;base64,([^"\s)]+)/g)];
-  expect(assets.length).toBeGreaterThan(0);
-  for (const asset of assets) {
-    expect(Buffer.from(asset[1] ?? "", "base64").byteLength).toBeGreaterThan(0);
-  }
-});
-
-test.each([
+test.concurrent.each([
   ["Bundler", "ESNext"],
   ["NodeNext", "NodeNext"],
 ])(
@@ -305,10 +303,10 @@ test.each([
         include: ["consumer.tsx"],
       }),
     );
-    const child = Bun.spawn(
-      [process.execPath, "node_modules/typescript/bin/tsc6", "--project", `${consumerPath}/tsconfig.json`],
-      { stdout: "pipe", stderr: "pipe" },
-    );
+    const child = Bun.spawn(["node_modules/.bin/tsc", "--project", `${consumerPath}/tsconfig.json`], {
+      stdout: "pipe",
+      stderr: "pipe",
+    });
     const [stdout, stderr, exitCode] = await Promise.all([
       new Response(child.stdout).text(),
       new Response(child.stderr).text(),
@@ -319,7 +317,7 @@ test.each([
   30_000,
 );
 
-test.each(["development", "production"])(
+test.concurrent.each(["development", "production"])(
   "built OTP inputs initialize saved values without React warnings in %s",
   async (mode) => {
     const child = Bun.spawn([process.execPath, "--eval", fixture_otpServerRenderSource], {
@@ -341,9 +339,10 @@ test.each(["development", "production"])(
       { label: "Controlled code", value: "654321", name: "code", maxLength: "6" },
     ]);
   },
+  20_000,
 );
 
-test.each(["development", "production"])(
+test.concurrent.each(["development", "production"])(
   "built scrollers server-render pending opening positions in %s",
   async (mode) => {
     const child = Bun.spawn([process.execPath, "--eval", fixture_scrollerServerRenderSource], {
@@ -376,29 +375,34 @@ test.each(["development", "production"])(
       })),
     });
   },
+  20_000,
 );
 
-test.each(["development", "production"])("built package renders native buttons with React in %s", async (mode) => {
-  const child = Bun.spawn([process.execPath, "--eval", fixture_packageRenderSource], {
-    cwd: consumerRoot,
-    env: { ...process.env, NODE_ENV: mode },
-    stdout: "pipe",
-    stderr: "pipe",
-  });
-  const [stdout, stderr, exitCode] = await Promise.all([
-    new Response(child.stdout).text(),
-    new Response(child.stderr).text(),
-    child.exited,
-  ]);
-  expect(stderr).toBe("");
-  expect(exitCode).toBe(0);
-  expect(JSON.parse(stdout)).toEqual([
-    { type: "button", disabled: false, text: "Save" },
-    { type: "button", disabled: true, text: "Archive" },
-  ]);
-});
+test.concurrent.each(["development", "production"])(
+  "built package renders native buttons with React in %s",
+  async (mode) => {
+    const child = Bun.spawn([process.execPath, "--eval", fixture_packageRenderSource], {
+      cwd: consumerRoot,
+      env: { ...process.env, NODE_ENV: mode },
+      stdout: "pipe",
+      stderr: "pipe",
+    });
+    const [stdout, stderr, exitCode] = await Promise.all([
+      new Response(child.stdout).text(),
+      new Response(child.stderr).text(),
+      child.exited,
+    ]);
+    expect(stderr).toBe("");
+    expect(exitCode).toBe(0);
+    expect(JSON.parse(stdout)).toEqual([
+      { type: "button", disabled: false, text: "Save" },
+      { type: "button", disabled: true, text: "Archive" },
+    ]);
+  },
+  20_000,
+);
 
-test.each(["development", "production"])(
+test.concurrent.each(["development", "production"])(
   "built charts render on the server without browser globals in %s",
   async (mode) => {
     const child = Bun.spawn([process.execPath, "--eval", fixture_chartServerRenderSource], {
@@ -420,9 +424,10 @@ test.each(["development", "production"])(
       styleCount: 2,
     });
   },
+  20_000,
 );
 
-test.each(["development", "production"])(
+test.concurrent.each(["development", "production"])(
   "built questionnaires server-render saved navigation and shortcuts in %s",
   async (mode) => {
     const child = Bun.spawn([process.execPath, "--eval", fixture_questionnaireServerRenderSource], {
@@ -459,4 +464,5 @@ test.each(["development", "production"])(
       progress: { current: "2", total: "2", text: "Question 2 of 2" },
     });
   },
+  20_000,
 );

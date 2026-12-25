@@ -1,7 +1,6 @@
 import { createCoverageMap, type CoverageMapData } from "istanbul-lib-coverage";
 import { createSourceMapStore } from "istanbul-lib-source-maps";
 import { CoverageReport } from "monocart-coverage-reports";
-import { expect } from "@playwright/test";
 
 export async function reportBrowserCoverage(plays: CoverageMapData): Promise<void> {
   const coverage = createCoverageMap(await Bun.file(".tmp/coverage/native/coverage-final.json").json());
@@ -33,7 +32,10 @@ export async function reportBrowserCoverage(plays: CoverageMapData): Promise<voi
     report.cleanCache();
   }
   const summary = coverage.getCoverageSummary();
+  const failures: string[] = [];
   for (const metric of ["statements", "branches", "functions", "lines"] as const) {
-    expect.soft(summary.data[metric].pct, `${metric} coverage across all runtime source`).toBeGreaterThanOrEqual(90);
+    const pct = summary.data[metric].pct;
+    if (pct < 90) failures.push(`${metric} coverage across all runtime source: ${pct}% < 90%`);
   }
+  if (failures.length) throw new Error(failures.join("\n"));
 }

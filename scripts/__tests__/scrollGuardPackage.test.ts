@@ -5,7 +5,7 @@ import { mkdir, rm } from "node:fs/promises";
 import { chromium, type Browser, type ConsoleMessage } from "playwright";
 import manifest from "../../package.json";
 import { fixture_corePeers, fixture_optionalPeerNames, fixture_scrollGuardBrowserSource } from "./fixtures";
-import { runConsumerCommand } from "./helpers";
+import { copyPackedArchive, runConsumerCommand } from "./helpers";
 
 const consumerRoot = await createTestDirectory("scroll-guard-consumer");
 let browser: Browser;
@@ -13,7 +13,7 @@ let browser: Browser;
 beforeAll(async () => {
   await mkdir(consumerRoot, { recursive: true });
   await Bun.write(`${consumerRoot}/tsconfig.json`, JSON.stringify({ compilerOptions: { jsx: "react-jsx" } }));
-  await runConsumerCommand(["npm", "pack", "--ignore-scripts", "--pack-destination", consumerRoot], process.cwd());
+  await copyPackedArchive(consumerRoot);
   await Bun.write(
     `${consumerRoot}/package.json`,
     JSON.stringify({
@@ -27,7 +27,7 @@ beforeAll(async () => {
       },
     }),
   );
-  await runConsumerCommand([process.execPath, "install", "--ignore-scripts"], consumerRoot);
+  await runConsumerCommand([process.execPath, "install", "--ignore-scripts", "--prefer-offline"], consumerRoot);
   await Bun.write(`${consumerRoot}/consumer.tsx`, fixture_scrollGuardBrowserSource);
   browser = await chromium.launch({ headless: true });
 }, 60_000);

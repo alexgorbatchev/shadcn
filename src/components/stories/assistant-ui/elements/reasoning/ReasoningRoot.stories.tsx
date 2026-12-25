@@ -79,10 +79,16 @@ export const StreamingScroll: Story = {
     await waitFor(() =>
       expect(viewport.scrollTop + viewport.clientHeight).toBeGreaterThanOrEqual(viewport.scrollHeight - 1),
     );
-    await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
-    const scrolledUp = new Promise<void>((resolve) =>
-      viewport.addEventListener("scroll", () => resolve(), { once: true }),
-    );
+    await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+    const scrolledUp = new Promise<void>((resolve) => {
+      const onScroll = () => {
+        if (viewport.scrollTop === 0) {
+          viewport.removeEventListener("scroll", onScroll);
+          resolve();
+        }
+      };
+      viewport.addEventListener("scroll", onScroll);
+    });
     viewport.scrollTo({ top: 0, behavior: "instant" });
     await scrolledUp;
     await waitFor(() => expect(viewport.scrollTop + viewport.clientHeight).toBeLessThan(viewport.scrollHeight - 50));

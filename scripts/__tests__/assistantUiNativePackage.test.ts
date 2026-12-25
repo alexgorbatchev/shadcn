@@ -5,7 +5,7 @@ import { mkdir, rm } from "node:fs/promises";
 import { chromium, type Browser } from "playwright";
 import manifest from "../../package.json";
 import { fixture_corePeers } from "./fixtures";
-import { runConsumerCommand } from "./helpers";
+import { copyPackedArchive, runConsumerCommand } from "./helpers";
 
 // Every package the built native entry imports, besides React and the core peers.
 const nativePeerNames = [
@@ -30,7 +30,7 @@ let browser: Browser;
 beforeAll(async () => {
   await mkdir(consumerRoot, { recursive: true });
   await Bun.write(`${consumerRoot}/tsconfig.json`, JSON.stringify({ compilerOptions: { jsx: "react-jsx" } }));
-  await runConsumerCommand(["npm", "pack", "--ignore-scripts", "--pack-destination", consumerRoot], process.cwd());
+  await copyPackedArchive(consumerRoot);
   await Bun.write(
     `${consumerRoot}/package.json`,
     JSON.stringify({
@@ -46,7 +46,10 @@ beforeAll(async () => {
     }),
   );
   // npm, unlike Bun, refuses peer-range conflicts, which is how consumers hit them.
-  await runConsumerCommand(["npm", "install", "--ignore-scripts", "--no-audit", "--no-fund"], consumerRoot);
+  await runConsumerCommand(
+    ["npm", "install", "--ignore-scripts", "--prefer-offline", "--no-audit", "--no-fund"],
+    consumerRoot,
+  );
   await Bun.write(
     `${consumerRoot}/consumer.tsx`,
     `import { createRoot } from "react-dom/client";
@@ -65,7 +68,7 @@ createRoot(document.getElementById("root")!).render(<App />);`,
 afterAll(async () => {
   await browser?.close();
   await rm(consumerRoot, { recursive: true, force: true });
-}, 60_000);
+}, 120_000);
 
 test("an npm install of the packed native entry resolves one copy of the assistant-ui hook runtime", async () => {
   const copies = await Array.fromAsync(

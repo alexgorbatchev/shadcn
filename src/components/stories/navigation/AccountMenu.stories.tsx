@@ -16,9 +16,11 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Account menu for Alex" }));
     await userEvent.click(await page.findByRole("menuitem", { name: "Profile" }));
     await expect(args.onAction).toHaveBeenLastCalledWith("profile");
+    await waitFor(() => expect(page.queryByRole("menu")).toBeNull());
     await userEvent.click(canvas.getByRole("button", { name: "Account menu for Alex" }));
     await userEvent.click(await page.findByRole("menuitem", { name: "Settings" }));
     await expect(args.onAction).toHaveBeenLastCalledWith("settings");
+    await waitFor(() => expect(page.queryByRole("menu")).toBeNull());
     await userEvent.click(canvas.getByRole("button", { name: "Account menu for Alex" }));
     await userEvent.click(await page.findByRole("menuitem", { name: "Sign out" }));
     await expect(args.onAction).toHaveBeenLastCalledWith("sign-out");

@@ -1,5 +1,6 @@
 import { runTestCommand } from "../runTestCommand";
-import { afterAll, afterEach } from "bun:test";
+import { afterAll } from "bun:test";
+import manifest from "../../package.json";
 
 const commands = new Map<AbortController, ReturnType<typeof runTestCommand>>();
 
@@ -8,7 +9,6 @@ async function stopCommands(): Promise<void> {
   await Promise.allSettled(commands.values());
 }
 
-afterEach(stopCommands);
 afterAll(stopCommands);
 
 type PackageExport = string | Record<string, string>;
@@ -26,6 +26,21 @@ export async function runConsumerCommand(command: string[], cwd: string): Promis
   } finally {
     commands.delete(controller);
   }
+}
+
+export async function copyPackedArchive(destinationDirectory: string): Promise<string> {
+  const filename = `alexgorbatchev-shadcn-${manifest.version}.tgz`;
+  const target = `${destinationDirectory}/${filename}`;
+  const prepacked = process.env.SHADCN_PACKED_ARCHIVE;
+  if (prepacked && (await Bun.file(prepacked).exists())) {
+    await Bun.write(target, Bun.file(prepacked));
+    return target;
+  }
+  await runConsumerCommand(
+    ["npm", "pack", "--ignore-scripts", "--pack-destination", destinationDirectory],
+    process.cwd(),
+  );
+  return target;
 }
 
 interface IInstalledPackageDependencies {

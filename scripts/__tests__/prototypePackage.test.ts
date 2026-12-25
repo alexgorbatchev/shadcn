@@ -4,7 +4,7 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { cp, mkdir, rm } from "node:fs/promises";
 import { chromium, type Browser, type Page } from "playwright";
 import manifest from "../../package.json";
-import { runConsumerCommand } from "./helpers";
+import { copyPackedArchive, runConsumerCommand } from "./helpers";
 
 const root = await createTestDirectory("prototype-consumer");
 const workspace = `${root}/workspace`;
@@ -17,13 +17,12 @@ const errors: string[] = [];
 
 beforeAll(async () => {
   await mkdir(root, { recursive: true });
-  await runConsumerCommand(["npm", "pack", "--ignore-scripts", "--pack-destination", root], process.cwd());
-  const archivePath = `${root}/alexgorbatchev-shadcn-${manifest.version}.tgz`;
+  const archivePath = await copyPackedArchive(root);
   await Bun.write(
     `${root}/launcher/package.json`,
     JSON.stringify({ private: true, dependencies: { [manifest.name]: archivePath } }),
   );
-  await runConsumerCommand([process.execPath, "install", "--ignore-scripts"], `${root}/launcher`);
+  await runConsumerCommand([process.execPath, "install", "--ignore-scripts", "--prefer-offline"], `${root}/launcher`);
   const cli = `${root}/launcher/node_modules/.bin/shadcn-prototype`;
   await runConsumerCommand([process.execPath, cli, "workspace", "create", workspace], root);
   await runConsumerCommand(["git", "init", "--quiet"], workspace);
@@ -32,7 +31,7 @@ beforeAll(async () => {
   expect(generated.dependencies[manifest.name]).toBe(manifest.version);
   generated.dependencies[manifest.name] = archivePath;
   await Bun.write(`${workspace}/package.json`, JSON.stringify(generated));
-  await runConsumerCommand([process.execPath, "install", "--ignore-scripts"], workspace);
+  await runConsumerCommand([process.execPath, "install", "--ignore-scripts", "--prefer-offline"], workspace);
   await runConsumerCommand([process.execPath, "node_modules/.bin/tsc", "--noEmit"], workspace);
   await runConsumerCommand([process.execPath, "node_modules/.bin/shadcn-prototype", "workspace", "build"], workspace);
   server = Bun.spawn(
@@ -88,7 +87,7 @@ afterAll(async () => {
   await server?.exited;
   await outputDrain;
   await rm(root, { recursive: true, force: true });
-}, 30_000);
+}, 120_000);
 
 async function choose(target: Page, label: string, option: string) {
   await target.getByLabel(label, { exact: true }).click();
@@ -182,4 +181,4 @@ test("copying a recipe discovers a new screen without host changes", async () =>
     .getByRole("heading", { name: "Live delivery overview", exact: true })
     .waitFor();
   expect(errors).toEqual([]);
-}, 30_000);
+}, 60_000);

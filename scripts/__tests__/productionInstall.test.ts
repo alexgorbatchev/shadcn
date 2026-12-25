@@ -2,7 +2,7 @@ import { createTestDirectory } from "../createTestDirectory";
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { mkdir, readdir, rm } from "node:fs/promises";
 import manifest from "../../package.json";
-import { runConsumerCommand } from "./helpers";
+import { copyPackedArchive, runConsumerCommand } from "./helpers";
 
 const consumerRoot = await createTestDirectory("production-install");
 
@@ -22,7 +22,7 @@ async function installedPackages(directory: string): Promise<string[]> {
 
 beforeAll(async () => {
   await mkdir(consumerRoot, { recursive: true });
-  await runConsumerCommand(["npm", "pack", "--ignore-scripts", "--pack-destination", consumerRoot], process.cwd());
+  await copyPackedArchive(consumerRoot);
 }, 60_000);
 afterAll(async () => {
   await rm(consumerRoot, { recursive: true, force: true });
@@ -40,7 +40,10 @@ test("a production install adds no third-party packages beyond the consumer's ow
       },
     }),
   );
-  await runConsumerCommand(["npm", "install", "--omit=dev", "--ignore-scripts"], consumerRoot);
+  await runConsumerCommand(
+    ["npm", "install", "--omit=dev", "--ignore-scripts", "--prefer-offline", "--no-audit", "--no-fund"],
+    consumerRoot,
+  );
   // Consumers install every other library themselves; patched implementations ship bundled.
   expect(await installedPackages(`${consumerRoot}/node_modules`)).toEqual([
     "@alexgorbatchev/shadcn",

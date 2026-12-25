@@ -10,15 +10,17 @@ const storybookAllowedHosts = (process.env.__VITE_ADDITIONAL_SERVER_ALLOWED_HOST
 
 const config: StorybookConfig = {
   stories: ["../src/components/stories/**/!(__screenshots__)/*.stories.tsx", "./*.mdx"],
-  staticDirs: [
-    { from: "../.cache/llm-docs-public", to: "/" },
-    { from: "../llms", to: "/llms" },
-  ],
+  staticDirs: process.env.STORYBOOK_SUITE
+    ? []
+    : [
+        { from: "../.cache/llm-docs-public", to: "/" },
+        { from: "../llms", to: "/llms" },
+      ],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
   framework: "@storybook/react-vite",
   core: { disableTelemetry: true, allowedHosts: storybookAllowedHosts },
   typescript: {
-    reactDocgen: "react-docgen-typescript",
+    reactDocgen: process.env.STORYBOOK_SUITE ? false : "react-docgen-typescript",
     reactDocgenTypescriptOptions: {
       include: ["src/components/**/*.tsx"],
       exclude: ["**/stories/**"],
@@ -31,6 +33,7 @@ const config: StorybookConfig = {
       port: options.port,
       rootDirectory: `${import.meta.dirname}/..`,
       allowedHosts: storybookAllowedHosts,
+      testSuite: process.env.STORYBOOK_SUITE,
     });
     config.optimizeDeps = {
       ...config.optimizeDeps,
@@ -42,6 +45,7 @@ const config: StorybookConfig = {
         istanbul({
           include: ["src/**/*.{ts,tsx}"],
           exclude: ["src/**/stories/**", "src/**/__tests__/**", "src/**/types.ts"],
+          forceBuildInstrument: true,
         }),
       ];
     }

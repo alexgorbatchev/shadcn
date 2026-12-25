@@ -5,13 +5,13 @@ import { mkdir, rm } from "node:fs/promises";
 import { chromium, type Browser } from "playwright";
 import manifest from "../../package.json";
 import { fixture_corePeers, fixture_eventCalendarBrowserSource } from "./fixtures";
-import { runConsumerCommand } from "./helpers";
+import { copyPackedArchive, runConsumerCommand } from "./helpers";
 
 const consumerRoot = await createTestDirectory("calendar-consumer");
 let browser: Browser;
 beforeAll(async () => {
   await mkdir(consumerRoot, { recursive: true });
-  await runConsumerCommand(["npm", "pack", "--ignore-scripts", "--pack-destination", consumerRoot], process.cwd());
+  await copyPackedArchive(consumerRoot);
   await Bun.write(
     `${consumerRoot}/package.json`,
     JSON.stringify({
@@ -28,7 +28,16 @@ beforeAll(async () => {
   );
   // npm does not apply the library's Bun patches. Only the packed implementation can carry this fix.
   await runConsumerCommand(
-    ["npm", "install", "--ignore-scripts", "--omit=optional", "--legacy-peer-deps"],
+    [
+      "npm",
+      "install",
+      "--ignore-scripts",
+      "--prefer-offline",
+      "--no-audit",
+      "--no-fund",
+      "--omit=optional",
+      "--legacy-peer-deps",
+    ],
     consumerRoot,
   );
   await Bun.write(`${consumerRoot}/consumer.tsx`, fixture_eventCalendarBrowserSource);

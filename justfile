@@ -77,20 +77,21 @@ unused:
 
 # Run the ordinary browser, native, prototype, package, and preview suites
 # PrototypeWorkbench runs in test-prototype; native drag/drop stays in test-native.
-test: llm-docs test-prototype test-stories (test-native "--exclude" ".storybook/__tests__/PrototypeWorkbench.test.tsx") test-package build-site test-preview test-site
+test:
+    bun scripts/runTestSuite.ts
 
 test-prototype:
     just prototype test
     bun scripts/runValidation.ts bun run vitest run --config .storybook/vitest.prototype.config.ts --coverage
 
-test-stories *args: llm-docs
+test-stories *args:
     bun scripts/runValidation.ts bun scripts/runStorybookTests.ts stories "$@"
 
 test-native *args:
     bun scripts/runValidation.ts bun run vitest run --config .storybook/vitest.native.config.ts "$@"
 
-test-package: build
-    bun scripts/runValidation.ts bun test scripts/__tests__ ./.storybook/__tests__/createStorybookViteConfig.test.ts
+test-package *args: build
+    bun scripts/runPackageTests.ts "$@"
 
 build-storybook: llm-docs
     bun scripts/runValidation.ts bun run storybook build
@@ -110,17 +111,16 @@ test-site:
 test-preview:
     bun scripts/runValidation.ts bun test scripts/storybookPreview.test.ts
 
-test-coverage *args: llm-docs
-    bun scripts/runValidation.ts bun run vitest run --config .storybook/vitest.coverage.config.ts --coverage
-    bun scripts/runValidation.ts bun scripts/runStorybookTests.ts coverage "$@"
+test-coverage *args:
+    bun scripts/runCoverageSuite.ts "$@"
 
-test-contrast *args: llm-docs
+test-contrast *args:
     bun scripts/runValidation.ts bun scripts/runStorybookTests.ts contrast "$@"
 
-test-reduced-motion *args: llm-docs
+test-reduced-motion *args:
     bun scripts/runValidation.ts bun scripts/runStorybookTests.ts reduced-motion "$@"
 
-test-visual *args: llm-docs
+test-visual *args:
     bun scripts/runValidation.ts bun scripts/runStorybookTests.ts visual Button.stories.tsx Badge.stories.tsx Card.stories.tsx Input.stories.tsx ScrollArea.stories.tsx "$@"
 
 test-visual-update:

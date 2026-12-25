@@ -28,7 +28,7 @@ beforeAll(async () => {
       "--outDir",
       output,
     ],
-    { env: { NODE_ENV: "production" }, cancelSignal: controller.signal, timeout: 30_000 },
+    { env: { NODE_ENV: "production" }, cancelSignal: controller.signal, timeout: 60_000 },
   );
   await command;
   scripts = await Array.fromAsync(new Bun.Glob("assets/*.js").scan(output));
@@ -42,7 +42,7 @@ beforeAll(async () => {
   assert(url);
   origin = url;
   browser = await chromium.launch({ headless: true });
-}, 30_000);
+}, 60_000);
 
 afterAll(async () => {
   controller.abort();

@@ -94,7 +94,7 @@ test("Node-loaded Storybook configuration builds package source aliases", async 
   } finally {
     await rm(root, { recursive: true, force: true });
   }
-});
+}, 30_000);
 
 test("the production build rejects oversized transferred JavaScript", async () => {
   const root = await createTestDirectory("storybook-budget");
@@ -154,4 +154,29 @@ test("the development server watches sources but not generated files or linked w
     await server.close();
     await rm(root, { recursive: true, force: true });
   }
+});
+
+test("test suites use a persistent per-suite cache and unminified development test builds", () => {
+  const devSuite = createStorybookViteConfig(
+    {},
+    { configType: "DEVELOPMENT", port: 41234, rootDirectory: "/repo", allowedHosts: [], testSuite: "visual" },
+  );
+  expect(devSuite.cacheDir).toBe("/repo/.cache/storybook/tests-visual");
+  expect(devSuite.server?.headers).toBeUndefined();
+
+  const staticSuite = createStorybookViteConfig(
+    {},
+    { configType: "PRODUCTION", rootDirectory: "/repo", allowedHosts: [], testSuite: "coverage" },
+  );
+  expect(staticSuite.cacheDir).toBe("/repo/.cache/storybook/tests-coverage");
+  expect(staticSuite.build?.minify).toBe(false);
+  expect(staticSuite.build?.sourcemap).toBe(true);
+  expect(staticSuite.define).toMatchObject({ "process.env.NODE_ENV": '"development"' });
+
+  const preview = createStorybookViteConfig(
+    {},
+    { configType: "DEVELOPMENT", port: 6006, rootDirectory: "/repo", allowedHosts: [] },
+  );
+  expect(preview.cacheDir).toBe("/repo/.cache/storybook/dev-6006");
+  expect(preview.server?.headers).toEqual({ "Cache-Control": "no-store" });
 });

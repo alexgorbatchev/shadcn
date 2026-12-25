@@ -168,7 +168,7 @@ export const Overflow: Story = {
     await userEvent.keyboard("{Enter}");
     const preview = await body.findByRole("menuitemcheckbox", { name: "Preview" });
     await expect(preview).not.toBeChecked();
-    await expect(preview.querySelector("svg")).toBeVisible();
+    await waitFor(() => expect(preview.querySelector("svg")).toBeVisible());
     await expect(body.getByRole("menuitem", { name: "Help" })).toHaveAttribute("href", "#toolbar-help");
     await userEvent.click(preview);
     await waitFor(() => expect(getMore()).toHaveFocus());

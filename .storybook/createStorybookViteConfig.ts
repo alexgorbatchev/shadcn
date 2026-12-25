@@ -13,25 +13,44 @@ interface IStorybookViteOptions {
   rootDirectory: string;
   allowedHosts: string[];
   port?: number;
+  testSuite?: string;
 }
 
 export function createStorybookViteConfig(viteConfig: UserConfig, options: IStorybookViteOptions): UserConfig {
-  const isDevelopmentPreview = options.configType === "DEVELOPMENT" && typeof options.port === "number";
+  const isTestSuite = Boolean(options.testSuite);
+  const isDevelopmentPreview = !isTestSuite && options.configType === "DEVELOPMENT" && typeof options.port === "number";
   const developmentAssetBase = `/__storybook/${options.port}/`;
+  const cacheSubdirectory = isTestSuite
+    ? `tests-${options.testSuite}`
+    : isDevelopmentPreview
+      ? `dev-${options.port}`
+      : options.configType === "PRODUCTION"
+        ? "build"
+        : "tests";
+  const isTestBuild = isTestSuite && options.configType === "PRODUCTION";
   return mergeConfig(viteConfig, {
-    cacheDir: `${options.rootDirectory}/.cache/storybook/${isDevelopmentPreview ? `dev-${options.port}` : options.configType === "PRODUCTION" ? "build" : "tests"}`,
+    cacheDir: `${options.rootDirectory}/.cache/storybook/${cacheSubdirectory}`,
     base: isDevelopmentPreview ? developmentAssetBase : viteConfig.base,
     plugins: [
       react(),
       tailwindcss(),
-      createRelativeDocgenPathsPlugin(options.rootDirectory),
-      createStorybookBundleBudgetPlugin(),
+      ...(isTestSuite
+        ? []
+        : [createRelativeDocgenPathsPlugin(options.rootDirectory), createStorybookBundleBudgetPlugin()]),
       ...(isDevelopmentPreview ? [createPreviewAssetBasePlugin(developmentAssetBase)] : []),
     ],
-    build: { chunkSizeWarningLimit: STORYBOOK_BUNDLE_BUDGET.maxRawBytes / 1000 },
+    ...(isTestBuild ? { define: { "process.env.NODE_ENV": JSON.stringify("development") } } : {}),
+    build: isTestBuild
+      ? {
+          minify: false,
+          reportCompressedSize: false,
+          sourcemap: options.testSuite === "coverage",
+          chunkSizeWarningLimit: Number.POSITIVE_INFINITY,
+        }
+      : { chunkSizeWarningLimit: STORYBOOK_BUNDLE_BUDGET.maxRawBytes / 1000 },
     server: {
       allowedHosts: options.allowedHosts,
-      headers: { "Cache-Control": "no-store" },
+      ...(isTestSuite ? {} : { headers: { "Cache-Control": "no-store" } }),
       hmr: false,
       // Generated files and linked worktrees outnumber the sources a hundredfold. Watching them uses gigabytes of memory
       // and makes system tools that read watch lists, such as lsof, take minutes.

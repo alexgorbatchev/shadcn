@@ -5,7 +5,7 @@
     "": {
       "name": "@alexgorbatchev/shadcn",
       "devDependencies": {
-        "@alexgorbatchev/storybook-test-runner-bun": "1.0.5",
+        "@alexgorbatchev/storybook-test-runner-bun": "1.1.6",
         "@assistant-ui/ai-sdk": "0.0.20",
         "@assistant-ui/generative-ui": "0.0.12",
         "@assistant-ui/react": "0.15.38",
@@ -246,6 +246,7 @@
     "storybook@10.6.1": "patches/storybook@10.6.1.patch",
     "@base-ui/react@1.9.0": "patches/@base-ui%2Freact@1.9.0.patch",
     "uncontrollable@7.2.1": "patches/uncontrollable@7.2.1.patch",
+    "@alexgorbatchev/storybook-test-runner-bun@1.1.6": "patches/@alexgorbatchev%2Fstorybook-test-runner-bun@1.1.6.patch",
   },
   "packages": {
     "@adobe/css-tools": ["@adobe/css-tools@4.5.0", "", {}, "sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q=="],
@@ -260,7 +261,7 @@
 
     "@ai-sdk/react": ["@ai-sdk/react@4.0.180", "", { "dependencies": { "@ai-sdk/mcp": "2.0.101", "@ai-sdk/provider": "4.0.39", "@ai-sdk/provider-utils": "5.0.82", "ai": "7.0.176", "swr": "^2.4.1", "throttleit": "2.1.0" }, "peerDependencies": { "react": "^18 || ~19.0.1 || ~19.1.2 || ^19.2.1" } }, "sha512-mASgjeRO3mL6XWQXrPBkZgDEtLmiDUWPGUPVdldixCWRw69T+91BgWFSxVvPuJb3IYbsoWmSQSpm4U+O+0ga0w=="],
 
-    "@alexgorbatchev/storybook-test-runner-bun": ["@alexgorbatchev/storybook-test-runner-bun@1.0.5", "", { "peerDependencies": { "monocart-coverage-reports": "^2.13.2", "playwright": "^1.65.1" }, "bin": { "test-storybook": "src/cli.ts" } }, "sha512-bqOktrHQ06QQ5AeigycBmlBhYuXrcZlj7w+tKSrJR+Y0C0IoBvrUcf9+PugiR1CikEcBKT0QTvUQvsXjYQ/Evw=="],
+    "@alexgorbatchev/storybook-test-runner-bun": ["@alexgorbatchev/storybook-test-runner-bun@1.1.6", "", { "peerDependencies": { "monocart-coverage-reports": "^2.13.2", "playwright": "^1.65.1" }, "bin": { "test-storybook": "src/cli.ts" } }, "sha512-yYp/VswVDczXZMFf/y6XMBEElTh+03fWQ9wy228S8Y76K3Q6QfHqYKCXNUmixwBzsSd4KPLWViJfHvhpjVSXNA=="],
 
     "@assistant-ui/ai-sdk": ["@assistant-ui/ai-sdk@0.0.20", "", { "dependencies": { "@ai-sdk/mcp": "^2.0.84", "@ai-sdk/react": "^4.0.157", "@assistant-ui/core": "^0.3.38", "@assistant-ui/store": "^0.3.25", "@assistant-ui/tap": "^0.9.27", "assistant-cloud": "^0.2.13", "assistant-stream": "^0.3.59" }, "peerDependencies": { "@types/react": "*", "ai": "^7.0.101", "react": "^18 || ^19" }, "optionalPeers": ["@types/react", "react"] }, "sha512-W9U6+9s9y9OMKi8dRgmU114rR5FJjobAMXjoLb7PPXIOSAXMpMeXDNFu+gkBjl2zEO/nWesNh/Eg+NzKvRIIFg=="],
 
