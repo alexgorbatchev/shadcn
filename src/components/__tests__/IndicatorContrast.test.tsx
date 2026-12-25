@@ -1,9 +1,16 @@
 import { expect, test } from "vitest";
 import { render } from "vitest-browser-react";
-import { contrast, minimumBoundaryContrast, paint, surfaceBehind } from "../../../.storybook/controlBoundary";
+import {
+  boundaryContrast,
+  contrast,
+  minimumBoundaryContrast,
+  paint,
+  surfaceBehind,
+} from "../../../.storybook/controlBoundary";
 import "../../../.storybook/preview.css";
 import { THEME_PRESETS } from "../../theme/constants";
 import { Button } from "../Button";
+import { ColorPicker } from "../color-picker/ColorPicker";
 import { Kbd } from "../Kbd";
 import { Meter, MeterIndicator, MeterTrack } from "../Meter";
 import { Progress } from "../Progress";
@@ -17,6 +24,18 @@ const modes = THEME_PRESETS.flatMap(({ value }) =>
   (["light", "dark"] as const).map((theme) => [value, theme] as const),
 );
 const tones = ["primary", "destructive", "success", "warning", "muted"] as const;
+
+test.each(modes)("the color picker's opacity track has a visible boundary in %s, %s", async (preset, theme) => {
+  const screen = await render(
+    <ThemeProvider preset={preset} forcedTheme={theme}>
+      <div className="bg-background">
+        <ColorPicker label="Accent" defaultValue="#ffffff00" alpha />
+      </div>
+    </ThemeProvider>,
+  );
+  const track = screen.getByRole("slider", { name: "Alpha" }).element().parentElement!;
+  expect(boundaryContrast(track)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+});
 
 test.each(modes)("tracks and their values both stand out in %s, %s", async (preset, theme) => {
   const screen = await render(

@@ -419,26 +419,30 @@ export const PopupInput: Story = {
 };
 export const Controlled: Story = {
   render: () => {
+    const id = useId();
     const [value, setValue] = useState<string | null>("Bun");
     return (
-      <div className="flex flex-col gap-4">
-        <Combobox items={fixture_technologies} value={value} onValueChange={setValue}>
-          <ComboboxInput aria-label="Controlled technology" showClear />
-          <ComboboxContent>
-            <ComboboxList>
-              <ComboboxGroup>
-                <ComboboxCollection>
-                  {(item: string) => (
-                    <ComboboxItem key={item} value={item}>
-                      {item}
-                    </ComboboxItem>
-                  )}
-                </ComboboxCollection>
-              </ComboboxGroup>
-            </ComboboxList>
-          </ComboboxContent>
-        </Combobox>
-        <output aria-label="Selected technology">{value ?? "none"}</output>
+      <div className="flex flex-col gap-3">
+        <Field>
+          <FieldLabel htmlFor={id}>Technology</FieldLabel>
+          <Combobox items={fixture_technologies} value={value} onValueChange={setValue}>
+            <ComboboxInput id={id} placeholder="Choose a technology" showClear />
+            <ComboboxContent>
+              <ComboboxList>
+                <ComboboxGroup>
+                  <ComboboxCollection>
+                    {(item: string) => (
+                      <ComboboxItem key={item} value={item}>
+                        {item}
+                      </ComboboxItem>
+                    )}
+                  </ComboboxCollection>
+                </ComboboxGroup>
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </Field>
+        <SubmissionResult label="Selected technology" value={value ?? "None"} format="text" />
         <Button className="self-start" onClick={() => setValue("React")}>
           <CheckIcon aria-hidden="true" data-icon="inline-start" />
           Set React
@@ -448,13 +452,15 @@ export const Controlled: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const input = canvas.getByRole("combobox", { name: "Controlled technology" });
+    const input = canvas.getByRole("combobox", { name: "Technology" });
     await expect(input).toHaveValue("Bun");
     await userEvent.click(canvas.getByRole("button", { name: "Set React" }));
     await expect(input).toHaveValue("React");
     await expect(canvas.getByLabelText("Selected technology")).toHaveTextContent("React");
     await userEvent.click(canvas.getByRole("button", { name: "Clear selection" }));
-    await expect(canvas.getByLabelText("Selected technology")).toHaveTextContent("none");
+    await expect(input).toHaveValue("");
+    await expect(canvas.getByPlaceholderText("Choose a technology")).toBe(input);
+    await expect(canvas.getByLabelText("Selected technology")).toHaveTextContent("None");
   },
 };
 export const InputAddon: Story = {
@@ -852,7 +858,7 @@ function TechnologyForm({ language }: { language: keyof typeof technologyFormLab
         <Field>
           <FieldLabel htmlFor={id + "-disabled"}>{labels.disabled}</FieldLabel>
           <Combobox name="omitted" items={fixture_technologies} defaultValue="Deno" disabled>
-            <ComboboxInput id={id + "-disabled"} dir="ltr" />
+            <ComboboxInput id={id + "-disabled"} />
           </Combobox>
         </Field>
         <div className="flex flex-wrap gap-2">
@@ -878,6 +884,10 @@ function testTechnologyForm(language: keyof typeof technologyFormLabels): NonNul
     const body = within(canvasElement.ownerDocument.body);
     const form = canvas.getByRole("form", { name: labels.form }) as HTMLFormElement;
     const input = canvas.getByRole("combobox", { name: labels.required });
+    const disabled = canvas.getByRole("combobox", { name: labels.disabled });
+    await expect(disabled).toBeDisabled();
+    await expect(disabled).toHaveValue("Deno");
+    await expect(getComputedStyle(disabled).direction).toBe(language === "ar" ? "rtl" : "ltr");
     await expect(form.checkValidity()).toBe(false);
     await userEvent.type(input, "Deno");
     await body.findByRole("option", { name: "Deno" });

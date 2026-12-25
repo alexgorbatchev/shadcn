@@ -448,22 +448,35 @@ export const FormSubmissionAndReset: Story = {
               </InputGroupAddon>
             </InputGroup>
           </Field>
-          <InputGroup>
-            <InputGroupInput aria-label="Omitted name" name="omitted" defaultValue="hidden" disabled />
-          </InputGroup>
-          <InputGroup>
-            <InputGroupTextarea aria-label="Profile notes" name="notes" defaultValue="Initial notes" />
-            <InputGroupAddon align="block-end" className="flex-wrap">
-              <InputGroupButton type="submit" variant="default" size="sm">
-                <SaveIcon aria-hidden="true" data-icon="inline-start" />
-                Save group
-              </InputGroupButton>
-              <InputGroupButton type="reset" variant="outline" size="sm">
-                <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
-                Reset group
-              </InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
+          <Field data-disabled>
+            <FieldLabel htmlFor={id + "-archived"}>Archived profile name</FieldLabel>
+            <InputGroup>
+              <InputGroupInput
+                id={id + "-archived"}
+                aria-describedby={id + "-archived-help"}
+                name="omitted"
+                defaultValue="alex-old"
+                disabled
+              />
+            </InputGroup>
+            <FieldDescription id={id + "-archived-help"}>Archived names are excluded when you save.</FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={id + "-notes"}>Profile notes</FieldLabel>
+            <InputGroup>
+              <InputGroupTextarea id={id + "-notes"} name="notes" defaultValue="Initial notes" />
+              <InputGroupAddon align="block-end" className="flex-wrap">
+                <InputGroupButton type="submit" variant="default" size="sm">
+                  <SaveIcon aria-hidden="true" data-icon="inline-start" />
+                  Save group
+                </InputGroupButton>
+                <InputGroupButton type="reset" variant="outline" size="sm">
+                  <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+                  Reset group
+                </InputGroupButton>
+              </InputGroupAddon>
+            </InputGroup>
+          </Field>
           <SubmissionResult label="Saved group" value={result} />
         </FieldGroup>
       </form>
@@ -472,6 +485,9 @@ export const FormSubmissionAndReset: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByRole("textbox", { name: "Profile name" }) as HTMLInputElement;
+    const archived = canvas.getByRole("textbox", { name: "Archived profile name" });
+    await expect(archived).toBeDisabled();
+    await expect(archived).toHaveAccessibleDescription("Archived names are excluded when you save.");
     await userEvent.click(canvas.getByRole("button", { name: "Preview" }));
     await expect(canvas.getByRole("status", { name: "Saved group" })).toHaveTextContent("");
     await userEvent.clear(input);

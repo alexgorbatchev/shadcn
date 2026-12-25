@@ -1,5 +1,5 @@
 import { SubmissionResult } from "./helpers";
-import { BanIcon, RotateCcwIcon, SaveIcon, SearchIcon } from "lucide-react";
+import { BanIcon, PaperclipIcon, RotateCcwIcon, SaveIcon, SearchIcon } from "lucide-react";
 import { useId, useState } from "react";
 import type { InputState } from "@base-ui/react/input";
 import type { Meta, StoryObj } from "@storybook/react-vite";
@@ -13,6 +13,7 @@ import { DirectionProvider } from "../../DirectionProvider";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from "../../Select";
 import { fixture_runtimes } from "../fixtures";
 import { expect, fn, waitFor, within } from "storybook/test";
+import { cn } from "../../../utils/cn";
 
 const meta: Meta<typeof Input> = {
   title: "@alexgorbatchev/shadcn/components/forms/Input",
@@ -21,17 +22,36 @@ const meta: Meta<typeof Input> = {
   args: { placeholder: "alex@example.com", onChange: fn() },
   render: (args) => {
     const storyId = useId();
+    const { className, type } = args;
+    const input = (
+      <Input
+        id={`${storyId}-input-demo`}
+        aria-describedby={`${storyId}-input-help`}
+        aria-errormessage={args["aria-invalid"] ? `${storyId}-input-error` : undefined}
+        {...args}
+        className={
+          type === "file"
+            ? (state) => cn("file:ps-6", typeof className === "function" ? className(state) : className)
+            : className
+        }
+      />
+    );
     return (
       <Field data-invalid={args["aria-invalid"]} data-disabled={args.disabled}>
         <FieldLabel htmlFor={`${storyId}-input-demo`}>
           {args.type === "file" ? "Project file" : args.type === "password" ? "Password" : "Email"}
         </FieldLabel>
-        <Input
-          id={`${storyId}-input-demo`}
-          aria-describedby={`${storyId}-input-help`}
-          aria-errormessage={args["aria-invalid"] ? `${storyId}-input-error` : undefined}
-          {...args}
-        />
+        {type === "file" ? (
+          <div className="relative has-[:disabled]:text-muted-foreground">
+            {input}
+            <PaperclipIcon
+              aria-hidden="true"
+              className="pointer-events-none absolute start-2.5 top-1/2 size-3 -translate-y-1/2"
+            />
+          </div>
+        ) : (
+          input
+        )}
         <FieldDescription id={`${storyId}-input-help`}>
           {args.type === "file"
             ? "Choose a plain text (.txt) file."
