@@ -30,6 +30,8 @@ jobs:
   publish:
     needs: visual
     runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
     container:
       image: mcr.microsoft.com/playwright:v1.65.2-noble
       options: --init --ipc=host
@@ -66,7 +68,6 @@ jobs:
       - name: Verify the published GitHub Release
         uses: actions/github-script@v8
         env:
-          RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
           RELEASE_PRERELEASE: ${{ inputs.prerelease || github.event.release.prerelease || false }}
         with:
           script: |
@@ -79,7 +80,6 @@ jobs:
             }
       - name: Validate release version
         env:
-          RELEASE_TAG: ${{ inputs.release_tag || github.event.release.tag_name }}
           RELEASE_PRERELEASE: ${{ inputs.prerelease || github.event.release.prerelease || false }}
         run: |
           bun -e '

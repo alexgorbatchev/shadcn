@@ -20,6 +20,16 @@ import { Action as LocalButton } from "@test/ui";
 import { useState } from "react";
 \`\`\`
 
+## React example
+
+\`\`\`tsx
+import { Action } from "@test/ui";
+
+export function Example() {
+  return <Action disabled={false}>Save</Action>;
+}
+\`\`\`
+
 ## Default component
 
 \`\`\`tsx
@@ -86,6 +96,16 @@ Source: src/components/stories/charts/Button.stories.tsx
 
 \`\`\`tsx
 import { Chart } from "@test/ui/chart";
+\`\`\`
+
+## React example
+
+\`\`\`tsx
+import { Chart } from "@test/ui/chart";
+
+export function Example() {
+  return <Chart />;
+}
 \`\`\`
 
 ## Default component

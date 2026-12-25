@@ -4,8 +4,13 @@ import ts from "typescript";
 import { extractStoryDoc } from "./llm-docs/extractStoryDoc";
 import type { PackageMetadata, PublicImports } from "./llm-docs/types";
 
-export async function buildLlmDocs(rootDirectory: string): Promise<number> {
+export async function buildLlmDocs(
+  rootDirectory: string,
+  revision = process.env.RELEASE_TAG || "main",
+): Promise<number> {
   const manifest: PackageMetadata = await Bun.file(resolve(rootDirectory, "package.json")).json();
+  const repository = manifest.repository?.url.replace(/^git\+/, "").replace(/\.git$/, "");
+  const sourceBase = repository && `${repository}/blob/${encodeURIComponent(revision)}/`;
   const config = await Bun.file(resolve(rootDirectory, "tsconfig.json")).json();
   const parsed = ts.parseJsonConfigFileContent(config, ts.sys, rootDirectory);
   if (parsed.errors.length) throw new Error(ts.flattenDiagnosticMessageText(parsed.errors[0].messageText, "\n"));
@@ -48,12 +53,23 @@ export async function buildLlmDocs(rootDirectory: string): Promise<number> {
       imports.set(original, entries);
     }
   }
-  const docs = storyPaths.map((path) => {
-    const sourcePath = resolve(storyDirectory, path);
-    const source = program.getSourceFile(sourcePath);
-    if (!source) throw new Error(`Missing story: ${path}`);
-    return extractStoryDoc(source, relative(rootDirectory, sourcePath), path, checker, imports, manifest);
-  });
+  const docs = await Promise.all(
+    storyPaths.map((path) => {
+      const sourcePath = resolve(storyDirectory, path);
+      const source = program.getSourceFile(sourcePath);
+      if (!source) throw new Error(`Missing story: ${path}`);
+      return extractStoryDoc(
+        source,
+        relative(rootDirectory, sourcePath),
+        path,
+        checker,
+        imports,
+        sourceBase,
+        resolve(rootDirectory, "src") + "/",
+      );
+    }),
+  );
+  const references = docs.map((doc) => doc.reference);
   const index = [
     `# ${manifest.name}`,
     "",
@@ -65,25 +81,31 @@ export async function buildLlmDocs(rootDirectory: string): Promise<number> {
     "",
     "- [Setup and usage](./llms/setup.md)",
   ];
-  for (const category of [...new Set(docs.map((doc) => doc.category))].sort()) {
+  if (manifest.homepage && manifest.version) {
+    const catalog = new URL("catalog.json", manifest.homepage);
+    index.push(
+      `- [Published JSON catalog](${catalog}) — check its version before using it. The relative links here describe version ${manifest.version}.`,
+    );
+  }
+  for (const category of [...new Set(references.map((doc) => doc.category))].sort()) {
     index.push("", `## ${category}`, "");
-    for (const doc of docs.filter((doc) => doc.category === category)) {
+    for (const doc of references.filter((doc) => doc.category === category)) {
       const summary = doc.description.split("\n")[0];
       index.push(`- [${doc.name}](./llms/${doc.path})${summary ? `: ${summary}` : ""}`);
     }
   }
   const readme = await Bun.file(resolve(rootDirectory, "README.md")).text();
-  const repository = manifest.repository?.url.replace(/^git\+/, "").replace(/\.git$/, "");
-  const setup = repository ? readme.replace(/\]\(\.\/([^)]*)\)/g, `](${repository}/blob/main/$1)`) : readme;
+  const setup = sourceBase ? readme.replace(/\]\(\.\/([^)]*)\)/g, `](${sourceBase}$1)`) : readme;
   const outputDirectory = resolve(rootDirectory, "llms");
   await rm(outputDirectory, { recursive: true, force: true });
   await mkdir(outputDirectory, { recursive: true });
   const indexContent = `${index.join("\n")}\n`;
   await Promise.all([
+    Bun.write(resolve(rootDirectory, ".cache/story-references.json"), JSON.stringify(references)),
     Bun.write(resolve(rootDirectory, "llms.txt"), indexContent),
     Bun.write(resolve(rootDirectory, ".cache/llm-docs-public/llms.txt"), indexContent),
     Bun.write(`${outputDirectory}/setup.md`, setup),
-    ...docs.map((doc) => Bun.write(`${outputDirectory}/${doc.path}`, doc.content)),
+    ...docs.map((doc) => Bun.write(`${outputDirectory}/${doc.reference.path}`, doc.content)),
   ]);
   return docs.length;
 }

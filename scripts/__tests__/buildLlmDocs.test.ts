@@ -2,6 +2,7 @@ import { createTestDirectory } from "../createTestDirectory";
 import { afterEach, expect, test } from "bun:test";
 import { mkdir, rm } from "node:fs/promises";
 import { buildLlmDocs } from "../buildLlmDocs";
+import type { StoryReference } from "../llm-docs/types";
 
 const roots: string[] = [];
 
@@ -82,6 +83,144 @@ test("generates linked docs with public aliases, optional entrypoints, metadata,
   expect(chart).toMatchSnapshot();
 });
 
+test("the agent index distinguishes the installed version from the published JSON catalog", async () => {
+  const root = await createProject();
+  const manifest = await Bun.file(`${root}/package.json`).json();
+  await Bun.write(
+    `${root}/package.json`,
+    JSON.stringify({ ...manifest, version: "1.2.3", homepage: "https://example.org/ui/" }),
+  );
+  await buildLlmDocs(root);
+  const index = await Bun.file(`${root}/llms.txt`).text();
+  expect(index).toContain("[Published JSON catalog](https://example.org/ui/catalog.json)");
+  expect(index).toContain("version 1.2.3");
+  expect(index).toContain("[Button](./llms/components/actions/Button.md)");
+});
+
+test("release documentation links to the same tagged source in setup, Markdown and site references", async () => {
+  const root = await createProject();
+  const manifest = await Bun.file(`${root}/package.json`).json();
+  await Bun.write(
+    `${root}/package.json`,
+    JSON.stringify({ ...manifest, repository: { url: "git+https://github.com/test/ui.git" } }),
+  );
+  await Bun.write(`${root}/README.md`, "[Guide](./docs/guide.md)");
+  await buildLlmDocs(root, "v1.2.3");
+  const base = "https://github.com/test/ui/blob/v1.2.3/";
+  const source = base + "src/components/stories/actions/Button.stories.tsx";
+  expect(await Bun.file(`${root}/llms/setup.md`).text()).toContain(`[Guide](${base}docs/guide.md)`);
+  expect(await Bun.file(`${root}/llms/components/actions/Button.md`).text()).toContain(`](${source})`);
+  const references: StoryReference[] = await Bun.file(`${root}/.cache/story-references.json`).json();
+  expect(references[0].sourceUrl).toBe(source);
+});
+
+test("links named story exports to their examples and uses the package's public component name", async () => {
+  const root = await createProject();
+  const path = `${root}/src/components/stories/actions/Button.stories.tsx`;
+  await Bun.write(
+    path,
+    `${await Bun.file(path).text()}
+    const Internal: Story = { ...Nested, args: { disabled: true } };
+    export { Internal as Example };
+  `,
+  );
+  await buildLlmDocs(root);
+  const markdown = await Bun.file(`${root}/llms/components/actions/Button.md`).text();
+  expect(markdown).toContain("### Example");
+  expect(markdown).not.toContain("### Internal");
+  expect(markdown).toContain("## React example");
+  expect(markdown).toContain("<Action disabled={false}>Save</Action>");
+  const references: StoryReference[] = await Bun.file(`${root}/.cache/story-references.json`).json();
+  expect(references[0].component).toEqual({ name: "Action", path: "@test/ui" });
+  expect(references[0].examples.Example.kind).toBe("story");
+  expect(references[0].examples.Example.code).toContain("disabled: true");
+  expect(references[0].examples.Example.code).toContain("<LocalButton");
+  expect(references[0].examples.Example.code).not.toContain("never execute stories");
+  expect(references[0].examples.Disabled.kind).toBe("component");
+  expect(references[0].examples.Disabled.code).toContain('import { Action } from "@test/ui";');
+  expect(references[0].examples.Disabled.code).toContain("<Action disabled>Save</Action>");
+  expect(references[1].component).toEqual({ name: "Chart", path: "@test/ui/chart" });
+});
+
+test("portable examples import literal icons and leave local or dynamic JSX to Storybook", async () => {
+  const root = await createProject();
+  await Bun.write(
+    `${root}/src/components/stories/actions/Button.stories.tsx`,
+    `
+    import { Button } from "../../Button";
+    import { SaveIcon } from "lucide-react";
+    export default { title: "@test/ui/components/actions/Button", component: Button };
+    export const Default = { args: { children: (<><SaveIcon aria-hidden data-icon="inline-start" />Save</>) } };
+    export const Local = { args: { children: <CustomIcon /> } };
+    export const Dynamic = { args: { children: <SaveIcon color={color} /> } };
+  `,
+  );
+  await buildLlmDocs(root);
+  const [button]: StoryReference[] = await Bun.file(`${root}/.cache/story-references.json`).json();
+  expect(button.examples.Default.kind).toBe("component");
+  expect(button.examples.Default.code).toContain('import { SaveIcon } from "lucide-react";');
+  expect(button.examples.Default.code).toContain('<SaveIcon aria-hidden data-icon="inline-start" />');
+  expect(button.examples.Local.kind).toBe("story");
+  expect(button.examples.Dynamic.kind).toBe("story");
+});
+
+test("static renders use public names and literal args without copying fixtures or executing story code", async () => {
+  const root = await createProject();
+  await Bun.write(
+    `${root}/src/components/stories/actions/Button.stories.tsx`,
+    `
+    import { Button as LocalButton } from "../../Button";
+    import { SaveIcon as Save } from "lucide-react";
+    export default {
+      title: "@test/ui/components/actions/Button",
+      component: LocalButton,
+      args: { disabled: false },
+      render: (args) => (
+        <div><LocalButton {...args}><Save aria-hidden />Save</LocalButton></div>
+      ),
+    };
+    export const Default = { args: { disabled: true } };
+    export const Nested = { render: () => <LocalButton icon={<Save />}>Send</LocalButton> };
+    export const Siblings = { render: () => <><LocalButton /><LocalButton /></> };
+    export const Decorated = { decorators: [wrap] };
+    export const Dynamic = { render: () => <LocalButton>{getLabel()}</LocalButton> };
+    export const Local = { render: () => <LocalButton><Fixture /></LocalButton> };
+    export const Spread = { render: () => <LocalButton {...fixture} /> };
+  `,
+  );
+  await buildLlmDocs(root);
+  const [button]: StoryReference[] = await Bun.file(`${root}/.cache/story-references.json`).json();
+  const example = button.examples.Default;
+  expect(example.kind).toBe("component");
+  expect(example.code).toContain('import { Action as LocalButton } from "@test/ui";');
+  expect(example.code).toContain('import { SaveIcon as Save } from "lucide-react";');
+  expect(example.code).toContain("<LocalButton disabled>");
+  expect(example.code).not.toContain("args");
+  expect(button.examples.Nested.kind).toBe("component");
+  expect(button.examples.Nested.code).toContain("<LocalButton icon={<Save />}>Send</LocalButton>");
+  expect(button.examples.Siblings.code).toContain("<>");
+  expect(button.examples.Siblings.code).toContain("</>");
+  for (const key of ["Decorated", "Dynamic", "Local", "Spread"]) expect(button.examples[key].kind).toBe("story");
+  const doc = await Bun.file(`${root}/llms/components/actions/Button.md`).text();
+  expect(doc).toContain(example.code);
+});
+
+test("a local example wrapper keeps the import for its unambiguous public component", async () => {
+  const root = await createProject();
+  await Bun.write(
+    `${root}/src/components/stories/charts/Chart.stories.tsx`,
+    `
+    function Fixture() { return null; }
+    export default { title: "@test/ui/components/charts/Chart", component: Fixture };
+    export const Default = {};
+  `,
+  );
+  await buildLlmDocs(root);
+  const markdown = await Bun.file(`${root}/llms/components/charts/Chart.md`).text();
+  expect(markdown).toContain('import { Chart } from "@test/ui/chart";');
+  expect(markdown).not.toContain("## React example");
+});
+
 test("regeneration removes stale pages and produces identical output", async () => {
   const root = await createProject();
   await buildLlmDocs(root);
@@ -90,6 +229,45 @@ test("regeneration removes stale pages and produces identical output", async () 
   await buildLlmDocs(root);
   expect(await Bun.file(`${root}/llms.txt`).text()).toBe(first);
   expect(await Bun.file(`${root}/llms/components/stale.md`).exists()).toBe(false);
+});
+
+test("documents local props and related public controls without indexing other demo dependencies", async () => {
+  const root = await createProject();
+  await Bun.write(
+    `${root}/src/components/Button.tsx`,
+    `
+    interface Props {
+      /** The visible label. */
+      label: string;
+      tone?: "quiet" | "strong";
+    }
+    export function Button(props: Props) { return null; }
+    export function IconButton() { return null; }
+  `,
+  );
+  await Bun.write(`${root}/src/index.ts`, 'export { Button, IconButton } from "./components/Button";');
+  await Bun.write(
+    `${root}/src/components/stories/actions/Button.stories.tsx`,
+    `
+    import { Button, IconButton } from "../../Button";
+    import { Chart } from "../../chart/Chart";
+    export default { title: "@test/ui/components/actions/Button", component: Button };
+    export const Default = { args: { label: "Save" } };
+    export const Icon = { render: () => <IconButton /> };
+  `,
+  );
+  await buildLlmDocs(root);
+  const [button]: StoryReference[] = await Bun.file(`${root}/.cache/story-references.json`).json();
+  expect(button.parts).toEqual(["IconButton"]);
+  expect(button.props[0]).toEqual({
+    name: "label",
+    type: "string",
+    description: "The visible label.",
+    optional: false,
+  });
+  const doc = await Bun.file(`${root}/llms/components/actions/Button.md`).text();
+  expect(doc).toContain("// The visible label.\n  label: string;");
+  expect(doc).toContain('tone?: "quiet" | "strong";');
 });
 
 test("invalid story metadata fails before replacing previously generated docs", async () => {
