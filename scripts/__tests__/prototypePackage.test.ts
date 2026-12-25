@@ -1,7 +1,7 @@
 import { createTestDirectory } from "../createTestDirectory";
 import type { Subprocess } from "bun";
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { cp, mkdir, rm } from "node:fs/promises";
+import { cp, mkdir, rename, rm } from "node:fs/promises";
 import { chromium, type Browser, type Page } from "playwright";
 import manifest from "../../package.json";
 import { copyPackedArchive, runConsumerCommand } from "./helpers";
@@ -168,17 +168,27 @@ test("direct links reject unknown screens and live edits update the preview", as
 }, 30_000);
 
 test("copying a recipe discovers a new screen without host changes", async () => {
-  await page.goto(origin);
-  await cp(`${workspace}/src/prototypes/dashboard`, `${workspace}/src/prototypes/copied`, { recursive: true });
-  const definition = `${workspace}/src/prototypes/copied/prototype.ts`;
+  const copy = `${root}/copied`;
+  await cp(`${workspace}/src/prototypes/projects`, copy, { recursive: true });
+  const definition = `${copy}/prototype.ts`;
   await Bun.write(
     definition,
-    (await Bun.file(definition).text()).replace('title: "Dashboard"', 'title: "Copied dashboard"'),
+    (await Bun.file(definition).text()).replace('title: "Projects"', 'title: "Copied projects"'),
   );
-  await choose(page, "Prototype", "Copied dashboard");
-  await page
-    .frameLocator('iframe[title="Prototype preview"]')
-    .getByRole("heading", { name: "Live delivery overview", exact: true })
-    .waitFor();
+
+  await page.goto(`${origin}/?prototype=copied`);
+  const canvas = page.frameLocator('iframe[title="Prototype preview"]');
+  await canvas.getByText("Unknown prototype: copied", { exact: true }).waitFor();
+  // Expose the complete recipe in one change and observe discovery before opening the menu.
+  await rename(copy, `${workspace}/src/prototypes/copied`);
+  const selection = page.getByLabel("Prototype", { exact: true }).getByText("Copied projects", { exact: true });
+  const projects = canvas.getByRole("heading", { name: "Projects", exact: true });
+  await selection.waitFor();
+  await projects.waitFor();
+  await choose(page, "Prototype", "Settings");
+  await canvas.getByRole("heading", { name: "Workspace settings", exact: true }).waitFor();
+  await choose(page, "Prototype", "Copied projects");
+  await selection.waitFor();
+  await projects.waitFor();
   expect(errors).toEqual([]);
 }, 60_000);
