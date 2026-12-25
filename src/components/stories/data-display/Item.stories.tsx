@@ -13,6 +13,7 @@ import {
   UserPlusIcon,
 } from "lucide-react";
 import { Button } from "../../Button";
+import { ScrollableExample } from "../ScrollableExample";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../../Avatar";
 import {
   DropdownMenu,
@@ -239,7 +240,7 @@ export const TruncatedTitle: Story = {
       "Q1 · Should the homelab security audit accept the webhook endpoint as an approved ingress route?";
     return (
       <div className="flex flex-col gap-4">
-        <div data-testid="narrow-item" className="w-80">
+        <div data-testid="narrow-item" className="w-80 max-w-full">
           <Item {...args} size="xs" variant="outline">
             <ItemContent>
               <ItemTitle truncate title={longTitle}>
@@ -251,18 +252,20 @@ export const TruncatedTitle: Story = {
             </ItemActions>
           </Item>
         </div>
-        <div data-testid="wide-item" className="w-[64rem]">
-          <Item {...args} size="xs" variant="outline">
-            <ItemContent>
-              <ItemTitle truncate title={longTitle}>
-                {longTitle}
-              </ItemTitle>
-            </ItemContent>
-            <ItemActions>
-              <ItemDescription>waiting 1 d</ItemDescription>
-            </ItemActions>
-          </Item>
-        </div>
+        <ScrollableExample label="Wide item" hint="Scroll to see the full-width row">
+          <div data-testid="wide-item" className="w-[64rem]">
+            <Item {...args} size="xs" variant="outline">
+              <ItemContent>
+                <ItemTitle truncate title={longTitle}>
+                  {longTitle}
+                </ItemTitle>
+              </ItemContent>
+              <ItemActions>
+                <ItemDescription>waiting 1 d</ItemDescription>
+              </ItemActions>
+            </Item>
+          </div>
+        </ScrollableExample>
       </div>
     );
   },
@@ -299,20 +302,24 @@ export const NativeSeparatorCallback: Story = {
         aria-label="Orientation-aware documents"
         className={orientation === "horizontal" ? "flex-col" : "flex-row"}
       >
-        <Item role="listitem">
+        <Item role="listitem" className="min-w-0 flex-1 flex-col items-start">
           <ItemContent>
             <ItemTitle>Project notes</ItemTitle>
             <ItemDescription>Adjust the document separator.</ItemDescription>
           </ItemContent>
-          <ItemActions>
-            <Button onClick={() => setOrientation(orientation === "horizontal" ? "vertical" : "horizontal")}>
+          <ItemActions className="max-w-full">
+            <Button
+              size="content"
+              className="max-w-full"
+              onClick={() => setOrientation(orientation === "horizontal" ? "vertical" : "horizontal")}
+            >
               <RotateCwIcon aria-hidden="true" data-icon="inline-start" />
-              Change separator orientation
+              Rotate separator
             </Button>
           </ItemActions>
         </Item>
         <ItemSeparator orientation={orientation} className={separatorClassName} />
-        <Item role="listitem">
+        <Item role="listitem" className="min-w-0 flex-1">
           <ItemContent>
             <ItemTitle>Archive</ItemTitle>
             <ItemDescription>Earlier project notes.</ItemDescription>
@@ -326,7 +333,7 @@ export const NativeSeparatorCallback: Story = {
     const separator = canvas.getByRole("separator");
     await expect(separatorClassName).toHaveBeenCalledWith(expect.objectContaining({ orientation: "horizontal" }));
     await expect(separator.getBoundingClientRect().height).toBe(8);
-    await userEvent.click(canvas.getByRole("button", { name: "Change separator orientation" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Rotate separator" }));
     await waitFor(() => expect(separator).toHaveAttribute("aria-orientation", "vertical"));
     await expect(separatorClassName).toHaveBeenCalledWith(expect.objectContaining({ orientation: "vertical" }));
     await waitFor(() => expect(separator.getBoundingClientRect().width).toBe(8));

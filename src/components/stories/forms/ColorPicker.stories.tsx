@@ -48,7 +48,9 @@ export const Controlled: Story = {
     return (
       <>
         <ColorPicker {...args} value={value} onValueChange={setValue} />
-        <output aria-label="Selected color">{value}</output>
+        <output aria-label="Selected color" className="mt-2 block text-sm text-muted-foreground">
+          Selected color: {value}
+        </output>
       </>
     );
   },

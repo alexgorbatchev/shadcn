@@ -940,7 +940,9 @@ function SchemaSurvey(args: SurveyProps): ReactElement {
           <QuestionnaireSubmit>Validate response</QuestionnaireSubmit>
         </QuestionnaireActions>
       </Questionnaire>
-      <output aria-label="Validated response">{result}</output>
+      <output className="block max-w-full min-w-0 wrap-anywhere" aria-label="Validated response">
+        {result}
+      </output>
     </>
   );
 }

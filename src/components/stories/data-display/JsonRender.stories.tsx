@@ -4,6 +4,7 @@ import { createStateStore, defineCatalog, type Spec } from "@json-render/core";
 import { JSONUIProvider, Renderer, defineRegistry } from "@json-render/react";
 import { schema } from "@json-render/react/schema";
 import { expect, userEvent, waitFor, within } from "storybook/test";
+import { ScrollableExample } from "../ScrollableExample";
 import { components, componentDefinitions } from "../../json-render/index";
 
 const catalog = defineCatalog(schema, { components: componentDefinitions, actions: {} });
@@ -826,9 +827,11 @@ function GridReflowExample(): ReactElement {
   return (
     <div className="flex flex-col gap-8">
       {reflowWidths.map(([width]) => (
-        <section key={width} data-width={width} style={{ width: `${width}px` }}>
-          <JsonExample spec={rolloutGrid} />
-        </section>
+        <ScrollableExample key={width} label={`Grid at ${width}px`} hint={`Scroll to see the full ${width}px grid`}>
+          <section data-width={width} style={{ width }}>
+            <JsonExample spec={rolloutGrid} />
+          </section>
+        </ScrollableExample>
       ))}
     </div>
   );

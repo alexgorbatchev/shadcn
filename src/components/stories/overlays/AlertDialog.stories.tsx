@@ -95,6 +95,7 @@ export const Confirm: Story = {
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
     const status = canvas.getByRole("status");
     await expect(status).toHaveTextContent("Project deleted.");
+    await expect(trigger).toBeDisabled();
     await expect(status.getBoundingClientRect().top - trigger.getBoundingClientRect().bottom).toBeGreaterThan(2);
   },
 };

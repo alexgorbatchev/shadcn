@@ -251,7 +251,7 @@ export const FittedColumnGroups: Story = {
 export const Fill: Story = {
   render: () => (
     <div style={{ height: 400 }}>
-      <VirtualDataGridExample files={fixture_gridFiles} height="fill" width={300} fitColumns />
+      <VirtualDataGridExample files={fixture_gridFiles} height="fill" width={300} responsive fitColumns />
     </div>
   ),
   play: async ({ canvasElement }) => {

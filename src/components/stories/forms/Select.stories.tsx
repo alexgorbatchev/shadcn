@@ -753,7 +753,7 @@ export const ControlledOpening: Story = {
             </SelectGroup>
           </SelectContent>
         </Select>
-        <output aria-label="Popup state">{String(isOpen)}</output>
+        <output aria-label="Popup state">Runtime choices {isOpen ? "open" : "closed"}</output>
       </Field>
     );
   },
@@ -762,10 +762,10 @@ export const ControlledOpening: Story = {
       body = within(canvasElement.ownerDocument.body);
     await userEvent.click(canvas.getByRole("button", { name: "Open runtime choices" }));
     const list = await body.findByRole("listbox");
-    await expect(canvas.getByRole("status", { name: "Popup state" })).toHaveTextContent("true");
+    await expect(canvas.getByRole("status", { name: "Popup state" })).toHaveTextContent("Runtime choices open");
     await userEvent.click(within(list).getByRole("option", { name: "Deno" }));
     await waitFor(() => expect(body.queryByRole("listbox")).not.toBeInTheDocument());
-    await expect(canvas.getByRole("status", { name: "Popup state" })).toHaveTextContent("false");
+    await expect(canvas.getByRole("status", { name: "Popup state" })).toHaveTextContent("Runtime choices closed");
     await expect(canvas.getByRole("combobox", { name: "Controlled popup" })).toHaveTextContent("Deno");
   },
 };

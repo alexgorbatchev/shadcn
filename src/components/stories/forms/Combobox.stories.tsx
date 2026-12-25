@@ -586,7 +586,7 @@ export const CompactMultiple: Story = {
   decorators: [
     (Story) => (
       <DensityProvider density="compact">
-        <div className="w-96">
+        <div className="w-96 max-w-full">
           <Story />
         </div>
       </DensityProvider>
@@ -618,7 +618,7 @@ export const ComfortableMultiple: Story = {
   decorators: [
     (Story) => (
       <DensityProvider density="comfortable">
-        <div className="w-96">
+        <div className="w-96 max-w-full">
           <Story />
         </div>
       </DensityProvider>
@@ -768,6 +768,7 @@ const technologyFormLabels = {
   en: {
     form: "Technology form",
     required: "Required technology",
+    choose: "Choose a technology",
     multiple: "Technologies",
     add: "Add technology",
     empty: "No matches.",
@@ -779,6 +780,7 @@ const technologyFormLabels = {
   ar: {
     form: "نموذج التقنيات",
     required: "التقنية المطلوبة",
+    choose: "اختر تقنية",
     multiple: "التقنيات المدعومة",
     add: "أضف تقنية",
     empty: "لا توجد نتائج.",
@@ -826,7 +828,7 @@ function TechnologyForm({ language }: { language: keyof typeof technologyFormLab
             value={technology}
             onValueChange={setTechnology}
           >
-            <ComboboxInput id={id} showClear dir="auto" />
+            <ComboboxInput id={id} placeholder={labels.choose} showClear dir="auto" />
             <ComboboxContent>
               <ComboboxList>
                 <ComboboxGroup>

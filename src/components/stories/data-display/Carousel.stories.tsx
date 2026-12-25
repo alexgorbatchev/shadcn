@@ -411,8 +411,8 @@ export const AutoplayPlugin: Story = {
       };
     }, [api]);
     return (
-      <div className="flex flex-col items-start gap-panel p-12">
-        <Carousel {...args} setApi={setApi} plugins={[plugin]} className="w-64">
+      <div className="flex min-w-0 flex-col items-start gap-panel">
+        <Carousel {...args} setApi={setApi} plugins={[plugin]} className="w-64 max-w-full">
           <CarouselContent>
             {Array.from({ length: 3 }, (_, index) => (
               <CarouselItem key={index} aria-label={`${index + 1} of 3`}>
@@ -423,10 +423,12 @@ export const AutoplayPlugin: Story = {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselControls>
+            <CarouselPrevious />
+            <CarouselNext />
+          </CarouselControls>
         </Carousel>
-        <div className="flex gap-control-gap">
+        <div className="flex flex-wrap gap-control-gap">
           <Button disabled={!api || isPlaying} onClick={() => plugin.play()}>
             <PlayIcon aria-hidden="true" data-icon="inline-start" />
             Start autoplay
@@ -465,8 +467,8 @@ export const CustomNavigation: Story = {
     const [isLocked, setLocked] = useState(false);
     const [isCancelled, setCancelled] = useState(true);
     return (
-      <div className="flex flex-col items-start gap-panel p-48">
-        <Carousel {...args} opts={{ duration: 0 }} className="w-64">
+      <div className="flex min-w-0 flex-col items-start gap-panel">
+        <Carousel {...args} opts={{ duration: 0 }} className="w-full max-w-96">
           <CarouselContent>
             {["First", "Second", "Third"].map((label) => (
               <CarouselItem key={label} aria-label={label}>
@@ -474,21 +476,23 @@ export const CustomNavigation: Story = {
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious
-            size="default"
-            className={(state) => (state.disabled ? "w-40" : "w-32")}
-            disabled={isLocked}
-            onClick={(event) => {
-              if (isCancelled) event.preventDefault();
-            }}
-          >
-            <ChevronLeftIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
-            Earlier project
-          </CarouselPrevious>
-          <CarouselNext size="default" variant="secondary" className={() => "w-32"} disabled={isLocked}>
-            <ChevronRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
-            Later project
-          </CarouselNext>
+          <CarouselControls className="flex-wrap gap-3">
+            <CarouselPrevious
+              size="content"
+              className={(state) => (state.disabled ? "w-40" : "w-32")}
+              disabled={isLocked}
+              onClick={(event) => {
+                if (isCancelled) event.preventDefault();
+              }}
+            >
+              <ChevronLeftIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
+              Earlier project
+            </CarouselPrevious>
+            <CarouselNext size="content" variant="secondary" className={() => "w-32"} disabled={isLocked}>
+              <ChevronRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180" />
+              Later project
+            </CarouselNext>
+          </CarouselControls>
         </Carousel>
         <Button onClick={() => setLocked(!isLocked)}>
           {isLocked ? (

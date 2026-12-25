@@ -20,7 +20,17 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
 } from "../../DropdownMenu";
-import { BanIcon, CopyIcon, EyeIcon, FocusIcon, RotateCcwIcon, SaveIcon, SearchIcon, SendIcon } from "lucide-react";
+import {
+  BanIcon,
+  CopyIcon,
+  EyeIcon,
+  FocusIcon,
+  MousePointerClickIcon,
+  RotateCcwIcon,
+  SaveIcon,
+  SearchIcon,
+  SendIcon,
+} from "lucide-react";
 import { SubmissionResult } from "./helpers";
 import { Kbd } from "../../Kbd";
 import { expect, fn, waitFor, within } from "storybook/test";
@@ -317,11 +327,12 @@ export const NativeInputCallbacks: Story = {
     const [isDisabled, setIsDisabled] = useState(false);
     return (
       <Field>
-        <InputGroup {...args}>
+        <InputGroup {...args} aria-label="Callback field">
           <InputGroupInput
             aria-label="Native callback input"
+            defaultValue="Example"
             disabled={isDisabled}
-            className={(state: InputState) => (state.disabled ? "h-12" : "h-8")}
+            className={(state: InputState) => (state.disabled ? "font-semibold" : "font-normal")}
           />
           <InputGroupAddon>
             <InputGroupText>Native state</InputGroupText>
@@ -337,22 +348,25 @@ export const NativeInputCallbacks: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByRole("textbox", { name: "Native callback input" });
-    await expect(input.getBoundingClientRect().height).toBe(32);
+    const field = canvas.getByRole("group", { name: "Callback field" });
+    const weight = Number(getComputedStyle(input).fontWeight);
+    await expect(input.getBoundingClientRect().height).toBeLessThanOrEqual(field.getBoundingClientRect().height);
     await userEvent.click(canvas.getByRole("button", { name: "Disable callback input" }));
     await expect(input).toBeDisabled();
-    await expect(input.getBoundingClientRect().height).toBe(48);
+    await expect(Number(getComputedStyle(input).fontWeight)).toBeGreaterThan(weight);
+    await expect(input.getBoundingClientRect().height).toBeLessThanOrEqual(field.getBoundingClientRect().height);
   },
 };
 export const NativeButtonCallbacks: Story = {
   render: function Render(args) {
     const [isDisabled, setIsDisabled] = useState(false);
     return (
-      <InputGroup {...args}>
+      <InputGroup {...args} aria-label="Action field">
         <InputGroupInput aria-label="Native button input" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
             disabled={isDisabled}
-            className={(state: ButtonState) => (state.disabled ? "h-12" : "h-8")}
+            className={(state: ButtonState) => (state.disabled ? "px-3" : "px-1")}
             onClick={() => setIsDisabled(true)}
           >
             <BanIcon aria-hidden="true" data-icon="inline-start" />
@@ -365,10 +379,13 @@ export const NativeButtonCallbacks: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const button = canvas.getByRole("button", { name: "Disable action" });
-    await expect(button.getBoundingClientRect().height).toBe(32);
+    const field = canvas.getByRole("group", { name: "Action field" });
+    const width = button.getBoundingClientRect().width;
+    await expect(button.getBoundingClientRect().height).toBeLessThan(field.getBoundingClientRect().height);
     await userEvent.click(button);
     await expect(button).toBeDisabled();
-    await expect(button.getBoundingClientRect().height).toBe(48);
+    await expect(button.getBoundingClientRect().width).toBeGreaterThan(width);
+    await expect(button.getBoundingClientRect().height).toBeLessThan(field.getBoundingClientRect().height);
   },
 };
 export const NativeRenderAndRefs: Story = {
@@ -386,6 +403,7 @@ export const NativeRenderAndRefs: Story = {
           />
           <InputGroupAddon align="inline-end">
             <InputGroupButton render={<button data-testid="InputGroup--custom-button" />} ref={buttonRef}>
+              <MousePointerClickIcon aria-hidden="true" data-icon="inline-start" />
               Native button
             </InputGroupButton>
           </InputGroupAddon>

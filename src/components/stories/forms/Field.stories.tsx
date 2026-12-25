@@ -643,7 +643,9 @@ export const StandardSchemaValidation: Story = {
             <ListChecksIcon aria-hidden="true" data-icon="inline-start" />
             Validate profile
           </Button>
-          <output aria-label="Validated profile">{result}</output>
+          <output className="block max-w-full min-w-0 wrap-anywhere" aria-label="Validated profile">
+            {result}
+          </output>
         </FieldGroup>
       </form>
     );

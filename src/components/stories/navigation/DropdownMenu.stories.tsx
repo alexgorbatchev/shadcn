@@ -120,7 +120,7 @@ function NotificationMenu({ hasIcons = false }: IconMenuProps): ReactElement {
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
-      <output aria-label="Notification preferences" dir="ltr">
+      <output className="block max-w-full min-w-0 wrap-anywhere" aria-label="Notification preferences" dir="ltr">
         {JSON.stringify({ email, sms, push })}
       </output>
     </div>

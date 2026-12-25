@@ -99,7 +99,7 @@ export function ThreadList({
       className={cn("@container/thread-list flex w-full max-w-sm flex-col gap-0.5", className)}
       {...props}
     >
-      <div className="px-control-x pb-1.5 text-sm text-muted-foreground">Today</div>
+      <div className="px-control-x pb-1.5 text-sm text-muted-foreground">Conversations</div>
       {threads.map((thread, i) => {
         const active = i === activeIndex;
         const text = (

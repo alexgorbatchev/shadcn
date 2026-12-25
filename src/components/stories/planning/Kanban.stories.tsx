@@ -677,8 +677,8 @@ function FlashExample({ moveControls }: { moveControls?: boolean }) {
     if (id) board.current?.querySelector<HTMLElement>(`[data-kanban-card="${CSS.escape(id)}"]`)?.focus();
   }, [flashed]);
   return (
-    <div ref={board} style={{ width: 1000 }} className="grid gap-4">
-      <div className="flex gap-2">
+    <div ref={board} style={{ width: 1000 }} className="grid grid-cols-1 gap-4">
+      <div className="flex flex-wrap gap-2">
         <Button
           onClick={() => {
             const id = `new-${items.length}`;

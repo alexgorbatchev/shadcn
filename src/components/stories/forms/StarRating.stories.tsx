@@ -52,7 +52,7 @@ export const OutsideTabOrder: Story = {
   render: function Example(args): ReactElement {
     const [value, setValue] = useState(args.value);
     return (
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <button type="button">Before</button>
         <StarRating {...args} value={value} onValueChange={setValue} />
         <button type="button">After</button>
@@ -108,7 +108,7 @@ export const ConfirmOnLeave: Story = {
   render: function Example(args): ReactElement {
     const [value, setValue] = useState(args.value);
     return (
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         <StarRating
           {...args}
           value={value}

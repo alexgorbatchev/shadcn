@@ -86,7 +86,7 @@ export const NativeCallback: Story = {
         <InfoIcon data-icon="inline-start" />
         Callback hint
       </TooltipTrigger>
-      <TooltipContent className={(state) => (state.open ? "min-w-80" : "min-w-0")}>
+      <TooltipContent className={(state) => (state.open ? "min-w-[min(20rem,calc(100vw-2rem))]" : "min-w-0")}>
         Native callback hint.
       </TooltipContent>
     </Tooltip>
@@ -96,7 +96,7 @@ export const NativeCallback: Story = {
     await waitFor(() =>
       expect(
         canvasElement.ownerDocument.querySelector('[data-slot="tooltip-content"]')?.getBoundingClientRect().width,
-      ).toBeGreaterThanOrEqual(320),
+      ).toBeGreaterThanOrEqual(Math.min(320, window.innerWidth - 32)),
     );
   },
 };
@@ -112,7 +112,7 @@ export const RightToLeft: Story = {
     ),
   ],
   render: () => (
-    <div className="p-32">
+    <div className="py-32 sm:px-32">
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" />}>
           <InfoIcon data-icon="inline-start" />
@@ -144,7 +144,7 @@ export const Payload: Story = {
   render: () => (
     <Tooltip<string>>
       {({ payload }) => (
-        <div className="flex gap-4 p-32">
+        <div className="flex flex-wrap gap-4 py-32 sm:px-32">
           <TooltipTrigger<string> payload="Alpha" render={<Button />}>
             <EyeIcon data-icon="inline-start" />
             Preview Alpha
@@ -179,7 +179,7 @@ interface PlacementHintProps {
 
 function PlacementHint({ side }: PlacementHintProps): ReactElement {
   return (
-    <div className="flex justify-center p-32">
+    <div className="flex justify-center py-32 sm:px-32">
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline" />}>
           <InfoIcon data-icon="inline-start" />
@@ -284,7 +284,7 @@ export const KeyboardShortcut: Story = {
   render: function Render() {
     const [count, setCount] = useState(0);
     return (
-      <div className="flex flex-col items-start gap-4 p-32">
+      <div className="flex flex-col items-start gap-4 py-32 sm:px-32">
         <Tooltip>
           <TooltipTrigger
             render={
@@ -334,7 +334,7 @@ export const RightToLeftKeyboardShortcut: Story = {
 
 export const DisabledButton: Story = {
   render: () => (
-    <div className="p-32">
+    <div className="py-32 sm:px-32">
       <Tooltip>
         <TooltipTrigger render={<span tabIndex={0} aria-label="Feature availability" className="inline-block w-fit" />}>
           <Button variant="outline" disabled>

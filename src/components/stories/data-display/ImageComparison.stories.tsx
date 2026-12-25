@@ -130,6 +130,8 @@ const meta: Meta<typeof ImageComparison> = {
   args: {
     before: { src: fixture_beforeScreenshot, alt: BEFORE_ALT },
     after: { src: fixture_afterScreenshot, alt: AFTER_ALT },
+    beforeLabel: "Before",
+    afterLabel: "After",
     onModeChange: fn(),
     onSideChange: fn(),
     onOrientationChange: fn(),
@@ -137,6 +139,8 @@ const meta: Meta<typeof ImageComparison> = {
     onShowDifferencesChange: fn(),
   },
   argTypes: {
+    beforeLabel: { control: "text" },
+    afterLabel: { control: "text" },
     before: { control: false, description: `Before image. Example: ${BEFORE_ALT}.` },
     after: { control: false, description: `After image. Example: ${AFTER_ALT}.` },
     defaultMode: { control: "inline-radio", options: ["toggle", "swipe", "side-by-side"] },

@@ -626,7 +626,9 @@ function RangePicker(args: CalendarStoryProps): ReactElement {
     : "Choose date range";
   return (
     <Popover open={isOpen} onOpenChange={setIsOpen}>
-      <PopoverTrigger render={<Button density={args.density} variant="outline" align="start" />}>
+      <PopoverTrigger
+        render={<Button density={args.density} size="content" variant="outline" align="start" className="max-w-full" />}
+      >
         <CalendarIcon data-icon="inline-start" aria-hidden />
         {label}
       </PopoverTrigger>

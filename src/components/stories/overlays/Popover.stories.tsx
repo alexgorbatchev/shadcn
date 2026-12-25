@@ -108,7 +108,7 @@ export const NativeCallbacks: Story = {
         <InfoIcon data-icon="inline-start" />
         Callback popup
       </PopoverTrigger>
-      <PopoverContent className={(state) => (state.open ? "min-w-80" : "min-w-0")}>
+      <PopoverContent className={(state) => (state.open ? "min-w-[min(20rem,calc(100vw-2rem))]" : "min-w-0")}>
         <PopoverTitle className={() => "h-12"}>Callback title</PopoverTitle>
         <PopoverDescription className={() => "min-h-10"}>Callback description</PopoverDescription>
       </PopoverContent>
@@ -117,7 +117,9 @@ export const NativeCallbacks: Story = {
   play: async ({ canvasElement, userEvent }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Callback popup" }));
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Callback title" });
-    await expect.soft(dialog.getBoundingClientRect().width).toBeGreaterThanOrEqual(320);
+    await expect
+      .soft(dialog.getBoundingClientRect().width)
+      .toBeGreaterThanOrEqual(Math.min(320, window.innerWidth - 32));
     await expect
       .soft(within(dialog).getByRole("heading", { name: "Callback title" }).getBoundingClientRect().height)
       .toBe(48);

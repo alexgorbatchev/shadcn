@@ -42,7 +42,12 @@ function InputOTP({
       <OTPInput
         dir={dir}
         data-slot="input-otp-control"
-        containerClassName={cn("flex min-w-0 items-center gap-control-gap", containerClassName)}
+        // The password-manager shim widens the invisible input by 40px. Contain that width during resize
+        // without clipping the visible slots or their focus rings.
+        containerClassName={cn(
+          "flex min-w-0 items-center gap-control-gap [&>div:has(>[data-input-otp])]:overflow-clip",
+          containerClassName,
+        )}
         spellCheck={false}
         className={cn("disabled:cursor-not-allowed", className)}
         pasteTransformer={pasteTransformer}

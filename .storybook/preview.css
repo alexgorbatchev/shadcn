@@ -25,6 +25,16 @@
   min-width: 38rem;
 }
 
+/* The component properties table scrolls independently. Keep common type names intact. */
+#storybook-docs .docblock-argstable td:nth-child(2) {
+  min-width: 17rem;
+}
+
+#storybook-docs .docblock-argstable td:nth-child(2) code {
+  display: inline;
+  white-space: normal;
+}
+
 #storybook-docs .docblock-argstable td {
   overflow-wrap: anywhere;
 }

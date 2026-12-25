@@ -27,6 +27,7 @@ export const Default: Story = {
     await userEvent.click(canvas.getByRole("button", { name: /^API design/ }));
     await expect(args.onActiveIndexChange).toHaveBeenCalledWith(1);
     const today = within(canvas.getByRole("button", { name: /^Workspace review/ })).getByText("Today");
+    await expect(canvas.getByText("Conversations")).toBeVisible();
     await expectSameEnd(today, canvas.getByText("Yesterday"));
     // The focused row shows its actions, and its title makes room for them.
     await expectInOrder(
@@ -86,7 +87,7 @@ export const ActionsWithoutSelection: Story = {
     await expect(args.onDelete).toHaveBeenCalledWith(0);
     await expectInOrder(
       canvas.getByText("Workspace review"),
-      canvas.getAllByText("Today")[1]!,
+      canvas.getByText("Today"),
       canvas.getByRole("button", { name: "Rename Workspace review" }),
       remove,
     );

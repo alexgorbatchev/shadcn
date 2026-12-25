@@ -61,7 +61,7 @@ function Example({
       loading={loading}
       pagination={pagination}
       toolbar={
-        <div className="flex gap-2">
+        <div className="flex min-w-0 flex-wrap gap-2">
           <DataGridFilter table={table} columnId="name" label="Filter names" />
           <Button onClick={() => table.getColumn("email")?.toggleVisibility()}>
             <Columns3Icon aria-hidden="true" data-icon="inline-start" />

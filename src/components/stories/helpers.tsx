@@ -1,6 +1,13 @@
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import type { CarouselApi, CarouselProps } from "../carousel/types";
-import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../carousel/Carousel";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselControls,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "../carousel/Carousel";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "../Card";
 import { useEffect } from "react";
 import { useId, useRef } from "react";
@@ -222,7 +229,7 @@ export function DeleteConfirmationExample(props: ComponentProps<typeof AlertDial
           if (!details.isCanceled) setIsOpen(open);
         }}
       >
-        <AlertDialogTrigger render={<Button variant="destructive" />}>
+        <AlertDialogTrigger disabled={isDeleted} render={<Button variant="destructive" />}>
           <Trash2Icon data-icon="inline-start" />
           Delete project
         </AlertDialogTrigger>
@@ -519,11 +526,11 @@ export function CarouselGalleryExample({
     };
   }, [api]);
   return (
-    <div className="flex flex-col gap-panel p-12">
+    <div className="flex min-w-0 flex-col gap-panel">
       <Carousel
         {...args}
         setApi={setApi}
-        className={cn("w-64", hasResponsiveSizes && "lg:w-96")}
+        className={cn("w-64 max-w-full", hasResponsiveSizes && "lg:w-96")}
         aria-label="Gallery projects"
       >
         <CarouselContent className={hasWideSpacing ? "-ms-8" : undefined}>
@@ -546,12 +553,14 @@ export function CarouselGalleryExample({
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext
-          onClick={(event) => {
-            if (isNavigationCancelled) event.preventDefault();
-          }}
-        />
+        <CarouselControls>
+          <CarouselPrevious />
+          <CarouselNext
+            onClick={(event) => {
+              if (isNavigationCancelled) event.preventDefault();
+            }}
+          />
+        </CarouselControls>
       </Carousel>
       <output aria-label="Gallery snap">{snap}</output>
     </div>

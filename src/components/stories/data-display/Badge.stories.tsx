@@ -208,7 +208,7 @@ export const WithSpinner: Story = {
 
 export const RightToLeft: Story = {
   render: (args) => (
-    <div className="flex gap-4">
+    <div className="flex flex-wrap gap-4">
       <div dir="ltr" className="flex gap-4">
         <Badge {...args} aria-label="Leading LTR">
           <CheckIcon data-icon="inline-start" data-testid="Badge--icon" />

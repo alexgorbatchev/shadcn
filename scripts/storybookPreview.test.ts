@@ -53,6 +53,41 @@ test("standalone preview serves the LLM index and all linked pages", async () =>
   }
 }, 30_000);
 
+test("a focused verification code stays inside the page when the viewport narrows", async () => {
+  await checkStory("alexgorbatchev-shadcn-components-forms-inputotp--default", async (page) => {
+    const code = page.getByRole("textbox", { name: "Verification code" });
+    await page.waitForFunction(() => document.querySelector("input")?.value === "12345");
+    await code.focus();
+    await page.setViewportSize({ width: 320, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    await page.keyboard.press("6");
+    expect(await code.inputValue()).toBe("123456");
+    const lastDigit = page.locator('[data-slot="input-otp-slot"]').last();
+    expect(await lastDigit.textContent()).toBe("6");
+    const slot = await lastDigit.boundingBox();
+    if (!slot) throw new Error("Missing final verification code digit");
+    expect(slot.x + slot.width).toBeLessThan(320);
+  });
+}, 30_000);
+
+test("narrow examples keep their controls and fixed comparisons inside the page", async () => {
+  for (const [story, label] of [
+    ["data-display-carousel--custom-navigation", "Allow earlier project"],
+    ["data-display-jsonrender--grid-reflow", "Rolling update"],
+    ["forms-combobox--comfortable-multiple", "Bun"],
+  ] as const) {
+    await checkStory(`alexgorbatchev-shadcn-components-${story}`, async (page) => {
+      await page.getByText(label, { exact: true }).first().waitFor();
+      await page.setViewportSize({ width: 320, height: 844 });
+      await page.evaluate(() => document.fonts.ready);
+      expect({ story, width: await page.evaluate(() => document.documentElement.scrollWidth) }).toEqual({
+        story,
+        width: 320,
+      });
+    });
+  }
+}, 45_000);
+
 test("standalone navigation preview completes its interactions", async () => {
   await checkStory("alexgorbatchev-shadcn-components-navigation-navigationmenu--with-icons", async (page) => {
     await page.getByRole("status", { name: "Navigation destination" }).filter({ hasText: "Settings" }).waitFor();
@@ -307,6 +342,12 @@ test("Docs keeps wide controls inside the table on small and large screens", asy
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
       expect(await table.innerText()).not.toMatch(/data:image|\$\$typeof/);
+      if (component === "data-display-imagecomparison") {
+        for (const label of ["Before", "After"]) {
+          const property = table.getByRole("row").filter({ hasText: `${label.toLowerCase()}Label` });
+          expect(await property.getByRole("textbox").inputValue()).toBe(label);
+        }
+      }
       const hint = page.getByText("Scroll sideways to see all columns");
       if (width === 390) {
         await hint.waitFor();
