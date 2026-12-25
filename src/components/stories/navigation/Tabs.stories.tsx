@@ -54,8 +54,10 @@ export const Default: Story = {
     await expect(settings).toHaveAttribute("aria-selected", "true");
     await userEvent.keyboard("{ArrowRight}");
     await expect(overview).toHaveFocus();
-    await waitFor(() => expect(getComputedStyle(settings, "::after").opacity).toBe("1"));
-    await expect(getComputedStyle(overview, "::after").opacity).toBe("0");
+    await waitFor(() => {
+      expect(getComputedStyle(settings, "::after").opacity).toBe("1");
+      expect(getComputedStyle(overview, "::after").opacity).toBe("0");
+    });
   },
 };
 const selectedTabShowsThePage: Story["play"] = async ({ canvasElement, userEvent, globals }) => {

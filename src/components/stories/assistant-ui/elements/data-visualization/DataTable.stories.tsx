@@ -69,8 +69,11 @@ export const Sort: Story = {
         ["Count", "Count descending", "Alpha"],
       ]) {
         await userEvent.click(sortRows);
-        await userEvent.click(await page.findByRole("menuitem", { name: item }));
-        await waitFor(() => expect(sortRows).toHaveTextContent(label));
+        const option = await page.findByRole("menuitem", { name: item });
+        await userEvent.click(option);
+        // The closing popup still has an identically named item until its exit finishes.
+        await waitFor(() => expect(option).not.toBeInTheDocument());
+        await expect(sortRows).toHaveTextContent(label);
         await expect(firstCard()).toHaveTextContent(name);
       }
     } finally {
