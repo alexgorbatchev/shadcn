@@ -34,15 +34,24 @@ jobs:
         with:
           ref: ${{ inputs.ref || github.sha }}
           persist-credentials: false
-      - name: Install unzip for Bun setup
-        run: |
-          apt-get update
-          apt-get install --yes --no-install-recommends unzip
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/bun-setup
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: bun.lock
       - name: Set up Bun
         id: bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version-file: package.json
+        env:
+          NPM_CONFIG_CACHE: ${{ runner.temp }}/bun-setup
+        run: |
+          manager=$(node -p 'require("./package.json").packageManager')
+          npm install --global --prefer-offline --allow-scripts=bun "$manager"
+          version=$(bun --version)
+          test "bun@$version" = "$manager"
+          echo "bun-version=$version" >> "$GITHUB_OUTPUT"
       - name: Cache Bun package downloads
         uses: actions/cache@v5
         with:
@@ -52,11 +61,6 @@ jobs:
         uses: extractions/setup-just@v4
         with:
           just-version: "1.58.0"
-      - name: Set up Node
-        uses: actions/setup-node@v7
-        with:
-          node-version: "24"
-          package-manager-cache: false
       - name: Install dependencies
         run: just install-dependencies
       - name: Check types
