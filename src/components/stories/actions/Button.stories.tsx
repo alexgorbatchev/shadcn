@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Button, buttonVariants } from "../../Button";
 import { expect, fn, waitFor, within } from "storybook/test";
 
-import { ArrowRightIcon, BookmarkIcon, RefreshCwIcon } from "lucide-react";
+import { ArrowRightIcon, BookmarkIcon, RefreshCwIcon, SaveIcon } from "lucide-react";
 import { Alert, AlertDescription } from "../../Alert";
 import { Kbd } from "../../Kbd";
 import { Input } from "../../Input";
@@ -34,7 +34,15 @@ const meta: Meta<typeof Button> = {
   title: "@alexgorbatchev/shadcn/components/actions/Button",
   component: Button,
   tags: ["autodocs", "test"],
-  args: { children: "Save changes", onClick: fn() },
+  args: {
+    children: (
+      <>
+        <SaveIcon aria-hidden data-icon="inline-start" />
+        Save changes
+      </>
+    ),
+    onClick: fn(),
+  },
   argTypes: {
     variant: {
       control: "select",
