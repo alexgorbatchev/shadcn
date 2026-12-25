@@ -81,44 +81,40 @@ export function AudioPlayer({ src, title, artwork, durationMs, captions, ...prop
     <div
       data-testid="AudioPlayer"
       data-slot="audio-player"
-      className="flex w-full max-w-md flex-wrap items-center gap-3 rounded-md border border-frame-edge bg-card p-3 text-card-foreground shadow-frame"
+      className="flex w-full max-w-md flex-col gap-2 rounded-md border border-frame-edge bg-card p-3 text-card-foreground shadow-frame"
       {...props}
     >
-      {artwork ? <img src={artwork} alt="" className="size-10 shrink-0 rounded-lg object-cover" /> : null}
-      <Button
-        variant="default"
-        type="button"
-        aria-label={`${playing ? "Pause" : "Play"}${playbackLabel}`}
-        onClick={togglePlayback}
-        size="icon"
-      >
-        {playing ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
-      </Button>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5">
-        <span className="truncate text-base font-medium">{displayTitle}</span>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-          <div className="min-w-0 flex-[1_1_8rem]">
-            <Slider
-              analytics={false}
-              // Until the length is known the thumb rests at the start of a one-second range.
-              max={duration ?? 1}
-              step={0.1}
-              value={Math.min(currentTime, duration ?? 0)}
-              getAriaLabel={() => "Seek"}
-              getAriaValueText={() => `${formatMediaDuration(currentTime)} of ${durationLabel}`}
-              disabled={hasFailed || !duration}
-              onValueCommitted={trackSeek}
-              onValueChange={(nextTime) => {
-                if (audioRef.current) audioRef.current.currentTime = nextTime;
-                update({ currentTime: nextTime });
-              }}
-            />
-          </div>
-          <span className="shrink-0 text-sm whitespace-nowrap text-muted-foreground tabular-nums">
-            {formatMediaDuration(currentTime)}&nbsp;/ {durationLabel}
-          </span>
-        </div>
+      <div className="flex min-w-0 items-center gap-3">
+        {artwork ? <img src={artwork} alt="" className="size-10 shrink-0 rounded-lg object-cover" /> : null}
+        <Button
+          variant="default"
+          type="button"
+          aria-label={`${playing ? "Pause" : "Play"}${playbackLabel}`}
+          onClick={togglePlayback}
+          size="icon"
+        >
+          {playing ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
+        </Button>
+        <span className="min-w-0 flex-1 truncate text-base font-medium">{displayTitle}</span>
+        <span className="shrink-0 text-sm whitespace-nowrap text-muted-foreground tabular-nums">
+          {formatMediaDuration(currentTime)}&nbsp;/ {durationLabel}
+        </span>
       </div>
+      <Slider
+        analytics={false}
+        // Until the length is known the thumb rests at the start of a one-second range.
+        max={duration ?? 1}
+        step={0.1}
+        value={Math.min(currentTime, duration ?? 0)}
+        getAriaLabel={() => "Seek"}
+        getAriaValueText={() => `${formatMediaDuration(currentTime)} of ${durationLabel}`}
+        disabled={hasFailed || !duration}
+        onValueCommitted={trackSeek}
+        onValueChange={(nextTime) => {
+          if (audioRef.current) audioRef.current.currentTime = nextTime;
+          update({ currentTime: nextTime });
+        }}
+      />
       <audio
         ref={audioRef}
         src={src}
@@ -138,10 +134,7 @@ export function AudioPlayer({ src, title, artwork, durationMs, captions, ...prop
         {captions === undefined ? null : <track kind="captions" default src={captions} />}
       </audio>
       {problem ? (
-        <span
-          role="alert"
-          className={cn("basis-full text-sm", hasFailed ? "text-destructive" : "text-muted-foreground")}
-        >
+        <span role="alert" className={cn("text-sm", hasFailed ? "text-destructive" : "text-muted-foreground")}>
           {PROBLEM_MESSAGES[problem]}
         </span>
       ) : null}

@@ -25,8 +25,11 @@ export const Jump: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /Service boundary/ }));
     await expect(args.onJump).toHaveBeenCalledWith(3);
-    await expect(canvas.getByRole("button", { name: /Deployment procedure/ })).toHaveAttribute("aria-current", "page");
-    await expect(canvas.getByRole("button", { name: /Rollback procedure/ })).not.toHaveAttribute("aria-current");
+    await userEvent.click(canvas.getByRole("button", { name: /Deployment procedure/ }));
+    await userEvent.click(canvas.getByRole("button", { name: /Rollback procedure/ }));
+    await expect(args.onJump).toHaveBeenNthCalledWith(2, 7);
+    await expect(args.onJump).toHaveBeenNthCalledWith(3, 7);
+    await expect(canvas.getByText("Current page 7").closest("button")).toBeNull();
     const row = canvas.getByRole("button", { name: /Service boundary/ });
     await expectInside(canvas.getByText("p. 3"), row);
     await expectInside(canvas.getByText("Service boundary"), row);
@@ -39,9 +42,13 @@ export const ReadOnly: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Service boundary")).toBeVisible();
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
-    const current = canvas.getByText("Current page").closest('[aria-current="page"]');
-    await expect(current).toHaveTextContent("p. 7Current pageDeployment procedure");
-    await expect(canvas.getByText("Rollback procedure").closest("[aria-current]")).toBeNull();
+    const current = canvas.getByText("Current page 7");
+    const quotes = [canvas.getByText("Deployment procedure"), canvas.getByText("Rollback procedure")];
+    await expect(canvas.getAllByText("p. 7")).toHaveLength(2);
+    for (const quote of quotes) {
+      await expect(current.getBoundingClientRect().bottom).toBeLessThan(quote.getBoundingClientRect().top);
+      await expect(quote.closest("[aria-current]")).toBeNull();
+    }
   },
 };
 export const Empty: Story = {

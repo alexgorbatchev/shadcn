@@ -69,11 +69,16 @@ export const SourceRecovery: Story = {
     const load = canvas.getByRole("button", { name: "Load valid audio" });
     const change = canvas.getByRole("button", { name: "Change audio source" });
     const player = canvas.getByRole("slider", { name: "Seek" }).closest('[data-slot="audio-player"]');
-    await expect(load.getBoundingClientRect().top).toBeGreaterThan((player?.getBoundingClientRect().bottom ?? 0) + 2);
+    if (!player) throw new Error("Audio player missing");
+    await expect(load.getBoundingClientRect().top).toBeGreaterThan(player.getBoundingClientRect().bottom + 2);
     await userEvent.click(load);
     await waitFor(() => expect(canvas.queryByRole("alert")).not.toBeInTheDocument());
     await expect(canvas.getByText("Audio")).toBeVisible();
-    await expect(canvasElement.querySelector("img")).toHaveAttribute("alt", "");
+    const artwork = player.querySelector("img");
+    const track = player.querySelector('[data-slot="slider-track"]');
+    if (!artwork || !track) throw new Error("Artwork or seek track missing");
+    await expect(artwork).toHaveAttribute("alt", "");
+    await expect(track.getBoundingClientRect().left).toBeCloseTo(artwork.getBoundingClientRect().left, 0);
     await expect(canvas.getByRole("button", { name: "Play audio" })).toBeEnabled();
     await userEvent.click(change);
     await expect(await canvas.findByRole("button", { name: "Play audio" })).toBeVisible();

@@ -298,6 +298,13 @@ export const Swipe: Story = {
     await expect(slider).toHaveAttribute("aria-valuetext", "Before 50%, After 50%");
     await expect(elementAt(afterImage, 0.25, 0.3)).toBe(beforeImage);
     await expect(elementAt(afterImage, 0.75, 0.3)).toBe(afterImage);
+    const viewport = within(getViewport(afterImage));
+    for (const label of ["Before", "After"]) {
+      const labelTop = viewport.getByText(label, { exact: true }).getBoundingClientRect().top;
+      const imageTop = afterImage.getBoundingClientRect().top;
+      await expect(labelTop).toBeGreaterThanOrEqual(imageTop);
+      await expect(labelTop).toBeLessThanOrEqual(imageTop + 16);
+    }
 
     slider.focus();
     await userEvent.keyboard("{ArrowRight}");

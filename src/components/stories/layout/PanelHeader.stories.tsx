@@ -21,8 +21,9 @@ const meta: Meta<typeof PanelHeader> = {
         <TooltipTrigger
           render={
             <Button
-              variant="ghost"
+              variant="secondary"
               size="icon-sm"
+              hitArea="large"
               aria-label="Close comments"
               aria-keyshortcuts="Escape"
               onClick={close}

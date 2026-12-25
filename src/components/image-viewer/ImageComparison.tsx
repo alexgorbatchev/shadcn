@@ -87,12 +87,14 @@ interface IComparisonPaneProps {
 function ComparisonPane({ header, children }: IComparisonPaneProps): ReactElement {
   return (
     <div data-slot="image-comparison-pane" data-scroll="none" className="flex min-h-0 min-w-0 flex-1 flex-col">
-      <div
-        data-slot="image-comparison-pane-header"
-        className="flex h-control shrink-0 items-center justify-between gap-2 px-2 text-xs font-medium text-muted-foreground"
-      >
-        {header}
-      </div>
+      {header && (
+        <div
+          data-slot="image-comparison-pane-header"
+          className="flex h-control shrink-0 items-center justify-between gap-2 px-2 text-xs font-medium text-muted-foreground"
+        >
+          {header}
+        </div>
+      )}
       {children}
     </div>
   );
@@ -427,15 +429,15 @@ export function ImageComparison({
       </div>
     );
   } else if (mode === "swipe") {
+    const hasFittedImage = zoom === "fit" && afterImage.size !== undefined && !fallback;
+    const swipeLabels = (
+      <>
+        <span>{beforeLabel}</span>
+        <span>{afterLabel}</span>
+      </>
+    );
     content = (
-      <ComparisonPane
-        header={
-          <>
-            <span>{beforeLabel}</span>
-            <span>{afterLabel}</span>
-          </>
-        }
-      >
+      <ComparisonPane header={hasFittedImage ? null : swipeLabels}>
         <ImageViewport
           label={`${beforeLabel} and ${afterLabel}`}
           zoom={zoom}
@@ -449,6 +451,14 @@ export function ImageComparison({
         >
           {renderAfterImage()}
           {renderBeforeImage(undefined, { clipPath: `inset(0 ${100 - position}% 0 0)` })}
+          {hasFittedImage && (
+            <div
+              dir="ltr"
+              className="pointer-events-none absolute inset-x-2 top-2 flex justify-between gap-2 text-xs font-medium [&>span]:min-w-0 [&>span]:truncate [&>span]:rounded-sm [&>span]:border [&>span]:border-frame-edge [&>span]:bg-card [&>span]:px-1.5 [&>span]:py-0.5 [&>span]:text-card-foreground"
+            >
+              {swipeLabels}
+            </div>
+          )}
           {beforeOverlay}
           {afterOverlay}
           {diffOverlay}

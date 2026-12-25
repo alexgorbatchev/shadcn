@@ -83,6 +83,23 @@ export const UnlinkedList: Story = {
   args: { ...UnlinkedSources.args, layout: "list" },
   play: UnlinkedSources.play,
 };
+
+export const MixedSources: Story = {
+  args: {
+    ...Default.args,
+    sources: [...(Default.args?.sources ?? []), { title: "Local notes", snippet: "A local reference" }],
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const source = canvas.getByRole("link", { name: /Official documentation/ });
+    await expect(source).toHaveAttribute("target", "_blank");
+    await expect(canvas.getByText("Local notes").closest("a")).toBeNull();
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(source).toHaveFocus();
+  },
+};
+
 export const MissingDomains: Story = {
   ...UnlinkedSources,
   args: { ...UnlinkedSources.args, sources: [{ title: "Local notes" }] },

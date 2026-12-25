@@ -105,7 +105,13 @@ export function FileDownload({
       href={href}
       download={filename || "download"}
       {...(kind === "url" && { target: "_blank", rel: "noopener noreferrer" })}
-      className={buttonVariants({ variant: "secondary", size: children ? "default" : "icon" })}
+      className={cn(
+        buttonVariants({
+          variant: "secondary",
+          size: children ? "default" : "icon",
+          hitArea: children ? "control" : "large",
+        }),
+      )}
       aria-label={!children ? `Download ${filename || "file"}` : undefined}
       {...props}
     >

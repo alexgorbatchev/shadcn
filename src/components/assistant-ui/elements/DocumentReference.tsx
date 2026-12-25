@@ -17,8 +17,6 @@ export function DocumentReference({
   onJump,
   ...props
 }: IDocumentReferenceProps): JSX.Element {
-  // several anchors can cite one page, and only one of them is the current item
-  const currentIndex = anchors.findIndex((anchor) => anchor.page === activePage);
   return (
     <div
       data-testid="DocumentReference"
@@ -32,21 +30,18 @@ export function DocumentReference({
         </RowIcon>
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-base font-medium">{title}</span>
-          <span className={"text-sm text-muted-foreground"}>
+          <span className="text-sm text-muted-foreground">
             {pages} pages · {anchors.length} cited
           </span>
+          <span className="mt-1 text-sm font-medium text-foreground">Current page {activePage}</span>
         </div>
       </div>
 
       <div className="flex flex-col gap-1.5">
         {anchors.map((anchor, i) => {
-          const isCurrent = i === currentIndex;
           const content = (
             <span className="flex w-full min-w-0 flex-col gap-1">
-              <span className="flex flex-wrap items-baseline gap-x-2">
-                <span className="text-base text-foreground tabular-nums">p. {anchor.page}</span>
-                {isCurrent && <span className="text-sm font-medium text-primary">Current page</span>}
-              </span>
+              <span className="text-base text-foreground tabular-nums">p. {anchor.page}</span>
               <q className="border-s-2 border-border ps-2 text-sm leading-relaxed font-normal break-words text-muted-foreground">
                 {anchor.quote}
               </q>
@@ -56,22 +51,16 @@ export function DocumentReference({
             <Button
               key={`${anchor.page}-${i}`}
               type="button"
-              aria-current={isCurrent ? "page" : undefined}
               onClick={() => onJump(anchor.page)}
               variant="ghost"
               align="start"
               size="content"
               fullWidth
-              className={isCurrent ? "bg-secondary" : undefined}
             >
               {content}
             </Button>
           ) : (
-            <div
-              key={`${anchor.page}-${i}`}
-              aria-current={isCurrent ? "page" : undefined}
-              className="px-control-x py-2"
-            >
+            <div key={`${anchor.page}-${i}`} className="px-control-x py-2">
               {content}
             </div>
           );

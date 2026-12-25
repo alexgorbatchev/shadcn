@@ -1,5 +1,6 @@
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { AnalyticsLink } from "../../analytics/AnalyticsLink.js";
+import { ExternalLinkIcon } from "lucide-react";
 import { collapsePanel, fieldInteractive } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 import { SourceGlyph } from "./SourceGlyph.js";
@@ -95,6 +96,9 @@ export function Sources({
                 : "gap-1.5 border border-frame-edge bg-card p-3 text-card-foreground",
             );
             const glyph = <SourceGlyph domain={domain ?? source.title} />;
+            const linkIcon = href ? (
+              <ExternalLinkIcon aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+            ) : null;
             const details = (
               <>
                 {source.snippet ? (
@@ -115,11 +119,19 @@ export function Sources({
                   <div className="flex min-w-0 items-start gap-2.5">
                     <RowIcon text="base">{glyph}</RowIcon>
                     <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2.5">
-                      <span className="text-foreground min-w-0 grow truncate text-base">{source.title}</span>
+                      <span
+                        className={cn(
+                          "text-foreground min-w-0 grow truncate text-base",
+                          href && "underline underline-offset-2",
+                        )}
+                      >
+                        {source.title}
+                      </span>
                       {domain ? (
                         <span className={cn(mono, "text-muted-foreground min-w-0 truncate")}>{domain}</span>
                       ) : null}
                     </span>
+                    {linkIcon}
                   </div>
                   {source.snippet || hasMeta ? (
                     <div className="flex min-w-0 flex-col gap-1 ps-6.5">{details}</div>
@@ -134,9 +146,17 @@ export function Sources({
                     </div>
                   ) : null}
                   <div className="flex min-w-0 flex-col gap-1">
-                    <span className="text-foreground line-clamp-2 text-base leading-snug font-medium">
-                      {source.title}
-                    </span>
+                    <div className="flex justify-between gap-2">
+                      <span
+                        className={cn(
+                          "text-foreground line-clamp-2 text-base leading-snug font-medium",
+                          href && "underline underline-offset-2",
+                        )}
+                      >
+                        {source.title}
+                      </span>
+                      {linkIcon}
+                    </div>
                     {details}
                   </div>
                 </>

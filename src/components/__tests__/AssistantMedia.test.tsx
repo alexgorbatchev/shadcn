@@ -79,3 +79,34 @@ test("plays and pauses the native video control with browser activation", async 
   media.pause();
   expect(media.paused).toBe(true);
 });
+
+test("reports a native playback wait and clears it when video data arrives", async () => {
+  const source = new MediaSource();
+  const url = URL.createObjectURL(source);
+  try {
+    const view = render(<VideoPlayer src={url} title="Test pattern" />);
+    const media = view.getByLabelText("Test pattern");
+    if (!(media instanceof HTMLVideoElement)) throw new Error("Video element missing");
+    const data = await (await fetch(video)).arrayBuffer();
+    await waitFor(() => expect(source.readyState).toBe("open"));
+    const buffer = source.addSourceBuffer('video/webm; codecs="vp8"');
+    buffer.appendBuffer(data);
+    await waitFor(() => expect(buffer.updating).toBe(false));
+    await waitFor(() => expect(media.readyState).toBeGreaterThanOrEqual(HTMLMediaElement.HAVE_FUTURE_DATA));
+    source.duration = 10;
+    await userEvent.click(media);
+    await media.play();
+    await waitFor(() => expect(media.readyState).toBeLessThan(HTMLMediaElement.HAVE_FUTURE_DATA), { timeout: 4000 });
+    expect(media.paused).toBe(false);
+    await waitFor(() => expect(view.getByRole("status")).toHaveTextContent("Loading video"));
+
+    buffer.timestampOffset = media.buffered.end(0);
+    buffer.appendBuffer(data);
+    await waitFor(() => expect(view.getByRole("status")).toBeEmptyDOMElement());
+    await waitFor(() => expect(media.currentTime).toBeGreaterThan(2));
+    expect(media.controls).toBe(true);
+    media.pause();
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+});

@@ -7,7 +7,7 @@ import { phoneControlClasses } from "./phoneControlClasses.js";
 import type { ImageZoom } from "./types.js";
 
 const zoomOptionFocus =
-  "focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:-outline-offset-2!";
+  "min-h-6.5 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring forced-colors:focus-visible:-outline-offset-2!";
 
 export interface IImageZoomToggleProps extends IDensityProps {
   zoom: ImageZoom;

@@ -62,6 +62,7 @@ export const Default: Story = {
 
 export const VerticalFill: Story = {
   args: { orientation: "vertical", layout: "fill", label: "Screenshot zoom", zoom: 1 },
+  globals: { density: "compact" },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const group = canvas.getByRole("group", { name: "Screenshot zoom" });
@@ -74,9 +75,12 @@ export const VerticalFill: Story = {
     await expect(seam).toBeGreaterThanOrEqual(-0.5);
     await expect(seam).toBeLessThanOrEqual(1.5);
     await expect(fit.getBoundingClientRect().width).toBeCloseTo(group.getBoundingClientRect().width, 1);
+    await expect(fit.getBoundingClientRect().height - Math.max(0, seam)).toBeGreaterThanOrEqual(24);
+    await expect(original.getBoundingClientRect().height - Math.max(0, seam)).toBeGreaterThanOrEqual(24);
     await userEvent.click(original);
     await userEvent.keyboard("{ArrowUp}{Enter}");
     await expect(fit).toHaveFocus();
+    await expect(getComputedStyle(fit).outlineStyle).toBe("solid");
     await expect(fit).toHaveAttribute("aria-pressed", "true");
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(original).toHaveFocus();
