@@ -84,8 +84,11 @@ jobs:
         run: just typecheck
       - name: Check lint and formatting
         run: just lint
-      - name: Verify package rendering and build documentation and Storybook
-        run: just test-package build-site
+      # test-package forwards all following arguments to Bun as test filters.
+      - name: Verify package rendering
+        run: just test-package
+      - name: Build documentation and Storybook
+        run: just build-site
       - name: Verify the published layout
         run: just test-preview test-site
       - name: Upload the site
