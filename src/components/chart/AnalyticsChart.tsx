@@ -32,7 +32,7 @@ const INDEX_TICK_MARGIN = 10;
 const INDEX_TICK_GAP = 16;
 
 /** Space above the plot, so the highest value label centres on its line instead of being pushed inside the chart. */
-const PLOT_MARGIN = { top: 10, right: 5, bottom: 5, left: 5 };
+const PLOT_MARGIN = { top: 12, right: 12, bottom: 5, left: 8 };
 
 interface IValueAxis {
   domain: [number, number];
@@ -169,7 +169,7 @@ function AnalyticsChart({
       density={density}
       config={config}
       style={casingStyle}
-      className="h-72 w-full aspect-auto [&_.recharts-area-curve]:[filter:var(--chart-casing,none)] [&_.recharts-line-curve]:[filter:var(--chart-casing,none)] [&_.recharts-area-dot]:[filter:var(--chart-casing,none)] [&_.recharts-line-dot]:[filter:var(--chart-casing,none)]"
+      className="h-72 w-full aspect-auto [&_.recharts-area-curve]:[filter:var(--chart-casing,none)] [&_.recharts-line-curve]:[filter:var(--chart-casing,none)] [&_.recharts-area-dot]:[filter:var(--chart-casing,none)] [&_.recharts-line-dot]:[filter:var(--chart-casing,none)] [&_.recharts-xAxis-tick-labels>.recharts-cartesian-axis-tick-label:first-child:not(:only-child)]:translate-x-1.5 [&_.recharts-xAxis-tick-labels>.recharts-cartesian-axis-tick-label:last-child:not(:only-child)]:-translate-x-1.5"
     >
       <ComposedChart data={data} margin={PLOT_MARGIN} accessibilityLayer aria-label={label}>
         {hasCasing && <SeriesCasing id={casingId} />}
@@ -199,6 +199,7 @@ function AnalyticsChart({
               tickLine={false}
               axisLine={false}
               tickFormatter={formatter}
+              width="auto"
               domain={axis?.domain}
               ticks={axis?.ticks}
             />

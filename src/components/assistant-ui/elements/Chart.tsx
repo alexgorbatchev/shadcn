@@ -1,15 +1,13 @@
-import type { JSX, ComponentProps } from "react";
-import { AreaChart, Area, LineChart, Line, BarChart, Bar, XAxis, YAxis } from "recharts";
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../../chart/Chart.js";
+import { useState, type JSX, type ComponentProps } from "react";
+import { AreaChart, Area, LineChart, Line, BarChart, Bar, Tooltip, XAxis, YAxis } from "recharts";
+import { ChartContainer, ChartTooltipContent } from "../../chart/Chart.js";
 import type { ChartConfig } from "../../chart/types.js";
 import { cn } from "../../../utils/cn.js";
 import { card } from "./constants.js";
 import { take } from "../utils/range.js";
 
 export type ChartVariant = "area" | "line" | "bars";
-const CONFIG: ChartConfig = { amount: { label: "Value", color: "var(--primary)" } };
-// Reserve room for the readout above the marks in these short plots.
-const CHART_MARGIN = { top: 44, right: 5, bottom: 5, left: 5 };
+const CHART_MARGIN = { top: 6, right: 6, bottom: 6, left: 6 };
 
 export function Chart({
   label,
@@ -22,7 +20,9 @@ export function Chart({
   upIsGood = true,
   ...props
 }: IChartProps): JSX.Element {
-  const data = take(points, visibleCount).map((amount, index) => ({ index, amount }));
+  const [readout, setReadout] = useState<HTMLDivElement | null>(null);
+  const config: ChartConfig = { amount: { label, color: "var(--primary)" } };
+  const data = take(points, visibleCount).map((amount, index) => ({ index: index + 1, amount }));
   const direction =
     trend ??
     (delta === undefined
@@ -34,15 +34,22 @@ export function Chart({
           : "up");
   const isGood = direction === "up" || direction === "down" ? (direction === "up") === upIsGood : undefined;
   // Bars are centred on their index, so the outer ones need half a step of room.
-  const domain = variant === "bars" ? [-0.5, Math.max(1, points.length) - 0.5] : [0, Math.max(1, points.length - 1)];
+  const domain = variant === "bars" ? [0.5, Math.max(1, points.length) + 0.5] : [1, Math.max(2, points.length)];
   const axes = (
     <>
       <XAxis dataKey="index" hide domain={domain} type="number" />
       <YAxis hide domain={[Math.min(0, ...points), Math.max(1, ...points)]} />
     </>
   );
-  const tooltip = (
-    <ChartTooltip content={<ChartTooltipContent hideLabel />} isAnimationActive={false} position={{ y: 0 }} />
+  // Recharts leaves an explicit portal in normal flow, so the readout shares the header instead of covering the plot.
+  const tooltip = readout && (
+    <Tooltip
+      portal={readout}
+      content={
+        <ChartTooltipContent className="min-w-0 px-control-x py-1" labelFormatter={(point) => `Point ${point}`} />
+      }
+      isAnimationActive={false}
+    />
   );
   return (
     <div
@@ -52,22 +59,25 @@ export function Chart({
       className={cn(card, "max-w-sm gap-2")}
       {...props}
     >
-      <div className="flex flex-col gap-0.5">
-        <span className="text-sm text-muted-foreground">{label}</span>
-        <span className="text-base font-medium">{value}</span>
-        {delta !== undefined && (
-          <span
-            data-trend={direction}
-            className={cn(
-              "text-sm tabular-nums",
-              isGood === undefined ? "text-muted-foreground" : isGood ? "text-success" : "text-destructive",
-            )}
-          >
-            {delta}
-          </span>
-        )}
+      <div className="grid min-h-14 grid-cols-2 items-start gap-control-gap">
+        <div className="flex min-w-0 flex-col gap-0.5 wrap-anywhere">
+          <span className="text-sm text-muted-foreground">{label}</span>
+          <span className="text-base font-medium">{value}</span>
+          {delta !== undefined && (
+            <span
+              data-trend={direction}
+              className={cn(
+                "text-sm tabular-nums",
+                isGood === undefined ? "text-muted-foreground" : isGood ? "text-success" : "text-destructive",
+              )}
+            >
+              {delta}
+            </span>
+          )}
+        </div>
+        <div ref={setReadout} className="min-w-0 wrap-anywhere" />
       </div>
-      <ChartContainer config={CONFIG} height={140} initialDimension={{ width: 300, height: 140 }}>
+      <ChartContainer config={config} height={140} initialDimension={{ width: 300, height: 140 }}>
         {variant === "bars" ? (
           <BarChart accessibilityLayer aria-label={`${label}: ${value}`} data={data} margin={CHART_MARGIN}>
             {axes}

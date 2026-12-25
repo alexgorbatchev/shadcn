@@ -142,19 +142,33 @@ export const FillHeight: Story = {
   args: { height: "fill" },
   decorators: [
     (Story) => (
-      <div className="h-[480px] w-[520px]" data-scroll="none">
+      <div className="h-[480px] w-full max-w-[520px]" data-scroll="none" data-testid="GeoMapFrame">
         <Story />
       </div>
     ),
   ],
   play: async ({ canvasElement }) => {
     const region = await waitForMap(canvasElement);
-    const root = canvasElement.querySelector("[data-slot=geo-map]")!.getBoundingClientRect();
+    const canvas = within(canvasElement);
+    const map = canvas.getByTestId("GeoMap");
+    const root = map.getBoundingClientRect();
     await expect(root.height).toBeCloseTo(480, 0);
-    await expect(root.width).toBeCloseTo(520, 0);
+    await expect(root.width).toBeCloseTo(canvas.getByTestId("GeoMapFrame").getBoundingClientRect().width, 0);
     await expect(region.getBoundingClientRect().height).toBeGreaterThan(300);
-    const paris = within(canvasElement).getByRole("button", { name: /Paris Second stop/ });
+    const paris = canvas.getByRole("button", { name: /Paris Second stop/ });
     await expect(paris.getBoundingClientRect().bottom).toBeLessThanOrEqual(root.bottom);
+
+    const frame = canvas.getByTestId("GeoMapFrame");
+    frame.style.height = "272px";
+    frame.style.maxWidth = "342px";
+    const viewport = map.querySelector("[data-slot=scroll-area-viewport]")!;
+    await waitFor(() => expect(map.getBoundingClientRect().height).toBeCloseTo(272, 0));
+    await expect(viewport.getBoundingClientRect().bottom).toBeLessThan(map.getBoundingClientRect().bottom);
+    await expect(viewport.scrollHeight).toBeGreaterThan(viewport.clientHeight);
+    paris.focus();
+    await waitFor(() => expectInside(paris, viewport));
+    await userEvent.keyboard("{Enter}");
+    await expect(paris).toHaveAttribute("aria-current", "true");
   },
 };
 

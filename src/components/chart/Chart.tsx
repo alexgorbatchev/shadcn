@@ -107,14 +107,15 @@ function ChartTooltipContent({
     const [item] = payload;
     const key = `${labelKey ?? item?.dataKey ?? item?.name ?? "value"}`;
     const itemConfig = getPayloadConfigFromPayload(config, item, key);
-    const value = !labelKey && typeof label === "string" ? (config[label]?.label ?? label) : itemConfig?.label;
+    const hasAxisLabel = typeof label === "string" || typeof label === "number";
+    const value = !labelKey && hasAxisLabel ? (config[label]?.label ?? label) : itemConfig?.label;
     if (labelFormatter)
       return (
         <div className={cn("font-medium", labelClassName)} style={labelStyle}>
           {labelFormatter(value, payload)}
         </div>
       );
-    if (!value) return null;
+    if (!value && value !== 0) return null;
     return (
       <div className={cn("font-medium", labelClassName)} style={labelStyle}>
         {value}
@@ -236,8 +237,9 @@ function ChartLegendContent({
       data-density={density ?? chartDensity}
       {...htmlProps}
       className={cn(
-        "flex items-center justify-center gap-panel",
+        "flex flex-wrap items-center justify-center gap-panel",
         verticalAlign === "top" ? "pb-panel" : "pt-panel",
+        onClick && (verticalAlign === "top" ? "px-1 pt-1" : "px-1 pb-1"),
         className,
         htmlProps?.className,
       )}
@@ -253,7 +255,7 @@ function ChartLegendContent({
               <SeriesMark icon={hideIcon ? undefined : itemConfig?.icon} color={markColor}>
                 <span className="size-2 rounded-mark" style={{ backgroundColor: markColor }} />
               </SeriesMark>
-              <span className="text-trim-cap" style={labelStyle}>
+              <span className={cn("text-trim-cap", onClick && item.inactive && "line-through")} style={labelStyle}>
                 {formatter
                   ? formatter(itemConfig?.label ?? item.value, item, index)
                   : (itemConfig?.label ?? item.value)}
@@ -269,7 +271,7 @@ function ChartLegendContent({
               aria-pressed={item.inactive === undefined ? undefined : !item.inactive}
               className={cn(
                 classes,
-                "min-h-6 rounded-sm border border-input bg-field px-1 leading-normal outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring",
+                "min-h-7 rounded-sm border border-input bg-field px-2 py-1 leading-normal outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring aria-[pressed=false]:text-muted-foreground",
               )}
               onClick={(event) => onClick(item, index, event)}
               onMouseEnter={(event) => onMouseEnter?.(item, index, event)}

@@ -40,7 +40,7 @@ function BarList({
                     <Button
                       type="button"
                       variant="link"
-                      className="h-auto min-h-6 px-0 py-1"
+                      className="h-auto min-h-6 px-0 py-1 underline"
                       onClick={() => onItemSelect(item)}
                     >
                       {item.label}

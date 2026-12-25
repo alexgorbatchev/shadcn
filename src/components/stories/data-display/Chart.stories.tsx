@@ -262,12 +262,15 @@ export const EscapedIdentifiers: Story = {
 };
 
 export const InteractiveLegend: Story = {
+  args: { className: "h-64 w-full max-w-96" },
   render: function Render(args) {
     const [isHidden, setHidden] = useState(false);
     return (
       <ChartContainer {...args}>
         <BarChart accessibilityLayer data={data}>
+          <XAxis dataKey="month" axisLine={false} tickLine={false} />
           <Bar dataKey="desktop" fill="var(--color-desktop)" isAnimationActive={false} hide={isHidden} />
+          <ChartTooltip content={<ChartTooltipContent />} isAnimationActive={false} />
           <ChartLegend
             content={<ChartLegendContent htmlProps={{ "aria-label": "Visible series" }} />}
             onClick={() => setHidden(!isHidden)}
@@ -283,8 +286,18 @@ export const InteractiveLegend: Story = {
     await expect(desktop.getBoundingClientRect().height).toBeGreaterThan(
       Number.parseFloat(getComputedStyle(desktop).fontSize),
     );
-    await userEvent.click(desktop);
+    const application = canvas.getByRole("application");
+    application.focus();
+    await userEvent.keyboard("{ArrowRight}");
+    const tooltip = within(await canvas.findByRole("status"));
+    await expect(tooltip.getByText("February")).toBeVisible();
+    await expect(tooltip.getByText("305")).toBeVisible();
+    await userEvent.tab({ shift: true });
+    await expect(desktop).toHaveFocus();
+    await expect(desktop).toHaveAttribute("aria-pressed", "true");
+    await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(canvasElement.querySelectorAll(".recharts-bar-rectangle path").length).toBe(0));
+    await expect(desktop).toHaveAttribute("aria-pressed", "false");
     await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(canvasElement.querySelectorAll(".recharts-bar-rectangle path").length).toBe(2));
   },

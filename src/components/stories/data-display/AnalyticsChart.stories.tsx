@@ -36,6 +36,16 @@ async function expectKeyboardOutline(chart: HTMLElement): Promise<void> {
   await expect(outlineWidth).toBe("2px");
 }
 
+async function expectIndexLabelsInside(chart: HTMLElement): Promise<void> {
+  const { left, right } = chart.getBoundingClientRect();
+  const ticks = chart.querySelectorAll(".recharts-xAxis-tick-labels text");
+  for (const tick of ticks) {
+    const bounds = tick.getBoundingClientRect();
+    await expect(bounds.left - left).toBeGreaterThanOrEqual(4);
+    await expect(right - bounds.right).toBeGreaterThanOrEqual(4);
+  }
+}
+
 /** Every value label is centred on its gridline, the highest one included. */
 async function expectLabelsOnGridlines(canvasElement: HTMLElement): Promise<void> {
   const lines = [...canvasElement.querySelectorAll(".recharts-cartesian-grid-horizontal line")].map(centreY);
@@ -116,6 +126,7 @@ export const MissingMeasurements: Story = {
     await waitFor(() => expect(c.queryByRole("status")).not.toBeInTheDocument());
     await userEvent.keyboard("{ArrowRight}");
     await waitFor(() => expect(c.getByRole("status")).toHaveTextContent("8 hours"));
+    await expectIndexLabelsInside(chart);
   },
 };
 
@@ -217,21 +228,22 @@ export const DatedSeries: Story = {
     valueFormatter: (value) => `${Math.round(value)} min`,
   },
   render: (args) => (
-    <div style={{ width: 448 }}>
+    <div className="w-full max-w-[448px]">
       <AnalyticsChart {...args} />
     </div>
   ),
   play: async ({ canvasElement }) => {
     await expectReadableDatedChart(canvasElement);
     await expectLabelsOnGridlines(canvasElement);
+    await expectIndexLabelsInside(within(canvasElement).getByRole("application"));
   },
 };
 
-/** The same chart in a phone's card, 358 px wide inside 16 px gutters. */
+/** The same chart inside a phone card and its page gutters. */
 export const DatedSeriesOnPhone: Story = {
   ...DatedSeries,
   render: (args) => (
-    <div style={{ width: 310 }}>
+    <div className="w-full max-w-[310px]">
       <AnalyticsChart {...args} />
     </div>
   ),

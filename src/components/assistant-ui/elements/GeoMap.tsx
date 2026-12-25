@@ -366,7 +366,12 @@ export function GeoMap({
           ) : null}
         </div>
 
-        <ButtonGroup ref={zoomRef} orientation="vertical" className="absolute start-2 top-2 z-1000" aria-label="Zoom">
+        <ButtonGroup
+          ref={zoomRef}
+          orientation="vertical"
+          className="absolute start-2 top-2 z-1000 rounded-sm ring-1 ring-foreground outline-1 outline-offset-1 outline-background"
+          aria-label="Zoom"
+        >
           <Button
             type="button"
             variant="outline"
@@ -394,7 +399,7 @@ export function GeoMap({
 
       {showPlaces &&
         validPlaces.length > 0 &&
-        (isFill ? <ScrollArea className="max-h-[40%] shrink-0">{placeList}</ScrollArea> : placeList)}
+        (isFill ? <ScrollArea className="max-h-[40%]">{placeList}</ScrollArea> : placeList)}
     </div>
   );
 }

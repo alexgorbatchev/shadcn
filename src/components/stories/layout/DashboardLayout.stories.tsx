@@ -1,12 +1,18 @@
 import { DownloadIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, within } from "storybook/test";
+import { expect, fn, waitFor, within } from "storybook/test";
 import { DashboardLayout } from "../../DashboardLayout";
 import { Card, CardHeader, CardTitle, CardContent } from "../../Card";
 import { Button } from "../../Button";
 import { AnalyticsChart } from "../../chart";
 import { BarList } from "../../BarList";
 const exportReport = fn();
+const FEBRUARY_REVENUE = 24_580;
+const formatRevenue = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+}).format;
 const meta: Meta<typeof DashboardLayout> = {
   title: "@alexgorbatchev/shadcn/components/layout/DashboardLayout",
   component: DashboardLayout,
@@ -23,7 +29,13 @@ const meta: Meta<typeof DashboardLayout> = {
       </Button>
     ),
     stats: [
-      { id: "revenue", label: "Revenue", value: "$24,580", change: "+12%", changeIntent: "positive" },
+      {
+        id: "revenue",
+        label: "Revenue",
+        value: formatRevenue(FEBRUARY_REVENUE),
+        change: "+12%",
+        changeIntent: "positive",
+      },
       { id: "customers", label: "Customers", value: "1,240", change: "+8%", changeIntent: "positive" },
       { id: "churn", label: "Churn", value: "2.1%", change: "-0.4%", changeIntent: "positive" },
       { id: "uptime", label: "Uptime", value: "99.99%" },
@@ -38,11 +50,12 @@ const meta: Meta<typeof DashboardLayout> = {
             <AnalyticsChart
               label="Monthly revenue"
               data={[
-                { month: "Jan", value: 10 },
-                { month: "Feb", value: 20 },
+                { month: "Jan", value: 22_000 },
+                { month: "Feb", value: FEBRUARY_REVENUE },
               ]}
               index="month"
               series={[{ key: "value", label: "Revenue", type: "area" }]}
+              valueFormatter={formatRevenue}
             />
           </CardContent>
         </Card>
@@ -85,6 +98,20 @@ export const Default: Story = {
     }
     await userEvent.click(c.getByRole("button", { name: "Export report" }));
     await expect(exportReport).toHaveBeenCalled();
+    const chart = c.getByRole("application", { name: "Monthly revenue" });
+    chart.focus();
+    await userEvent.keyboard("{ArrowLeft}");
+    const tooltip = await c.findByRole("status");
+    await expect(within(tooltip).getByText("Jan")).toBeVisible();
+    await expect(within(tooltip).getByText("$22,000")).toBeVisible();
+    await userEvent.keyboard("{ArrowRight}");
+    await waitFor(() => expect(within(tooltip).getByText("Feb")).toBeVisible());
+    await expect(within(tooltip).getByText("$24,580")).toBeVisible();
+    await expect(c.getByText("$0", { selector: "tspan" })).toBeVisible();
+    const lastTick = c.getByText("Feb", { selector: "tspan" });
+    await expect(chart.getBoundingClientRect().right - lastTick.getBoundingClientRect().right).toBeGreaterThanOrEqual(
+      4,
+    );
   },
 };
 export const EmptyStats: Story = {
