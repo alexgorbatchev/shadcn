@@ -21,7 +21,7 @@ const meta: Meta<typeof ModelSelector> = {
   render: (args) => (
     <NativeRuntimeFixture adapter={fixture_modelContextAdapter}>
       <ModelSelector {...args} />
-      <Thread />
+      <Thread autoFocus={false} />
     </NativeRuntimeFixture>
   ),
 };

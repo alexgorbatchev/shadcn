@@ -8,6 +8,7 @@ const meta: Meta<typeof AssistantSidebar> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/native/conversations/AssistantSidebar",
   component: AssistantSidebar,
   tags: ["test"],
+  parameters: { docs: { story: { inline: false, height: "440px" } } },
   render: () => (
     <NativeRuntimeFixture>
       <AssistantSidebar>

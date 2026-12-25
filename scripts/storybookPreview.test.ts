@@ -638,6 +638,82 @@ for (const example of ["navigation-sidebar", "navigation-command", "assistant-ui
   }, 20_000);
 }
 
+test("Docs waits for an edit request before focusing a playlist title", async () => {
+  assert(browser);
+  const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 320, height: 700 } });
+  page.setDefaultTimeout(8000);
+  try {
+    await page.goto(`${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-forms-inlineedit--docs`);
+    await page.getByText("Next row", { exact: true }).waitFor();
+    const example = page.locator(".docs-story").first();
+    await example.locator("button, input").first().waitFor();
+    expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    const edit = example.getByRole("button", { name: /Edit New playlist/ });
+    await edit.click();
+    const input = example.getByRole("textbox", { name: "Playlist title" });
+    await input.waitFor();
+    expect(await input.evaluate((element) => element.matches(":focus"))).toBe(true);
+    await page.keyboard.type("Favorites");
+    await page.keyboard.press("Escape");
+    await edit.waitFor();
+    await edit.click();
+    await input.fill("Road trip");
+    await input.press("Enter");
+    await example.getByRole("button", { name: /Edit Road trip/ }).waitFor();
+  } finally {
+    await page.close();
+  }
+}, 25_000);
+
+test("Docs keeps open model menus inside their examples", async () => {
+  assert(browser);
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  page.setDefaultTimeout(8000);
+  try {
+    const id = "alexgorbatchev-shadcn-components-assistant-ui-elements-conversations-regeneratemenu";
+    await page.goto(`${origin}/iframe.html?viewMode=docs&id=${id}--docs`);
+    await page
+      .locator(".sbdocs-preview")
+      .last()
+      .getByRole("button", { name: "Regenerate with a different model" })
+      .waitFor();
+    expect(await page.getByRole("menu").count()).toBe(0);
+    const preview = page.locator(".sbdocs-preview").first().frameLocator(`#iframe--${id}--default`);
+    const option = preview.getByRole("menuitem", { name: /Deep model/ });
+    await option.waitFor();
+    expect(await option.evaluate((item) => item.getBoundingClientRect().bottom <= innerHeight)).toBe(true);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  } finally {
+    await page.close();
+  }
+}, 25_000);
+
+test("Docs leaves the keyboard with the reader when chat examples mount", async () => {
+  assert(browser);
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  page.setDefaultTimeout(8000);
+  try {
+    for (const example of [
+      "agents-tasks-taskgroup",
+      "models-modelselector",
+      "composer-followupsuggestionsrow",
+      "tools-approvals-toolfallbackroot",
+    ]) {
+      const id = `alexgorbatchev-shadcn-components-assistant-ui-native-${example}`;
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=${id}--docs`);
+      const input = page.locator(".sbdocs-preview").first().getByRole("textbox", { name: "Message input" });
+      await input.waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true);
+      await input.click();
+      expect(await input.evaluate((element) => element.matches(":focus"))).toBe(true);
+    }
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
 test("inline Docs checks leave neighbouring examples interactive", async () => {
   if (!browser) throw new Error("Preview browser was not started");
   const page = await browser.newPage();

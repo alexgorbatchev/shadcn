@@ -12,7 +12,7 @@ const meta: Meta<typeof ThreadFollowupSuggestions> = {
   tags: ["autodocs", "test"],
   render: () => (
     <NativeRuntimeFixture options={{ adapters: { suggestion: fixture_suggestionAdapter } }}>
-      <Thread />
+      <Thread autoFocus={false} />
     </NativeRuntimeFixture>
   ),
 };

@@ -12,6 +12,7 @@ const meta: Meta<typeof RegenerateMenu> = {
 export default meta;
 type Story = StoryObj<typeof RegenerateMenu>;
 export const Default: Story = {
+  parameters: { docs: { story: { inline: false, height: "224px" } } },
   args: {
     options: [
       { id: "fast", label: "Fast model", detail: "Short answers" },
@@ -31,7 +32,7 @@ export const Default: Story = {
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };
 export const DarkTheme: Story = { ...Default, globals: { theme: "dark" }, play: Default.play };
 export const KeyboardSelection: Story = {
-  ...Default,
+  args: Default.args,
   render: (args) => <RegenerateMenuFixture {...args} />,
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
@@ -45,7 +46,7 @@ export const KeyboardSelection: Story = {
   },
 };
 export const EscapeDismissal: Story = {
-  ...Default,
+  args: Default.args,
   render: (args) => <RegenerateMenuFixture {...args} />,
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);

@@ -37,7 +37,7 @@ export function NativeTaskFixture({ state = "done", group = false, count }: INat
   return (
     <NativeRuntimeFixture initialMessages={[{ role: "assistant", content, status }]}>
       {group ? (
-        <Thread components={{ TaskGroup }} />
+        <Thread autoFocus={false} components={{ TaskGroup }} />
       ) : (
         <ThreadPrimitive.Root>
           <ThreadPrimitive.Messages

@@ -12,7 +12,7 @@ const meta: Meta<typeof ToolFallbackRoot> = {
   tags: ["autodocs", "test"],
   render: () => (
     <NativeRuntimeFixture initialMessages={fixture_toolCallMessages}>
-      <Thread />
+      <Thread autoFocus={false} />
     </NativeRuntimeFixture>
   ),
 };

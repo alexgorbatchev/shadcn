@@ -1,16 +1,55 @@
-import { useState, type ReactElement } from "react";
+import { useState, type ComponentProps, type ReactElement } from "react";
+import { PencilIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, mocked, within, waitFor } from "storybook/test";
 import { InlineEdit } from "../../InlineEdit";
 import { Button } from "../../Button";
+
+// InlineEdit represents an active session. Mounting every session on a Docs page
+// would focus each field in turn, saving the previous one as it loses focus.
+function PlaylistTitle(args: ComponentProps<typeof InlineEdit>): ReactElement {
+  const [title, setTitle] = useState(args.value);
+  const [draft, setDraft] = useState<string | null>(null);
+  if (draft === null) {
+    return (
+      <Button
+        variant="outline"
+        size="sm"
+        aria-label={`Edit ${title || args.label}`}
+        disabled={args.isDisabled}
+        onClick={() => setDraft(title)}
+      >
+        <PencilIcon data-icon="inline-start" aria-hidden="true" />
+        {title || args.label}
+      </Button>
+    );
+  }
+  return (
+    <InlineEdit
+      {...args}
+      value={draft}
+      onValueChange={setDraft}
+      onCancel={() => {
+        args.onCancel();
+        setDraft(null);
+      }}
+      onCommit={async (next) => {
+        await args.onCommit(next);
+        setTitle(next);
+        setDraft(null);
+      }}
+    />
+  );
+}
 
 const meta: Meta<typeof InlineEdit> = {
   title: "@alexgorbatchev/shadcn/components/forms/InlineEdit",
   component: InlineEdit,
   tags: ["autodocs", "test"],
   args: { label: "Playlist title", value: "New playlist", onValueChange: fn(), onCommit: fn(), onCancel: fn() },
-  render: function Example(args, { id }): ReactElement {
+  render: function Example(args, { id, viewMode }): ReactElement {
     const [value, setValue] = useState(args.value);
+    if (viewMode === "docs") return <PlaylistTitle key={args.value} {...args} />;
     return <InlineEdit key={id} {...args} value={value} onValueChange={setValue} />;
   },
 };
