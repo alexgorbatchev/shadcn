@@ -8,7 +8,7 @@ import { DensityProvider } from "../../../src/components/DensityProvider";
 import { ThemeProvider } from "../../../src/components/ThemeProvider";
 import { TooltipProvider } from "../../../src/components/Tooltip";
 import { useTheme } from "../../../src/hooks/useTheme";
-import { THEME_PRESETS } from "../../../src/theme/constants";
+import { DEFAULT_THEME_PRESET, THEME_PRESETS } from "../../../src/theme/constants";
 import type { ThemePreset } from "../../../src/theme/types";
 import type { ISiteProps } from "../types";
 import { NAVIGATION, PRESET_STORAGE_KEY, THEME_STORAGE_KEY } from "../constants";
@@ -35,8 +35,8 @@ function ThemeButton(): ReactElement {
 }
 
 export function Site({ root, page, site, Home }: ISiteProps): ReactElement {
-  const [stored, setPreset] = useLocalStorage<ThemePreset>(PRESET_STORAGE_KEY, "devhost");
-  const preset = THEME_PRESETS.find((item) => item.value === stored)?.value ?? "devhost";
+  const [stored, setPreset] = useLocalStorage<ThemePreset>(PRESET_STORAGE_KEY, DEFAULT_THEME_PRESET);
+  const preset = THEME_PRESETS.find((item) => item.value === stored)?.value ?? DEFAULT_THEME_PRESET;
   const section = page.kind === "reference" ? "components" : page.kind;
   return (
     <ThemeProvider storageKey={THEME_STORAGE_KEY} preset={preset}>

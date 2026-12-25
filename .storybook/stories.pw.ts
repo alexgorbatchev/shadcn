@@ -8,7 +8,7 @@ import type { PreviewWeb } from "storybook/preview-api";
 import type { ViewportGlobals, ViewportMap } from "storybook/viewport";
 import type { Renderer } from "storybook/internal/types";
 import { z } from "zod";
-import { THEME_PRESETS } from "../src/theme/constants";
+import { DEFAULT_THEME_PRESET, THEME_PRESETS } from "../src/theme/constants";
 import { selectStoryFiles } from "../scripts/planStorybookTests";
 import { reportBrowserCoverage } from "./reportBrowserCoverage";
 import { createCoverageMap, type CoverageMapData } from "@vitest/istanbul-lib-coverage";
@@ -32,20 +32,20 @@ const suite = process.env.STORYBOOK_SUITE ?? "stories";
 const matrix =
   suite === "contrast" || suite === "visual"
     ? ["light", "dark"].flatMap((theme) =>
-        ["comfortable", "compact"].map((density) => ({ theme, density, preset: "devhost" })),
+        ["comfortable", "compact"].map((density) => ({ theme, density, preset: DEFAULT_THEME_PRESET })),
       )
-    : [{ theme: "dark", density: "comfortable", preset: "devhost" }];
+    : [{ theme: "dark", density: "comfortable", preset: DEFAULT_THEME_PRESET }];
 // The shadcn preset also changes the font and corners, so it renders every story itself, at one density.
 if (suite === "contrast") {
   matrix.push(...["light", "dark"].map((theme) => ({ theme, density: "comfortable", preset: "shadcn" })));
 }
 // The remaining presets change colour variables alone, so one comfortable visit to a story measures all of them.
 const colorPresets = THEME_PRESETS.map(({ value }) => value).filter(
-  (value) => value !== "devhost" && value !== "shadcn",
+  (value) => value !== DEFAULT_THEME_PRESET && value !== "shadcn",
 );
 
 for (const { theme, density, preset } of matrix) {
-  test(`${suite}: ${theme} ${density}${preset === "devhost" ? "" : ` ${preset}`}`, async ({
+  test(`${suite}: ${theme} ${density}${preset === DEFAULT_THEME_PRESET ? "" : ` ${preset}`}`, async ({
     baseURL,
     page,
     request,
@@ -176,7 +176,7 @@ for (const { theme, density, preset } of matrix) {
             ).violations,
         );
         expect(violations, `${story.title}: ${story.name}: color contrast`).toEqual([]);
-        if (suite === "contrast" && preset === "devhost" && density === "comfortable") {
+        if (suite === "contrast" && preset === DEFAULT_THEME_PRESET && density === "comfortable") {
           const failures = await page.evaluate(async (presets) => {
             const root = document.documentElement;
             const original = root.dataset.themePreset;

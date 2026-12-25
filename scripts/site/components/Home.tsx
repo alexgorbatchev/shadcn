@@ -21,7 +21,7 @@ import { Slider } from "../../../src/components/Slider";
 import { Switch } from "../../../src/components/Switch";
 import { ToggleGroup, ToggleGroupItem } from "../../../src/components/ToggleGroup";
 import { useTheme } from "../../../src/hooks/useTheme";
-import { THEME_PRESETS } from "../../../src/theme/constants";
+import { DEFAULT_THEME_PRESET, THEME_PRESETS } from "../../../src/theme/constants";
 import { DENSITIES } from "../constants";
 import type { IHomeProps } from "../types";
 import { Activity } from "./Activity";
@@ -134,9 +134,9 @@ export function Home({ site, onPresetChange }: IHomeProps): ReactElement {
               <OptionSelect
                 aria-label="Design preset"
                 options={THEME_PRESETS}
-                value={hydrated ? preset : "devhost"}
+                value={hydrated ? preset : DEFAULT_THEME_PRESET}
                 onValueChange={(value) =>
-                  onPresetChange(THEME_PRESETS.find((item) => item.value === value)?.value ?? "devhost")
+                  onPresetChange(THEME_PRESETS.find((item) => item.value === value)?.value ?? DEFAULT_THEME_PRESET)
                 }
               />
             </div>

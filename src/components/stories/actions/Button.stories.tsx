@@ -623,7 +623,7 @@ export const ExtraSmallPairWithKbd: Story = {
 
 const filledVariants = ["default", "success", "warning"] as const;
 
-// The filled variants paint their fill up to the box edge, where a ring of the same colour would vanish. The devhost
+// The filled variants paint their fill up to the box edge, where a ring of the same colour would vanish. The default
 // preset sets `--ring` to `--primary` in both themes, the worst case for the default variant.
 export const FocusIndicatorDark: Story = {
   globals: { theme: "dark", density: "comfortable" },

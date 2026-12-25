@@ -3,7 +3,7 @@ import { PreviewFrame } from "./PreviewFrame";
 import { ThemedDocsContainer } from "./components/ThemedDocsContainer";
 import { expect } from "storybook/test";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
-import { THEME_PRESETS } from "../src/theme/constants";
+import { DEFAULT_THEME_PRESET, THEME_PRESETS } from "../src/theme/constants";
 import { findBorderlessTextButtons } from "./controlBoundary";
 import { findMismatchedSiblingHeights } from "./controlHeights";
 import "./preview.css";
@@ -20,7 +20,7 @@ const preview: Preview = {
     expect(findMismatchedSiblingHeights(document.body), "sibling controls of different heights").toEqual([]);
   },
   tags: ["autodocs", "!test"],
-  initialGlobals: { theme: "dark", density: "comfortable", preset: "devhost" },
+  initialGlobals: { theme: "dark", density: "comfortable", preset: DEFAULT_THEME_PRESET },
   globalTypes: {
     preset: {
       description: "Design preset",

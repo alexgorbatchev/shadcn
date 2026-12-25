@@ -209,7 +209,9 @@ test("the home, guide, catalog and public imports are readable without JavaScrip
 test("navigation retains the saved palette before the app bundle arrives", async () => {
   await check("", async (page) => {
     await page.getByRole("button", { name: /Search docs/, disabled: false }).waitFor();
-    await page.getByRole("combobox", { name: "Design preset" }).click();
+    const picker = page.getByRole("combobox", { name: "Design preset" });
+    expect(await picker.innerText()).toBe("Default");
+    await picker.click();
     await page.getByRole("option", { name: "Blueprint" }).click();
     await page.getByRole("button", { name: "Toggle color scheme" }).click();
     const background = () => page.locator("body").evaluate((body) => getComputedStyle(body).backgroundColor);
@@ -222,6 +224,14 @@ test("navigation retains the saved palette before the app bundle arrives", async
     await page.reload();
     await page.getByRole("button", { name: /Search docs/, disabled: false }).waitFor();
     expect(await background()).toBe(selected);
+    await page.getByRole("link", { name: /shadcn home/ }).click();
+    await picker.getByText("Blueprint").waitFor();
+    await picker.click();
+    await page.getByRole("option", { name: "Default", exact: true }).click();
+    await page.reload();
+    await page.getByRole("button", { name: /Search docs/, disabled: false }).waitFor();
+    expect(await picker.innerText()).toBe("Default");
+    expect(await background()).not.toBe(selected);
   });
 }, 20_000);
 
@@ -408,7 +418,7 @@ test("Storybook opens the interactive Kitchen Sink at the root", async () => {
     await canvas.getByRole("heading", { level: 1, name: "Kitchen Sink" }).waitFor();
     expect(new URL(page.url()).searchParams.get("path")).toStartWith("/story/");
     expect(await page.getByRole("region", { name: "Addon panel" }).isVisible()).toBe(false);
-    await page.getByRole("button", { name: /Design preset/ }).click();
+    await page.getByRole("button", { name: "Design preset Default", exact: true }).click();
     await page.getByRole("option", { name: "shadcn (Neutral)" }).click();
     await page.getByRole("button", { name: /Design preset shadcn/ }).waitFor();
 

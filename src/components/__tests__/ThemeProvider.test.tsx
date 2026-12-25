@@ -77,7 +77,7 @@ test.each(["light", "dark"] as const)(
     expect(getComputedStyle(portalButton.element()).borderRadius).toBe(getComputedStyle(button.element()).borderRadius);
 
     await screen.rerender(<ThemeExample forcedTheme={theme} />);
-    await expect.element(screen.getByRole("status", { includeHidden: true })).toHaveTextContent(`devhost / ${theme}`);
+    await expect.element(screen.getByRole("status", { includeHidden: true })).toHaveTextContent(`default / ${theme}`);
     await expect.poll(() => getComputedStyle(button.element()).backgroundColor).toBe(originalBackground);
     expect(getComputedStyle(button.element()).borderRadius).toBe(originalRadius);
     expect(getComputedStyle(button.element()).fontFamily).toBe(originalFont);
@@ -87,7 +87,9 @@ test.each(["light", "dark"] as const)(
 
 test("keeps the shadcn preset when controlled mode and density change", async () => {
   const setTheme = (): void => {};
-  const screen = await render(<ThemeExample preset="shadcn" controlledTheme={{ theme: "light", setTheme }} />);
+  const screen = await render(<ThemeExample controlledTheme={{ theme: "light", setTheme }} />);
+  await expect.element(screen.getByRole("status")).toHaveTextContent("default / light");
+  await screen.rerender(<ThemeExample preset="shadcn" controlledTheme={{ theme: "light", setTheme }} />);
   const button = screen.getByRole("button", { name: "Sample action", includeHidden: true });
   const lightBackground = getComputedStyle(button.element()).backgroundColor;
   const comfortableHeight = button.element().getBoundingClientRect().height;
@@ -105,7 +107,7 @@ test("keeps the shadcn preset when controlled mode and density change", async ()
 });
 
 const colorPresets = THEME_PRESETS.map(({ value }) => value).filter(
-  (value) => value !== "devhost" && value !== "shadcn",
+  (value) => value !== "default" && value !== "shadcn",
 );
 
 function Swatches(): ReactElement {

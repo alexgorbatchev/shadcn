@@ -44,7 +44,7 @@ afterEach(async () => {
   await page.viewport(1200, 900);
 });
 
-const groups = (["devhost", "shadcn"] as const).flatMap((preset) =>
+const groups = (["default", "shadcn"] as const).flatMap((preset) =>
   (["compact", "comfortable", "touch"] as const).flatMap((density) =>
     (["sm", "default", "lg"] as const).map((size) => ({ preset, density, size })),
   ),

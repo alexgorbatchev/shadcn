@@ -1,6 +1,6 @@
 ---
 created_on: 2026-10-09 11:00
-last_modified: 2026-12-24 11:10
+last_modified: 2026-12-25 09:42
 status: current
 ---
 
@@ -14,7 +14,7 @@ For contributors checking the component catalog, Storybook runs axe-core's `colo
 just test-contrast
 ```
 
-The command uses headless Chromium through `@alexgorbatchev/storybook-test-runner-bun`, with native reduced-motion preference to measure settled content. It runs all stories tagged `test` in light and dark themes, each at comfortable and compact density with the default `devhost` preset, and at comfortable density with the `shadcn` preset. The remaining presets change color variables alone, so the comfortable `devhost` visit to each story switches through them and repeats the scan for each instead of rendering the story again. Story-specific globals and component density overrides still apply. The command builds an unminified development-mode static test preview for full-catalog runs (or starts a Storybook dev server with a per-suite dependency cache for filtered runs). Each configuration runs parallel workers that reuse one page per worker with state reset between components, while keeping InputGroup and Table in one serial suite because they use Chromium's shared native clipboard. The regular and reduced-motion interaction suites retain their existing browser preferences. Axe runs after each play and fails the command on contrast violations; the Accessibility panel retains its own audit.
+The command uses headless Chromium through `@alexgorbatchev/storybook-test-runner-bun`, with native reduced-motion preference to measure settled content. It runs all stories tagged `test` in light and dark themes, each at comfortable and compact density with the `default` preset, and at comfortable density with the `shadcn` preset. The remaining presets change color variables alone, so the comfortable `default` visit to each story switches through them and repeats the scan for each instead of rendering the story again. Story-specific globals and component density overrides still apply. The command builds an unminified development-mode static test preview for full-catalog runs (or starts a Storybook dev server with a per-suite dependency cache for filtered runs). Each configuration runs parallel workers that reuse one page per worker with state reset between components, while keeping InputGroup and Table in one serial suite because they use Chromium's shared native clipboard. The regular and reduced-motion interaction suites retain their existing browser preferences. Axe runs after each play and fails the command on contrast violations; the Accessibility panel retains its own audit.
 
 For a focused run:
 

@@ -459,7 +459,7 @@ export const AlignedRowsTouch: Story = { ...AlignedRowsCompact, globals: { densi
 
 export const NestedTheme: Story = {
   args: { collapsible: "none" },
-  globals: { theme: "dark", preset: "devhost" },
+  globals: { theme: "dark", preset: "default" },
   render: (args) => (
     <div data-theme="light" data-testid="Sidebar--nested-theme" className="bg-background text-foreground">
       <SidebarProvider>
@@ -599,7 +599,7 @@ export const RightSide: Story = {
 
 export const MobileSheet: Story = {
   // Only the default preset draws the sheet in the page colour; the shadcn preset has its own sidebar colour.
-  globals: { preset: "devhost", viewport: { value: "phone", isRotated: false } },
+  globals: { preset: "default", viewport: { value: "phone", isRotated: false } },
   render: (args) => (
     <SidebarProvider density="compact">
       <Layout {...args} />

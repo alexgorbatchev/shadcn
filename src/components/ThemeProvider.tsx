@@ -1,6 +1,7 @@
 import { LayoutGuard } from "./LayoutGuard.js";
 import { useMemo, type ReactElement, type ReactNode } from "react";
 import { useIsomorphicLayoutEffect, useTernaryDarkMode } from "usehooks-ts";
+import { DEFAULT_THEME_PRESET } from "../theme/constants.js";
 import { ThemeContext } from "../theme/ThemeContext.js";
 import type { IThemeContextValue, ResolvedTheme, ThemeMode, ThemePreset } from "../theme/types.js";
 import { useMediaQuery } from "../hooks/useMediaQuery.js";
@@ -20,7 +21,7 @@ function StoredThemeProvider({
   defaultTheme = "system",
   storageKey = "shadcn-alexgorbatchev-theme",
   forcedTheme,
-  preset = "devhost",
+  preset = DEFAULT_THEME_PRESET,
 }: IThemeProviderProps): ReactElement {
   const { isDarkMode, ternaryDarkMode, setTernaryDarkMode } = useTernaryDarkMode({
     defaultValue: defaultTheme,
@@ -69,7 +70,7 @@ function ControlledThemeProvider({
   children,
   controlledTheme,
   forcedTheme,
-  preset = "devhost",
+  preset = DEFAULT_THEME_PRESET,
 }: IThemeProviderProps & Required<Pick<IThemeProviderProps, "controlledTheme">>): ReactElement {
   const isDark = useMediaQuery("(prefers-color-scheme: dark)");
   const { theme, setTheme } = controlledTheme;
