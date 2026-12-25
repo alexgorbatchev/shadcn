@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
+import { userEvent } from "vitest/browser";
 import { render } from "vitest-browser-react";
 import { THEME_PRESETS } from "../../theme/constants";
 import type { Density } from "../../density/types";
@@ -257,6 +258,38 @@ test("a disabled control is drawn dashed and never faded as well", async () => {
       expect(getComputedStyle(node).opacity, name).toBe("1");
   }
 });
+
+test.each([false, true])(
+  "making a rating read-only blurs its Unrated draft and restores the saved rating (focusable %s)",
+  async (focusable) => {
+    const change = vi.fn();
+    const rating = (readOnly: boolean) => (
+      <StarRating
+        label="Rating"
+        value={5}
+        commit="confirm"
+        focusable={focusable}
+        readOnly={readOnly}
+        onValueChange={change}
+      />
+    );
+    const screen = await render(rating(false));
+    const five = screen.getByRole("radio", { name: "5 stars" });
+    const unrated = screen.getByRole("radio", { name: "Unrated" });
+    five.element().focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect.element(unrated).toHaveFocus();
+    await expect.element(unrated).toHaveAttribute("aria-checked", "true");
+    expect(change).not.toHaveBeenCalled();
+
+    // The owner can refuse the pending change by keeping the saved value.
+    await screen.rerender(rating(true));
+    await expect.element(five).toHaveAttribute("aria-checked", "true");
+    await expect.element(unrated).not.toBeInTheDocument();
+    expect(change).toHaveBeenCalledExactlyOnceWith(0);
+    expect(screen.getByRole("radiogroup").element().contains(document.activeElement)).toBe(false);
+  },
+);
 
 test.each(PRESETS)(
   "a read-only rating stands on a fill of its own, without moving its stars, in %s",

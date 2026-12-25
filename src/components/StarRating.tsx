@@ -76,7 +76,10 @@ export function StarRating({
     if (draft !== null && draft !== value) onValueChange(draft);
     setDraft(null);
   };
-  const stars = clearable && !readOnly ? [1, 2, 3, 4, 5, 0] : [1, 2, 3, 4, 5];
+  // Let disabling the focused Unrated button deliver the draft through blur. Removing the
+  // button first would skip blur and leave the saved stars hidden behind a stale draft.
+  const showUnrated = clearable && (!readOnly || (isConfirm && draft === 0));
+  const stars = showUnrated ? [1, 2, 3, 4, 5, 0] : [1, 2, 3, 4, 5];
   const rootClassName = cn(
     "inline-flex w-fit shrink-0 items-center gap-0.5",
     readOnly && "rounded-sm bg-muted ring-1 ring-border",
