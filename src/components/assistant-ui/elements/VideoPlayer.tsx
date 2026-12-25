@@ -20,9 +20,9 @@ export function VideoPlayer({
   ...props
 }: IVideoPlayerProps): JSX.Element {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [loadingSource, setLoadingSource] = useState<string | null>(null);
+  const [pending, setPending] = useState<{ src: string; message: string } | null>(null);
   const { duration, setDurationFromMetadata } = useMediaDuration(videoRef, src, durationMs);
-  const clearLoading = () => setLoadingSource(null);
+  const clearLoading = () => setPending(null);
   const ratioClassName =
     ratio === "1:1"
       ? "aspect-square"
@@ -50,13 +50,13 @@ export function VideoPlayer({
           preload="metadata"
           aria-label={title ?? "Video"}
           className={cn("block max-w-full", ratio !== "auto" && "h-full w-full object-contain")}
-          onLoadStart={() => setLoadingSource(src)}
+          onLoadStart={() => setPending({ src, message: "Loading video" })}
           onLoadedMetadata={(event) => {
             setDurationFromMetadata(event.currentTarget.duration);
             if (event.currentTarget.paused) clearLoading();
           }}
           onWaiting={(event) => {
-            if (!event.currentTarget.paused) setLoadingSource(src);
+            if (!event.currentTarget.paused) setPending({ src, message: "Buffering video" });
           }}
           onCanPlay={clearLoading}
           onPlaying={clearLoading}
@@ -64,10 +64,10 @@ export function VideoPlayer({
           onError={clearLoading}
         />
         <div role="status" className="pointer-events-none absolute start-2 top-2">
-          {loadingSource === src && (
+          {pending?.src === src && (
             <span className="inline-flex items-center gap-1.5 rounded-sm border border-input bg-card px-2 py-1 text-sm text-card-foreground">
               <DecorativeSpinner className="shrink-0 motion-reduce:animate-none" />
-              Loading video
+              {pending.message}
             </span>
           )}
         </div>

@@ -98,7 +98,7 @@ test("reports a native playback wait and clears it when video data arrives", asy
     await media.play();
     await waitFor(() => expect(media.readyState).toBeLessThan(HTMLMediaElement.HAVE_FUTURE_DATA), { timeout: 4000 });
     expect(media.paused).toBe(false);
-    await waitFor(() => expect(view.getByRole("status")).toHaveTextContent("Loading video"));
+    await waitFor(() => expect(view.getByRole("status")).toHaveTextContent("Buffering video"));
 
     buffer.timestampOffset = media.buffered.end(0);
     buffer.appendBuffer(data);
