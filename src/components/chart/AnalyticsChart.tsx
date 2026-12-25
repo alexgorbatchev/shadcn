@@ -47,7 +47,7 @@ const INDEX_TICK_MARGIN = 10;
 const INDEX_TICK_GAP = 16;
 
 /** Space above the plot, so the highest value label centres on its line instead of being pushed inside the chart. */
-const PLOT_MARGIN = { top: 12, right: 12, bottom: 5, left: 8 };
+const PLOT_MARGIN = { top: 12, right: 12, bottom: 5, left: 12 };
 
 interface IValueAxis {
   domain: [number, number];
@@ -225,7 +225,7 @@ function AnalyticsChart({
     >
       <ComposedChart data={data} margin={PLOT_MARGIN} accessibilityLayer aria-label={label}>
         {hasCasing && <SeriesCasing id={casingId} />}
-        <CartesianGrid vertical={false} />
+        <CartesianGrid vertical={false} stroke="var(--input)" strokeDasharray="2 4" />
         <XAxis
           dataKey={index}
           tickLine={false}

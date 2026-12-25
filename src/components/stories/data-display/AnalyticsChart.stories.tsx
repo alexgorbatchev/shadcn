@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, within, waitFor } from "storybook/test";
 import { AnalyticsChart } from "../../chart";
+import { contrast, paint, surfaceBehind } from "../../../../.storybook/controlBoundary";
 const meta: Meta<typeof AnalyticsChart> = {
   title: "@alexgorbatchev/shadcn/components/data-display/AnalyticsChart",
   component: AnalyticsChart,
@@ -165,6 +166,13 @@ async function expectSelectionClear(chart: HTMLElement, tooltip: HTMLElement): P
       .querySelector(".recharts-tooltip-cursor, .recharts-reference-line-line")!
       .getBoundingClientRect();
     expect(Math.abs(guide.left + guide.width / 2 - (dot.left + dot.width / 2))).toBeLessThan(1);
+    const line = chart.querySelector(".recharts-cartesian-grid-horizontal line")!;
+    const background = surfaceBehind(line);
+    expect(contrast(paint(getComputedStyle(line).stroke, background), background)).toBeGreaterThanOrEqual(3);
+    const left = chart.getBoundingClientRect().left;
+    const ticks = chart.querySelectorAll(".recharts-yAxis-tick-labels tspan");
+    expect(ticks.length).toBeGreaterThan(0);
+    for (const label of ticks) expect(label.getBoundingClientRect().left - left).toBeGreaterThanOrEqual(6);
     const bounds = tooltip.getBoundingClientRect();
     expect(Math.max(dot.top - bounds.bottom, bounds.top - dot.bottom)).toBeGreaterThanOrEqual(2);
     const tick = chart.querySelector(".recharts-xAxis-tick-labels tspan")!.getBoundingClientRect();
