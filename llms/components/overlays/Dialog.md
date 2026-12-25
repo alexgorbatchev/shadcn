@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/Dialog
 Source: src/components/stories/overlays/Dialog.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/Dialog.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/overlays/Dialog.stories.tsx)
 
 ## Public imports
 
@@ -33,6 +33,45 @@ import {
 import type { ComponentProps, ReactElement } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import type { DialogRootChangeEventDetails } from "@base-ui/react/dialog";
+```
+
+## React example
+
+```tsx
+import {
+  Dialog,
+  DialogTrigger,
+  Button,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+} from "@alexgorbatchev/shadcn";
+import { Maximize2Icon } from "lucide-react";
+
+export function Example() {
+  return (
+    <Dialog>
+      <DialogTrigger render={<Button />}>
+        <Maximize2Icon data-icon="inline-start" />
+        Expand diagram
+      </DialogTrigger>
+      <DialogContent size="fullscreen">
+        <DialogTitle>Diagram canvas</DialogTitle>
+        <DialogDescription>Explore the diagram in the full viewport.</DialogDescription>
+      </DialogContent>
+    </Dialog>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+}
 ```
 
 ## Default component

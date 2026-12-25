@@ -3,12 +3,26 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/DiffViewerFile
 Source: src/components/stories/assistant-ui/elements/code-diffs/DiffViewerFile.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/DiffViewerFile.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/code-diffs/DiffViewerFile.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { DiffViewerFile } from "@alexgorbatchev/shadcn/assistant-ui";
+import { DiffViewerFile } from "@alexgorbatchev/shadcn/assistant-ui/diff-viewer-file";
+```
+
+## React example
+
+```tsx
+import { DiffViewerFile } from "@alexgorbatchev/shadcn/assistant-ui/diff-viewer-file";
+
+export function Example() {
+  return (
+    <DiffViewerFile role="group" aria-label="Changed file">
+      review.ts
+    </DiffViewerFile>
+  );
+}
 ```
 
 ## Default component

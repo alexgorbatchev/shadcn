@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/ButtonLink
 Source: src/components/stories/actions/ButtonLink.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/actions/ButtonLink.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/actions/ButtonLink.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,23 @@ import { Button, ButtonLink } from "@alexgorbatchev/shadcn";
 ```tsx
 import type { ComponentProps, MouseEvent, ReactElement } from "react";
 import { ArrowRightIcon, BookOpenIcon } from "lucide-react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  align?: "start" | "center" | "end" | null;
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+  fullWidth?: boolean | null;
+  hitArea?: "control" | "large" | null;
+  size?: "default" | "content" | "inline" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg" | null;
+  truncate?: boolean | null;
+  variant?: "plain" | "pad" | "default" | "outline" | "secondary" | "ghost" | "destructive" | "success" | "warning" | "link" | null;
+}
 ```
 
 ## Default component

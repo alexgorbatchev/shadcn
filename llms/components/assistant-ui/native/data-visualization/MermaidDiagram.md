@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/data-visualization/MermaidDiagram
 Source: src/components/stories/assistant-ui/native/data-visualization/MermaidDiagram.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/data-visualization/MermaidDiagram.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/data-visualization/MermaidDiagram.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { MermaidDiagram } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { MermaidDiagram } from "@alexgorbatchev/shadcn/assistant-ui/native/mermaid-diagram";
 ```
 
 ## Default component

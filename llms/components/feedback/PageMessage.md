@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/feedback/PageMessage
 Source: src/components/stories/feedback/PageMessage.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/PageMessage.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/feedback/PageMessage.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,33 @@ import { Button, PageMessage } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { RotateCcwIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { PageMessage } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <PageMessage
+      title="Unable to connect"
+      description="Open the application using its configured web address."
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  title: ReactNode;
+  children?: ReactNode;
+  description?: ReactNode;
+}
 ```
 
 ## Default component

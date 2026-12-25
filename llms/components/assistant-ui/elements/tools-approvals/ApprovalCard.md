@@ -3,12 +3,53 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/tools-approvals/ApprovalCard
 Source: src/components/stories/assistant-ui/elements/tools-approvals/ApprovalCard.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/tools-approvals/ApprovalCard.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/tools-approvals/ApprovalCard.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ApprovalCard } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ApprovalCard } from "@alexgorbatchev/shadcn/assistant-ui/approval-card";
+```
+
+## React example
+
+```tsx
+import { ApprovalCard } from "@alexgorbatchev/shadcn/assistant-ui/approval-card";
+
+export function Example() {
+  return (
+    <ApprovalCard
+      state="request"
+      title="Update the selected component"
+      subtitle="Codex requests permission"
+      command="Apply the layout change"
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  state: ApprovalState;
+  subtitle: string;
+  title: string;
+  allowOnceLabel?: string;
+  alwaysAllowLabel?: string;
+  command?: string;
+  denyLabel?: string;
+  description?: string;
+  details?: readonly ILabelValue[];
+  icon?: ReactNode;
+  onAllowOnce?: (() => void);
+  onAlwaysAllow?: (() => void);
+  onDeny?: (() => void);
+  statusLabel?: string;
+  variant?: "default" | "destructive";
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/Sheet
 Source: src/components/stories/overlays/Sheet.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/Sheet.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/overlays/Sheet.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,16 @@ import { Button, DirectionProvider, Field, FieldGroup, FieldLabel, Input, Sheet,
 import type { ComponentProps } from "react";
 import { CheckIcon, ExternalLinkIcon, PencilIcon, SettingsIcon, XIcon } from "lucide-react";
 import { useId, useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+}
 ```
 
 ## Default component

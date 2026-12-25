@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/navigation/Breadcrumb
 Source: src/components/stories/navigation/Breadcrumb.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/Breadcrumb.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/Breadcrumb.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,45 @@ import { Button, Heading, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, 
 
 ```tsx
 import { DotIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbSeparator,
+  BreadcrumbPage,
+} from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Breadcrumb>
+      <BreadcrumbList>
+        <BreadcrumbItem>
+          <BreadcrumbLink href="#home">Home</BreadcrumbLink>
+        </BreadcrumbItem>
+        <BreadcrumbSeparator />
+        <BreadcrumbItem>
+          <BreadcrumbPage>Components</BreadcrumbPage>
+        </BreadcrumbItem>
+      </BreadcrumbList>
+    </Breadcrumb>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+}
 ```
 
 ## Default component

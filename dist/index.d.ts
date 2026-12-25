@@ -98,7 +98,7 @@ export { DescriptionList, DescriptionListItem, DescriptionTerm, DescriptionDetai
 export type { DescriptionListOrientation, DescriptionListProps, DescriptionListItemProps, DescriptionTermProps, DescriptionDetailsProps, } from "./components/DescriptionList.js";
 export { Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, ItemTitle, ItemDescription, ItemHeader, ItemFooter, ItemLink, } from "./components/Item.js";
 export { Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious, } from "./components/Pagination.js";
-export { ScrollArea, ScrollBar } from "./components/ScrollArea.js";
+export { ScrollArea, ScrollAreaContent, ScrollBar } from "./components/ScrollArea.js";
 export { HoverCard, HoverCardTrigger, HoverCardContent } from "./components/HoverCard.js";
 export { Sheet, SheetTrigger, SheetClose, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription, } from "./components/Sheet.js";
 export { Drawer, DrawerPortal, DrawerOverlay, DrawerSwipeHandle, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription, } from "./components/Drawer.js";

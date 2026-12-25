@@ -3,12 +3,50 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/SettingsPanel
 Source: src/components/stories/assistant-ui/elements/states-settings/SettingsPanel.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/SettingsPanel.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/states-settings/SettingsPanel.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { SettingsPanel } from "@alexgorbatchev/shadcn/assistant-ui";
+import { SettingsPanel } from "@alexgorbatchev/shadcn/assistant-ui/settings-panel";
+```
+
+## React example
+
+```tsx
+import { SettingsPanel } from "@alexgorbatchev/shadcn/assistant-ui/settings-panel";
+
+export function Example() {
+  return (
+    <SettingsPanel
+      model="Fast"
+      models={["Fast", "Deep"]}
+      systemPrompt="Review project source"
+      temperature={0.5}
+      toggles={[
+        { key: "sources", label: "Include sources", detail: "Cite references", on: true },
+      ]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  model: string;
+  models: readonly string[];
+  systemPrompt: string;
+  temperature: number;
+  toggles: readonly ISettingToggle[];
+  onModelChange?: ((model: string) => void);
+  onSystemPromptChange?: ((prompt: string) => void);
+  onTemperatureChange?: ((temperature: number) => void);
+  onToggle?: ((key: string) => void);
+}
 ```
 
 ## Default component

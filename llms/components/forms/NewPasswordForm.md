@@ -5,12 +5,39 @@ NewPasswordForm sets or changes the password of an account the app already knows
 Story: @alexgorbatchev/shadcn/components/forms/NewPasswordForm
 Source: src/components/stories/forms/NewPasswordForm.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/NewPasswordForm.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/NewPasswordForm.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { NewPasswordForm } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Receives the passwords once both new-password fields match. Rejecting shows the error message.
+  onSubmit: (values: NewPasswordFormValues) => void | Promise<void>;
+  // The account's login email. It renders as a visible read-only field so password managers save the right login.
+  username: string;
+  density?: Density;
+  disabled?: boolean;
+  // Stable prefix for the form's and fields' ids and names. Use a distinct prefix for each form on a page.
+  idPrefix?: string;
+  // Accessible name of the form. Defaults to "Change password" or "Set password".
+  label?: string;
+  // Longest password the server accepts; the browser enforces it and password generators follow it.
+  maxLength?: number;
+  // Shortest password the server accepts; the browser enforces it and password generators follow it.
+  minLength?: number;
+  // Ask for the current password first, as a change-password form does.
+  requireCurrentPassword?: boolean;
+  // Submit button text. Defaults to the form label.
+  submitLabel?: string;
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/messaging/Attachment
 Source: src/components/stories/messaging/Attachment.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/messaging/Attachment.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/messaging/Attachment.stories.tsx)
 
 ## Public imports
 
@@ -18,6 +18,46 @@ import type { ComponentProps, FormEvent, MouseEvent, ReactElement } from "react"
 import type { Button as ButtonPrimitive } from "@base-ui/react/button";
 import { useState } from "react";
 import { CheckIcon, FileIcon, PlayIcon, RotateCcwIcon, XIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import {
+  Attachment,
+  AttachmentMedia,
+  Spinner,
+  AttachmentContent,
+  AttachmentTitle,
+  AttachmentDescription,
+} from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Attachment role="group" aria-label="Review attachment" state="processing">
+      <AttachmentMedia>
+        <Spinner aria-label="Processing attachment" />
+      </AttachmentMedia>
+      <AttachmentContent>
+        <AttachmentTitle>review.pdf</AttachmentTitle>
+        <AttachmentDescription>Extracting text…</AttachmentDescription>
+      </AttachmentContent>
+    </Attachment>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  orientation?: "horizontal" | "vertical" | null;
+  size?: "default" | "xs" | "sm" | null;
+  state?: "done" | "error" | "idle" | "uploading" | "processing";
+}
 ```
 
 ## Default component

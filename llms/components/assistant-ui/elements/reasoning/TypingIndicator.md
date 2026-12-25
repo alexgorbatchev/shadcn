@@ -3,12 +3,32 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/reasoning/TypingIndicator
 Source: src/components/stories/assistant-ui/elements/reasoning/TypingIndicator.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/reasoning/TypingIndicator.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/reasoning/TypingIndicator.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { TypingIndicator } from "@alexgorbatchev/shadcn/assistant-ui";
+import { TypingIndicator } from "@alexgorbatchev/shadcn/assistant-ui/typing-indicator";
+```
+
+## React example
+
+```tsx
+import { TypingIndicator } from "@alexgorbatchev/shadcn/assistant-ui/typing-indicator";
+
+export function Example() {
+  return <TypingIndicator variant="bare" />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  variant?: "bubble" | "bare";
+}
 ```
 
 ## Default component

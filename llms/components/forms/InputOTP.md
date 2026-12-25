@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/InputOTP
 Source: src/components/stories/forms/InputOTP.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/InputOTP.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/InputOTP.stories.tsx)
 
 ## Public imports
 
@@ -20,6 +20,20 @@ import type { ComponentProps } from "react";
 import { useId, useRef, useState } from "react";
 import { z } from "zod";
 import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+  // Rewrites pasted text before it fills the slots. By default spaces and hyphens are dropped, so a code copied as
+  // "123-456" or "123 456" fills every slot. Pass your own function for codes that contain them.
+  pasteTransformer?: (((pasted: string) => string) & ((pasted: string) => string));
+}
 ```
 
 ## Default component

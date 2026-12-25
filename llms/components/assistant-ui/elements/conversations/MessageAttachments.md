@@ -3,12 +3,33 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/MessageAttachments
 Source: src/components/stories/assistant-ui/elements/conversations/MessageAttachments.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/MessageAttachments.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/MessageAttachments.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { MessageAttachments } from "@alexgorbatchev/shadcn/assistant-ui";
+import { MessageAttachments } from "@alexgorbatchev/shadcn/assistant-ui/message-attachments";
+```
+
+## React example
+
+```tsx
+import { MessageAttachments } from "@alexgorbatchev/shadcn/assistant-ui/message-attachments";
+
+export function Example() {
+  return <MessageAttachments attachments={[]} />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  attachments: readonly IMessageAttachmentItem[];
+  onOpen?: ((id: string) => void);
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/Badge
 Source: src/components/stories/data-display/Badge.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Badge.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Badge.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,31 @@ import { Badge, Spinner, Button } from "@alexgorbatchev/shadcn";
 ```tsx
 import type { MouseEvent } from "react";
 import { BookmarkIcon, CheckIcon, ClockIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { Badge } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return <Badge>Active</Badge>;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  // Semantic accent tone for subtle status tags such as `variant="outline"`.
+  tone?: "default" | "warning";
+  variant?: "default" | "outline" | "secondary" | "ghost" | "destructive" | "success" | "warning" | "link" | null;
+  // Allow long labels to wrap onto multiple lines within the available width.
+  wrap?: boolean;
+}
 ```
 
 ## Default component

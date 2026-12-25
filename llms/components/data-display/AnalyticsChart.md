@@ -3,12 +3,31 @@
 Story: @alexgorbatchev/shadcn/components/data-display/AnalyticsChart
 Source: src/components/stories/data-display/AnalyticsChart.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/AnalyticsChart.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/AnalyticsChart.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { AnalyticsChart } from "@alexgorbatchev/shadcn/chart";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  data: Record<string, string | number | null>[];
+  index: string;
+  label: string;
+  series: readonly AnalyticsSeries[];
+  // Where the value axis starts. `"zero"` (the default) suits bars and totals; `"data"` fits the axis to the values, so a
+  // change of a few units in a series far from zero stays visible. A chart with a bar series always starts at zero.
+  baseline?: "data" | "zero";
+  density?: Density;
+  showDots?: boolean;
+  valueFormatter?: ((value: number) => string);
+}
 ```
 
 ## Default component

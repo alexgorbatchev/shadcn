@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/ImageCrop
 Source: src/components/stories/forms/ImageCrop.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/ImageCrop.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/ImageCrop.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,17 @@ import { Button } from "@alexgorbatchev/shadcn";
 ```tsx
 import { useState } from "react";
 import "react-image-crop/dist/ReactCrop.css";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+}
 ```
 
 ## Default component

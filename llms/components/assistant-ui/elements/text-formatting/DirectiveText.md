@@ -3,18 +3,31 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/text-formatting/DirectiveText
 Source: src/components/stories/assistant-ui/elements/text-formatting/DirectiveText.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/text-formatting/DirectiveText.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/text-formatting/DirectiveText.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { DirectiveText, type IDirectiveTextFormatter, GitHubIcon } from "@alexgorbatchev/shadcn/assistant-ui";
+import { DirectiveText, type IDirectiveTextFormatter } from "@alexgorbatchev/shadcn/assistant-ui/directive-text";
+import { GitHubIcon } from "@alexgorbatchev/shadcn/assistant-ui/git-hub-icon";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { FileIcon } from "lucide-react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  formatter: IDirectiveTextFormatter;
+  text: string;
+  options?: ICreateDirectiveTextOptions;
+}
 ```
 
 ## Default component

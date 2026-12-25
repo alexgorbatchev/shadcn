@@ -3,12 +3,46 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/Onboarding
 Source: src/components/stories/assistant-ui/elements/states-settings/Onboarding.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/Onboarding.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/states-settings/Onboarding.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { Onboarding } from "@alexgorbatchev/shadcn/assistant-ui";
+import { Onboarding } from "@alexgorbatchev/shadcn/assistant-ui/onboarding";
+```
+
+## React example
+
+```tsx
+import { Onboarding } from "@alexgorbatchev/shadcn/assistant-ui/onboarding";
+
+export function Example() {
+  return (
+    <Onboarding
+      steps={[
+        {
+          title: "Connect a workspace",
+          body: "Choose a folder to begin.",
+          example: "devhost run",
+        },
+      ]}
+      index={0}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  index: number;
+  steps: readonly IOnboardingStep[];
+  onNext?: (() => void);
+  onSkip?: (() => void);
+}
 ```
 
 ## Default component

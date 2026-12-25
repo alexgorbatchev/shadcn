@@ -3,12 +3,25 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/ErrorState
 Source: src/components/stories/assistant-ui/elements/states-settings/ErrorState.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/ErrorState.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/states-settings/ErrorState.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ErrorState } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ErrorState } from "@alexgorbatchev/shadcn/assistant-ui/error-state";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  detail: string;
+  onRetry: () => void;
+  retrying: boolean;
+  title: string;
+}
 ```
 
 ## Default component

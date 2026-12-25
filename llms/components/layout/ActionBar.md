@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/layout/ActionBar
 Source: src/components/stories/layout/ActionBar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/ActionBar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/ActionBar.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,46 @@ import { ActionBar, ActionBarRow, Button } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { ArrowRightIcon, CheckIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { ActionBarRow, Button, ActionBar } from "@alexgorbatchev/shadcn";
+import { CheckIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <ActionBar>
+      <ActionBarRow justify="between" align="end" wrap={false}>
+        <span>7 of 11</span>
+        <Button type="button">
+          <CheckIcon data-icon="inline-start" />
+          I’m done
+        </Button>
+      </ActionBarRow>
+    </ActionBar>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // A decorative meter along the bar's top edge, from 0 to 1. It is hidden from assistive technology: state the value in
+  // text, because screen readers report progress changes on their own.
+  progress?: number;
+  // Sticks the bar to the bottom of its scrolling container while the content it ends continues below the visible area;
+  // where the content ends, the bar rests in place.
+  sticky?: boolean;
+  // Set while the bar is stuck, for its compact form: tighter spacing and no resting top padding.
+  stuck?: boolean;
+  // The surface the bar covers while stuck, so content scrolling under it stays hidden.
+  surface?: "card" | "background";
+}
 ```
 
 ## Default component

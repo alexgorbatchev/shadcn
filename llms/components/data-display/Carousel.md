@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/Carousel
 Source: src/components/stories/data-display/Carousel.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Carousel.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Carousel.stories.tsx)
 
 ## Public imports
 
@@ -19,6 +19,21 @@ import { CheckIcon, ChevronsRightIcon, LockIcon, LockOpenIcon, PlayIcon, PlusIco
 import type { KeyboardEvent } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import { useEffect, useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+  opts?: Partial<OptionsType>;
+  orientation?: "horizontal" | "vertical";
+  plugins?: CreatePluginType<LoosePluginType, {}>[];
+  setApi?: ((api: CarouselApi) => void);
+}
 ```
 
 ## Default component
@@ -56,7 +71,7 @@ function Render(args) {
         };
     }, [api]);
     return (<div className="flex flex-col gap-panel p-12">
-        <Carousel {...args} setApi={setApi} className="w-64">
+        <Carousel {...args} setApi={setApi} className="w-64 max-w-full">
           <CarouselContent className={args.orientation === "vertical" ? "h-48" : undefined}>
             {Array.from({ length: 3 }, (_, index) => (<CarouselItem key={index} aria-label={`${index + 1} of 3`}>
                 <div className="flex h-full min-h-40 flex-col items-center justify-center gap-control-gap border border-border p-panel">

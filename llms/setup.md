@@ -7,7 +7,11 @@
 >
 > Resolve the index's relative links from `node_modules/@alexgorbatchev/shadcn/`.
 
-`@alexgorbatchev/shadcn` is a standalone React component library for Bun applications that need the sharp, monospace devhost design language. Install it as an npm-compatible package and explore its components in the local interactive Storybook catalog. Consuming apps do not depend on the devhost project.
+`@alexgorbatchev/shadcn` is a standalone React component library for Bun applications that need the sharp, monospace devhost design language. Consuming apps do not depend on the devhost project.
+
+Try the [live examples](https://alexgorbatchev.github.io/shadcn/), [get started](https://alexgorbatchev.github.io/shadcn/docs/), or [search the component catalog](https://alexgorbatchev.github.io/shadcn/components/). The same site hosts [agent resources](https://alexgorbatchev.github.io/shadcn/agents/) and [Storybook](https://alexgorbatchev.github.io/shadcn/storybook/).
+
+For programmatic access to the published version, look up a public export in the [JSON catalog](https://alexgorbatchev.github.io/shadcn/catalog.json). Follow its `json` link for props and code examples, or its `markdown` link for the full story reference. Resolve relative paths against the catalog URL.
 
 # What It Does
 
@@ -20,7 +24,7 @@
 
 1. Install the package in a Bun React project and import its theme into your Tailwind stylesheet.
 2. Wrap the app in a theme provider and a density provider, then compose the exported components.
-3. Open the local Storybook catalog to explore components, switch palettes and densities, and inspect examples.
+3. Explore the live examples, switch palettes and densities, and open any example in Storybook to edit its controls.
 
 # How it Really Works
 
@@ -41,10 +45,20 @@ The package targets client-rendered Bun React applications.
 Install the package and the libraries its core components use. The package installs no third-party packages itself, so the consuming project owns every dependency version:
 
 ```sh
-bun add @alexgorbatchev/shadcn @base-ui/react@^1.9.0 @base-ui/utils@0.5.0 class-variance-authority@^0.7.1 clsx@^2.1.1 lucide-react@^1.53.0 tailwind-merge@^3.7.0 tw-animate-css@^1.4.0 usehooks-ts@^3.1.1
+bun add @alexgorbatchev/shadcn @base-ui/react@1.9.0 @base-ui/utils@0.5.0 class-variance-authority@^0.7.1 clsx@^2.1.1 lucide-react@^1.53.0 tailwind-merge@^3.7.0 tw-animate-css@^1.4.0 usehooks-ts@^3.1.1
 ```
 
-Package preparation and contributor commands are documented in [AGENTS.md](https://github.com/alexgorbatchev/shadcn/blob/main/AGENTS.md#commands).
+Base UI 1.9.0 can move focus away from a newly selected input when a dialog removes the previously focused control. The library's local patch does not carry over to your app. For this version, save the [focus patch](https://raw.githubusercontent.com/alexgorbatchev/shadcn/54f5ed6201da98493919bfe4bf859c6ed5e2368f/patches/%40base-ui%252Freact%401.9.0.patch) as `base-ui-react-1.9.0.patch` next to your `package.json`. Merge this entry into that file and run `bun install`.
+
+```json
+{
+  "patchedDependencies": {
+    "@base-ui/react@1.9.0": "base-ui-react-1.9.0.patch"
+  }
+}
+```
+
+Package preparation and contributor commands are documented in [AGENTS.md](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/AGENTS.md#commands).
 
 ## Optional features
 
@@ -66,7 +80,7 @@ Import shared controls and providers from `@alexgorbatchev/shadcn`. Import the f
 | `/fonts.css`           | JetBrains Mono font stylesheet                                                                            | `bun add @fontsource-variable/jetbrains-mono@^5.3.0`                                                |
 | `/sonner`              | Sonner, SonnerToaster, Toaster, toast, useSonner                                                          | `bun add sonner@2.0.8`; the patched runtime is bundled                                              |
 | `/input-otp`           | InputOTP components                                                                                       | `bun add input-otp@1.5.0`; the patched runtime is bundled                                           |
-| `/virtual-table`       | VirtualTable and row measurement props                                                                    | `@tanstack/react-virtual@3.14.13`                                                                   |
+| `/virtual-table`       | VirtualTable and row measurement props                                                                    | `bun add @tanstack/react-virtual@^3.14.13`                                                          |
 | `/message-scroller`    | MessageScroller components, hooks, and types                                                              | `bun add @shadcn/react@0.3.1`; the patched runtime is bundled                                       |
 | `/questionnaire`       | Questionnaire components and types                                                                        | `bun add @shadcn/react@0.3.1`; the patched runtime is bundled                                       |
 | `/data-grid`           | DataGrid, column picker, and native table helpers                                                         | `bun add @tanstack/react-table@9.2.8`                                                               |
@@ -82,7 +96,7 @@ Import shared controls and providers from `@alexgorbatchev/shadcn`. Import the f
 | `/event-calendar`      | EventCalendar, EventForm and native calendar APIs                                                         | `bun add date-fns@^4.4.0`; TypeScript: `bun add -d @types/react-big-calendar@^1.16.3`               |
 | `/gantt`               | Gantt and Roadmap                                                                                         | `bun add date-fns@^4.4.0 @date-fns/tz@^1.5.0`                                                       |
 
-Import `@alexgorbatchev/shadcn/event-calendar.css` for EventCalendar, and `react-image-crop/dist/ReactCrop.css` for ImageCrop. The root also provides application shells, dashboard and billing layouts, authentication/settings forms, account/workspace controls, Kanban, facets, tags, number fields, toolbars, meters, stat cards and status displays. See the [component catalog reference](https://github.com/alexgorbatchev/shadcn/blob/main/docs/internal/component-catalog.md) for source groups, native APIs, dependency costs and consumer responsibilities.
+Import `@alexgorbatchev/shadcn/event-calendar.css` for EventCalendar, and `react-image-crop/dist/ReactCrop.css` for ImageCrop. The root also provides application shells, dashboard and billing layouts, authentication/settings forms, account/workspace controls, Kanban, facets, tags, number fields, toolbars, meters, stat cards and status displays. See the [component catalog reference](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/docs/internal/component-catalog.md) for source groups, native APIs, dependency costs and consumer responsibilities.
 
 For example:
 
@@ -94,7 +108,7 @@ import { Carousel, CarouselContent, CarouselItem } from "@alexgorbatchev/shadcn/
 
 A production install of this package adds no third-party packages: every library is an optional peer that consumers install themselves, or is bundled into the package. Core peers are listed under Installation; feature peers are listed per entry point above. The patched `sonner`, `input-otp`, `@shadcn/react`, and Headless Tree runtimes, and the calendar with its patched `uncontrollable` wrapper, are bundled so consumers receive the fixes even when their package manager does not apply Bun patches. Install their upstream peers for the types the declarations reference; the tree runtime stays behind `/tree` and the calendar runtime behind `/event-calendar`. Import tree hooks and features from this package's `/tree` entry point so they use the bundled native implementation. Install `@base-ui/utils` at the exact version `@base-ui/react` requires, so the portal components share Base UI's own ref merging without a second copy. Shared providers work across entry points.
 
-The optional assistant-ui catalog provides presentational families under `/assistant-ui/<family>` and runtime adapters under `/assistant-ui/native/<family>`. For example, import `ApprovalCard` from `@alexgorbatchev/shadcn/assistant-ui/approval-card`. Add `@alexgorbatchev/shadcn/assistant-ui.css` to your stylesheet. Native threads require an actual assistant-ui runtime and the selected family's optional peers. See the [assistant-ui reference](https://github.com/alexgorbatchev/shadcn/blob/main/docs/internal/assistant-ui.md) for imports, dependency-bearing styles, source inventory, and the SelectionToolbar isolation limitation.
+The optional assistant-ui catalog provides presentational families under `/assistant-ui/<family>` and runtime adapters under `/assistant-ui/native/<family>`. For example, import `ApprovalCard` from `@alexgorbatchev/shadcn/assistant-ui/approval-card`. Add `@alexgorbatchev/shadcn/assistant-ui.css` to your stylesheet. Native threads require an actual assistant-ui runtime and the selected family's optional peers. See the [assistant-ui reference](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/docs/internal/assistant-ui.md) for imports, dependency-bearing styles, source inventory, and the SelectionToolbar isolation limitation.
 
 For embedded surfaces, import `PortalProvider` from the package root and pass the real overlay `container`. Dialogs, alerts, sheets, drawers, menus, navigation popups, comboboxes, selects, hover cards, tooltips, popovers, and Base UI toasts inherit that container. The container applies to the outermost popup: a popup opened inside another one, such as a select in a dialog, renders inside that popup's portal, where a modal dialog counts it as inside the dialog and keeps it reachable by assistive technology and the pointer. Native portal props can still supply an explicit container override.
 
@@ -172,7 +186,7 @@ function Settings({ transport, consent }: { transport: IAnalyticsTransport; cons
 }
 ```
 
-The transport implements `track(event)` and may return a promise. The app owns vendor SDKs, identity, consent, and delivery. Components emit semantic UI events without extracting labels, values, URLs, or user content. Use `analytics={false}` for a control or a disabled scope for a subtree. Display components require explicit `AnalyticsImpression` observation. See the [event contract and catalog coverage](https://github.com/alexgorbatchev/shadcn/blob/main/docs/internal/analytics.md).
+The transport implements `track(event)` and may return a promise. The app owns vendor SDKs, identity, consent, and delivery. Components emit semantic UI events without extracting labels, values, URLs, or user content. Use `analytics={false}` for a control or a disabled scope for a subtree. Display components require explicit `AnalyticsImpression` observation. See the [event contract and catalog coverage](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/docs/internal/analytics.md).
 
 # Quick Start
 
@@ -366,11 +380,13 @@ The runner creates a new directory and rejects existing destinations. It does no
 | `skill`                        | `-h, --help`                                       | Print the agent skill installation instructions.                                    |
 | Root                           | `-V, --version`, `-h, --help`                      | Show the package version or command tree.                                           |
 
-Use `AGENT=1` for concise agent output. Read the [prototype agent skill](https://github.com/alexgorbatchev/shadcn/blob/main/skills/shadcn-prototype/SKILL.md) for the complete workflow, URL parameters, environment, and error handling. The generated recipes are runnable consumer examples; the Storybook excerpts below remain component references.
+Use `AGENT=1` for concise agent output. Read the [prototype agent skill](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/skills/shadcn-prototype/SKILL.md) for the complete workflow, URL parameters, environment, and error handling. The generated recipes are runnable consumer examples; the Storybook excerpts below remain component references.
 
 # LLM Documentation
 
-Storybook serves a generated `llms.txt` index at its site root, with linked setup instructions and a reference page for each story file. Pages contain public package imports, documented story controls, default args, and Storybook CSF examples with interaction tests omitted. The excerpts can depend on local helpers and fixtures; each page links to its full source. Story controls describe the configured controls, rather than the complete TypeScript props API.
+The documentation site and Storybook both serve a generated [`llms.txt`](https://alexgorbatchev.github.io/shadcn/llms.txt) index with setup instructions and a Markdown reference for each story file. Each reference lists public imports, configured controls, default args and Storybook CSF examples. The excerpts omit interaction tests and link to the full source for local helpers and fixtures. For the complete props API, use the package's TypeScript declarations.
+
+The site's [`catalog.json`](https://alexgorbatchev.github.io/shadcn/catalog.json) lists each reference by category, name and public exports. Resolve the HTML, Markdown and Storybook paths relative to the catalog URL. Use the HTML path as a unique key because names can repeat across categories.
 
 The npm package includes the same index at `llms.txt` in its root and its linked pages under `llms/`. Package and Storybook builds regenerate these files from the public exports, README, and story catalog.
 
@@ -770,6 +786,10 @@ The preview shows compact individual badges, up to five labels followed by `+N m
 
 `EmptyState` composes a title, description, and optional child actions. `DataViewer` presents JSON-compatible data for people: records become labelled terms, lists of plain values read on one line, separated by commas, lists of records are numbered, booleans read Yes or No, and missing or empty values read None or Empty. Keys become sentence-case labels with common acronyms (`track_id` reads "Track ID"); pass `formatLabel` to name domain keys, falling back to the exported `formatDataLabel`. `JsonViewer` displays a read-only formatted JSON value with configurable `label` and `rows` for people who need the JSON text itself.
 
+# Documentation preview
+
+Run `just preview-site` in this repository to build and serve the complete documentation site. `just build-site` writes the static site to `.tmp/site/`, including Storybook under `storybook/`. Run `just test-site` after the build to check the site under a project subpath. For component development, `just storybook` still opens the standalone development server.
+
 # Devhost Preview
 
 The routed preview serves Storybook at `shadcn.localhost` through devhost v0.0.14 or newer. The manifest names its services with the bare host labels `shadcn` and `shadcn-snapshots`, and devhost's machine configuration supplies the domain: a custom `domainSuffix` changes the hostname, and a machine enrolled in [remote previews](https://alexgorbatchev.github.io/devhost/stacks/remote-previews/) serves the preview through its relay.
@@ -797,4 +817,4 @@ Storybook binds to IPv4 loopback and allows the configured hostname in both Stor
 
 # License
 
-[MIT](https://github.com/alexgorbatchev/shadcn/blob/main/LICENSE). See [third-party notices](https://github.com/alexgorbatchev/shadcn/blob/main/THIRD_PARTY_NOTICES.md) for component and font attribution.
+[MIT](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/LICENSE). See [third-party notices](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/THIRD_PARTY_NOTICES.md) for component and font attribution.

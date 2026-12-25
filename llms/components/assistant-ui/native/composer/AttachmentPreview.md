@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/composer/AttachmentPreview
 Source: src/components/stories/assistant-ui/native/composer/AttachmentPreview.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/composer/AttachmentPreview.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/composer/AttachmentPreview.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { UserMessageAttachments } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { UserMessageAttachments } from "@alexgorbatchev/shadcn/assistant-ui/native/attachment-preview";
 ```
 
 ## Default component

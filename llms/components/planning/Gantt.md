@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/planning/Gantt
 Source: src/components/stories/planning/Gantt.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/planning/Gantt.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/planning/Gantt.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,23 @@ import { Gantt, type GanttTask } from "@alexgorbatchev/shadcn/gantt";
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  onTaskSelect: (task: T) => void;
+  startDate: Date;
+  tasks: readonly T[];
+  days?: number;
+  density?: Density;
+  onTaskChange?: ((task: T) => void);
+  timeZone?: string;
+}
 ```
 
 ## Default render

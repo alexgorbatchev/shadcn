@@ -3,12 +3,44 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/agents-tasks/AgentHandoff
 Source: src/components/stories/assistant-ui/elements/agents-tasks/AgentHandoff.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/agents-tasks/AgentHandoff.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/agents-tasks/AgentHandoff.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { AgentHandoff } from "@alexgorbatchev/shadcn/assistant-ui";
+import { AgentHandoff } from "@alexgorbatchev/shadcn/assistant-ui/agent-handoff";
+```
+
+## React example
+
+```tsx
+import { AgentHandoff } from "@alexgorbatchev/shadcn/assistant-ui/agent-handoff";
+
+export function Example() {
+  return (
+    <AgentHandoff
+      from="Planner"
+      to="Reviewer"
+      reason="Review the proposed changes"
+      carried={["Three packages inspected"]}
+      settled={false}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  carried: readonly string[];
+  from: string;
+  reason: string;
+  settled: boolean;
+  to: string;
+}
 ```
 
 ## Default component

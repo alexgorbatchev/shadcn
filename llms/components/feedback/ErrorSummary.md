@@ -3,12 +3,27 @@
 Story: @alexgorbatchev/shadcn/components/feedback/ErrorSummary
 Source: src/components/stories/feedback/ErrorSummary.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/ErrorSummary.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/feedback/ErrorSummary.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { ErrorSummary, ErrorSummaryItem } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Names what is missing, such as "3 answers needed".
+  title: ReactNode;
+  appearance?: "outline" | "tint" | null;
+  density?: Density;
+  // The heading level of the title within the page.
+  headingLevel?: 2 | 3 | 4;
+}
 ```
 
 ## Default component

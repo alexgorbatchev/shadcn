@@ -3,12 +3,50 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/agents-tasks/JobProgress
 Source: src/components/stories/assistant-ui/elements/agents-tasks/JobProgress.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/agents-tasks/JobProgress.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/agents-tasks/JobProgress.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { JobProgress } from "@alexgorbatchev/shadcn/assistant-ui";
+import { JobProgress } from "@alexgorbatchev/shadcn/assistant-ui/job-progress";
+```
+
+## React example
+
+```tsx
+import { JobProgress } from "@alexgorbatchev/shadcn/assistant-ui/job-progress";
+
+export function Example() {
+  return (
+    <JobProgress
+      title="Build"
+      stages={[
+        { name: "Read", weight: 1 },
+        { name: "Write", weight: 3, description: "Updating files" },
+      ]}
+      stageIndex={1}
+      stageProgress={0.5}
+      eta="30s remaining"
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  eta: string;
+  stageIndex: number;
+  stageProgress: number;
+  stages: readonly IJobStage[];
+  title: string;
+  elapsedMs?: number;
+  onCancel?: (() => void);
+  outcome?: IJobOutcome;
+}
 ```
 
 ## Default component

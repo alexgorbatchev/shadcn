@@ -3,12 +3,33 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerModelTrigger
 Source: src/components/stories/assistant-ui/elements/composer/ComposerModelTrigger.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/ComposerModelTrigger.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/ComposerModelTrigger.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ComposerModelTrigger } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ComposerModelTrigger } from "@alexgorbatchev/shadcn/assistant-ui/composer-model-trigger";
+```
+
+## React example
+
+```tsx
+import { ComposerModelTrigger } from "@alexgorbatchev/shadcn/assistant-ui/composer-model-trigger";
+
+export function Example() {
+  return <ComposerModelTrigger model="Local reviewer" open={false} />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  model: string;
+  open: boolean;
+}
 ```
 
 ## Default component

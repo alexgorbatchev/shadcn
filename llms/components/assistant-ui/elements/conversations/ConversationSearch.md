@@ -3,18 +3,32 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/ConversationSearch
 Source: src/components/stories/assistant-ui/elements/conversations/ConversationSearch.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/ConversationSearch.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/ConversationSearch.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ConversationSearch } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ConversationSearch } from "@alexgorbatchev/shadcn/assistant-ui/conversation-search";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  activeIndex: number;
+  hits: readonly ISearchHit[];
+  query: string;
+  onQueryChange?: ((query: string) => void);
+  onStep?: ((delta: number) => void);
+}
 ```
 
 ## Default component

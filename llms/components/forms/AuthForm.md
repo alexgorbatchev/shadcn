@@ -5,12 +5,33 @@ AuthForm is a carded sign-in, sign-up, or reset-password form that calls `onSubm
 Story: @alexgorbatchev/shadcn/components/forms/AuthForm
 Source: src/components/stories/forms/AuthForm.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/AuthForm.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/AuthForm.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { AuthForm } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  onSubmit: (values: AuthFormValues) => void | Promise<void>;
+  alternativeActions?: ReactNode;
+  density?: Density;
+  disabled?: boolean;
+  footer?: ReactNode;
+  // Stable prefix for the form's and fields' ids and names; each mode adds its own segment.
+  idPrefix?: string;
+  mode?: AuthFormMode;
+  // Longest password accepted on sign-up; the browser enforces it and password generators follow it.
+  passwordMaxLength?: number;
+  // Shortest password accepted on sign-up; the browser enforces it and password generators follow it.
+  passwordMinLength?: number;
+}
 ```
 
 ## Default component

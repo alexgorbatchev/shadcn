@@ -3,12 +3,49 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/tools-approvals/ToolGroup
 Source: src/components/stories/assistant-ui/elements/tools-approvals/ToolGroup.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/tools-approvals/ToolGroup.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/tools-approvals/ToolGroup.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ToolGroup } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ToolGroup } from "@alexgorbatchev/shadcn/assistant-ui/tool-group";
+```
+
+## React example
+
+```tsx
+import { ToolGroup } from "@alexgorbatchev/shadcn/assistant-ui/tool-group";
+
+export function Example() {
+  return (
+    <ToolGroup
+      label="Workspace inspection"
+      tools={[
+        {
+          id: "one",
+          name: "read_file",
+          target: "package.json",
+          state: "done",
+          durationMs: 100,
+        },
+      ]}
+      open={false}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  open: boolean;
+  tools: readonly IGroupedTool[];
+  onOpenChange?: ((open: boolean) => void);
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/dates/DatePicker
 Source: src/components/stories/dates/DatePicker.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/dates/DatePicker.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/dates/DatePicker.stories.tsx)
 
 ## Public imports
 
@@ -18,6 +18,25 @@ import { Button } from "@alexgorbatchev/shadcn";
 import { XIcon } from "lucide-react";
 import { fr } from "@daypicker/react/locale/fr";
 import { useState, type ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  calendarProps?: PickerCalendarProps;
+  defaultValue?: Date;
+  density?: Density;
+  disabled?: boolean;
+  locale?: Partial<DayPickerLocale>;
+  name?: string;
+  onValueChange?: ((value: Date | undefined) => void);
+  placeholder?: string;
+  value?: Date;
+}
 ```
 
 ## Default component

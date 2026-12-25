@@ -3,18 +3,34 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/MessageActions
 Source: src/components/stories/assistant-ui/elements/conversations/MessageActions.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/MessageActions.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/MessageActions.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { MessageActions, type Reaction } from "@alexgorbatchev/shadcn/assistant-ui";
+import { MessageActions, type Reaction } from "@alexgorbatchev/shadcn/assistant-ui/message-actions";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  copied: boolean;
+  onCopy: () => void;
+  onMore: () => void;
+  onReactionChange: (reaction: Reaction) => void;
+  onRegenerate: () => void;
+  reaction: Reaction;
+  regenerating: boolean;
+}
 ```
 
 ## Default component

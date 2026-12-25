@@ -3,12 +3,13 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/conversations/ThreadList
 Source: src/components/stories/assistant-ui/native/conversations/ThreadList.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/conversations/ThreadList.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/conversations/ThreadList.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ThreadList, Thread } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { ThreadList } from "@alexgorbatchev/shadcn/assistant-ui/native/thread-list";
+import { Thread } from "@alexgorbatchev/shadcn/assistant-ui/native/thread";
 ```
 
 ## Default component

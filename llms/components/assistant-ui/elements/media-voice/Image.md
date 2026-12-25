@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/media-voice/Image
 Source: src/components/stories/assistant-ui/elements/media-voice/Image.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/media-voice/Image.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/media-voice/Image.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { Image, ImageActions, ImageContentFilterError, ImageFilename, ImageGenerating, ImagePreview, ImageRoot, ImageRegenerateButton, ImageSource } from "@alexgorbatchev/shadcn/assistant-ui";
+import { Image, ImageActions, ImageContentFilterError, ImageFilename, ImageGenerating, ImagePreview, ImageRoot, ImageRegenerateButton, ImageSource } from "@alexgorbatchev/shadcn/assistant-ui/image";
 ```
 
 ## Default component

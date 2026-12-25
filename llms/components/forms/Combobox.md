@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/Combobox
 Source: src/components/stories/forms/Combobox.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/Combobox.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/Combobox.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,16 @@ import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, C
 import type { ComponentProps } from "react";
 import type { ComboboxRootChangeEventDetails } from "@base-ui/react/combobox";
 import { useId, useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+}
 ```
 
 ## Default component

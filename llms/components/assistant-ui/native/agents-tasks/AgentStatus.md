@@ -3,12 +3,22 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/agents-tasks/AgentStatus
 Source: src/components/stories/assistant-ui/native/agents-tasks/AgentStatus.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/agents-tasks/AgentStatus.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/agents-tasks/AgentStatus.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { AgentStatus } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { AgentStatus } from "@alexgorbatchev/shadcn/assistant-ui/native/agent-status";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  className?: string;
+}
 ```
 
 ## Default component

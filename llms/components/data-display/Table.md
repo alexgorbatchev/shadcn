@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/Table
 Source: src/components/stories/data-display/Table.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Table.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Table.stories.tsx)
 
 ## Public imports
 
@@ -32,6 +32,52 @@ import {
   tableFeatures,
   useTable,
 } from "@tanstack/react-table";
+```
+
+## React example
+
+```tsx
+import {
+  Table,
+  TableHeader,
+  TableRow,
+  TableHead,
+  TableBody,
+  TableCell,
+} from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Table>
+      <TableHeader>
+        <TableRow>
+          <TableHead textAlign="start">Track</TableHead>
+          <TableHead textAlign="center">Length</TableHead>
+          <TableHead textAlign="end">BPM</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        <TableRow>
+          <TableCell textAlign="start">First light</TableCell>
+          <TableCell textAlign="center">5:00</TableCell>
+          <TableCell textAlign="end">123</TableCell>
+        </TableRow>
+      </TableBody>
+    </Table>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  layout?: "auto" | "fixed";
+  scrollContainer?: "self" | "parent";
+}
 ```
 
 ## Default component

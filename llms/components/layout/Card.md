@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/layout/Card
 Source: src/components/stories/layout/Card.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/Card.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/Card.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,18 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, 
 import { CheckIcon, ExternalLinkIcon, EyeIcon, PlusIcon, XIcon } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useId, useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  size?: "default" | "sm";
+  variant?: "default" | "hero" | null;
+}
 ```
 
 ## Default component

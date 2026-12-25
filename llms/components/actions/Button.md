@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/Button
 Source: src/components/stories/actions/Button.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/actions/Button.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/actions/Button.stories.tsx)
 
 ## Public imports
 
@@ -14,8 +14,49 @@ import { Button, buttonVariants, Alert, AlertDescription, Kbd, Input } from "@al
 ## Supporting imports
 
 ```tsx
-import { ArrowRightIcon, BookmarkIcon, RefreshCwIcon } from "lucide-react";
+import { ArrowRightIcon, BookmarkIcon, RefreshCwIcon, SaveIcon } from "lucide-react";
 import { useState, type ReactElement, type FormEvent, type ComponentProps } from "react";
+```
+
+## React example
+
+```tsx
+import { SaveIcon } from "lucide-react";
+import { Button } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Button>
+      <SaveIcon aria-hidden data-icon="inline-start" />
+      Save changes
+    </Button>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  align?: "start" | "center" | "end" | null;
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+  // Disables activation while keeping the button focusable and explaining why on focus or hover.
+  disabledReason?: string;
+  fullWidth?: boolean | null;
+  // How far around the button a press still counts. `control` (default) follows the density: the painted button, and
+  // at least 44px at touch density. `large` takes at least 44px at every density, for a small button that stands alone
+  // over other content, such as a carousel arrow. Leave it out where other controls sit within a few pixels.
+  hitArea?: "control" | "large";
+  // Shows a spinner in place of the leading icon and blocks activation while the action it started runs. The button
+  // keeps its accessible name and keyboard focus, and reports `aria-busy`.
+  loading?: boolean;
+  size?: "default" | "content" | "inline" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg" | null;
+  truncate?: boolean | null;
+  variant?: "plain" | "pad" | "default" | "outline" | "secondary" | "ghost" | "destructive" | "success" | "warning" | "link" | null;
+}
 ```
 
 ## Default component
@@ -54,7 +95,13 @@ Button
 ## Default args
 
 ```tsx
-{ children: "Save changes", onClick: fn() }
+{
+    children: (<>
+        <SaveIcon aria-hidden data-icon="inline-start"/>
+        Save changes
+      </>),
+    onClick: fn(),
+}
 ```
 
 ## Examples

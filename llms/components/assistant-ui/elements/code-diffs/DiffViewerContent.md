@@ -3,12 +3,26 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/DiffViewerContent
 Source: src/components/stories/assistant-ui/elements/code-diffs/DiffViewerContent.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/DiffViewerContent.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/code-diffs/DiffViewerContent.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { DiffViewerContent } from "@alexgorbatchev/shadcn/assistant-ui";
+import { DiffViewerContent } from "@alexgorbatchev/shadcn/assistant-ui/diff-viewer-content";
+```
+
+## React example
+
+```tsx
+import { DiffViewerContent } from "@alexgorbatchev/shadcn/assistant-ui/diff-viewer-content";
+
+export function Example() {
+  return (
+    <DiffViewerContent role="region" aria-label="Diff contents">
+      {"line one\nline two"}
+    </DiffViewerContent>
+  );
+}
 ```
 
 ## Default component

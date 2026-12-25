@@ -3,18 +3,57 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/OptionList
 Source: src/components/stories/assistant-ui/elements/states-settings/OptionList.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/OptionList.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/states-settings/OptionList.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { OptionList } from "@alexgorbatchev/shadcn/assistant-ui";
+import { OptionList } from "@alexgorbatchev/shadcn/assistant-ui/option-list";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { ArrowRightIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { OptionList } from "@alexgorbatchev/shadcn/assistant-ui/option-list";
+
+export function Example() {
+  return (
+    <OptionList
+      aria-label="Layout choice"
+      options={[
+        { id: "compact", label: "Compact", description: "Keep the page visible" },
+        { id: "wide", label: "Wide" },
+        { id: "disabled", label: "Unavailable", disabled: true },
+      ]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  options: readonly IOptionListOption[];
+  choice?: readonly string[];
+  // Leading icon of the confirm button; defaults to a check. Pass one that fits `confirmLabel`, such as an arrow for "Next".
+  confirmIcon?: ReactNode;
+  confirmLabel?: string;
+  defaultValue?: readonly string[];
+  maxSelections?: number;
+  minSelections?: number;
+  onConfirm?: ((ids: string[]) => void | Promise<void>);
+  selectionMode?: "multiple" | "single";
+  variant?: "embedded" | "surface";
+}
 ```
 
 ## Default component

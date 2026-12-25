@@ -3,12 +3,26 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/sources-research/WebPreview
 Source: src/components/stories/assistant-ui/elements/sources-research/WebPreview.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/sources-research/WebPreview.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/sources-research/WebPreview.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { WebPreview } from "@alexgorbatchev/shadcn/assistant-ui";
+import { WebPreview } from "@alexgorbatchev/shadcn/assistant-ui/web-preview";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  children: ReactNode;
+  loading: boolean;
+  origin: string;
+  onOpenExternal?: (() => void);
+  onReload?: (() => void);
+}
 ```
 
 ## Default component

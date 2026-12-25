@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/messaging/Marker
 Source: src/components/stories/messaging/Marker.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/messaging/Marker.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/messaging/Marker.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,35 @@ import { Marker, MarkerContent, MarkerIcon, Button, Spinner } from "@alexgorbatc
 import type { MouseEvent } from "react";
 import { useState } from "react";
 import { CheckIcon, GitBranchIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { Marker, MarkerIcon, MarkerContent } from "@alexgorbatchev/shadcn";
+import { GitBranchIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <Marker>
+      <MarkerIcon>
+        <GitBranchIcon />
+      </MarkerIcon>
+      <MarkerContent>Switched to a new branch</MarkerContent>
+    </Marker>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  variant?: "default" | "separator" | "border" | null;
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/HoverCard
 Source: src/components/stories/overlays/HoverCard.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/HoverCard.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/overlays/HoverCard.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,35 @@ import { HoverCard, HoverCardContent, HoverCardTrigger, DirectionProvider, Densi
 import { EyeIcon } from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import { HoverCard, HoverCardTrigger, HoverCardContent } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <HoverCard>
+      <HoverCardTrigger href="#profile" delay={0} closeDelay={0}>
+        Alex's profile
+      </HoverCardTrigger>
+      <HoverCardContent>
+        <p>Builds accessible component libraries.</p>
+      </HoverCardContent>
+    </HoverCard>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+}
 ```
 
 ## Default component

@@ -3,12 +3,41 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/MessageTiming
 Source: src/components/stories/assistant-ui/elements/conversations/MessageTiming.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/MessageTiming.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/MessageTiming.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { MessageTiming } from "@alexgorbatchev/shadcn/assistant-ui";
+import { MessageTiming } from "@alexgorbatchev/shadcn/assistant-ui/message-timing";
+```
+
+## React example
+
+```tsx
+import { MessageTiming } from "@alexgorbatchev/shadcn/assistant-ui/message-timing";
+
+export function Example() {
+  return (
+    <MessageTiming
+      stats={[
+        { label: "First token", value: "240ms" },
+        { label: "Speed", value: "42 tokens/s" },
+      ]}
+      streaming
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  stats: readonly ILabelValue[];
+  streaming?: boolean;
+}
 ```
 
 ## Default component

@@ -3,12 +3,45 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/media-voice/VoiceConversation
 Source: src/components/stories/assistant-ui/elements/media-voice/VoiceConversation.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/media-voice/VoiceConversation.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/media-voice/VoiceConversation.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { VoiceConversation } from "@alexgorbatchev/shadcn/assistant-ui";
+import { VoiceConversation } from "@alexgorbatchev/shadcn/assistant-ui/voice-conversation";
+```
+
+## React example
+
+```tsx
+import { VoiceConversation } from "@alexgorbatchev/shadcn/assistant-ui/voice-conversation";
+
+export function Example() {
+  return (
+    <VoiceConversation
+      mode="speaking"
+      amplitude={0.5}
+      transcript={[{ id: "one", role: "assistant", text: "Your workspace is ready" }]}
+      muted={false}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  amplitude: number;
+  mode: VoiceMode;
+  transcript: readonly IConversationTurn[];
+  muted?: boolean;
+  onEnd?: (() => void);
+  onInterrupt?: (() => void);
+  onToggleMute?: (() => void);
+}
 ```
 
 ## Default component

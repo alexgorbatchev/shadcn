@@ -3,12 +3,32 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/branding/ClaudeLogo
 Source: src/components/stories/assistant-ui/elements/branding/ClaudeLogo.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/branding/ClaudeLogo.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/branding/ClaudeLogo.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ClaudeLogo } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ClaudeLogo } from "@alexgorbatchev/shadcn/assistant-ui/claude-logo";
+```
+
+## React example
+
+```tsx
+import { ClaudeLogo } from "@alexgorbatchev/shadcn/assistant-ui/claude-logo";
+
+export function Example() {
+  return <ClaudeLogo />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  size?: "sm" | "md";
+}
 ```
 
 ## Default component

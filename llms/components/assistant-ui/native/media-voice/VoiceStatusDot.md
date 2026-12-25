@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/media-voice/VoiceStatusDot
 Source: src/components/stories/assistant-ui/native/media-voice/VoiceStatusDot.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/media-voice/VoiceStatusDot.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/media-voice/VoiceStatusDot.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { VoiceStatusDot } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { VoiceStatusDot } from "@alexgorbatchev/shadcn/assistant-ui/native/voice-status-dot";
 ```
 
 ## Default component

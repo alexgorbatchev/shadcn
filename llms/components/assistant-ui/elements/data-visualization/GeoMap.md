@@ -3,19 +3,63 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/GeoMap
 Source: src/components/stories/assistant-ui/elements/data-visualization/GeoMap.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/GeoMap.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/data-visualization/GeoMap.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { Button } from "@alexgorbatchev/shadcn";
-import { GeoMap } from "@alexgorbatchev/shadcn/assistant-ui";
+import { GeoMap } from "@alexgorbatchev/shadcn/assistant-ui/geo-map";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState, type ComponentProps, type ReactElement } from "react";
+```
+
+## React example
+
+```tsx
+import { GeoMap } from "@alexgorbatchev/shadcn/assistant-ui/geo-map";
+
+export function Example() {
+  return (
+    <GeoMap
+      places={[]}
+      routes={[]}
+      tileUrl="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Crect width='256' height='256' fill='lightgray'/%3E%3C/svg%3E"
+      attribution="Deterministic map fixture"
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  places: readonly IGeoMapPlace[];
+  // Provider attribution HTML for the map's attribution control; updating it keeps the map and its view.
+  attribution?: string;
+  // Geographic radius overlays, in meters; the initial view includes their full bounds.
+  circles?: readonly IGeoMapCircle[];
+  // Map height in pixels, or `fill` to fill the parent's height with the place list scrolling below the map.
+  height?: number | "fill";
+  onSelect?: ((id: string) => void);
+  // Reports the visible bounds after fitting, panning, or zooming, for viewport attribution.
+  onViewportChange?: ((viewport: IGeoMapViewport) => void);
+  routes?: readonly IGeoMapRoute[];
+  selectedId?: string;
+  // Show the selectable place list below the map.
+  showPlaces?: boolean;
+  theme?: "auto" | "dark" | "light";
+  // Leaflet URL template such as `/api/tiles/{z}/{x}/{y}`; relative same-origin proxy URLs work.
+  tileUrl?: string;
+  variant?: "default" | "embedded";
+}
 ```
 
 ## Default component

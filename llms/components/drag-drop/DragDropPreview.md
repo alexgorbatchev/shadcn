@@ -3,12 +3,33 @@
 Story: @alexgorbatchev/shadcn/components/drag-drop/DragDropPreview
 Source: src/components/stories/drag-drop/DragDropPreview.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/drag-drop/DragDropPreview.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/drag-drop/DragDropPreview.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { DragDropPreview } from "@alexgorbatchev/shadcn";
+```
+
+## React example
+
+```tsx
+import { DragDropPreview } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return <DragDropPreview labels={["First light"]} />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  labels: readonly string[];
+  maxItems?: number;
+}
 ```
 
 ## Default component

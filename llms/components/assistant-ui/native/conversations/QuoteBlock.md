@@ -3,12 +3,24 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/conversations/QuoteBlock
 Source: src/components/stories/assistant-ui/native/conversations/QuoteBlock.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/conversations/QuoteBlock.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/conversations/QuoteBlock.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { QuoteBlock } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { QuoteBlock } from "@alexgorbatchev/shadcn/assistant-ui/native/quote-block";
+```
+
+## React example
+
+```tsx
+import { QuoteBlock } from "@alexgorbatchev/shadcn/assistant-ui/native/quote-block";
+
+export function Example() {
+  return (
+    <QuoteBlock text="Selected content from the previous answer" messageId="previous" />
+  );
+}
 ```
 
 ## Default component

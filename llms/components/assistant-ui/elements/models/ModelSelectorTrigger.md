@@ -3,12 +3,23 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/models/ModelSelectorTrigger
 Source: src/components/stories/assistant-ui/elements/models/ModelSelectorTrigger.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/models/ModelSelectorTrigger.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/models/ModelSelectorTrigger.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ModelSelectorTrigger } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ModelSelectorTrigger } from "@alexgorbatchev/shadcn/assistant-ui/model-selector-trigger";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  size?: "default" | "sm" | "lg";
+  variant?: "outline" | "ghost" | "muted";
+}
 ```
 
 ## Default component

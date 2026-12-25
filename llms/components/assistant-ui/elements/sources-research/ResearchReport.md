@@ -3,12 +3,48 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/sources-research/ResearchReport
 Source: src/components/stories/assistant-ui/elements/sources-research/ResearchReport.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/sources-research/ResearchReport.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/sources-research/ResearchReport.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ResearchReport } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ResearchReport } from "@alexgorbatchev/shadcn/assistant-ui/research-report";
+```
+
+## React example
+
+```tsx
+import { ResearchReport } from "@alexgorbatchev/shadcn/assistant-ui/research-report";
+
+export function Example() {
+  return (
+    <ResearchReport
+      title="Workspace analysis"
+      sections={[
+        {
+          id: "one",
+          heading: "Dependencies",
+          state: "done",
+          sources: 2,
+          preview: "All dependencies are pinned.",
+        },
+      ]}
+      sourcesRead={2}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  sections: readonly IReportSection[];
+  sourcesRead: number;
+  title: string;
+}
 ```
 
 ## Default component

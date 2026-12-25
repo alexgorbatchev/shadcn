@@ -3,12 +3,45 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/QuotaBanner
 Source: src/components/stories/assistant-ui/elements/states-settings/QuotaBanner.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/QuotaBanner.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/states-settings/QuotaBanner.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { QuotaBanner } from "@alexgorbatchev/shadcn/assistant-ui";
+import { QuotaBanner } from "@alexgorbatchev/shadcn/assistant-ui/quota-banner";
+```
+
+## React example
+
+```tsx
+import { QuotaBanner } from "@alexgorbatchev/shadcn/assistant-ui/quota-banner";
+
+export function Example() {
+  return (
+    <QuotaBanner
+      used={98}
+      limit={100}
+      unit="requests"
+      resetsIn="2 hours"
+      upgradeLabel="Increase quota"
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  limit: number;
+  resetsIn: string;
+  unit: string;
+  upgradeLabel: string;
+  used: number;
+  onUpgrade?: (() => void);
+}
 ```
 
 ## Default component

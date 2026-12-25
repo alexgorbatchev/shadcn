@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/DiffViewer
 Source: src/components/stories/assistant-ui/elements/code-diffs/DiffViewer.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/DiffViewer.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/code-diffs/DiffViewer.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { DiffViewer } from "@alexgorbatchev/shadcn/assistant-ui";
+import { DiffViewer } from "@alexgorbatchev/shadcn/assistant-ui/diff-viewer";
 import { DensityProvider } from "@alexgorbatchev/shadcn";
 ```
 
@@ -16,6 +16,27 @@ import { DensityProvider } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { applyPatch } from "diff";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  className?: string;
+  copyable?: boolean;
+  maxCollapsedLines?: number;
+  newFile?: IDiffViewerInputFile;
+  oldFile?: IDiffViewerInputFile;
+  patch?: string;
+  showIcon?: boolean;
+  showLineNumbers?: boolean;
+  showStats?: boolean;
+  size?: "default" | "sm" | "lg" | null;
+  variant?: "default" | "ghost" | "muted" | null;
+  viewMode?: "split" | "unified";
+}
 ```
 
 ## Default component

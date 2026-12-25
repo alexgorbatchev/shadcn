@@ -3,12 +3,46 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/SharedConversation
 Source: src/components/stories/assistant-ui/elements/conversations/SharedConversation.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/SharedConversation.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/SharedConversation.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { SharedConversation } from "@alexgorbatchev/shadcn/assistant-ui";
+import { SharedConversation } from "@alexgorbatchev/shadcn/assistant-ui/shared-conversation";
+```
+
+## React example
+
+```tsx
+import { SharedConversation } from "@alexgorbatchev/shadcn/assistant-ui/shared-conversation";
+
+export function Example() {
+  return (
+    <SharedConversation
+      title="Workspace review"
+      sharedBy="Alex"
+      sharedAt="Today"
+      turns={[
+        { id: "user-turn", role: "user", text: "Inspect the source" },
+        { id: "assistant-turn", role: "assistant", text: "The source is ready." },
+      ]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  sharedAt: string;
+  sharedBy: string;
+  title: string;
+  turns: readonly IConversationTurn[];
+  onContinue?: (() => void);
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/LinkDialog
 Source: src/components/stories/overlays/LinkDialog.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/LinkDialog.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/overlays/LinkDialog.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,24 @@ import { Button, LinkDialog } from "@alexgorbatchev/shadcn";
 ```tsx
 import { UserPlusIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
+  // Names the dialog and what is shared, such as "Invitation link".
+  title: string;
+  url: string;
+  density?: Density;
+  description?: ReactNode;
+  // What the reader must know before closing, such as when the link expires or that it is shown only once.
+  note?: ReactNode;
+}
 ```
 
 ## Default component

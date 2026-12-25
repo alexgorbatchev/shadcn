@@ -3,12 +3,39 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/MessageQueue
 Source: src/components/stories/assistant-ui/elements/conversations/MessageQueue.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/MessageQueue.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/MessageQueue.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { MessageQueue } from "@alexgorbatchev/shadcn/assistant-ui";
+import { MessageQueue } from "@alexgorbatchev/shadcn/assistant-ui/message-queue";
+```
+
+## React example
+
+```tsx
+import { MessageQueue } from "@alexgorbatchev/shadcn/assistant-ui/message-queue";
+
+export function Example() {
+  return (
+    <MessageQueue
+      running="Reviewing the layout"
+      queued={[{ id: "keyboard", text: "Check the keyboard controls" }]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  queued: readonly IQueuedMessage[];
+  running: string;
+  onCancel?: ((id: string) => void);
+}
 ```
 
 ## Default component

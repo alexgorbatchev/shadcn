@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/navigation/ActionsMenu
 Source: src/components/stories/navigation/ActionsMenu.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/ActionsMenu.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/ActionsMenu.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,23 @@ import { Tree, TreeItem, useTree, syncDataLoaderFeature, hotkeysCoreFeature, sel
 ```tsx
 import { EllipsisIcon } from "lucide-react";
 import type { ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  items: ReactNode;
+  label: string;
+  children?: ReactNode;
+  contextTarget?: ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ContextMenuTriggerState>;
+  disabled?: boolean;
+  size?: "sm" | "icon-xs" | "icon-sm";
+  trigger?: ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, MenuTriggerState>;
+  variant?: "plain" | "pad" | "default" | "outline" | "secondary" | "ghost" | "destructive" | "success" | "warning" | "link" | null;
+}
 ```
 
 ## Default component

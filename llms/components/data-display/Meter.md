@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/Meter
 Source: src/components/stories/data-display/Meter.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Meter.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Meter.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,41 @@ import { Meter, MeterLabel, MeterValue, MeterTrack, MeterIndicator, Button } fro
 ```tsx
 import { PlusIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
+```
+
+## React example
+
+```tsx
+import {
+  Meter,
+  MeterLabel,
+  MeterValue,
+  MeterTrack,
+  MeterIndicator,
+} from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Meter value={100} tone="destructive">
+      <MeterLabel>Destination has insufficient space</MeterLabel>
+      <MeterValue />
+      <MeterTrack>
+        <MeterIndicator />
+      </MeterTrack>
+    </Meter>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  tone?: "default" | "destructive";
+}
 ```
 
 ## Default component

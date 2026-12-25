@@ -3,18 +3,40 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/models/ModelPicker
 Source: src/components/stories/assistant-ui/elements/models/ModelPicker.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/models/ModelPicker.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/models/ModelPicker.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ModelPicker } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ModelPicker } from "@alexgorbatchev/shadcn/assistant-ui/model-picker";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import { ModelPicker } from "@alexgorbatchev/shadcn/assistant-ui/model-picker";
+
+export function Example() {
+  return <ModelPicker models={[]} selectedId="fast" />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  models: readonly IPickableModel[];
+  selectedId: string;
+  onSelect?: ((id: string) => void);
+}
 ```
 
 ## Default component

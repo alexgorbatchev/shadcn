@@ -3,18 +3,34 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/FeedbackDialog
 Source: src/components/stories/assistant-ui/elements/states-settings/FeedbackDialog.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/FeedbackDialog.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/states-settings/FeedbackDialog.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { FeedbackDialog } from "@alexgorbatchev/shadcn/assistant-ui";
+import { FeedbackDialog } from "@alexgorbatchev/shadcn/assistant-ui/feedback-dialog";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  note: string;
+  reasons: readonly string[];
+  selected: readonly string[];
+  sent: boolean;
+  onNoteChange?: ((note: string) => void);
+  onSubmit?: (() => void);
+  onToggleReason?: ((reason: string) => void);
+}
 ```
 
 ## Default component

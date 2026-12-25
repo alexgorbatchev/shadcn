@@ -5,12 +5,30 @@ Heading renders `h1`–`h6` from the required `level` so the document outline st
 Story: @alexgorbatchev/shadcn/components/data-display/Heading
 Source: src/components/stories/data-display/Heading.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Heading.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Heading.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { Heading } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Document outline level; it selects the `h1`–`h6` element.
+  level: HeadingLevel;
+  density?: Density;
+  // Visual size, independent of the outline level. Defaults by level.
+  size?: HeadingSize;
+  // Text colour. `destructive` marks a heading whose section needs attention, such as an unanswered required question
+  // after a failed submit; pair it with an accessible description, because colour alone carries no meaning.
+  tone?: HeadingTone;
+  truncate?: boolean;
+}
 ```
 
 ## Default component

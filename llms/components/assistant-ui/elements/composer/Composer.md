@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/Composer
 Source: src/components/stories/assistant-ui/elements/composer/Composer.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/Composer.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/Composer.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { Composer } from "@alexgorbatchev/shadcn/assistant-ui";
+import { Composer } from "@alexgorbatchev/shadcn/assistant-ui/composer";
 ```
 
 ## Default component

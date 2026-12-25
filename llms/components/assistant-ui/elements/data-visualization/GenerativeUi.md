@@ -3,12 +3,41 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/GenerativeUi
 Source: src/components/stories/assistant-ui/elements/data-visualization/GenerativeUi.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/GenerativeUi.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/data-visualization/GenerativeUi.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { GenerativeUi } from "@alexgorbatchev/shadcn/assistant-ui";
+import { GenerativeUi } from "@alexgorbatchev/shadcn/assistant-ui/generative-ui";
+```
+
+## React example
+
+```tsx
+import { GenerativeUi } from "@alexgorbatchev/shadcn/assistant-ui/generative-ui";
+
+export function Example() {
+  return (
+    <GenerativeUi
+      node={{
+        _type: "Markdown",
+        value:
+          "## Release notes\n\n- **Verified** rendering\n- [Guide](https://example.com/guide)",
+      }}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  node: unknown;
+  context?: GenerativeUIRenderContext;
+}
 ```
 
 ## Default component

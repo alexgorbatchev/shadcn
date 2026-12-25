@@ -3,12 +3,37 @@
 Story: @alexgorbatchev/shadcn/components/data-display/TextDiff
 Source: src/components/stories/data-display/TextDiff.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/TextDiff.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/TextDiff.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { TextDiff } from "@alexgorbatchev/shadcn/text-diff";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // The later text.
+  after: string;
+  // The earlier text.
+  before: string;
+  // Names the later text, such as "Proposed"; defaults to "After".
+  afterLabel?: string;
+  // Names the earlier text, such as "Current"; defaults to "Before".
+  beforeLabel?: string;
+  // Unchanged lines kept around each change; longer unchanged runs fold behind a button. Defaults to 3. `Infinity` keeps
+  // every line, so nothing folds and no button shows.
+  contextLines?: number;
+  showLineNumbers?: boolean;
+  // The narrowest own width, in pixels, that shows the versions side by side in `auto` mode; defaults to 560.
+  splitMinWidth?: number;
+  // `auto` (default) shows the versions side by side from `splitMinWidth` of its own width and stacked below it.
+  viewMode?: TextDiffViewMode;
+}
 ```
 
 ## Default component

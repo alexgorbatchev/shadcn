@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/ReviewList
 Source: src/components/stories/data-display/ReviewList.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/ReviewList.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/ReviewList.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,23 @@ import { ReviewList, type IReviewListRow, Button } from "@alexgorbatchev/shadcn"
 ```tsx
 import { InfoIcon, PlayIcon, SquareIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  // Sets the inclusion of these rows; a range or Mod+A changes several at once.
+  onIncludedChange: (ids: readonly string[], isIncluded: boolean) => void;
+  rows: readonly IReviewListRow[];
+  // Holds inclusion changes and describes why, while keeping the list navigable.
+  disabledReason?: string;
+  // Shows or hides a row's children: Enter on the row or its disclosure. The consumer drops hidden rows.
+  onExpandedChange?: ((id: string, isExpanded: boolean) => void);
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/Questionnaire
 Source: src/components/stories/forms/Questionnaire.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/Questionnaire.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/Questionnaire.stories.tsx)
 
 ## Public imports
 
@@ -18,6 +18,17 @@ import { Button, DensityProvider, Dialog, DialogClose, DialogContent, DialogDesc
 import type { ComponentProps, ReactElement } from "react";
 import { useId, useMemo, useState } from "react";
 import { z } from "zod";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+}
 ```
 
 ## Default component

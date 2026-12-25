@@ -5,12 +5,38 @@ AudioPlayer plays an audio file with a seek bar and its position. Import it from
 Story: @alexgorbatchev/shadcn/components/media/AudioPlayer
 Source: src/components/stories/media/AudioPlayer.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/media/AudioPlayer.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/media/AudioPlayer.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { AudioPlayer } from "@alexgorbatchev/shadcn";
+import { AudioPlayer } from "@alexgorbatchev/shadcn/assistant-ui/audio-player";
+```
+
+## React example
+
+```tsx
+import { AudioPlayer } from "@alexgorbatchev/shadcn/assistant-ui/audio-player";
+
+export function Example() {
+  return <AudioPlayer src="data:audio/mpeg;base64,broken" title="Narration" />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  src: string;
+  artwork?: string;
+  // The URL of a WebVTT captions track, for assistive technology and the media session.
+  captions?: string;
+  // The length to show until the file's own is known.
+  durationMs?: number;
+  title?: string;
+}
 ```
 
 ## Default component

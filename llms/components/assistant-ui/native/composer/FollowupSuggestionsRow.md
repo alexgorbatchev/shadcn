@@ -3,12 +3,13 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/composer/FollowupSuggestionsRow
 Source: src/components/stories/assistant-ui/native/composer/FollowupSuggestionsRow.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/composer/FollowupSuggestionsRow.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/composer/FollowupSuggestionsRow.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ThreadFollowupSuggestions, Thread } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { ThreadFollowupSuggestions } from "@alexgorbatchev/shadcn/assistant-ui/native/followup-suggestions-row";
+import { Thread } from "@alexgorbatchev/shadcn/assistant-ui/native/thread";
 ```
 
 ## Default component

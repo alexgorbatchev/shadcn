@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/Avatar
 Source: src/components/stories/data-display/Avatar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Avatar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Avatar.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,34 @@ import { Button, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownM
 ```tsx
 import type { ComponentProps } from "react";
 import { PlusIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { Avatar, AvatarImage, AvatarFallback } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Avatar>
+      <AvatarImage src="data:image/png;base64,invalid" alt="Alex" />
+      <AvatarFallback>AG</AvatarFallback>
+    </Avatar>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  shape?: "circle" | "square";
+  // `control` follows the density and stays clear of the border of the button it is in.
+  size?: "default" | "control" | "sm" | "lg" | "preview" | "full";
+}
 ```
 
 ## Default component

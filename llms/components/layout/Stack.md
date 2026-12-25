@@ -5,7 +5,7 @@ Stack arranges children along one axis without consumer classes. `gap` and `padd
 Story: @alexgorbatchev/shadcn/components/layout/Stack
 Source: src/components/stories/layout/Stack.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/Stack.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/Stack.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,44 @@ import { Badge, Button, Heading, ScrollArea, Stack, Text } from "@alexgorbatchev
 
 ```tsx
 import { CheckIcon, DownloadIcon, RefreshCwIcon, UserPlusIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { Stack, Heading, Text } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Stack gap="panel" render={<section aria-label="Profile" />}>
+      <Heading level={2}>Profile</Heading>
+      <Text tone="muted">Shown to everyone in the workspace.</Text>
+      <Text>Members see your name and avatar.</Text>
+    </Stack>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Cross-axis alignment of the children.
+  align?: StackAlign;
+  density?: Density;
+  // Main axis; pass breakpoint values, such as `{ base: "vertical", md: "horizontal" }`, to change it responsively.
+  direction?: ResponsiveValue<StackDirection>;
+  gap?: LayoutSpacing;
+  // Take the remaining space of a parent Stack; content may shrink below its intrinsic size.
+  grow?: boolean;
+  height?: LayoutHeight;
+  // Main-axis distribution of the children.
+  justify?: StackJustify;
+  padding?: LayoutSpacing;
+  wrap?: boolean;
+}
 ```
 
 ## Default component

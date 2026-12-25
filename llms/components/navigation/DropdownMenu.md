@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/navigation/DropdownMenu
 Source: src/components/stories/navigation/DropdownMenu.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/DropdownMenu.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/DropdownMenu.stories.tsx)
 
 ## Public imports
 
@@ -29,6 +29,46 @@ import {
   TrashIcon,
   WalletIcon,
 } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  Button,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+} from "@alexgorbatchev/shadcn";
+import { MenuIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="outline" />}>
+        <MenuIcon data-icon="inline-start" />
+        Choose a workspace action
+      </DropdownMenuTrigger>
+      <DropdownMenuContent width="anchor">
+        <DropdownMenuGroup>
+          <DropdownMenuItem>Open</DropdownMenuItem>
+        </DropdownMenuGroup>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+}
 ```
 
 ## Default component

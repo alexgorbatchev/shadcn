@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/feedback/Sonner
 Source: src/components/stories/feedback/Sonner.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/Sonner.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/feedback/Sonner.stories.tsx)
 
 ## Public imports
 
@@ -26,6 +26,20 @@ import {
   XIcon,
 } from "lucide-react";
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+  // Render the notifications section as a polite live region. Defaults to true. Pass false when the
+  // application announces each toast through its own live region, so screen readers hear it once.
+  live?: boolean;
+}
 ```
 
 ## Default component

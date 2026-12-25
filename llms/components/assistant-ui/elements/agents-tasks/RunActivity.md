@@ -3,12 +3,32 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/agents-tasks/RunActivity
 Source: src/components/stories/assistant-ui/elements/agents-tasks/RunActivity.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/agents-tasks/RunActivity.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/agents-tasks/RunActivity.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { RunActivity } from "@alexgorbatchev/shadcn/assistant-ui";
+import { RunActivity } from "@alexgorbatchev/shadcn/assistant-ui/run-activity";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  entries: readonly RunActivityEntry[];
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
+  status: RunActivityStatus;
+  statusLabel: string;
+  // Pending decisions and recovery controls remain outside the disclosure.
+  attention?: ReactNode;
+  // Final-answer content remains outside the disclosure.
+  children?: ReactNode;
+  // Formatted from the caller's persisted run timing.
+  durationLabel?: ReactNode;
+}
 ```
 
 ## Default component

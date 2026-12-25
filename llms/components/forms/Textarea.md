@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/Textarea
 Source: src/components/stories/forms/Textarea.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/Textarea.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/Textarea.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,37 @@ import { Textarea, Field, FieldGroup, FieldLabel, FieldDescription, FieldError, 
 
 ```tsx
 import { useId, useState } from "react";
+```
+
+## React example
+
+```tsx
+import { Input, Textarea } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <div className="flex w-80 flex-col gap-2">
+      <Input aria-label="Reference input" />
+      <Textarea aria-label="Note" startHeight="line" placeholder="Notes…" />
+    </div>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  // Grow with the content up to 18rem, then scroll, so controls after a long text stay in view.
+  bounded?: boolean;
+  density?: Density;
+  // How tall the field starts: `default` leaves room for a few lines; `line` starts one line tall, as tall as an
+  // input, and grows as text is typed, for short answers that may run long, such as a note.
+  startHeight?: "default" | "line";
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/ImagePicker
 Source: src/components/stories/forms/ImagePicker.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/ImagePicker.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/ImagePicker.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,22 @@ import { ImagePicker } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { useState, type ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  onClear: () => void;
+  onFileChange: (file: File) => void;
+  analytics?: false | IAnalyticsOptions;
+  disabled?: boolean;
+  file?: File | null;
+  src?: string;
+}
 ```
 
 ## Default component

@@ -5,13 +5,28 @@ Import from `@alexgorbatchev/shadcn/image-viewer`. Outlines a region over an ima
 Story: @alexgorbatchev/shadcn/components/data-display/ImageRegionMarker
 Source: src/components/stories/data-display/ImageRegionMarker.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/ImageRegionMarker.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/ImageRegionMarker.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { Button } from "@alexgorbatchev/shadcn";
 import { ImageRegionMarker, ImageRegionMarkerBadge } from "@alexgorbatchev/shadcn/image-viewer";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Emphasizes the currently focused or stepped-to marker above its siblings.
+  active?: boolean;
+  // The region's box inside the positioned image box. Lets consumers place the marker without passing `style`.
+  region?: IImageRegionBox;
+  // Which kind of region the marker outlines. Defaults to `comment`.
+  variant?: ImageRegionMarkerVariant;
+}
 ```
 
 ## Default component

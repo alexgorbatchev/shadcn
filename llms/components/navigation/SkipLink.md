@@ -5,12 +5,29 @@ SkipLink is the first Tab stop: a link to the main content that stays hidden unt
 Story: @alexgorbatchev/shadcn/components/navigation/SkipLink
 Source: src/components/stories/navigation/SkipLink.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/SkipLink.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/SkipLink.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { SkipLink } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // The id of the element to skip to. Pass `onClick` as well when the app moves focus itself.
+  targetId: string;
+  align?: "start" | "center" | "end" | null;
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+  fullWidth?: boolean | null;
+  hitArea?: "control" | "large" | null;
+  truncate?: boolean | null;
+}
 ```
 
 ## Default component

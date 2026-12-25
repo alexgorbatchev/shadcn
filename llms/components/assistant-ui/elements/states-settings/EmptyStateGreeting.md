@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/EmptyStateGreeting
 Source: src/components/stories/assistant-ui/elements/states-settings/EmptyStateGreeting.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/EmptyStateGreeting.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/states-settings/EmptyStateGreeting.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { EmptyStateGreeting } from "@alexgorbatchev/shadcn/assistant-ui";
+import { EmptyStateGreeting } from "@alexgorbatchev/shadcn/assistant-ui/empty-state-greeting";
 ```
 
 ## Default component

@@ -3,12 +3,50 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/DiffViewerHeader
 Source: src/components/stories/assistant-ui/elements/code-diffs/DiffViewerHeader.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/DiffViewerHeader.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/code-diffs/DiffViewerHeader.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { DiffViewerHeader } from "@alexgorbatchev/shadcn/assistant-ui";
+import { DiffViewerHeader } from "@alexgorbatchev/shadcn/assistant-ui/diff-viewer-header";
+```
+
+## React example
+
+```tsx
+import { DiffViewerHeader } from "@alexgorbatchev/shadcn/assistant-ui/diff-viewer-header";
+
+export function Example() {
+  return (
+    <DiffViewerHeader
+      oldName="before.ts"
+      newName="after.ts"
+      additions={1}
+      deletions={2}
+      showIcon
+      copyText="changed lines"
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  additions?: number;
+  // Shown between the counts and the copy button, such as how many hunks are kept.
+  children?: ReactNode;
+  copyable?: boolean;
+  copyText?: string;
+  deletions?: number;
+  newName?: string;
+  oldName?: string;
+  showIcon?: boolean;
+  showStats?: boolean;
+}
 ```
 
 ## Default component

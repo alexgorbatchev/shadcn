@@ -3,12 +3,54 @@
 Story: @alexgorbatchev/shadcn/components/forms/Stepper
 Source: src/components/stories/forms/Stepper.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/Stepper.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/Stepper.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { Stepper, StepperList, StepperTrigger, StepperIndicator, StepperContent } from "@alexgorbatchev/shadcn";
+```
+
+## React example
+
+```tsx
+import {
+  Stepper,
+  StepperList,
+  StepperTrigger,
+  StepperIndicator,
+  StepperContent,
+} from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Stepper defaultValue="profile">
+      <StepperList aria-label="Onboarding steps">
+        <StepperTrigger value="profile">
+          <StepperIndicator completed>1</StepperIndicator>Profile
+        </StepperTrigger>
+        <StepperTrigger value="workspace">
+          <StepperIndicator>2</StepperIndicator>Workspace
+        </StepperTrigger>
+        <StepperTrigger value="review" disabled>
+          <StepperIndicator>3</StepperIndicator>Review
+        </StepperTrigger>
+      </StepperList>
+      <StepperContent value="profile">Set up your profile.</StepperContent>
+      <StepperContent value="workspace">Configure your workspace.</StepperContent>
+    </Stepper>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+}
 ```
 
 ## Default component

@@ -3,12 +3,36 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/models/ModelSelector
 Source: src/components/stories/assistant-ui/native/models/ModelSelector.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/models/ModelSelector.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/models/ModelSelector.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ModelSelector, Thread } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { ModelSelector } from "@alexgorbatchev/shadcn/assistant-ui/native/model-selector";
+import { Thread } from "@alexgorbatchev/shadcn/assistant-ui/native/thread";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  models: readonly ModelOption[];
+  align?: Align;
+  defaultEffort?: string;
+  defaultOpen?: boolean;
+  defaultValue?: string;
+  effort?: string;
+  onEffortChange?: ((effort: string) => void);
+  onOpenChange?: ((open: boolean) => void);
+  onValueChange?: ((value: string) => void);
+  open?: boolean;
+  searchable?: boolean;
+  size?: "default" | "sm" | "lg";
+  value?: string;
+  variant?: "outline" | "ghost" | "muted";
+}
 ```
 
 ## Default component

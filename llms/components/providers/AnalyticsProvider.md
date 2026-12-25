@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/providers/AnalyticsProvider
 Source: src/components/stories/providers/AnalyticsProvider.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/AnalyticsProvider.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/providers/AnalyticsProvider.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,20 @@ import { Button, Input } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { CheckIcon, PlayIcon } from "lucide-react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  children: ReactNode;
+  transport: IAnalyticsTransport;
+  enabled?: boolean;
+  filter?: ((event: UIAnalyticsEvent) => boolean);
+  onError?: ((error: unknown) => void);
+}
 ```
 
 ## Default component

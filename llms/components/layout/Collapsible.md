@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/layout/Collapsible
 Source: src/components/stories/layout/Collapsible.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/Collapsible.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/Collapsible.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,40 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger, Button, Card, Card
 ```tsx
 import { useId, useState } from "react";
 import { ChevronDownIcon, ChevronsUpDownIcon, FolderIcon, InfoIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import {
+  Collapsible,
+  CollapsibleTrigger,
+  Button,
+  CollapsibleContent,
+} from "@alexgorbatchev/shadcn";
+import { InfoIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <Collapsible>
+      <CollapsibleTrigger render={<Button variant="outline" />}>
+        <InfoIcon data-icon="inline-start" />
+        Shipping details
+      </CollapsibleTrigger>
+      <CollapsibleContent>Delivery takes 3–5 business days.</CollapsibleContent>
+    </Collapsible>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+}
 ```
 
 ## Default component

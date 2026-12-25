@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/layout/PageIntro
 Source: src/components/stories/layout/PageIntro.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/PageIntro.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/PageIntro.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,30 @@ import { PageIntro, Button } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { BookmarkIcon, CalendarIcon, HeartIcon, PlusIcon, SparklesIcon } from "lucide-react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // One inviting sentence on what this page is for.
+  description: ReactNode;
+  title: string;
+  actions?: ReactNode;
+  density?: Density;
+  // Context above the page title without introducing another heading.
+  eyebrow?: ReactNode;
+  // Props for the title's `h1`, such as a `ref` and `tabIndex={-1}` so the app can move focus to it.
+  headingProps?: Omit<DetailedHTMLProps<HTMLAttributes<HTMLHeadingElement>, HTMLHeadingElement>, "children">;
+  // Short items naming what people can do here, laid out in as many columns as the intro's width allows.
+  highlights?: readonly PageIntroHighlight[];
+  // Decorative mark for the page; hidden from assistive technology.
+  icon?: ReactNode;
+  // The title's visual size. Defaults to `2xl`; match the app's page titles with a display size such as `3xl`.
+  titleSize?: HeadingSize;
+}
 ```
 
 ## Default component

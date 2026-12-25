@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/Toggle
 Source: src/components/stories/actions/Toggle.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/actions/Toggle.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/actions/Toggle.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,29 @@ import { Toggle } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { BookmarkIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { Toggle } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return <Toggle aria-label="Bold">Bold</Toggle>;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+  size?: "default" | "sm" | "lg" | "icon" | "icon-sm" | null;
+  variant?: "default" | "outline" | null;
+}
 ```
 
 ## Default component

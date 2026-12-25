@@ -3,18 +3,63 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/CommandPalette
 Source: src/components/stories/assistant-ui/elements/composer/CommandPalette.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/CommandPalette.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/CommandPalette.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { CommandPalette } from "@alexgorbatchev/shadcn/assistant-ui";
+import { CommandPalette } from "@alexgorbatchev/shadcn/assistant-ui/command-palette";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import { CommandPalette } from "@alexgorbatchev/shadcn/assistant-ui/command-palette";
+
+export function Example() {
+  return (
+    <CommandPalette
+      commands={[
+        {
+          id: "new",
+          label: "New conversation",
+          group: "Conversations",
+          keys: ["Ctrl", "N"],
+        },
+        { id: "export", label: "Export conversation", group: "Conversations", keys: [] },
+        {
+          id: "settings",
+          label: "Open settings",
+          group: "Settings",
+          keys: ["Ctrl", ","],
+        },
+      ]}
+      query="missing"
+      activeId="new"
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  activeId: string;
+  commands: readonly IPaletteCommand[];
+  query: string;
+  onActiveChange?: ((id: string) => void);
+  onQueryChange?: ((query: string) => void);
+  onRun?: ((id: string) => void);
+}
 ```
 
 ## Default component

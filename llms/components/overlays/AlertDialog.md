@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/AlertDialog
 Source: src/components/stories/overlays/AlertDialog.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/AlertDialog.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/overlays/AlertDialog.stories.tsx)
 
 ## Public imports
 
@@ -33,6 +33,48 @@ import {
   UserIcon,
   XIcon,
 } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import {
+  AlertDialog,
+  AlertDialogTrigger,
+  Button,
+  AlertDialogContent,
+  AlertDialogTitle,
+  AlertDialogCancel,
+} from "@alexgorbatchev/shadcn";
+import { CheckIcon, XIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger disabled render={<Button />}>
+        <CheckIcon data-icon="inline-start" />
+        Unavailable confirmation
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogTitle>Unavailable confirmation</AlertDialogTitle>
+        <AlertDialogCancel>
+          <XIcon data-icon="inline-start" />
+          Cancel
+        </AlertDialogCancel>
+      </AlertDialogContent>
+    </AlertDialog>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+}
 ```
 
 ## Default component

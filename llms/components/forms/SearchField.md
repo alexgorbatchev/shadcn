@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/SearchField
 Source: src/components/stories/forms/SearchField.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/SearchField.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/SearchField.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,26 @@ import { SearchField } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Names the field, such as "Search threads".
+  label: string;
+  // Called with the new text, and with an empty string when it is cleared.
+  onValueChange: (value: string) => void;
+  value: string;
+  analytics?: false | IAnalyticsOptions;
+  // Classes of the whole field, such as its width.
+  className?: string;
+  // Names the button that empties the field; defaults to "Clear search".
+  clearLabel?: string;
+  density?: Density;
+}
 ```
 
 ## Default component

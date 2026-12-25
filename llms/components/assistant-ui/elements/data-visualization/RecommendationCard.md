@@ -5,13 +5,39 @@ RecommendationCard presents one suggestion. Each action renders only when its ha
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/RecommendationCard
 Source: src/components/stories/assistant-ui/elements/data-visualization/RecommendationCard.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/RecommendationCard.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/data-visualization/RecommendationCard.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { RecommendationCard } from "@alexgorbatchev/shadcn/assistant-ui";
+import { RecommendationCard } from "@alexgorbatchev/shadcn/assistant-ui/recommendation-card";
 import { DensityProvider } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  acceptedLabel: string;
+  children: ReactNode;
+  question: string;
+  state: RecommendationState;
+  acceptLabel?: string;
+  alternativesLabel?: string;
+  // Confidence text beside the indicator; omit it to hide the indicator.
+  confidenceLabel?: string;
+  // Span the container's width instead of the compact card width.
+  fullWidth?: boolean;
+  // Each action renders only when its handler is supplied.
+  onAccept?: (() => void);
+  onAlternatives?: (() => void);
+  onReject?: (() => void);
+  // Receipt shown in the `rejected` state.
+  rejectedLabel?: string;
+  rejectLabel?: string;
+}
 ```
 
 ## Default component

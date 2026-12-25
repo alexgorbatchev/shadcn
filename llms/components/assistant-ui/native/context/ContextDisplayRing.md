@@ -3,12 +3,24 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/context/ContextDisplayRing
 Source: src/components/stories/assistant-ui/native/context/ContextDisplayRing.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/context/ContextDisplayRing.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/context/ContextDisplayRing.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ContextDisplayRing } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { ContextDisplayRing } from "@alexgorbatchev/shadcn/assistant-ui/native/context-display-ring";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  modelContextWindow: number;
+  side?: "top" | "bottom" | "left" | "right";
+  usage?: TokenUsage;
+}
 ```
 
 ## Default component

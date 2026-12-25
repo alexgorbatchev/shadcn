@@ -3,12 +3,23 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerAttachmentChip
 Source: src/components/stories/assistant-ui/elements/composer/ComposerAttachmentChip.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/ComposerAttachmentChip.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/ComposerAttachmentChip.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ComposerAttachmentChip } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ComposerAttachmentChip } from "@alexgorbatchev/shadcn/assistant-ui/composer-attachment-chip";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  attachment: IComposerAttachment;
+  onRemove?: ((name: string) => void);
+}
 ```
 
 ## Default component

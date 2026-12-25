@@ -5,12 +5,42 @@ AudioClipButton plays a short clip and stops it again, for rows and lists. Nothi
 Story: @alexgorbatchev/shadcn/components/media/AudioClipButton
 Source: src/components/stories/media/AudioClipButton.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/media/AudioClipButton.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/media/AudioClipButton.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { AudioClipButton } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // What plays, completing the button's accessible name: "clip of Voice 2" is read as "Play clip of Voice 2".
+  label: string;
+  // The clip's URL, or a function that gets it. Nothing is requested before the first press. What the function returns
+  // is kept while the button is mounted, and a failed one runs again on the next press.
+  src: string | AudioClipLoader;
+  analytics?: false | IAnalyticsOptions;
+  // The URL of a WebVTT captions track, for assistive technology and the media session.
+  captions?: string;
+  density?: Density;
+  // The clip's length.
+  durationMs?: number;
+  // Replaces the message shown when the clip cannot be loaded or played.
+  errorMessage?: AudioClipErrorMessage;
+  // Shows `durationMs` after the button.
+  showDuration?: boolean;
+  size?: "default" | "content" | "inline" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg" | null;
+  // Plays only the stretch that starts here and lasts `durationMs`, for a clip inside a longer file.
+  startMs?: number;
+  // Shows "Play" and this beside the icon, such as "sample". The icon stands alone without it.
+  text?: string;
+  variant?: "plain" | "pad" | "default" | "outline" | "secondary" | "ghost" | "destructive" | "success" | "warning" | "link" | null;
+}
 ```
 
 ## Default component

@@ -7,6 +7,8 @@ type ScrollAreaProps = ScrollAreaPrimitive.Root.Props & IDensityProps & {
     grow?: boolean;
 };
 declare function ScrollArea({ density, className, children, scrollbars, grow, ...props }: ScrollAreaProps): ReactElement;
+/** Wrap content that changes size to update the scrollbars before the user scrolls. */
+declare function ScrollAreaContent(props: ScrollAreaPrimitive.Content.Props): ReactElement;
 type ScrollBarProps = ScrollAreaPrimitive.Scrollbar.Props & IDensityProps;
 declare function ScrollBar({ density, className, orientation, ...props }: ScrollBarProps): ReactElement;
-export { ScrollArea, ScrollBar };
+export { ScrollArea, ScrollAreaContent, ScrollBar };

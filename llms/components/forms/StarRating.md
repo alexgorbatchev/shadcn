@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/StarRating
 Source: src/components/stories/forms/StarRating.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/StarRating.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/StarRating.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,36 @@ import { StarRating } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { useState, type ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  onValueChange: (value: number) => void;
+  value: number;
+  analytics?: false | IAnalyticsOptions;
+  // A confirmed rating is saving; the stars stay enabled and keep focus, and announce that they are busy.
+  busy?: boolean;
+  // Whether Unrated is offered; turn it off where clearing a rating is a separate, confirmed action.
+  clearable?: boolean;
+  // When a rating is written. `change` (the default) reports every move, including arrow keys. `confirm` lets arrow
+  // keys move a draft and reports it once, on Enter, Space, a click or leaving the stars, so a rating that saves on
+  // change is never written by the first arrow press.
+  commit?: "change" | "confirm";
+  density?: Density;
+  disabled?: boolean;
+  // Whether the stars take a tab stop. Turn it off where the rating is a pointer affordance of a larger keyboard
+  // target, such as a data-grid row that rates its track with its own keys.
+  focusable?: boolean;
+  // In `confirm` mode, called when the current rating is chosen again, such as a click on the lit last star.
+  onReselect?: ((value: number) => void);
+  // Shows the rating without letting it change. Unlike `disabled`, nothing fades.
+  readOnly?: boolean;
+}
 ```
 
 ## Default component

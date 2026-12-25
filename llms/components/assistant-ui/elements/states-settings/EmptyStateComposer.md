@@ -3,12 +3,36 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/EmptyStateComposer
 Source: src/components/stories/assistant-ui/elements/states-settings/EmptyStateComposer.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/EmptyStateComposer.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/states-settings/EmptyStateComposer.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { EmptyStateComposer } from "@alexgorbatchev/shadcn/assistant-ui";
+import { EmptyStateComposer } from "@alexgorbatchev/shadcn/assistant-ui/empty-state-composer";
+```
+
+## React example
+
+```tsx
+import { EmptyStateComposer } from "@alexgorbatchev/shadcn/assistant-ui/empty-state-composer";
+
+export function Example() {
+  return <EmptyStateComposer placeholder="Ask about the workspace" />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  placeholder: string;
+  defaultValue?: string;
+  onSend?: ((value: string) => void);
+  onValueChange?: ((value: string) => void);
+  value?: string;
+}
 ```
 
 ## Default component

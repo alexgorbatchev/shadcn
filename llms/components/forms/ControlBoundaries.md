@@ -5,7 +5,7 @@ Every interactive control's resting boundary, and every pressed toggle's state, 
 Story: @alexgorbatchev/shadcn/components/forms/ControlBoundaries
 Source: src/components/stories/forms/ControlBoundaries.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/ControlBoundaries.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/ControlBoundaries.stories.tsx)
 
 ## Public imports
 

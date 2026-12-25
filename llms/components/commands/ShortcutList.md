@@ -3,12 +3,27 @@
 Story: @alexgorbatchev/shadcn/components/commands/ShortcutList
 Source: src/components/stories/commands/ShortcutList.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/commands/ShortcutList.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/commands/ShortcutList.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { CommandButton, ShortcutEditor, ShortcutList, ShortcutListPanel } from "@alexgorbatchev/shadcn/shortcuts";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Settings to show above the list, after the switch for single-key shortcuts.
+  children?: ReactNode;
+  group?: string;
+  // The shortcuts that open the list. Defaults to `?` and `Mod+/`.
+  shortcuts?: readonly string[];
+  title?: string;
+}
 ```
 
 ## Default component

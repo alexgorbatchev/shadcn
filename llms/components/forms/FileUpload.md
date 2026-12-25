@@ -3,12 +3,44 @@
 Story: @alexgorbatchev/shadcn/components/forms/FileUpload
 Source: src/components/stories/forms/FileUpload.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/FileUpload.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/FileUpload.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { FileUpload } from "@alexgorbatchev/shadcn/file-upload";
+```
+
+## React example
+
+```tsx
+import { FileUpload } from "@alexgorbatchev/shadcn/file-upload";
+
+export function Example() {
+  return (
+    <FileUpload
+      label="Attachments"
+      description="Text files, up to 10 bytes each."
+      accept={{ "text/plain": [".txt"] }}
+      maxSize={10}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  analytics?: false | IAnalyticsOptions;
+  children?: ReactNode;
+  density?: Density;
+  description?: ReactNode;
+  name?: string;
+}
 ```
 
 ## Default component

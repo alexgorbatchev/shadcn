@@ -3,18 +3,35 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/tools-approvals/ToolTimeline
 Source: src/components/stories/assistant-ui/elements/tools-approvals/ToolTimeline.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/tools-approvals/ToolTimeline.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/tools-approvals/ToolTimeline.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ToolTimeline } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ToolTimeline } from "@alexgorbatchev/shadcn/assistant-ui/tool-timeline";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { FileTextIcon } from "lucide-react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  activeLabel: string;
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
+  restingLabel: string;
+  stats: ITimelineStat[];
+  steps: readonly ITimelineStep[];
+  streaming: boolean;
+  visibleSteps: number;
+}
 ```
 
 ## Default component

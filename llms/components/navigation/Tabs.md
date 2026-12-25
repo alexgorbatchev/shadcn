@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/navigation/Tabs
 Source: src/components/stories/navigation/Tabs.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/Tabs.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/Tabs.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,39 @@ import { DirectionProvider, Button, Input, Card, CardHeader, CardTitle, CardDesc
 ```tsx
 import { useState } from "react";
 import { AppWindowIcon, BanIcon, CodeIcon, Trash2Icon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Tabs defaultValue="overview">
+      <TabsList aria-label="Project sections">
+        <TabsTrigger value="overview">Overview</TabsTrigger>
+        <TabsTrigger value="settings">Settings</TabsTrigger>
+        <TabsTrigger value="disabled" disabled>
+          Unavailable
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="overview">Your project is ready.</TabsContent>
+      <TabsContent value="settings">Configure your preferences.</TabsContent>
+    </Tabs>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+}
 ```
 
 ## Default component

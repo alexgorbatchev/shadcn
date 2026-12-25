@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/NumberRollDigit
 Source: src/components/stories/assistant-ui/elements/data-visualization/NumberRollDigit.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/NumberRollDigit.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/data-visualization/NumberRollDigit.stories.tsx)
 
 ## Default component
 
@@ -26,3 +26,9 @@ NumberRollDigit
 ## Examples
 
 Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### NumberRollDigit
+
+```tsx
+{}
+```

@@ -3,12 +3,38 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/DiffViewerFileBadge
 Source: src/components/stories/assistant-ui/elements/code-diffs/DiffViewerFileBadge.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/DiffViewerFileBadge.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/code-diffs/DiffViewerFileBadge.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { DiffViewerFileBadge } from "@alexgorbatchev/shadcn/assistant-ui";
+import { DiffViewerFileBadge } from "@alexgorbatchev/shadcn/assistant-ui/diff-viewer-file-badge";
+```
+
+## React example
+
+```tsx
+import { DiffViewerFileBadge } from "@alexgorbatchev/shadcn/assistant-ui/diff-viewer-file-badge";
+
+export function Example() {
+  return <DiffViewerFileBadge filename="review.tsx" />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  filename?: string;
+  // Semantic accent tone for subtle status tags such as `variant="outline"`.
+  tone?: "default" | "warning";
+  variant?: "default" | "outline" | "secondary" | "ghost" | "destructive" | "success" | "warning" | "link" | null;
+  // Allow long labels to wrap onto multiple lines within the available width.
+  wrap?: boolean;
+}
 ```
 
 ## Default component

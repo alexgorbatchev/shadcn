@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/InputGroup
 Source: src/components/stories/forms/InputGroup.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/InputGroup.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/InputGroup.stories.tsx)
 
 ## Public imports
 
@@ -18,6 +18,42 @@ import { useId, useRef, useState } from "react";
 import type { InputState } from "@base-ui/react/input";
 import type { ButtonState } from "@base-ui/react/button";
 import { SearchIcon, CopyIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import {
+  InputGroup,
+  InputGroupInput,
+  InputGroupAddon,
+  InputGroupText,
+} from "@alexgorbatchev/shadcn";
+import { SearchIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <InputGroup aria-label="Project search">
+      <InputGroupInput aria-label="Search" placeholder="Search projects" />
+      <InputGroupAddon aria-label="Search adornment">
+        <SearchIcon aria-hidden />
+      </InputGroupAddon>
+      <InputGroupAddon align="inline-end">
+        <InputGroupText>⌘K</InputGroupText>
+      </InputGroupAddon>
+    </InputGroup>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+}
 ```
 
 ## Default component

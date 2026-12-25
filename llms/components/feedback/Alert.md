@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/feedback/Alert
 Source: src/components/stories/feedback/Alert.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/Alert.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/feedback/Alert.stories.tsx)
 
 ## Public imports
 
@@ -27,6 +27,35 @@ import {
   Undo2Icon,
   XIcon,
 } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { Alert, AlertTitle, AlertDescription } from "@alexgorbatchev/shadcn";
+import { CircleAlertIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <Alert>
+      <CircleAlertIcon />
+      <AlertTitle>Changes saved</AlertTitle>
+      <AlertDescription>Your project is up to date.</AlertDescription>
+    </Alert>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  appearance?: "outline" | "tint" | null;
+  density?: Density;
+  variant?: "default" | "destructive" | "success" | "warning" | "info" | null;
+}
 ```
 
 ## Default component

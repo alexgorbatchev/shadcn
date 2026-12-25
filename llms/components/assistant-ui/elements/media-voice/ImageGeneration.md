@@ -3,12 +3,26 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/media-voice/ImageGeneration
 Source: src/components/stories/assistant-ui/elements/media-voice/ImageGeneration.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/media-voice/ImageGeneration.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/media-voice/ImageGeneration.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ImageGeneration } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ImageGeneration } from "@alexgorbatchev/shadcn/assistant-ui/image-generation";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  generating: boolean;
+  prompt: string;
+  image?: string;
+  imageAlt?: string;
+  onRegenerate?: (() => void);
+}
 ```
 
 ## Default component

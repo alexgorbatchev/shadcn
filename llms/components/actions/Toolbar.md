@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/Toolbar
 Source: src/components/stories/actions/Toolbar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/actions/Toolbar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/actions/Toolbar.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,23 @@ import { Input, Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarLink,
 ```tsx
 import { BoldIcon, CircleHelpIcon, CopyIcon, PanelRightIcon, Redo2Icon, Undo2Icon } from "lucide-react";
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  // The element that gets focus after someone uses a control from that menu, such as the editor the toolbar works on.
+  // The menu's button gets it by default, and always after Escape.
+  overflowFinalFocus?: (() => HTMLElement | null);
+  // Names the button that opens the menu with the controls that do not fit. "More actions" by default.
+  overflowLabel?: string;
+  // `framed` (the default) draws a card around the controls; `plain` lays them out inside another surface.
+  variant?: "plain" | "framed";
+}
 ```
 
 ## Default component

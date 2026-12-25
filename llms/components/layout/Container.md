@@ -5,12 +5,25 @@ Container centers a column with a maximum width: xs 20rem, sm 24rem, md 42rem, l
 Story: @alexgorbatchev/shadcn/components/layout/Container
 Source: src/components/stories/layout/Container.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/Container.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/Container.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { AuthForm, Container, Stack, Text } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  padding?: LayoutSpacing;
+  // Maximum inline size: `xs` 20rem, `sm` 24rem, `md` 42rem, `lg` 64rem, `xl` 80rem, or `full`.
+  width?: ContainerWidth;
+}
 ```
 
 ## Default component

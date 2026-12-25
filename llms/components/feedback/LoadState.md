@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/feedback/LoadState
 Source: src/components/stories/feedback/LoadState.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/LoadState.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/feedback/LoadState.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,23 @@ import { LoadState, type ILoadStateProps, Skeleton } from "@alexgorbatchev/shadc
 
 ```tsx
 import type { ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  children: (data: Data) => ReactNode;
+  // What is loading, in lower case as it reads in a sentence, such as "jobs".
+  label: string;
+  state: ILoadable<Data>;
+  // Words a failure for the reader. Without it, only the title shows, so an internal message never leaks.
+  describeError?: ((error: unknown) => ReactNode);
+  // Shown before the first data arrives, such as skeletons shaped like it. A centred spinner by default.
+  loading?: ReactNode;
+}
 ```
 
 ## Default component

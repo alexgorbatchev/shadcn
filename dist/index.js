@@ -171,7 +171,7 @@ import {
   formatDuration2,
   formatBytes2,
   SelectionAction2
-} from "./chunk-81ta3kvj.js";
+} from "./chunk-epakdavq.js";
 import {
   Tabs2,
   tabsListVariants2,
@@ -186,7 +186,7 @@ import {
   useDropTarget2,
   DropTarget2,
   Kanban2
-} from "./chunk-qtpmfv4d.js";
+} from "./chunk-381mkqgw.js";
 import {
   Toolbar2,
   ToolbarButton2,
@@ -194,7 +194,7 @@ import {
   ToolbarInput2,
   ToolbarGroup2,
   ToolbarSeparator2
-} from "./chunk-bx8q539s.js";
+} from "./chunk-zf0y8fwf.js";
 import {
   Combobox2,
   ComboboxValue2,
@@ -212,7 +212,7 @@ import {
   ComboboxChip2,
   ComboboxChipsInput2,
   useComboboxAnchor2
-} from "./chunk-fmca5spp.js";
+} from "./chunk-724gs8e1.js";
 import {
   NumberField2,
   NumberFieldGroup2,
@@ -221,14 +221,14 @@ import {
   NumberFieldIncrement2,
   NumberFieldScrubArea2,
   NumberFieldScrubAreaCursor2
-} from "./chunk-t1z7m193.js";
+} from "./chunk-xbe8w087.js";
 import {
   formatDataLabel2,
   DataViewer2
 } from "./chunk-ymm9xgtr.js";
 import {
   ErrorAlert2
-} from "./chunk-c1wbsp14.js";
+} from "./chunk-cpffdsz3.js";
 import {
   Table2,
   TableHeader2,
@@ -250,15 +250,15 @@ import {
   ActionsMenuTrigger2,
   ActionsMenuContextTarget2,
   ActionsMenuContextContent2
-} from "./chunk-emevvcp8.js";
+} from "./chunk-d0rzkzxj.js";
 import {
   DropdownMenu2,
   DropdownMenuTrigger2
-} from "./chunk-v70wndn1.js";
+} from "./chunk-k9921w4y.js";
 import {
   RadioGroup2,
   RadioGroupItem2
-} from "./chunk-0yjzms6t.js";
+} from "./chunk-qhk9m9d2.js";
 import {
   IconText2
 } from "./chunk-myx0vqft.js";
@@ -267,10 +267,10 @@ import {
   ButtonGroup2,
   ButtonGroupText2,
   ButtonGroupSeparator2
-} from "./chunk-ae3hygkz.js";
+} from "./chunk-w6rx1nd2.js";
 import {
   Checkbox2
-} from "./chunk-jj6k7qe8.js";
+} from "./chunk-q1dv8q0e.js";
 import {
   Progress2,
   ProgressTrack2,
@@ -314,7 +314,7 @@ import {
   SidebarMenuSub2,
   SidebarMenuSubItem2,
   SidebarMenuSubButton2
-} from "./chunk-cn288xz3.js";
+} from "./chunk-tam12src.js";
 import {
   Sheet2,
   SheetTrigger2,
@@ -324,12 +324,12 @@ import {
   SheetFooter2,
   SheetTitle2,
   SheetDescription2
-} from "./chunk-xans6v3p.js";
+} from "./chunk-80s7c4sg.js";
 import {
   HoverCard2,
   HoverCardTrigger2,
   HoverCardContent2
-} from "./chunk-0ct60pgf.js";
+} from "./chunk-6j3yk164.js";
 import {
   BubbleGroup2,
   Bubble2,
@@ -343,25 +343,25 @@ import {
 import {
   Skeleton2
 } from "./chunk-503dszkb.js";
-import"./chunk-fx9a02f4.js";
+import"./chunk-m4geb1s5.js";
 import {
   claimAudioPlayback2,
   AudioPlayer2
-} from "./chunk-7v5mz121.js";
+} from "./chunk-f4tqy589.js";
 import {
   Slider2
-} from "./chunk-s6j6h8dj.js";
+} from "./chunk-7cw1m0k0.js";
 import {
   toggleVariants2,
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "./chunk-sc3ys0w4.js";
+} from "./chunk-ram91m40.js";
 import"./chunk-paeyt5gz.js";
 import {
   useCopy2,
   CopyButton2
-} from "./chunk-445vggb4.js";
+} from "./chunk-agwscg5r.js";
 import {
   Meter2,
   MeterLabel2,
@@ -377,7 +377,7 @@ import {
   Collapsible2,
   CollapsibleTrigger2,
   CollapsibleContent2
-} from "./chunk-gh4dmhy1.js";
+} from "./chunk-fq7t0w2f.js";
 import {
   AlertDialog2,
   AlertDialogTrigger2,
@@ -396,17 +396,18 @@ import {
   DescriptionTerm2,
   DescriptionDetails2,
   ConfirmationDialog2
-} from "./chunk-814ba8fj.js";
+} from "./chunk-xcptq151.js";
 import {
   ScrollArea2,
+  ScrollAreaContent2,
   ScrollBar2
-} from "./chunk-e8hyzwry.js";
+} from "./chunk-21g2ac7n.js";
 import {
   Switch2
-} from "./chunk-1tjqar6p.js";
+} from "./chunk-9e9k8e6n.js";
 import {
   SearchField2
-} from "./chunk-e4fzv44n.js";
+} from "./chunk-khyab9xh.js";
 import {
   MenuPortal,
   MenuPopup,
@@ -426,7 +427,7 @@ import {
   MenuRadioItem2,
   MenuSeparator2,
   MenuShortcut2
-} from "./chunk-a78nkwfd.js";
+} from "./chunk-4eaqtbtd.js";
 import {
   Spinner2
 } from "./chunk-57kv1tft.js";
@@ -442,7 +443,7 @@ import {
   DrawerFooter2,
   DrawerTitle2,
   DrawerDescription2
-} from "./chunk-dp02mmkq.js";
+} from "./chunk-4jkvr9mt.js";
 import {
   useMediaQuery2
 } from "./chunk-6a7mjjx1.js";
@@ -485,7 +486,7 @@ import {
   Separator2
 } from "./chunk-ee38q7yp.js";
 import"./chunk-613ka4j2.js";
-import"./chunk-5fcqm47c.js";
+import"./chunk-tcefvfr8.js";
 import {
   Popover2,
   PopoverTrigger2,
@@ -493,7 +494,7 @@ import {
   PopoverHeader2,
   PopoverTitle2,
   PopoverDescription2
-} from "./chunk-7zpqb1sk.js";
+} from "./chunk-h9p7zgmt.js";
 import {
   Select2,
   SelectGroup2,
@@ -506,7 +507,7 @@ import {
   SelectScrollUpButton2,
   SelectScrollDownButton2,
   OptionSelect2
-} from "./chunk-eyfxgaak.js";
+} from "./chunk-twez9psk.js";
 import {
   Text2
 } from "./chunk-e6b0shs6.js";
@@ -526,7 +527,7 @@ import {
   DialogFooter2,
   DialogTitle2,
   DialogDescription2
-} from "./chunk-ea4ef8xb.js";
+} from "./chunk-nt6jwbae.js";
 import {
   InputGroup2,
   InputGroupAddon2,
@@ -534,14 +535,14 @@ import {
   InputGroupText2,
   InputGroupInput2,
   InputGroupTextarea2
-} from "./chunk-4n6s24ar.js";
+} from "./chunk-vv488x3p.js";
 import {
   Textarea2
-} from "./chunk-bke20pwk.js";
+} from "./chunk-7pg736ez.js";
 import {
   Input2
-} from "./chunk-8xv9b2rz.js";
-import"./chunk-gthhk560.js";
+} from "./chunk-g3ss3wf8.js";
+import"./chunk-7jpsybag.js";
 import {
   TooltipProvider2,
   Tooltip2,
@@ -549,20 +550,20 @@ import {
   TooltipContent2,
   buttonVariants2,
   Button2
-} from "./chunk-p1sd2xb7.js";
+} from "./chunk-6w7x45f2.js";
 import {
   usePortalContainer2,
   PortalProvider2
-} from "./chunk-y27kesza.js";
+} from "./chunk-x90xmrba.js";
 import"./chunk-311evavt.js";
 import {
   DirectionProvider2,
   useDirection2
 } from "./chunk-jpvw9xqy.js";
 import"./chunk-e6hk39ev.js";
-import"./chunk-7rgee5rs.js";
-import"./chunk-sngtcwn2.js";
-import"./chunk-r4m2rwnx.js";
+import"./chunk-5mydsjp3.js";
+import"./chunk-8ssktt4b.js";
+import"./chunk-7ny0vyek.js";
 import {
   cn2
 } from "./chunk-sz57pn6b.js";
@@ -892,6 +893,7 @@ export {
   RelativeTime2 as RelativeTime,
   ReviewList2 as ReviewList,
   ScrollArea2 as ScrollArea,
+  ScrollAreaContent2 as ScrollAreaContent,
   ScrollBar2 as ScrollBar,
   ScrollGuard2 as ScrollGuard,
   SearchField2 as SearchField,

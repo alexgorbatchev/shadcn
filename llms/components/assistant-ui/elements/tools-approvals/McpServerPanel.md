@@ -3,18 +3,41 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/tools-approvals/McpServerPanel
 Source: src/components/stories/assistant-ui/elements/tools-approvals/McpServerPanel.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/tools-approvals/McpServerPanel.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/tools-approvals/McpServerPanel.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { McpServerPanel } from "@alexgorbatchev/shadcn/assistant-ui";
+import { McpServerPanel } from "@alexgorbatchev/shadcn/assistant-ui/mcp-server-panel";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import { McpServerPanel } from "@alexgorbatchev/shadcn/assistant-ui/mcp-server-panel";
+
+export function Example() {
+  return <McpServerPanel servers={[]} />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  servers: readonly IMcpServer[];
+  expandedId?: string;
+  onAuthorize?: ((id: string) => void);
+  onToggle?: ((id: string) => void);
+}
 ```
 
 ## Default component

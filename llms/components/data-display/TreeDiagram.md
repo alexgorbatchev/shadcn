@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/TreeDiagram
 Source: src/components/stories/data-display/TreeDiagram.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/TreeDiagram.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/TreeDiagram.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,18 @@ import { TreeDiagram, type ITreeDiagramNode } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { PencilIcon } from "lucide-react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Names the tree.
+  label: string;
+  nodes: readonly ITreeDiagramNode[];
+}
 ```
 
 ## Default component

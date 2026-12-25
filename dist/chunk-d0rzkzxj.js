@@ -1,0 +1,162 @@
+import {
+  useDensity
+} from "./chunk-e6hk39ev.js";
+import {
+  usePortalContainer2,
+  usePortalNode,
+  PortalProvider2
+} from "./chunk-x90xmrba.js";
+import {
+  cn2
+} from "./chunk-sz57pn6b.js";
+import {
+  MenuPopup
+} from "./chunk-4eaqtbtd.js";
+import {
+  Button2
+} from "./chunk-6w7x45f2.js";
+import {
+  DropdownMenu2,
+  DropdownMenuTrigger2
+} from "./chunk-k9921w4y.js";
+import {
+  useAnalyticsCallback
+} from "./chunk-5mydsjp3.js";
+
+// src/components/ContextMenu.tsx
+import { useDirection } from "@base-ui/react/direction-provider";
+import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu";
+import { jsx } from "react/jsx-runtime";
+function ContextMenu2({ analytics, ...props }) {
+  const trackedOnOpenChange = useAnalyticsCallback("ContextMenu", analytics, (open, _details) => ({ name: "ui.open-request", open }), props.onOpenChange);
+  return /* @__PURE__ */ jsx(ContextMenuPrimitive.Root, {
+    "data-slot": "context-menu",
+    ...props,
+    onOpenChange: trackedOnOpenChange
+  });
+}
+function ContextMenuPortal2({ container, ref, children, ...props }) {
+  const resolvedContainer = usePortalContainer2(container);
+  const portal = usePortalNode(ref);
+  return /* @__PURE__ */ jsx(ContextMenuPrimitive.Portal, {
+    "data-slot": "context-menu-portal",
+    container: resolvedContainer,
+    ref: portal.ref,
+    ...props,
+    children: /* @__PURE__ */ jsx(PortalProvider2, {
+      container: portal.node,
+      children
+    })
+  });
+}
+function ContextMenuTrigger2({ density, className, ...props }) {
+  return /* @__PURE__ */ jsx(ContextMenuPrimitive.Trigger, {
+    "data-density": density,
+    "data-slot": "context-menu-trigger",
+    className: (state) => cn2("select-none", typeof className === "function" ? className(state) : className),
+    ...props
+  });
+}
+function ContextMenuContent2({
+  density,
+  className,
+  align = "start",
+  alignOffset = 4,
+  side = "right",
+  sideOffset = 0,
+  ...props
+}) {
+  const resolvedDensity = useDensity(density);
+  const direction = useDirection();
+  return /* @__PURE__ */ jsx(ContextMenuPortal2, {
+    children: /* @__PURE__ */ jsx(ContextMenuPrimitive.Positioner, {
+      dir: direction,
+      className: "isolate  outline-none",
+      align,
+      alignOffset,
+      side,
+      sideOffset,
+      children: /* @__PURE__ */ jsx(ContextMenuPrimitive.Popup, {
+        dir: direction,
+        "data-density": resolvedDensity,
+        "data-slot": "context-menu-content",
+        "data-scroll": "none",
+        className: (state) => cn2("   max-h-(--available-height) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-sm bg-popover p-1 text-popover-foreground  border border-frame-edge shadow-frame duration-100 outline-none       data-open:animate-in data-open:fade-in-0  data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none ", typeof className === "function" ? className(state) : className),
+        ...props
+      })
+    })
+  });
+}
+
+// src/components/ActionsMenu.tsx
+import { createContext, use } from "react";
+import { EllipsisIcon } from "lucide-react";
+import { jsx as jsx2, jsxs, Fragment } from "react/jsx-runtime";
+"use client";
+var ActionsMenuContext = createContext(null);
+function useActionsMenu() {
+  const context = use(ActionsMenuContext);
+  if (!context)
+    throw new Error("ActionsMenu parts require ActionsMenu.");
+  return context;
+}
+function ActionsMenu2({ children, contextTarget, ...props }) {
+  const content = children ?? /* @__PURE__ */ jsx2(ActionsMenuTrigger2, {});
+  return /* @__PURE__ */ jsx2(ActionsMenuContext, {
+    value: props,
+    children: /* @__PURE__ */ jsxs(ContextMenu2, {
+      disabled: props.disabled,
+      children: [
+        contextTarget ? /* @__PURE__ */ jsx2(ActionsMenuContextTarget2, {
+          render: contextTarget,
+          children: content
+        }) : content,
+        contextTarget && /* @__PURE__ */ jsx2(ActionsMenuContextContent2, {})
+      ]
+    })
+  });
+}
+function ActionsMenuTrigger2({ children, render, ...props }) {
+  const menu = useActionsMenu();
+  return /* @__PURE__ */ jsxs(DropdownMenu2, {
+    disabled: menu.disabled,
+    children: [
+      /* @__PURE__ */ jsx2(DropdownMenuTrigger2, {
+        "aria-label": menu.label,
+        disabled: menu.disabled,
+        ...props,
+        render: render ?? menu.trigger ?? /* @__PURE__ */ jsx2(Button2, {
+          variant: menu.variant ?? "ghost",
+          size: menu.size ?? "icon-xs"
+        }),
+        children: children ?? (menu.size === "sm" ? /* @__PURE__ */ jsxs(Fragment, {
+          children: [
+            /* @__PURE__ */ jsx2(EllipsisIcon, {
+              "data-icon": "inline-start"
+            }),
+            menu.label
+          ]
+        }) : /* @__PURE__ */ jsx2(EllipsisIcon, {
+          className: "size-4"
+        }))
+      }),
+      /* @__PURE__ */ jsx2(MenuPopup, {
+        align: "end",
+        children: menu.items
+      })
+    ]
+  });
+}
+function ActionsMenuContextTarget2(props) {
+  return /* @__PURE__ */ jsx2(ContextMenuTrigger2, {
+    ...props
+  });
+}
+function ActionsMenuContextContent2() {
+  const menu = useActionsMenu();
+  return /* @__PURE__ */ jsx2(ContextMenuContent2, {
+    children: menu.items
+  });
+}
+
+export { ContextMenu2, ContextMenuPortal2, ContextMenuTrigger2, ContextMenuContent2, ActionsMenu2, ActionsMenuTrigger2, ActionsMenuContextTarget2, ActionsMenuContextContent2 };

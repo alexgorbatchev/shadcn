@@ -3,12 +3,33 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerSend
 Source: src/components/stories/assistant-ui/elements/composer/ComposerSend.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/ComposerSend.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/ComposerSend.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ComposerSend } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ComposerSend } from "@alexgorbatchev/shadcn/assistant-ui/composer-send";
+```
+
+## React example
+
+```tsx
+import { ComposerSend } from "@alexgorbatchev/shadcn/assistant-ui/composer-send";
+
+export function Example() {
+  return <ComposerSend streaming={false} idle={false} />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  idle: boolean;
+  streaming: boolean;
+}
 ```
 
 ## Default component

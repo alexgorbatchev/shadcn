@@ -5,12 +5,29 @@ WeatherForecast renders several WeatherSummary days as a list named by `label`. 
 Story: @alexgorbatchev/shadcn/components/data-display/WeatherForecast
 Source: src/components/stories/data-display/WeatherForecast.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/WeatherForecast.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/WeatherForecast.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { WeatherForecast } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  days: readonly WeatherForecastDay[];
+  // Accessible name of the forecast list.
+  label: string;
+  density?: Density;
+  locale?: string;
+  unit?: TemperatureUnit;
+  // `strip` shows compact days side by side and wraps them; `list` shows one detailed day per row.
+  variant?: "list" | "strip";
+}
 ```
 
 ## Default component

@@ -3,12 +3,48 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/media-voice/ReadAloud
 Source: src/components/stories/assistant-ui/elements/media-voice/ReadAloud.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/media-voice/ReadAloud.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/media-voice/ReadAloud.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ReadAloud } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ReadAloud } from "@alexgorbatchev/shadcn/assistant-ui/read-aloud";
+```
+
+## React example
+
+```tsx
+import { ReadAloud } from "@alexgorbatchev/shadcn/assistant-ui/read-aloud";
+
+export function Example() {
+  return (
+    <ReadAloud
+      words={["Hello", "workspace"]}
+      spokenIndex={1}
+      playing={false}
+      rate={1}
+      elapsed="0:01"
+      duration="0:02"
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  duration: string;
+  elapsed: string;
+  playing: boolean;
+  rate: number;
+  spokenIndex: number;
+  words: readonly string[];
+  onRateChange?: (() => void);
+  onToggle?: (() => void);
+}
 ```
 
 ## Default component

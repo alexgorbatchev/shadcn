@@ -5,12 +5,23 @@ Import from `@alexgorbatchev/shadcn/image-viewer`. FramedImage shows a screensho
 Story: @alexgorbatchev/shadcn/components/data-display/FramedImage
 Source: src/components/stories/data-display/FramedImage.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/FramedImage.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/FramedImage.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { FramedImage } from "@alexgorbatchev/shadcn/image-viewer";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // `intrinsic` (the default) keeps the image's own size within the column and 70% of the viewport height.
+  size?: FramedImageSize;
+}
 ```
 
 ## Default component

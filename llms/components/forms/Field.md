@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/Field
 Source: src/components/stories/forms/Field.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/Field.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/Field.stories.tsx)
 
 ## Public imports
 
@@ -19,6 +19,40 @@ import { useId, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+```
+
+## React example
+
+```tsx
+import { Field, FieldTitle, FieldError } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Field data-invalid>
+      <FieldTitle>Validation</FieldTitle>
+      <FieldError
+        errors={[
+          { message: "Required field." },
+          { message: "Invalid format." },
+          { message: "Required field." },
+        ]}
+      />
+    </Field>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  // Stretch inside a flex container (for example, a fullscreen FormDialog holding a growing picker).
+  grow?: boolean;
+  orientation?: "horizontal" | "vertical" | "responsive" | null;
+}
 ```
 
 ## Default component

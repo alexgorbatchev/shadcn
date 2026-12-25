@@ -3,12 +3,33 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/DiffViewerStats
 Source: src/components/stories/assistant-ui/elements/code-diffs/DiffViewerStats.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/DiffViewerStats.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/code-diffs/DiffViewerStats.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { DiffViewerStats } from "@alexgorbatchev/shadcn/assistant-ui";
+import { DiffViewerStats } from "@alexgorbatchev/shadcn/assistant-ui/diff-viewer-stats";
+```
+
+## React example
+
+```tsx
+import { DiffViewerStats } from "@alexgorbatchev/shadcn/assistant-ui/diff-viewer-stats";
+
+export function Example() {
+  return <DiffViewerStats additions={3} deletions={2} />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  additions: number;
+  deletions: number;
+}
 ```
 
 ## Default component

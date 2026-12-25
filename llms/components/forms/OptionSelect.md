@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/OptionSelect
 Source: src/components/stories/forms/OptionSelect.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/OptionSelect.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/OptionSelect.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,36 @@ import { Button, OptionSelect } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { useId, useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  options: readonly OptionSelectOption[];
+  analytics?: false | IAnalyticsOptions;
+  // IDs of elements describing the select trigger.
+  "aria-describedby"?: string;
+  // Marks the selection invalid, as a form field with an error does.
+  "aria-invalid"?: boolean;
+  "aria-label"?: string;
+  defaultValue?: string;
+  density?: Density;
+  disabled?: boolean;
+  id?: string;
+  // Submits the selected value with the surrounding form under this name.
+  name?: string;
+  onValueChange?: ((value: string) => void);
+  // Shown while nothing is selected.
+  placeholder?: ReactNode;
+  required?: boolean;
+  size?: "default" | "sm";
+  value?: string;
+  // `full` fills a form field; `fit` sits inline in a toolbar.
+  width?: "fit" | "full";
+}
 ```
 
 ## Default component

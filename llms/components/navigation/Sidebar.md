@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/navigation/Sidebar
 Source: src/components/stories/navigation/Sidebar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/Sidebar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/Sidebar.stories.tsx)
 
 ## Public imports
 
@@ -29,6 +29,78 @@ import {
   PlusIcon,
   SettingsIcon,
 } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import {
+  SidebarProvider,
+  Sidebar,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarContent,
+  SidebarGroup,
+  SidebarMenuSkeleton,
+  SidebarInset,
+  SidebarTrigger,
+} from "@alexgorbatchev/shadcn";
+import { HomeIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <SidebarProvider>
+      <Sidebar collapsible="icon" aria-label="Loading projects">
+        <SidebarHeader>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton disabled>
+                <HomeIcon aria-hidden />
+                <span>Loading projects</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarHeader>
+        <SidebarContent>
+          <SidebarGroup>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuSkeleton
+                  showIcon
+                  role="status"
+                  aria-label="Loading navigation"
+                />
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuSkeleton role="status" aria-label="Loading another item" />
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarInset>
+        <SidebarTrigger />
+      </SidebarInset>
+    </SidebarProvider>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  collapsible?: "icon" | "none" | "offcanvas";
+  density?: Density;
+  position?: "viewport" | "container";
+  side?: "left" | "right";
+  style?: SidebarStyle;
+  variant?: "sidebar" | "floating" | "inset";
+}
 ```
 
 ## Default component

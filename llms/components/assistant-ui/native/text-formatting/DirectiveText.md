@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/text-formatting/DirectiveText
 Source: src/components/stories/assistant-ui/native/text-formatting/DirectiveText.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/text-formatting/DirectiveText.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/text-formatting/DirectiveText.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { DirectiveText } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { DirectiveText } from "@alexgorbatchev/shadcn/assistant-ui/native/directive-text";
 ```
 
 ## Default component

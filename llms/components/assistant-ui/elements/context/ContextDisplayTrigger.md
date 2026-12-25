@@ -3,12 +3,14 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/context/ContextDisplayTrigger
 Source: src/components/stories/assistant-ui/elements/context/ContextDisplayTrigger.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/context/ContextDisplayTrigger.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/context/ContextDisplayTrigger.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ContextDisplayTrigger, ContextDisplayRoot, ContextDisplayContent } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ContextDisplayTrigger } from "@alexgorbatchev/shadcn/assistant-ui/context-display-trigger";
+import { ContextDisplayRoot } from "@alexgorbatchev/shadcn/assistant-ui/context-display-root";
+import { ContextDisplayContent } from "@alexgorbatchev/shadcn/assistant-ui/context-display-content";
 ```
 
 ## Default component

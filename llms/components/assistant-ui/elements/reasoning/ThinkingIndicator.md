@@ -3,12 +3,33 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/reasoning/ThinkingIndicator
 Source: src/components/stories/assistant-ui/elements/reasoning/ThinkingIndicator.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/reasoning/ThinkingIndicator.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/reasoning/ThinkingIndicator.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ThinkingIndicator } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ThinkingIndicator } from "@alexgorbatchev/shadcn/assistant-ui/thinking-indicator";
+```
+
+## React example
+
+```tsx
+import { ThinkingIndicator } from "@alexgorbatchev/shadcn/assistant-ui/thinking-indicator";
+
+export function Example() {
+  return <ThinkingIndicator label="Reviewing source" elapsed="2 seconds" />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  elapsed?: string;
+}
 ```
 
 ## Default component

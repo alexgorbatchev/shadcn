@@ -3,12 +3,29 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/tools-approvals/ToolCall
 Source: src/components/stories/assistant-ui/elements/tools-approvals/ToolCall.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/tools-approvals/ToolCall.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/tools-approvals/ToolCall.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ToolCall } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ToolCall } from "@alexgorbatchev/shadcn/assistant-ui/tool-call";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  activeLabel: string;
+  label: string;
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
+  query: string;
+  request: string;
+  result: string;
+  running: boolean;
+}
 ```
 
 ## Default component

@@ -8,15 +8,15 @@ import {
 } from "../../chunk-2f4wv3p3.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-zx239exx.js";
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
-import"../../chunk-p1sd2xb7.js";
+import"../../chunk-6w7x45f2.js";
 import"../../chunk-5p9ycrk1.js";
 import {
   AgentCard2
-} from "../../chunk-g4hy6e0s.js";
+} from "../../chunk-3138ep55.js";
 import {
   AgentHandoff2
 } from "../../chunk-trt84weg.js";
@@ -35,22 +35,22 @@ import {
 import"../../chunk-vxvaaptq.js";
 import {
   ApprovalCard2
-} from "../../chunk-cym5x7bb.js";
+} from "../../chunk-528tn7h7.js";
 import {
   ShimmerLabel2
 } from "../../chunk-3887reqr.js";
 import {
   ArtifactCard2
-} from "../../chunk-b9javefe.js";
+} from "../../chunk-w5akpfjt.js";
 import"../../chunk-paeyt5gz.js";
-import"../../chunk-s6j6h8dj.js";
+import"../../chunk-7cw1m0k0.js";
 import {
   AudioPlayer2
-} from "../../chunk-7v5mz121.js";
+} from "../../chunk-f4tqy589.js";
 import"../../chunk-pgftf8e1.js";
 import {
   BackgroundInbox2
-} from "../../chunk-cthjhr0x.js";
+} from "../../chunk-evdzxk9p.js";
 import"../../chunk-tn5xkfd5.js";
 import"../../chunk-7k4mw693.js";
 import {
@@ -61,16 +61,16 @@ import {
   CanvasSplitHeader2,
   CanvasSplitBody2,
   CanvasSplitLine2
-} from "../../chunk-xs3z6gnj.js";
-import"../../chunk-5fcqm47c.js";
-import"../../chunk-s639wrdg.js";
+} from "../../chunk-p175msr3.js";
+import"../../chunk-tcefvfr8.js";
+import"../../chunk-emakyaa9.js";
 import {
   Chart2
-} from "../../chunk-atg8xtd7.js";
-import"../../chunk-gthhk560.js";
-import"../../chunk-8xv9b2rz.js";
-import"../../chunk-bke20pwk.js";
-import"../../chunk-4n6s24ar.js";
+} from "../../chunk-wayqqrf5.js";
+import"../../chunk-7jpsybag.js";
+import"../../chunk-g3ss3wf8.js";
+import"../../chunk-7pg736ez.js";
+import"../../chunk-vv488x3p.js";
 import {
   ChatPanel2,
   ChatPanelMessages2,
@@ -78,15 +78,15 @@ import {
   ChatPanelAssistantMessage2,
   ChatPanelTyping2,
   ChatPanelComposer2
-} from "../../chunk-dk28d6sb.js";
+} from "../../chunk-7kzxkrp6.js";
 import {
   CheckpointHistory2
-} from "../../chunk-fwqy18zt.js";
-import"../../chunk-fx9a02f4.js";
-import"../../chunk-0ct60pgf.js";
+} from "../../chunk-8mkp82pb.js";
+import"../../chunk-m4geb1s5.js";
+import"../../chunk-6j3yk164.js";
 import {
   Citation2
-} from "../../chunk-7qn70evw.js";
+} from "../../chunk-s5v307wt.js";
 import {
   ClaudeLogo2
 } from "../../chunk-kjx7n6a7.js";
@@ -100,7 +100,7 @@ import {
 import {
   DiffViewerContent2
 } from "../../chunk-wzarjett.js";
-import"../../chunk-445vggb4.js";
+import"../../chunk-agwscg5r.js";
 import {
   DiffViewerFileBadge2
 } from "../../chunk-gdksbqe2.js";
@@ -109,23 +109,23 @@ import {
 } from "../../chunk-h1mkxbc2.js";
 import {
   DiffViewerHeader2
-} from "../../chunk-bshvhgvm.js";
+} from "../../chunk-vbssvefh.js";
 import {
   DiffViewerLine2
 } from "../../chunk-121hc3m8.js";
 import {
   CodeDiff2
-} from "../../chunk-2ja7hkt5.js";
+} from "../../chunk-kwcan8nm.js";
 import {
   CodeRunner2
-} from "../../chunk-42ge50xs.js";
-import"../../chunk-ea4ef8xb.js";
+} from "../../chunk-hpekqvvm.js";
+import"../../chunk-nt6jwbae.js";
 import"../../chunk-np94mjw0.js";
-import"../../chunk-maa7vhpt.js";
+import"../../chunk-t8tbvx22.js";
 import"../../chunk-9rbfjqwf.js";
 import {
   CommandPalette2
-} from "../../chunk-ww7cdvya.js";
+} from "../../chunk-pk9e1mh5.js";
 import {
   ComparisonCard2
 } from "../../chunk-3rn4hvry.js";
@@ -137,23 +137,23 @@ import {
 } from "../../chunk-gpz80gjj.js";
 import {
   ComposerAttachButton2
-} from "../../chunk-aj294e00.js";
+} from "../../chunk-st6y9vfm.js";
 import {
   ComposerAttachmentChip2
-} from "../../chunk-2fjecpjp.js";
+} from "../../chunk-w4dbxk7h.js";
 import {
   ComposerAttachments2
-} from "../../chunk-a3kpj2rz.js";
+} from "../../chunk-78qp2d3r.js";
 import {
   ComposerBar2
-} from "../../chunk-7ynxvape.js";
+} from "../../chunk-mzqftab9.js";
 import {
   ComposerMenuItem2
-} from "../../chunk-kyyj464r.js";
+} from "../../chunk-v0ch1efh.js";
 import {
   ComposerCommandItem2
-} from "../../chunk-6vhav86g.js";
-import"../../chunk-7zpqb1sk.js";
+} from "../../chunk-eva725wg.js";
+import"../../chunk-h9p7zgmt.js";
 import"../../chunk-rqp755mn.js";
 import {
   ShareMeter2
@@ -163,147 +163,147 @@ import {
 } from "../../chunk-mgfrq3jm.js";
 import {
   ComposerContext2
-} from "../../chunk-agzmvjd9.js";
+} from "../../chunk-jxnpf9rg.js";
 import {
   ComposerInput2
-} from "../../chunk-q5w8nr0x.js";
+} from "../../chunk-p6wd1abj.js";
 import {
   ComposerMenu2
 } from "../../chunk-fej0s4jn.js";
 import {
   ComposerModelItem2
-} from "../../chunk-n2sgta2b.js";
+} from "../../chunk-2y320ycd.js";
 import {
   ComposerModelTrigger2
-} from "../../chunk-2tj1f96w.js";
+} from "../../chunk-n0bwjtcq.js";
 import {
   ComposerPersonItem2
-} from "../../chunk-45wzwf40.js";
+} from "../../chunk-7358rxy4.js";
 import {
   ComposerSend2
-} from "../../chunk-abkwwhdk.js";
+} from "../../chunk-cvbgx3ch.js";
 import {
   ComposerToolbar2
-} from "../../chunk-kpjrwzpb.js";
+} from "../../chunk-772j5f5e.js";
 import {
   ComposerVoice2
 } from "../../chunk-e7peyn44.js";
 import {
   ComposerVoiceButton2
-} from "../../chunk-446bd7s8.js";
+} from "../../chunk-dkp9rgrf.js";
 import {
   ComputerUse2
 } from "../../chunk-pewqk5bw.js";
 import {
   ConfidenceMarker2
-} from "../../chunk-47h2k1zr.js";
+} from "../../chunk-tzvagg6b.js";
 import"../../chunk-myx0vqft.js";
 import {
   ConnectionState2
-} from "../../chunk-pxx5j9sk.js";
+} from "../../chunk-d97404p0.js";
 import"../../chunk-y3dwyf5q.js";
 import {
   ContextDisplayRoot3
-} from "../../chunk-c81616x8.js";
-import"../../chunk-7ngta604.js";
+} from "../../chunk-d1yh9r75.js";
+import"../../chunk-5skrdbqk.js";
 import {
   ContextDisplayTrigger2
-} from "../../chunk-ch69143f.js";
+} from "../../chunk-watq3qtg.js";
 import"../../chunk-jdvwp7zk.js";
 import {
   ContextDisplayContent2
-} from "../../chunk-p8rphcaq.js";
+} from "../../chunk-75hygd64.js";
 import {
   ContextDisplayValue2
 } from "../../chunk-zm20mdkg.js";
 import {
   ContextDisplayRing2
-} from "../../chunk-6g43zd2f.js";
+} from "../../chunk-m8jrhmry.js";
 import {
   ContextDisplayBar2
-} from "../../chunk-bz67t8e2.js";
+} from "../../chunk-s5vp4n64.js";
 import {
   ContextDisplayText2
-} from "../../chunk-02g9tr67.js";
+} from "../../chunk-8vkj386b.js";
 import {
   ContextDisplay2
-} from "../../chunk-94zt48sa.js";
+} from "../../chunk-n1a9ej13.js";
 import {
   ConversationMap2
-} from "../../chunk-g9qjtpxe.js";
+} from "../../chunk-cxfejnvq.js";
 import {
   ConversationSearch2
-} from "../../chunk-56t88qx9.js";
+} from "../../chunk-t52wepkg.js";
 import {
   CostMeter2
 } from "../../chunk-cr5d3mq3.js";
 import"../../chunk-1wz92wgg.js";
 import {
   DataTable2
-} from "../../chunk-rhgr5r76.js";
-import"../../chunk-n3caqx73.js";
+} from "../../chunk-x3184fat.js";
+import"../../chunk-ttf9zggq.js";
 import"../../chunk-73ywqgs0.js";
 import {
   DaySeparator2
 } from "../../chunk-1q9tmrfe.js";
 import {
   Diagram2
-} from "../../chunk-4kq0pdkj.js";
+} from "../../chunk-14dp8z75.js";
 import {
   DirectiveText3
 } from "../../chunk-9y8q02j3.js";
 import {
   DocumentReference2
-} from "../../chunk-7dxprpfy.js";
+} from "../../chunk-33ps1tka.js";
 import"../../chunk-jy57625a.js";
 import {
   DotMatrix2
 } from "../../chunk-qw0tyf20.js";
 import {
   DraftRestore2
-} from "../../chunk-3bq02pdc.js";
+} from "../../chunk-rjm8kbxz.js";
 import"../../chunk-n6edmbfq.js";
 import"../../chunk-ee38q7yp.js";
 import"../../chunk-zqrp9r1n.js";
 import {
   EditMessage2
-} from "../../chunk-axpgw7ck.js";
+} from "../../chunk-swrdytaf.js";
 import"../../chunk-613ka4j2.js";
-import"../../chunk-0yjzms6t.js";
+import"../../chunk-qhk9m9d2.js";
 import"../../chunk-a4cm7qay.js";
-import"../../chunk-1tjqar6p.js";
+import"../../chunk-9e9k8e6n.js";
 import {
   ElicitationForm2
-} from "../../chunk-dxbhtqan.js";
+} from "../../chunk-c17zbk6p.js";
 import"../../chunk-1n9ja3gc.js";
 import {
   EmptyState2
 } from "../../chunk-2m72mbc1.js";
 import {
   EmptyStateComposer2
-} from "../../chunk-djag7ezq.js";
+} from "../../chunk-e5j1ykvs.js";
 import {
   EmptyStateGreeting2
 } from "../../chunk-yzkp8qqc.js";
 import {
   EmptyStateSuggestion2
-} from "../../chunk-2d7zrfsg.js";
+} from "../../chunk-v2cq37yq.js";
 import {
   EmptyStateSuggestions2
 } from "../../chunk-3t7qmv20.js";
 import {
   ErrorState2
-} from "../../chunk-4g623mv4.js";
-import"../../chunk-gh4dmhy1.js";
+} from "../../chunk-1gv7pgqn.js";
+import"../../chunk-fq7t0w2f.js";
 import"../../chunk-n46fkh03.js";
-import"../../chunk-6cb9mf0y.js";
+import"../../chunk-hnr8599a.js";
 import {
   EveAskQuestion2
-} from "../../chunk-w381sfhp.js";
-import"../../chunk-sc3ys0w4.js";
+} from "../../chunk-cs79t13p.js";
+import"../../chunk-ram91m40.js";
 import {
   FeedbackDialog2
-} from "../../chunk-fa8w8nv7.js";
+} from "../../chunk-g77254d5.js";
 import {
   FileRoot2,
   FileIconDisplay2,
@@ -312,7 +312,7 @@ import {
   FileDownload2,
   FilePlayer2,
   File2
-} from "../../chunk-rajf75nj.js";
+} from "../../chunk-drn3vt4w.js";
 import {
   VideoPlayer2
 } from "../../chunk-ap8wqwwk.js";
@@ -331,18 +331,18 @@ import {
 import {
   GenerationLoader2
 } from "../../chunk-5gqdeast.js";
-import"../../chunk-ae3hygkz.js";
-import"../../chunk-e8hyzwry.js";
+import"../../chunk-w6rx1nd2.js";
+import"../../chunk-21g2ac7n.js";
 import {
   GeoMap2
-} from "../../chunk-6007kbha.js";
+} from "../../chunk-z75sywak.js";
 import {
   GitHubIcon2
 } from "../../chunk-4bjqbky7.js";
 import"../../chunk-yqdcvk8k.js";
 import {
   GuardrailNotice2
-} from "../../chunk-wer4177z.js";
+} from "../../chunk-j7j9jhqz.js";
 import"../../chunk-97pmbnj9.js";
 import {
   ImageRoot2,
@@ -355,107 +355,107 @@ import {
   ImageRegenerateButton2,
   ImageActions2,
   Image2
-} from "../../chunk-dyxz1fv5.js";
+} from "../../chunk-h5p8dm3z.js";
 import {
   ImageGallery2
-} from "../../chunk-j9hs0ckg.js";
+} from "../../chunk-vvdv22bm.js";
 import {
   ImageGeneration2
-} from "../../chunk-ma9a2tsy.js";
+} from "../../chunk-2c2f39z4.js";
 import {
   InlineCitation2
 } from "../../chunk-03r8yvnm.js";
 import {
   JobProgress2
-} from "../../chunk-zx1t7y63.js";
+} from "../../chunk-vfrhs46t.js";
 import {
   LauncherBubble2
-} from "../../chunk-2zqn841t.js";
+} from "../../chunk-qsbcw2xd.js";
 import {
   LinkPreview2
-} from "../../chunk-737ks79s.js";
+} from "../../chunk-bnmtf2pb.js";
 import {
   MapAnswer2
-} from "../../chunk-ee4hysz7.js";
+} from "../../chunk-mb0ekxha.js";
 import {
   MarkdownText2
-} from "../../chunk-8bqpmnfw.js";
+} from "../../chunk-a2as268w.js";
 import"../../chunk-7rb1cjs0.js";
 import {
   MathBlock2
 } from "../../chunk-a8671mnx.js";
 import {
   McpServerPanel2
-} from "../../chunk-pe8sr11a.js";
+} from "../../chunk-282frrn5.js";
 import {
   MemoryChips2
-} from "../../chunk-28ggperx.js";
+} from "../../chunk-m3j9jegp.js";
 import {
   MessageActions2
-} from "../../chunk-5082evb6.js";
+} from "../../chunk-5geys7dh.js";
 import {
   MessageAttachments2
-} from "../../chunk-aksy6mxt.js";
+} from "../../chunk-9cntbg9t.js";
 import {
   MessageBranches2
-} from "../../chunk-6rredgj6.js";
+} from "../../chunk-revad56m.js";
 import {
   MessagePair2
-} from "../../chunk-nqpz1b5h.js";
+} from "../../chunk-xw2fhajn.js";
 import"../../chunk-1z72hr07.js";
 import {
   MessageQueue2
-} from "../../chunk-jf5hgdzn.js";
+} from "../../chunk-h01c1xg8.js";
 import {
   MessageTiming2
 } from "../../chunk-azhk9yjm.js";
 import {
   MobileComposer2
-} from "../../chunk-mxjskyjc.js";
+} from "../../chunk-4wwhv80t.js";
 import {
   ModelPicker2
-} from "../../chunk-s19n6fjt.js";
+} from "../../chunk-9er8h4nw.js";
 import"../../chunk-kp3jgjng.js";
 import {
   ModelSelectorRoot2
-} from "../../chunk-n3zgsf0t.js";
+} from "../../chunk-yhq59jnx.js";
 import"../../chunk-ydfx8r6d.js";
 import {
   ModelSelectorValue2
 } from "../../chunk-0qkdp68h.js";
 import {
   ModelSelectorTrigger2
-} from "../../chunk-7pv30wq4.js";
+} from "../../chunk-wh82tsnr.js";
 import {
   ModelSelectorFocusAnchor2
-} from "../../chunk-g7htwsx8.js";
+} from "../../chunk-kccvd343.js";
 import {
   ModelSelectorSearch2
-} from "../../chunk-h5m25jrj.js";
+} from "../../chunk-8m9b4fz4.js";
 import {
   ModelSelectorEmpty2
-} from "../../chunk-q76v0qav.js";
+} from "../../chunk-d2fceh56.js";
 import {
   ModelSelectorItem2
-} from "../../chunk-cj3985fd.js";
+} from "../../chunk-ydbbzbcc.js";
 import {
   ModelSelectorList2
-} from "../../chunk-gftvx1nc.js";
+} from "../../chunk-awz7khpt.js";
 import {
   ModelSelectorEffort2
-} from "../../chunk-14w5s36z.js";
+} from "../../chunk-zdjfc6ax.js";
 import {
   ModelSelectorContent2
-} from "../../chunk-t3a6pv97.js";
+} from "../../chunk-p9xxp9gx.js";
 import {
   ModelSelector2
-} from "../../chunk-vh076pgp.js";
+} from "../../chunk-ce3e9j71.js";
 import {
   ModelSelectorGroup2
-} from "../../chunk-s89hgdaj.js";
+} from "../../chunk-e9g0b006.js";
 import {
   ModelSelectorSeparator2
-} from "../../chunk-1p96cknr.js";
+} from "../../chunk-1jsmtv7y.js";
 import {
   NumberRoll2
 } from "../../chunk-4ycyeky5.js";
@@ -464,42 +464,42 @@ import {
 } from "../../chunk-vcxjrb8a.js";
 import {
   Onboarding2
-} from "../../chunk-rczd3bvj.js";
+} from "../../chunk-d154v79s.js";
 import {
   OpenAILogo2
 } from "../../chunk-pa07b92f.js";
-import"../../chunk-jj6k7qe8.js";
+import"../../chunk-q1dv8q0e.js";
 import {
   OptionText2
 } from "../../chunk-rm54rf1g.js";
 import {
   OptionList2
-} from "../../chunk-5s0r3vje.js";
+} from "../../chunk-tm158nrq.js";
 import {
   PermissionGrant2
-} from "../../chunk-y9663etw.js";
+} from "../../chunk-n0nwm2ze.js";
 import {
   PromptLibrary2
-} from "../../chunk-zh6twpp3.js";
+} from "../../chunk-32tzzz3j.js";
 import {
   QuestionFlow2
-} from "../../chunk-pqsktvm9.js";
+} from "../../chunk-26fgs7v8.js";
 import {
   QuotaBanner2
-} from "../../chunk-m3m1ksb7.js";
+} from "../../chunk-yt3jh9v6.js";
 import {
   QuoteReply2
-} from "../../chunk-p7af60z9.js";
+} from "../../chunk-c998s1ma.js";
 import {
   ReadAloud2
-} from "../../chunk-x6ra6376.js";
+} from "../../chunk-bxan9bdy.js";
 import {
   ReasoningContent2
-} from "../../chunk-pxt59v2c.js";
+} from "../../chunk-2z0ggk37.js";
 import"../../chunk-hcfjpezk.js";
 import {
   ReasoningEffort2
-} from "../../chunk-c1gavh9d.js";
+} from "../../chunk-tmbp7eav.js";
 import {
   ReasoningFade2
 } from "../../chunk-zbh07dwf.js";
@@ -508,25 +508,25 @@ import {
 } from "../../chunk-3ygzenyw.js";
 import {
   ReasoningPanel2
-} from "../../chunk-6h0gcq24.js";
+} from "../../chunk-cqvm6km8.js";
 import"../../chunk-f8zc8ceg.js";
 import {
   ReasoningRoot3
-} from "../../chunk-g6b64hdp.js";
+} from "../../chunk-36tr6kpx.js";
 import {
   ReasoningText2
 } from "../../chunk-9k28wmaz.js";
 import {
   ReasoningTrigger2
-} from "../../chunk-6q9kb3ap.js";
+} from "../../chunk-js3tn8c0.js";
 import {
   RecommendationCard2
-} from "../../chunk-5s61gtaf.js";
-import"../../chunk-a78nkwfd.js";
-import"../../chunk-v70wndn1.js";
+} from "../../chunk-zjpzcczs.js";
+import"../../chunk-4eaqtbtd.js";
+import"../../chunk-k9921w4y.js";
 import {
   RegenerateMenu2
-} from "../../chunk-0grp70hd.js";
+} from "../../chunk-xfce5c8f.js";
 import {
   ResearchReport2
 } from "../../chunk-bt5srk3w.js";
@@ -536,25 +536,25 @@ import {
 } from "../../chunk-m2gtmby0.js";
 import {
   ReviewableDiff2
-} from "../../chunk-b6zady32.js";
+} from "../../chunk-ypkgv5ez.js";
 import {
   RunActivity2
-} from "../../chunk-wxsjvnyd.js";
+} from "../../chunk-7ec577hq.js";
 import {
   ScheduleCard2
-} from "../../chunk-djc7c12x.js";
+} from "../../chunk-b4fj98pg.js";
 import {
   ScoreBreakdown2
 } from "../../chunk-486effg1.js";
 import {
   ScrollAnchor2
-} from "../../chunk-83e4mqat.js";
+} from "../../chunk-5rzcmrzh.js";
 import {
   SettingsPanel2
-} from "../../chunk-j8zb5pmb.js";
+} from "../../chunk-fr5tgjdk.js";
 import {
   SharedConversation2
-} from "../../chunk-ze69h46k.js";
+} from "../../chunk-s7vbte7h.js";
 import {
   ShikiHighlighter2
 } from "../../chunk-v97rmvjk.js";
@@ -563,7 +563,7 @@ import {
 } from "../../chunk-cxd8fcvz.js";
 import {
   Sources2
-} from "../../chunk-7ne2m62q.js";
+} from "../../chunk-k8xgyb6p.js";
 import {
   SpeakerIdentity2
 } from "../../chunk-47pbg0yn.js";
@@ -572,19 +572,19 @@ import {
 } from "../../chunk-0txmfre1.js";
 import {
   StoppedRun2
-} from "../../chunk-x5bfcfer.js";
+} from "../../chunk-1n8w9y5a.js";
 import {
   StreamingText2
 } from "../../chunk-dnav10ws.js";
 import"../../chunk-503dszkb.js";
 import {
   MermaidZoom2
-} from "../../chunk-eps0mr3n.js";
-import"../../chunk-kcqbwbj2.js";
+} from "../../chunk-x08bd0r7.js";
+import"../../chunk-aq5svqkr.js";
 import {
   styledGenerativeUILibrary2,
   GenerativeUi2
-} from "../../chunk-pyd8xp11.js";
+} from "../../chunk-6zdyadeq.js";
 import {
   Sub2
 } from "../../chunk-f1mdtq5p.js";
@@ -593,7 +593,7 @@ import {
 } from "../../chunk-bmcw7vr7.js";
 import {
   Suggestions2
-} from "../../chunk-b167rtvc.js";
+} from "../../chunk-9ge6wmc1.js";
 import {
   Sup2
 } from "../../chunk-v0pj5b4g.js";
@@ -601,45 +601,45 @@ import {
   SyntaxHighlighter2
 } from "../../chunk-0pdsc7jy.js";
 import"../../chunk-fr00khnf.js";
-import"../../chunk-zhptwsw6.js";
+import"../../chunk-m0179zy6.js";
 import {
   TaskCard3
-} from "../../chunk-kch8p7fm.js";
-import"../../chunk-2s8vah4b.js";
+} from "../../chunk-em6j488r.js";
+import"../../chunk-gnxqj13v.js";
 import {
   TerminalBlock2
-} from "../../chunk-ax7p3k8f.js";
+} from "../../chunk-btzdf57p.js";
 import {
   ThinkingIndicator2
 } from "../../chunk-y2cq0jsc.js";
-import"../../chunk-emevvcp8.js";
+import"../../chunk-d0rzkzxj.js";
 import {
   ThreadList2
-} from "../../chunk-vvyy007a.js";
+} from "../../chunk-46wkh9m2.js";
 import {
   ThreadSearch2
-} from "../../chunk-j2e830q6.js";
+} from "../../chunk-qcye42g1.js";
 import {
   Timeline2
 } from "../../chunk-tvp1d312.js";
 import {
   TodoList2
-} from "../../chunk-b596g09k.js";
+} from "../../chunk-z97ncr8n.js";
 import {
   ToolCall2
-} from "../../chunk-q8x96k9d.js";
+} from "../../chunk-wjbhzck2.js";
 import {
   ToolError2
-} from "../../chunk-bajegqc7.js";
+} from "../../chunk-hpq45ke9.js";
 import {
   ToolGroup2
-} from "../../chunk-8yygxb1w.js";
+} from "../../chunk-5gqv5977.js";
 import {
   ToolTimeline2
-} from "../../chunk-7sgbqs00.js";
+} from "../../chunk-et2vf0q5.js";
 import {
   TooltipIconButton2
-} from "../../chunk-k84t602k.js";
+} from "../../chunk-0tda61vk.js";
 import {
   TraceWaterfall2
 } from "../../chunk-n5k5h9x2.js";
@@ -648,7 +648,7 @@ import {
 } from "../../chunk-4caqxzb7.js";
 import {
   VoiceConversation3
-} from "../../chunk-jcgw2hhe.js";
+} from "../../chunk-kgkek8ka.js";
 import"../../chunk-dpedhp0c.js";
 import"../../chunk-3kb1gkke.js";
 import {
@@ -656,14 +656,14 @@ import {
 } from "../../chunk-0nwdz5sh.js";
 import {
   WebPreview2
-} from "../../chunk-tpmrq59z.js";
+} from "../../chunk-429vbfx8.js";
 import {
   WebSearch2
 } from "../../chunk-1f1p4bhq.js";
 import {
   parsePatch2,
   computeDiff2
-} from "../../chunk-8dst8ang.js";
+} from "../../chunk-txwykmer.js";
 import {
   DiffViewerFile2
 } from "../../chunk-xde8gbmd.js";
@@ -672,11 +672,11 @@ import {
 } from "../../chunk-5kb8yzhp.js";
 import {
   DiffViewer2
-} from "../../chunk-6cf8sd1d.js";
+} from "../../chunk-krnxgbdk.js";
 import {
   eveAskQuestionToolkit2
-} from "../../chunk-45z3y4k4.js";
-import"../../chunk-7rgee5rs.js";
+} from "../../chunk-fxn9enm6.js";
+import"../../chunk-5mydsjp3.js";
 export {
   ActivityGraph2 as ActivityGraph,
   AgentCard2 as AgentCard,

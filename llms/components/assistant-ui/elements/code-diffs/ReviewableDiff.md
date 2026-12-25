@@ -3,12 +3,51 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/ReviewableDiff
 Source: src/components/stories/assistant-ui/elements/code-diffs/ReviewableDiff.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/ReviewableDiff.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/code-diffs/ReviewableDiff.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ReviewableDiff } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ReviewableDiff } from "@alexgorbatchev/shadcn/assistant-ui/reviewable-diff";
+```
+
+## React example
+
+```tsx
+import { ReviewableDiff } from "@alexgorbatchev/shadcn/assistant-ui/reviewable-diff";
+
+export function Example() {
+  return (
+    <ReviewableDiff
+      filename="src/workspace.ts"
+      hunks={[
+        {
+          id: "one",
+          range: "1–2",
+          decision: "pending",
+          lines: [
+            { kind: "removed", text: "const ready = false;" },
+            { kind: "added", text: "const ready = true;" },
+          ],
+        },
+      ]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  filename: string;
+  hunks: readonly IDiffHunk[];
+  onApply?: (() => void);
+  onDiscard?: ((id: string) => void);
+  onKeep?: ((id: string) => void);
+}
 ```
 
 ## Default component

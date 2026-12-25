@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/providers/ThemeToggle
 Source: src/components/stories/providers/ThemeToggle.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/ThemeToggle.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/providers/ThemeToggle.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,26 @@ import { ThemeProvider, ThemeToggle, Text, useTheme, type ThemeMode } from "@ale
 
 ```tsx
 import { useState, type ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  // The group's accessible name.
+  "aria-label"?: string;
+  "data-testid"?: string;
+  density?: Density;
+  // Show each choice as an icon named for assistive technology (the default), or as its visible label.
+  display?: "icon" | "label";
+  // Fill the parent width and distribute horizontal items equally.
+  layout?: "content" | "fill";
+  size?: "default" | "sm" | "lg" | "icon" | "icon-sm" | null;
+  spacing?: number;
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/messaging/Bubble
 Source: src/components/stories/messaging/Bubble.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/messaging/Bubble.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/messaging/Bubble.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,50 @@ import { Bubble, BubbleContent, BubbleGroup, BubbleReactions, Button, Collapsibl
 import { EyeIcon, ThumbsUpIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import {
+  Tooltip,
+  Bubble,
+  BubbleContent,
+  TooltipTrigger,
+  TooltipContent,
+} from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <div className="w-80 p-4">
+      <Tooltip>
+        <Bubble role="article" aria-label="Conversation reply" variant="muted">
+          <BubbleContent
+            aria-label="Review sent. Read by Alex at 10:42"
+            render={<TooltipTrigger render={<button type="button" />} />}
+          >
+            Review sent
+          </BubbleContent>
+        </Bubble>
+        <TooltipContent>Read by Alex at 10:42</TooltipContent>
+      </Tooltip>
+    </div>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  align?: "start" | "end";
+  density?: Density;
+  fullWidth?: boolean | null;
+  maxWidth?: "default" | "full" | null;
+  variant?: "default" | "outline" | "secondary" | "ghost" | "destructive" | "muted" | "tinted" | null;
+}
 ```
 
 ## Default component

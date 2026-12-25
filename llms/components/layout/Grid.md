@@ -5,12 +5,67 @@ Grid lays out equal columns without consumer classes. `columns` is 1–6 or 12, 
 Story: @alexgorbatchev/shadcn/components/layout/Grid
 Source: src/components/stories/layout/Grid.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/Grid.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/Grid.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { Card, CardContent, CardHeader, CardTitle, Field, FieldLabel, Grid, GridItem, Input, Textarea } from "@alexgorbatchev/shadcn";
+```
+
+## React example
+
+```tsx
+import {
+  Grid,
+  Field,
+  FieldLabel,
+  Input,
+  GridItem,
+  Textarea,
+} from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Grid columns={2} gap="field" render={<form aria-label="Contact" />}>
+      <Field>
+        <FieldLabel htmlFor="grid-first-name">First name</FieldLabel>
+        <Input id="grid-first-name" />
+      </Field>
+      <Field>
+        <FieldLabel htmlFor="grid-last-name">Last name</FieldLabel>
+        <Input id="grid-last-name" />
+      </Field>
+      <GridItem span="full">
+        <Field>
+          <FieldLabel htmlFor="grid-notes">Notes</FieldLabel>
+          <Textarea id="grid-notes" />
+        </Field>
+      </GridItem>
+    </Grid>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Block-axis alignment of items within their rows.
+  align?: GridAlign;
+  // Column count, optionally per viewport breakpoint, such as `{ base: 1, md: 2, xl: 4 }`.
+  columns?: ResponsiveValue<GridColumns>;
+  density?: Density;
+  gap?: LayoutSpacing;
+  // Take the remaining space of a parent Stack; content may shrink below its intrinsic size.
+  grow?: boolean;
+  height?: LayoutHeight;
+  // Fit as many equal columns of at least this width as the grid's own width allows; replaces `columns`.
+  minColumnWidth?: GridMinColumnWidth;
+  padding?: LayoutSpacing;
+}
 ```
 
 ## Default component

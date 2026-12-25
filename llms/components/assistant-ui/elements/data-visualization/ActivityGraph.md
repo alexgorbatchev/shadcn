@@ -3,12 +3,47 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/ActivityGraph
 Source: src/components/stories/assistant-ui/elements/data-visualization/ActivityGraph.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/ActivityGraph.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/data-visualization/ActivityGraph.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ActivityGraph } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ActivityGraph } from "@alexgorbatchev/shadcn/assistant-ui/activity-graph";
+```
+
+## React example
+
+```tsx
+import { ActivityGraph } from "@alexgorbatchev/shadcn/assistant-ui/activity-graph";
+
+export function Example() {
+  return (
+    <ActivityGraph
+      title="Agent activity"
+      total="6 tasks"
+      start="2026-10-01"
+      end="2026-10-20"
+      data={[
+        { date: "2026-10-12", count: 4 },
+        { date: "2026-10-13", count: 2 },
+      ]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  data: readonly DataPoint[];
+  end: string | Date;
+  start: string | Date;
+  title: string;
+  total: string;
+}
 ```
 
 ## Default component

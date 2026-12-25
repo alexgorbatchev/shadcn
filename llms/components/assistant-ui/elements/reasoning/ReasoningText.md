@@ -3,12 +3,35 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/reasoning/ReasoningText
 Source: src/components/stories/assistant-ui/elements/reasoning/ReasoningText.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/reasoning/ReasoningText.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/reasoning/ReasoningText.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ReasoningRoot, ReasoningTrigger, ReasoningContent, ReasoningText } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ReasoningRoot } from "@alexgorbatchev/shadcn/assistant-ui/reasoning-root";
+import { ReasoningTrigger } from "@alexgorbatchev/shadcn/assistant-ui/reasoning-trigger";
+import { ReasoningContent } from "@alexgorbatchev/shadcn/assistant-ui/reasoning-content";
+import { ReasoningText } from "@alexgorbatchev/shadcn/assistant-ui/reasoning-text";
+```
+
+## React example
+
+```tsx
+import { ReasoningRoot } from "@alexgorbatchev/shadcn/assistant-ui/reasoning-root";
+import { ReasoningTrigger } from "@alexgorbatchev/shadcn/assistant-ui/reasoning-trigger";
+import { ReasoningContent } from "@alexgorbatchev/shadcn/assistant-ui/reasoning-content";
+import { ReasoningText } from "@alexgorbatchev/shadcn/assistant-ui/reasoning-text";
+
+export function Example() {
+  return (
+    <ReasoningRoot defaultOpen>
+      <ReasoningTrigger />
+      <ReasoningContent>
+        <ReasoningText>Inspect the package manifest</ReasoningText>
+      </ReasoningContent>
+    </ReasoningRoot>
+  );
+}
 ```
 
 ## Default component

@@ -3,12 +3,23 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/media-voice/VoiceOrb
 Source: src/components/stories/assistant-ui/native/media-voice/VoiceOrb.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/media-voice/VoiceOrb.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/media-voice/VoiceOrb.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { VoiceOrb } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { VoiceOrb } from "@alexgorbatchev/shadcn/assistant-ui/native/voice-orb";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  state?: VoiceOrbState;
+  variant?: VoiceOrbVariant;
+}
 ```
 
 ## Default component

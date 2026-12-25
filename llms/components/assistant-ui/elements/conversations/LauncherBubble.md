@@ -3,18 +3,35 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/LauncherBubble
 Source: src/components/stories/assistant-ui/elements/conversations/LauncherBubble.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/LauncherBubble.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/LauncherBubble.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { LauncherBubble } from "@alexgorbatchev/shadcn/assistant-ui";
+import { LauncherBubble } from "@alexgorbatchev/shadcn/assistant-ui/launcher-bubble";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  greeting: string;
+  open: boolean;
+  prompts: readonly string[];
+  unread: number;
+  onPick?: ((prompt: string) => void);
+  onStart?: (() => void);
+  onToggle?: (() => void);
+  replyExpectation?: string;
+}
 ```
 
 ## Default component

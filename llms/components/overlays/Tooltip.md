@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/Tooltip
 Source: src/components/stories/overlays/Tooltip.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/Tooltip.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/overlays/Tooltip.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,35 @@ import { Tooltip, TooltipTrigger, TooltipContent, TooltipProvider, Button, Direc
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
 import { CheckIcon, EyeIcon, InfoIcon, SaveIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { Tooltip, TooltipTrigger, Button, TooltipContent } from "@alexgorbatchev/shadcn";
+import { EyeIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <Tooltip>
+      <TooltipTrigger render={<Button variant="outline" />}>
+        <EyeIcon data-icon="inline-start" />
+        Hover or focus
+      </TooltipTrigger>
+      <TooltipContent>Save your changes.</TooltipContent>
+    </Tooltip>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+}
 ```
 
 ## Default component

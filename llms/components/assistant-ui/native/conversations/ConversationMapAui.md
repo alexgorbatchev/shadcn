@@ -3,12 +3,23 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/conversations/ConversationMapAui
 Source: src/components/stories/assistant-ui/native/conversations/ConversationMapAui.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/conversations/ConversationMapAui.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/conversations/ConversationMapAui.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ConversationMapAui } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { ConversationMapAui } from "@alexgorbatchev/shadcn/assistant-ui/native/conversation-map-aui";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  className?: string;
+  side?: "left" | "right";
+}
 ```
 
 ## Default component

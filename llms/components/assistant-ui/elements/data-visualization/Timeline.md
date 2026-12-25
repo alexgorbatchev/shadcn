@@ -5,19 +5,58 @@ Timeline renders events as an ordered list. Each event has an `id`, a `title`, a
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/Timeline
 Source: src/components/stories/assistant-ui/elements/data-visualization/Timeline.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/Timeline.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/data-visualization/Timeline.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { Badge, Button } from "@alexgorbatchev/shadcn";
-import { Timeline } from "@alexgorbatchev/shadcn/assistant-ui";
+import { Timeline } from "@alexgorbatchev/shadcn/assistant-ui/timeline";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { Trash2Icon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { Timeline } from "@alexgorbatchev/shadcn/assistant-ui/timeline";
+
+export function Example() {
+  return (
+    <Timeline
+      events={[
+        { id: "one", when: "past", time: "09:00", title: "Analysis started" },
+        {
+          id: "two",
+          when: "now",
+          time: "09:01",
+          title: "Reviewing results",
+          detail: "Three files changed",
+        },
+        { id: "three", when: "future", time: "09:05", title: "Publish report" },
+      ]}
+      visibleCount={2}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  events: readonly ITimelineEvent[];
+  // Span the container's width instead of the compact card width.
+  fullWidth?: boolean;
+  // Number of leading events to show; defaults to all of them.
+  visibleCount?: number;
+}
 ```
 
 ## Default component

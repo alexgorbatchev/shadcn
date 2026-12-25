@@ -3,12 +3,32 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerContext
 Source: src/components/stories/assistant-ui/elements/composer/ComposerContext.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/ComposerContext.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/ComposerContext.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ComposerContext } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ComposerContext } from "@alexgorbatchev/shadcn/assistant-ui/composer-context";
+```
+
+## React example
+
+```tsx
+import { ComposerContext } from "@alexgorbatchev/shadcn/assistant-ui/composer-context";
+
+export function Example() {
+  return <ComposerContext usage={{ system: 4, tools: 2, messages: 54, total: 64 }} />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  usage: IComposerUsage;
+}
 ```
 
 ## Default component

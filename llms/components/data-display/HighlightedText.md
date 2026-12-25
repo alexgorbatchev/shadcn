@@ -5,12 +5,40 @@ HighlightedText shows `text` with every match of `terms` marked, such as the wor
 Story: @alexgorbatchev/shadcn/components/data-display/HighlightedText
 Source: src/components/stories/data-display/HighlightedText.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/HighlightedText.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/HighlightedText.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { HighlightedText } from "@alexgorbatchev/shadcn";
+```
+
+## React example
+
+```tsx
+import { HighlightedText } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <HighlightedText
+      text="Tomorrow we can look at it tomorrow morning, before the review."
+      terms={["tomorrow"]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // The terms to mark, matched regardless of case at word boundaries.
+  terms: readonly HighlightTerm[];
+  // The text to show.
+  text: string;
+}
 ```
 
 ## Default component

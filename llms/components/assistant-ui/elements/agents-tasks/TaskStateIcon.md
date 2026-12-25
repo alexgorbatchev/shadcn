@@ -3,12 +3,33 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/agents-tasks/TaskStateIcon
 Source: src/components/stories/assistant-ui/elements/agents-tasks/TaskStateIcon.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/agents-tasks/TaskStateIcon.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/agents-tasks/TaskStateIcon.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { TaskStateIcon } from "@alexgorbatchev/shadcn/assistant-ui";
+import { TaskStateIcon } from "@alexgorbatchev/shadcn/assistant-ui/task-state-icon";
+```
+
+## React example
+
+```tsx
+import { TaskStateIcon } from "@alexgorbatchev/shadcn/assistant-ui/task-state-icon";
+
+export function Example() {
+  return <TaskStateIcon state="working" />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // State of a task, plan step, job, run or todo. `partial` is a finished job that did only part of its work.
+  state: TaskCardState | "partial";
+}
 ```
 
 ## Default component

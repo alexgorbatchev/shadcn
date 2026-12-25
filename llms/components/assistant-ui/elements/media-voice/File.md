@@ -3,12 +3,34 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/media-voice/File
 Source: src/components/stories/assistant-ui/elements/media-voice/File.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/media-voice/File.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/media-voice/File.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { File, FileDownload, FileIconDisplay, FileName, FileRoot, FileSize, FilePlayer } from "@alexgorbatchev/shadcn/assistant-ui";
+import { File, FileDownload, FileIconDisplay, FileName, FileRoot, FileSize, FilePlayer } from "@alexgorbatchev/shadcn/assistant-ui/file";
+```
+
+## React example
+
+```tsx
+import {
+  FileRoot,
+  FileIconDisplay,
+  FileName,
+  FilePlayer,
+} from "@alexgorbatchev/shadcn/assistant-ui/file";
+
+export function Example() {
+  return (
+    <FileRoot>
+      <FileIconDisplay mimeType="text/plain" />
+      <FileName>Attachment</FileName>
+      <FilePlayer data="YQ==" mimeType="text/plain" />
+      <FilePlayer data="reference" mimeType="audio/wav" sourceType="id" />
+    </FileRoot>
+  );
+}
 ```
 
 ## Default component

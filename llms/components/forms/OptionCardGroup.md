@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/OptionCardGroup
 Source: src/components/stories/forms/OptionCardGroup.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/OptionCardGroup.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/OptionCardGroup.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,39 @@ import { OptionCard, OptionCardGroup, OptionCheckboxCard, OptionCheckboxGroup, F
 ```tsx
 import { useId, useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
+```
+
+## React example
+
+```tsx
+import { OptionCardGroup, OptionCard } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <OptionCardGroup aria-label="Deployment strategy">
+      <OptionCard value="rolling" label="Rolling update" />
+      <OptionCard
+        value="blue-green"
+        label="Blue-green"
+        description="Needs twice the capacity."
+        disabled
+      />
+      <OptionCard value="recreate" label="Recreate" />
+    </OptionCardGroup>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+  layout?: OptionCardGroupLayout;
+}
 ```
 
 ## Default component

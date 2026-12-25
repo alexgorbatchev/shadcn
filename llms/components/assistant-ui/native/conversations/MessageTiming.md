@@ -3,12 +3,23 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/conversations/MessageTiming
 Source: src/components/stories/assistant-ui/native/conversations/MessageTiming.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/conversations/MessageTiming.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/conversations/MessageTiming.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { MessageTiming } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { MessageTiming } from "@alexgorbatchev/shadcn/assistant-ui/native/message-timing";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  className?: string;
+  side?: "top" | "bottom" | "left" | "right";
+}
 ```
 
 ## Default component

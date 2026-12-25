@@ -3,12 +3,13 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerAttachments
 Source: src/components/stories/assistant-ui/elements/composer/ComposerAttachments.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/ComposerAttachments.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/ComposerAttachments.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ComposerAttachments, ComposerAttachmentChip } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ComposerAttachments } from "@alexgorbatchev/shadcn/assistant-ui/composer-attachments";
+import { ComposerAttachmentChip } from "@alexgorbatchev/shadcn/assistant-ui/composer-attachment-chip";
 ```
 
 ## Default component

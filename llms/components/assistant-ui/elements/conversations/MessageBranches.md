@@ -3,18 +3,30 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/MessageBranches
 Source: src/components/stories/assistant-ui/elements/conversations/MessageBranches.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/MessageBranches.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/MessageBranches.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { MessageBranches } from "@alexgorbatchev/shadcn/assistant-ui";
+import { MessageBranches } from "@alexgorbatchev/shadcn/assistant-ui/message-branches";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  index: number;
+  onIndexChange: (index: number) => void;
+  variants: readonly string[];
+}
 ```
 
 ## Default component

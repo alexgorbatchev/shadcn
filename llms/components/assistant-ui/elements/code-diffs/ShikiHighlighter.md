@@ -3,12 +3,36 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/ShikiHighlighter
 Source: src/components/stories/assistant-ui/elements/code-diffs/ShikiHighlighter.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/ShikiHighlighter.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/code-diffs/ShikiHighlighter.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ShikiHighlighter } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ShikiHighlighter } from "@alexgorbatchev/shadcn/assistant-ui/shiki-highlighter";
+```
+
+## React example
+
+```tsx
+import { ShikiHighlighter } from "@alexgorbatchev/shadcn/assistant-ui/shiki-highlighter";
+
+export function Example() {
+  return <ShikiHighlighter code="const ready = true;" language="typescript" streaming />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  code: string;
+  highlightLines?: readonly number[];
+  // Skips tokenization and renders the plain code while `true`.
+  streaming?: boolean;
+  theme?: Theme | Themes;
+}
 ```
 
 ## Default component

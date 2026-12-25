@@ -5,12 +5,37 @@ EmailCodeAuthForm is passwordless sign-in in two steps. Import it from `@alexgor
 Story: @alexgorbatchev/shadcn/components/forms/EmailCodeAuthForm
 Source: src/components/stories/forms/EmailCodeAuthForm.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/EmailCodeAuthForm.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/EmailCodeAuthForm.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { EmailCodeAuthForm } from "@alexgorbatchev/shadcn/input-otp";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Sends a code to the address. Rejecting keeps the email step and shows the error message.
+  onRequestCode: (email: string) => void | Promise<void>;
+  // Verifies the code for the address. Rejecting keeps the code step and shows the error message.
+  onVerifyCode: (email: string, code: string) => void | Promise<void>;
+  // Other sign-in methods below the email step, such as an OAuth provider link.
+  alternativeActions?: ReactNode;
+  // Number of digits in the code.
+  codeLength?: number;
+  defaultEmail?: string;
+  density?: Density;
+  description?: ReactNode;
+  disabled?: boolean;
+  footer?: ReactNode;
+  // Stable prefix for the forms' and fields' ids and names. Use a distinct prefix for each form on a page.
+  idPrefix?: string;
+  title?: string;
+}
 ```
 
 ## Default component

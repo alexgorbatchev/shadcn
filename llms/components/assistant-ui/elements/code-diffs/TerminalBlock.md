@@ -3,18 +3,57 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/TerminalBlock
 Source: src/components/stories/assistant-ui/elements/code-diffs/TerminalBlock.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/TerminalBlock.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/code-diffs/TerminalBlock.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { TerminalBlock } from "@alexgorbatchev/shadcn/assistant-ui";
+import { TerminalBlock } from "@alexgorbatchev/shadcn/assistant-ui/terminal-block";
 ```
 
 ## Supporting imports
 
 ```tsx
 import Color from "colorjs.io";
+```
+
+## React example
+
+```tsx
+import { TerminalBlock } from "@alexgorbatchev/shadcn/assistant-ui/terminal-block";
+
+export function Example() {
+  return (
+    <TerminalBlock
+      command="bun test"
+      lines={["First test passed", "Second test passed"]}
+      visibleCount={2}
+      done
+      maxCollapsedLines={1}
+      durationMs={2000}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  command: string;
+  done: boolean;
+  lines: readonly string[];
+  visibleCount: number;
+  cwd?: string;
+  durationMs?: number;
+  exitCode?: number;
+  maxCollapsedLines?: number;
+  stderr?: readonly string[];
+  truncated?: boolean;
+  variant?: "paper" | "ink";
+}
 ```
 
 ## Default component

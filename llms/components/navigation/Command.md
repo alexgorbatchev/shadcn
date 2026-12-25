@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/navigation/Command
 Source: src/components/stories/navigation/Command.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/Command.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/Command.stories.tsx)
 
 ## Public imports
 
@@ -18,6 +18,16 @@ import { Command, CommandDialog, CommandEmpty, CommandGroup, CommandInput, Comma
 import { useState } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { CalendarIcon, ExternalLinkIcon, SettingsIcon, UserIcon } from "lucide-react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+}
 ```
 
 ## Default component

@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/media-voice/VoiceConversation
 Source: src/components/stories/assistant-ui/native/media-voice/VoiceConversation.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/media-voice/VoiceConversation.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/media-voice/VoiceConversation.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { VoiceConversation } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { VoiceConversation } from "@alexgorbatchev/shadcn/assistant-ui/native/voice-conversation";
 ```
 
 ## Default component

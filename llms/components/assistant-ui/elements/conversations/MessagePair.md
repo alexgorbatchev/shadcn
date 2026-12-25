@@ -3,12 +3,45 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/MessagePair
 Source: src/components/stories/assistant-ui/elements/conversations/MessagePair.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/MessagePair.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/MessagePair.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { MessagePair } from "@alexgorbatchev/shadcn/assistant-ui";
+import { MessagePair } from "@alexgorbatchev/shadcn/assistant-ui/message-pair";
+```
+
+## React example
+
+```tsx
+import { MessagePair } from "@alexgorbatchev/shadcn/assistant-ui/message-pair";
+
+export function Example() {
+  return (
+    <MessagePair
+      userMessage="Explain the change"
+      words={["First", "second", "final"]}
+      visibleWords={3}
+      streaming={false}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  streaming: boolean;
+  userMessage: string;
+  visibleWords: number;
+  words: readonly string[];
+  onCopy?: (() => void);
+  onRegenerate?: (() => void);
+  variant?: "bubble" | "flat";
+}
 ```
 
 ## Default component

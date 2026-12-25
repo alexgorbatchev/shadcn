@@ -3,12 +3,28 @@
 Story: @alexgorbatchev/shadcn/components/layout/BillingUsage
 Source: src/components/stories/layout/BillingUsage.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/BillingUsage.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/BillingUsage.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { BillingUsage } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  metrics: readonly UsageMetric[];
+  onManage: () => void;
+  period: string;
+  plan: string;
+  price: string;
+  density?: Density;
+  pending?: boolean;
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/layout/AppShell
 Source: src/components/stories/layout/AppShell.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/AppShell.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/AppShell.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,69 @@ import { AppShell, AppShellDock, AppShellStickyColumn, Button, Grid, PageHeader,
 
 ```tsx
 import { ActivityIcon, HomeIcon, PlayIcon, SearchIcon, SettingsIcon, UserIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { PageHeader, StatCard, AppShell } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <AppShell
+      brand="Acme"
+      height={480}
+      header="Workspace"
+      sidebarFooter="Your account"
+      footer="All changes saved"
+      navigation={[
+        { id: "overview", label: "Overview", href: "#overview", active: true },
+        { id: "settings", label: "Settings", href: "#settings" },
+      ]}
+    >
+      <PageHeader title="Overview" description="Your workspace at a glance." />
+      <StatCard label="Projects" value={24} />
+      <p>Workspace content.</p>
+    </AppShell>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  brand: ReactNode;
+  children: ReactNode;
+  navigation: AppShellNavigation;
+  content?: AppShellContent;
+  defaultSidebarOpen?: boolean;
+  density?: Density;
+  footer?: ReactNode;
+  header?: ReactNode;
+  height?: Property.Height<string | number>;
+  label?: string;
+  // Shown at the end of the More sheet, after its destinations, such as appearance settings.
+  moreContent?: ReactNode;
+  // The last tab's name and the title of its sheet.
+  moreLabel?: string;
+  // Preserve and restore scroll position inside the shell's scroll viewport across browser Back/Forward navigations,
+  // and reset to the top on forward navigations. Defaults to `true` when `content` is `"scroll"`.
+  restoreScroll?: boolean;
+  sidebarFooter?: ReactNode;
+  // The ids of the destinations that narrow screens show as a tab bar at the bottom, in this order. Every other
+  // destination moves under a last tab, `moreLabel`, which opens a sheet listing them with their descriptions, then
+  // `moreContent`; it carries the sum of their badges. Narrow screens then have no sidebar toggle, and show the top bar
+  // only for a `header`.
+  tabs?: readonly string[];
+  // Show the top bar with the sidebar toggle and `header` on every screen size (the default). With `false`, wide
+  // screens drop the top bar and show the sidebar toggle at the end of the sidebar footer, after `sidebarFooter`;
+  // narrow screens keep the top bar, because its toggle is the only way to open the navigation sheet there, unless
+  // `tabs` replaces the sheet.
+  topBar?: boolean;
+}
 ```
 
 ## Default component

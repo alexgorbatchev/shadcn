@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/feedback/Skeleton
 Source: src/components/stories/feedback/Skeleton.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/Skeleton.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/feedback/Skeleton.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,35 @@ import { Button, Skeleton, Card, CardContent, CardHeader } from "@alexgorbatchev
 ```tsx
 import { CheckIcon } from "lucide-react";
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import { Skeleton } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <div role="status" aria-label="Loading content" className="flex flex-col gap-3">
+      <Skeleton className="h-5 w-48" />
+      <Skeleton className="h-4 w-64" />
+      <Skeleton className="h-4 w-40" />
+    </div>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  // Fills the parent's width at a standard height: `line` for a line of text, `xs` to `md` for a control or row, `lg`
+  // to `2xl` for a card, chart or panel. Without it, `className` supplies both dimensions.
+  size?: NonNullable<"xs" | "sm" | "lg" | "line" | "md" | "xl" | "2xl" | null | undefined>;
+}
 ```
 
 ## Default component

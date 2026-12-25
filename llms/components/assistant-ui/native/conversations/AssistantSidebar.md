@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/conversations/AssistantSidebar
 Source: src/components/stories/assistant-ui/native/conversations/AssistantSidebar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/conversations/AssistantSidebar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/conversations/AssistantSidebar.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { AssistantSidebar } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { AssistantSidebar } from "@alexgorbatchev/shadcn/assistant-ui/native/assistant-sidebar";
 ```
 
 ## Default component

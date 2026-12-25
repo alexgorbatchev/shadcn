@@ -5,7 +5,7 @@ StatusDot marks something new or waiting with a small SVG dot in `currentColor`,
 Story: @alexgorbatchev/shadcn/components/data-display/StatusDot
 Source: src/components/stories/data-display/StatusDot.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/StatusDot.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/StatusDot.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,34 @@ import { Button, StatusDot } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { BellIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { StatusDot } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <p className="flex items-center gap-2 text-sm">
+      <StatusDot />
+      Needs your answers
+    </p>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // A number beside the dot, such as the new items it rolls up; omitted for a single item.
+  count?: number;
+  placement?: "inline" | "corner" | null;
+  tone?: "muted" | "primary" | null;
+}
 ```
 
 ## Default component

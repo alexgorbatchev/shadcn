@@ -3,12 +3,38 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/context/ContextDisplayValue
 Source: src/components/stories/assistant-ui/elements/context/ContextDisplayValue.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/context/ContextDisplayValue.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/context/ContextDisplayValue.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ContextDisplayValue, ContextDisplayRoot } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ContextDisplayValue } from "@alexgorbatchev/shadcn/assistant-ui/context-display-value";
+import { ContextDisplayRoot } from "@alexgorbatchev/shadcn/assistant-ui/context-display-root";
+```
+
+## React example
+
+```tsx
+import { ContextDisplayRoot } from "@alexgorbatchev/shadcn/assistant-ui/context-display-root";
+import { ContextDisplayValue } from "@alexgorbatchev/shadcn/assistant-ui/context-display-value";
+
+export function Example() {
+  return (
+    <ContextDisplayRoot modelContextWindow={10000} usage={{ totalTokens: 7500 }}>
+      <ContextDisplayValue variant="text" />
+    </ContextDisplayRoot>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  variant: "text" | "ring" | "bar";
+}
 ```
 
 ## Default component

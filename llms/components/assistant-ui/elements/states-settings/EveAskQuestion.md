@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/EveAskQuestion
 Source: src/components/stories/assistant-ui/elements/states-settings/EveAskQuestion.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/EveAskQuestion.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/states-settings/EveAskQuestion.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { EveAskQuestion } from "@alexgorbatchev/shadcn/assistant-ui";
+import { EveAskQuestion } from "@alexgorbatchev/shadcn/assistant-ui/eve-ask-question";
 ```
 
 ## Default component

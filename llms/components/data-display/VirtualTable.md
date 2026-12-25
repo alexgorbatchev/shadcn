@@ -3,13 +3,40 @@
 Story: @alexgorbatchev/shadcn/components/data-display/VirtualTable
 Source: src/components/stories/data-display/VirtualTable.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/VirtualTable.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/VirtualTable.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { VirtualTable } from "@alexgorbatchev/shadcn/virtual-table";
 import { TableCell, TableColumn, TableColumnGroup, TableHead, TableRow, Button } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  getItemKey: (item: T) => Key;
+  header: ReactNode;
+  items: readonly T[];
+  label: string;
+  renderRow: (item: T, props: IVirtualTableRowProps) => ReactNode;
+  columns?: ReactNode;
+  estimateRowHeight?: number;
+  // Fill a bounded parent instead of using maxHeight.
+  height?: "fill" | "auto";
+  // Rows are the keyboard targets of a multi-select grid, as `VirtualDataGrid`'s row cursor makes them: the table
+  // becomes a `grid` and the scroll region leaves the tab order, so the grid is one tab stop.
+  isRowGrid?: boolean;
+  layout?: "auto" | "fixed";
+  maxHeight?: string | number;
+  overscan?: number;
+  retainedKeys?: readonly Key[];
+  // Whether a scroll offset change synchronously refreshes the visible row range. Defaults to true.
+  useFlushSync?: boolean;
+}
 ```
 
 ## Default component

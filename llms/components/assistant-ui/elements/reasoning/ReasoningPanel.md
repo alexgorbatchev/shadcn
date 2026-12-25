@@ -3,12 +3,28 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/reasoning/ReasoningPanel
 Source: src/components/stories/assistant-ui/elements/reasoning/ReasoningPanel.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/reasoning/ReasoningPanel.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/reasoning/ReasoningPanel.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ReasoningPanel } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ReasoningPanel } from "@alexgorbatchev/shadcn/assistant-ui/reasoning-panel";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
+  restingLabel: string;
+  steps: IReasoningStep[];
+  streaming: boolean;
+  visibleSteps: number;
+  elapsed?: string;
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/layout/Accordion
 Source: src/components/stories/layout/Accordion.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/Accordion.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/Accordion.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,50 @@ import { Button, DirectionProvider, Card, CardContent, CardDescription, CardHead
 ```tsx
 import { EyeIcon } from "lucide-react";
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import {
+  Accordion,
+  AccordionItem,
+  AccordionTrigger,
+  AccordionContent,
+} from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Accordion>
+      <AccordionItem value="install">
+        <AccordionTrigger>How do I install the package?</AccordionTrigger>
+        <AccordionContent>
+          Install the package with Bun, import the theme, and scan the package output with
+          Tailwind.
+        </AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="density">
+        <AccordionTrigger>Which densities are available?</AccordionTrigger>
+        <AccordionContent>Compact and comfortable.</AccordionContent>
+      </AccordionItem>
+      <AccordionItem value="disabled" disabled>
+        <AccordionTrigger>Unavailable section</AccordionTrigger>
+        <AccordionContent>This section is disabled.</AccordionContent>
+      </AccordionItem>
+    </Accordion>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+}
 ```
 
 ## Default component

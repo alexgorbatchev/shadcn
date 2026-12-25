@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/FilterChip
 Source: src/components/stories/forms/FilterChip.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/FilterChip.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/FilterChip.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,22 @@ import { FilterChip } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // What the active filter shows, such as "Showing 1 of 4 threads on ‘type scale’". It names the chip's group.
+  children: ReactNode;
+  // Clears the filter: from the clear button, or Escape while focus is inside the chip.
+  onClear: () => void;
+  // The action that clears the filter.
+  clearLabel?: string;
+  density?: Density;
+}
 ```
 
 ## Default component

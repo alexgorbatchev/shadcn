@@ -3,12 +3,35 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/ConnectionState
 Source: src/components/stories/assistant-ui/elements/states-settings/ConnectionState.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/ConnectionState.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/states-settings/ConnectionState.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ConnectionState } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ConnectionState } from "@alexgorbatchev/shadcn/assistant-ui/connection-state";
+```
+
+## React example
+
+```tsx
+import { ConnectionState } from "@alexgorbatchev/shadcn/assistant-ui/connection-state";
+
+export function Example() {
+  return <ConnectionState phase="dropped" />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  phase: ConnectionPhase;
+  attempt?: number;
+  onRetry?: (() => void);
+  resumedTokens?: number;
+}
 ```
 
 ## Default component

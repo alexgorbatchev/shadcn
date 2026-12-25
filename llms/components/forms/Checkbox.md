@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/Checkbox
 Source: src/components/stories/forms/Checkbox.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/Checkbox.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/Checkbox.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,17 @@ import { Checkbox, Field, FieldContent, FieldLabel, FieldDescription, FieldError
 
 ```tsx
 import { useId, useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+}
 ```
 
 ## Default component

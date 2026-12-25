@@ -3,12 +3,33 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerPersonItem
 Source: src/components/stories/assistant-ui/elements/composer/ComposerPersonItem.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/ComposerPersonItem.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/ComposerPersonItem.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ComposerPersonItem } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ComposerPersonItem } from "@alexgorbatchev/shadcn/assistant-ui/composer-person-item";
+```
+
+## React example
+
+```tsx
+import { ComposerPersonItem } from "@alexgorbatchev/shadcn/assistant-ui/composer-person-item";
+
+export function Example() {
+  return <ComposerPersonItem person={{ name: "Alex", role: "human" }} active />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  active: boolean;
+  person: IComposerPerson;
+}
 ```
 
 ## Default component

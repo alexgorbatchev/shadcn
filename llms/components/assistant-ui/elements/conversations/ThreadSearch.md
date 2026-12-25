@@ -3,12 +3,55 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/ThreadSearch
 Source: src/components/stories/assistant-ui/elements/conversations/ThreadSearch.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/ThreadSearch.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/ThreadSearch.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ThreadSearch } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ThreadSearch } from "@alexgorbatchev/shadcn/assistant-ui/thread-search";
+```
+
+## React example
+
+```tsx
+import { ThreadSearch } from "@alexgorbatchev/shadcn/assistant-ui/thread-search";
+
+export function Example() {
+  return (
+    <ThreadSearch
+      threads={[
+        {
+          id: "one",
+          title: "Workspace review",
+          group: "Today",
+          preview: "Source inspection",
+          pinned: true,
+        },
+      ]}
+      query=""
+      activeId="one"
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  activeId: string;
+  query: string;
+  threads: readonly ISearchableThread[];
+  onActiveChange?: ((id: string) => void) | ((id: string) => void);
+  // Called with a thread and the pinned state it should take. Adds a pin button beside every result; without it a pinned
+  // result only carries a marker.
+  onPinnedChange?: ((id: string, pinned: boolean) => void);
+  onQueryChange?: ((query: string) => void);
+  onSelect?: ((id: string) => void);
+  variant?: "default" | "scrollable";
+}
 ```
 
 ## Default component

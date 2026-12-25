@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/Popover
 Source: src/components/stories/overlays/Popover.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/Popover.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/overlays/Popover.stories.tsx)
 
 ## Public imports
 
@@ -27,6 +27,48 @@ import {
 import type { ComponentProps, ReactElement } from "react";
 import { useId, useRef, useState } from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";
+```
+
+## React example
+
+```tsx
+import {
+  Popover,
+  PopoverTrigger,
+  Button,
+  PopoverContent,
+  PopoverHeader,
+  PopoverTitle,
+  PopoverDescription,
+} from "@alexgorbatchev/shadcn";
+import { InfoIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button variant="outline" />}>
+        <InfoIcon data-icon="inline-start" />
+        Project details
+      </PopoverTrigger>
+      <PopoverContent>
+        <PopoverHeader>
+          <PopoverTitle>Local workspace</PopoverTitle>
+          <PopoverDescription>All services are running.</PopoverDescription>
+        </PopoverHeader>
+      </PopoverContent>
+    </Popover>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/ColorPicker
 Source: src/components/stories/forms/ColorPicker.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/ColorPicker.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/ColorPicker.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,34 @@ import { ColorPicker } from "@alexgorbatchev/shadcn/color-picker";
 
 ```tsx
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import { ColorPicker } from "@alexgorbatchev/shadcn/color-picker";
+
+export function Example() {
+  return <ColorPicker label="Accent" defaultValue="#ff0000" />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  alpha?: boolean;
+  analytics?: false | IAnalyticsOptions;
+  defaultValue?: string;
+  density?: Density;
+  disabled?: boolean;
+  name?: string;
+  onValueChange?: ((color: string) => void);
+  value?: string;
+}
 ```
 
 ## Default component

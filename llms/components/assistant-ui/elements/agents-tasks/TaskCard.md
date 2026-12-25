@@ -3,12 +3,42 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/agents-tasks/TaskCard
 Source: src/components/stories/assistant-ui/elements/agents-tasks/TaskCard.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/agents-tasks/TaskCard.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/agents-tasks/TaskCard.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { TaskCard } from "@alexgorbatchev/shadcn/assistant-ui";
+import { TaskCard } from "@alexgorbatchev/shadcn/assistant-ui/task-card";
+```
+
+## React example
+
+```tsx
+import { TaskCard } from "@alexgorbatchev/shadcn/assistant-ui/task-card";
+
+export function Example() {
+  return (
+    <TaskCard label="Inspect the workspace" state="done" result="3 packages found" />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  state: TaskCardState;
+  actions?: ReactNode;
+  children?: ReactNode;
+  elapsed?: string;
+  meta?: string;
+  onOpenChange?: ((open: boolean) => void);
+  open?: boolean;
+  result?: ReactNode;
+}
 ```
 
 ## Default component

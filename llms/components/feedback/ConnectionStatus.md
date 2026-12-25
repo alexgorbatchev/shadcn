@@ -5,12 +5,46 @@ ConnectionStatus says whether live updates are arriving. Pass the `state` that `
 Story: @alexgorbatchev/shadcn/components/feedback/ConnectionStatus
 Source: src/components/stories/feedback/ConnectionStatus.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/ConnectionStatus.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/feedback/ConnectionStatus.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { ConnectionStatus } from "@alexgorbatchev/shadcn";
+```
+
+## React example
+
+```tsx
+import { ConnectionStatus } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <div className="flex flex-col items-start gap-3">
+      <ConnectionStatus state="idle" />
+      <ConnectionStatus state="connecting" />
+      <ConnectionStatus state="open" />
+      <ConnectionStatus state="reconnecting" />
+      <ConnectionStatus state="ended" />
+    </div>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // The state of the connection, such as `useReconnectingStream` reports.
+  state: StreamState;
+  density?: Density;
+  // Replaces the wording of the states named, such as `{ open: "Live" }`.
+  labels?: Partial<Readonly<Record<StreamState, string>>>;
+  // Offers "Retry now" while the connection is down.
+  onRetry?: (() => void);
+}
 ```
 
 ## Default component

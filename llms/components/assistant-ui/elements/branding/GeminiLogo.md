@@ -3,12 +3,32 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/branding/GeminiLogo
 Source: src/components/stories/assistant-ui/elements/branding/GeminiLogo.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/branding/GeminiLogo.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/branding/GeminiLogo.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { GeminiLogo } from "@alexgorbatchev/shadcn/assistant-ui";
+import { GeminiLogo } from "@alexgorbatchev/shadcn/assistant-ui/gemini-logo";
+```
+
+## React example
+
+```tsx
+import { GeminiLogo } from "@alexgorbatchev/shadcn/assistant-ui/gemini-logo";
+
+export function Example() {
+  return <GeminiLogo />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  size?: "sm" | "md";
+}
 ```
 
 ## Default component

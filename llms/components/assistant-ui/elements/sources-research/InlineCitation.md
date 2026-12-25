@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/sources-research/InlineCitation
 Source: src/components/stories/assistant-ui/elements/sources-research/InlineCitation.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/sources-research/InlineCitation.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/sources-research/InlineCitation.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { InlineCitation } from "@alexgorbatchev/shadcn/assistant-ui";
+import { InlineCitation } from "@alexgorbatchev/shadcn/assistant-ui/inline-citation";
 ```
 
 ## Default component

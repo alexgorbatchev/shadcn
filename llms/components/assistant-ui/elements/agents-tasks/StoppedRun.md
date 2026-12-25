@@ -3,12 +3,37 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/agents-tasks/StoppedRun
 Source: src/components/stories/assistant-ui/elements/agents-tasks/StoppedRun.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/agents-tasks/StoppedRun.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/agents-tasks/StoppedRun.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { StoppedRun } from "@alexgorbatchev/shadcn/assistant-ui";
+import { StoppedRun } from "@alexgorbatchev/shadcn/assistant-ui/stopped-run";
+```
+
+## React example
+
+```tsx
+import { StoppedRun } from "@alexgorbatchev/shadcn/assistant-ui/stopped-run";
+
+export function Example() {
+  return (
+    <StoppedRun words={["Inspecting", "the", "workspace"]} reason="Stopped by user" />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  reason: string;
+  words: readonly string[];
+  onContinue?: (() => void);
+  onDiscard?: (() => void);
+}
 ```
 
 ## Default component

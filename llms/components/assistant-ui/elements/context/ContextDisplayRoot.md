@@ -3,12 +3,52 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/context/ContextDisplayRoot
 Source: src/components/stories/assistant-ui/elements/context/ContextDisplayRoot.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/context/ContextDisplayRoot.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/context/ContextDisplayRoot.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ContextDisplayRoot, ContextDisplayTrigger, ContextDisplayContent } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ContextDisplayRoot } from "@alexgorbatchev/shadcn/assistant-ui/context-display-root";
+import { ContextDisplayTrigger } from "@alexgorbatchev/shadcn/assistant-ui/context-display-trigger";
+import { ContextDisplayContent } from "@alexgorbatchev/shadcn/assistant-ui/context-display-content";
+```
+
+## React example
+
+```tsx
+import { ContextDisplayRoot } from "@alexgorbatchev/shadcn/assistant-ui/context-display-root";
+import { ContextDisplayTrigger } from "@alexgorbatchev/shadcn/assistant-ui/context-display-trigger";
+import { ContextDisplayContent } from "@alexgorbatchev/shadcn/assistant-ui/context-display-content";
+
+export function Example() {
+  return (
+    <ContextDisplayRoot
+      modelContextWindow={10000}
+      usage={{
+        totalTokens: 7500,
+        inputTokens: 6000,
+        cachedInputTokens: 4000,
+        outputTokens: 1500,
+      }}
+    >
+      <ContextDisplayTrigger aria-label="Context usage">Usage</ContextDisplayTrigger>
+      <ContextDisplayContent />
+    </ContextDisplayRoot>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  children: ReactNode;
+  modelContextWindow: number;
+  resetKey?: string;
+  usage?: TokenUsage;
+}
 ```
 
 ## Default component

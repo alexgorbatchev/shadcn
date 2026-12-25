@@ -3,12 +3,44 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/models/ReasoningEffort
 Source: src/components/stories/assistant-ui/elements/models/ReasoningEffort.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/models/ReasoningEffort.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/models/ReasoningEffort.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ReasoningEffort } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ReasoningEffort } from "@alexgorbatchev/shadcn/assistant-ui/reasoning-effort";
+```
+
+## React example
+
+```tsx
+import { ReasoningEffort } from "@alexgorbatchev/shadcn/assistant-ui/reasoning-effort";
+
+export function Example() {
+  return (
+    <ReasoningEffort
+      levels={[
+        { key: "low", label: "Low", budget: 100 },
+        { key: "high", label: "High", budget: 1000 },
+      ]}
+      selectedKey="low"
+      spent={25}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  levels: readonly IEffortLevel[];
+  selectedKey: string;
+  spent: number;
+  onSelect?: ((key: string) => void);
+}
 ```
 
 ## Default component

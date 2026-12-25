@@ -3,12 +3,36 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/agents-tasks/AgentStatus
 Source: src/components/stories/assistant-ui/elements/agents-tasks/AgentStatus.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/agents-tasks/AgentStatus.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/agents-tasks/AgentStatus.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { AgentStatus } from "@alexgorbatchev/shadcn/assistant-ui";
+import { AgentStatus } from "@alexgorbatchev/shadcn/assistant-ui/agent-status";
+```
+
+## React example
+
+```tsx
+import { AgentStatus } from "@alexgorbatchev/shadcn/assistant-ui/agent-status";
+
+export function Example() {
+  return <AgentStatus state="working" label="Inspecting source" elapsed="2.4s" />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  state: AgentState;
+  elapsed?: string;
+  // Decoration at the end, such as the chevron of a popover that this status opens.
+  endEnhancer?: ReactNode;
+}
 ```
 
 ## Default component

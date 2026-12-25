@@ -3,12 +3,29 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/conversations/Thread
 Source: src/components/stories/assistant-ui/native/conversations/Thread.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/conversations/Thread.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/conversations/Thread.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { Thread } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { Thread } from "@alexgorbatchev/shadcn/assistant-ui/native/thread";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  autoFocus?: boolean;
+  components?: ThreadComponents;
+  // Ref to the thread composer's native input.
+  composerInputRef?: Ref<HTMLTextAreaElement>;
+  // Place the composer at the bottom even before the first message.
+  emptyComposerPosition?: "center" | "bottom";
+  // Native viewport behavior and ref, including scroll restoration.
+  viewportProps?: Omit<ComponentPropsWithRef<typeof ThreadPrimitive.Viewport>, "children" | "render">;
+}
 ```
 
 ## Default component

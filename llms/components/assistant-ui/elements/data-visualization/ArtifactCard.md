@@ -3,12 +3,35 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/ArtifactCard
 Source: src/components/stories/assistant-ui/elements/data-visualization/ArtifactCard.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/ArtifactCard.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/data-visualization/ArtifactCard.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ArtifactCard } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ArtifactCard } from "@alexgorbatchev/shadcn/assistant-ui/artifact-card";
+```
+
+## React example
+
+```tsx
+import { ArtifactCard } from "@alexgorbatchev/shadcn/assistant-ui/artifact-card";
+
+export function Example() {
+  return <ArtifactCard title="Review report" meta="Markdown · 4 KB" />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  meta: string;
+  title: string;
+  generating?: boolean;
+  words?: number;
+}
 ```
 
 ## Default component

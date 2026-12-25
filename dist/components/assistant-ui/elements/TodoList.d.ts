@@ -15,5 +15,5 @@ export interface ITodoItem {
     description?: string | undefined;
     reason?: string | undefined;
 }
-export declare function TodoList({ items, revision, title, description, maxVisible, className, ...props }: TodoListProps): JSX.Element | null;
+export declare function TodoList({ items, revision, title, description, maxVisible, className, ...props }: TodoListProps): JSX.Element;
 export {};

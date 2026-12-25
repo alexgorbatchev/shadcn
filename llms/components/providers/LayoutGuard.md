@@ -5,12 +5,23 @@ ThemeProvider installs LayoutGuard in development. Mark a surface with data-layo
 Story: @alexgorbatchev/shadcn/components/providers/LayoutGuard
 Source: src/components/stories/providers/LayoutGuard.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/LayoutGuard.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/providers/LayoutGuard.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { LayoutGuard } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Defaults to the current document, including its portals. Supply an iframe's document to observe it instead.
+  ownerDocument?: Document;
+}
 ```
 
 ## Default component
@@ -22,3 +33,17 @@ LayoutGuard
 ## Examples
 
 Storybook CSF excerpts. Default args and render apply unless overridden. Local helpers, fixtures, decorators, and providers may be required; these are reference excerpts, not standalone consumer modules. Interaction tests are omitted.
+
+### LayoutGuardExample
+
+```tsx
+{
+    render: () => (<section data-layout-boundary="" aria-label="Contained panel" className="w-64 border p-4">
+      <LayoutGuard />
+      <h2>Contained panel</h2>
+      <div className="h-24 overflow-x-hidden overflow-y-auto" role="region" aria-label="Scrollable items">
+        {Array.from({ length: 20 }, (_, index) => (<p key={index}>Item {index + 1}</p>))}
+      </div>
+    </section>)
+}
+```

@@ -5,7 +5,7 @@ Import from `@alexgorbatchev/shadcn/image-viewer`. ImageViewer fills the contain
 Story: @alexgorbatchev/shadcn/components/data-display/ImageViewer
 Source: src/components/stories/data-display/ImageViewer.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/ImageViewer.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/ImageViewer.stories.tsx)
 
 ## Public imports
 
@@ -19,6 +19,53 @@ import { Button, Toggle, Dialog, DialogContent, DialogHeader, DialogTitle, Dialo
 ```tsx
 import { Maximize2Icon, MessageSquarePlusIcon, SquareDashedMousePointerIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  alt: string;
+  src: string;
+  // CORS mode for the image request.
+  crossOrigin?: "anonymous" | "use-credentials";
+  // Initial zoom when uncontrolled. Defaults to the opening zoom: `fit`, or `fit-width` for an image taller than the
+  // viewport, and never narrower than `openingWidth`.
+  defaultZoom?: ImageZoom;
+  density?: Density;
+  // The rendered `<img>`, whose bounding box is the rendered image box.
+  imageRef?: Ref<HTMLImageElement>;
+  // Accessible name of the stage, followed by the zoom percent. Defaults to `alt`.
+  label?: string;
+  onError?: ((event: SyntheticEvent<HTMLImageElement>) => void);
+  onLoad?: ((event: SyntheticEvent<HTMLImageElement>) => void);
+  // Runs for keys pressed while the stage has focus, before its own zoom and pan keys; call `preventDefault()` to
+  // replace one. Declare the keys it handles in `stageKeyShortcuts`.
+  onStageKeyDown?: ((event: KeyboardEvent<HTMLDivElement>) => void);
+  onZoomChange?: ((zoom: ImageZoom) => void);
+  // Width in CSS pixels the image had where it was opened from, such as a page thumbnail. Without a controlled or
+  // default zoom, the viewer opens no narrower than this.
+  openingWidth?: number;
+  // Content sized and positioned exactly over the rendered image at every zoom level, such as region selections or
+  // markers. Position children in percentages, and normalize pointer positions with `getNormalizedImagePoint`.
+  overlay?: ReactNode;
+  // The overlay box, rendered only when `overlay` is provided.
+  overlayRef?: Ref<HTMLDivElement>;
+  // Shows the zoom bar (Fit, Fit width, zoom out, percent, zoom in) in a toolbar row above the image. Place
+  // `ImageZoomToggle` yourself instead to put a simpler control in a header.
+  showZoomControl?: boolean;
+  // Further `aria-keyshortcuts` of the stage, such as "R".
+  stageKeyShortcuts?: string;
+  // The focusable stage that scrolls the image.
+  stageRef?: Ref<HTMLDivElement>;
+  // Further controls in the toolbar row after the zoom bar, such as comment actions. Renders the row on its own too.
+  // Controls that do not fit wrap onto further rows, so every control stays visible on narrow screens.
+  toolbar?: ReactNode;
+  // Controlled zoom.
+  zoom?: ImageZoom;
+}
 ```
 
 ## Default component

@@ -3,13 +3,14 @@
 Story: @alexgorbatchev/shadcn/components/data-display/JsonRenderForm
 Source: src/components/stories/data-display/JsonRenderForm.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/JsonRenderForm.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/JsonRenderForm.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { Button } from "@alexgorbatchev/shadcn";
-import { components, componentDefinitions, JsonFieldValue, JsonFormProvider, stripRequiredMark, useJsonField, useJsonReveal, type JsonFormMode } from "@alexgorbatchev/shadcn/json-render";
+import { components, JsonFieldValue, JsonFormProvider, stripRequiredMark, useJsonField, useJsonReveal, type JsonFormMode } from "@alexgorbatchev/shadcn/json-render";
+import { componentDefinitions } from "@alexgorbatchev/shadcn/json-render/catalog";
 ```
 
 ## Supporting imports

@@ -3,12 +3,49 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/TraceWaterfall
 Source: src/components/stories/assistant-ui/elements/data-visualization/TraceWaterfall.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/TraceWaterfall.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/data-visualization/TraceWaterfall.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { TraceWaterfall } from "@alexgorbatchev/shadcn/assistant-ui";
+import { TraceWaterfall } from "@alexgorbatchev/shadcn/assistant-ui/trace-waterfall";
+```
+
+## React example
+
+```tsx
+import { TraceWaterfall } from "@alexgorbatchev/shadcn/assistant-ui/trace-waterfall";
+
+export function Example() {
+  return (
+    <TraceWaterfall
+      spans={[
+        {
+          id: "one",
+          name: "Read source",
+          depth: 0,
+          startMs: 0,
+          durationMs: 100,
+          status: "completed",
+        },
+      ]}
+      totalMs={200}
+      visibleCount={1}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  spans: readonly ITraceSpan[];
+  totalMs: number;
+  visibleCount: number;
+}
 ```
 
 ## Default component

@@ -3,12 +3,29 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/tools-approvals/ToolFallbackRoot
 Source: src/components/stories/assistant-ui/native/tools-approvals/ToolFallbackRoot.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/tools-approvals/ToolFallbackRoot.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/tools-approvals/ToolFallbackRoot.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ToolFallbackRoot, Thread } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { ToolFallbackRoot } from "@alexgorbatchev/shadcn/assistant-ui/native/tool-fallback-root";
+import { Thread } from "@alexgorbatchev/shadcn/assistant-ui/native/thread";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  // Whether the collapsible panel is initially open.
+  // 
+  // To render a controlled collapsible, use the `open` prop instead.
+  defaultOpen?: boolean;
+  onOpenChange?: ((open: boolean) => void);
+  open?: boolean;
+}
 ```
 
 ## Default component

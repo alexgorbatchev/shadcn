@@ -3,12 +3,42 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/SpecSheet
 Source: src/components/stories/assistant-ui/elements/data-visualization/SpecSheet.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/SpecSheet.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/data-visualization/SpecSheet.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { SpecSheet } from "@alexgorbatchev/shadcn/assistant-ui";
+import { SpecSheet } from "@alexgorbatchev/shadcn/assistant-ui/spec-sheet";
+```
+
+## React example
+
+```tsx
+import { SpecSheet } from "@alexgorbatchev/shadcn/assistant-ui/spec-sheet";
+
+export function Example() {
+  return (
+    <SpecSheet
+      title="Workspace"
+      subtitle="Local environment"
+      rows={[{ label: "Runtime", value: "Bun", emphasis: true }]}
+      visibleCount={1}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  rows: readonly ISpecRow[];
+  title: string;
+  visibleCount: number;
+  subtitle?: string;
+}
 ```
 
 ## Default component

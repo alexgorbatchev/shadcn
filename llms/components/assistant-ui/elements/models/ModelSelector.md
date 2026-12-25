@@ -3,12 +3,52 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/models/ModelSelector
 Source: src/components/stories/assistant-ui/elements/models/ModelSelector.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/models/ModelSelector.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/models/ModelSelector.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ModelSelector } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ModelSelector } from "@alexgorbatchev/shadcn/assistant-ui/model-selector";
+```
+
+## React example
+
+```tsx
+import { ModelSelector } from "@alexgorbatchev/shadcn/assistant-ui/model-selector";
+
+export function Example() {
+  return (
+    <ModelSelector
+      models={[
+        { id: "fast", name: "Fast" },
+        { id: "reasoning", name: "Reasoning" },
+      ]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  models: readonly ModelOption[];
+  align?: Align;
+  defaultEffort?: string;
+  defaultOpen?: boolean;
+  defaultValue?: string;
+  effort?: string;
+  onEffortChange?: ((effort: string) => void);
+  onOpenChange?: ((open: boolean) => void);
+  onValueChange?: ((value: string) => void);
+  open?: boolean;
+  searchable?: boolean;
+  size?: "default" | "sm" | "lg";
+  value?: string;
+  variant?: "outline" | "ghost" | "muted";
+}
 ```
 
 ## Default component

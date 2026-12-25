@@ -3,12 +3,13 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/media-voice/VoiceDisconnectButton
 Source: src/components/stories/assistant-ui/native/media-voice/VoiceDisconnectButton.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/media-voice/VoiceDisconnectButton.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/media-voice/VoiceDisconnectButton.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { VoiceDisconnectButton, VoiceStatusDot } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { VoiceDisconnectButton } from "@alexgorbatchev/shadcn/assistant-ui/native/voice-disconnect-button";
+import { VoiceStatusDot } from "@alexgorbatchev/shadcn/assistant-ui/native/voice-status-dot";
 ```
 
 ## Default component

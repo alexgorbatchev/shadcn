@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/FilterBar
 Source: src/components/stories/forms/FilterBar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/FilterBar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/FilterBar.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,25 @@ import { FilterBar } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  filters: readonly FilterDefinition[];
+  label: string;
+  onSearchChange: (value: string) => void;
+  onValueChange: (value: Record<string, string>) => void;
+  search: string;
+  value: Record<string, string>;
+  density?: Density;
+  disabled?: boolean;
+  // Hint shown in the empty search field. Defaults to the label, such as "Search plans…" for "Plans".
+  searchPlaceholder?: string;
+}
 ```
 
 ## Default render

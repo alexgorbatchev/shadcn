@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/navigation/Tree
 Source: src/components/stories/navigation/Tree.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/Tree.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/Tree.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,32 @@ import { Button, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMen
 ```tsx
 import { EllipsisIcon, InfoIcon, PencilIcon, ScanSearchIcon } from "lucide-react";
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  tree: TreeInstance<T>;
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+  // Take remaining vertical space inside a flex parent while keeping rows packed from the top.
+  grow?: boolean;
+  renderIcon?: ((item: ItemInstance<T>) => ReactNode);
+  renderItem?: ((item: ItemInstance<T>) => ReactNode);
+  renderLabel?: ((item: ItemInstance<T>) => ReactNode);
+  // Mounts only the rows of the caller's scroll window, such as a virtualizer's, while navigation, selection and
+  // drag and drop still cover every item. Rows sit absolutely at `start` inside a container `height` tall, and
+  // `measure` receives each mounted row with its `data-index`. Give the tree's `scrollToItem` the window's own
+  // scroll, so arrow keys reach rows outside the window.
+  rowWindow?: ITreeRowWindow;
+  // Whether a pointer drag draws the insertion line; turn it off where rows draw their own drop feedback.
+  showDropIndicator?: boolean;
+  variant?: "default" | "sidebar";
+}
 ```
 
 ## Default render

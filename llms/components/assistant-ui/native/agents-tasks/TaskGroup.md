@@ -3,12 +3,23 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/agents-tasks/TaskGroup
 Source: src/components/stories/assistant-ui/native/agents-tasks/TaskGroup.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/agents-tasks/TaskGroup.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/agents-tasks/TaskGroup.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { TaskGroup } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { TaskGroup } from "@alexgorbatchev/shadcn/assistant-ui/native/task-group";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  group: MessagePrimitive.GroupedParts.GroupPart<`group-${string}`>;
+  className?: string;
+}
 ```
 
 ## Default component

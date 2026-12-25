@@ -3,12 +3,44 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/CodeRunner
 Source: src/components/stories/assistant-ui/elements/code-diffs/CodeRunner.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/code-diffs/CodeRunner.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/code-diffs/CodeRunner.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { CodeRunner } from "@alexgorbatchev/shadcn/assistant-ui";
+import { CodeRunner } from "@alexgorbatchev/shadcn/assistant-ui/code-runner";
+```
+
+## React example
+
+```tsx
+import { CodeRunner } from "@alexgorbatchev/shadcn/assistant-ui/code-runner";
+
+export function Example() {
+  return (
+    <CodeRunner
+      language="javascript"
+      code="console.log(2 + 2)"
+      state="idle"
+      output={[]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  code: string;
+  language: string;
+  output: readonly string[];
+  state: RunState;
+  durationMs?: number;
+  onRun?: (() => void);
+}
 ```
 
 ## Default component

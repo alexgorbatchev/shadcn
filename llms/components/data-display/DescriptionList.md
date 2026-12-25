@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/DescriptionList
 Source: src/components/stories/data-display/DescriptionList.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/DescriptionList.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/DescriptionList.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,21 @@ import { DescriptionDetails, DescriptionList, DescriptionListItem, DescriptionTe
 
 ```tsx
 import type { ComponentProps, ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  // `vertical` (the default) stacks each term above its details. `horizontal` puts the term at the start and the
+  // details at the end of one row, for short pairs such as a shortcut and its keys; a row too narrow for both wraps.
+  // `aligned` puts the terms in one column and the details in the next, for the facts about one thing; the terms'
+  // column is as wide as the longest term, up to 40%, and the pairs stack where the list is narrow.
+  orientation?: DescriptionListOrientation;
+}
 ```
 
 ## Default component

@@ -3,12 +3,44 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/agents-tasks/TodoList
 Source: src/components/stories/assistant-ui/elements/agents-tasks/TodoList.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/agents-tasks/TodoList.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/agents-tasks/TodoList.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { TodoList } from "@alexgorbatchev/shadcn/assistant-ui";
+import { TodoList } from "@alexgorbatchev/shadcn/assistant-ui/todo-list";
+```
+
+## React example
+
+```tsx
+import { TodoList } from "@alexgorbatchev/shadcn/assistant-ui/todo-list";
+
+export function Example() {
+  return (
+    <TodoList
+      items={[
+        { id: "one", text: "Read the source", status: "done" },
+        { id: "two", text: "Review the result", status: "pending" },
+      ]}
+      maxVisible={1}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  items: readonly ITodoItem[];
+  description?: string;
+  maxVisible?: number;
+  revision?: number;
+  title?: string;
+}
 ```
 
 ## Default component

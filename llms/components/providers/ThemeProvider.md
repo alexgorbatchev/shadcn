@@ -5,7 +5,7 @@ The preview decorator owns one document-wide ThemeProvider. These controls chang
 Story: @alexgorbatchev/shadcn/components/providers/ThemeProvider
 Source: src/components/stories/providers/ThemeProvider.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/ThemeProvider.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/providers/ThemeProvider.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,21 @@ import { Field, FieldLabel, OptionSelect, ThemeProvider, useTheme, THEME_PRESETS
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  children: ReactNode;
+  controlledTheme?: Pick<IThemeContextValue, "theme" | "setTheme">;
+  defaultTheme?: TernaryDarkMode;
+  forcedTheme?: ResolvedTheme;
+  preset?: "monokai" | "nord" | "tokyo-night" | "devhost" | "shadcn" | "blueprint" | "bottle" | "aubergine" | "walnut" | "signal";
+  storageKey?: string;
+}
 ```
 
 ## Default component

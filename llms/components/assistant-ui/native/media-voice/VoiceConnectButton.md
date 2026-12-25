@@ -3,12 +3,13 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/media-voice/VoiceConnectButton
 Source: src/components/stories/assistant-ui/native/media-voice/VoiceConnectButton.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/media-voice/VoiceConnectButton.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/media-voice/VoiceConnectButton.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { VoiceConnectButton, VoiceStatusDot } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { VoiceConnectButton } from "@alexgorbatchev/shadcn/assistant-ui/native/voice-connect-button";
+import { VoiceStatusDot } from "@alexgorbatchev/shadcn/assistant-ui/native/voice-status-dot";
 ```
 
 ## Default component

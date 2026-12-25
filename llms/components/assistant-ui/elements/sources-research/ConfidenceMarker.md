@@ -3,18 +3,30 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/sources-research/ConfidenceMarker
 Source: src/components/stories/assistant-ui/elements/sources-research/ConfidenceMarker.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/sources-research/ConfidenceMarker.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/sources-research/ConfidenceMarker.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ConfidenceMarker } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ConfidenceMarker } from "@alexgorbatchev/shadcn/assistant-ui/confidence-marker";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  claims: readonly IConfidenceClaim[];
+  hoveredId: string;
+  onHover?: ((id: string) => void);
+}
 ```
 
 ## Default component

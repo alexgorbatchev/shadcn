@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/Chart
 Source: src/components/stories/data-display/Chart.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Chart.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Chart.stories.tsx)
 
 ## Public imports
 
@@ -18,6 +18,21 @@ import { Button, ToggleGroup, ToggleGroupItem, useTheme, DirectionProvider, Card
 import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, LabelList, Pie, PieChart, XAxis } from "recharts";
 import { LaptopIcon, MoveHorizontalIcon, PaletteIcon } from "lucide-react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  children: ReactNode;
+  config: ChartConfig;
+  density?: Density;
+  // A fixed height, such as `192` or `"12rem"`; the chart then fills the available width instead of keeping 16:9.
+  height?: Property.Height<string | number>;
+  initialDimension?: { width: number; height: number; };
+}
 ```
 
 ## Default component

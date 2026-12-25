@@ -7,18 +7,19 @@ Generated from the public package exports and Storybook sources.
 ## Guide
 
 - [Setup and usage](./llms/setup.md)
+- [Published JSON catalog](https://alexgorbatchev.github.io/shadcn/catalog.json) — check its version before using it. The relative links here describe version 0.0.262.
 
 ## actions
 
 - [Button](./llms/components/actions/Button.md)
 - [ButtonGroup](./llms/components/actions/ButtonGroup.md)
 - [ButtonLink](./llms/components/actions/ButtonLink.md)
-- [CopyButton](./llms/components/actions/CopyButton.md)
-- [SelectionAction](./llms/components/actions/SelectionAction.md)
+- [CopyButton](./llms/components/actions/CopyButton.md): Copies text and shows the outcome in place.
+- [SelectionAction](./llms/components/actions/SelectionAction.md): Floating actions for a native text selection, kept beside the selected lines as the layout changes.
 - [Toggle](./llms/components/actions/Toggle.md)
 - [ToggleGroup](./llms/components/actions/ToggleGroup.md)
-- [Toolbar](./llms/components/actions/Toolbar.md)
-- [ToolbarToggleChip](./llms/components/actions/ToolbarToggleChip.md)
+- [Toolbar](./llms/components/actions/Toolbar.md): A row or column of controls with one tab stop; the arrow keys move between them.
+- [ToolbarToggleChip](./llms/components/actions/ToolbarToggleChip.md): A tri-state toggle button for a `Toolbar`: pressed, unpressed or mixed (`aria-pressed="mixed"`), with an optional shortcut key, detail text and color swatch.
 
 ## assistant-ui/elements/agents-tasks
 
@@ -32,7 +33,7 @@ Generated from the public package exports and Storybook sources.
 - [StoppedRun](./llms/components/assistant-ui/elements/agents-tasks/StoppedRun.md)
 - [SubagentList](./llms/components/assistant-ui/elements/agents-tasks/SubagentList.md)
 - [TaskCard](./llms/components/assistant-ui/elements/agents-tasks/TaskCard.md)
-- [TaskStateIcon](./llms/components/assistant-ui/elements/agents-tasks/TaskStateIcon.md)
+- [TaskStateIcon](./llms/components/assistant-ui/elements/agents-tasks/TaskStateIcon.md): The one marker for a finished, running, waiting, failed or cancelled piece of work.
 - [TodoList](./llms/components/assistant-ui/elements/agents-tasks/TodoList.md)
 
 ## assistant-ui/elements/branding
@@ -57,7 +58,7 @@ Generated from the public package exports and Storybook sources.
 - [DiffViewerStats](./llms/components/assistant-ui/elements/code-diffs/DiffViewerStats.md)
 - [DiffViewerText](./llms/components/assistant-ui/elements/code-diffs/DiffViewerText.md)
 - [ReviewableDiff](./llms/components/assistant-ui/elements/code-diffs/ReviewableDiff.md)
-- [ShikiHighlighter](./llms/components/assistant-ui/elements/code-diffs/ShikiHighlighter.md)
+- [ShikiHighlighter](./llms/components/assistant-ui/elements/code-diffs/ShikiHighlighter.md): ShikiHighlighter component, using react-shiki Skips tokenization while `streaming` and renders the plain code in the same container, so streaming costs no Shiki work and settling is a color change rather than a layout shift.
 - [SyntaxHighlighter](./llms/components/assistant-ui/elements/code-diffs/SyntaxHighlighter.md)
 - [TerminalAnsiFragment](./llms/components/assistant-ui/elements/code-diffs/TerminalAnsiFragment.md)
 - [TerminalBlock](./llms/components/assistant-ui/elements/code-diffs/TerminalBlock.md)
@@ -122,7 +123,7 @@ Generated from the public package exports and Storybook sources.
 - [RegenerateMenu](./llms/components/assistant-ui/elements/conversations/RegenerateMenu.md)
 - [ScrollAnchor](./llms/components/assistant-ui/elements/conversations/ScrollAnchor.md)
 - [SharedConversation](./llms/components/assistant-ui/elements/conversations/SharedConversation.md)
-- [ThreadList](./llms/components/assistant-ui/elements/conversations/ThreadList.md)
+- [ThreadList](./llms/components/assistant-ui/elements/conversations/ThreadList.md): Conversations with their dates.
 - [ThreadSearch](./llms/components/assistant-ui/elements/conversations/ThreadSearch.md)
 - [UserBubble](./llms/components/assistant-ui/elements/conversations/UserBubble.md)
 
@@ -135,7 +136,7 @@ Generated from the public package exports and Storybook sources.
 - [CostMeter](./llms/components/assistant-ui/elements/data-visualization/CostMeter.md)
 - [DataTable](./llms/components/assistant-ui/elements/data-visualization/DataTable.md)
 - [Diagram](./llms/components/assistant-ui/elements/data-visualization/Diagram.md)
-- [DotMatrix](./llms/components/assistant-ui/elements/data-visualization/DotMatrix.md)
+- [DotMatrix](./llms/components/assistant-ui/elements/data-visualization/DotMatrix.md): Status patterns use native animations owned by each SVG, including inside injected ShadowRoots.
 - [FlowGraph](./llms/components/assistant-ui/elements/data-visualization/FlowGraph.md)
 - [GenerativeUi](./llms/components/assistant-ui/elements/data-visualization/GenerativeUi.md)
 - [GenerativeUiTheme](./llms/components/assistant-ui/elements/data-visualization/GenerativeUiTheme.md)
@@ -143,7 +144,7 @@ Generated from the public package exports and Storybook sources.
 - [HeatGraph](./llms/components/assistant-ui/elements/data-visualization/HeatGraph.md)
 - [MapAnswer](./llms/components/assistant-ui/elements/data-visualization/MapAnswer.md)
 - [MermaidDiagram](./llms/components/assistant-ui/elements/data-visualization/MermaidDiagram.md)
-- [NumberRoll](./llms/components/assistant-ui/elements/data-visualization/NumberRoll.md)
+- [NumberRoll](./llms/components/assistant-ui/elements/data-visualization/NumberRoll.md): Locale-aware odometer.
 - [NumberRollDigit](./llms/components/assistant-ui/elements/data-visualization/NumberRollDigit.md)
 - [NumberRollPart](./llms/components/assistant-ui/elements/data-visualization/NumberRollPart.md)
 - [NumberTicker](./llms/components/assistant-ui/elements/data-visualization/NumberTicker.md)
@@ -208,7 +209,7 @@ Generated from the public package exports and Storybook sources.
 - [RetrievalChunks](./llms/components/assistant-ui/elements/sources-research/RetrievalChunks.md)
 - [SourceGlyph](./llms/components/assistant-ui/elements/sources-research/SourceGlyph.md)
 - [Sources](./llms/components/assistant-ui/elements/sources-research/Sources.md)
-- [WebPreview](./llms/components/assistant-ui/elements/sources-research/WebPreview.md)
+- [WebPreview](./llms/components/assistant-ui/elements/sources-research/WebPreview.md): Chrome around a preview: a URL bar, reload, and open-in-new.
 - [WebSearch](./llms/components/assistant-ui/elements/sources-research/WebSearch.md)
 
 ## assistant-ui/elements/states-settings
@@ -261,7 +262,7 @@ Generated from the public package exports and Storybook sources.
 
 ## assistant-ui/native/code-diffs
 
-- [SyntaxHighlighter](./llms/components/assistant-ui/native/code-diffs/SyntaxHighlighter.md)
+- [SyntaxHighlighter](./llms/components/assistant-ui/native/code-diffs/SyntaxHighlighter.md): SyntaxHighlighter component, using react-shiki Use it by passing to `defaultComponents` in `markdown-text.tsx` Skips tokenization while the message part is streaming and renders the plain code in the same container, so streaming costs no Shiki work and settling is a color change rather than a layout shift.
 
 ## assistant-ui/native/composer
 
@@ -281,9 +282,9 @@ Generated from the public package exports and Storybook sources.
 ## assistant-ui/native/conversations
 
 - [AssistantModal](./llms/components/assistant-ui/native/conversations/AssistantModal.md)
-- [AssistantSidebar](./llms/components/assistant-ui/native/conversations/AssistantSidebar.md)
+- [AssistantSidebar](./llms/components/assistant-ui/native/conversations/AssistantSidebar.md): A page with the assistant beside it, in two panels with a movable divider.
 - [ConversationMapAui](./llms/components/assistant-ui/native/conversations/ConversationMapAui.md)
-- [MessageTiming](./llms/components/assistant-ui/native/conversations/MessageTiming.md)
+- [MessageTiming](./llms/components/assistant-ui/native/conversations/MessageTiming.md): Shows streaming stats (TTFT, total time, tok/s, chunks) as a badge with a keyboard-accessible popover.
 - [QuoteBlock](./llms/components/assistant-ui/native/conversations/QuoteBlock.md)
 - [SelectionToolbar](./llms/components/assistant-ui/native/conversations/SelectionToolbar.md)
 - [Thread](./llms/components/assistant-ui/native/conversations/Thread.md)
@@ -292,7 +293,7 @@ Generated from the public package exports and Storybook sources.
 
 ## assistant-ui/native/data-visualization
 
-- [MermaidDiagram](./llms/components/assistant-ui/native/data-visualization/MermaidDiagram.md)
+- [MermaidDiagram](./llms/components/assistant-ui/native/data-visualization/MermaidDiagram.md): Use it by passing to `componentsByLanguage` for mermaid in `markdown-text.tsx`.
 
 ## assistant-ui/native/media-voice
 
@@ -322,20 +323,20 @@ Generated from the public package exports and Storybook sources.
 
 ## assistant-ui/native/tools-approvals
 
-- [McpConfigDialog](./llms/components/assistant-ui/native/tools-approvals/McpConfigDialog.md)
+- [McpConfigDialog](./llms/components/assistant-ui/native/tools-approvals/McpConfigDialog.md): Drop-in MCP server configuration dialog.
 - [ToolFallbackApproval](./llms/components/assistant-ui/native/tools-approvals/ToolFallbackApproval.md)
 - [ToolFallbackRoot](./llms/components/assistant-ui/native/tools-approvals/ToolFallbackRoot.md)
 - [ToolGroup](./llms/components/assistant-ui/native/tools-approvals/ToolGroup.md)
 
 ## commands
 
-- [CommandButton](./llms/components/commands/CommandButton.md)
-- [CommandMenuItems](./llms/components/commands/CommandMenuItems.md)
-- [CommandPalette](./llms/components/commands/CommandPalette.md)
-- [CommandProvider](./llms/components/commands/CommandProvider.md)
-- [ShortcutEditor](./llms/components/commands/ShortcutEditor.md)
-- [ShortcutHint](./llms/components/commands/ShortcutHint.md)
-- [ShortcutList](./llms/components/commands/ShortcutList.md)
+- [CommandButton](./llms/components/commands/CommandButton.md): A button that runs a command.
+- [CommandMenuItems](./llms/components/commands/CommandMenuItems.md): The items of a whole menu, from commands.
+- [CommandPalette](./llms/components/commands/CommandPalette.md): A palette that searches the commands of the nearest `CommandProvider` and the content of its sources, with a command that opens it.
+- [CommandProvider](./llms/components/commands/CommandProvider.md): Gives commands to the components inside it, runs their shortcuts, and tells screen reader users why a command they tried did not run.
+- [ShortcutEditor](./llms/components/commands/ShortcutEditor.md): A dialog in which people change shortcuts, with a command that opens it.
+- [ShortcutHint](./llms/components/commands/ShortcutHint.md): The keys that run a command now, or nothing when it has none.
+- [ShortcutList](./llms/components/commands/ShortcutList.md): A dialog that lists the shortcuts, with a command that opens it.
 
 ## data-display
 
@@ -345,15 +346,15 @@ Generated from the public package exports and Storybook sources.
 - [BarList](./llms/components/data-display/BarList.md)
 - [Carousel](./llms/components/data-display/Carousel.md)
 - [Chart](./llms/components/data-display/Chart.md)
-- [ChoiceTable](./llms/components/data-display/ChoiceTable.md)
+- [ChoiceTable](./llms/components/data-display/ChoiceTable.md): A single-choice table, where the highlight is the choice.
 - [DataGrid](./llms/components/data-display/DataGrid.md)
-- [DataGridColumnOptions](./llms/components/data-display/DataGridColumnOptions.md)
-- [DataGridFilterSummary](./llms/components/data-display/DataGridFilterSummary.md)
-- [DataGridFilters](./llms/components/data-display/DataGridFilters.md)
-- [DataGridSelectCell](./llms/components/data-display/DataGridSelectCell.md)
-- [DataGridSelectHeader](./llms/components/data-display/DataGridSelectHeader.md)
-- [DataViewer](./llms/components/data-display/DataViewer.md)
-- [DescriptionList](./llms/components/data-display/DescriptionList.md)
+- [DataGridColumnOptions](./llms/components/data-display/DataGridColumnOptions.md): Shows, hides, and reorders the columns that allow hiding.
+- [DataGridFilterSummary](./llms/components/data-display/DataGridFilterSummary.md): Lists the active filters of columns whose `meta.filter` describes one, each with a button that removes it, followed by Clear filters.
+- [DataGridFilters](./llms/components/data-display/DataGridFilters.md): Edits the filters of every column whose `meta.filter` describes one, hidden columns included.
+- [DataGridSelectCell](./llms/components/data-display/DataGridSelectCell.md): Uses the row's native selection rules, including disabled and partially selected parent rows.
+- [DataGridSelectHeader](./llms/components/data-display/DataGridSelectHeader.md): Selects the selectable filtered rows across every page, preserving selections hidden by filters.
+- [DataViewer](./llms/components/data-display/DataViewer.md): Presents JSON-compatible data as labelled, nested lists that people can read without knowing JSON.
+- [DescriptionList](./llms/components/data-display/DescriptionList.md): A description list.
 - [DiagramViewer](./llms/components/data-display/DiagramViewer.md): Import from `@alexgorbatchev/shadcn/image-viewer`. `DiagramViewer` renders a live vector `<svg>` diagram inside the shared pan-and-zoom `ImageViewport` with `ImageZoomControl` (Fit, Fit width, zoom out/in up to 400%, keyboard shortcuts, drag/pinch/Mod+wheel, and `openingWidth` floor). Pair with `DiagramSurface` for inline rendering and `getMermaidThemeConfig` / `useMermaidTheme` to map active theme tokens onto Mermaid diagrams.
 - [FramedImage](./llms/components/data-display/FramedImage.md): Import from `@alexgorbatchev/shadcn/image-viewer`. FramedImage shows a screenshot or other supplied image as evidence: a 1px edge in the `media-edge` token, which keeps at least 3:1 against the page in both themes, so a white image in the light theme and a black one in the dark theme still show where they end. `size="intrinsic"` (the default) keeps the image's own size within its column and at most 70% of the viewport height, scaled and never cropped; `size="fill"` fills its container's width, as in a row of thumbnails. It takes every `<img>` attribute.
 - [Heading](./llms/components/data-display/Heading.md): Heading renders `h1`–`h6` from the required `level` so the document outline stays correct, while `size` (sm, base, lg, xl, and the display sizes 2xl and 3xl for a page's own title) sets the visual size independently. Sizes default by level: 1 xl, 2 lg, 3 base, 4–6 sm. `truncate` keeps one line. `tone="destructive"` colours a heading whose section needs attention, such as an unanswered required question after a failed submit; give it an accessible description too, because colour alone carries no meaning.
@@ -371,8 +372,8 @@ Generated from the public package exports and Storybook sources.
 - [Kbd](./llms/components/data-display/Kbd.md)
 - [Meter](./llms/components/data-display/Meter.md)
 - [Quote](./llms/components/data-display/Quote.md): Quote marks text quoted from elsewhere, such as the passage a comment targets or the message a reply answers, with a start rule that follows the reading direction. `size` is `default` for panels and composers and `compact` for message footers, bubbles and rows; `clamp` stops a long quote after two lines.
-- [RelativeTime](./llms/components/data-display/RelativeTime.md)
-- [ReviewList](./llms/components/data-display/ReviewList.md)
+- [RelativeTime](./llms/components/data-display/RelativeTime.md): How long ago or until a time, such as "5m ago" or "in 2d".
+- [ReviewList](./llms/components/data-display/ReviewList.md): A plan's review rows, where a tick means "include this change".
 - [Sparkline](./llms/components/data-display/Sparkline.md)
 - [StatCard](./llms/components/data-display/StatCard.md)
 - [StatusDot](./llms/components/data-display/StatusDot.md): StatusDot marks something new or waiting with a small SVG dot in `currentColor`, so forced colors keep it. `tone` is `primary` for new or waiting and `muted` for quieter states; `count` adds a number; `placement="corner"` pins it to the top end corner of a positioned parent such as an icon button. It is hidden from assistive technology, so say what it means in nearby text or the control's name.
@@ -380,9 +381,9 @@ Generated from the public package exports and Storybook sources.
 - [Table](./llms/components/data-display/Table.md)
 - [TableResponsive](./llms/components/data-display/TableResponsive.md)
 - [Text](./llms/components/data-display/Text.md): Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg), `tone` (default, muted, faint, primary, success, warning, destructive), `weight`, and `align`. `truncate` keeps one line with an ellipsis, and `lines` (2 to 6) keeps at most that many lines with one; otherwise long words wrap. Either marks the text with `data-clamp`, which a Kanban card checks before offering its whole text in a tooltip. `tabular` aligns digits. Use `render={<span />}` for inline text, or another element such as `<li />` or `<time />`.
-- [TextDiff](./llms/components/data-display/TextDiff.md)
-- [TreeDiagram](./llms/components/data-display/TreeDiagram.md)
-- [VirtualDataGrid](./llms/components/data-display/VirtualDataGrid.md)
+- [TextDiff](./llms/components/data-display/TextDiff.md): Two versions of a text as a line diff: removed lines carry "-" and added lines "+" in a sign gutter as well as colour, long lines wrap, and long unchanged runs fold behind a button.
+- [TreeDiagram](./llms/components/data-display/TreeDiagram.md): How things follow from each other, with where each one stands: boxes from left to right joined by lines, or an indented list where the boxes do not fit side by side.
+- [VirtualDataGrid](./llms/components/data-display/VirtualDataGrid.md): A virtualized, fixed-layout data grid over every filtered and sorted row, without pagination.
 - [VirtualTable](./llms/components/data-display/VirtualTable.md)
 - [WeatherForecast](./llms/components/data-display/WeatherForecast.md): WeatherForecast renders several WeatherSummary days as a list named by `label`. Each day takes an `id` plus the WeatherSummary day fields; `unit` and `locale` apply to every day. `variant="strip"` (default) shows compact days side by side and wraps them to the available width; `variant="list"` shows one detailed day per row.
 - [WeatherSummary](./llms/components/data-display/WeatherSummary.md): WeatherSummary shows one day's forecast: a `label` such as a date, a `condition` from the closed set clear, partly-cloudy, cloudy, fog, drizzle, rain, snow, and thunderstorm with its icon, `high` and `low` temperatures in `unit` (celsius by default), and an optional `precipitationProbability` from 0 to 100. Numbers are rounded and formatted with Intl for `locale`. `conditionLabel` localizes the condition name. The icon is decorative; screen readers hear the condition, high, low, and precipitation chance. `variant="compact"` hides the condition name visually. Use `render` to choose the element, such as `<li />`.
@@ -404,10 +405,10 @@ Generated from the public package exports and Storybook sources.
 - [ConnectionStatus](./llms/components/feedback/ConnectionStatus.md): ConnectionStatus says whether live updates are arriving. Pass the `state` that `useReconnectingStream` from `@alexgorbatchev/shadcn/reconnecting-stream` returns, and its `retry` as `onRetry` to offer an immediate attempt while the connection is down. `labels` replaces the wording of any state. Changes are announced politely.
 - [Empty](./llms/components/feedback/Empty.md)
 - [EmptyState](./llms/components/feedback/EmptyState.md)
-- [ErrorAlert](./llms/components/feedback/ErrorAlert.md)
-- [ErrorSummary](./llms/components/feedback/ErrorSummary.md)
-- [LoadState](./llms/components/feedback/LoadState.md)
-- [PageMessage](./llms/components/feedback/PageMessage.md)
+- [ErrorAlert](./llms/components/feedback/ErrorAlert.md): A failure inside a page, with an optional retry.
+- [ErrorSummary](./llms/components/feedback/ErrorSummary.md): The list of problems that stop a form from completing, at the top of the form: a destructive `Alert` with a heading, then one link per problem that takes the person to its field.
+- [LoadState](./llms/components/feedback/LoadState.md): Shows a request's loading, failed and loaded states.
+- [PageMessage](./llms/components/feedback/PageMessage.md): A full-page message for unavailable, empty, or disconnected application screens.
 - [Progress](./llms/components/feedback/Progress.md)
 - [Skeleton](./llms/components/feedback/Skeleton.md)
 - [Sonner](./llms/components/feedback/Sonner.md)
@@ -424,28 +425,28 @@ Generated from the public package exports and Storybook sources.
 - [EmailCodeAuthForm](./llms/components/forms/EmailCodeAuthForm.md): EmailCodeAuthForm is passwordless sign-in in two steps. Import it from `@alexgorbatchev/shadcn/input-otp`. The email step calls `onRequestCode(email)`; when it resolves, the code step shows an InputOTP for a numeric code of `codeLength` digits (default 6) with one-time-code autofill. Completing the code or pressing Verify calls `onVerifyCode(email, code)` once. Resend code calls `onRequestCode` again and announces the new code; Use a different email returns to the first step. Rejected promises show their message and keep the current step; buttons show pending state while a handler runs. Both steps are `method="post"` forms whose ids and names stay stable across loads, built from `idPrefix` (default `email-code-auth-form`), and the email field uses `autocomplete="username"`. The consumer owns sending, verifying, rate limits, and navigation after success.
 - [EventForm](./llms/components/forms/EventForm.md)
 - [Field](./llms/components/forms/Field.md)
-- [FileUpload](./llms/components/forms/FileUpload.md)
+- [FileUpload](./llms/components/forms/FileUpload.md): Native file selection and validation.
 - [FilterBar](./llms/components/forms/FilterBar.md)
-- [FilterChip](./llms/components/forms/FilterChip.md)
-- [ImageCrop](./llms/components/forms/ImageCrop.md)
+- [FilterChip](./llms/components/forms/FilterChip.md): Says that a filter is active and how to clear it, so a filtered list never hides items silently.
+- [ImageCrop](./llms/components/forms/ImageCrop.md): Import react-image-crop/dist/ReactCrop.css alongside the package theme.
 - [ImagePicker](./llms/components/forms/ImagePicker.md)
-- [InlineEdit](./llms/components/forms/InlineEdit.md)
+- [InlineEdit](./llms/components/forms/InlineEdit.md): A mounted edit session that inherits its text line's size; validation floats without moving adjacent content.
 - [Input](./llms/components/forms/Input.md)
 - [InputGroup](./llms/components/forms/InputGroup.md)
 - [InputOTP](./llms/components/forms/InputOTP.md)
 - [Label](./llms/components/forms/Label.md)
 - [NewPasswordForm](./llms/components/forms/NewPasswordForm.md): NewPasswordForm sets or changes the password of an account the app already knows: an invite or set-password link, a reset link, or a profile change-password section. It renders a bare `<form method="post">` for your own layout, such as a Card. The account's `username` shows as a visible read-only Email field with `autocomplete="username"`, so password managers save the new password under the right login. `requireCurrentPassword` adds a Current password field (`current-password`) first. New password and Repeat the password both use `autocomplete="new-password"`, and `minLength` (default 8) and `maxLength` set their `minlength`, `maxlength`, and `passwordrules`, so generated passwords pass; use the limits your server enforces. Ids and names stay stable across loads, built from `idPrefix` (default `new-password-form`); give each form on a page its own prefix. Differing passwords show The passwords do not match without calling `onSubmit({ currentPassword, password })`. While it runs the fields are disabled and the button shows a spinner; a rejected promise shows its message and re-enables the form. After success the form stays as it is: navigate away to finish.
 - [NumberField](./llms/components/forms/NumberField.md)
-- [OptionCardGroup](./llms/components/forms/OptionCardGroup.md)
-- [OptionSelect](./llms/components/forms/OptionSelect.md)
+- [OptionCardGroup](./llms/components/forms/OptionCardGroup.md): A single-choice group of option cards.
+- [OptionSelect](./llms/components/forms/OptionSelect.md): A styled single-value `Select` for the common case of a flat list of options.
 - [Questionnaire](./llms/components/forms/Questionnaire.md)
 - [RadioGroup](./llms/components/forms/RadioGroup.md)
-- [RichTextEditor](./llms/components/forms/RichTextEditor.md)
-- [SearchField](./llms/components/forms/SearchField.md)
+- [RichTextEditor](./llms/components/forms/RichTextEditor.md): The caller owns a native Tiptap editor and its extensions, content, and persistence.
+- [SearchField](./llms/components/forms/SearchField.md): A search or filter field: a search icon, the text, and a button that empties it while it holds any.
 - [Select](./llms/components/forms/Select.md)
 - [SettingsSection](./llms/components/forms/SettingsSection.md)
 - [Slider](./llms/components/forms/Slider.md)
-- [StarRating](./llms/components/forms/StarRating.md)
+- [StarRating](./llms/components/forms/StarRating.md): Five stars and Unrated as one radio group; compact density draws it to fit a single-line row.
 - [Stepper](./llms/components/forms/Stepper.md)
 - [Switch](./llms/components/forms/Switch.md)
 - [TagInput](./llms/components/forms/TagInput.md)
@@ -454,7 +455,7 @@ Generated from the public package exports and Storybook sources.
 ## layout
 
 - [Accordion](./llms/components/layout/Accordion.md)
-- [ActionBar](./llms/components/layout/ActionBar.md)
+- [ActionBar](./llms/components/layout/ActionBar.md): The bar that ends a form or a task: its status, what its action does and the action, in rows.
 - [AppShell](./llms/components/layout/AppShell.md)
 - [AspectRatio](./llms/components/layout/AspectRatio.md)
 - [BillingUsage](./llms/components/layout/BillingUsage.md)
@@ -465,12 +466,12 @@ Generated from the public package exports and Storybook sources.
 - [Grid](./llms/components/layout/Grid.md): Grid lays out equal columns without consumer classes. `columns` is 1–6 or 12, or a viewport breakpoint map such as `{ base: 1, md: 2, xl: 4 }`. `minColumnWidth` (xs 8rem, sm 12rem, md 16rem, lg 22rem) instead fits as many columns as the grid's own width allows, which suits card grids inside panes of any size. `gap` defaults to the density-aware `panel` token. GridItem `span` (1–6 or `full`, optionally per breakpoint) widens a cell; `full` always spans every column. Both accept `render` for semantic elements such as `<ul />` and `<li />`.
 - [PageHeader](./llms/components/layout/PageHeader.md)
 - [PageIntro](./llms/components/layout/PageIntro.md)
-- [PanelHeader](./llms/components/layout/PanelHeader.md)
+- [PanelHeader](./llms/components/layout/PanelHeader.md): A side panel or drawer header: one heading row with the title, an optional count and trailing icon buttons, and an optional action row beneath it.
 - [ReadMore](./llms/components/layout/ReadMore.md): ReadMore folds long content to `maxHeight` with a More button that unfolds it for good: no Less button follows. Content that fits shows in full without a button.
 - [Resizable](./llms/components/layout/Resizable.md)
 - [ScrollArea](./llms/components/layout/ScrollArea.md)
 - [Separator](./llms/components/layout/Separator.md)
-- [SplitView](./llms/components/layout/SplitView.md)
+- [SplitView](./llms/components/layout/SplitView.md): Pairs a resizable sidebar with its content above `wideQuery` (1024px by default) and stacks them below it, or lets an open sidebar take over the content's place.
 - [Stack](./llms/components/layout/Stack.md): Stack arranges children along one axis without consumer classes. `gap` and `padding` accept the density-aware tokens none, control, panel-sm, panel, field, and section. `direction` is vertical or horizontal, or a breakpoint map such as `{ base: "vertical", md: "horizontal" }`. `align` and `justify` position children; `wrap` lets a row wrap. `grow` takes the remaining space of a parent Stack and lets content shrink, and `height` is auto, full (the parent's height), viewport, or min-viewport. Pass `render={<section />}`, `<ul />`, `<li />`, `<form />`, or `<main />` for semantic elements; props, handlers, and refs merge.
 
 ## media
@@ -496,13 +497,13 @@ Generated from the public package exports and Storybook sources.
 - [DropdownMenu](./llms/components/navigation/DropdownMenu.md)
 - [Menubar](./llms/components/navigation/Menubar.md)
 - [NavigationMenu](./llms/components/navigation/NavigationMenu.md)
-- [Outline](./llms/components/navigation/Outline.md)
+- [Outline](./llms/components/navigation/Outline.md): A list of a document's parts, each a button that goes to its part, grouped into titled sections.
 - [Pagination](./llms/components/navigation/Pagination.md)
 - [Sidebar](./llms/components/navigation/Sidebar.md)
 - [SkipLink](./llms/components/navigation/SkipLink.md): SkipLink is the first Tab stop: a link to the main content that stays hidden until it has keyboard focus, then shows as an outline button pinned to the top start corner. It jumps to `targetId`; an `onClick` that calls `preventDefault` lets the app move focus itself.
 - [Tabs](./llms/components/navigation/Tabs.md)
-- [Tree](./llms/components/navigation/Tree.md)
-- [TreeSelect](./llms/components/navigation/TreeSelect.md)
+- [Tree](./llms/components/navigation/Tree.md): Headless Tree owns navigation, selection, expansion, and optional pointer/keyboard drag and drop.
+- [TreeSelect](./llms/components/navigation/TreeSelect.md): Chooses one place in a hierarchy, such as a destination folder: a filter that matches any node's name and keeps its ancestors in view, above a tree that is one Tab stop.
 - [WorkspaceSwitcher](./llms/components/navigation/WorkspaceSwitcher.md)
 
 ## overlays
@@ -511,17 +512,17 @@ Generated from the public package exports and Storybook sources.
 - [ConfirmationDialog](./llms/components/overlays/ConfirmationDialog.md)
 - [Dialog](./llms/components/overlays/Dialog.md)
 - [Drawer](./llms/components/overlays/Drawer.md)
-- [FormDialog](./llms/components/overlays/FormDialog.md)
+- [FormDialog](./llms/components/overlays/FormDialog.md): Controlled dialog layout; the caller owns submission, validation, and pending state.
 - [HoverCard](./llms/components/overlays/HoverCard.md)
-- [LinkDialog](./llms/components/overlays/LinkDialog.md)
+- [LinkDialog](./llms/components/overlays/LinkDialog.md): Shows a link to hand to someone else, with copy and, where the device has one, its share sheet.
 - [Popover](./llms/components/overlays/Popover.md)
 - [Sheet](./llms/components/overlays/Sheet.md)
 - [Tooltip](./llms/components/overlays/Tooltip.md)
 
 ## planning
 
-- [EventCalendar](./llms/components/planning/EventCalendar.md)
-- [Gantt](./llms/components/planning/Gantt.md)
+- [EventCalendar](./llms/components/planning/EventCalendar.md): Import
+- [Gantt](./llms/components/planning/Gantt.md): Civil-day timeline.
 - [Kanban](./llms/components/planning/Kanban.md)
 - [Roadmap](./llms/components/planning/Roadmap.md)
 
@@ -529,9 +530,9 @@ Generated from the public package exports and Storybook sources.
 
 - [AnalyticsProvider](./llms/components/providers/AnalyticsProvider.md)
 - [DensityProvider](./llms/components/providers/DensityProvider.md)
-- [DirectionProvider](./llms/components/providers/DirectionProvider.md)
+- [DirectionProvider](./llms/components/providers/DirectionProvider.md): Enables RTL behavior for Base UI components.
 - [LayoutGuard](./llms/components/providers/LayoutGuard.md): ThemeProvider installs LayoutGuard in development. Mark a surface with data-layout-boundary="" to check both axes, or "x" / "y" for one axis. collectLayoutViolations(root, tolerance = 1) returns elements, edges, pixel overflow, and diagnostic messages for browser assertions. Checks include text ranges and clipped controls. Native scroll viewports permit displacement on their scrolling axes. Hidden/inert content and screen-reader labels are excluded; ellipsis text is allowed. Use data-layout-exclude="reason" only for intentional escape such as an edge-mounted resize rail. Portals are independent: mark their own surfaces. Finite layout animations settle before development errors; production installs no observer. Check every meaningful interaction state in tests. Axis-aligned DOM geometry does not measure shadows, pseudo-elements, or painted SVG paths.
 - [PortalProvider](./llms/components/providers/PortalProvider.md)
 - [ScrollGuard](./llms/components/providers/ScrollGuard.md): ThemeProvider mounts ScrollGuard automatically in development. Mark any HTML element with data-scroll="none" to reject accidental scrolling on that element. Place intentional scrolling in a nested ScrollArea or native scroll viewport. Errors identify the offending element and axis. Production builds install no observers.
 - [ThemeProvider](./llms/components/providers/ThemeProvider.md): The preview decorator owns one document-wide ThemeProvider. These controls change its persisted preference. The theme toolbar can force a palette on any other story.
-- [ThemeToggle](./llms/components/providers/ThemeToggle.md)
+- [ThemeToggle](./llms/components/providers/ThemeToggle.md): Chooses the light, dark or system color theme of the surrounding `ThemeProvider`.

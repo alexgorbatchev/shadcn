@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/providers/PortalProvider
 Source: src/components/stories/providers/PortalProvider.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/PortalProvider.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/providers/PortalProvider.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,17 @@ import { PortalProvider, Popover, PopoverTrigger, PopoverContent, PopoverTitle, 
 import { CheckIcon, ExternalLinkIcon, EyeIcon, InfoIcon, PanelLeftOpenIcon, Trash2Icon, XIcon } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  children: ReactNode;
+  container: HTMLElement | ShadowRoot | RefObject<HTMLElement | ShadowRoot | null> | null | undefined;
+}
 ```
 
 ## Default component

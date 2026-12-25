@@ -3,12 +3,45 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/RegenerateMenu
 Source: src/components/stories/assistant-ui/elements/conversations/RegenerateMenu.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/RegenerateMenu.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/RegenerateMenu.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { RegenerateMenu } from "@alexgorbatchev/shadcn/assistant-ui";
+import { RegenerateMenu } from "@alexgorbatchev/shadcn/assistant-ui/regenerate-menu";
+```
+
+## React example
+
+```tsx
+import { RegenerateMenu } from "@alexgorbatchev/shadcn/assistant-ui/regenerate-menu";
+
+export function Example() {
+  return (
+    <RegenerateMenu
+      options={[
+        { id: "fast", label: "Fast model", detail: "Short answers" },
+        { id: "deep", label: "Deep model", detail: "Detailed reasoning" },
+      ]}
+      open
+      currentId="fast"
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  currentId: string;
+  open: boolean;
+  options: readonly IRegenerateOption[];
+  onOpenChange?: ((open: boolean) => void);
+  onPick?: ((id: string) => void);
+}
 ```
 
 ## Default component

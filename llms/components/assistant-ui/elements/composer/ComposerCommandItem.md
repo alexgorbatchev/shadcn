@@ -3,12 +3,23 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerCommandItem
 Source: src/components/stories/assistant-ui/elements/composer/ComposerCommandItem.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/ComposerCommandItem.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/ComposerCommandItem.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ComposerCommandItem } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ComposerCommandItem } from "@alexgorbatchev/shadcn/assistant-ui/composer-command-item";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  active: boolean;
+  command: IComposerCommand;
+}
 ```
 
 ## Default component

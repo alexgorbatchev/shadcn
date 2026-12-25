@@ -3,18 +3,48 @@
 Story: @alexgorbatchev/shadcn/components/layout/ScrollArea
 Source: src/components/stories/layout/ScrollArea.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/ScrollArea.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/ScrollArea.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ScrollArea, ScrollBar, cn, DirectionProvider } from "@alexgorbatchev/shadcn";
+import { ScrollArea, ScrollAreaContent, ScrollBar, cn, DirectionProvider } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
 import type { ComponentProps } from "react";
+```
+
+## React example
+
+```tsx
+import { ScrollArea } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <ScrollArea
+      aria-label="Short release history"
+      className="h-48 w-64 border border-border"
+    >
+      <p>Release 1</p>
+    </ScrollArea>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  // Take the remaining space of a parent flex layout, such as a Stack, and scroll within it.
+  grow?: boolean;
+  scrollbars?: ReactNode;
+}
 ```
 
 ## Default component
@@ -85,11 +115,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<ScrollArea aria-label="Horizontal releases" className="h-24 w-64 border border-border" scrollbars={<ScrollBar orientation="horizontal"/>}>
-      <ol className="flex w-max gap-4 p-panel">
-        {Array.from({ length: 12 }, (_, index) => (<li key={index} className="w-32 shrink-0">
-            Release {index + 1}
-          </li>))}
-      </ol>
+      <ScrollAreaContent>
+        <ol className="flex w-max gap-4 p-panel">
+          {Array.from({ length: 12 }, (_, index) => (<li key={index} className="w-32 shrink-0">
+              Release {index + 1}
+            </li>))}
+        </ol>
+      </ScrollAreaContent>
     </ScrollArea>)
 }
 ```
@@ -99,11 +131,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<ScrollArea aria-label="Horizontal releases" className="h-24 w-64 border border-border" scrollbars={<ScrollBar orientation="horizontal"/>}>
-      <ol className="flex w-max gap-4 p-panel">
-        {Array.from({ length: 12 }, (_, index) => (<li key={index} className="w-32 shrink-0">
-            Release {index + 1}
-          </li>))}
-      </ol>
+      <ScrollAreaContent>
+        <ol className="flex w-max gap-4 p-panel">
+          {Array.from({ length: 12 }, (_, index) => (<li key={index} className="w-32 shrink-0">
+              Release {index + 1}
+            </li>))}
+        </ol>
+      </ScrollAreaContent>
     </ScrollArea>),
     decorators: [
         (Story) => (<DirectionProvider direction="rtl">

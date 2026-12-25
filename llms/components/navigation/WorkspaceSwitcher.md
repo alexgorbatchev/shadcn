@@ -3,12 +3,45 @@
 Story: @alexgorbatchev/shadcn/components/navigation/WorkspaceSwitcher
 Source: src/components/stories/navigation/WorkspaceSwitcher.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/WorkspaceSwitcher.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/WorkspaceSwitcher.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { WorkspaceSwitcher } from "@alexgorbatchev/shadcn";
+```
+
+## React example
+
+```tsx
+import { WorkspaceSwitcher } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <WorkspaceSwitcher
+      workspaces={[
+        { value: "personal", label: "Personal" },
+        { value: "team", label: "Team" },
+      ]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  workspaces: readonly ILabelValue[];
+  defaultValue?: string;
+  density?: Density;
+  disabled?: boolean;
+  label?: string;
+  onValueChange?: ((value: string) => void);
+  value?: string;
+}
 ```
 
 ## Default component

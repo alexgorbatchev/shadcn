@@ -3,12 +3,32 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerVoiceButton
 Source: src/components/stories/assistant-ui/elements/composer/ComposerVoiceButton.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/ComposerVoiceButton.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/ComposerVoiceButton.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ComposerVoiceButton } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ComposerVoiceButton } from "@alexgorbatchev/shadcn/assistant-ui/composer-voice-button";
+```
+
+## React example
+
+```tsx
+import { ComposerVoiceButton } from "@alexgorbatchev/shadcn/assistant-ui/composer-voice-button";
+
+export function Example() {
+  return <ComposerVoiceButton active={false} />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  active: boolean;
+}
 ```
 
 ## Default component

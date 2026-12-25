@@ -5,7 +5,7 @@ Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg), `
 Story: @alexgorbatchev/shadcn/components/data-display/Text
 Source: src/components/stories/data-display/Text.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Text.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Text.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,44 @@ import { Text } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { CalendarIcon, ChevronRightIcon, InfoIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { Text } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return <Text>Members can continue any shared plan.</Text>;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  align?: TextAlign;
+  density?: Density;
+  // Trailing icon or visual optically aligned with the text.
+  endEnhancer?: ReactNode;
+  // Vertical alignment for `startEnhancer` and `endEnhancer`: `"first-line"` (default) centers icons on line 1's
+  // cap-height whether the text is single-line or wrapped; `"center"` centers icons on the full trimmed text box.
+  iconAlign?: IconTextAlign;
+  // Show at most this many lines and end overflowing text with an ellipsis; the whole text stays in the document for
+  // assistive technology and copying. Ignored with `truncate`.
+  lines?: TextLines;
+  size?: TextSize;
+  // Leading icon or visual optically aligned with the text.
+  startEnhancer?: ReactNode;
+  // Use equal-width digits for aligned numbers.
+  tabular?: boolean;
+  tone?: TextTone;
+  // Keep one line and end overflowing text with an ellipsis; otherwise long words wrap.
+  truncate?: boolean;
+  weight?: TextWeight;
+}
 ```
 
 ## Default component

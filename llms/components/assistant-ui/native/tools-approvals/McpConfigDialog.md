@@ -3,12 +3,23 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/tools-approvals/McpConfigDialog
 Source: src/components/stories/assistant-ui/native/tools-approvals/McpConfigDialog.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/tools-approvals/McpConfigDialog.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/tools-approvals/McpConfigDialog.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { McpConfigDialog } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { McpConfigDialog } from "@alexgorbatchev/shadcn/assistant-ui/native/mcp-config-dialog";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Trigger element. Defaults to a ghost button with a plug icon.
+  children?: ReactNode;
+}
 ```
 
 ## Default component

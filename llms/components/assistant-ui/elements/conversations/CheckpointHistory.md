@@ -3,12 +3,42 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/CheckpointHistory
 Source: src/components/stories/assistant-ui/elements/conversations/CheckpointHistory.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/CheckpointHistory.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/CheckpointHistory.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { CheckpointHistory } from "@alexgorbatchev/shadcn/assistant-ui";
+import { CheckpointHistory } from "@alexgorbatchev/shadcn/assistant-ui/checkpoint-history";
+```
+
+## React example
+
+```tsx
+import { CheckpointHistory } from "@alexgorbatchev/shadcn/assistant-ui/checkpoint-history";
+
+export function Example() {
+  return (
+    <CheckpointHistory
+      checkpoints={[
+        { id: "initial", label: "Before edit", at: "10:00", files: 2 },
+        { id: "edited", label: "After edit", at: "10:05", files: 3 },
+      ]}
+      currentId="edited"
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  checkpoints: readonly ICheckpoint[];
+  currentId: string;
+  onRestore?: ((id: string) => void);
+}
 ```
 
 ## Default component

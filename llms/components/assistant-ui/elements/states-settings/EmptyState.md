@@ -3,12 +3,25 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/states-settings/EmptyState
 Source: src/components/stories/assistant-ui/elements/states-settings/EmptyState.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/states-settings/EmptyState.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/states-settings/EmptyState.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { EmptyState, EmptyStateGreeting, EmptyStateSuggestion, EmptyStateSuggestions } from "@alexgorbatchev/shadcn/assistant-ui";
+import { EmptyState } from "@alexgorbatchev/shadcn/assistant-ui/empty-state";
+import { EmptyStateGreeting } from "@alexgorbatchev/shadcn/assistant-ui/empty-state-greeting";
+import { EmptyStateSuggestion } from "@alexgorbatchev/shadcn/assistant-ui/empty-state-suggestion";
+import { EmptyStateSuggestions } from "@alexgorbatchev/shadcn/assistant-ui/empty-state-suggestions";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+}
 ```
 
 ## Default component

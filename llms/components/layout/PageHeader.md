@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/layout/PageHeader
 Source: src/components/stories/layout/PageHeader.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/PageHeader.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/PageHeader.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,27 @@ import { PageHeader, Button, Breadcrumb, BreadcrumbItem, BreadcrumbLink, Breadcr
 
 ```tsx
 import { PlusIcon } from "lucide-react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  actions?: ReactNode;
+  breadcrumbs?: ReactNode;
+  density?: Density;
+  description?: ReactNode;
+  // Context above the page title without introducing another heading.
+  eyebrow?: ReactNode;
+  // Props for the title's `h1`, such as a `ref` and `tabIndex={-1}` so the app can move focus to it.
+  headingProps?: Omit<DetailedHTMLProps<HTMLAttributes<HTMLHeadingElement>, HTMLHeadingElement>, "children">;
+  // Omit `title` when `breadcrumbs` carries the page's `h1` as its last step.
+  title?: string;
+  // The title's visual size. Defaults to `xl`; a page's own title can take a display size such as `3xl`.
+  titleSize?: HeadingSize;
+}
 ```
 
 ## Default component

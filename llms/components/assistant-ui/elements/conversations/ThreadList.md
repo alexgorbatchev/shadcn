@@ -3,12 +3,44 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/ThreadList
 Source: src/components/stories/assistant-ui/elements/conversations/ThreadList.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/ThreadList.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/ThreadList.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ThreadList } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ThreadList } from "@alexgorbatchev/shadcn/assistant-ui/thread-list";
+```
+
+## React example
+
+```tsx
+import { ThreadList } from "@alexgorbatchev/shadcn/assistant-ui/thread-list";
+
+export function Example() {
+  return (
+    <ThreadList
+      threads={[
+        { id: "one", title: "Workspace review", time: "Today" },
+        { id: "two", title: "API design", time: "Yesterday", unread: true },
+      ]}
+      activeIndex={0}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  activeIndex: number;
+  threads: readonly IThreadItem[];
+  onActiveIndexChange?: ((index: number) => void);
+  onDelete?: ((index: number) => void);
+  onRename?: ((index: number) => void);
+}
 ```
 
 ## Default component

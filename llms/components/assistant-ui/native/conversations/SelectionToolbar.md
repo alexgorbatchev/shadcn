@@ -3,12 +3,13 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/conversations/SelectionToolbar
 Source: src/components/stories/assistant-ui/native/conversations/SelectionToolbar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/conversations/SelectionToolbar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/conversations/SelectionToolbar.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { SelectionToolbar, ComposerQuotePreview } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { SelectionToolbar } from "@alexgorbatchev/shadcn/assistant-ui/native/selection-toolbar";
+import { ComposerQuotePreview } from "@alexgorbatchev/shadcn/assistant-ui/native/composer-quote-preview";
 ```
 
 ## Supporting imports

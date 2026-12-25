@@ -3,18 +3,54 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/MobileComposer
 Source: src/components/stories/assistant-ui/elements/composer/MobileComposer.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/MobileComposer.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/MobileComposer.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { MobileComposer } from "@alexgorbatchev/shadcn/assistant-ui";
+import { MobileComposer } from "@alexgorbatchev/shadcn/assistant-ui/mobile-composer";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import { MobileComposer } from "@alexgorbatchev/shadcn/assistant-ui/mobile-composer";
+
+export function Example() {
+  return (
+    <MobileComposer
+      value="Continue"
+      keyboardOpen
+      running
+      actions={["Explain", "Summarize"]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  actions: readonly string[];
+  keyboardOpen: boolean;
+  running: boolean;
+  value: string;
+  onAction?: ((action: string) => void);
+  onAttach?: (() => void);
+  onFocus?: (() => void);
+  onSend?: (() => void);
+  onStop?: (() => void);
+  onValueChange?: ((value: string) => void);
+}
 ```
 
 ## Default component

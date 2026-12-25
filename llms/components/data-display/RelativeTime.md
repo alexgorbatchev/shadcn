@@ -3,12 +3,32 @@
 Story: @alexgorbatchev/shadcn/components/data-display/RelativeTime
 Source: src/components/stories/data-display/RelativeTime.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/RelativeTime.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/RelativeTime.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { RelativeTime } from "@alexgorbatchev/shadcn";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Null or an unreadable value shows `fallback`.
+  value: TimeValue | null | undefined;
+  // Shown when there is no time, such as "never".
+  fallback?: ReactNode;
+  // Formats the exact time shown on hover. The reader's locale and time zone by default.
+  formatTitle?: ((date: Date) => string);
+  // Fixes the time the text is relative to and stops it updating.
+  now?: TimeValue;
+  // `second` counts the first minute, as "12s ago", and updates every second until then; `minute` (the default) reads
+  // "just now" for that minute.
+  smallestUnit?: RelativeTimeUnit;
+}
 ```
 
 ## Default component

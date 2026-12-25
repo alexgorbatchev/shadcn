@@ -3,12 +3,26 @@
 Story: @alexgorbatchev/shadcn/components/planning/EventCalendar
 Source: src/components/stories/planning/EventCalendar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/planning/EventCalendar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/planning/EventCalendar.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { EventCalendar } from "@alexgorbatchev/shadcn/event-calendar";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  label: string;
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+  height?: string | number;
+  localizer?: DateLocalizer;
+}
 ```
 
 ## Default component

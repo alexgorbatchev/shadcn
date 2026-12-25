@@ -3,12 +3,45 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/agents-tasks/ScheduleCard
 Source: src/components/stories/assistant-ui/elements/agents-tasks/ScheduleCard.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/agents-tasks/ScheduleCard.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/agents-tasks/ScheduleCard.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ScheduleCard } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ScheduleCard } from "@alexgorbatchev/shadcn/assistant-ui/schedule-card";
+```
+
+## React example
+
+```tsx
+import { ScheduleCard } from "@alexgorbatchev/shadcn/assistant-ui/schedule-card";
+
+export function Example() {
+  return (
+    <ScheduleCard
+      name="Review source"
+      cadence="Every weekday"
+      nextRun="Tomorrow at 9 AM"
+      enabled
+      history={[{ id: "one", at: "Today", ok: true }]}
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  cadence: string;
+  enabled: boolean;
+  history: readonly IScheduleRun[];
+  name: string;
+  nextRun: string;
+  onToggle?: (() => void);
+}
 ```
 
 ## Default component

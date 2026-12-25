@@ -5,7 +5,7 @@ Import from `@alexgorbatchev/shadcn/image-viewer`. ImageComparison fills its con
 Story: @alexgorbatchev/shadcn/components/data-display/ImageComparison
 Source: src/components/stories/data-display/ImageComparison.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/ImageComparison.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/ImageComparison.stories.tsx)
 
 ## Public imports
 
@@ -19,6 +19,69 @@ import { Button, Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger
 ```tsx
 import { Maximize2Icon } from "lucide-react";
 import { useState, type ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  after: IImageComparisonSource;
+  before: IImageComparisonSource;
+  // Defaults to "After".
+  afterLabel?: string;
+  // Content positioned over the after image (after pane in side-by-side, stage in toggle and swipe).
+  afterOverlay?: ReactNode;
+  // Defaults to "Before".
+  beforeLabel?: string;
+  // Content positioned over the before image (before pane in side-by-side, stage in toggle and swipe).
+  beforeOverlay?: ReactNode;
+  // Initial mode when uncontrolled. Defaults to `toggle`.
+  defaultMode?: ImageComparisonMode;
+  // Initial side-by-side arrangement when uncontrolled. Omit to choose automatically from the stage shape.
+  defaultOrientation?: StackDirection;
+  // Initial difference highlighting when uncontrolled. Defaults to false.
+  defaultShowDifferences?: boolean;
+  // Initial image shown in `toggle` mode when uncontrolled. Defaults to `after`.
+  defaultSide?: ImageComparisonSide;
+  // Initial zoom when uncontrolled. Defaults to `fit`.
+  defaultZoom?: ImageZoom;
+  density?: Density;
+  // Accessible name of the comparison. Defaults to "Image comparison".
+  label?: string;
+  // Controlled presentation mode.
+  mode?: ImageComparisonMode;
+  // Renders a Comment button on each highlighted changed region and calls this when activated.
+  onCommentDifference?: ((region: IImageDiffRegion, index: number, diff: IImageDiff) => void);
+  onModeChange?: ((mode: ImageComparisonMode) => void);
+  onOrientationChange?: ((orientation: ImageComparisonOrientation) => void);
+  onShowDifferencesChange?: ((showDifferences: boolean) => void);
+  onSideChange?: ((side: ImageComparisonSide) => void);
+  // Runs before the stage keys while a comparison viewport has focus; call `preventDefault()` to replace a key.
+  onStageKeyDown?: ((event: KeyboardEvent<HTMLDivElement>, side: ImageComparisonSide) => void);
+  // Receives swipe divider position updates (0–100, percent showing the before image).
+  onSwipePositionChange?: ((position: number) => void);
+  onZoomChange?: ((zoom: ImageZoom) => void);
+  // Controlled side-by-side arrangement. Omit to choose from the stage shape (vertical when taller than wide).
+  orientation?: StackDirection;
+  // Controlled difference highlighting.
+  showDifferences?: boolean;
+  // Shows the comparison controls. Defaults to true.
+  showToolbar?: boolean;
+  // Uses the incremental zoom control (Fit, Fit width, −, %, +) instead of the two-way Fit/Original toggle.
+  showZoomControl?: boolean;
+  // Controlled image shown in `toggle` mode.
+  side?: ImageComparisonSide;
+  // Further `aria-keyshortcuts` handled through `onStageKeyDown`, such as "R Enter".
+  stageKeyShortcuts?: string;
+  // Content positioned above the single stage in toggle and swipe modes, such as an active region tool.
+  stageOverlay?: ReactNode;
+  // Further controls in the toolbar row after the comparison controls, such as comment actions.
+  toolbar?: ReactNode;
+  // Controlled zoom shared by every mode.
+  zoom?: ImageZoom;
+}
 ```
 
 ## Default component

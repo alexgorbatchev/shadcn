@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/feedback/Empty
 Source: src/components/stories/feedback/Empty.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/Empty.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/feedback/Empty.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,40 @@ import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTi
 
 ```tsx
 import { FolderIcon, MessageSquareIcon, PlusIcon, SearchIcon, UploadIcon, UserPlusIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import {
+  Empty,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+  EmptyDescription,
+} from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Empty>
+      <EmptyHeader>
+        <EmptyMedia>0</EmptyMedia>
+        <EmptyTitle>No matches</EmptyTitle>
+        <EmptyDescription>Try a different search.</EmptyDescription>
+      </EmptyHeader>
+    </Empty>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/navigation/Outline
 Source: src/components/stories/navigation/Outline.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/Outline.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/Outline.stories.tsx)
 
 ## Public imports
 

@@ -3,12 +3,27 @@
 Story: @alexgorbatchev/shadcn/components/forms/EventForm
 Source: src/components/stories/forms/EventForm.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/EventForm.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/EventForm.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { EventForm } from "@alexgorbatchev/shadcn/event-calendar";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  initialValue: EventDraft;
+  label: string;
+  onSave: (value: EventDraft) => void | Promise<void>;
+  density?: Density;
+  disabled?: boolean;
+  onCancel?: (() => void);
+}
 ```
 
 ## Default component

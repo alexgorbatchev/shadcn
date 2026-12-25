@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/conversations/ChatPanel
 Source: src/components/stories/assistant-ui/elements/conversations/ChatPanel.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/conversations/ChatPanel.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/conversations/ChatPanel.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ChatPanel, ChatPanelAssistantMessage, ChatPanelComposer, ChatPanelMessages, ChatPanelTyping, ChatPanelUserMessage } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ChatPanel, ChatPanelAssistantMessage, ChatPanelComposer, ChatPanelMessages, ChatPanelTyping, ChatPanelUserMessage } from "@alexgorbatchev/shadcn/assistant-ui/chat-panel";
 ```
 
 ## Supporting imports

@@ -3,12 +3,24 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerVoice
 Source: src/components/stories/assistant-ui/elements/composer/ComposerVoice.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/ComposerVoice.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/ComposerVoice.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ComposerVoice } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ComposerVoice } from "@alexgorbatchev/shadcn/assistant-ui/composer-voice";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  recording: boolean;
+  seconds: number;
+  audioLevels?: readonly number[];
+}
 ```
 
 ## Default component

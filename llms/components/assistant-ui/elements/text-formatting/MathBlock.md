@@ -3,12 +3,26 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/text-formatting/MathBlock
 Source: src/components/stories/assistant-ui/elements/text-formatting/MathBlock.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/text-formatting/MathBlock.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/text-formatting/MathBlock.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { MathBlock, Frac, Sup } from "@alexgorbatchev/shadcn/assistant-ui";
+import { MathBlock } from "@alexgorbatchev/shadcn/assistant-ui/math-block";
+import { Frac } from "@alexgorbatchev/shadcn/assistant-ui/frac";
+import { Sup } from "@alexgorbatchev/shadcn/assistant-ui/sup";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  steps: readonly IMathStep[];
+  visibleSteps: number;
+  label?: string;
+}
 ```
 
 ## Default component

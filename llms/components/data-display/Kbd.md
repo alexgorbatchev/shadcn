@@ -3,12 +3,32 @@
 Story: @alexgorbatchev/shadcn/components/data-display/Kbd
 Source: src/components/stories/data-display/Kbd.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Kbd.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Kbd.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { Kbd, KbdGroup, Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuShortcut, DropdownMenuTrigger, Tooltip, TooltipProvider, TooltipContent, TooltipTrigger, InputGroup, InputGroupAddon, InputGroupInput } from "@alexgorbatchev/shadcn";
+```
+
+## React example
+
+```tsx
+import { Kbd } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return <Kbd>Esc</Kbd>;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+}
 ```
 
 ## Default component

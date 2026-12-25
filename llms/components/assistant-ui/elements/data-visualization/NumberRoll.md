@@ -3,12 +3,28 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/NumberRoll
 Source: src/components/stories/assistant-ui/elements/data-visualization/NumberRoll.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/NumberRoll.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/data-visualization/NumberRoll.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { NumberRoll } from "@alexgorbatchev/shadcn/assistant-ui";
+import { NumberRoll } from "@alexgorbatchev/shadcn/assistant-ui/number-roll";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  value: number;
+  duration?: number;
+  format?: Intl.NumberFormatOptions;
+  locales?: Intl.LocalesArgument;
+  prefix?: string;
+  suffix?: string;
+  trend?: "auto" | "up" | "down";
+}
 ```
 
 ## Default component

@@ -5,12 +5,55 @@ WeatherSummary shows one day's forecast: a `label` such as a date, a `condition`
 Story: @alexgorbatchev/shadcn/components/data-display/WeatherSummary
 Source: src/components/stories/data-display/WeatherSummary.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/WeatherSummary.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/WeatherSummary.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { WeatherSummary } from "@alexgorbatchev/shadcn";
+```
+
+## React example
+
+```tsx
+import { WeatherSummary } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <WeatherSummary
+      label="Sat, Nov 1"
+      condition="partly-cloudy"
+      high={18.4}
+      low={9.2}
+      precipitationProbability={30}
+      locale="en-US"
+    />
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  condition: WeatherCondition;
+  high: number;
+  // Day or period name, such as a formatted date.
+  label: ReactNode;
+  low: number;
+  // Localized condition text; defaults to an English name for `condition`.
+  conditionLabel?: string;
+  density?: Density;
+  // BCP 47 locale for temperatures and percentages; defaults to the runtime locale.
+  locale?: string;
+  // Chance of precipitation from 0 to 100.
+  precipitationProbability?: number;
+  unit?: TemperatureUnit;
+  // `compact` keeps the condition name for assistive technology only.
+  variant?: "default" | "compact";
+}
 ```
 
 ## Default component

@@ -3,12 +3,22 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/composer/ComposerAttachButton
 Source: src/components/stories/assistant-ui/elements/composer/ComposerAttachButton.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/composer/ComposerAttachButton.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/composer/ComposerAttachButton.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { ComposerAttachButton } from "@alexgorbatchev/shadcn/assistant-ui";
+import { ComposerAttachButton } from "@alexgorbatchev/shadcn/assistant-ui/composer-attach-button";
+```
+
+## React example
+
+```tsx
+import { ComposerAttachButton } from "@alexgorbatchev/shadcn/assistant-ui/composer-attach-button";
+
+export function Example() {
+  return <ComposerAttachButton />;
+}
 ```
 
 ## Default component

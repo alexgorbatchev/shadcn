@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/messaging/Message
 Source: src/components/stories/messaging/Message.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/messaging/Message.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/messaging/Message.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,50 @@ import { Message, MessageAvatar, MessageContent, MessageFooter, MessageGroup, Me
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
 import { ChevronsUpDownIcon, ExternalLinkIcon, EyeIcon, FileTextIcon, Rows3Icon, ThumbsUpIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import {
+  Message,
+  MessageAvatar,
+  Avatar,
+  AvatarFallback,
+  MessageContent,
+  Bubble,
+  BubbleContent,
+} from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <div className="w-96">
+      <Message role="article" aria-label="Review reply">
+        <MessageAvatar role="img" aria-label="Sender avatar">
+          <Avatar>
+            <AvatarFallback>AG</AvatarFallback>
+          </Avatar>
+        </MessageAvatar>
+        <MessageContent>
+          <Bubble>
+            <BubbleContent>The component review is ready.</BubbleContent>
+          </Bubble>
+        </MessageContent>
+      </Message>
+    </div>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  align?: "start" | "end";
+  density?: Density;
+}
 ```
 
 ## Default component

@@ -5,7 +5,7 @@ Import `ImageGallery` and `MediaShell` from `@alexgorbatchev/shadcn/image-viewer
 Story: @alexgorbatchev/shadcn/components/data-display/ImageGallery
 Source: src/components/stories/data-display/ImageGallery.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/ImageGallery.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/ImageGallery.stories.tsx)
 
 ## Public imports
 
@@ -19,6 +19,49 @@ import { Button } from "@alexgorbatchev/shadcn";
 ```tsx
 import { CheckIcon, Maximize2Icon } from "lucide-react";
 import { useState, type ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // The shown item's position in `items`.
+  index: number;
+  items: readonly IImageGalleryItem[];
+  onIndexChange: (index: number) => void;
+  // Offers the Compare all toggle when there are at least two items. Enabled automatically when `renderItemFooter`, `compareAll`, or `onCompareAllChange` is passed.
+  allowCompareAll?: boolean;
+  // Controlled side-by-side mode showing every item together with synchronized scrolling.
+  compareAll?: boolean;
+  // Label of the Compare all toggle button. Defaults to "Compare all".
+  compareAllLabel?: string;
+  // Initial side-by-side mode when uncontrolled. Defaults to `false`.
+  defaultCompareAll?: boolean;
+  density?: Density;
+  imageRef?: Ref<HTMLImageElement>;
+  // Accessible name of the stage, followed by the zoom percent. Defaults to the shown item's label.
+  label?: string;
+  // Accessible name of the step forward button. Defaults to "Next image".
+  nextLabel?: string;
+  onCompareAllChange?: ((compareAll: boolean) => void);
+  // Runs for keys on the focused stage before the gallery's own; call `preventDefault()` to replace one.
+  onStageKeyDown?: ((event: KeyboardEvent<HTMLDivElement>) => void);
+  // Width in CSS pixels the first shown image had where it was opened from; see `ImageViewer`.
+  openingWidth?: number;
+  // Content positioned over the shown image; see `ImageViewer`.
+  overlay?: ReactNode;
+  // Accessible name of the step back button. Defaults to "Previous image".
+  previousLabel?: string;
+  // Footer rendered below each item in Compare all mode, such as a per-option Choose button.
+  renderItemFooter?: ((item: IImageGalleryItem, index: number) => ReactNode);
+  // Further `aria-keyshortcuts` of the stage, such as "R".
+  stageKeyShortcuts?: string;
+  stageRef?: Ref<HTMLDivElement>;
+  // Further controls in the toolbar row after the stepper, such as a Choose action.
+  toolbar?: ReactNode;
+}
 ```
 
 ## Default component

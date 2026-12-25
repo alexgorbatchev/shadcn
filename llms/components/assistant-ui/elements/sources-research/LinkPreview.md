@@ -3,12 +3,29 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/sources-research/LinkPreview
 Source: src/components/stories/assistant-ui/elements/sources-research/LinkPreview.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/sources-research/LinkPreview.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/sources-research/LinkPreview.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { LinkPreview } from "@alexgorbatchev/shadcn/assistant-ui";
+import { LinkPreview } from "@alexgorbatchev/shadcn/assistant-ui/link-preview";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  href: string;
+  description?: string;
+  favicon?: string;
+  image?: string;
+  imageAlt?: string;
+  layout?: "compact" | "card";
+  siteName?: string;
+  title?: string;
+}
 ```
 
 ## Default component

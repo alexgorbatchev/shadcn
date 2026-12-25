@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/ToolbarToggleChip
 Source: src/components/stories/actions/ToolbarToggleChip.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/actions/ToolbarToggleChip.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/actions/ToolbarToggleChip.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,40 @@ import { Toolbar, Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 
 ```tsx
 import { useState, type ComponentProps, type ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // The chip's name, which is also its accessible name.
+  children: ReactNode;
+  // Called with `true` when an unpressed or mixed chip is activated, `false` when a pressed one is.
+  onPressedChange: (pressed: boolean) => void;
+  pressed: ToggleChipPressed;
+  analytics?: false | IAnalyticsOptions;
+  className?: string;
+  density?: Density;
+  // Extra text after the name, such as "2 of 3"; it becomes part of the accessible name.
+  detail?: ReactNode;
+  // Disables activation while keeping the chip focusable and explaining why on focus or hover.
+  disabledReason?: string;
+  // Whether a pointer press moves focus to the chip. Turn it off where the chip acts on something another region owns,
+  // such as a list whose keys should keep working after a click.
+  focusOnPointer?: boolean;
+  // Hides the name visually and keeps it as the accessible name, for compact swatches.
+  hideLabel?: boolean;
+  // A key that toggles the chip elsewhere, shown after the name and exposed as `aria-keyshortcuts`.
+  shortcut?: string;
+  // Whether Space activates the chip. Turn it off where Space belongs to the surrounding application, such as a player
+  // whose transport key is Space; Enter still activates the chip, and Space reaches the application's listeners with its
+  // default intact. The chip then carries `data-space-activates="false"` for key handlers that defer to native controls.
+  spaceActivates?: boolean;
+  // A CSS color drawn as a swatch before the name, for color choices.
+  swatch?: string;
+}
 ```
 
 ## Default component

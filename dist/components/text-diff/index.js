@@ -1,19 +1,19 @@
 import {
   cn2
 } from "../../chunk-sz57pn6b.js";
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-p1sd2xb7.js";
+} from "../../chunk-6w7x45f2.js";
 import {
   computeDiff2,
   pairLinesForSplit
-} from "../../chunk-8dst8ang.js";
+} from "../../chunk-txwykmer.js";
 import {
   diffViewerVariants2
 } from "../../chunk-96hgs4zw.js";
@@ -26,7 +26,7 @@ import {
 import {
   useElementSize
 } from "../../chunk-fecmzpgx.js";
-import"../../chunk-7rgee5rs.js";
+import"../../chunk-5mydsjp3.js";
 
 // src/components/text-diff/TextDiff.tsx
 import { FoldVerticalIcon, UnfoldVerticalIcon } from "lucide-react";

@@ -3,13 +3,33 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/branding/GitHubIcon
 Source: src/components/stories/assistant-ui/elements/branding/GitHubIcon.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/branding/GitHubIcon.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/branding/GitHubIcon.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { Button } from "@alexgorbatchev/shadcn";
-import { GitHubIcon } from "@alexgorbatchev/shadcn/assistant-ui";
+import { GitHubIcon } from "@alexgorbatchev/shadcn/assistant-ui/git-hub-icon";
+```
+
+## React example
+
+```tsx
+import { GitHubIcon } from "@alexgorbatchev/shadcn/assistant-ui/git-hub-icon";
+
+export function Example() {
+  return <GitHubIcon />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  variant?: "default" | "tile";
+}
 ```
 
 ## Default component

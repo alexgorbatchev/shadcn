@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/Drawer
 Source: src/components/stories/overlays/Drawer.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/Drawer.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/overlays/Drawer.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,58 @@ import { Button, DensityProvider, DirectionProvider, Drawer, DrawerClose, Drawer
 import { CheckIcon, ExternalLinkIcon, EyeIcon, Maximize2Icon, Minimize2Icon, PlusIcon, XIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import {
+  Drawer,
+  DrawerTrigger,
+  Button,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerClose,
+} from "@alexgorbatchev/shadcn";
+import { ExternalLinkIcon, CheckIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <Drawer>
+      <DrawerTrigger render={<Button variant="outline" />}>
+        <ExternalLinkIcon data-icon="inline-start" />
+        Open details
+      </DrawerTrigger>
+      <DrawerContent>
+        <DrawerHeader>
+          <DrawerTitle>Project details</DrawerTitle>
+          <DrawerDescription>Review the project before continuing.</DrawerDescription>
+        </DrawerHeader>
+        <div className="p-panel">Three tasks are ready.</div>
+        <DrawerFooter>
+          <DrawerClose render={<Button />}>
+            <CheckIcon />
+            Done
+          </DrawerClose>
+        </DrawerFooter>
+      </DrawerContent>
+    </Drawer>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  showSwipeHandle?: boolean;
+}
 ```
 
 ## Default component

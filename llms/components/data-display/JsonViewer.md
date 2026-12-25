@@ -3,12 +3,34 @@
 Story: @alexgorbatchev/shadcn/components/data-display/JsonViewer
 Source: src/components/stories/data-display/JsonViewer.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/JsonViewer.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/JsonViewer.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { JsonViewer } from "@alexgorbatchev/shadcn";
+```
+
+## React example
+
+```tsx
+import { JsonViewer } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return <JsonViewer value={{ track: "First light", playlists: ["Warm up"] }} />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  value: unknown;
+  label?: string;
+  rows?: number;
+}
 ```
 
 ## Default component

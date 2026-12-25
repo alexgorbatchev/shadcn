@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/MermaidDiagram
 Source: src/components/stories/assistant-ui/elements/data-visualization/MermaidDiagram.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/data-visualization/MermaidDiagram.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/data-visualization/MermaidDiagram.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,27 @@ import { PortalProvider } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import { MermaidDiagram } from "@alexgorbatchev/shadcn/assistant-ui/mermaid-diagram";
+
+export function Example() {
+  return <MermaidDiagram code={"graph LR\n A -->"} streaming />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  code: string;
+  streaming?: boolean;
+}
 ```
 
 ## Default component

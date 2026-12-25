@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/RichTextEditor
 Source: src/components/stories/forms/RichTextEditor.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/RichTextEditor.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/RichTextEditor.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,29 @@ import { RichTextEditor, useEditor, StarterKit } from "@alexgorbatchev/shadcn/ed
 
 ```tsx
 import { isMacOS, isiOS } from "@tiptap/core";
+```
+
+## React example
+
+```tsx
+import { RichTextEditor } from "@alexgorbatchev/shadcn/editor";
+
+export function Example() {
+  return <RichTextEditor label="Description" editor={null} />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  editor: Editor | null;
+  label: string;
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/overlays/ConfirmationDialog
 Source: src/components/stories/overlays/ConfirmationDialog.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/overlays/ConfirmationDialog.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/overlays/ConfirmationDialog.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,24 @@ import { ConfirmationDialog, Button } from "@alexgorbatchev/shadcn";
 ```tsx
 import { useState, type ReactElement } from "react";
 import { Trash2Icon } from "lucide-react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  confirmLabel: string;
+  description: string;
+  onConfirm: () => void | Promise<void>;
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
+  title: string;
+  // The icon before `confirmLabel`, such as a trash can for a deletion; a check mark by default.
+  confirmIcon?: ReactElement<unknown, string | JSXElementConstructor<any>>;
+  renderError?: ((error: unknown) => ReactNode);
+}
 ```
 
 ## Default component

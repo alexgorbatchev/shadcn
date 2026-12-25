@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/dates/PersianCalendar
 Source: src/components/stories/dates/PersianCalendar.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/dates/PersianCalendar.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/dates/PersianCalendar.stories.tsx)
 
 ## Public imports
 
@@ -18,6 +18,18 @@ import type { ComponentProps } from "react";
 import type { DateRange } from "@daypicker/react";
 import { enUS } from "@daypicker/persian";
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  buttonVariant?: "plain" | "pad" | "default" | "outline" | "secondary" | "ghost" | "destructive" | "success" | "warning" | "link" | null;
+  density?: Density;
+}
 ```
 
 ## Default component

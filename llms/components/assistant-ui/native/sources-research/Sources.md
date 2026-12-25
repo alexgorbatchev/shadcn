@@ -3,12 +3,12 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/sources-research/Sources
 Source: src/components/stories/assistant-ui/native/sources-research/Sources.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/sources-research/Sources.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/sources-research/Sources.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { Source, SourceIcon, Sources } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { Source, SourceIcon, Sources } from "@alexgorbatchev/shadcn/assistant-ui/native/sources";
 ```
 
 ## Default component

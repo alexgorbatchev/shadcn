@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/feedback/EmptyState
 Source: src/components/stories/feedback/EmptyState.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/EmptyState.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/feedback/EmptyState.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,28 @@ import { EmptyState, Button } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { PlusIcon } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { EmptyState } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return <EmptyState title="No tracks" description="Add music to begin." />;
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  description: ReactNode;
+  title: ReactNode;
+  children?: ReactNode;
+}
 ```
 
 ## Default component

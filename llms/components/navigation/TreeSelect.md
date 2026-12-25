@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/navigation/TreeSelect
 Source: src/components/stories/navigation/TreeSelect.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/navigation/TreeSelect.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/navigation/TreeSelect.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,34 @@ import { TreeSelect, type ITreeSelectNode, type ITreeSelectProps } from "@alexgo
 
 ```tsx
 import { useState, type ReactElement } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Names the tree, such as "Destination".
+  label: string;
+  nodes: readonly ITreeSelectNode[];
+  // Called with a node chosen by click, Enter or Space; nodes with a `disabledReason` are never chosen.
+  onValueChange: (id: string) => void;
+  // The chosen node's id, or null while nothing is chosen.
+  value: string | null;
+  // The node where the item sits now, marked with `currentLabel`.
+  currentId?: string;
+  // Defaults to "Current location".
+  currentLabel?: string;
+  // Shown when the filter matches nothing; defaults to "No matches".
+  emptyLabel?: string;
+  // Names the filter field; defaults to "Filter".
+  filterLabel?: string;
+  filterPlaceholder?: string;
+  // Stretch the destination list to fill remaining vertical space inside a flex parent.
+  grow?: boolean;
+  isDisabled?: boolean;
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/data-display/Item
 Source: src/components/stories/data-display/Item.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Item.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Item.stories.tsx)
 
 ## Public imports
 
@@ -26,6 +26,40 @@ import {
   UserIcon,
   UserPlusIcon,
 } from "lucide-react";
+```
+
+## React example
+
+```tsx
+import { Item, ItemContent, ItemTitle, ItemMedia } from "@alexgorbatchev/shadcn";
+import { FileIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <Item>
+      <ItemContent>
+        <ItemTitle>
+          <ItemMedia>
+            <FileIcon data-testid="title-icon" aria-hidden="true" />
+          </ItemMedia>
+          <span>Document title</span>
+        </ItemTitle>
+      </ItemContent>
+    </Item>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  size?: "default" | "xs" | "sm" | null;
+  variant?: "default" | "outline" | "muted" | null;
+}
 ```
 
 ## Default component

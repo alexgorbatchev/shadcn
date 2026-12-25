@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/planning/Roadmap
 Source: src/components/stories/planning/Roadmap.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/planning/Roadmap.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/planning/Roadmap.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,24 @@ import { Roadmap, type RoadmapItem } from "@alexgorbatchev/shadcn/gantt";
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  columns: readonly KanbanColumn[];
+  items: readonly T[];
+  label: string;
+  onItemsChange: (items: T[]) => void;
+  onItemSelect: (item: T) => void;
+  startDate: Date;
+  days?: number;
+  density?: Density;
+  timeZone?: string;
+}
 ```
 
 ## Default render

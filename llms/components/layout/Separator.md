@@ -3,12 +3,39 @@
 Story: @alexgorbatchev/shadcn/components/layout/Separator
 Source: src/components/stories/layout/Separator.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/Separator.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/layout/Separator.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { Separator } from "@alexgorbatchev/shadcn";
+```
+
+## React example
+
+```tsx
+import { Separator } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <div className="flex flex-col gap-4">
+      <span>Project</span>
+      <Separator />
+      <span>Settings</span>
+    </div>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  thickness?: "default" | "strong";
+}
 ```
 
 ## Default component

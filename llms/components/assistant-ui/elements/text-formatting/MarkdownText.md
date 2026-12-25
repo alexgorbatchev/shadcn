@@ -3,12 +3,23 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/text-formatting/MarkdownText
 Source: src/components/stories/assistant-ui/elements/text-formatting/MarkdownText.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/text-formatting/MarkdownText.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/text-formatting/MarkdownText.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { MarkdownText } from "@alexgorbatchev/shadcn/assistant-ui";
+import { MarkdownText } from "@alexgorbatchev/shadcn/assistant-ui/markdown-text";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  components?: Components;
+  componentsByLanguage?: ComponentsByLanguage;
+}
 ```
 
 ## Default component

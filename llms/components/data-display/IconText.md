@@ -5,7 +5,7 @@ IconText optically aligns leading (`startEnhancer`) and trailing (`endEnhancer`)
 Story: @alexgorbatchev/shadcn/components/data-display/IconText
 Source: src/components/stories/data-display/IconText.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/IconText.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/IconText.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,31 @@ import { IconText } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import { CalendarIcon, CheckIcon, ChevronRightIcon, InfoIcon, SparklesIcon, TagIcon } from "lucide-react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  // Vertical alignment for enhancers:
+  // - `"first-line"` (default): optically centers icons on line 1's cap-to-alphabetic ink box whether the text is a
+  //   single line or wraps onto multiple lines.
+  // - `"center"`: centers icons vertically on the trimmed text box, suited for single-line labels and counts.
+  align?: IconTextAlign;
+  density?: Density;
+  // Trailing icon or visual optically aligned with the text.
+  endEnhancer?: ReactNode;
+  // Horizontal gap between enhancers and text. Defaults to `"default"` (`gap-control-gap`).
+  gap?: IconTextGap;
+  // Render as `inline-flex` (default) instead of block `flex`.
+  inline?: boolean;
+  // Leading icon or visual optically aligned with the text.
+  startEnhancer?: ReactNode;
+  // Keep the text on one line and end overflowing text with an ellipsis; otherwise long words wrap.
+  truncate?: boolean;
+}
 ```
 
 ## Default component

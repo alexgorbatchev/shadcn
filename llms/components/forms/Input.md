@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/Input
 Source: src/components/stories/forms/Input.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/Input.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/Input.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,17 @@ import { Input, Field, FieldGroup, FieldLabel, FieldDescription, FieldError, But
 ```tsx
 import { useId, useState } from "react";
 import type { InputState } from "@base-ui/react/input";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  density?: Density;
+}
 ```
 
 ## Default component

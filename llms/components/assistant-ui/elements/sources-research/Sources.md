@@ -3,12 +3,27 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/sources-research/Sources
 Source: src/components/stories/assistant-ui/elements/sources-research/Sources.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/sources-research/Sources.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/elements/sources-research/Sources.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { Sources } from "@alexgorbatchev/shadcn/assistant-ui";
+import { Sources } from "@alexgorbatchev/shadcn/assistant-ui/sources";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  onOpenChange: (open: boolean) => void;
+  open: boolean;
+  sources: readonly ISource[];
+  hideTrigger?: boolean;
+  layout?: "grid" | "list";
+  locale?: string;
+}
 ```
 
 ## Default component

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/forms/Label
 Source: src/components/stories/forms/Label.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/forms/Label.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/forms/Label.stories.tsx)
 
 ## Public imports
 
@@ -15,6 +15,16 @@ import { Label, Input, Checkbox, Field, FieldDescription, FieldGroup, FieldLabel
 
 ```tsx
 import { useId } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+}
 ```
 
 ## Default component

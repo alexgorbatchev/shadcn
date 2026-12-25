@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/ToggleGroup
 Source: src/components/stories/actions/ToggleGroup.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/actions/ToggleGroup.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/actions/ToggleGroup.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,54 @@ import { AnalyticsProvider } from "@alexgorbatchev/shadcn/analytics";
 
 ```tsx
 import { useState } from "react";
+```
+
+## React example
+
+```tsx
+import { ToggleGroup, ToggleGroupItem } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <ToggleGroup aria-label="Text formatting" defaultValue={["bold"]}>
+      <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
+      <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
+      <ToggleGroupItem value="underline" disabled>
+        Underline
+      </ToggleGroupItem>
+    </ToggleGroup>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  analytics?: false | IAnalyticsOptions;
+  // The pressed state of the toggle group represented by an array of
+  // the values of all pressed toggle buttons.
+  // This is the uncontrolled counterpart of `value`.
+  defaultValue?: readonly string[] | [string];
+  density?: Density;
+  // Fill the parent width and distribute horizontal items equally.
+  layout?: "content" | "fill";
+  // When `false` only one item in the group can be pressed. If any item in
+  // the group becomes pressed, the others will become unpressed.
+  // When `true` multiple items can be pressed.
+  multiple?: boolean;
+  // Keep one toggle pressed. Supply exactly one initial value.
+  required?: boolean;
+  size?: "default" | "sm" | "lg" | "icon" | "icon-sm" | null;
+  spacing?: number;
+  // The pressed state of the toggle group represented by an array of
+  // the values of all pressed toggle buttons.
+  // This is the controlled counterpart of `defaultValue`.
+  value?: readonly string[] | [string];
+  variant?: "default" | "outline" | null;
+}
 ```
 
 ## Default component

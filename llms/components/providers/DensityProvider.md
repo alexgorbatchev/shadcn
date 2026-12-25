@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/providers/DensityProvider
 Source: src/components/stories/providers/DensityProvider.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/DensityProvider.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/providers/DensityProvider.stories.tsx)
 
 ## Public imports
 
@@ -16,6 +16,55 @@ import { DensityProvider, Badge, Button, Field, FieldLabel, Input, Popover, Popo
 ```tsx
 import { ArrowRightIcon, CheckIcon, InfoIcon, Rows3Icon } from "lucide-react";
 import { useId, useState } from "react";
+```
+
+## React example
+
+```tsx
+import {
+  DensityProvider,
+  Button,
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+  PopoverTitle,
+} from "@alexgorbatchev/shadcn";
+import { Rows3Icon, InfoIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <DensityProvider density="compact">
+      <Button>
+        <Rows3Icon data-icon="inline-start" />
+        Compact control
+      </Button>
+      <Popover>
+        <PopoverTrigger render={<Button />}>
+          <InfoIcon data-icon="inline-start" />
+          Override details
+        </PopoverTrigger>
+        <PopoverContent density="comfortable">
+          <PopoverTitle>Explicit portal density</PopoverTitle>
+          <Button>
+            <Rows3Icon data-icon="inline-start" />
+            Comfortable control
+          </Button>
+        </PopoverContent>
+      </Popover>
+    </DensityProvider>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  density?: Density;
+  touchOnMobile?: boolean;
+}
 ```
 
 ## Default component

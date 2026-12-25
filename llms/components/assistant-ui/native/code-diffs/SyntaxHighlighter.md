@@ -3,12 +3,22 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/native/code-diffs/SyntaxHighlighter
 Source: src/components/stories/assistant-ui/native/code-diffs/SyntaxHighlighter.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/native/code-diffs/SyntaxHighlighter.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/assistant-ui/native/code-diffs/SyntaxHighlighter.stories.tsx)
 
 ## Public imports
 
 ```tsx
-import { SyntaxHighlighter } from "@alexgorbatchev/shadcn/assistant-ui/native";
+import { SyntaxHighlighter } from "@alexgorbatchev/shadcn/assistant-ui/native/syntax-highlighter";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  theme?: Theme | Themes;
+}
 ```
 
 ## Default component

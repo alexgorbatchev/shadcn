@@ -5,7 +5,7 @@ Import from `@alexgorbatchev/shadcn/image-viewer`. A two-option toggle for Image
 Story: @alexgorbatchev/shadcn/components/data-display/ImageZoomToggle
 Source: src/components/stories/data-display/ImageZoomToggle.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/ImageZoomToggle.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/ImageZoomToggle.stories.tsx)
 
 ## Public imports
 
@@ -17,6 +17,26 @@ import { ImageZoomToggle, type ImageZoom } from "@alexgorbatchev/shadcn/image-vi
 
 ```tsx
 import { useState } from "react";
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  onZoomChange: (zoom: ImageZoom) => void;
+  zoom: ImageZoom;
+  className?: string;
+  density?: Density;
+  disabled?: boolean;
+  // Accessible name of the control group. Defaults to "Zoom".
+  label?: string;
+  // `fill` stretches the options across the parent width.
+  layout?: "content" | "fill";
+  orientation?: "horizontal" | "vertical";
+  size?: "default" | "sm" | "lg";
+}
 ```
 
 ## Default component

@@ -5,12 +5,38 @@ Quote marks text quoted from elsewhere, such as the passage a comment targets or
 Story: @alexgorbatchev/shadcn/components/data-display/Quote
 Source: src/components/stories/data-display/Quote.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/Quote.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.262/src/components/stories/data-display/Quote.stories.tsx)
 
 ## Public imports
 
 ```tsx
 import { Quote } from "@alexgorbatchev/shadcn";
+```
+
+## React example
+
+```tsx
+import { Quote } from "@alexgorbatchev/shadcn";
+
+export function Example() {
+  return (
+    <Quote aria-label="Replying to">
+      Keep the sidebar compact and the toolbar visible.
+    </Quote>
+  );
+}
+```
+
+## Component props
+
+Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
+
+```tsx
+{
+  clamp?: boolean | null;
+  density?: Density;
+  size?: "default" | "compact" | null;
+}
 ```
 
 ## Default component
