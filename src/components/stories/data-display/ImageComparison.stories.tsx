@@ -123,7 +123,7 @@ const meta: Meta<typeof ImageComparison> = {
     docs: {
       description: {
         component:
-          'Import from `@alexgorbatchev/shadcn/image-viewer`. ImageComparison fills its container and compares `before` and `after` images (`{ src, alt, crossOrigin? }`) labelled by `beforeLabel` and `afterLabel` (default "Before" and "After"). `toggle` (the default) shows one image, chosen by the "Shown image" control or B and A on the focused stage (`side`, default `after`), and the "Hold to show before" (or "after") button shows the other image while a pointer, Space, or Enter is held; the header announces the shown image. `swipe` stacks both images; the divider is a slider (0–100, arrows ±1, Page Up/Page Down ±10, Home/End) whose handle drags with pointer capture. `side-by-side` shows labelled panes left and right (`horizontal`) or top and bottom (`vertical`, chosen automatically when the stage is taller than wide unless controlled) that scroll in sync when zoomed. Every mode starts fitted and offers original size (zoom `1`) with edge-fade scroll hints when content extends out of view; the focused stage also takes the ImageViewer stage keys, Mod+wheel and pinch, and its name ends with the zoom percent. A differently sized before image is drawn inside the after image box, and the toolbar reports the mismatch. "Highlight differences" compares pixels on first use, caches the result per image pair, outlines changed regions, and offers a "Change n of m" stepper (`N` / `Shift+N` on the stage, centering each change in every shown pane, and jumping to the first change at original size); it is disabled with a reason when pixels cannot be read. `toolbar`, `beforeOverlay`, `afterOverlay`, `stageOverlay`, and `onCommentDifference` let consumers host region comments in every mode. Controls sit above the stage so images use the full width: on one line when it is wide, on two below that, and on a phone each group of controls fills its own line.',
+          "Import `ImageComparison` from `@alexgorbatchev/shadcn/image-viewer`. Give its container a height and pass `before` and `after` images with `src`, `alt` and optional `crossOrigin`.",
       },
     },
   },
@@ -159,6 +159,11 @@ const meta: Meta<typeof ImageComparison> = {
 export default meta;
 type Story = StoryObj<typeof ImageComparison>;
 
+/**
+ * The default mode shows the after image. Use Shown image or press B and A on the focused stage to switch. Hold
+ * the other image’s button with the pointer, Space or Enter to compare briefly. The header announces the visible
+ * image.
+ */
 export const Toggle: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
@@ -205,6 +210,10 @@ export const Toggle: Story = {
   },
 };
 
+/**
+ * Set `side` to control which image appears. Change `beforeLabel` and `afterLabel` to replace the default Before
+ * and After labels.
+ */
 export const ShownSide: Story = {
   args: { defaultSide: "before" },
   play: async ({ args, canvasElement, userEvent }) => {
@@ -246,7 +255,10 @@ export const ShownSide: Story = {
   },
 };
 
-/** On a phone the hold button moves below the image choice instead of covering it. */
+/**
+ * The toolbar stays above the images. It wraps from one line to two as space narrows.
+ * On a phone each group gets its own line and the hold button moves below the image choice.
+ */
 export const PhoneToolbar: Story = {
   globals: { density: "touch" },
   decorators: [
@@ -289,6 +301,10 @@ export const SmallestPhoneToolbar: Story = {
   },
 };
 
+/**
+ * Drag the divider to reveal either image. The handle retains pointer capture outside the stage. With the slider
+ * focused, arrows move one percentage point, Page Up and Page Down move ten, and Home and End jump to 0 and 100.
+ */
 export const Swipe: Story = {
   args: { defaultMode: "swipe" },
   play: async ({ canvasElement, userEvent }) => {
@@ -351,6 +367,10 @@ export const Swipe: Story = {
   },
 };
 
+/**
+ * The panes scroll together when zoomed. They sit next to each other in landscape and stack in portrait. Set
+ * `orientation` to `horizontal` or `vertical` to override the automatic layout.
+ */
 export const SideBySide: Story = {
   args: { defaultMode: "side-by-side" },
   play: async ({ canvasElement, userEvent, args }) => {
@@ -392,6 +412,10 @@ export const SideBySide: Story = {
   },
 };
 
+/**
+ * Highlight differences compares pixels on first use, caches the result for this image pair and outlines changed
+ * regions. The control explains why it is disabled if the pixels cannot be read.
+ */
 export const HighlightDifferences: Story = {
   play: async ({ canvasElement, userEvent, args }) => {
     const canvas = within(canvasElement);
@@ -458,6 +482,9 @@ export const NoDifferences: Story = {
   },
 };
 
+/**
+ * The before image fits inside the after image’s bounds. The toolbar reports the difference in dimensions.
+ */
 export const SizeMismatch: Story = {
   args: { before: { src: fixture_widerBeforeScreenshot, alt: BEFORE_ALT }, defaultMode: "side-by-side" },
   play: async ({ canvasElement, userEvent }) => {
@@ -491,6 +518,11 @@ export const UnreadablePixels: Story = {
   },
 };
 
+/**
+ * Each mode starts fitted. Original size sets zoom to 1. The stage supports ImageViewer keyboard shortcuts, Ctrl
+ * or Command with the wheel, and pinch. Its accessible name includes the zoom percentage and fades mark scrollable
+ * edges.
+ */
 export const ModeChangesKeepViewedCenter: Story = {
   args: { defaultZoom: 1 },
   play: async ({ canvasElement, userEvent, args }) => {
@@ -549,6 +581,10 @@ export const Controlled: Story = {
   },
 };
 
+/**
+ * Use `toolbar` to supply custom controls. Add region comments in any mode with `beforeOverlay`, `afterOverlay`,
+ * `stageOverlay` and `onCommentDifference`.
+ */
 export const WithoutToolbar: Story = {
   args: { showToolbar: false, defaultMode: "swipe", beforeLabel: "Baseline", afterLabel: "Candidate" },
   play: async ({ canvasElement, userEvent }) => {
@@ -565,6 +601,10 @@ export const WithoutToolbar: Story = {
   },
 };
 
+/**
+ * Use the change counter or press N and Shift+N on the focused stage. The first change opens at original size and
+ * each step centers the region in every visible pane.
+ */
 export const StepThroughChanges: Story = {
   args: {
     before: { src: fixture_widerBeforeScreenshot, alt: BEFORE_ALT },

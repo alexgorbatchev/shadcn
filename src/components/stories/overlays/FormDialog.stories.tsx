@@ -288,6 +288,7 @@ async function expectIconBesideMessage(alert: HTMLElement): Promise<void> {
  * so the action's label is announced after the message. Using the action does not submit the form.
  */
 export const ErrorActionLight: Story = {
+  parameters: { docs: { story: { inline: false, height: "440px" } } },
   globals: { theme: "light" },
   render: ErrorDialog,
   play: async ({ canvasElement, userEvent, args }) => {
@@ -417,6 +418,7 @@ function NoAction(): null {
 
 /** An action that renders nothing leaves the alert as tall as one without an action. */
 export const ErrorActionRenderingNothing: Story = {
+  parameters: { docs: { story: { inline: false, height: "440px" } } },
   render: (args) => (
     <FormDialog {...args} open error="The change was not saved." errorAction={<NoAction />}>
       <Alert variant="destructive">

@@ -188,7 +188,12 @@ function Layout(args: LayoutProps): ReactElement {
 const meta: Meta<typeof Sidebar> = {
   title: "@alexgorbatchev/shadcn/components/navigation/Sidebar",
   component: Sidebar,
-  afterEach: async ({ canvasElement }) => assertSidebarLayoutCycle(canvasElement),
+  afterEach: async ({ canvasElement, viewMode }) => {
+    // This check clicks every trigger. Leave the reader in control of inline and embedded examples.
+    if (viewMode === "docs" || new URLSearchParams(canvasElement.ownerDocument.location.search).get("embed") === "true")
+      return;
+    await assertSidebarLayoutCycle(canvasElement);
+  },
   tags: ["autodocs", "test"],
   args: { collapsible: "icon" },
   render: (args) => (

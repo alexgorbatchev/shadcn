@@ -74,6 +74,7 @@ export const Open: Story = {
 };
 /** Content that fills the popup is cut to the popup's rounded corners, not the corners to the content. */
 export const FilledToTheCorners: Story = {
+  parameters: { docs: { story: { inline: false, height: "300px" } } },
   globals: { preset: "shadcn" },
   render: (args) => (
     <Popover {...args} defaultOpen>

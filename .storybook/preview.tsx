@@ -18,6 +18,14 @@ function isEmbedded(): boolean {
   return typeof window !== "undefined" && new URLSearchParams(window.location.search).get("embed") === "true";
 }
 
+// Isolated Docs examples load the regular story URL. Request Storybook's embed mode
+// before it decides whether to run the play function and move the reader's focus.
+if (typeof window !== "undefined" && window.frameElement?.closest("#storybook-docs") && !isEmbedded()) {
+  const url = new URL(window.location.href);
+  url.searchParams.set("embed", "true");
+  window.history.replaceState(window.history.state, "", url);
+}
+
 const preview: Preview = {
   mount: (context) => async (ui) => {
     const canvas = await INTERNAL_DEFAULT_PROJECT_ANNOTATIONS.mount!(context)(ui);

@@ -107,6 +107,7 @@ export const Fullscreen: Story = {
   },
 };
 export const LongTitleBesideClose: Story = {
+  parameters: { docs: { story: { inline: false, height: "340px" } } },
   render: (args) => (
     <Dialog {...args} defaultOpen>
       <DialogContent size="fullscreen">
@@ -132,6 +133,7 @@ export const LongTitleBesideClose: Story = {
 
 /** The Close button stands on the title's first line, however many lines the title takes. */
 export const WrappingTitleBesideClose: Story = {
+  parameters: { docs: { story: { inline: false, height: "340px" } } },
   render: (args) => (
     <Dialog {...args} defaultOpen>
       <DialogContent>

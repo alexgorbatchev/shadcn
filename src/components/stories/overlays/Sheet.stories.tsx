@@ -20,6 +20,7 @@ import {
 import { getOffsetFromFirstLine } from "../geometry";
 
 type SheetStoryProps = ComponentProps<typeof SheetContent> & {
+  defaultOpen?: boolean;
   titleClassName?: ComponentProps<typeof SheetTitle>["className"];
   descriptionClassName?: ComponentProps<typeof SheetDescription>["className"];
 };
@@ -36,8 +37,8 @@ const meta: Meta<SheetStoryProps> = {
 export default meta;
 type Story = StoryObj<SheetStoryProps>;
 export const Default: Story = {
-  render: (args) => (
-    <Sheet>
+  render: ({ defaultOpen, ...args }) => (
+    <Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline" />}>
         <ExternalLinkIcon data-icon="inline-start" />
         Open preferences
@@ -86,9 +87,9 @@ export const Default: Story = {
 };
 export const Open: Story = {
   ...Default,
-  parameters: { docs: { story: { inline: false, iframeHeight: 320 } } },
+  args: { defaultOpen: true },
+  parameters: { docs: { story: { inline: false, height: "320px" } } },
   play: async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Open preferences" }));
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Preferences" });
     await waitFor(() => expect(dialog).toBeVisible());
     await expect(dialog).toHaveAccessibleDescription("Adjust your workspace preferences.");

@@ -70,9 +70,9 @@ export const Default: Story = {
 };
 export const Open: Story = {
   ...Default,
-  parameters: { docs: { story: { inline: false, iframeHeight: 320 } } },
+  args: { defaultOpen: true },
+  parameters: { docs: { story: { inline: false, height: "320px" } } },
   play: async ({ canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Open details" }));
     const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Project details" });
     await waitFor(() => expect(dialog).toBeVisible());
     await expect(dialog).toHaveAccessibleDescription("Review the project before continuing.");

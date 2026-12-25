@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import { strict as assert } from "node:assert";
 import { basename } from "node:path";
-import { chromium, type Browser, type Page } from "playwright";
+import { chromium, type Browser, type Frame, type Page } from "playwright";
 import { normalizePath } from "vite";
 import type { Renderer } from "storybook/internal/types";
 import type { PreviewWeb } from "storybook/preview-api";
@@ -46,7 +46,7 @@ async function checkStory(id: string, check: (page: Page) => Promise<void>): Pro
   }
 }
 
-async function waitForStory(page: Page): Promise<void> {
+async function waitForStory(page: Page | Frame): Promise<void> {
   await page.waitForFunction(() => {
     const render = (window.__STORYBOOK_PREVIEW__ as PreviewWeb<Renderer> | undefined)?.currentRender;
     return render && "phase" in render && render.phase === "finished";
@@ -567,6 +567,76 @@ test("standalone Docs keeps control boundary demonstrations interactive without 
     await page.close();
   }
 }, 30_000);
+
+test("Docs opens at the heading with the first example in reach and embedded demos at rest", async () => {
+  assert(browser);
+  const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
+  page.setDefaultTimeout(10_000);
+  try {
+    const id = "alexgorbatchev-shadcn-components-data-display-imagecomparison";
+    await page.goto(`${origin}/iframe.html?viewMode=docs&id=${id}--docs`);
+    const preview = page.frameLocator(`#iframe--${id}--fullscreen-dialog`);
+    const trigger = preview.getByRole("button", { name: "Compare screenshots" });
+    await trigger.waitFor();
+    const frame = page.frame({ name: `iframe--${id}--fullscreen-dialog` });
+    assert(frame);
+    await waitForStory(frame);
+    expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    const first = page.locator(".sbdocs-preview").first();
+    expect(await first.evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(420);
+    await trigger.click();
+    await preview.getByRole("dialog", { name: "Checkout evidence" }).waitFor();
+    await page.keyboard.press("Escape");
+    await preview.getByRole("dialog").waitFor({ state: "detached" });
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+test("open dialog and popover examples stay inside their own Docs frames", async () => {
+  assert(browser);
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  page.setDefaultTimeout(10_000);
+  try {
+    for (const [kind, example] of [
+      ["dialog", "long-title-beside-close"],
+      ["popover", "filled-to-the-corners"],
+      ["formdialog", "error-action-light"],
+      ["sheet", "open"],
+      ["drawer", "open"],
+    ]) {
+      const id = `alexgorbatchev-shadcn-components-overlays-${kind}`;
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=${id}--docs`);
+      await page.locator(".docblock-argstable").first().waitFor();
+      expect(await page.getByRole("dialog").count()).toBe(0);
+      const preview = page.frameLocator(`#iframe--${id}--${example}`);
+      await preview.getByRole("dialog").waitFor();
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    }
+  } finally {
+    await page.close();
+  }
+}, 30_000);
+
+for (const example of ["navigation-sidebar", "navigation-command", "assistant-ui-elements-composer-commandpalette"]) {
+  test(`opening ${example} Docs leaves the heading in view`, async () => {
+    assert(browser);
+    const page = await browser.newPage({ reducedMotion: "reduce" });
+    page.setDefaultTimeout(10_000);
+    try {
+      const id = `alexgorbatchev-shadcn-components-${example}`;
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=${id}--docs`);
+      await page.locator(".sbdocs-preview").last().locator(".docs-story > div > div").first().waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(
+        () => new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))),
+      );
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
+    } finally {
+      await page.close();
+    }
+  }, 20_000);
+}
 
 test("inline Docs checks leave neighbouring examples interactive", async () => {
   if (!browser) throw new Error("Preview browser was not started");
