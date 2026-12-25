@@ -89,17 +89,13 @@ const meta: Meta<typeof Button> = {
 export default meta;
 type Story = StoryObj<typeof Button>;
 
-function renderSaveButton({ children, ...args }: ComponentProps<typeof Button>): ReactElement {
-  return (
-    <Button {...args}>
-      {typeof children === "string" && <SaveIcon aria-hidden="true" data-icon="inline-start" />}
-      {children}
-    </Button>
-  );
-}
-
 export const Default: Story = {
-  render: renderSaveButton,
+  render: (args) => (
+    <Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start" />
+      {args.children}
+    </Button>
+  ),
   tags: ["visual"],
   play: async ({ canvasElement, args, userEvent }) => {
     const button = within(canvasElement).getByRole("button");
@@ -110,7 +106,7 @@ export const Default: Story = {
   },
 };
 export const HoverPrimaryLight: Story = {
-  render: renderSaveButton,
+  render: Default.render,
   globals: { theme: "light", density: "comfortable" },
   play: async ({ canvasElement, args, userEvent }) => {
     const button = within(canvasElement).getByRole("button", { name: "Save changes" });
@@ -186,7 +182,7 @@ export const Warning: Story = { ...Default, args: { variant: "warning" } };
 export const Link: Story = { ...Default, args: { variant: "link" } };
 export const Pad: Story = { ...Default, tags: ["visual"], args: { variant: "pad", size: "content" } };
 export const DisabledPad: Story = {
-  render: renderSaveButton,
+  render: Default.render,
   tags: ["visual"],
   args: { variant: "pad", size: "content", disabled: true },
   play: async ({ canvasElement, args, userEvent }) => {
@@ -200,7 +196,7 @@ export const DisabledPad: Story = {
   },
 };
 export const Disabled: Story = {
-  render: renderSaveButton,
+  render: Default.render,
   tags: ["visual"],
   args: { disabled: true },
   play: async ({ canvasElement, args, userEvent }) => {
@@ -212,7 +208,8 @@ export const Disabled: Story = {
   },
 };
 export const WithIcon: Story = {
-  ...Default,
+  tags: ["visual"],
+  play: Default.play,
   args: {
     children: (
       <>
@@ -347,19 +344,23 @@ export const SizeXs: Story = { ...Default, args: { size: "xs" } };
 export const SizeSm: Story = { ...Default, args: { size: "sm" } };
 export const SizeLg: Story = { ...Default, args: { size: "lg" } };
 export const Icon: Story = {
-  ...Default,
+  tags: ["visual"],
+  play: Default.play,
   args: { size: "icon", "aria-label": "Next page", children: <ArrowRightIcon /> },
 };
 export const IconXs: Story = {
-  ...Default,
+  tags: ["visual"],
+  play: Default.play,
   args: { size: "icon-xs", "aria-label": "Next page", children: <ArrowRightIcon /> },
 };
 export const IconSm: Story = {
-  ...Default,
+  tags: ["visual"],
+  play: Default.play,
   args: { size: "icon-sm", "aria-label": "Next page", children: <ArrowRightIcon /> },
 };
 export const IconLg: Story = {
-  ...Default,
+  tags: ["visual"],
+  play: Default.play,
   args: { size: "icon-lg", "aria-label": "Next page", children: <ArrowRightIcon /> },
 };
 
@@ -372,7 +373,7 @@ export const StateCallback: Story = {
   },
 };
 export const FocusableDisabled: Story = {
-  render: renderSaveButton,
+  render: Default.render,
   args: { disabled: true, focusableWhenDisabled: true, className: fn(() => "font-normal") },
   play: async ({ canvasElement, args, userEvent }) => {
     const button = within(canvasElement).getByRole("button");

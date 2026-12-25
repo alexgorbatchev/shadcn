@@ -151,6 +151,14 @@ test("portable examples import literal icons and leave local or dynamic JSX to S
     import { SaveIcon } from "lucide-react";
     export default { title: "@test/ui/components/actions/Button", component: Button };
     export const Default = { args: { children: (<><SaveIcon aria-hidden data-icon="inline-start" />Save</>) } };
+    export const Editable = {
+      args: { children: "Save changes", disabled: true },
+      render: (args) => <Button {...args}><SaveIcon aria-hidden data-icon="inline-start" />{args.children}</Button>
+    };
+    export const Other = { args: { children: "Send" }, render: (args) => <Button {...args}>{other.children}</Button> };
+    export const Unused = { args: { children: "Save" }, render: (args) => <Button {...args} /> };
+    export const Nested = { args: { children: "Save" }, render: (args) => <Button {...args}><span>{args.children}</span></Button> };
+    export const Forwarded = { args: { children: "Save" }, render: (args) => <Button {...args}>{args.children}<Button {...args} /></Button> };
     export const Local = { args: { children: <CustomIcon /> } };
     export const Dynamic = { args: { children: <SaveIcon color={color} /> } };
   `,
@@ -160,6 +168,15 @@ test("portable examples import literal icons and leave local or dynamic JSX to S
   expect(button.examples.Default.kind).toBe("component");
   expect(button.examples.Default.code).toContain('import { SaveIcon } from "lucide-react";');
   expect(button.examples.Default.code).toContain('<SaveIcon aria-hidden data-icon="inline-start" />');
+  expect(button.examples.Editable.kind).toBe("component");
+  expect(button.examples.Editable.code).toContain("<Button disabled>");
+  expect(button.examples.Editable.code).toContain('<SaveIcon aria-hidden data-icon="inline-start" />');
+  expect(button.examples.Editable.code).toContain("Save changes");
+  expect(button.examples.Editable.code).not.toContain("args");
+  expect(button.examples.Other.kind).toBe("story");
+  expect(button.examples.Unused.kind).toBe("story");
+  expect(button.examples.Nested.kind).toBe("story");
+  expect(button.examples.Forwarded.kind).toBe("story");
   expect(button.examples.Local.kind).toBe("story");
   expect(button.examples.Dynamic.kind).toBe("story");
 });
