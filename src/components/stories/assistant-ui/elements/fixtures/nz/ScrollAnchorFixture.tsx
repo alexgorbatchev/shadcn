@@ -23,7 +23,7 @@ export function ScrollAnchorFixture(): JSX.Element {
         unreadCount={unreadCount}
         onFollowingChange={changeFollowing}
       />
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col items-start gap-3">
         <Button
           onClick={() => {
             setMessages((current) => [

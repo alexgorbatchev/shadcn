@@ -305,7 +305,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
         ref={mergedViewportRef}
         data-slot="aui_thread-viewport"
         render={
-          <div className="group/thread-viewport relative flex min-h-0 flex-1 flex-col overflow-auto scroll-pt-1 [scroll-padding-bottom:calc(var(--thread-footer-inset,0px)+4px)] focus-visible:-outline-offset-2" />
+          <div className="group/thread-viewport relative flex min-h-0 flex-1 flex-col overflow-auto scroll-pt-4 scroll-fade-y [--scroll-fade-size:0.75rem] [--scroll-fade-reveal:1rem] focus-visible:mask-none [scroll-padding-bottom:calc(var(--thread-footer-inset,0px)+4px)] focus-visible:-outline-offset-2" />
         }
       >
         <div
@@ -623,9 +623,9 @@ const ComposerAction: FC = () => {
     (s) => s.composer.submission !== undefined && !(s.thread.isRunning && s.thread.capabilities.cancel),
   );
   return (
-    <div className="aui-composer-action-wrapper relative flex items-center justify-between gap-control-gap">
+    <div className="aui-composer-action-wrapper relative flex flex-wrap items-center justify-between gap-control-gap">
       <ComposerAddAttachment />
-      <div className="flex items-center gap-control-gap">
+      <div className="ms-auto flex min-w-0 max-w-full flex-wrap items-center justify-end gap-control-gap">
         {ComposerActions && <ComposerActions />}
         <AuiIf condition={(s) => s.thread.capabilities.dictation}>
           <AuiIf condition={(s) => s.composer.dictation == null}>

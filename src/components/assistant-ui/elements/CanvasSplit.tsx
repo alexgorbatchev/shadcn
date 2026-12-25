@@ -114,7 +114,8 @@ export function CanvasSplitHeader({
         aria-label={`Copy ${title}`}
         onClick={onCopy}
         disabled={!onCopy}
-        variant="ghost"
+        variant="outline"
+        hitArea="large"
         size="icon"
       >
         <CopyIcon aria-hidden="true" />
@@ -124,7 +125,8 @@ export function CanvasSplitHeader({
         aria-label="Close the canvas"
         onClick={onClose}
         disabled={!onClose}
-        variant="ghost"
+        variant="outline"
+        hitArea="large"
         size="icon"
       >
         <XIcon aria-hidden="true" />

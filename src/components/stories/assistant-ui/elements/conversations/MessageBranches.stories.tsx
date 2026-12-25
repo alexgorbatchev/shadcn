@@ -1,3 +1,4 @@
+import { boundaryContrast, minimumBoundaryContrast } from "../../../../../../.storybook/controlBoundary";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
 import { expect, fn, userEvent, within, waitFor } from "storybook/test";
@@ -26,6 +27,9 @@ type Story = StoryObj<typeof MessageBranches>;
 export const Navigation: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
+    for (const button of canvas.getAllByRole("button")) {
+      await expect(boundaryContrast(button)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+    }
     const previous = canvas.getByRole("button", { name: "Show previous response" });
     const first = canvas.getByText("First response");
     await waitFor(() =>

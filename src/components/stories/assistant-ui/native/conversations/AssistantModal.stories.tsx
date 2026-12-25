@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
 
+import { boundaryContrast, minimumBoundaryContrast } from "../../../../../../.storybook/controlBoundary";
 import { AssistantModal } from "../../../../assistant-ui/native/AssistantModal.js";
 import { NativeRuntimeFixture } from "../helpers.js";
 
@@ -21,6 +22,7 @@ export const OpenAndDismiss: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const trigger = await canvas.findByRole("button", { name: "Open Assistant" });
+    await expect(boundaryContrast(trigger)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
     await userEvent.click(trigger);
     const dialog = await canvas.findByRole("dialog", { name: "New Chat" });
     await waitFor(() => expect(dialog).toBeVisible());

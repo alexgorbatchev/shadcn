@@ -8,7 +8,14 @@ export const fixture_chatModelAdapter: ChatModelAdapter = {
 
 export const fixture_modelContextAdapter: ChatModelAdapter = {
   async run({ context }): Promise<ChatModelRunResult> {
-    return { content: [{ type: "text", text: JSON.stringify(context.config) }] };
+    return {
+      content: [
+        {
+          type: "text",
+          text: `Model: ${context.config?.modelName ?? "default"}\n\nEffort: ${context.config?.reasoningEffort ?? "default"}`,
+        },
+      ],
+    };
   },
 };
 

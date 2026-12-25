@@ -47,6 +47,7 @@ export const ModelContext: Story = {
       await userEvent.type(input, "Report selected model");
     }
     await userEvent.click(canvas.getByRole("button", { name: "Send Message" }));
-    await waitFor(() => expect(canvas.getByText('{"modelName":"reasoning","reasoningEffort":"medium"}')).toBeVisible());
+    await waitFor(() => expect(canvas.getByText(/Model: reasoning/)).toBeVisible());
+    await expect(canvas.getByText(/Effort: medium/)).toBeVisible();
   },
 };

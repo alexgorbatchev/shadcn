@@ -528,7 +528,17 @@ function SavedThread(): ReactElement {
         <HistoryIcon data-icon="inline-start" />
         Load saved transcript
       </Button>
-      <output aria-label="Permalink queued">{String(isQueued)}</output>
+      <output aria-label="Permalink status">
+        {isQueued === null
+          ? hasRows
+            ? "Saved conversation loaded."
+            : "Open a saved reply, then load the transcript."
+          : isQueued
+            ? hasRows
+              ? "Showing saved reply 4."
+              : "Saved reply 4 queued."
+            : "Saved reply unavailable."}
+      </output>
       <div className="h-64">
         <MessageScroller>
           <MessageScrollerViewport>
@@ -543,7 +553,7 @@ function SavedThread(): ReactElement {
                   >
                     <Bubble variant="muted">
                       <BubbleContent>
-                        <p className="h-20">Saved reply {index}</p>
+                        <p className="h-20">Saved reply&nbsp;{index}</p>
                       </BubbleContent>
                     </Bubble>
                   </MessageScrollerItem>
@@ -565,7 +575,7 @@ export const QueuedPermalink: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await getTranscriptCanvas(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Open saved permalink" }));
-    await expect(canvas.getByLabelText("Permalink queued")).toHaveTextContent("true");
+    await expect(canvas.getByLabelText("Permalink status")).toHaveTextContent("Saved reply 4 queued.");
     await expect(canvas.queryByRole("article")).not.toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Load saved transcript" }));
     const target = await canvas.findByRole("article", { name: "Saved reply 4" });

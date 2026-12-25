@@ -225,6 +225,9 @@ export const NativeButton: Story = {
     <form onSubmit={formSubmit}>
       <Attachment>
         <AttachmentTrigger aria-label="Open attachment" onClick={triggerClick} ref={triggerRef} />
+        <AttachmentMedia>
+          <FileIcon aria-hidden="true" />
+        </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>review.pdf</AttachmentTitle>
         </AttachmentContent>

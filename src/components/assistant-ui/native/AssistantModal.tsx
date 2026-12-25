@@ -2,7 +2,7 @@ import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import type { ReactElement } from "react";
 import { useResolvedPortalContainer } from "../hooks/useResolvedPortalContainer.js";
 import { useDensity } from "../../../hooks/useDensity.js";
-import { BotIcon, ChevronDownIcon, HistoryIcon, PlusIcon } from "lucide-react";
+import { BotIcon, HistoryIcon, PlusIcon, XIcon } from "lucide-react";
 import { type ComponentPropsWithoutRef, type FC, forwardRef, useEffect, useId, useMemo, useRef, useState } from "react";
 import { AssistantModalPrimitive, ThreadListPrimitive, useAuiEvent, useAuiState } from "@assistant-ui/react";
 import { Thread } from "./Thread.js";
@@ -163,12 +163,8 @@ type AssistantModalButtonProps = ComponentPropsWithoutRef<"button"> & {
 const AssistantModalButton = forwardRef<HTMLButtonElement, AssistantModalButtonProps>(({ isOpen, ...rest }, ref) => {
   const tooltip = isOpen ? "Close Assistant" : "Open Assistant";
   return (
-    <TooltipIconButton variant="ghost" tooltip={tooltip} side="left" {...rest} ref={ref}>
-      {isOpen ? (
-        <ChevronDownIcon aria-hidden="true" className="size-4" />
-      ) : (
-        <BotIcon aria-hidden="true" className="size-4" />
-      )}
+    <TooltipIconButton variant="outline" hitArea="large" tooltip={tooltip} side="left" {...rest} ref={ref}>
+      {isOpen ? <XIcon aria-hidden="true" className="size-4" /> : <BotIcon aria-hidden="true" className="size-4" />}
     </TooltipIconButton>
   );
 });

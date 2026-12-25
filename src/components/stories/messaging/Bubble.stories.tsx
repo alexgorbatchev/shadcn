@@ -1,4 +1,4 @@
-import { EyeIcon, RotateCwIcon, ThumbsUpIcon } from "lucide-react";
+import { ArrowLeftRightIcon, EyeIcon, RotateCwIcon, ThumbsUpIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactElement } from "react";
 import { useState } from "react";
@@ -590,7 +590,7 @@ export const TypesetOptOut: Story = {
 };
 export const TypesetTables: Story = {
   render: () => (
-    <article className="typeset w-72" aria-label="Responsive findings">
+    <article className="typeset w-72 max-w-full" aria-label="Responsive findings">
       <table aria-label="Wrapped findings">
         <caption>Readable findings</caption>
         <thead>
@@ -606,7 +606,17 @@ export const TypesetTables: Story = {
           </tr>
         </tbody>
       </table>
-      <div className="typeset-scroll" role="region" aria-label="Wide findings" tabIndex={0}>
+      <div id="wide-findings-help" className="flex items-start gap-2 text-sm">
+        <ArrowLeftRightIcon aria-hidden="true" className="mt-[0.125rem] size-4 shrink-0" />
+        Scroll sideways for more columns
+      </div>
+      <div
+        className="typeset-scroll"
+        role="region"
+        aria-label="Wide findings"
+        aria-describedby="wide-findings-help"
+        tabIndex={0}
+      >
         <table aria-label="Scrollable findings">
           <thead>
             <tr>
@@ -648,6 +658,7 @@ export const TypesetTables: Story = {
     await expect(getComputedStyle(wrapped).display).toBe("table");
     await expect(wrapped.getBoundingClientRect().width).toBeLessThanOrEqual(document.getBoundingClientRect().width + 1);
     const region = canvas.getByRole("region", { name: "Wide findings" });
+    await expect(region).toHaveAccessibleDescription("Scroll sideways for more columns");
     await expect(getComputedStyle(region).overflowX).toBe("auto");
     await expect(region.scrollWidth).toBeGreaterThan(region.clientWidth);
     // Only the edge that hides more content fades, so the box reads as scrollable.

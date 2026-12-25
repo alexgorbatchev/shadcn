@@ -41,7 +41,8 @@ export function MessageBranches({ variants, index, onIndexChange, ...props }: IM
           aria-label="Show previous response"
           disabled={!hasNavigation}
           onClick={goPrevious}
-          variant="ghost"
+          variant="outline"
+          hitArea="large"
           size="icon"
         >
           <ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180" />
@@ -54,7 +55,8 @@ export function MessageBranches({ variants, index, onIndexChange, ...props }: IM
           aria-label="Show next response"
           disabled={!hasNavigation}
           onClick={goNext}
-          variant="ghost"
+          variant="outline"
+          hitArea="large"
           size="icon"
         >
           <ChevronRightIcon aria-hidden="true" className="rtl:rotate-180" />

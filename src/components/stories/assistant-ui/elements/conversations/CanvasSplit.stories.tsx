@@ -1,3 +1,4 @@
+import { boundaryContrast, minimumBoundaryContrast } from "../../../../../../.storybook/controlBoundary";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import {
@@ -35,6 +36,9 @@ type Story = StoryObj<typeof CanvasSplitHeader>;
 export const Actions: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
+    for (const button of canvas.getAllByRole("button")) {
+      await expect(boundaryContrast(button)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+    }
     await userEvent.click(canvas.getByRole("button", { name: "Copy Service guide" }));
     await expect(args.onCopy).toHaveBeenCalledTimes(1);
     await userEvent.click(canvas.getByRole("button", { name: "Close the canvas" }));

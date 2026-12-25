@@ -34,7 +34,7 @@ type Story = StoryObj<typeof Thread>;
 
 export const ConsumerControls: Story = {
   render: () => (
-    <NativeRuntimeFixture>
+    <NativeRuntimeFixture fitContent>
       <ThreadConsumerControlsFixture />
     </NativeRuntimeFixture>
   ),
@@ -57,6 +57,33 @@ export const ConsumerControls: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Send Message" }));
     await userEvent.click(await canvas.findByText("Expand user text"));
     await expect(canvas.getByText("Inspect this context")).toBeVisible();
+    await expect(await canvas.findByText("Collapse user text")).toBeVisible();
+    await expect(await canvas.findByText("Ready to help.")).toBeVisible();
+    const shell = canvas.getByRole("textbox", { name: "Message input" }).closest('[data-slot="aui_composer-shell"]')!;
+    const fixture = canvas.getByTestId("NativeRuntimeFixture");
+    const expectReplyClear = async () => {
+      await waitFor(() => {
+        for (const name of ["Copy", "Refresh", "More"]) {
+          const action = canvas.getByRole("button", { name });
+          expect(action.getBoundingClientRect().bottom + 3).toBeLessThanOrEqual(shell.getBoundingClientRect().top);
+        }
+      });
+    };
+    try {
+      fixture.style.maxWidth = "240px";
+      for (const name of ["Context added", "Send Message"]) {
+        const rect = canvas.getByRole("button", { name }).getBoundingClientRect();
+        expect(rect.left).toBeGreaterThan(shell.getBoundingClientRect().left);
+        expect(rect.right).toBeLessThan(shell.getBoundingClientRect().right);
+      }
+      const context = canvas.getByRole("button", { name: "Context added" });
+      const send = canvas.getByRole("button", { name: "Send Message" });
+      expect(context.getBoundingClientRect().top).toBeCloseTo(send.getBoundingClientRect().top, 0);
+      await expectReplyClear();
+    } finally {
+      fixture.style.removeProperty("max-width");
+    }
+    await expectReplyClear();
   },
 };
 

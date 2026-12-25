@@ -1,10 +1,11 @@
 import { useRef, useState, type PropsWithChildren, type ReactElement } from "react";
 import type { TextMessagePartProps } from "@assistant-ui/react";
+import { TooltipIconButton } from "../../../../assistant-ui/elements/TooltipIconButton.js";
 import { Thread } from "../../../../assistant-ui/native/Thread.js";
 import { Button } from "../../../../Button.js";
 import type { ThreadMessageLike } from "@assistant-ui/react";
 import type { ThreadGroupPart } from "../../../../assistant-ui/native/Thread.js";
-import { CheckIcon, ListIcon, PaperclipIcon, TextCursorInputIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, ListIcon, PaperclipIcon, TextCursorInputIcon } from "lucide-react";
 
 const image = `data:image/svg+xml;base64,${btoa('<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" fill="navy"/></svg>')}`;
 
@@ -44,22 +45,33 @@ interface IThreadGroupFixtureProps {
 
 function ThreadComposerActionFixture(): ReactElement {
   const [hasContext, setHasContext] = useState(false);
+  const label = hasContext ? "Context added" : "Add context";
+  const Icon = hasContext ? CheckIcon : PaperclipIcon;
   return (
-    <Button type="button" variant="outline" onClick={() => setHasContext(true)}>
-      {hasContext ? (
-        <CheckIcon aria-hidden="true" data-icon="inline-start" />
-      ) : (
-        <PaperclipIcon aria-hidden="true" data-icon="inline-start" />
-      )}
-      {hasContext ? "Context added" : "Add context"}
-    </Button>
+    <TooltipIconButton
+      tooltip={label}
+      type="button"
+      variant="outline"
+      className="@min-[21rem]:w-auto @min-[21rem]:gap-control-gap @min-[21rem]:px-control-x"
+      onClick={() => setHasContext(true)}
+    >
+      <Icon aria-hidden="true" data-icon="inline-start" />
+      <span className="hidden @min-[21rem]:block">{label}</span>
+    </TooltipIconButton>
   );
 }
 
 function ThreadUserTextFixture({ text }: TextMessagePartProps): ReactElement {
+  const [open, setOpen] = useState(false);
   return (
-    <details>
-      <summary className="cursor-pointer">Expand user text</summary>
+    <details onToggle={(event) => setOpen(event.currentTarget.open)}>
+      <summary className="flex cursor-pointer list-none items-start gap-1 [&::-webkit-details-marker]:hidden">
+        <ChevronDownIcon
+          aria-hidden="true"
+          className={open ? "mt-1 size-3 shrink-0" : "mt-1 size-3 shrink-0 -rotate-90 rtl:rotate-90"}
+        />
+        <span>{open ? "Collapse user text" : "Expand user text"}</span>
+      </summary>
       <p className="mt-2">{text}</p>
     </details>
   );
@@ -80,19 +92,21 @@ export function ThreadConsumerControlsFixture(): ReactElement {
           Focus transcript
         </Button>
       </div>
-      <Thread
-        autoFocus={false}
-        emptyComposerPosition="bottom"
-        composerInputRef={inputRef}
-        viewportProps={{
-          ref: viewportRef,
-          tabIndex: 0,
-          role: "region",
-          "aria-label": "Conversation",
-          autoScroll: false,
-        }}
-        components={{ ComposerActions: ThreadComposerActionFixture, UserText: ThreadUserTextFixture }}
-      />
+      <div className="flex h-96 min-w-0 flex-col">
+        <Thread
+          autoFocus={false}
+          emptyComposerPosition="bottom"
+          composerInputRef={inputRef}
+          viewportProps={{
+            ref: viewportRef,
+            tabIndex: 0,
+            role: "region",
+            "aria-label": "Conversation",
+            autoScroll: false,
+          }}
+          components={{ ComposerActions: ThreadComposerActionFixture, UserText: ThreadUserTextFixture }}
+        />
+      </div>
     </>
   );
 }
