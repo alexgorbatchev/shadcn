@@ -144,10 +144,13 @@ function ItemContent({ density, className, ...props }: ItemContentProps): ReactE
   );
 }
 
+interface IItemTextProps extends IDensityProps {
+  /** Keep the complete text visible, including long unbroken names. Descriptions otherwise clamp to two lines. */
+  wrap?: boolean;
+}
+
 type ItemTitleProps = ComponentProps<"div"> &
-  IDensityProps & {
-    /** Keep the complete title visible, including long unbroken names. */
-    wrap?: boolean;
+  IItemTextProps & {
     /** Clip to a single line with an ellipsis only when the title overflows its available width. */
     truncate?: boolean;
   };
@@ -185,11 +188,7 @@ function ItemTitle({
   );
 }
 
-type ItemDescriptionProps = ComponentProps<"p"> &
-  IDensityProps & {
-    /** Keep every line of the description visible instead of clamping it to two lines. */
-    wrap?: boolean;
-  };
+type ItemDescriptionProps = ComponentProps<"p"> & IItemTextProps;
 
 function ItemDescription({ density, className, wrap = false, ...props }: ItemDescriptionProps): ReactElement {
   return (
