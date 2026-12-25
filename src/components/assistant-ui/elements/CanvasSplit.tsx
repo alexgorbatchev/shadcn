@@ -33,7 +33,7 @@ export function CanvasSplitThread({ ...props }: CanvasSplitThreadProps): JSX.Ele
       data-testid="CanvasSplitThread"
       data-slot="canvas-split-thread"
       className={cn(
-        "border-border flex flex-col gap-3 border-b p-panel",
+        "border-border flex flex-col gap-3 border-b p-panel focus-visible:-outline-offset-2",
         "group-data-[layout=card]/canvas-split:@xl:w-[240px] group-data-[layout=card]/canvas-split:@xl:shrink-0 group-data-[layout=card]/canvas-split:@xl:overflow-y-auto group-data-[layout=card]/canvas-split:@xl:border-e group-data-[layout=card]/canvas-split:@xl:border-b-0",
         "group-data-[layout=fill]/canvas-split:min-h-0 group-data-[layout=fill]/canvas-split:flex-1 group-data-[layout=fill]/canvas-split:overflow-y-auto group-data-[layout=fill]/canvas-split:@3xl:w-[clamp(320px,36%,440px)] group-data-[layout=fill]/canvas-split:@3xl:flex-none group-data-[layout=fill]/canvas-split:@3xl:border-e group-data-[layout=fill]/canvas-split:@3xl:border-b-0",
       )}
@@ -138,7 +138,7 @@ export function CanvasSplitBody({ writing, children, ...props }: ICanvasSplitBod
       data-testid="CanvasSplitBody"
       data-slot="canvas-split-body"
       className={cn(
-        "flex flex-1 flex-col gap-1.5 overflow-y-auto p-panel",
+        "flex flex-1 flex-col gap-1.5 overflow-y-auto p-panel focus-visible:-outline-offset-2",
         "group-data-[layout=card]/canvas-split:min-h-[144px] group-data-[layout=fill]/canvas-split:min-h-0",
       )}
       {...props}

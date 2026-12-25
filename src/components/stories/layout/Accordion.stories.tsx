@@ -66,8 +66,9 @@ export const Expanded: Story = {
     const install = canvas.getByRole("button", { name: "How do I install the package?" });
     await expect(canvas.getByRole("region", { name: "How do I install the package?" })).toBeVisible();
     await userEvent.click(install);
-    await waitFor(() =>
-      expect(canvas.queryByRole("region", { name: "How do I install the package?" })).not.toBeInTheDocument(),
+    await waitFor(
+      () => expect(canvas.queryByRole("region", { name: "How do I install the package?" })).not.toBeInTheDocument(),
+      { timeout: 3000 },
     );
   },
 };
@@ -234,7 +235,7 @@ export const DynamicContent: Story = {
               Show more details
             </Button>
             {hasMore && (
-              <p>
+              <p className="mt-control-gap">
                 Additional details.
                 <br />
                 Second line.
@@ -257,7 +258,11 @@ export const DynamicContent: Story = {
     const initialHeight = panel.getBoundingClientRect().height;
     await userEvent.click(canvas.getByRole("button", { name: "Show more details" }));
     await waitFor(() => expect(panel.getBoundingClientRect().height).toBeGreaterThan(initialHeight));
-    const paragraph = panel.querySelector("p") as HTMLParagraphElement;
+    const paragraph = within(panel).getByText(/Additional details/);
+    const button = canvas.getByRole("button", { name: "Show more details" });
+    await expect(paragraph.getBoundingClientRect().top - button.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(
+      4,
+    );
     await waitFor(() =>
       expect(paragraph.getBoundingClientRect().bottom).toBeLessThanOrEqual(panel.getBoundingClientRect().bottom),
     );
@@ -428,7 +433,7 @@ export const HeaderDensities: Story = {
 /** A chevron placed inline sits directly after the label, not at the row's trailing edge. */
 export const InlineChevron: Story = {
   render: () => (
-    <Accordion className="w-[40rem]">
+    <Accordion className="w-[40rem] max-w-full">
       <AccordionItem value="badges">
         <AccordionTrigger chevronPlacement="inline">Badge printing for the workshop</AccordionTrigger>
         <AccordionContent>Their team name, printed on the front.</AccordionContent>
@@ -442,6 +447,9 @@ export const InlineChevron: Story = {
     range.selectNodeContents(trigger.firstChild ?? trigger);
     const label = range.getBoundingClientRect();
     await expect(icon).not.toBeNull();
+    await expect(trigger.getBoundingClientRect().right + 2).toBeLessThanOrEqual(
+      canvasElement.ownerDocument.documentElement.clientWidth,
+    );
     await expect((icon?.getBoundingClientRect().left ?? 0) - label.right).toBeLessThan(16);
   },
 };

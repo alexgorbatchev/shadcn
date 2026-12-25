@@ -146,6 +146,7 @@ export function ShortcutEditorPanel(): ReactElement {
   const list = useRef<HTMLDivElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const presetFieldId = useId();
+  const searchFieldId = useId();
   const words = foldText(query).split(/\s+/).filter(Boolean);
 
   const groups = groupEntries(
@@ -200,14 +201,16 @@ export function ShortcutEditorPanel(): ReactElement {
           />
         </Field>
       )}
-      <SearchField
-        ref={search}
-        className="shrink-0"
-        label="Filter commands"
-        placeholder="Filter by name or shortcut…"
-        value={query}
-        onValueChange={setQuery}
-      />
+      <Field className="shrink-0">
+        <FieldLabel htmlFor={searchFieldId}>Filter by name or shortcut</FieldLabel>
+        <SearchField
+          ref={search}
+          id={searchFieldId}
+          label="Filter by name or shortcut"
+          value={query}
+          onValueChange={setQuery}
+        />
+      </Field>
       {/* The scrollbar and the focus rings lie in the space around the panel, so the rows end where the field above does. */}
       <ScrollArea ref={list} className="-ms-1 -me-[min(0.625rem,var(--ag-panel-padding))] min-h-0 flex-1">
         <div className="flex flex-col gap-panel ps-1 pe-[min(0.625rem,var(--ag-panel-padding))]">
@@ -224,10 +227,10 @@ export function ShortcutEditorPanel(): ReactElement {
                     <li
                       key={entry.id}
                       data-command-id={entry.id}
-                      className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-1.5"
+                      className="flex flex-wrap items-start justify-between gap-x-4 gap-y-2 py-1.5"
                     >
                       <span className="flex min-w-0 flex-1 basis-32 flex-col">
-                        <Text render={<span />} size="sm">
+                        <Text render={<span />} size="sm" className="pt-[max(0px,calc((var(--ag-control-h)-1lh)/2))]">
                           {label}
                         </Text>
                         {entry.options && words.length === 0 && (
@@ -249,7 +252,8 @@ export function ShortcutEditorPanel(): ReactElement {
                         ))}
                         <Button
                           size="icon"
-                          variant="ghost"
+                          variant="outline"
+                          hitArea="large"
                           aria-label={`Add a shortcut for ${label}`}
                           onClick={() => setEditing({ id: entry.id })}
                         >
@@ -258,7 +262,8 @@ export function ShortcutEditorPanel(): ReactElement {
                         {isChanged && (
                           <Button
                             size="icon"
-                            variant="ghost"
+                            variant="outline"
+                            hitArea="large"
                             aria-label={`Reset the shortcuts for ${label}`}
                             onClick={() => change({ [entry.id]: entry.defaultShortcuts })}
                           >

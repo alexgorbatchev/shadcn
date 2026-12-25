@@ -195,10 +195,10 @@ export const FullHeightRegion: Story = {
 };
 
 export const GrowingPane: Story = {
-  args: { direction: "horizontal", gap: "panel", height: "full" },
+  args: { direction: "horizontal", gap: "panel", height: "full", padding: "control" },
   decorators: [
     (Story) => (
-      <div className="h-24 w-96">
+      <div className="h-24 w-96 max-w-full">
         <Story />
       </div>
     ),
@@ -206,16 +206,28 @@ export const GrowingPane: Story = {
   render: (args) => (
     <Stack {...args}>
       <Text>Fixed</Text>
-      <Stack grow padding="control" render={<section aria-label="Remaining space" />}>
+      <Stack grow render={<section aria-label="Remaining space" />}>
         <Text truncate>A very long description that must shrink to the remaining width instead of overflowing</Text>
       </Stack>
     </Stack>
   ),
   play: async ({ canvasElement }) => {
     const pane = within(canvasElement).getByRole("region", { name: "Remaining space" });
-    const container = pane.parentElement!.getBoundingClientRect();
-    await expect(pane.getBoundingClientRect().right).toBeCloseTo(container.right, 0);
-    await expect(pane.getBoundingClientRect().height).toBeCloseTo(container.height, 0);
+    const canvas = within(canvasElement);
+    const fixed = canvas.getByText("Fixed").getBoundingClientRect();
+    const text = canvas.getByText(/A very long description/).getBoundingClientRect();
+    const container = pane.parentElement!;
+    const bounds = container.getBoundingClientRect();
+    const inset = getComputedStyle(container);
+    await expect(pane.getBoundingClientRect().right).toBeCloseTo(bounds.right - parseFloat(inset.paddingRight), 0);
+    await expect(pane.getBoundingClientRect().height).toBeCloseTo(
+      bounds.height - parseFloat(inset.paddingTop) - parseFloat(inset.paddingBottom),
+      0,
+    );
+    await expect(text.top).toBeCloseTo(fixed.top, 0);
+    await expect(pane.getBoundingClientRect().right).toBeLessThanOrEqual(
+      canvasElement.ownerDocument.documentElement.clientWidth,
+    );
     await expect(pane.scrollWidth).toBeLessThanOrEqual(pane.clientWidth);
   },
 };

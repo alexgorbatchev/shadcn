@@ -186,7 +186,9 @@ function PhoneTabs({ items, tabs, moreLabel, moreContent }: PhoneTabsProps): Rea
           data-active={item.active ? "" : undefined}
           className={TAB_CLASS_NAME}
         >
-          {item.icon}
+          <span className="flex h-5 shrink-0 items-center" aria-hidden="true">
+            {item.icon}
+          </span>
           <span className="max-w-full truncate">{item.label}</span>
           {hasBadge(item.badge) && <TabBadge count={item.badge} />}
         </AnalyticsLink>
@@ -456,7 +458,7 @@ function AppShell({
             {children}
           </div>
         ) : (
-          <ScrollArea ref={scrollAreaRef} className="min-h-0 flex-1">
+          <ScrollArea ref={scrollAreaRef} className="min-h-0 flex-1 [&>[data-slot=scroll-area-viewport]]:ring-inset">
             {/* At least as tall as the area, so a short page can push a dock to its bottom edge; under a dock the column
                 drops its bottom padding, which would otherwise show as a band below the dock at the end of the page. */}
             <div className="flex min-h-full min-w-0 flex-col gap-panel p-panel has-[[data-slot=app-shell-dock]]:pb-0">

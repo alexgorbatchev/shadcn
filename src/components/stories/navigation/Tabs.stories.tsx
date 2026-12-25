@@ -74,6 +74,7 @@ const selectedTabShowsThePage: Story["play"] = async ({ canvasElement, userEvent
     return color;
   };
   // The tab's colors transition from the previous theme; measure the settled values.
+  overview.blur();
   await Promise.all(document.getAnimations().map((animation) => animation.finished));
   const page = themeFill("--background");
   await expect(fill(document.body)).toBe(page);
@@ -86,6 +87,7 @@ const selectedTabShowsThePage: Story["play"] = async ({ canvasElement, userEvent
   await expect(fill(overview)).toBe(page);
   await expect(border(overview)).toBe(transparent);
   await userEvent.click(settings);
+  settings.blur();
   await waitFor(() => expect(fill(overview)).toBe(transparent));
   await waitFor(() => expect(fill(settings)).toBe(page));
   await waitFor(() => expect(border(settings)).toBe(transparent));
@@ -356,44 +358,44 @@ export const Controlled: Story = {
 export const RightToLeft: Story = {
   render: (args) => (
     <DirectionProvider direction="rtl">
-      <Tabs {...args} dir="rtl">
-        <TabsList aria-label="Project sections">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="settings">Settings</TabsTrigger>
+      <Tabs {...args} dir="rtl" lang="ar">
+        <TabsList aria-label="أقسام المشروع">
+          <TabsTrigger value="overview">نظرة عامة</TabsTrigger>
+          <TabsTrigger value="settings">الإعدادات</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview">Project overview.</TabsContent>
-        <TabsContent value="settings">Project settings.</TabsContent>
+        <TabsContent value="overview">ملخص المشروع.</TabsContent>
+        <TabsContent value="settings">إعدادات المشروع.</TabsContent>
       </Tabs>
     </DirectionProvider>
   ),
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("tab", { name: "Overview" }));
+    await userEvent.click(canvas.getByRole("tab", { name: "نظرة عامة" }));
     await userEvent.keyboard("{ArrowLeft}{Enter}");
-    await expect(canvas.getByRole("tabpanel", { name: "Settings" })).toBeVisible();
+    await expect(canvas.getByRole("tabpanel", { name: "الإعدادات" })).toBeVisible();
   },
 };
 export const VerticalRightToLeftLine: Story = {
   args: { orientation: "vertical" },
   render: (args) => (
     <DirectionProvider direction="rtl">
-      <Tabs {...args} dir="rtl">
-        <TabsList aria-label="Project sections" variant="line" activateOnFocus>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="settings">Settings</TabsTrigger>
+      <Tabs {...args} dir="rtl" lang="ar">
+        <TabsList aria-label="أقسام المشروع" variant="line" activateOnFocus>
+          <TabsTrigger value="overview">نظرة عامة</TabsTrigger>
+          <TabsTrigger value="settings">الإعدادات</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview">Project overview.</TabsContent>
-        <TabsContent value="settings">Project settings.</TabsContent>
+        <TabsContent value="overview">ملخص المشروع.</TabsContent>
+        <TabsContent value="settings">إعدادات المشروع.</TabsContent>
       </Tabs>
     </DirectionProvider>
   ),
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("tab", { name: "Overview" }));
+    await userEvent.click(canvas.getByRole("tab", { name: "نظرة عامة" }));
     await userEvent.keyboard("{ArrowDown}");
-    const settings = canvas.getByRole("tab", { name: "Settings" });
+    const settings = canvas.getByRole("tab", { name: "الإعدادات" });
     await expect(settings).toHaveFocus();
-    await expect(canvas.getByRole("tabpanel", { name: "Settings" })).toBeVisible();
+    await expect(canvas.getByRole("tabpanel", { name: "الإعدادات" })).toBeVisible();
     await expect(parseFloat(getComputedStyle(settings, "::after").insetInlineEnd)).toBeLessThan(0);
   },
 };

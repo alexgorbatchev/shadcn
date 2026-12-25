@@ -721,9 +721,23 @@ export const Complex: Story = {
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-        <output aria-label="Workspace preferences" dir="ltr">
-          {JSON.stringify({ action, sidebar, theme, push })}
-        </output>
+        <div className="space-y-1">
+          <p>
+            Last action: <output aria-label="Last action">{action}</output>
+          </p>
+          <p>
+            Sidebar: <output aria-label="Sidebar">{sidebar ? "Shown" : "Hidden"}</output>
+          </p>
+          <p>
+            Theme:{" "}
+            <output aria-label="Theme" className="capitalize">
+              {theme}
+            </output>
+          </p>
+          <p>
+            Push notifications: <output aria-label="Push notifications">{push ? "On" : "Off"}</output>
+          </p>
+        </div>
       </div>
     );
   },
@@ -749,9 +763,10 @@ export const Complex: Story = {
     const push = await body.findByRole("menuitemcheckbox", { name: "Push notifications" });
     await userEvent.click(push);
     await expect(push).toHaveAttribute("aria-checked", "true");
-    await expect(canvas.getByRole("status", { name: "Workspace preferences" })).toHaveTextContent(
-      '{"action":"Gamma opened","sidebar":false,"theme":"dark","push":true}',
-    );
+    await expect(canvas.getByRole("status", { name: "Last action" })).toHaveTextContent("Gamma opened");
+    await expect(canvas.getByRole("status", { name: "Sidebar" })).toHaveTextContent("Hidden");
+    await expect(canvas.getByRole("status", { name: "Theme" })).toHaveTextContent("dark");
+    await expect(canvas.getByRole("status", { name: "Push notifications" })).toHaveTextContent("On");
     await userEvent.keyboard("{Escape}{Escape}{Escape}");
     await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
     await expect(trigger).toHaveFocus();
@@ -762,9 +777,9 @@ export const RightToLeftComplex: Story = { ...Complex, decorators: RightToLeft.d
 export const DisabledReasons: Story = {
   render: function Render() {
     const [action, setAction] = useState("None");
-    const [announcements, setAnnouncements] = useState<string[]>([]);
+    const [attempts, setAttempts] = useState(0);
     return (
-      <>
+      <div className="flex flex-col items-start gap-3">
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="outline" />}>
             <MenuIcon data-icon="inline-start" />
@@ -779,7 +794,7 @@ export const DisabledReasons: Story = {
               <DropdownMenuItem
                 disabledReason="One track only"
                 onClick={() => setAction("Move")}
-                onDisabledSelect={() => setAnnouncements((current) => [...current, "One track only"])}
+                onDisabledSelect={() => setAttempts((current) => current + 1)}
               >
                 <SaveIcon />
                 Move audio file…
@@ -788,9 +803,16 @@ export const DisabledReasons: Story = {
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-        <output aria-label="Menu action">{action}</output>
-        <output aria-label="Announcements">{announcements.join(" | ")}</output>
-      </>
+        <div className="space-y-1">
+          <p>
+            Last action: <output aria-label="Menu action">{action}</output>
+          </p>
+          <p>
+            Unavailable command:{" "}
+            <output aria-label="Announcements">{attempts ? `One track only (${attempts})` : "None"}</output>
+          </p>
+        </div>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -809,19 +831,19 @@ export const DisabledReasons: Story = {
     // Enter, Space or a click on the disabled item reports the attempt once and runs nothing; the menu stays open.
     await userEvent.keyboard("{Enter}");
     await expect(canvas.getByLabelText("Menu action")).toHaveTextContent("None");
-    await expect(announcements).toHaveTextContent(/^One track only$/);
+    await expect(announcements).toHaveTextContent("One track only (1)");
     await userEvent.keyboard("[Space]");
-    await expect(announcements).toHaveTextContent(/^One track only \| One track only$/);
+    await expect(announcements).toHaveTextContent("One track only (2)");
     await userEvent.click(move);
-    await expect(announcements).toHaveTextContent(/^One track only \| One track only \| One track only$/);
+    await expect(announcements).toHaveTextContent("One track only (3)");
     await expect(move).toBeVisible();
     await expect(canvas.getByLabelText("Menu action")).toHaveTextContent("None");
     // Auto-repeat of a held Enter reports nothing more.
     fireEvent.keyDown(move, { key: "Enter", repeat: true });
-    await expect(announcements.textContent?.split(" | ")).toHaveLength(3);
+    await expect(announcements).toHaveTextContent("One track only (3)");
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await expect(canvas.getByLabelText("Menu action")).toHaveTextContent("Analyze");
-    await expect(announcements.textContent?.split(" | ")).toHaveLength(3);
+    await expect(announcements).toHaveTextContent("One track only (3)");
   },
 };
 

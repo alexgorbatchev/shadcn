@@ -35,7 +35,7 @@ const meta: Meta<typeof SplitView> = {
     const [isVisible, setVisible] = useState(true);
     return (
       <div className="flex w-[900px] max-w-full flex-col gap-4">
-        <Button onClick={() => setVisible(!isVisible)}>
+        <Button className="self-start" onClick={() => setVisible(!isVisible)}>
           {isVisible ? <EyeOffIcon data-icon="inline-start" /> : <EyeIcon data-icon="inline-start" />}
           {isVisible ? "Hide panels" : "Show panels"}
         </Button>
@@ -94,7 +94,7 @@ export const ExternalStorage: Story = {
     const [isVisible, setVisible] = useState(true);
     return (
       <div className="flex w-[900px] max-w-full flex-col gap-4">
-        <Button onClick={() => setVisible(!isVisible)}>
+        <Button className="self-start" onClick={() => setVisible(!isVisible)}>
           {isVisible ? <EyeOffIcon data-icon="inline-start" /> : <EyeIcon data-icon="inline-start" />}
           {isVisible ? "Hide panels" : "Show panels"}
         </Button>
@@ -103,7 +103,7 @@ export const ExternalStorage: Story = {
             <h2>Content</h2>
           </SplitView>
         )}
-        <Button onClick={() => setVisible(values.has("split-view:external-layout:sidebar-px"))}>
+        <Button className="self-start" onClick={() => setVisible(values.has("split-view:external-layout:sidebar-px"))}>
           <Undo2Icon data-icon="inline-start" />
           Restore saved panels
         </Button>
@@ -183,11 +183,13 @@ export const ToggleTrailingSidebar: Story = {
     return (
       <div className="h-96 w-[900px] max-w-full">
         <SplitView {...args} sidebarPosition="end" sidebarOpen={open} layout="fill" sidebar={<h2>Discussion</h2>}>
-          <Button onClick={() => setOpen(!open)}>
-            <MessageSquareIcon data-icon="inline-start" />
-            Toggle discussion
-          </Button>
-          <input aria-label="Draft answer" defaultValue="" />
+          <div className="flex flex-col items-start gap-2">
+            <Button onClick={() => setOpen(!open)}>
+              <MessageSquareIcon data-icon="inline-start" />
+              Toggle discussion
+            </Button>
+            <Input aria-label="Draft answer" />
+          </div>
         </SplitView>
       </div>
     );
@@ -270,7 +272,7 @@ export const Dock: Story = {
     const [expanded, setExpanded] = useState(false);
     return (
       <div className="flex h-96 w-[1000px] max-w-full flex-col gap-2">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button onClick={() => setOpen(!open)}>
             {open ? <XIcon data-icon="inline-start" /> : <ExternalLinkIcon data-icon="inline-start" />}
             {open ? "Close dock" : "Open dock"}
@@ -472,7 +474,7 @@ export const DockOpensAtDefaultWidth: Story = {
     const [isWideFrame, setWideFrame] = useState(false);
     return (
       <div className="flex flex-col gap-2">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button onClick={() => setWideFrame(true)}>
             <Maximize2Icon data-icon="inline-start" />
             Widen workspace
@@ -534,7 +536,7 @@ export const NarrowSheet: Story = {
     const [open, setOpen] = useState(false);
     return (
       <div className="flex w-[600px] max-w-full flex-col gap-2">
-        <Button onClick={() => setOpen(true)}>
+        <Button className="self-start" onClick={() => setOpen(true)}>
           <PanelLeftOpenIcon data-icon="inline-start" />
           Pages
         </Button>
@@ -586,7 +588,7 @@ export const NarrowDrawer: Story = {
     const [expanded, setExpanded] = useState(false);
     return (
       <div className="flex w-[600px] max-w-full flex-col gap-2">
-        <Button onClick={() => setOpen(true)}>
+        <Button className="self-start" onClick={() => setOpen(true)}>
           <MessageSquareIcon data-icon="inline-start" />
           Comments
         </Button>
@@ -601,7 +603,7 @@ export const NarrowDrawer: Story = {
           narrowLayout="drawer"
           layout="fill"
           sidebar={
-            <div className="flex gap-2 p-panel">
+            <div className="flex flex-wrap gap-2 p-panel">
               <Button variant="outline" onClick={() => setExpanded(!expanded)}>
                 {expanded ? <Minimize2Icon data-icon="inline-start" /> : <Maximize2Icon data-icon="inline-start" />}
                 {expanded ? "Collapse" : "Full height"}
@@ -649,7 +651,7 @@ export const NarrowHalfDrawer: Story = {
     const [expanded, setExpanded] = useState(false);
     return (
       <div className="flex w-[600px] max-w-full flex-col gap-2">
-        <Button onClick={() => setOpen(true)}>
+        <Button className="self-start" onClick={() => setOpen(true)}>
           <MessageSquareIcon data-icon="inline-start" />
           Comment on region
         </Button>
@@ -665,7 +667,7 @@ export const NarrowHalfDrawer: Story = {
           narrowLayout="drawer"
           layout="fill"
           sidebar={
-            <div className="flex gap-2 p-panel">
+            <div className="flex flex-wrap gap-2 p-panel">
               <Button variant="outline" onClick={() => setExpanded(!expanded)}>
                 {expanded ? <Minimize2Icon data-icon="inline-start" /> : <Maximize2Icon data-icon="inline-start" />}
                 {expanded ? "Collapse" : "Full height"}
@@ -699,7 +701,7 @@ export const NarrowSheetCustomHeader: Story = {
     const [open, setOpen] = useState(false);
     return (
       <div className="flex w-[600px] max-w-full flex-col gap-2">
-        <Button onClick={() => setOpen(true)}>
+        <Button className="self-start" onClick={() => setOpen(true)}>
           <PanelLeftOpenIcon data-icon="inline-start" />
           Open navigation
         </Button>

@@ -1,6 +1,7 @@
 import { Maximize2Icon, Minimize2Icon, MoveHorizontalIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { useState } from "react";
+import { useMediaQuery } from "../../../hooks/useMediaQuery";
 import { usePanelRef } from "react-resizable-panels";
 import { Button } from "../../Button";
 import { DirectionProvider } from "../../DirectionProvider";
@@ -13,19 +14,22 @@ const meta: Meta<typeof Resizable> = {
   tags: ["autodocs", "test"],
   args: { orientation: "horizontal", onLayoutChanged: fn() },
   argTypes: { orientation: { control: "select", options: ["horizontal", "vertical"] } },
-  render: (args) => (
-    <div className="h-64 w-96 border border-border">
-      <Resizable {...args}>
-        <ResizablePanel id="primary" defaultSize="50%" minSize="20%" maxSize="80%">
-          <div className="flex size-full items-center justify-center">Primary</div>
-        </ResizablePanel>
-        <ResizableHandle withHandle aria-label="Resize panels" />
-        <ResizablePanel id="secondary" defaultSize="50%" minSize="20%">
-          <div className="flex size-full items-center justify-center">Secondary</div>
-        </ResizablePanel>
-      </Resizable>
-    </div>
-  ),
+  render: function Example(args) {
+    const isNarrow = useMediaQuery("(max-width: 27rem)");
+    return (
+      <div className="h-64 w-96 max-w-full border border-border">
+        <Resizable {...args} orientation={isNarrow ? "vertical" : args.orientation}>
+          <ResizablePanel id="primary" defaultSize="50%" minSize="20%" maxSize="80%">
+            <div className="flex size-full items-center justify-center">Primary</div>
+          </ResizablePanel>
+          <ResizableHandle withHandle aria-label="Resize panels" />
+          <ResizablePanel id="secondary" defaultSize="50%" minSize="20%">
+            <div className="flex size-full items-center justify-center">Secondary</div>
+          </ResizablePanel>
+        </Resizable>
+      </div>
+    );
+  },
 };
 export default meta;
 type Story = StoryObj<typeof Resizable>;
@@ -33,13 +37,15 @@ type Story = StoryObj<typeof Resizable>;
 export const Horizontal: Story = {
   play: async ({ canvasElement, args }) => {
     const separator = within(canvasElement).getByRole("separator", { name: "Resize panels" });
-    await expect(separator).toHaveAttribute("aria-orientation", "vertical");
+    const isNarrow = matchMedia("(max-width: 27rem)").matches;
+    await expect(separator).toHaveAttribute("aria-orientation", isNarrow ? "horizontal" : "vertical");
     await userEvent.tab();
     await expect(separator).toHaveFocus();
     const primary = canvasElement.querySelector<HTMLElement>('[data-slot="resizable-panel"]');
-    const initialWidth = primary?.getBoundingClientRect().width ?? 0;
-    await userEvent.keyboard("{ArrowRight}");
-    await waitFor(() => expect(primary?.getBoundingClientRect().width).toBeGreaterThan(initialWidth));
+    const dimension = isNarrow ? "height" : "width";
+    const initialSize = primary?.getBoundingClientRect()[dimension] ?? 0;
+    await userEvent.keyboard(isNarrow ? "{ArrowDown}" : "{ArrowRight}");
+    await waitFor(() => expect(primary?.getBoundingClientRect()[dimension]).toBeGreaterThan(initialSize));
     await expect(args.onLayoutChanged).toHaveBeenCalledWith(
       expect.any(Object),
       expect.objectContaining({ isUserInteraction: true }),
@@ -81,7 +87,7 @@ export const Disabled: Story = {
 
 export const Nested: Story = {
   render: (args) => (
-    <div className="h-64 w-96 border border-border">
+    <div className="h-64 w-96 max-w-full border border-border">
       <Resizable {...args} orientation="horizontal">
         <ResizablePanel defaultSize="50%" minSize="20%" role="region" aria-label="Navigation panel">
           <div className="p-panel">Navigation</div>
@@ -137,7 +143,7 @@ export const RightToLeftNested: Story = {
 
 export const WithoutGrip: Story = {
   render: (args) => (
-    <div className="h-64 w-96 border border-border">
+    <div className="h-64 w-96 max-w-full border border-border">
       <Resizable {...args} orientation="horizontal">
         <ResizablePanel defaultSize="50%" minSize="20%" role="region" aria-label="First panel">
           <div className="p-panel">First</div>
@@ -173,9 +179,10 @@ export const Collapsible: Story = {
   render: function Render() {
     const panelRef = usePanelRef();
     const [size, setSize] = useState(50);
+    const isNarrow = useMediaQuery("(max-width: 27rem)");
     return (
       <div className="flex flex-col items-start gap-panel">
-        <div className="flex gap-control-gap">
+        <div className="flex flex-wrap gap-control-gap">
           <Button onClick={() => panelRef.current?.collapse()}>
             <Minimize2Icon data-icon="inline-start" />
             Collapse navigation
@@ -189,8 +196,8 @@ export const Collapsible: Story = {
             Resize to sixty
           </Button>
         </div>
-        <div className="h-64 w-96 border border-border">
-          <Resizable orientation="horizontal">
+        <div className="h-64 w-96 max-w-full border border-border">
+          <Resizable orientation={isNarrow ? "vertical" : "horizontal"}>
             <ResizablePanel
               panelRef={panelRef}
               defaultSize="50%"
@@ -217,14 +224,15 @@ export const Collapsible: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const navigation = canvas.getByRole("region", { name: "Collapsible navigation" });
-    const initial = navigation.getBoundingClientRect().width;
+    const dimension = matchMedia("(max-width: 27rem)").matches ? "height" : "width";
+    const initial = navigation.getBoundingClientRect()[dimension];
     await userEvent.click(canvas.getByRole("button", { name: "Collapse navigation" }));
-    await waitFor(() => expect(navigation.getBoundingClientRect().width).toBe(0));
+    await waitFor(() => expect(navigation.getBoundingClientRect()[dimension]).toBe(0));
     await waitFor(() => expect(canvas.getByLabelText("Navigation size")).toHaveTextContent("0%"));
     await userEvent.click(canvas.getByRole("button", { name: "Expand navigation" }));
-    await waitFor(() => expect(navigation.getBoundingClientRect().width).toBeCloseTo(initial, 0));
+    await waitFor(() => expect(navigation.getBoundingClientRect()[dimension]).toBeCloseTo(initial, 0));
     await userEvent.click(canvas.getByRole("button", { name: "Resize to sixty" }));
-    await waitFor(() => expect(navigation.getBoundingClientRect().width).toBeGreaterThan(initial));
+    await waitFor(() => expect(navigation.getBoundingClientRect()[dimension]).toBeGreaterThan(initial));
     await waitFor(() => expect(canvas.getByLabelText("Navigation size")).toHaveTextContent("60%"));
   },
 };
@@ -234,14 +242,15 @@ export const KeyboardCollapse: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const navigation = canvas.getByRole("region", { name: "Collapsible navigation" });
-    const initial = navigation.getBoundingClientRect().width;
+    const dimension = matchMedia("(max-width: 27rem)").matches ? "height" : "width";
+    const initial = navigation.getBoundingClientRect()[dimension];
     const separator = canvas.getByRole("separator", { name: "Resize collapsible navigation" });
     separator.focus();
     await userEvent.keyboard("{Enter}");
-    await waitFor(() => expect(navigation.getBoundingClientRect().width).toBe(0));
+    await waitFor(() => expect(navigation.getBoundingClientRect()[dimension]).toBe(0));
     await expect(separator).toHaveFocus();
     await userEvent.keyboard("{Enter}");
-    await waitFor(() => expect(navigation.getBoundingClientRect().width).toBeCloseTo(initial, 0));
+    await waitFor(() => expect(navigation.getBoundingClientRect()[dimension]).toBeCloseTo(initial, 0));
     await expect(separator).toHaveFocus();
   },
 };

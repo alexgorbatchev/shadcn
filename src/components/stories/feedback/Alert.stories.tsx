@@ -94,10 +94,17 @@ export const Warning: Story = {
 };
 
 export const RightToLeft: Story = {
-  args: { dir: "rtl" },
+  args: { dir: "rtl", lang: "ar" },
+  render: (args) => (
+    <Alert {...args}>
+      <CircleAlertIcon aria-hidden="true" />
+      <AlertTitle>تم حفظ التغييرات</AlertTitle>
+      <AlertDescription>مشروعك محدّث.</AlertDescription>
+    </Alert>
+  ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const title = canvas.getByText("Changes saved");
+    const title = canvas.getByText("تم حفظ التغييرات");
     const icon = canvas.getByRole("alert").querySelector("svg") as SVGElement;
     const range = canvasElement.ownerDocument.createRange();
     range.selectNodeContents(title);
@@ -299,7 +306,7 @@ export const IconCentredOnText: Story = {
  */
 export const ActionOnTitleBaseline: Story = {
   render: () => (
-    <div className="flex w-96 flex-col gap-2">
+    <div className="flex w-96 max-w-full flex-col gap-2">
       {densities.map((density) =>
         [true, false].map((hasAction) => (
           <div key={`${density}-${String(hasAction)}`} className="flex flex-col gap-2">
@@ -675,7 +682,7 @@ export const ActionsInNarrowAlert: Story = {
 /** An alert inside another alert's description neither moves the outer icon nor takes its own columns from it. */
 export const ActionsInNestedAlerts: Story = {
   render: () => (
-    <div className="flex w-96 flex-col gap-2">
+    <div className="flex w-96 max-w-full flex-col gap-2">
       <Alert variant="destructive" data-case="outer actions">
         <CircleAlertIcon aria-hidden="true" />
         <AlertDescription>

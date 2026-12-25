@@ -60,7 +60,7 @@ export const ReadOnly: Story = {
 
 const fillRender: Story["render"] = (args) => (
   <CanvasSplit layout="fill">
-    <CanvasSplitThread aria-label="Thread">
+    <CanvasSplitThread role="region" aria-label="Thread" tabIndex={0}>
       {Array.from({ length: 24 }, (_, index) => (
         <CanvasSplitMessage key={index} speaker={index % 2 === 0 ? "user" : "assistant"}>
           Message {index + 1}
@@ -69,7 +69,7 @@ const fillRender: Story["render"] = (args) => (
     </CanvasSplitThread>
     <CanvasSplitDocument aria-label="Document">
       <CanvasSplitHeader {...args} />
-      <CanvasSplitBody aria-label="Document body">
+      <CanvasSplitBody role="region" aria-label="Document body" tabIndex={0}>
         {Array.from({ length: 40 }, (_, index) => (
           <CanvasSplitLine key={index}>Line {index + 1}</CanvasSplitLine>
         ))}
@@ -89,7 +89,7 @@ function panesOf(canvasElement: HTMLElement): { root: DOMRect; thread: HTMLEleme
 export const FillSideBySide: Story = {
   decorators: [
     (Story) => (
-      <div className="h-[400px] w-[960px]" data-scroll="none">
+      <div className="relative left-1/2 h-[400px] w-[min(960px,calc(100vw-3rem))] -translate-x-1/2" data-scroll="none">
         <Story />
       </div>
     ),
@@ -97,13 +97,18 @@ export const FillSideBySide: Story = {
   render: fillRender,
   play: async ({ canvasElement }) => {
     const { root, thread, body } = panesOf(canvasElement);
-    await expect(root.width).toBeCloseTo(960, 0);
+    await expect(root.width).toBeLessThanOrEqual(canvasElement.ownerDocument.documentElement.clientWidth);
     await expect(root.height).toBeCloseTo(400, 0);
     const threadBounds = thread.getBoundingClientRect();
-    await expect(threadBounds.width).toBeGreaterThanOrEqual(320);
-    await expect(threadBounds.width).toBeLessThanOrEqual(440);
-    await expect(threadBounds.height).toBeCloseTo(400, 0);
-    await expect(body.getBoundingClientRect().left).toBeGreaterThanOrEqual(threadBounds.right - 1);
+    if (canvasElement.ownerDocument.documentElement.clientWidth >= 816) {
+      await expect(root.width).toBeGreaterThanOrEqual(768);
+      await expect(threadBounds.width).toBeGreaterThanOrEqual(320);
+      await expect(threadBounds.width).toBeLessThanOrEqual(440);
+      await expect(threadBounds.height).toBeCloseTo(400, 0);
+      await expect(body.getBoundingClientRect().left).toBeGreaterThanOrEqual(threadBounds.right - 1);
+    } else {
+      await expect(body.getBoundingClientRect().top).toBeGreaterThanOrEqual(threadBounds.bottom);
+    }
     await expect(body.getBoundingClientRect().bottom).toBeCloseTo(root.bottom, 0);
     await expect(thread.scrollHeight).toBeGreaterThan(thread.clientHeight);
     await expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
@@ -116,7 +121,7 @@ export const FillSideBySide: Story = {
 export const FillStacked: Story = {
   decorators: [
     (Story) => (
-      <div className="h-[520px] w-[360px]" data-scroll="none">
+      <div className="h-[520px] w-[360px] max-w-full" data-scroll="none">
         <Story />
       </div>
     ),
@@ -136,7 +141,7 @@ export const FillStacked: Story = {
 export const CardSize: Story = {
   decorators: [
     (Story) => (
-      <div className="w-[960px]">
+      <div className="relative left-1/2 w-[min(960px,calc(100vw-3rem))] -translate-x-1/2">
         <Story />
       </div>
     ),

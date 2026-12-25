@@ -466,7 +466,7 @@ function SidebarGroupAction({
       {
         type: type ?? (render ? undefined : "button"),
         className: cn(
-          "absolute end-[calc(var(--ag-panel-padding)+0.25rem)] top-[calc(var(--ag-panel-padding)+var(--ag-control-h)/2)] flex -translate-y-1/2 aspect-square w-control-xs items-center justify-center rounded-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-colors motion-reduce:transition-none group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+          "absolute end-[calc(var(--ag-panel-padding)+0.25rem)] top-[calc(var(--ag-panel-padding)+var(--ag-control-h)/2)] flex -translate-y-1/2 size-control-xs items-center justify-center rounded-sm border border-input p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-colors motion-reduce:transition-none group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:border-sidebar-ring focus-visible:ring-1 disabled:opacity-50 aria-disabled:opacity-50 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
           className,
         ),
       },
@@ -518,13 +518,13 @@ function SidebarMenuItem({ density, className, ...props }: ComponentProps<"li"> 
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button flex min-h-(--ag-target-min) w-full items-center gap-control-gap overflow-hidden rounded-sm px-control-x py-1 text-start text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] motion-reduce:transition-none group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:size-control! group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:[&>span]:sr-only hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-1 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>svg]:shrink-0 [&>span:last-child]:min-w-0 [&>span:last-child]:overflow-x-clip [&>span:last-child]:overflow-y-visible [&>span:last-child]:text-ellipsis [&>span:last-child]:whitespace-nowrap control-text-trim",
+  "peer/menu-button group/menu-button relative flex min-h-(--ag-target-min) w-full items-center gap-control-gap overflow-hidden rounded-sm px-control-x py-1 text-start text-sm ring-sidebar-ring outline-hidden transition-[width,height,padding] motion-reduce:transition-none group-has-data-[sidebar=menu-action]/menu-item:pe-8 group-data-[collapsible=icon]:size-control! group-data-[collapsible=icon]:p-0! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:[&>span]:sr-only hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:z-10 focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:bg-sidebar-accent data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:font-medium data-active:text-sidebar-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&>svg]:shrink-0 [&>span:last-child]:min-w-0 [&>span:last-child]:overflow-x-clip [&>span:last-child]:overflow-y-visible [&>span:last-child]:text-ellipsis [&>span:last-child]:whitespace-nowrap control-text-trim",
   {
     variants: {
       variant: {
         default: "hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
         outline:
-          "bg-background shadow-[0_0_0_1px_var(--sidebar-border,var(--border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent,var(--accent))]",
+          "bg-background shadow-[0_0_0_1px_var(--sidebar-border,var(--border))] hover:bg-sidebar-accent hover:text-sidebar-accent-foreground hover:shadow-[0_0_0_1px_var(--sidebar-accent,var(--accent))] focus-visible:shadow-none",
       },
       size: {
         default: "h-control text-sm",
@@ -636,7 +636,7 @@ function SidebarMenuAction({
         className: cn(
           menuRowEndClassName,
           "[--row-end-size:calc(var(--ag-control-h)_-_4px)]",
-          "absolute top-(--row-end-top) end-1 flex aspect-square w-control-xs items-center justify-center rounded-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-colors motion-reduce:transition-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+          "absolute top-(--row-end-top) end-1 z-20 flex size-control-xs items-center justify-center rounded-sm border border-input p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-colors motion-reduce:transition-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground after:absolute after:-inset-2 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:border-sidebar-ring focus-visible:ring-1 disabled:opacity-50 aria-disabled:opacity-50 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
           showOnHover &&
             "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0",
           className,
@@ -662,7 +662,7 @@ function SidebarMenuBadge({ density, className, ...props }: ComponentProps<"div"
       className={cn(
         menuRowEndClassName,
         "[--row-end-size:1.25rem]",
-        "pointer-events-none absolute top-(--row-end-top) end-1 flex h-5 min-w-control-xs items-center justify-center rounded-sm px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground",
+        "pointer-events-none absolute top-(--row-end-top) end-1 z-10 flex h-5 min-w-control-xs items-center justify-center rounded-sm px-1 text-xs font-medium text-sidebar-foreground tabular-nums select-none group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-active/menu-button:text-sidebar-accent-foreground",
         className,
       )}
       {...props}

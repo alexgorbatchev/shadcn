@@ -78,18 +78,27 @@ export const IntrinsicColumns: Story = {
   args: { columns: undefined, minColumnWidth: "sm" },
   decorators: [
     (Story) => (
-      <div className="w-[440px]">
+      <div className="w-[440px] max-w-full">
         <Story />
       </div>
     ),
   ],
   play: async ({ canvasElement }) => {
-    const items = within(canvasElement).getAllByRole("listitem");
-    await expect(rowsOf(items)).toEqual([
-      [0, 1],
-      [2, 3],
-    ]);
-    for (const item of items) await expect(item.getBoundingClientRect().width).toBeGreaterThanOrEqual(192);
+    const list = within(canvasElement).getByRole("list", { name: "Venues" });
+    const items = within(list).getAllByRole("listitem");
+    const bounds = list.getBoundingClientRect();
+    const gap = Number.parseFloat(getComputedStyle(list).columnGap);
+    await expect(rowsOf(items)).toEqual(
+      bounds.width >= 384 + gap
+        ? [
+            [0, 1],
+            [2, 3],
+          ]
+        : [[0], [1], [2], [3]],
+    );
+    for (const item of items) {
+      await expect(item.getBoundingClientRect().right).toBeLessThanOrEqual(bounds.right + 1);
+    }
   },
 };
 

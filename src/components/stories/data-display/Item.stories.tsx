@@ -1,7 +1,7 @@
 import type { Separator } from "@base-ui/react/separator";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
-import { useState, type MouseEvent } from "react";
+import { useState, type ComponentProps, type MouseEvent } from "react";
 import {
   CheckIcon,
   ChevronRightIcon,
@@ -48,42 +48,69 @@ const meta: Meta<typeof Item> = {
 };
 export default meta;
 type Story = StoryObj<typeof Item>;
-export const Default: Story = {
-  render: function Render(args) {
-    const [saved, setSaved] = useState(false);
-    return (
-      <ItemGroup aria-label="Documents">
-        <Item {...args} role="listitem">
-          <ItemHeader>Workspace</ItemHeader>
-          <ItemMedia variant="icon">
-            <FileIcon data-testid="default-item-icon" aria-hidden="true" />
-          </ItemMedia>
+function DocumentItems({ args, isRtl = false }: { args: ComponentProps<typeof Item>; isRtl?: boolean }) {
+  const copy = isRtl
+    ? {
+        list: "المستندات",
+        workspace: "مساحة العمل",
+        title: "ملاحظات المشروع",
+        description: "ملاحظات مشتركة للفريق.",
+        save: "حفظ الملاحظات",
+        status: "حالة الحفظ",
+        saved: "تم الحفظ",
+        unsaved: "غير محفوظة",
+        archive: "الأرشيف",
+        archiveDescription: "تصفح الملاحظات السابقة.",
+      }
+    : {
+        list: "Documents",
+        workspace: "Workspace",
+        title: "Project notes",
+        description: "Shared notes for the team.",
+        save: "Save notes",
+        status: "Save status",
+        saved: "Saved",
+        unsaved: "Unsaved",
+        archive: "Archive",
+        archiveDescription: "Browse earlier notes.",
+      };
+  const [saved, setSaved] = useState(false);
+  return (
+    <ItemGroup aria-label={copy.list} lang={isRtl ? "ar" : undefined}>
+      <Item {...args} role="listitem">
+        <ItemHeader>{copy.workspace}</ItemHeader>
+        <ItemMedia variant="icon">
+          <FileIcon data-testid="default-item-icon" aria-hidden="true" />
+        </ItemMedia>
+        <ItemContent>
+          <ItemTitle>{copy.title}</ItemTitle>
+          <ItemDescription>{copy.description}</ItemDescription>
+        </ItemContent>
+        <ItemActions>
+          <Button onClick={() => setSaved(true)}>
+            <CheckIcon aria-hidden="true" data-icon="inline-start" />
+            {copy.save}
+          </Button>
+        </ItemActions>
+        <ItemFooter>
+          <output aria-label={copy.status}>{saved ? copy.saved : copy.unsaved}</output>
+        </ItemFooter>
+      </Item>
+      <ItemSeparator />
+      <div role="listitem">
+        <Item render={<a href="#archive" />}>
           <ItemContent>
-            <ItemTitle>Project notes</ItemTitle>
-            <ItemDescription>Shared notes for the team.</ItemDescription>
+            <ItemTitle>{copy.archive}</ItemTitle>
+            <ItemDescription>{copy.archiveDescription}</ItemDescription>
           </ItemContent>
-          <ItemActions>
-            <Button onClick={() => setSaved(true)}>
-              <CheckIcon aria-hidden="true" data-icon="inline-start" />
-              Save notes
-            </Button>
-          </ItemActions>
-          <ItemFooter>
-            <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
-          </ItemFooter>
         </Item>
-        <ItemSeparator />
-        <div role="listitem">
-          <Item render={<a href="#archive" />}>
-            <ItemContent>
-              <ItemTitle>Archive</ItemTitle>
-              <ItemDescription>Browse earlier notes.</ItemDescription>
-            </ItemContent>
-          </Item>
-        </div>
-      </ItemGroup>
-    );
-  },
+      </div>
+    </ItemGroup>
+  );
+}
+
+export const Default: Story = {
+  render: (args) => <DocumentItems args={args} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("list", { name: "Documents" })).toBeVisible();
@@ -308,7 +335,7 @@ export const NativeSeparatorCallback: Story = {
 };
 
 export const RightToLeft: Story = {
-  ...Default,
+  render: (args) => <DocumentItems args={args} isRtl />,
   decorators: [
     (Story) => (
       <div dir="rtl">
@@ -318,7 +345,7 @@ export const RightToLeft: Story = {
   ],
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const description = canvas.getByText("Shared notes for the team.");
+    const description = canvas.getByText("ملاحظات مشتركة للفريق.");
     const content = description.closest('[data-slot="item-content"]') as HTMLElement;
     const range = canvasElement.ownerDocument.createRange();
     range.selectNodeContents(description);
@@ -326,11 +353,11 @@ export const RightToLeft: Story = {
       Math.abs(range.getBoundingClientRect().right - content.getBoundingClientRect().right),
     ).toBeLessThanOrEqual(1);
     const icon = canvas.getByTestId("default-item-icon").getBoundingClientRect();
-    const title = canvas.getByText("Project notes").getBoundingClientRect();
+    const title = canvas.getByText("ملاحظات المشروع").getBoundingClientRect();
     await expect(icon.top).toBeGreaterThanOrEqual(title.top - 1);
     await expect(icon.bottom).toBeLessThanOrEqual(title.bottom + 1);
-    await userEvent.click(canvas.getByRole("button", { name: "Save notes" }));
-    await expect(canvas.getByRole("status", { name: "Save status" })).toHaveTextContent("Saved");
+    await userEvent.click(canvas.getByRole("button", { name: "حفظ الملاحظات" }));
+    await expect(canvas.getByRole("status", { name: "حالة الحفظ" })).toHaveTextContent("تم الحفظ");
   },
 };
 
@@ -652,7 +679,7 @@ export const InDropdown: Story = {
   render: function Render() {
     const [owner, setOwner] = useState("");
     return (
-      <div>
+      <div className="flex flex-col items-start gap-3">
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="outline" />}>
             <UserIcon aria-hidden="true" data-icon="inline-start" />
@@ -689,7 +716,9 @@ export const InDropdown: Story = {
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-        <output aria-label="Selected owner">{owner}</output>
+        <p>
+          Selected owner: <output aria-label="Selected owner">{owner || "None"}</output>
+        </p>
       </div>
     );
   },

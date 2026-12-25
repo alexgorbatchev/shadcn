@@ -189,25 +189,25 @@ export const WithSearch: Story = {
 };
 const onImport = fn();
 export const RightToLeft: Story = {
-  args: { dir: "rtl" },
+  args: { dir: "rtl", lang: "ar" },
   render: (args) => (
     <Empty {...args}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <FolderIcon aria-hidden="true" />
         </EmptyMedia>
-        <EmptyTitle>No projects yet</EmptyTitle>
-        <EmptyDescription>Create or import a project.</EmptyDescription>
+        <EmptyTitle>لا توجد مشاريع بعد</EmptyTitle>
+        <EmptyDescription>أنشئ مشروعًا أو استورده.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap justify-center gap-2">
           <Button onClick={onCreate}>
             <PlusIcon data-icon="inline-start" />
-            Create project
+            إنشاء مشروع
           </Button>
           <Button variant="outline" onClick={onImport}>
             <UploadIcon data-icon="inline-start" />
-            Import project
+            استيراد مشروع
           </Button>
         </div>
       </EmptyContent>
@@ -215,8 +215,8 @@ export const RightToLeft: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const create = canvas.getByRole("button", { name: "Create project" });
-    const importButton = canvas.getByRole("button", { name: "Import project" });
+    const create = canvas.getByRole("button", { name: "إنشاء مشروع" });
+    const importButton = canvas.getByRole("button", { name: "استيراد مشروع" });
     await expect(importButton.getBoundingClientRect().right).toBeLessThan(create.getBoundingClientRect().left);
     await userEvent.tab();
     await expect(create).toHaveFocus();

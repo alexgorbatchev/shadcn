@@ -183,12 +183,14 @@ export const Dock: Story = {
         <PageHeader title="Saturday" description="One ten-minute recording." />
         <Text>08:12 Conversation</Text>
         <AppShellDock aria-label="Player">
-          <Stack direction="horizontal" align="center" gap="control">
+          <Stack align="start" gap="control">
             <Button size="sm">
               <PlayIcon data-icon="inline-start" />
               Play
             </Button>
-            <Text tabular>08:12:00</Text>
+            <Text tabular>
+              Playback time <bdi>08:12:00</bdi>
+            </Text>
           </Stack>
         </AppShellDock>
       </Stack>
@@ -440,6 +442,9 @@ export const PhoneTabsOnHiddenDestination: Story = {
     await expect(canvas.queryByRole("button", { name: "Toggle Sidebar" })).toBeNull();
     const more = canvas.getByRole("button", { name: "More" });
     await expect(more).toHaveAttribute("data-active");
+    const home = within(canvas.getByRole("link", { name: "Home" })).getByText("Home");
+    const moreLabel = within(more).getByText("More");
+    await expect(home.getBoundingClientRect().top).toBeCloseTo(moreLabel.getBoundingClientRect().top, 0);
     await userEvent.click(more);
     const sheet = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "More" });
     await waitFor(() =>

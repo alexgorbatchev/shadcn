@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { CommandButton } from "../../shortcuts/CommandButton";
 import { ShortcutEditor, ShortcutEditorPanel } from "../../shortcuts/ShortcutEditor";
+import { getOffsetFromFirstLine } from "../geometry";
 import { CommandStory } from "./helpers";
 
 const meta: Meta<typeof ShortcutEditor> = {
@@ -95,7 +96,7 @@ export const RefusedShortcut: Story = {
 export const Filter: Story = {
   play: async ({ canvasElement }) => {
     const { dialog } = await openEditor(canvasElement);
-    const filter = dialog.getByRole("searchbox", { name: "Filter commands" });
+    const filter = dialog.getByRole("searchbox", { name: "Filter by name or shortcut" });
     // Options without a shortcut are listed once the filter asks for them.
     await expect(dialog.queryByText("Set color: Plum")).not.toBeInTheDocument();
     await userEvent.type(filter, "plum");
@@ -132,6 +133,9 @@ export const Panel: Story = {
     const edge = canvas.getByRole("searchbox").closest("[data-slot=search-field]") ?? canvas.getByRole("searchbox");
     const add = canvas.getByRole("button", { name: "Add a shortcut for Duplicate" });
     await expect(add.getBoundingClientRect().right).toBeCloseTo(edge.getBoundingClientRect().right, 0);
+    const optionCommand = canvas.getByText("Set color", { exact: true });
+    const optionAdd = canvas.getByRole("button", { name: "Add a shortcut for Set color" });
+    await expect(getOffsetFromFirstLine(optionAdd, optionCommand)).toBeLessThanOrEqual(2);
     await userEvent.click(preset);
     await userEvent.click(await body.findByRole("option", { name: "Vim" }));
     await waitFor(() => expect(canvas.getByRole("button", { name: "Change X for Delete" })).toBeVisible());

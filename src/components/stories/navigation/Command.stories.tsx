@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
+import { useState, type ComponentProps } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { CalendarIcon, ExternalLinkIcon, SettingsIcon, UserIcon } from "lucide-react";
 import { DirectionProvider } from "../../DirectionProvider";
@@ -18,42 +18,81 @@ import {
   CommandShortcut,
 } from "../../command/Command";
 
+const englishCommandCopy: Record<string, string> = {
+  search: "Search commands",
+  commands: "Commands",
+  empty: "No results found.",
+  workspace: "Workspace",
+  create: "create",
+  "new-file": "New file",
+  delete: "Delete workspace",
+  settings: "Settings",
+  help: "Help",
+  support: "Contact support",
+  result: "Executed command",
+  none: "None",
+};
+
+const arabicCommandCopy: Record<string, string> = {
+  search: "البحث في الأوامر",
+  commands: "الأوامر",
+  empty: "لا توجد نتائج.",
+  workspace: "مساحة العمل",
+  create: "إنشاء",
+  "new-file": "ملف جديد",
+  delete: "حذف مساحة العمل",
+  settings: "الإعدادات",
+  help: "المساعدة",
+  support: "الاتصال بالدعم",
+  result: "الأمر المنفذ",
+  none: "لا شيء",
+};
+
+function CommandExample({ args, isRtl = false }: { args: ComponentProps<typeof Command>; isRtl?: boolean }) {
+  const copy = isRtl ? arabicCommandCopy : englishCommandCopy;
+  const [action, setAction] = useState("");
+  return (
+    <div className="w-full max-w-80 space-y-2" lang={isRtl ? "ar" : undefined}>
+      <Command {...args} className="border border-border" label={copy.search}>
+        <CommandInput placeholder={copy.search} aria-label={copy.search} />
+        <CommandList label={copy.commands}>
+          <CommandEmpty>{copy.empty}</CommandEmpty>
+          <CommandGroup heading={copy.workspace}>
+            <CommandItem value="new-file" keywords={[copy.create]} onSelect={setAction} touchTarget>
+              {copy["new-file"]}
+              <CommandShortcut>
+                <bdi dir="ltr">Ctrl+N</bdi>
+              </CommandShortcut>
+            </CommandItem>
+            <CommandItem value="delete" disabled>
+              {copy.delete}
+            </CommandItem>
+            <CommandItem value="settings" onSelect={setAction}>
+              {copy.settings}
+            </CommandItem>
+          </CommandGroup>
+          <CommandSeparator />
+          <CommandGroup heading={copy.help}>
+            <CommandItem value="support" onSelect={setAction}>
+              {copy.support}
+            </CommandItem>
+          </CommandGroup>
+        </CommandList>
+      </Command>
+      <p>
+        {copy.result}:{" "}
+        <output aria-label={copy.result}>{isRtl ? (copy[action] ?? copy.none) : action || copy.none}</output>
+      </p>
+    </div>
+  );
+}
+
 const meta: Meta<typeof Command> = {
   title: "@alexgorbatchev/shadcn/components/navigation/Command",
   component: Command,
   tags: ["autodocs", "test"],
   args: { loop: true },
-  render: function Render(args) {
-    const [action, setAction] = useState("None");
-    return (
-      <div className="w-80 border border-border">
-        <Command {...args} label="Search commands">
-          <CommandInput placeholder="Search commands" aria-label="Search commands" />
-          <CommandList label="Commands">
-            <CommandEmpty>No results found.</CommandEmpty>
-            <CommandGroup heading="Workspace">
-              <CommandItem value="new-file" keywords={["create"]} onSelect={setAction} touchTarget>
-                New file<CommandShortcut>Ctrl+N</CommandShortcut>
-              </CommandItem>
-              <CommandItem value="delete" disabled>
-                Delete workspace
-              </CommandItem>
-              <CommandItem value="settings" onSelect={setAction}>
-                Settings
-              </CommandItem>
-            </CommandGroup>
-            <CommandSeparator />
-            <CommandGroup heading="Help">
-              <CommandItem value="support" onSelect={setAction}>
-                Contact support
-              </CommandItem>
-            </CommandGroup>
-          </CommandList>
-        </Command>
-        <output aria-label="Executed command">{action}</output>
-      </div>
-    );
-  },
+  render: (args) => <CommandExample args={args} />,
 };
 export default meta;
 type Story = StoryObj<typeof Command>;
@@ -147,7 +186,7 @@ export const Dialog: Story = {
 };
 
 export const RightToLeft: Story = {
-  ...Default,
+  render: (args) => <CommandExample args={args} isRtl />,
   decorators: [
     (Story) => (
       <DirectionProvider direction="rtl">
@@ -159,12 +198,22 @@ export const RightToLeft: Story = {
   ],
   play: async (context) => {
     const canvas = within(context.canvasElement);
-    const option = canvas.getByRole("option", { name: "New file Ctrl+N" });
+    const option = canvas.getByRole("option", { name: "ملف جديد Ctrl+N" });
     const shortcut = option.querySelector<HTMLElement>('[data-slot="command-shortcut"]')!;
     await expect(shortcut.getBoundingClientRect().right).toBeLessThan(
       option.getBoundingClientRect().left + option.getBoundingClientRect().width / 2,
     );
-    await Default.play?.(context);
+    const input = canvas.getByRole("combobox", { name: arabicCommandCopy.search });
+    await userEvent.click(input);
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await expect(canvas.getByLabelText(arabicCommandCopy.result)).toHaveTextContent(arabicCommandCopy.settings);
+    await userEvent.type(input, arabicCommandCopy.create);
+    await expect(option).toBeVisible();
+    await userEvent.keyboard("{Enter}");
+    await expect(canvas.getByLabelText(arabicCommandCopy.result)).toHaveTextContent(arabicCommandCopy["new-file"]);
+    await userEvent.clear(input);
+    await userEvent.type(input, "طباعة");
+    await expect(canvas.getByText(arabicCommandCopy.empty)).toBeVisible();
   },
 };
 
@@ -212,7 +261,7 @@ export const Shortcuts: Story = {
     const [isOpen, setOpen] = useState(false);
     const [action, setAction] = useState("None");
     return (
-      <>
+      <div className="flex flex-col items-start gap-3">
         <Button onClick={() => setOpen(true)}>
           <ExternalLinkIcon data-icon="inline-start" />
           Open account commands
@@ -232,7 +281,7 @@ export const Shortcuts: Story = {
                 <CommandItem
                   value="profile"
                   onSelect={(value) => {
-                    setAction(value);
+                    setAction(value === "settings" ? "Settings" : "Profile");
                     setOpen(false);
                   }}
                 >
@@ -243,7 +292,7 @@ export const Shortcuts: Story = {
                 <CommandItem
                   value="settings"
                   onSelect={(value) => {
-                    setAction(value);
+                    setAction(value === "settings" ? "Settings" : "Profile");
                     setOpen(false);
                   }}
                 >
@@ -255,8 +304,10 @@ export const Shortcuts: Story = {
             </CommandList>
           </Command>
         </CommandDialog>
-        <output aria-label="Account command">{action}</output>
-      </>
+        <p>
+          Last command: <output aria-label="Account command">{action}</output>
+        </p>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -290,7 +341,7 @@ export const Shortcuts: Story = {
     await expect(edge[direction]).toBeLessThanOrEqual(10);
     await userEvent.keyboard("{ArrowDown}{Enter}");
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
-    await expect(canvas.getByLabelText("Account command")).toHaveTextContent("settings");
+    await expect(canvas.getByLabelText("Account command")).toHaveTextContent("Settings");
     await expect(trigger).toHaveFocus();
   },
 };
@@ -415,8 +466,8 @@ export const Payload: Story = {
     const [handle] = useState(() => DialogPrimitive.createHandle<string>());
     const [selected, setSelected] = useState("None");
     return (
-      <>
-        <div className="flex gap-control-gap">
+      <div className="flex flex-col items-start gap-3">
+        <div className="flex flex-wrap gap-control-gap">
           <DialogTrigger handle={handle} payload="Alex" render={<Button />}>
             <UserIcon data-icon="inline-start" />
             Commands for Alex
@@ -450,8 +501,10 @@ export const Payload: Story = {
             </Command>
           )}
         </CommandDialog>
-        <output aria-label="Payload command">{selected}</output>
-      </>
+        <p>
+          Result: <output aria-label="Payload command">{selected}</output>
+        </p>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -490,13 +543,13 @@ export const DisabledReasons: Story = {
     const [action, setAction] = useState("None");
     const [announced, setAnnounced] = useState("");
     return (
-      <div className="w-80 border border-border">
-        <Command {...args} label="Search commands">
+      <div className="w-full max-w-80 space-y-3">
+        <Command {...args} className="border border-border" label="Search commands">
           <CommandInput placeholder="Search commands" aria-label="Search commands" />
           <CommandList label="Commands">
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup heading="Commands for 2 tracks">
-              <CommandItem value="analyze" onSelect={setAction}>
+              <CommandItem value="analyze" onSelect={() => setAction("Analyze")}>
                 Analyze…
               </CommandItem>
               <CommandItem
@@ -511,14 +564,20 @@ export const DisabledReasons: Story = {
               <CommandItem value="delete" disabled>
                 Delete workspace
               </CommandItem>
-              <CommandItem value="tags" onSelect={setAction}>
+              <CommandItem value="tags" onSelect={() => setAction("Tags")}>
                 Tags…
               </CommandItem>
             </CommandGroup>
           </CommandList>
         </Command>
-        <output aria-label="Executed command">{action}</output>
-        <output aria-label="Announced reason">{announced}</output>
+        <div className="space-y-1">
+          <p>
+            Last command: <output aria-label="Executed command">{action}</output>
+          </p>
+          <p>
+            Unavailable command: <output aria-label="Announced reason">{announced || "None"}</output>
+          </p>
+        </div>
       </div>
     );
   },
@@ -553,9 +612,9 @@ export const DisabledReasons: Story = {
     await userEvent.keyboard("{ArrowUp}{ArrowUp}");
     await expect(canvas.getByRole("option", { name: "Analyze…" })).toHaveAttribute("aria-selected", "true");
     await userEvent.keyboard("{Enter}");
-    await expect(canvas.getByLabelText("Executed command")).toHaveTextContent("analyze");
+    await expect(canvas.getByLabelText("Executed command")).toHaveTextContent("Analyze");
     await userEvent.click(move);
-    await expect(canvas.getByLabelText("Executed command")).toHaveTextContent("analyze");
+    await expect(canvas.getByLabelText("Executed command")).toHaveTextContent("Analyze");
     await userEvent.type(canvas.getByRole("combobox", { name: "Search commands" }), "relocate");
     await waitFor(() => expect(canvas.getAllByRole("option")).toHaveLength(1));
     await userEvent.keyboard("{ArrowDown}");

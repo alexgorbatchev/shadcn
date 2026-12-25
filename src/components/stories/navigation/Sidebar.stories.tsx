@@ -3,7 +3,7 @@ import { assertLayoutContained } from "../../../../.storybook/assertLayoutContai
 import type { Input } from "@base-ui/react/input";
 import type { ComponentProps, ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { expect, fn, waitFor, within } from "storybook/test";
 import {
   ArrowRightIcon,
@@ -43,7 +43,10 @@ import {
   SidebarTrigger,
 } from "../../Sidebar";
 import { useSidebar } from "../../../hooks/useSidebar";
+import { useMediaQuery } from "../../../hooks/useMediaQuery";
 import { Button } from "../../Button";
+import { Field, FieldLabel } from "../../Field";
+import { cn } from "../../../utils/cn";
 import { DensityProvider } from "../../DensityProvider";
 import { DirectionProvider } from "../../DirectionProvider";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible";
@@ -78,16 +81,23 @@ function Toolbar(): ReactElement {
         </Button>
       </div>
       <output aria-label="Sidebar state" className="min-w-0 wrap-anywhere">
-        {JSON.stringify({ state, openMobile, isMobile })}
+        <span className="block">Viewport: {isMobile ? "Mobile" : "Desktop"}</span>
+        <span className="block">Desktop navigation: {state === "expanded" ? "Expanded" : "Collapsed"}</span>
+        <span className="block">Mobile navigation: {openMobile ? "Open" : "Closed"}</span>
       </output>
     </div>
   );
 }
 
 function Layout(args: LayoutProps): ReactElement {
+  const searchId = useId();
   return (
     <>
-      <Sidebar aria-label="Project navigation" {...args}>
+      <Sidebar
+        aria-label="Project navigation"
+        {...args}
+        className={cn(args.className, args.collapsible === "none" && "max-md:h-auto max-md:w-full")}
+      >
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -97,7 +107,10 @@ function Layout(args: LayoutProps): ReactElement {
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
-          <SidebarInput aria-label="Search projects" />
+          <Field className="group-data-[collapsible=icon]:hidden">
+            <FieldLabel htmlFor={searchId}>Search projects</FieldLabel>
+            <SidebarInput id={searchId} />
+          </Field>
         </SidebarHeader>
         <SidebarSeparator />
         <SidebarContent>
@@ -170,7 +183,7 @@ const meta: Meta<typeof Sidebar> = {
   tags: ["autodocs", "test"],
   args: { collapsible: "icon" },
   render: (args) => (
-    <SidebarProvider>
+    <SidebarProvider className={args.collapsible === "none" ? "max-md:flex-col" : undefined}>
       <Layout {...args} />
     </SidebarProvider>
   ),
@@ -293,9 +306,14 @@ export const WorkspaceMenus: Story = {
 function RenderContracts(): ReactElement {
   const linkRef = useRef<HTMLAnchorElement>(null);
   const [result, setResult] = useState("No submission");
+  const isNarrow = useMediaQuery("(width < 48rem)");
   return (
-    <SidebarProvider defaultOpen={false}>
-      <Sidebar aria-label="Custom navigation" collapsible="icon">
+    <SidebarProvider defaultOpen={false} className="max-md:flex-col">
+      <Sidebar
+        aria-label="Custom navigation"
+        collapsible={isNarrow ? "none" : "icon"}
+        className="max-md:h-auto max-md:w-full"
+      >
         <SidebarContent>
           <SidebarGroup>
             <SidebarMenu>
@@ -306,7 +324,7 @@ function RenderContracts(): ReactElement {
                   render={(props, state) => (
                     <a {...props} ref={linkRef} href="#custom" aria-current={state.active ? "page" : undefined}>
                       <HomeIcon aria-hidden />
-                      <span>Custom destination</span>
+                      <span className="underline">Custom destination</span>
                     </a>
                   )}
                 />
@@ -315,24 +333,48 @@ function RenderContracts(): ReactElement {
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
-      <SidebarInset>
-        <Button onClick={() => linkRef.current?.focus()}>
+      <SidebarInset className="min-w-0 items-start gap-4 p-panel">
+        <Button variant="outline" onClick={() => linkRef.current?.focus()}>
           <ArrowRightIcon data-icon="inline-start" className="rtl:rotate-180" />
           Focus destination
         </Button>
         <form
+          className="flex w-full max-w-64 flex-col gap-2"
           onSubmit={(event) => {
             event.preventDefault();
             setResult("Submitted");
           }}
         >
-          <SidebarMenuButton onClick={() => setResult("Action selected")}>Native action</SidebarMenuButton>
-          <SidebarGroupAction aria-label="Native group action" onClick={() => setResult("Group selected")} />
-          <SidebarMenuAction aria-label="Native menu action" onClick={() => setResult("Menu selected")} />
-          <output aria-label="Action result">{result}</output>
+          <SidebarMenuButton variant="outline" onClick={() => setResult("Action selected")}>
+            <CheckIcon aria-hidden />
+            <span>Native action</span>
+          </SidebarMenuButton>
+          <SidebarGroup className="rounded-sm border border-border">
+            <SidebarGroupLabel>Group action</SidebarGroupLabel>
+            <SidebarGroupAction aria-label="Native group action" onClick={() => setResult("Group selected")}>
+              <PlusIcon aria-hidden />
+            </SidebarGroupAction>
+          </SidebarGroup>
+          <SidebarMenu>
+            <SidebarMenuItem className="rounded-sm border border-border">
+              <span className="flex h-control items-center ps-control-x pe-control-lg">Menu action</span>
+              <SidebarMenuAction aria-label="Native menu action" onClick={() => setResult("Menu selected")}>
+                <PlusIcon aria-hidden />
+              </SidebarMenuAction>
+            </SidebarMenuItem>
+          </SidebarMenu>
+          <p>
+            Result: <output aria-label="Action result">{result}</output>
+          </p>
         </form>
-        <SidebarTrigger onClick={(event) => event.preventDefault()} />
-        <SidebarRail aria-label="Cancelled rail" onClick={(event) => event.preventDefault()} />
+        <SidebarTrigger variant="outline" onClick={(event) => event.preventDefault()} />
+        <div className="relative hidden h-control w-6 md:block">
+          <SidebarRail
+            className="start-0 end-auto translate-x-0"
+            aria-label="Cancelled rail"
+            onClick={(event) => event.preventDefault()}
+          />
+        </div>
       </SidebarInset>
     </SidebarProvider>
   );
@@ -736,31 +778,39 @@ export const CollapsibleGroup: Story = {
   },
 };
 
-const inputClassName = fn((state: Input.State) => (state.disabled ? "h-12" : "h-8"));
+const inputClassName = fn((state: Input.State) => (state.disabled ? "h-12 min-w-0" : "h-8 min-w-0"));
 const inputRef = fn();
 const inputValueChange = fn();
 export const NativeInputCallback: Story = {
   render: (args) => {
     const [isDisabled, setIsDisabled] = useState(false);
+    const searchId = useId();
     return (
-      <SidebarProvider>
-        <Sidebar {...args} collapsible="none" aria-label="Input callback navigation">
+      <SidebarProvider className="min-h-0">
+        <Sidebar {...args} className="h-auto w-full max-w-sm" collapsible="none" aria-label="Input callback navigation">
           <SidebarHeader>
-            <SidebarInput
-              aria-label="State-aware search"
-              disabled={isDisabled}
-              className={inputClassName}
-              ref={inputRef}
-              onValueChange={inputValueChange}
-            />
+            <Field>
+              <FieldLabel htmlFor={searchId}>State-aware search</FieldLabel>
+              <div className="flex items-center gap-control-gap">
+                <SidebarInput
+                  id={searchId}
+                  disabled={isDisabled}
+                  className={inputClassName}
+                  ref={inputRef}
+                  onValueChange={inputValueChange}
+                />
+                <Button
+                  variant="outline"
+                  className={isDisabled ? "h-12" : "h-8"}
+                  onClick={() => setIsDisabled(!isDisabled)}
+                >
+                  {isDisabled ? <CheckIcon data-icon="inline-start" /> : <BanIcon data-icon="inline-start" />}
+                  {isDisabled ? "Enable search" : "Disable search"}
+                </Button>
+              </div>
+            </Field>
           </SidebarHeader>
         </Sidebar>
-        <SidebarInset>
-          <Button onClick={() => setIsDisabled(!isDisabled)}>
-            {isDisabled ? <CheckIcon data-icon="inline-start" /> : <BanIcon data-icon="inline-start" />}
-            {isDisabled ? "Enable search" : "Disable search"}
-          </Button>
-        </SidebarInset>
       </SidebarProvider>
     );
   },
@@ -814,18 +864,30 @@ export const TrailingContent: Story = {
   },
 };
 
+function IsolatedSearch({ name }: { name: string }): ReactElement {
+  const searchId = useId();
+  return (
+    <SidebarProvider data-testid={`${name} sidebar`} className="min-h-0">
+      <Field>
+        <FieldLabel htmlFor={searchId}>{name} search</FieldLabel>
+        <div className="flex items-center gap-control-gap">
+          <SidebarInput id={searchId} className="min-w-0" />
+          <SidebarTrigger aria-label={`${name} toggle`} variant="outline" />
+        </div>
+      </Field>
+    </SidebarProvider>
+  );
+}
+
 export const InstanceIsolation: Story = {
   render: () => (
-    <div className="flex flex-col gap-4">
-      <button type="button">Host control</button>
-      <SidebarProvider data-testid="First sidebar" className="min-h-0">
-        <SidebarInput aria-label="First search" />
-        <SidebarTrigger aria-label="First toggle" />
-      </SidebarProvider>
-      <SidebarProvider data-testid="Second sidebar" className="min-h-0">
-        <SidebarInput aria-label="Second search" />
-        <SidebarTrigger aria-label="Second toggle" />
-      </SidebarProvider>
+    <div className="flex w-full max-w-sm flex-col items-start gap-4">
+      <Button variant="outline">
+        <SettingsIcon data-icon="inline-start" />
+        Host control
+      </Button>
+      <IsolatedSearch name="First" />
+      <IsolatedSearch name="Second" />
     </div>
   ),
   play: async ({ canvasElement, userEvent }) => {

@@ -51,7 +51,10 @@ function ActionsMenuTrigger({ children, render, ...props }: ActionsMenuTriggerPr
         aria-label={menu.label}
         disabled={menu.disabled}
         {...props}
-        render={render ?? menu.trigger ?? <Button variant={menu.variant ?? "ghost"} size={menu.size ?? "icon-xs"} />}
+        render={
+          render ??
+          menu.trigger ?? <Button variant={menu.variant ?? "outline"} size={menu.size ?? "icon-xs"} hitArea="large" />
+        }
       >
         {children ??
           (menu.size === "sm" ? (

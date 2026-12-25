@@ -34,7 +34,7 @@ type Story = StoryObj<typeof Container>;
 export const Centered: Story = {
   decorators: [
     (Story) => (
-      <div className="w-[900px]">
+      <div className="relative left-1/2 w-[min(900px,calc(100vw-3rem))] -translate-x-1/2">
         <Story />
       </div>
     ),
@@ -43,7 +43,7 @@ export const Centered: Story = {
     const article = within(canvasElement).getByRole("article", { name: "Article" });
     const bounds = article.getBoundingClientRect();
     const parent = article.parentElement!.getBoundingClientRect();
-    await expect(bounds.width).toBeCloseTo(672, 0);
+    await expect(bounds.width).toBeCloseTo(Math.min(672, parent.width), 0);
     await expect(bounds.left - parent.left).toBeCloseTo(parent.right - bounds.right, 0);
   },
 };

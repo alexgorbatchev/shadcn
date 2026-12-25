@@ -141,7 +141,7 @@ export const NativeTableRow: Story = {
         <ActionsMenu {...args}>
           <ActionsMenuContextTarget render={<tr ref={fixture_menuTargetRef} />}>
             <td>Track title</td>
-            <td>
+            <td className="ps-3">
               <ActionsMenuTrigger />
               <ActionsMenuContextContent />
             </td>
@@ -156,7 +156,10 @@ export const NativeTableRow: Story = {
     const row = canvas.getByRole("row");
     await expect(row.parentElement?.tagName).toBe("TBODY");
     await expect(fixture_menuTargetRef).toHaveBeenCalledWith(row);
-    await userEvent.click(canvas.getByRole("button", { name: "Track actions" }));
+    const title = canvas.getByRole("cell", { name: "Track title" });
+    const trigger = canvas.getByRole("button", { name: "Track actions" });
+    await expect(trigger.getBoundingClientRect().left - title.getBoundingClientRect().right).toBeGreaterThanOrEqual(8);
+    await userEvent.click(trigger);
     await waitFor(() => expect(body.getByRole("menuitem", { name: "Inspect track" })).toBeVisible());
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());

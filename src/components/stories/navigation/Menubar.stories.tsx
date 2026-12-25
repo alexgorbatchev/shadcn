@@ -36,7 +36,7 @@ export const Default: Story = {
     const [checked, setChecked] = useState(false);
     const [zoom, setZoom] = useState("100");
     return (
-      <div>
+      <div className="space-y-3">
         <Menubar {...args} className={stateClassName} aria-label="Editor commands">
           <MenubarMenu>
             <MenubarTrigger className={stateClassName}>File</MenubarTrigger>
@@ -80,9 +80,17 @@ export const Default: Story = {
             </MenubarContent>
           </MenubarMenu>
         </Menubar>
-        <output aria-label="Document action">{action}</output>
-        <output aria-label="Details enabled">{String(checked)}</output>
-        <output aria-label="Zoom">{zoom}</output>
+        <div className="space-y-1">
+          <p>
+            Last action: <output aria-label="Document action">{action}</output>
+          </p>
+          <p>
+            Details enabled: <output aria-label="Details enabled">{checked ? "Yes" : "No"}</output>
+          </p>
+          <p>
+            Zoom: <output aria-label="Zoom">{zoom}%</output>
+          </p>
+        </div>
       </div>
     );
   },
@@ -105,7 +113,7 @@ export const Default: Story = {
     await expect(stateClassName).toHaveBeenCalledWith(expect.any(Object));
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
-    await expect(canvas.getByRole("status", { name: "Details enabled" })).toHaveTextContent("true");
+    await expect(canvas.getByRole("status", { name: "Details enabled" })).toHaveTextContent("Yes");
     await userEvent.click(canvas.getByRole("menuitem", { name: "View" }));
     await userEvent.click(await body.findByRole("menuitemradio", { name: "200 percent" }));
     await userEvent.keyboard("{Escape}");
