@@ -343,14 +343,15 @@ test("an example designed for a desktop canvas stays within the embedded viewpor
 }, 20_000);
 
 test.each([
-  ["forms/event-form", "form", "Edit event"],
-  ["data-display/carousel", "button", "Next slide"],
-  ["data-display/virtual-table", "table", "Items"],
-  ["data-display/table-responsive", "button", "Width 641"],
+  ["forms/event-form/", "form", "Edit event"],
+  ["data-display/carousel/", "button", "Next slide"],
+  ["data-display/virtual-table/", "table", "Items"],
+  ["data-display/table-responsive/", "button", "Width 641"],
+  ["messaging/message-scroller/?example=compact", "button", "Find missing reply"],
 ] as const)(
   "the %s example has usable controls on a phone",
   async (path, role, name) => {
-    await check(`components/${path}/`, async (page) => {
+    await check(`components/${path}`, async (page) => {
       await page.setViewportSize({ width: 390, height: 844 });
       const frame = page.frameLocator("iframe");
       const control = frame.getByRole(role, { name, exact: true });

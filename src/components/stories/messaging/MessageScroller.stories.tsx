@@ -35,7 +35,7 @@ function Controls(): ReactElement {
   const [isFound, setIsFound] = useState<boolean | null>(null);
   return (
     <>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2 *:grow">
         <Button onClick={() => scrollToStart()}>
           <ArrowUpIcon data-icon="inline-start" />
           First reply
@@ -44,19 +44,37 @@ function Controls(): ReactElement {
           <ArrowDownIcon data-icon="inline-start" />
           Latest reply
         </Button>
-        <Button onClick={() => setIsFound(scrollToMessage("row-4", { align: "start" }))}>
+        <Button variant="outline" onClick={() => setIsFound(scrollToMessage("row-4", { align: "start" }))}>
           <SearchIcon data-icon="inline-start" />
           Find reply 4
         </Button>
-        <Button onClick={() => setIsFound(scrollToMessage("missing"))}>
+        <Button variant="outline" onClick={() => setIsFound(scrollToMessage("missing"))}>
           <SearchIcon data-icon="inline-start" />
           Find missing reply
         </Button>
       </div>
-      <output aria-label="Available edges">{JSON.stringify({ start, end })}</output>
-      <output aria-label="Current anchor">{currentAnchorId ?? "none"}</output>
-      <output aria-label="Visible replies">{visibleMessageIds.join(",")}</output>
-      <output aria-label="Search result">{String(isFound)}</output>
+      <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1 text-sm text-muted-foreground [&_dd]:wrap-anywhere [&_dd]:text-foreground">
+        <dt>Can scroll to</dt>
+        <dd>
+          <output aria-label="Available edges">
+            {[start && "Start", end && "End"].filter(Boolean).join(", ") || "Neither"}
+          </output>
+        </dd>
+        <dt>Current anchor</dt>
+        <dd>
+          <output aria-label="Current anchor">{currentAnchorId ?? "None"}</output>
+        </dd>
+        <dt>Visible replies</dt>
+        <dd>
+          <output aria-label="Visible replies">{visibleMessageIds.join(", ") || "None"}</output>
+        </dd>
+        <dt>Search result</dt>
+        <dd>
+          <output aria-label="Search result">
+            {isFound === null ? "Not searched" : isFound ? "Found" : "Not found"}
+          </output>
+        </dd>
+      </dl>
     </>
   );
 }
@@ -80,7 +98,7 @@ function Transcript({
   const [streamCount, setStreamCount] = useState(initialStreamCount);
   return (
     <MessageScrollerProvider {...providerProps}>
-      <div className="flex w-96 flex-col gap-4">
+      <div className="flex w-full max-w-96 flex-col gap-4">
         <div className="h-64">
           <MessageScroller density={density} ref={rootRef} role="group" aria-label="Transcript frame">
             <MessageScrollerViewport ref={viewportRef} preserveScrollOnPrepend={preserveScrollOnPrepend}>
@@ -113,16 +131,16 @@ function Transcript({
           </MessageScroller>
         </div>
         <Controls />
-        <div className="flex gap-2">
-          <Button onClick={() => setRows([(rows[0] ?? 0) - 2, (rows[0] ?? 0) - 1, ...rows])}>
+        <div className="flex flex-wrap gap-2 *:grow">
+          <Button variant="outline" onClick={() => setRows([(rows[0] ?? 0) - 2, (rows[0] ?? 0) - 1, ...rows])}>
             <HistoryIcon data-icon="inline-start" />
             Load history
           </Button>
-          <Button onClick={() => setStreamCount(streamCount + 1)}>
+          <Button variant="outline" onClick={() => setStreamCount(streamCount + 1)}>
             <PlayIcon data-icon="inline-start" />
             Stream reply
           </Button>
-          <Button onClick={() => setRows([...rows, rows.length])}>
+          <Button variant="outline" onClick={() => setRows([...rows, rows.length])}>
             <PlusIcon data-icon="inline-start" />
             Append turn
           </Button>
@@ -312,9 +330,7 @@ export const Fits: Story = {
     await waitFor(() => expect(canvas.getByText("Reply 0")).toBeVisible());
     await expect(canvas.getByRole("button", { name: "Scroll to end" })).toHaveAttribute("inert");
     await expect(canvas.getByRole("button", { name: "Scroll to start" })).toHaveAttribute("inert");
-    await waitFor(() =>
-      expect(canvas.getByLabelText("Available edges")).toHaveTextContent('{"start":false,"end":false}'),
-    );
+    await waitFor(() => expect(canvas.getByLabelText("Available edges")).toHaveTextContent("Neither"));
   },
 };
 export const Empty: Story = {
@@ -332,9 +348,9 @@ export const CommandsAndVisibility: Story = {
     const canvas = await getTranscriptCanvas(canvasElement);
     const viewport = canvas.getByRole("region", { name: "Messages" });
     await userEvent.click(canvas.getByRole("button", { name: "Find reply 4" }));
-    await expect(canvas.getByLabelText("Search result")).toHaveTextContent("true");
+    await expect(canvas.getByLabelText("Search result")).toHaveTextContent("Found");
     await waitFor(() =>
-      expect(canvas.getByLabelText("Visible replies").textContent?.split(",")).toEqual(
+      expect(canvas.getByLabelText("Visible replies").textContent?.split(", ")).toEqual(
         expect.arrayContaining(["row-4"]),
       ),
     );
@@ -345,12 +361,12 @@ export const CommandsAndVisibility: Story = {
         0,
       ),
     );
-    await expect(canvas.getByLabelText("Visible replies").textContent?.split(",")).toEqual(
+    await expect(canvas.getByLabelText("Visible replies").textContent?.split(", ")).toEqual(
       expect.arrayContaining(["row-4"]),
     );
     const top = viewport.scrollTop;
     await userEvent.click(canvas.getByRole("button", { name: "Find missing reply" }));
-    await expect(canvas.getByLabelText("Search result")).toHaveTextContent("false");
+    await expect(canvas.getByLabelText("Search result")).toHaveTextContent("Not found");
     await expect(viewport.scrollTop).toBe(top);
   },
 };
@@ -360,7 +376,7 @@ export const PrependHistory: Story = {
     const canvas = await getTranscriptCanvas(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Find reply 4" }));
     await waitFor(() =>
-      expect(canvas.getByLabelText("Visible replies").textContent?.split(",")).toEqual(
+      expect(canvas.getByLabelText("Visible replies").textContent?.split(", ")).toEqual(
         expect.arrayContaining(["row-4"]),
       ),
     );
@@ -433,7 +449,7 @@ const customButtonRef = fn();
 export const CustomControl: Story = {
   render: () => (
     <MessageScrollerProvider defaultScrollPosition="start">
-      <div className="h-64 w-96">
+      <div className="h-64 w-full max-w-96">
         <MessageScroller>
           <MessageScrollerViewport>
             <MessageScrollerContent>
@@ -448,8 +464,9 @@ export const CustomControl: Story = {
             behavior="instant"
             onClick={customButtonClick}
             ref={customButtonRef}
-            render={<Button variant="outline" size="sm" />}
+            render={<Button variant="outline" size="sm" hitArea="large" />}
           >
+            <ArrowDownIcon data-icon="inline-start" />
             Jump to latest
           </MessageScrollerButton>
         </MessageScroller>
@@ -494,7 +511,7 @@ function SavedThread(): ReactElement {
   const [hasRows, setHasRows] = useState(false);
   const [isQueued, setIsQueued] = useState<boolean | null>(null);
   return (
-    <div className="flex w-96 flex-col gap-4">
+    <div className="flex w-full max-w-96 flex-col gap-4">
       <Button onClick={() => setIsQueued(scrollToMessage("saved-4", { align: "start", behavior: "instant" }))}>
         <ExternalLinkIcon data-icon="inline-start" />
         Open saved permalink
@@ -555,7 +572,7 @@ export const QueuedPermalink: Story = {
 export const SystemMarkerAnchor: Story = {
   render: () => (
     <MessageScrollerProvider defaultScrollPosition="last-anchor" scrollPreviousItemPeek={24}>
-      <div className="h-64 w-96">
+      <div className="h-64 w-full max-w-96">
         <MessageScroller>
           <MessageScrollerViewport>
             <MessageScrollerContent className="gap-4 p-4">
