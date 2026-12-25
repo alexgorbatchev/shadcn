@@ -76,7 +76,11 @@ export const VerticalFill: Story = {
     await expect(fit.getBoundingClientRect().width).toBeCloseTo(group.getBoundingClientRect().width, 1);
     await userEvent.click(original);
     await userEvent.keyboard("{ArrowUp}{Enter}");
+    await expect(fit).toHaveFocus();
     await expect(fit).toHaveAttribute("aria-pressed", "true");
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await expect(original).toHaveFocus();
+    await expect(original).toHaveAttribute("aria-pressed", "true");
   },
 };
 

@@ -1,4 +1,5 @@
-import { useState, type ReactElement } from "react";
+import { useId, useState, type ReactElement } from "react";
+import { PaperclipIcon } from "lucide-react";
 import {
   AssistantRuntimeProvider,
   ComposerPrimitive,
@@ -97,22 +98,30 @@ export function ComposerAttachmentFixture({ hasError = false }: IComposerAttachm
     adapters: { attachments: hasError ? errorAdapter : imageAdapter },
   });
   const [container, setContainer] = useState<HTMLDivElement | null>(null);
+  const composerLabel = useId();
   return (
-    <div ref={setContainer}>
+    <div ref={setContainer} className="flex flex-col items-start gap-4">
       {container ? (
         <AssistantRuntimeProvider runtime={runtime}>
           <PortalProvider container={container}>
             <Button
+              variant="outline"
               onClick={() =>
                 runtime.thread.composer.addAttachment(new File([image], "diagram.svg", { type: "image/svg+xml" }))
               }
             >
+              <PaperclipIcon data-icon="inline-start" />
               Attach diagram
             </Button>
-            <ComposerPrimitive.Root>
-              <ComposerAddAttachment />
-              <ComposerAttachments />
-            </ComposerPrimitive.Root>
+            <section aria-labelledby={composerLabel} className="flex flex-col gap-2">
+              <h3 id={composerLabel} className="text-sm font-medium">
+                Composer attachments
+              </h3>
+              <ComposerPrimitive.Root className="flex flex-col gap-2">
+                <ComposerAddAttachment />
+                <ComposerAttachments />
+              </ComposerPrimitive.Root>
+            </section>
           </PortalProvider>
         </AssistantRuntimeProvider>
       ) : null}

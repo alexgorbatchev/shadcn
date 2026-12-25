@@ -30,6 +30,7 @@ export const Default: Story = {
       "href",
       "https://example.com/docs",
     );
+    await expect(canvas.getByText("Jan 2026")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: /Sources/ }));
     await expect(args.onOpenChange).toHaveBeenCalledWith(false);
   },

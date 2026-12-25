@@ -4,6 +4,7 @@ import type { ComponentProps, JSX } from "react";
 import { ExternalLinkIcon } from "lucide-react";
 import { HoverCard, HoverCardTrigger, HoverCardContent } from "../../HoverCard.js";
 import { hostOf, safeHref } from "../utils/href.js";
+import { formatPublishedAt } from "../utils/formatPublishedAt.js";
 import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
 export interface ISource {
@@ -18,12 +19,6 @@ export interface ICitationProps extends Omit<ComponentProps<"button">, "aria-lab
   source: ISource;
   open?: boolean;
   onOpenChange?: ComponentProps<typeof HoverCard>["onOpenChange"];
-}
-const dateFormatter = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric" });
-function formatPublishedAt(publishedAt: string | undefined): string | undefined {
-  if (publishedAt === undefined) return undefined;
-  const date = new Date(publishedAt);
-  return Number.isNaN(date.getTime()) ? undefined : dateFormatter.format(date);
 }
 export function Citation({ index, source, open, onOpenChange, className, ...props }: ICitationProps): JSX.Element {
   const domain = source.domain ?? hostOf(source.url);

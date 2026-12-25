@@ -3,7 +3,7 @@ import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { FileTextIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { card, field } from "./constants.js";
+import { card } from "./constants.js";
 import { RowIcon } from "./RowIcon.js";
 export interface IDocumentAnchor {
   page: number;
@@ -40,10 +40,13 @@ export function DocumentReference({
 
       <div className="flex flex-col gap-1.5">
         {anchors.map((anchor, i) => {
-          const active = anchor.page === activePage;
+          const isCurrent = i === currentIndex;
           const content = (
             <span className="flex w-full min-w-0 flex-col gap-1">
-              <span className="text-base text-foreground tabular-nums">p. {anchor.page}</span>
+              <span className="flex flex-wrap items-baseline gap-x-2">
+                <span className="text-base text-foreground tabular-nums">p. {anchor.page}</span>
+                {isCurrent && <span className="text-sm font-medium text-primary">Current page</span>}
+              </span>
               <q className="border-s-2 border-border ps-2 text-sm leading-relaxed font-normal break-words text-muted-foreground">
                 {anchor.quote}
               </q>
@@ -53,21 +56,21 @@ export function DocumentReference({
             <Button
               key={`${anchor.page}-${i}`}
               type="button"
-              aria-current={i === currentIndex || undefined}
+              aria-current={isCurrent ? "page" : undefined}
               onClick={() => onJump(anchor.page)}
               variant="ghost"
               align="start"
               size="content"
               fullWidth
-              className={active ? "bg-secondary" : undefined}
+              className={isCurrent ? "bg-secondary" : undefined}
             >
               {content}
             </Button>
           ) : (
             <div
               key={`${anchor.page}-${i}`}
-              aria-current={i === currentIndex || undefined}
-              className={cn("rounded-sm border px-control-x py-2", active ? field : "border-transparent")}
+              aria-current={isCurrent ? "page" : undefined}
+              className="px-control-x py-2"
             >
               {content}
             </div>

@@ -19,7 +19,22 @@ export const NativeMarkdownDiagram: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const trigger = await canvas.findByRole("button", { name: "Expand diagram" });
-    await userEvent.click(trigger);
+    const copy = canvas.getByRole("button", { name: "Copy" });
+    await userEvent.tab();
+    await expect(copy).toHaveFocus();
+    await userEvent.tab();
+    await expect(trigger).toHaveFocus();
+    await userEvent.hover(copy);
+    const tooltip = () => canvasElement.ownerDocument.querySelector('[data-slot="tooltip-content"][data-open]');
+    await waitFor(async () => {
+      const popup = tooltip();
+      await expect(popup).toHaveTextContent("Copy");
+      await expect(popup!.getBoundingClientRect().right).toBeLessThan(trigger.getBoundingClientRect().left - 2);
+    });
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(tooltip()).not.toBeInTheDocument());
+    await expect(trigger).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
     const dialog = await canvas.findByRole("dialog", { name: "Diagram" });
     await userEvent.click(within(dialog).getByRole("button", { name: "Zoom in" }));
     await expect(within(dialog).getByRole("status", { name: "Zoom level" })).toHaveTextContent("125%");

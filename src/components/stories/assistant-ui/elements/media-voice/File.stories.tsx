@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { DownloadIcon } from "lucide-react";
 import { expect, waitFor, within } from "storybook/test";
 import { expectCentredOn } from "../geometry.js";
 
@@ -123,7 +124,8 @@ export const Parts: Story = {
       <FileName />
       <FileSize bytes={1536} />
       <FileDownload data="YQ==" mimeType="text/plain">
-        Save attachment
+        <DownloadIcon data-icon="inline-start" />
+        Save file
       </FileDownload>
     </FileRoot>
   ),
@@ -131,6 +133,6 @@ export const Parts: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Unnamed file")).toBeVisible();
     await expect(canvas.getByText("1.5 KB")).toBeVisible();
-    await expect(canvas.getByRole("link", { name: "Save attachment" })).toHaveAttribute("download", "download");
+    await expect(canvas.getByRole("link", { name: "Save file" })).toHaveAttribute("download", "download");
   },
 };

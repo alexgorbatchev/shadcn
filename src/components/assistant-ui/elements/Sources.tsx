@@ -9,8 +9,9 @@ import { cn } from "../../../utils/cn.js";
 import { Collapsible } from "../../Collapsible.js";
 import { CollapsibleContent } from "../../Collapsible.js";
 import { CollapsibleTrigger } from "../../Collapsible.js";
-import { mono, paper } from "./constants.js";
+import { mono } from "./constants.js";
 import { hostOf, safeHref } from "../utils/href.js";
+import { formatPublishedAt } from "../utils/formatPublishedAt.js";
 export interface ISource {
   domain?: string | undefined;
   title: string;
@@ -28,20 +29,6 @@ export interface ISourcesProps {
   locale?: string | undefined;
 }
 const displayDomain = (source: ISource) => source.domain || hostOf(source.url);
-const formatPublishedAt = (publishedAt: string | undefined, locale: string) => {
-  if (!publishedAt) return undefined;
-  const date = new Date(publishedAt);
-  if (Number.isNaN(date.valueOf())) return undefined;
-  const options: Intl.DateTimeFormatOptions = {
-    month: "short",
-    year: "numeric",
-  };
-  try {
-    return new Intl.DateTimeFormat(locale, options).format(date);
-  } catch {
-    return new Intl.DateTimeFormat("en-US", options).format(date);
-  }
-};
 export function Sources({
   sources,
   open,
@@ -101,13 +88,12 @@ export function Sources({
             const href = safeHref(source.url);
             const publishedAt = formatPublishedAt(source.publishedAt, locale);
             const hasMeta = Boolean(source.author) || publishedAt !== undefined;
-            const cardClassName =
+            const cardClassName = cn(
+              "flex flex-col rounded-md",
               layout === "list"
-                ? "focus-visible:ring-ring hover:bg-foreground/[0.03] flex flex-col gap-1 rounded-md px-2.5 py-1.5 transition-colors duration-300 outline-none focus-visible:ring-2 focus-visible:ring-inset motion-reduce:transition-none"
-                : cn(
-                    paper,
-                    "focus-visible:ring-ring flex flex-col gap-1.5 rounded-md p-3 transition-transform duration-150 outline-none hover:-translate-y-px focus-visible:ring-2 focus-visible:ring-inset motion-reduce:transition-none",
-                  );
+                ? "gap-1 px-2.5 py-1.5"
+                : "gap-1.5 border border-frame-edge bg-card p-3 text-card-foreground",
+            );
             const glyph = <SourceGlyph domain={domain ?? source.title} />;
             const details = (
               <>
@@ -164,7 +150,10 @@ export function Sources({
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={cardClassName}
+                  className={cn(
+                    cardClassName,
+                    "outline-none transition-colors hover:bg-foreground/[0.03] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none",
+                  )}
                 >
                   {content}
                   <span className="sr-only">(opens in a new tab)</span>

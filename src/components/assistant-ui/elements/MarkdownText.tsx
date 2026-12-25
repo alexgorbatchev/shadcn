@@ -44,7 +44,7 @@ export function MarkdownTextCodeHeader({ language, code }: CodeHeaderProps): JSX
       className="aui-code-header-root border-border/50 bg-muted/50 mt-3 flex items-center justify-between rounded-t-md border border-b-0 px-2 py-1.5 text-sm"
     >
       <span className="aui-code-header-language text-muted-foreground font-medium lowercase">{language}</span>
-      <CopyButton value={code} variant="ghost" size="icon" />
+      <CopyButton value={code} variant="secondary" size="icon" tooltipSide="inline-start" />
     </div>
   );
 }

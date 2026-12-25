@@ -13,6 +13,8 @@ type CopyButtonProps = Omit<ComponentProps<typeof Button>, "children" | "value" 
   failedLabel?: string;
   /** The icon beside `failedLabel`: a warning sign by default, `RotateCcwIcon` for a label that offers another try. */
   failedIcon?: LucideIcon;
+  /** Preferred tooltip side for an icon button. */
+  tooltipSide?: ComponentProps<typeof TooltipContent>["side"];
   /** Called after each attempt with whether the browser accepted the text. */
   onCopy?: (isCopied: boolean) => void;
 };
@@ -27,6 +29,7 @@ function CopyButton({
   copiedLabel = "Copied",
   failedLabel = "Copy failed",
   failedIcon = CircleAlertIcon,
+  tooltipSide,
   onCopy,
   variant = "outline",
   size,
@@ -58,7 +61,7 @@ function CopyButton({
       {isIconOnly ? (
         <Tooltip>
           <TooltipTrigger render={button} closeOnClick={false} />
-          <TooltipContent>{labels[status]}</TooltipContent>
+          <TooltipContent side={tooltipSide}>{labels[status]}</TooltipContent>
         </Tooltip>
       ) : (
         button

@@ -12,7 +12,7 @@ const meta: Meta<typeof Citation> = {
       title: "Workspace design",
       snippet: "The source describes the workspace boundary.",
       url: "https://example.com/design",
-      publishedAt: "2026-06-12",
+      publishedAt: "2026-01-01",
     },
     onOpenChange: fn(),
   },
@@ -38,7 +38,7 @@ export const OpenSource: Story = {
   args: { open: true },
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
-    await waitFor(() => expect(canvas.getByText("Jun 2026")).toBeVisible());
+    await waitFor(() => expect(canvas.getByText("Jan 2026", { exact: true })).toBeVisible());
     await expect(canvas.getByRole("link", { name: "Open source (opens in a new tab)" })).toHaveAttribute(
       "href",
       "https://example.com/design",

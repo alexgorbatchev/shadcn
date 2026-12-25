@@ -4,6 +4,7 @@ export function MarkdownHeading({ children }: PropsWithChildren): ReactElement {
   return <h2 data-testid="MarkdownHeading">{children}</h2>;
 }
 import { useState, type JSX } from "react";
+import { AudioLinesIcon, ImagePlusIcon, RefreshCwIcon } from "lucide-react";
 import { Badge } from "../../../Badge.js";
 import { Button } from "../../../Button.js";
 import { AudioPlayer } from "../../../AudioPlayer.js";
@@ -118,13 +119,21 @@ export function ComposerExample({ defaultValue = "", onSubmit }: IComposerExampl
 export function AudioSourceFixture(): JSX.Element {
   const [source, setSource] = useState("data:audio/mpeg;base64,broken");
   return (
-    <div>
+    <div className="flex flex-col gap-3">
       <AudioPlayer
         src={source}
         artwork="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
       />
-      <Button onClick={() => setSource(audio)}>Load valid audio</Button>
-      <Button onClick={() => setSource(`${audio}#second`)}>Change audio source</Button>
+      <div className="flex flex-wrap gap-control-gap">
+        <Button onClick={() => setSource(audio)}>
+          <AudioLinesIcon data-icon="inline-start" />
+          Load valid audio
+        </Button>
+        <Button variant="outline" onClick={() => setSource(`${audio}#second`)}>
+          <RefreshCwIcon data-icon="inline-start" />
+          Change audio source
+        </Button>
+      </div>
     </div>
   );
 }
@@ -138,12 +147,15 @@ export function ImageActionSourceFixture({ onRegenerate }: IImageActionSourceFix
   const imageURL = new URL(actionImage, import.meta.url).href;
   const replacementImage = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><text x="20" y="90">Replacement image</text></svg>')}`;
   return (
-    <div>
+    <div className="flex flex-col items-start gap-3">
       <ImageActions
         part={{ type: "image", image: isReplacement ? replacementImage : imageURL }}
         onRegenerate={onRegenerate}
       />
-      <Button onClick={() => setIsReplacement(true)}>Replace image</Button>
+      <Button variant="outline" onClick={() => setIsReplacement(true)}>
+        <ImagePlusIcon data-icon="inline-start" />
+        Replace image
+      </Button>
     </div>
   );
 }

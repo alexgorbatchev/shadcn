@@ -53,7 +53,14 @@ export function ReadAloud({
       </p>
 
       <div className="flex items-center gap-2.5">
-        <Button type="button" aria-label={playing ? "Pause" : "Play"} onClick={onToggle} variant="ghost" size="icon">
+        <Button
+          type="button"
+          aria-label={playing ? "Pause" : "Play"}
+          onClick={onToggle}
+          disabled={!onToggle}
+          variant="secondary"
+          size="icon"
+        >
           {playing ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
         </Button>
 
@@ -71,12 +78,13 @@ export function ReadAloud({
           type="button"
           aria-label={`Playback speed, currently ${rate} times`}
           onClick={onRateChange}
-          variant="ghost"
+          disabled={!onRateChange}
+          variant="secondary"
         >
           {rate}×
         </Button>
 
-        <Volume2Icon aria-hidden="true" className={cn("size-4 shrink-0")} />
+        <Volume2Icon aria-hidden="true" className="size-4 shrink-0 text-muted-foreground" />
       </div>
     </div>
   );

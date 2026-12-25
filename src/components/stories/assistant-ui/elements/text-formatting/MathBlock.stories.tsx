@@ -21,7 +21,7 @@ const meta: Meta<typeof MathBlock> = {
       {
         expression: (
           <>
-            <Frac over="df" under="dx" /> = 2x
+            <Frac inline over="df" under="dx" /> = 2x
           </>
         ),
         note: "Apply the power rule",

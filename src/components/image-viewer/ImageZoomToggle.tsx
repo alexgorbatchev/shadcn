@@ -6,6 +6,9 @@ import { ToggleGroup, ToggleGroupItem } from "../ToggleGroup.js";
 import { phoneControlClasses } from "./phoneControlClasses.js";
 import type { ImageZoom } from "./types.js";
 
+const zoomOptionFocus =
+  "focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring forced-colors:focus-visible:-outline-offset-2!";
+
 export interface IImageZoomToggleProps extends IDensityProps {
   zoom: ImageZoom;
   onZoomChange: (zoom: ImageZoom) => void;
@@ -51,11 +54,11 @@ export function ImageZoomToggle({
       density={density}
       className={cn(phoneControlClasses, className)}
     >
-      <ToggleGroupItem value="fit">
+      <ToggleGroupItem value="fit" className={zoomOptionFocus}>
         <ScanIcon data-icon="inline-start" />
         Fit to screen
       </ToggleGroupItem>
-      <ToggleGroupItem value="original">
+      <ToggleGroupItem value="original" className={zoomOptionFocus}>
         <ImageIcon data-icon="inline-start" />
         Original size
       </ToggleGroupItem>

@@ -1,9 +1,10 @@
 import type { JSX, ComponentProps } from "react";
 import { FileIcon, FolderOpenIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { card } from "./constants.js";
+import { card, mono } from "./constants.js";
 import { DiffViewerStats } from "./DiffViewerStats.js";
 import { take } from "../utils/range.js";
+import { RowIcon } from "./RowIcon.js";
 
 export interface IFileTreeNode {
   path: string;
@@ -34,27 +35,29 @@ export function FileTree({
         <span className="min-w-0 truncate text-base font-medium">{files} files changed</span>
         <DiffViewerStats additions={totalAdditions} deletions={totalDeletions} />
       </div>
-      <ul aria-label="Changed files" className="flex list-none flex-col gap-control-gap">
-        {take(nodes, visibleCount).map((node) => (
-          <li
-            key={node.path}
-            className="flex items-center gap-control-gap text-sm"
-            style={{ paddingInlineStart: `${Math.max(0, node.depth)}em` }}
-          >
-            {node.kind === "folder" ? (
-              <FolderOpenIcon aria-hidden="true" className="size-4 shrink-0" />
-            ) : (
-              <FileIcon aria-hidden="true" className="size-4 shrink-0" />
-            )}
-            <span className="min-w-0 flex-1 truncate">{node.name}</span>
-            {node.kind === "file" && (
-              <span className="shrink-0 tabular-nums">
-                {node.additions ? <span className="text-success">+{node.additions}</span> : null}{" "}
-                {node.deletions ? <span className="text-destructive">−{node.deletions}</span> : null}
-              </span>
-            )}
-          </li>
-        ))}
+      <ul aria-label="Changed files" className="grid list-none grid-cols-[minmax(0,1fr)_auto_auto] gap-control-gap">
+        {take(nodes, visibleCount).map(({ path, name, kind, depth, additions, deletions }) => {
+          const Icon = kind === "folder" ? FolderOpenIcon : FileIcon;
+          return (
+            <li key={path} className="col-span-3 grid grid-cols-subgrid items-start text-sm">
+              <div
+                className="flex min-w-0 items-start gap-control-gap"
+                style={{ paddingInlineStart: `${Math.max(0, depth)}em` }}
+              >
+                <RowIcon>
+                  <Icon aria-hidden="true" className="size-4" />
+                </RowIcon>
+                <span className="min-w-0 truncate">{name}</span>
+              </div>
+              {kind === "file" && additions ? (
+                <span className={cn(mono, "col-start-2 text-end tabular-nums text-success")}>+{additions}</span>
+              ) : null}
+              {kind === "file" && deletions ? (
+                <span className={cn(mono, "col-start-3 text-end tabular-nums text-destructive")}>−{deletions}</span>
+              ) : null}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

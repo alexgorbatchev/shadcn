@@ -215,7 +215,7 @@ export function ImageZoom({ src, alt = "Image preview", children }: ImageZoomPro
               component="ImageZoom"
               data-testid="ImageZoom--trigger"
               type="button"
-              className="block w-full cursor-zoom-in"
+              className="relative block w-full cursor-zoom-in outline-none focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring forced-colors:-outline-offset-2! forced-colors:focus-visible:after:outline-[Highlight]"
               aria-label="Zoom image"
             />
           }
@@ -283,7 +283,7 @@ export function ImageRegenerateButton({ onRegenerate }: IRegenerateButtonProps):
         data-testid="ImageRegenerateButton"
         data-slot="image-regenerate"
         aria-label="Regenerate image"
-        variant="ghost"
+        variant="secondary"
         size="icon"
       >
         <RefreshCwIcon aria-hidden="true" className={cn(isRegenerating && "animate-spin motion-reduce:animate-none")} />
@@ -332,7 +332,7 @@ export function ImageActions({ part, onRegenerate }: IImageActionsProps): JSX.El
         }}
         data-slot="image-download"
         aria-label="Download image"
-        variant="ghost"
+        variant="secondary"
         size="icon"
       >
         <DownloadIcon aria-hidden="true" />
@@ -358,7 +358,7 @@ export function ImageActions({ part, onRegenerate }: IImageActionsProps): JSX.El
         aria-busy={feedback?.status === "copying" || undefined}
         data-slot="image-copy"
         aria-label="Copy image"
-        variant="ghost"
+        variant="secondary"
         size="icon"
       >
         <CopyIcon aria-hidden="true" />

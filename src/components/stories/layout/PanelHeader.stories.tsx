@@ -31,7 +31,7 @@ const meta: Meta<typeof PanelHeader> = {
             </Button>
           }
         />
-        <TooltipContent>
+        <TooltipContent side="inline-start">
           Close comments <Kbd>Esc</Kbd>
         </TooltipContent>
       </Tooltip>
@@ -75,12 +75,20 @@ export const Default: Story = {
     await expect(commentButton.getBoundingClientRect().top).toBe(regionButton.getBoundingClientRect().top);
     await expect(commentButton.getBoundingClientRect().height).toBe(regionButton.getBoundingClientRect().height);
     await expect(commentButton.getBoundingClientRect().left).toBe(headingBox.left);
+    await userEvent.tab();
+    await userEvent.tab();
+    await userEvent.tab();
+    await expect(regionButton).toHaveFocus();
     await userEvent.hover(closeButton);
-    await waitFor(() =>
-      expect(canvasElement.ownerDocument.querySelector('[data-slot="tooltip-content"]')).toHaveTextContent(
-        "Close comments",
-      ),
-    );
+    const tooltip = () => canvasElement.ownerDocument.querySelector('[data-slot="tooltip-content"][data-open]');
+    await waitFor(async () => {
+      const popup = tooltip();
+      await expect(popup).toHaveTextContent("Close comments Esc");
+      await expect(popup!.getBoundingClientRect().bottom).toBeLessThan(regionButton.getBoundingClientRect().top - 2);
+    });
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(tooltip()).not.toBeInTheDocument());
+    await expect(regionButton).toHaveFocus();
     await userEvent.click(closeButton);
     await expect(close).toHaveBeenCalledOnce();
     await userEvent.click(commentButton);

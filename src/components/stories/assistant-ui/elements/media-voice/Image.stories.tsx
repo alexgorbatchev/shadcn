@@ -26,7 +26,9 @@ export const Zoom: Story = {
     const canvas = within(canvasElement);
     const trigger = canvas.getByRole("button", { name: "Zoom image" });
     await waitFor(() => expect(canvas.getByRole("img", { name: "preview.svg" })).toBeVisible());
-    await userEvent.click(trigger);
+    await userEvent.tab();
+    await expect(trigger).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
     const page = within(canvasElement.ownerDocument.body);
     const dialog = await page.findByRole("dialog", { name: "preview.svg" });
     await waitFor(() => expect(within(dialog).getByRole("img", { name: "preview.svg" })).toBeVisible());
@@ -127,8 +129,8 @@ export const SourceIconFailure: Story = {
 export const PortraitPreview: Story = {
   render: () => <ImagePreview src={image} ratio="9:16" fit="contain" />,
   play: async ({ canvasElement }) => {
-    const preview = within(canvasElement).getByRole("img", { name: "Image content" });
-    await waitFor(() => expect(preview).toBeVisible());
+    const preview = await within(canvasElement).findByRole("img", { name: "Image content" });
+    await expect(preview).toBeVisible();
     const bounds = preview.getBoundingClientRect();
     await expect(bounds.height).toBeGreaterThan(bounds.width);
   },
@@ -136,8 +138,8 @@ export const PortraitPreview: Story = {
 export const FourThreePreview: Story = {
   render: () => <ImagePreview src={image} ratio="4:3" fit="cover" />,
   play: async ({ canvasElement }) => {
-    const preview = within(canvasElement).getByRole("img", { name: "Image content" });
-    await waitFor(() => expect(preview).toBeVisible());
+    const preview = await within(canvasElement).findByRole("img", { name: "Image content" });
+    await expect(preview).toBeVisible();
     const bounds = preview.getBoundingClientRect();
     await expect(bounds.width / bounds.height).toBeCloseTo(4 / 3);
   },

@@ -9,7 +9,7 @@ interface IMathMLElementProps extends AriaAttributes, DOMAttributes<MathMLElemen
 declare module "react" {
   namespace JSX {
     interface IntrinsicElements {
-      math: IMathMLElementProps;
+      math: IMathMLElementProps & { displaystyle?: "true" | "false" };
       mfrac: IMathMLElementProps;
       mtext: IMathMLElementProps;
     }

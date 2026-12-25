@@ -66,12 +66,16 @@ export const SourceRecovery: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     await expect(await canvas.findByRole("alert")).toHaveTextContent("Couldn't load the audio.");
-    await userEvent.click(canvas.getByRole("button", { name: "Load valid audio" }));
+    const load = canvas.getByRole("button", { name: "Load valid audio" });
+    const change = canvas.getByRole("button", { name: "Change audio source" });
+    const player = canvas.getByRole("slider", { name: "Seek" }).closest('[data-slot="audio-player"]');
+    await expect(load.getBoundingClientRect().top).toBeGreaterThan((player?.getBoundingClientRect().bottom ?? 0) + 2);
+    await userEvent.click(load);
     await waitFor(() => expect(canvas.queryByRole("alert")).not.toBeInTheDocument());
     await expect(canvas.getByText("Audio")).toBeVisible();
     await expect(canvasElement.querySelector("img")).toHaveAttribute("alt", "");
     await expect(canvas.getByRole("button", { name: "Play audio" })).toBeEnabled();
-    await userEvent.click(canvas.getByRole("button", { name: "Change audio source" }));
+    await userEvent.click(change);
     await expect(await canvas.findByRole("button", { name: "Play audio" })).toBeVisible();
     await expect(canvas.getByRole("slider", { name: "Seek" })).toHaveValue("0");
   },

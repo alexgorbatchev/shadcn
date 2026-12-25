@@ -352,7 +352,7 @@ export function ImageViewport({
         onPointerCancel={handlePointerEnd}
         onClickCapture={handleClickCapture}
         className={cn(
-          "flex min-h-0 min-w-0 flex-1 overscroll-contain outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-pannable:cursor-grab data-panning:cursor-grabbing",
+          "peer relative z-0 flex min-h-0 min-w-0 flex-1 overscroll-contain outline-none select-none data-pannable:cursor-grab data-panning:cursor-grabbing forced-colors:-outline-offset-2!",
           allowVerticalScroll && zoom === "fit" ? "touch-pan-y" : "touch-none",
           zoom === "fit" ? "overflow-hidden" : "overflow-auto",
         )}
@@ -377,6 +377,11 @@ export function ImageViewport({
           className={cn("pointer-events-none absolute from-input/80 to-transparent", SCROLL_HINT_CLASSES[edge])}
         />
       ))}
+      {/* Paint above the stage and scroll hints without moving with the scrolled content. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-10 hidden peer-focus-visible:block outline-2 -outline-offset-2 outline-ring forced-colors:outline-[Highlight]"
+      />
     </div>
   );
 }

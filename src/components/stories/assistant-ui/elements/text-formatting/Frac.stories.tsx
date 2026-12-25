@@ -16,6 +16,9 @@ const Default: Story = {
     const denominator = canvas.getByText("denominator");
     await expect(canvas.getByRole("math").getBoundingClientRect().width).toBeGreaterThan(0);
     await expect(numerator.getBoundingClientRect().bottom).toBeLessThan(denominator.getBoundingClientRect().top);
+    await expect(Number.parseFloat(getComputedStyle(numerator).fontSize)).toBeCloseTo(
+      Number.parseFloat(getComputedStyle(canvas.getByRole("math")).fontSize),
+    );
   },
 };
 export { Default as Frac };

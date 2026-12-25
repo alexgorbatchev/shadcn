@@ -25,7 +25,7 @@ export const Jump: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: /Service boundary/ }));
     await expect(args.onJump).toHaveBeenCalledWith(3);
-    await expect(canvas.getByRole("button", { name: /Deployment procedure/ })).toHaveAttribute("aria-current", "true");
+    await expect(canvas.getByRole("button", { name: /Deployment procedure/ })).toHaveAttribute("aria-current", "page");
     await expect(canvas.getByRole("button", { name: /Rollback procedure/ })).not.toHaveAttribute("aria-current");
     const row = canvas.getByRole("button", { name: /Service boundary/ });
     await expectInside(canvas.getByText("p. 3"), row);
@@ -39,6 +39,9 @@ export const ReadOnly: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("Service boundary")).toBeVisible();
     await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
+    const current = canvas.getByText("Current page").closest('[aria-current="page"]');
+    await expect(current).toHaveTextContent("p. 7Current pageDeployment procedure");
+    await expect(canvas.getByText("Rollback procedure").closest("[aria-current]")).toBeNull();
   },
 };
 export const Empty: Story = {

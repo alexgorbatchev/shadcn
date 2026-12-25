@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, waitFor, within } from "storybook/test";
 import { FileTree } from "../../../../assistant-ui/elements/FileTree.js";
+import { expectSameEnd } from "../geometry.js";
 
 const meta: Meta<typeof FileTree> = {
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/media-voice/FileTree",
@@ -27,6 +28,7 @@ export const Changes: Story = {
     await waitFor(() => expect(canvas.getByText("client.ts")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("+12")).toBeVisible());
     await waitFor(() => expect(canvas.getByText("server.ts")).toBeVisible());
+    await expectSameEnd(canvas.getByText("+12"), canvas.getByText("+4"));
   },
 };
 export const Partial: Story = {
