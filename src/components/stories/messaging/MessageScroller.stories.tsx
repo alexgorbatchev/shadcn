@@ -179,7 +179,7 @@ export const AnimatedNewTurn: Story = {
     />
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+    const canvas = await getTranscriptCanvas(canvasElement);
     await canvasElement.ownerDocument.fonts.ready;
     const viewport = canvas.getByRole("region", { name: "Messages" });
     await userEvent.click(canvas.getByRole("button", { name: "Send animated turn" }));
@@ -196,7 +196,7 @@ export const AnimatedNewTurn: Story = {
     expect(turn).toHaveAttribute("data-message-id", "animated-0");
     expect(turn).toHaveAttribute("data-scroll-anchor");
     await waitFor(() =>
-      expect(turn.getBoundingClientRect().top).toBeCloseTo(viewport.getBoundingClientRect().top + 32, 0),
+      expect(turn.getBoundingClientRect().top).toBeCloseTo(viewport.getBoundingClientRect().top + 16, 0),
     );
     const top = turn.getBoundingClientRect().top;
     const prompt = within(turn).getByText("Review request 0");
@@ -224,6 +224,9 @@ export const AnimatedNewTurn: Story = {
     expect(within(firstReply).queryByText("Review detail 1")).not.toBeInTheDocument();
     await waitFor(() =>
       expect(getComputedStyle(canvas.getByRole("article", { name: "Sent turn 1" })).opacity).toBe("1"),
+    );
+    await waitFor(() =>
+      expect(firstReply.getBoundingClientRect().bottom).toBeLessThanOrEqual(viewport.getBoundingClientRect().top + 1),
     );
   },
 };
@@ -254,7 +257,7 @@ export const VirtualizedHistory: Story = {
 export const InterruptedResponse: Story = {
   render: () => <StreamingTranscript />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
+    const canvas = await getTranscriptCanvas(canvasElement);
     const viewport = canvas.getByRole("region", { name: "Messages" });
     await assertAtEnd(viewport);
     const reply = canvas.getByRole("article", { name: "Reply 7" });

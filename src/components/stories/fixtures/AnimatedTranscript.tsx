@@ -32,7 +32,7 @@ export function AnimatedTranscript({ onUpdate, ref }: AnimatedTranscriptProps): 
   const isReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const [turns, setTurns] = useState<number[]>([]);
   return (
-    <MessageScrollerProvider scrollPreviousItemPeek={16}>
+    <MessageScrollerProvider scrollPreviousItemPeek={0}>
       <div className="flex w-full max-w-96 flex-col gap-4">
         <div className="flex flex-wrap gap-3">
           <Button onClick={() => setTurns((values) => [...values, 0])}>

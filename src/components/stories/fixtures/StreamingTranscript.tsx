@@ -39,7 +39,7 @@ export function StreamingTranscript({
           </Button>
         </div>
         <output aria-label="Response status">{status}</output>
-        <div className="h-64">
+        <div className="h-68">
           <MessageScroller>
             <MessageScrollerViewport onPointerDown={onPointerDown}>
               <MessageScrollerContent className="gap-4 p-4" aria-busy={status === "Streaming"}>
