@@ -30,6 +30,6 @@ export const Filtered: Story = {
   play: async ({ canvasElement }) => {
     await userEvent.click(within(canvasElement).getByRole("combobox", { name: "Choose model" }));
     await userEvent.type(await within(document.body).findByRole("combobox", { name: "Model" }), "missing");
-    await expect(await within(document.body).findByText("No models found.")).toBeVisible();
+    await waitFor(() => expect(within(document.body).getByText("No models found.")).toBeVisible());
   },
 };

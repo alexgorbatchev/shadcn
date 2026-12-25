@@ -33,7 +33,7 @@ export const CancelForm: Story = {
     await waitFor(() => expect(dialog).toBeVisible());
     await userEvent.click(canvas.getByRole("button", { name: "Add server" }));
     await expect(canvas.getByRole("textbox", { name: "Name" })).toBeVisible();
-    await userEvent.click(canvas.getByRole("button", { name: "Cancel" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Close form" }));
     await waitFor(() => expect(canvas.queryByRole("textbox", { name: "Name" })).not.toBeInTheDocument());
     await waitFor(() => expect(canvas.getByRole("button", { name: "Add server" })).toHaveFocus());
   },
@@ -44,9 +44,10 @@ export const AuthFields: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "MCP servers" }));
     await userEvent.click(await canvas.findByRole("button", { name: "Add server" }));
     await expect(canvas.getByRole("combobox", { name: "Auth" })).toHaveTextContent("OAuth");
+    await waitFor(() => expect(canvas.getByRole("textbox", { name: "OAuth scopes (optional)" })).toBeVisible());
     await chooseOption(canvas.getByRole("combobox", { name: "Auth" }), "Bearer token");
     await expect(canvas.getByLabelText("Bearer token")).toBeVisible();
-    await expect(canvas.queryByLabelText("OAuth scopes")).not.toBeInTheDocument();
+    await expect(canvas.queryByLabelText(/OAuth scopes/)).not.toBeInTheDocument();
     await chooseOption(canvas.getByRole("combobox", { name: "Auth" }), "None");
     await expect(canvas.queryByLabelText("Bearer token")).not.toBeInTheDocument();
   },

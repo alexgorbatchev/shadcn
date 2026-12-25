@@ -30,7 +30,15 @@ type Story = StoryObj<typeof ModelSelector>;
 export const ModelContext: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole("combobox"));
+    const trigger = canvas.getByRole("combobox");
+    await userEvent.click(trigger);
+    const popup = await canvas.findByRole("dialog", { name: "Choose model" });
+    await waitFor(() => {
+      const triggerBox = trigger.getBoundingClientRect();
+      const popupBox = popup.getBoundingClientRect();
+      expect(Math.abs(triggerBox.width - popupBox.width)).toBeLessThan(1);
+      expect(Math.abs(triggerBox.left - popupBox.left)).toBeLessThan(1);
+    });
     await userEvent.click(await canvas.findByRole("option", { name: "Reasoning" }));
     await waitFor(() => expect(canvas.queryByRole("option")).not.toBeInTheDocument());
     {

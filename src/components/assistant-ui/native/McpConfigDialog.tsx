@@ -314,7 +314,7 @@ const AddServerForm: FC<AddServerFormContract> = ({ onClose }) => {
         <div className="flex items-center justify-between">
           <h4 className="text-sm font-medium">New server</h4>
           <McpAddFormPrimitive.Cancel asChild>
-            <Button type="button" variant="ghost" size="icon" aria-label="Close form">
+            <Button type="button" variant="outline" size="icon" hitArea="large" aria-label="Close form">
               <XIcon aria-hidden="true" />
             </Button>
           </McpAddFormPrimitive.Cancel>
@@ -343,8 +343,8 @@ const AddServerForm: FC<AddServerFormContract> = ({ onClose }) => {
                 </McpAddFormPrimitive.BearerTokenField>
               </FormRow>
             ) : authType === "oauth" ? (
-              <FormRow label="OAuth scopes" htmlFor={fieldIds.scopes}>
-                <McpAddFormPrimitive.ScopesField id={fieldIds.scopes} asChild>
+              <FormRow label="OAuth scopes (optional)" htmlFor={fieldIds.scopes}>
+                <McpAddFormPrimitive.ScopesField id={fieldIds.scopes} placeholder="Space-separated" asChild>
                   <Input />
                 </McpAddFormPrimitive.ScopesField>
               </FormRow>

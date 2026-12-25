@@ -29,12 +29,19 @@ function ModelSelectorModelContext(): null {
 }
 
 export const ModelSelector = Object.assign(
-  memo(function ModelSelector({ searchable, variant, size, align, ...rootProps }: IModelSelectorProps): ReactElement {
+  memo(function ModelSelector({
+    searchable,
+    variant,
+    size,
+    align,
+    popupWidth,
+    ...rootProps
+  }: IModelSelectorProps): ReactElement {
     return (
       <ModelSelectorRoot {...rootProps}>
         <ModelSelectorModelContext />
         <ModelSelectorTrigger variant={variant} size={size} />
-        <ModelSelectorContent align={align} searchable={searchable ?? false} />
+        <ModelSelectorContent align={align} popupWidth={popupWidth} searchable={searchable ?? false} />
       </ModelSelectorRoot>
     );
   }),

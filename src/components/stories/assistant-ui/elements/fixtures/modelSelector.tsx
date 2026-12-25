@@ -36,12 +36,12 @@ export function ModelSelectorFixture({
             {placement === "trigger" ? (
               <>
                 {children}
-                <ModelSelectorContent searchable />
+                <ModelSelectorContent searchable popupWidth="compact" />
               </>
             ) : (
               <>
                 <ModelSelectorTrigger aria-label="Choose model" />
-                <ModelSelectorContent searchable>
+                <ModelSelectorContent searchable popupWidth="compact">
                   {hasSearch && <ModelSelectorSearch />}
                   {children}
                 </ModelSelectorContent>

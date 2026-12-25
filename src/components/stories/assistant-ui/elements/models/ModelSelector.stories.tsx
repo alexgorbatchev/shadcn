@@ -27,9 +27,12 @@ export const Keyboard: Story = {
   },
 };
 export const Searchable: Story = {
-  args: { searchable: true },
+  args: { searchable: true, popupWidth: "compact" },
   play: async ({ args, canvasElement }) => {
-    await userEvent.click(within(canvasElement).getByRole("combobox"));
+    const trigger = within(canvasElement).getByRole("combobox");
+    await userEvent.click(trigger);
+    const popup = await within(document.body).findByRole("dialog", { name: "Choose model" });
+    await expect(popup.getBoundingClientRect().width).toBeGreaterThan(trigger.getBoundingClientRect().width);
     await userEvent.type(await within(document.body).findByRole("combobox", { name: "Model" }), "Reasoning");
     await expect(within(document.body).getAllByRole("option")).toHaveLength(1);
     await userEvent.keyboard("{Enter}");
