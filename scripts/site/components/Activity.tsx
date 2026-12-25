@@ -1,6 +1,7 @@
 import { type ReactElement, useState } from "react";
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts";
-import { ArrowUpRightIcon, TrendingUpIcon } from "lucide-react";
+import { TrendingUpIcon } from "lucide-react";
+import { SampleTitle } from "./SampleTitle";
 import { Chart, ChartTooltip, ChartTooltipContent } from "../../../src/components/chart/Chart";
 import { Badge } from "../../../src/components/Badge";
 import { Card } from "../../../src/components/Card";
@@ -21,11 +22,7 @@ export function Activity(): ReactElement {
   return (
     <Card className="sample activity">
       <div className="row">
-        <h3>
-          <a href="components/data-display/chart/">
-            API requests <ArrowUpRightIcon aria-hidden />
-          </a>
-        </h3>
+        <SampleTitle path="data-display/chart">API requests</SampleTitle>
         <ToggleGroup
           aria-label="Chart range"
           variant="outline"

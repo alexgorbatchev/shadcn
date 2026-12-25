@@ -11,7 +11,7 @@ import { PRESET_STORAGE_KEY, THEME_STORAGE_KEY } from "./constants";
 import { createCatalog } from "./createCatalog";
 import { featureSetup } from "./featureSetup";
 import { Site } from "./components/Site";
-import { Home } from "./components/Home";
+import * as home from "./components/Home";
 import type { ICatalog, IComponentReference, ISite, Page } from "./types";
 
 const project = resolve(import.meta.dirname, "../..");
@@ -52,7 +52,12 @@ await build({
     outDir: output,
     emptyOutDir: true,
     manifest: true,
-    rolldownOptions: { input: resolve(import.meta.dirname, "main.tsx") },
+    rolldownOptions: {
+      input: resolve(import.meta.dirname, "main.tsx"),
+      output: {
+        codeSplitting: { groups: [{ name: "charts", test: /node_modules[\\/]recharts[\\/]/ }] },
+      },
+    },
   },
 });
 const vite: Manifest = await Bun.file(resolve(output, ".vite/manifest.json")).json();
@@ -113,7 +118,7 @@ async function writePage(path: string, title: string, page: Page): Promise<void>
     };
     await Bun.write(resolve(output, json), JSON.stringify(reference, null, 2));
   }
-  const body = renderToString(<Site site={site} root={root} page={page} Home={Home} />);
+  const body = renderToString(<Site site={site} root={root} page={page} {...home} />);
   const data = JSON.stringify({ page, root }).replaceAll("<", "\\u003c");
   const description =
     page.kind === "reference"

@@ -282,6 +282,104 @@ test("the showcase changes the real chart, controls, date and palette and fits a
   });
 }, 30_000);
 
+test("live examples edit data, calculate prices, validate codes and link to their references", async () => {
+  await check("", async (page) => {
+    await page.getByRole("button", { name: /Search docs/, disabled: false }).waitFor();
+    const catalog: ICatalog = await (await fetch(base + "catalog.json")).json();
+    const paths = new Set(catalog.components.map(({ path }) => path));
+    const samples = page.getByRole("heading", { level: 3 }).getByRole("link");
+    expect(await samples.count()).toBeGreaterThanOrEqual(12);
+    for (const link of await samples.all()) expect(paths.has((await link.getAttribute("href")) ?? "")).toBe(true);
+
+    await page.getByRole("button", { name: "Add member" }).click();
+    const dialog = page.getByRole("dialog", { name: "Add team member" });
+    await dialog.getByRole("textbox", { name: "Name" }).fill("Lou West");
+    await dialog.getByRole("button", { name: "Add member" }).click();
+    const filter = page.getByRole("searchbox", { name: "Filter members" });
+    await filter.fill("Lou");
+    const role = page.getByRole("combobox", { name: "Role for Lou West" });
+    await role.click();
+    await page.getByRole("option", { name: "Editor" }).click();
+    await filter.clear();
+    expect(await role.innerText()).toContain("Editor");
+
+    await page.getByRole("checkbox", { name: "Publish release" }).check();
+    expect(await page.getByRole("progressbar", { name: "Release progress" }).getAttribute("aria-valuenow")).toBe("3");
+    await page.getByRole("textbox", { name: "Accent hex" }).fill("334455");
+    expect(await copy(page, "Copy hex color")).toBe("#334455");
+    await page.getByRole("tab", { name: "Signups" }).click();
+    const signups = page.getByRole("tabpanel", { name: "Signups" });
+    expect(await signups.getByRole("meter", { name: "Search" }).getAttribute("aria-valuenow")).toBe("217");
+    await page.getByRole("radio", { name: /Business/ }).check();
+    await page.getByRole("button", { name: "Add seat" }).click();
+    await page.getByText("$96", { exact: true }).waitFor();
+
+    await page.getByRole("radio", { name: "5 stars" }).click();
+    await page.getByRole("textbox", { name: "Review" }).fill("Clear keyboard focus");
+    await page.getByRole("button", { name: "Preview review" }).click();
+    await page.getByText("Clear keyboard focus", { exact: true }).waitFor();
+    await page.getByRole("button", { name: "Edit review" }).click();
+    expect(await page.getByRole("textbox", { name: "Review" }).inputValue()).toBe("Clear keyboard focus");
+    await page.getByRole("button", { name: "404" }).click();
+    expect(JSON.parse(await copy(page, "Copy response"))).toMatchObject({ status: 404 });
+    const code = page.getByRole("textbox", { name: "Pairing code" });
+    await code.fill("1234");
+    await page.getByText("Incorrect code").waitFor();
+    await code.fill("2846");
+    await page.getByText("Device paired").waitFor();
+    await page.getByRole("button", { name: "New code" }).click();
+    expect(await code.inputValue()).toBe("");
+    await page.getByRole("button", { name: "Where are the examples?" }).click();
+    await page.getByRole("link", { name: "Kitchen sink" }).waitFor();
+    await page.getByRole("button", { name: "Touch", exact: true }).click();
+    for (const width of [1024, 768, 390, 320]) {
+      await page.setViewportSize({ width, height: 780 });
+      await checkWidth(page);
+    }
+  });
+}, 40_000);
+
+test("demo chat replies locally, preserves the conversation, and resets on a phone", async () => {
+  await check("", async (page) => {
+    await page.getByRole("button", { name: /Search docs/, disabled: false }).waitFor();
+    const requests: string[] = [];
+    page.on("request", (request) => {
+      if (["xhr", "fetch"].includes(request.resourceType())) requests.push(request.url());
+    });
+    const launcher = page.getByRole("button", { name: "Open demo chat" });
+    await launcher.click();
+    const chat = page.getByRole("dialog", { name: "AI assistant" });
+    const input = chat.getByRole("textbox", { name: "Message" });
+    await chat.getByRole("button", { name: "How do I install it?" }).click();
+    await chat.getByRole("link", { name: "Installation guide" }).waitFor();
+    await input.fill("Where can I find the slider?");
+    await input.press("Enter");
+    const link = chat.getByRole("link", { name: "Slider" });
+    await link.waitFor();
+    expect(await link.getAttribute("href")).toBe("components/forms/slider/");
+    await input.fill("How about the color picker?");
+    await input.press("Enter");
+    await chat.getByRole("link", { name: "ColorPicker" }).waitFor();
+    await input.press("Escape");
+    await chat.waitFor({ state: "hidden" });
+    expect(await launcher.evaluate((button) => document.activeElement === button)).toBe(true);
+    await page.setViewportSize({ width: 360, height: 600 });
+    await launcher.click();
+    await link.waitFor();
+    await input.fill("x".repeat(250));
+    await chat.getByRole("button", { name: "Send" }).click();
+    await chat.getByRole("link", { name: "Browse components" }).waitFor();
+    await checkWidth(page);
+    await checkAccessibility(page);
+    expect(requests).toEqual([]);
+    await chat.getByRole("button", { name: "Clear chat" }).click();
+    expect(await link.count()).toBe(0);
+    await chat.getByRole("button", { name: "Show me charts" }).click();
+    await chat.getByRole("link", { name: "Chart" }).click();
+    expect(page.url()).toBe(base + "components/data-display/chart/");
+  });
+}, 35_000);
+
 test("keyboard search opens an interactive example with code, imports and the agent reference", async () => {
   await check("", async (page) => {
     await page.getByRole("button", { name: /Search docs/, disabled: false }).waitFor();

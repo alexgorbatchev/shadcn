@@ -2,7 +2,6 @@ import { useState, type ReactElement } from "react";
 import { useIsClient } from "usehooks-ts";
 import type { DateRange } from "@daypicker/react";
 import {
-  ArrowUpRightIcon,
   BookOpenIcon,
   BoxesIcon,
   GitPullRequestIcon,
@@ -25,7 +24,11 @@ import { DEFAULT_THEME_PRESET, THEME_PRESETS } from "../../../src/theme/constant
 import { DENSITIES } from "../constants";
 import type { IHomeProps } from "../types";
 import { Activity } from "./Activity";
+import { Examples } from "./Examples";
+import { SampleTitle } from "./SampleTitle";
 import { Wave } from "./Wave";
+
+export { DemoChat } from "./DemoChat";
 
 const dateLabel = new Intl.DateTimeFormat("en-US", { dateStyle: "full" });
 
@@ -33,11 +36,7 @@ function Notifications(): ReactElement {
   const [volume, setVolume] = useState(65);
   return (
     <Card className="sample notifications">
-      <h3>
-        <a href="components/forms/switch/">
-          Notifications <ArrowUpRightIcon aria-hidden />
-        </a>
-      </h3>
+      <SampleTitle path="forms/switch">Notifications</SampleTitle>
       <label>
         <AtSignIcon aria-hidden />
         Mentions
@@ -68,11 +67,7 @@ function DateSelection(): ReactElement {
   const [range, setRange] = useState<DateRange | undefined>({ from: new Date(2026, 5, 10), to: new Date(2026, 5, 16) });
   return (
     <Card className="sample dates">
-      <h3>
-        <a href="components/dates/calendar/">
-          Date range <ArrowUpRightIcon aria-hidden />
-        </a>
-      </h3>
+      <SampleTitle path="dates/calendar">Date range</SampleTitle>
       <Calendar
         mode="range"
         selected={range}
@@ -160,6 +155,7 @@ export function Home({ site, onPresetChange }: IHomeProps): ReactElement {
           <Activity />
           <Notifications />
           <DateSelection />
+          <Examples />
         </DensityProvider>
       </section>
     </>

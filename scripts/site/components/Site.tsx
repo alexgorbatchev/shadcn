@@ -34,7 +34,7 @@ function ThemeButton(): ReactElement {
   );
 }
 
-export function Site({ root, page, site, Home }: ISiteProps): ReactElement {
+export function Site({ root, page, site, Home, DemoChat }: ISiteProps): ReactElement {
   const [stored, setPreset] = useLocalStorage<ThemePreset>(PRESET_STORAGE_KEY, DEFAULT_THEME_PRESET);
   const preset = THEME_PRESETS.find((item) => item.value === stored)?.value ?? DEFAULT_THEME_PRESET;
   const section = page.kind === "reference" ? "components" : page.kind;
@@ -71,6 +71,7 @@ export function Site({ root, page, site, Home }: ISiteProps): ReactElement {
                   <GitHubIcon />
                 </ButtonLink>
                 <ThemeButton />
+                {page.kind === "home" && DemoChat && <DemoChat components={site.components} />}
               </div>
             </div>
           </header>

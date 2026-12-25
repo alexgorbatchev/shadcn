@@ -68,6 +68,7 @@ export interface ISiteProps {
   site: ISite;
   root: string;
   Home?: ComponentType<IHomeProps>;
+  DemoChat?: ComponentType<Pick<ISite, "components">>;
 }
 
 export interface IHomeProps {
