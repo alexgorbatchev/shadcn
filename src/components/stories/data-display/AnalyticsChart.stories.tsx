@@ -42,8 +42,8 @@ async function expectIndexLabelsInside(chart: HTMLElement): Promise<void> {
   const ticks = chart.querySelectorAll(".recharts-xAxis-tick-labels text");
   for (const tick of ticks) {
     const bounds = tick.getBoundingClientRect();
-    await expect(bounds.left - left).toBeGreaterThanOrEqual(4);
-    await expect(right - bounds.right).toBeGreaterThanOrEqual(4);
+    await expect(bounds.left - left).toBeGreaterThanOrEqual(8);
+    await expect(right - bounds.right).toBeGreaterThanOrEqual(8);
   }
 }
 

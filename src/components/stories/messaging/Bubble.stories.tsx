@@ -1,4 +1,4 @@
-import { ArrowLeftRightIcon, EyeIcon, RotateCwIcon, ThumbsUpIcon } from "lucide-react";
+import { EyeIcon, RotateCwIcon, ThumbsUpIcon } from "lucide-react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ReactElement } from "react";
 import { useState } from "react";
@@ -10,6 +10,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Colla
 import { Tooltip, TooltipContent, TooltipTrigger } from "../../Tooltip";
 import { Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "../../Popover";
 import { TypesetDocumentExample, TypesetRhythmExample, TypesetStreamingExample } from "../helpers";
+import { ScrollableExample } from "../ScrollableExample";
 import { fixture_avatarImage } from "../fixtures";
 
 const meta: Meta<typeof Bubble> = {
@@ -608,51 +609,47 @@ export const TypesetTables: Story = {
           </tr>
         </tbody>
       </table>
-      <IconText
-        id="wide-findings-help"
-        inline={false}
-        className="text-sm"
-        startEnhancer={<ArrowLeftRightIcon aria-hidden="true" />}
-      >
-        Scroll sideways for more columns
-      </IconText>
-      <div
-        className="typeset-scroll"
-        role="region"
-        aria-label="Wide findings"
-        aria-describedby="wide-findings-help"
-        tabIndex={0}
-      >
-        <table aria-label="Scrollable findings">
-          <thead>
-            <tr>
-              <th scope="col">Detailed description of the observed behavior</th>
-              <th scope="col">Additional verification and supporting notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>The earlier columns remain available when scrolling horizontally.</td>
-              <td>
-                <a
-                  href="#final-findings"
-                  onFocus={(event) => {
-                    // Keep the column heading in view along with the focused link.
-                    if (event.currentTarget.matches(":focus-visible")) {
-                      event.currentTarget.closest("td")?.scrollIntoView({
-                        block: "nearest",
-                        inline: "center",
-                        behavior: "instant",
-                      });
-                    }
-                  }}
-                >
-                  Open final findings
-                </a>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div className="mt-3">
+        <ScrollableExample
+          label="Wide findings"
+          hint="Scroll sideways for more columns"
+          viewportClassName="typeset-scroll mt-0 scroll-px-0.5"
+        >
+          <table aria-label="Scrollable findings">
+            <thead>
+              <tr>
+                <th scope="col" className="min-w-[100cqi]">
+                  Detailed description of the observed behavior
+                </th>
+                <th scope="col" className="min-w-[100cqi]">
+                  Additional verification and supporting notes
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>The earlier columns remain available when scrolling horizontally.</td>
+                <td>
+                  <a
+                    href="#final-findings"
+                    onFocus={(event) => {
+                      // Keep the column heading in view along with the focused link.
+                      if (event.currentTarget.matches(":focus-visible")) {
+                        event.currentTarget.closest("td")?.scrollIntoView({
+                          block: "nearest",
+                          inline: "center",
+                          behavior: "instant",
+                        });
+                      }
+                    }}
+                  >
+                    Open final findings
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </ScrollableExample>
       </div>
       <p id="final-findings">Final findings are available.</p>
     </article>
@@ -667,7 +664,7 @@ export const TypesetTables: Story = {
     await expect(wrapped.getBoundingClientRect().width).toBeLessThanOrEqual(document.getBoundingClientRect().width + 1);
     const region = canvas.getByRole("region", { name: "Wide findings" });
     await expect(region).toHaveAccessibleDescription("Scroll sideways for more columns");
-    await expect(getComputedStyle(region).overflowX).toBe("auto");
+    await expect(["auto", "scroll"]).toContain(getComputedStyle(region).overflowX);
     await expect(region.scrollWidth).toBeGreaterThan(region.clientWidth);
     for (const header of within(region).getAllByRole("columnheader")) {
       await expect(header.getBoundingClientRect().width).toBeLessThanOrEqual(region.clientWidth);
@@ -683,6 +680,11 @@ export const TypesetTables: Story = {
     await userEvent.tab();
     const link = canvas.getByRole("link", { name: "Open final findings" });
     await expect(link).toHaveFocus();
+    await waitFor(() => {
+      const thumb = region.parentElement!.querySelector('[data-slot="scroll-area-thumb"]');
+      expect(thumb).toBeVisible();
+      expect(thumb!.getBoundingClientRect().right).toBeLessThanOrEqual(region.getBoundingClientRect().right);
+    });
     const heading = within(region).getByRole("columnheader", { name: "Additional verification and supporting notes" });
     await waitFor(() => {
       const bounds = region.getBoundingClientRect();

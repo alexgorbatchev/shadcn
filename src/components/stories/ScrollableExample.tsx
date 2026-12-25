@@ -1,4 +1,5 @@
 import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
+import { cn } from "../../utils/cn.js";
 import { IconText } from "../IconText";
 import { ScrollBar } from "../ScrollArea";
 import { ArrowLeftRightIcon } from "lucide-react";
@@ -9,10 +10,12 @@ export function ScrollableExample({
   children,
   label,
   hint,
+  viewportClassName,
 }: {
   children: ReactNode;
   label: string;
   hint: string;
+  viewportClassName?: string;
 }): ReactElement {
   const viewport = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -50,7 +53,10 @@ export function ScrollableExample({
           aria-label={label}
           aria-describedby={overflows ? hintId : undefined}
           tabIndex={overflows ? 0 : -1}
-          className="overflow-x-auto p-0.5 group-data-has-overflow-x/example:pb-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current"
+          className={cn(
+            "overflow-x-auto p-0.5 group-data-has-overflow-x/example:pb-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current",
+            viewportClassName,
+          )}
         >
           <ScrollAreaPrimitive.Content ref={content} className="min-w-min">
             {children}

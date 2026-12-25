@@ -71,6 +71,11 @@
     padding: 2rem 1rem;
   }
 
+  /* Reserve space for the heading link tooltip below the title. */
+  #storybook-docs h1:has(> .sb-unstyled > span > a[href^="#"]) {
+    padding-block-end: 0.75rem;
+  }
+
   /* Storybook normally places the heading link in the left gutter. */
   #storybook-docs :is(h1, h2, h3, h4, h5, h6) > .sb-unstyled:has(> span > a[href^="#"]) {
     padding-inline-end: 2.5rem;

@@ -44,7 +44,7 @@ type AnalyticsChartProps = IDensityProps & {
 /** Space between the plot and the index labels, which also keeps the lowest value label clear of them. */
 const INDEX_TICK_MARGIN = 10;
 /** The smallest gap between index labels, with both endpoints taking priority. */
-const INDEX_TICK_GAP = 16;
+const INDEX_TICK_GAP = 20;
 
 /** Space above the plot, so the highest value label centres on its line instead of being pushed inside the chart. */
 const PLOT_MARGIN = { top: 12, right: 12, bottom: 5, left: 12 };
@@ -221,7 +221,7 @@ function AnalyticsChart({
       density={density}
       config={config}
       style={casingStyle}
-      className="h-72 w-full aspect-auto [&_.recharts-area-curve]:[filter:var(--chart-casing,none)] [&_.recharts-line-curve]:[filter:var(--chart-casing,none)] [&_.recharts-area-dot]:[filter:var(--chart-casing,none)] [&_.recharts-line-dot]:[filter:var(--chart-casing,none)] [&_.recharts-xAxis-tick-labels>.recharts-cartesian-axis-tick-label:first-child:not(:only-child)]:translate-x-1.5 [&_.recharts-xAxis-tick-labels>.recharts-cartesian-axis-tick-label:last-child:not(:only-child)]:-translate-x-1.5"
+      className="h-72 w-full aspect-auto [&_.recharts-area-curve]:[filter:var(--chart-casing,none)] [&_.recharts-line-curve]:[filter:var(--chart-casing,none)] [&_.recharts-area-dot]:[filter:var(--chart-casing,none)] [&_.recharts-line-dot]:[filter:var(--chart-casing,none)] [&_.recharts-xAxis-tick-labels>.recharts-cartesian-axis-tick-label:first-child:not(:only-child)]:translate-x-[10px] [&_.recharts-xAxis-tick-labels>.recharts-cartesian-axis-tick-label:last-child:not(:only-child)]:-translate-x-[10px]"
     >
       <ComposedChart data={data} margin={PLOT_MARGIN} accessibilityLayer aria-label={label}>
         {hasCasing && <SeriesCasing id={casingId} />}

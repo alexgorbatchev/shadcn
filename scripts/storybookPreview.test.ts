@@ -131,10 +131,38 @@ test("an open selection popup never widens the page during a phone resize", asyn
       });
       expect(await popup.isVisible()).toBe(true);
       expect(await chips.isVisible()).toBe(true);
+      const promptFits = await field.evaluate((input: HTMLInputElement) => {
+        const context = document.createElement("canvas").getContext("2d")!;
+        context.font = getComputedStyle(input, "::placeholder").font;
+        return context.measureText(input.placeholder).width <= input.clientWidth;
+      });
+      expect(promptFits).toBe(true);
     }
     await page.keyboard.press("Escape");
     await popup.waitFor({ state: "hidden" });
   });
+}, 30_000);
+
+test("the final filter and the tempo buttons clear the pinned edges on short touch screens", async () => {
+  await checkStory(
+    "alexgorbatchev-shadcn-components-data-display-datagridfilters--default&globals=density:touch",
+    async (page) => {
+      await waitForStory(page);
+      await page.setViewportSize({ width: 320, height: 568 });
+      await page.getByRole("dialog", { name: "Filters" }).waitFor();
+      const tags = page.getByRole("combobox", { name: "Tags" });
+      await tags.focus();
+      const clearance = await tags.evaluate((input) => {
+        const viewport = input.closest("[data-slot=scroll-area-viewport]")!;
+        const edges = viewport.getBoundingClientRect();
+        return Math.min(
+          edges.bottom - input.getBoundingClientRect().bottom,
+          viewport.querySelector("button")!.getBoundingClientRect().top - edges.top,
+        );
+      });
+      expect(clearance).toBeGreaterThanOrEqual(2);
+    },
+  );
 }, 30_000);
 
 test("a fixed crop skips the read-only selection when tabbing and exports the original pixels", async () => {
@@ -387,6 +415,14 @@ test("Docs keeps long imports and heading links in view on phones", async () => 
       expect(box.x + box.width).toBeLessThanOrEqual(318);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
     }
+    const tooltip = page.getByRole("tooltip", { name: "Copy heading URL to address bar" });
+    await tooltip.waitFor();
+    const clearance = await tooltip.evaluate(
+      (element) =>
+        document.querySelector("#storybook-docs p")!.getBoundingClientRect().top -
+        element.getBoundingClientRect().bottom,
+    );
+    expect(clearance).toBeGreaterThanOrEqual(4);
     const code = page.getByRole("region", { name: "Code example" }).first();
     await code.waitFor({ timeout: 3_000 });
     expect(await code.getAttribute("aria-describedby")).toBeTruthy();
