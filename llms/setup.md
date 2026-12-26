@@ -361,6 +361,8 @@ The oxlint rule `shadcn/icon-text` reports a flex or grid row that aligns an ico
 }
 ```
 
+An icon in `IconText` is as large as the text. Give it a size of its own with `size={14}` or a `size-*` class.
+
 The rule recognises `lucide-react` icons, components whose name ends in `Icon`, and values named `icon` or `glyph`. It accepts two exceptions:
 
 - To centre an icon on a whole block of text, write `<IconText align="center">`.
@@ -374,7 +376,7 @@ import { assertIconAlignment } from "@alexgorbatchev/shadcn/testing";
 assertIconAlignment(document.body);
 ```
 
-Pass `{ ignore: "<selector>" }` to leave out a layout that centres a picture on purpose, or `{ tolerance: 2 }` to accept a larger distance. `findMisalignedIcons` returns the same findings as a list.
+Icons in a picture that is rotated or skewed together with its text are not measured. Pass `{ ignore: "<selector>" }` to leave out a layout that centres a picture on purpose, or `{ tolerance: 2 }` to accept a larger distance. `findMisalignedIcons` returns the same findings as a list.
 
 # Local React Prototypes
 

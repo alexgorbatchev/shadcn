@@ -3,14 +3,15 @@ import { useRender } from "@base-ui/react/use-render";
 import type { Density, IDensityProps } from "../density/types.js";
 import { type IconSlotLine } from "./IconSlot.js";
 type IconTextAlign = "first-line" | "center";
-type IconTextGap = "xs" | "sm" | "default" | "md";
+type IconTextGap = "xs" | "sm" | "default" | "md" | "lg";
+declare const GAP_CLASSES: Record<IconTextGap, string>;
 type IconTextState = {
     slot: "icon-text";
     align: IconTextAlign;
     density?: Density;
 };
 type IconTextProps = useRender.ComponentProps<"span", IconTextState> & IDensityProps & {
-    /** Leading icon or visual optically aligned with the text. */
+    /** Leading icon or visual optically aligned with the text. It is as large as the text unless it sets a size. */
     startEnhancer?: ReactNode;
     /** Trailing icon or visual optically aligned with the text. */
     endEnhancer?: ReactNode;
@@ -50,5 +51,5 @@ declare function IconTextParts({ startEnhancer, endEnhancer, align, line, conten
  * the element.
  */
 declare function IconText({ startEnhancer, endEnhancer, align, line, gap, truncate, inline, density, className, render, children, ...props }: IconTextProps): ReactElement;
-export { hasEnhancer, IconText, IconTextParts };
+export { GAP_CLASSES, hasEnhancer, IconText, IconTextParts };
 export type { IconTextAlign, IconTextGap, IconTextProps };

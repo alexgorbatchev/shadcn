@@ -17,10 +17,10 @@ import"../../../chunk-gthhk560.js";
 import"../../../chunk-matp54pw.js";
 import"../../../chunk-p5gzdj91.js";
 import"../../../chunk-ee38q7yp.js";
-import"../../../chunk-kmx549f5.js";
+import"../../../chunk-t52zjs20.js";
 import {
   McpConfigDialog2
-} from "../../../chunk-2ya0p9q0.js";
+} from "../../../chunk-z35nrq6a.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   McpConfigDialog2 as McpConfigDialog

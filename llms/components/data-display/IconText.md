@@ -40,7 +40,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
   // The height of a line: the capitals of the text (`cap`, the default), which suits a control with its own padding, or
   // the whole line (`text`), which keeps the ordinary spacing to the text above and below.
   line?: IconSlotLine;
-  // Leading icon or visual optically aligned with the text.
+  // Leading icon or visual optically aligned with the text. It is as large as the text unless it sets a size.
   startEnhancer?: ReactNode;
   // Keep the text on one line and end overflowing text with an ellipsis; otherwise long words wrap.
   truncate?: boolean;

@@ -42,6 +42,11 @@ Selected props defined by the package. Consult the public TypeScript declaration
   // Vertical alignment for `startEnhancer` and `endEnhancer`: `"first-line"` (default) centers icons on line 1's
   // cap-height whether the text is single-line or wrapped; `"center"` centers icons on the full trimmed text box.
   iconAlign?: IconTextAlign;
+  // The space between an icon and the text, as on `IconText`.
+  iconGap?: IconTextGap;
+  // The height of a line beside `startEnhancer` or `endEnhancer`: the capitals (`cap`, the default), or the whole line
+  // (`text`), which keeps the height the text has without an icon.
+  iconLine?: IconSlotLine;
   // Show at most this many lines and end overflowing text with an ellipsis; the whole text stays in the document for
   // assistive technology and copying. Ignored with `truncate`.
   lines?: TextLines;

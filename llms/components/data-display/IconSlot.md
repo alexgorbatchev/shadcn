@@ -26,6 +26,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
 ```tsx
 {
   density?: Density;
+  // As wide as the icon. By default a slot of a whole line is 16px wide, so icons of different sizes form a column.
+  fit?: boolean;
   // The height of the slot, which matches the box of the text beside it: a whole line (`text`, the default), or the
   // capitals of one line (`cap`) beside text with `text-trim-cap` or `control-text-trim`.
   line?: IconSlotLine;

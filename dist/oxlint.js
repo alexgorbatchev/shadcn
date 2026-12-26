@@ -111,6 +111,9 @@ function getChildren(element) {
 function isHidden(node) {
   return node.type === "JSXElement" && hasUtility(getClassTokens(node), HIDDEN);
 }
+function isPlacedCell(node) {
+  return node.type === "JSXElement" && hasUtility(getClassTokens(node), /^(?:col|row)-start-/);
+}
 function isStack(tokens) {
   return hasUtility(tokens, /^flex-col/) || hasUtility(tokens, /^(?:inline-)?grid$/) && !tokens.some(({ utility }) => /^(?:grid-cols-|grid-flow-col|auto-cols-)/.test(utility));
 }
@@ -246,6 +249,8 @@ var iconTextRule = {
         if (isStack(tokens))
           return;
         const isBesideText = (branch) => {
+          if (isPlacedCell(branch.node))
+            return false;
           const others = branches.filter((other) => other !== branch && canMeet(branch, other) && !isHidden(other.node));
           const index = branches.indexOf(branch);
           const before = others.findLast((other) => branches.indexOf(other) < index);

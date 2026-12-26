@@ -3,6 +3,7 @@ var MAX_ICON_SIZE = 24;
 var MIN_TILE_SIZE = 28;
 var CENTRED = "[data-slot=icon-text][data-align=center], [data-slot=item-media]:last-child:not(:first-child), [data-slot=tree-item-status-marker]";
 var CONTROL = "button, a, input, select, textarea, summary, [role=button], [role=checkbox], [role=radio], [role=switch]";
+var LABELLED_CONTROL = "button, select, textarea, [role=button]";
 function isShown(element) {
   return element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
 }
@@ -58,12 +59,31 @@ function findTextBeside(icon, root) {
         const isBeside = top < iconRect.bottom && bottom > iconRect.top && (left >= iconRect.right - 1 || right <= iconRect.left + 1);
         return { lines, isBeside, distance: Math.max(left - iconRect.right, iconRect.left - right) };
       }).filter(({ isBeside }) => isBeside).sort((first, second) => first.distance - second.distance);
-      return beside[0]?.lines ?? [];
+      return (beside[0]?.lines ?? []).filter(({ node }) => {
+        const control = node.parentElement?.closest(LABELLED_CONTROL);
+        return !control || control.contains(icon);
+      });
     }
     if (outer === root || outer.matches(CONTROL))
       return [];
   }
   return [];
+}
+function isTilted(icon, text) {
+  let shared = icon.parentElement;
+  while (shared && !shared.contains(text))
+    shared = shared.parentElement;
+  for (let element = shared;element; element = element.parentElement) {
+    const { rotate, transform } = getComputedStyle(element);
+    if (rotate !== "none")
+      return true;
+    if (transform === "none")
+      continue;
+    const { b, c } = new DOMMatrixReadOnly(transform);
+    if (Math.abs(b) > 0.001 || Math.abs(c) > 0.001)
+      return true;
+  }
+  return false;
 }
 function findMisalignedIcons(root, { tolerance = 1, ignore } = {}) {
   return [...root.querySelectorAll("svg")].flatMap((icon) => {
@@ -79,7 +99,7 @@ function findMisalignedIcons(root, { tolerance = 1, ignore } = {}) {
     const [start, end] = getMiddle(first);
     const centre = top + height / 2;
     const offset = centre < start ? centre - start : centre > end ? centre - end : 0;
-    return Math.abs(offset) > tolerance ? [{ icon, text: first.node.data.trim(), offset }] : [];
+    return Math.abs(offset) > tolerance && !isTilted(icon, first.node) ? [{ icon, text: first.node.data.trim(), offset }] : [];
   });
 }
 function assertIconAlignment(root, options) {

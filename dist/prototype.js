@@ -2051,7 +2051,7 @@ var program = new Command;
 // package.json
 var package_default = {
   name: "@alexgorbatchev/shadcn",
-  version: "0.0.265",
+  version: "0.0.266",
   description: "Sharp, monospace React components with compact, comfortable, and touch densities.",
   homepage: "https://alexgorbatchev.github.io/shadcn/",
   license: "MIT",

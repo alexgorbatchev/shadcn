@@ -6,11 +6,11 @@ import"../../../chunk-e6hk39ev.js";
 import"../../../chunk-y27kesza.js";
 import"../../../chunk-jpvw9xqy.js";
 import"../../../chunk-yscdz662.js";
-import"../../../chunk-kmx549f5.js";
+import"../../../chunk-t52zjs20.js";
 import"../../../chunk-vxvaaptq.js";
 import {
   RecommendationCard2
-} from "../../../chunk-nqnjdbkt.js";
+} from "../../../chunk-w390b57x.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   RecommendationCard2 as RecommendationCard

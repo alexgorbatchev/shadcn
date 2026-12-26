@@ -8,11 +8,11 @@ import"../../../chunk-jpvw9xqy.js";
 import"../../../chunk-yscdz662.js";
 import"../../../chunk-57kv1tft.js";
 import"../../../chunk-ae7p6eka.js";
-import"../../../chunk-kmx549f5.js";
+import"../../../chunk-t52zjs20.js";
 import"../../../chunk-tk50g5wd.js";
 import {
   ComposerAttachmentChip2
-} from "../../../chunk-x2gx979a.js";
+} from "../../../chunk-y17cgdme.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   ComposerAttachmentChip2 as ComposerAttachmentChip
