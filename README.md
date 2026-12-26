@@ -34,7 +34,7 @@ For programmatic access to the published version, look up a public export in the
 
 # Prerequisites
 
-- [Bun](https://bun.com/docs), validated with 1.4.2.
+- [Bun](https://bun.com/docs), validated with 1.5.0.
 - [React](https://react.dev) and React DOM 19.3, as specified by the package peer dependencies.
 - [Tailwind CSS](https://tailwindcss.com/docs/installation) v4; the consumer build must process the imported theme.
 
@@ -348,18 +348,46 @@ Override tokens after the theme imports. This example uses the existing success 
 }
 ```
 
-# Icon and text alignment
+# Lint rules
 
-`IconText` puts an icon beside a text and keeps it on the first line when the text wraps. Use `IconSlot` for the icon of a row with more columns. Two checks keep an application on them.
+The package has a lint plugin with two rules that keep an application on its components:
 
-The oxlint rule `shadcn/icon-text` reports a flex or grid row that aligns an icon with a text by hand, and an icon moved with a margin or an offset. Add it to `.oxlintrc.json`:
+- `shadcn/no-hand-styling` reports an element whose look the application draws itself.
+- `shadcn/icon-text` reports an icon aligned with a text by hand. See [Icon and text alignment](#icon-and-text-alignment).
+
+Bun 1.5 and later run them with `bun lint`, with nothing else to install. Add the plugin to `bunfig.toml`:
+
+```toml
+[lint]
+plugins = ["@alexgorbatchev/shadcn/oxlint"]
+
+[lint.rules]
+"shadcn/icon-text" = "error"
+"shadcn/no-hand-styling" = "error"
+
+[[lint.overrides]]
+files = ["**/*.stories.tsx", "**/__tests__/**"]
+rules = { "shadcn/no-hand-styling" = "off" }
+```
+
+A project with an oxlint configuration loads the plugin there, for `bun lint` and `oxlint` alike:
 
 ```json
 {
   "jsPlugins": [{ "name": "shadcn", "specifier": "@alexgorbatchev/shadcn/oxlint" }],
-  "rules": { "shadcn/icon-text": "error" }
+  "rules": { "shadcn/icon-text": "error", "shadcn/no-hand-styling": "error" }
 }
 ```
+
+`shadcn/no-hand-styling` reports classes and `style` properties that set colour, type, borders, corners, shadows, opacity, cursors or motion, on plain elements and on components. It follows `cn`, `cva`, conditions, and constants in the same file; it cannot see a class that another file exports or that a stylesheet defines. Classes that place, size or space an element are fine, and so are `typeset` and the parts of an `<svg>` drawing.
+
+When it reports a part, use the closest component or variant. If none fits, add one to this package.
+
+# Icon and text alignment
+
+`IconText` puts an icon beside a text and keeps it on the first line when the text wraps. Use `IconSlot` for the icon of a row with more columns. Two checks keep an application on them.
+
+The lint rule `shadcn/icon-text` reports a flex or grid row that aligns an icon with a text by hand, and an icon moved with a margin or an offset. [Lint rules](#lint-rules) shows how to turn it on.
 
 An icon in `IconText` is as large as the text. Give it a size of its own with `size={14}` or a `size-*` class; `size={24}` is the icon library's default and counts as no size.
 

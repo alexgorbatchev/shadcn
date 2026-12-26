@@ -3175,7 +3175,7 @@ var package_default = {
     "@tiptap/pm": "3.35.3",
     "@tiptap/react": "3.35.3",
     "@tiptap/starter-kit": "3.35.3",
-    "@types/bun": "^1.4.2",
+    "@types/bun": "^1.5.0",
     "@types/cssesc": "3.0.2",
     "@types/leaflet": "^1.9.23",
     "@types/react": "^19.3.4",
@@ -3193,7 +3193,7 @@ var package_default = {
     anser: "2.4.0",
     "axe-core": "4.14.1",
     "beautiful-mermaid": "^1.1.3",
-    bun: "1.4.2",
+    bun: "1.5.0",
     "bun-plugin-tailwind": "^0.1.2",
     "chrono-node": "^2.10.3",
     "class-variance-authority": "^0.7.1",
@@ -3484,7 +3484,7 @@ var package_default = {
       optional: true
     }
   },
-  packageManager: "bun@1.4.2",
+  packageManager: "bun@1.5.0",
   patchedDependencies: {
     "@shadcn/react@0.3.1": "patches/@shadcn%2Freact@0.3.1.patch",
     "sonner@2.0.8": "patches/sonner@2.0.8.patch",
