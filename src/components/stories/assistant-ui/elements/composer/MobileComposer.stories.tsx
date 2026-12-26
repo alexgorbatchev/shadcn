@@ -84,6 +84,8 @@ export const OverflowActions: Story = {
     more.focus();
     await userEvent.keyboard("{Enter}");
     const menu = await within(canvasElement.ownerDocument.body).findByRole("menu");
+    const first = within(menu).getAllByRole("menuitem")[0];
+    await waitFor(() => expect(first).toHaveFocus());
     const last = within(menu).getByRole("menuitem", { name: "Translate" });
     await userEvent.keyboard("{End}");
     await waitFor(() => expect(last).toHaveFocus());
