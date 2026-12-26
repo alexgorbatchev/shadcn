@@ -51,7 +51,7 @@ function ConnectionStatus({ state, labels, onRetry, density, ...props }: IConnec
       data-density={density}
       className="inline-flex items-center gap-2"
     >
-      <span role="status">
+      <span role="status" className="inline-flex">
         <Badge variant={BADGE_VARIANTS[state]} density={density}>
           <Icon
             aria-hidden="true"

@@ -65,6 +65,10 @@ export const RetryHiddenWhileConnected: Story = {
 export const CustomLabels: Story = {
   args: { state: "open", labels: { open: "Live" } },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole("status")).toHaveTextContent("Live");
+    const status = within(canvasElement).getByRole("status");
+    await expect(status).toHaveTextContent("Live");
+    // Text spacing around the badge would leave it off center beside buttons in a header.
+    const badge = status.querySelector('[data-slot="badge"]');
+    await expect(badge?.getBoundingClientRect().height).toBe(status.parentElement?.getBoundingClientRect().height);
   },
 };
