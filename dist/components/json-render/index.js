@@ -30,7 +30,7 @@ import {
   PaginationPrevious2,
   PaginationNext2,
   PaginationEllipsis2
-} from "../../chunk-8991x2th.js";
+} from "../../chunk-4sskh0sk.js";
 import"../../chunk-8e0024ks.js";
 import"../../chunk-np94mjw0.js";
 import {

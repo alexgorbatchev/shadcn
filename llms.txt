@@ -347,6 +347,7 @@ Generated from the public package exports and Storybook sources.
 - [Carousel](./llms/components/data-display/Carousel.md)
 - [Chart](./llms/components/data-display/Chart.md)
 - [ChoiceTable](./llms/components/data-display/ChoiceTable.md): A single-choice table, where the highlight is the choice.
+- [CodeBlock](./llms/components/data-display/CodeBlock.md): CodeBlock shows text exactly as written: source, a command, an address, a prompt or error output. It keeps line breaks and spaces and wraps long lines, so it never widens its container. `size` is `default` for source and logs and `large` for one address or prompt. `maxHeight` stops at `sm` (12rem) or `md` (24rem) and scrolls the rest; a block that scrolls takes keyboard focus, so it requires `aria-label` or `aria-labelledby`. Use `TerminalBlock` for coloured terminal output and `JsonViewer` for JSON.
 - [DataGrid](./llms/components/data-display/DataGrid.md)
 - [DataGridColumnOptions](./llms/components/data-display/DataGridColumnOptions.md): Shows, hides, and reorders the columns that allow hiding.
 - [DataGridFilterSummary](./llms/components/data-display/DataGridFilterSummary.md): Lists the active filters of columns whose `meta.filter` describes one, each with a button that removes it, followed by Clear filters.

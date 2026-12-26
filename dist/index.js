@@ -66,6 +66,8 @@ import {
   BreadcrumbPage2,
   BreadcrumbSeparator2,
   BreadcrumbEllipsis2,
+  codeBlockVariants2,
+  CodeBlock2,
   ItemGroup2,
   ItemSeparator2,
   Item2,
@@ -194,7 +196,7 @@ import {
   formatDuration2,
   formatBytes2,
   SelectionAction2
-} from "./chunk-8991x2th.js";
+} from "./chunk-4sskh0sk.js";
 import {
   useCopy2,
   CopyButton2
@@ -651,6 +653,7 @@ export {
   CardTitle2 as CardTitle,
   Checkbox2 as Checkbox,
   ChoiceTable2 as ChoiceTable,
+  CodeBlock2 as CodeBlock,
   Collapsible2 as Collapsible,
   CollapsibleContent2 as CollapsibleContent,
   CollapsibleTrigger2 as CollapsibleTrigger,
@@ -1015,6 +1018,7 @@ export {
   buttonVariants2 as buttonVariants,
   claimAudioPlayback2 as claimAudioPlayback,
   cn2 as cn,
+  codeBlockVariants2 as codeBlockVariants,
   collectLayoutViolations2 as collectLayoutViolations,
   createToastManager2 as createToastManager,
   formatBytes2 as formatBytes,

@@ -87,6 +87,8 @@ export { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbP
 export { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants } from "./components/ButtonGroup.js";
 export { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMedia } from "./components/Empty.js";
 export { Progress, ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue } from "./components/Progress.js";
+export { CodeBlock, codeBlockVariants } from "./components/CodeBlock.js";
+export type { CodeBlockProps } from "./components/CodeBlock.js";
 export { Collapsible, CollapsibleTrigger, CollapsibleContent } from "./components/Collapsible.js";
 export { Spinner } from "./components/Spinner.js";
 export { Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption, TableColumnGroup, TableColumn, } from "./components/Table.js";

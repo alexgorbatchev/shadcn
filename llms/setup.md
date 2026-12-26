@@ -822,7 +822,7 @@ Run `just preview-site` in this repository to build and serve the complete docum
 
 # Devhost Preview
 
-The routed preview serves Storybook at `shadcn.localhost` through devhost v0.0.14 or newer. The manifest names its services with the bare host labels `shadcn` and `shadcn-snapshots`, and devhost's machine configuration supplies the domain: a custom `domainSuffix` changes the hostname, and a machine enrolled in [remote previews](https://alexgorbatchev.github.io/devhost/stacks/remote-previews/) serves the preview through its relay.
+The routed preview serves Storybook at `shadcn.localhost` through devhost v0.0.33 or newer. The manifest names its services with the bare host labels `shadcn` and `shadcn-snapshots`, and devhost's machine configuration supplies the domain: a custom `domainSuffix` changes the hostname, and a machine enrolled in [remote previews](https://alexgorbatchev.github.io/devhost/stacks/remote-previews/) serves the preview through its relay.
 
 From this repository, start the configured Storybook service:
 
@@ -834,6 +834,8 @@ just run
 
 Open the hostname printed by devhost over HTTPS. The manifest allocates a port automatically and serves Storybook through the shared devhost HTTPS proxy. For local routing, the hostname must resolve to the machine running devhost; `.localhost` names need no DNS setup. The managed Caddy instance must be running (`devhost caddy start`).
 
+After reinstalling dependencies or upgrading Storybook, restart a running preview with `devhost stack restart`, then reload its open tabs. The Storybook server does not pick up replaced packages while it runs.
+
 Storybook binds to IPv4 loopback and allows the configured hostname in both Storybook and Vite. Caddy listens on all interfaces and serves HTTP as well as HTTPS, so the external devbox gateway can reach it. The direct `just storybook` preview remains available on `127.0.0.1:6006`.
 
 # Troubleshooting
@@ -844,6 +846,8 @@ Storybook binds to IPv4 loopback and allows the configured hostname in both Stor
 - **The custom font does not appear**: Install `@fontsource-variable/jetbrains-mono` and import `@alexgorbatchev/shadcn/fonts.css`, or override `--ag-font` with your app's font stack.
 - **Theme controls throw a provider error**: Render components that call `useTheme()` inside the document's `ThemeProvider`.
 - **Docs use an unexpected palette**: Select the desired Theme toolbar option. System uses the saved preview preference when one exists, otherwise the operating system preference. Reload an open preview after its server restarts on a different port.
+- **Storybook reports `No registered service with id "core/review" exists in this environment`**: The server was started before its packages were replaced, so it serves files from two Storybook versions. Restart the preview (`devhost stack restart`, or stop and rerun `just storybook`) and reload the page.
+- **The routed preview is blank with a 502, while `curl` succeeds**: devhost releases before v0.0.33 can fail on browser page loads of Storybook. Upgrade to v0.0.33 or newer, then run `devhost restart`, because stacks keep running on the previous version until then. This restarts every devhost stack on the machine.
 
 # License
 
