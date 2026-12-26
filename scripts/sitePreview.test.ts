@@ -445,10 +445,21 @@ test("keyboard search opens an interactive example with code, imports and the ag
     const save = frame.getByRole("button", { name: "Save changes" });
     await save.waitFor();
     expect(await save.locator("svg").isVisible()).toBe(true);
+    // A tooltip still at its desktop coordinates must not widen the page before it repositions.
+    const resize = await page.evaluateHandle(() => ({
+      overflow: new Promise<number>((resolve) => {
+        window.addEventListener("resize", () => resolve(document.documentElement.scrollWidth - innerWidth), {
+          once: true,
+        });
+      }),
+    }));
     await page.getByRole("tab", { name: "Code" }).click();
     const snippet = await copy(page, "Copy Default");
+    await page.locator('[data-slot="tooltip-content"]').filter({ hasText: "Copied" }).waitFor();
     const desktop = page.viewportSize()!;
     await page.setViewportSize({ width: 390, height: 844 });
+    expect(await resize.evaluate((event) => event.overflow)).toBe(0);
+    await resize.dispose();
     const example = page.getByRole("tabpanel", { name: "Code" }).locator("pre");
     const dimensions = await example.evaluate((block) => {
       const line = parseFloat(getComputedStyle(block).lineHeight);

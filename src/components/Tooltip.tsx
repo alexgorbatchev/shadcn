@@ -60,6 +60,8 @@ function TooltipContent({
     <TooltipPrimitive.Portal container={container} ref={portal.ref}>
       <PortalProvider container={portal.node}>
         <TooltipPrimitive.Positioner
+          // A body portal must not expand the document while the anchor moves on resize.
+          positionMethod={container ? "absolute" : "fixed"}
           dir={direction}
           anchor={anchor}
           align={align}
