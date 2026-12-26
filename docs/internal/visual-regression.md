@@ -1,6 +1,6 @@
 ---
 created_on: 2026-10-14 06:43
-last_modified: 2026-12-02 15:32
+last_modified: 2026-12-26 04:38
 status: current
 ---
 
@@ -8,7 +8,7 @@ status: current
 
 For maintainers, `just test-visual` runs selected Storybook stories tagged `visual` and compares their rendered output with committed PNG baselines. The selection covers Button default, outline, destructive, disabled and loading states; Badge default, success and warning; Card default, small and hero spotlight; Input default, disabled and invalid; and ScrollArea native scrollbars. Add an explicit `tags: ["visual"]` to additional deterministic stories to expand coverage. For another component family, also add its story filename to the `test-visual` recipe in `justfile`; the file filters avoid loading the entire catalog.
 
-Each story runs through `@alexgorbatchev/storybook-test-runner-bun`, including its interaction and accessibility checks before screenshots. The suite captures the final rendered viewport at 1280px and 390px widths, with a 900px viewport height, across light/dark themes and comfortable/compact densities. It includes portal content, waits for fonts, uses reduced motion, disables screenshot animations, and hides carets. The comparator permits zero mismatched pixels.
+Each story runs through `@alexgorbatchev/storybook-test-runner-bun` and completes its interactions before screenshots. The [contrast suite](./accessibility.md) handles text contrast separately. The visual suite captures the final rendered viewport at 1280px and 390px widths, with a 900px viewport height, across light/dark themes and comfortable/compact densities. It includes portal content, waits for fonts, uses reduced motion, disables screenshot animations, and hides carets. The comparator permits zero mismatched pixels.
 
 ## Run and review
 

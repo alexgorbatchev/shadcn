@@ -1,6 +1,6 @@
 ---
 created_on: 2026-10-08 06:13
-last_modified: 2026-11-17 13:21
+last_modified: 2026-12-26 04:36
 status: current
 ---
 
@@ -16,10 +16,10 @@ Standalone Bun/TypeScript React component package with a local Storybook preview
 - Devhost preview: `just run [devhost start flags...]` (requires devhost v0.0.14 or newer; loads `.env.local`, then runs `devhost start` with the given flags, such as `--local`)
 - Format: `just fix`
 - Validate: `just check` (typecheck, lint/format check, prototype coverage, declarations/package build, development/production package rendering, static Storybook build and preview smoke checks, snapshot gallery build)
-- Ordinary test suites: `just test` (prototype, Storybook interactions, native browser, package rendering, and built-preview checks; specialized coverage, contrast, reduced-motion, and visual suites remain separate)
+- Ordinary test suites: `just test` (prototype, Storybook interactions, native browser, package rendering, and built-preview checks). The first run and the first run seven days after a successful full contrast sweep include that sweep. Coverage, reduced-motion, and visual suites remain separate.
 - Package verification: `just test-package` (builds and installs the archive in isolated consumers; checks declarations and development/production rendering)
 - Browser interactions: `just test-stories` (Storybook stories tagged `test` in headless Chromium; accepts file filters and --testNamePattern)
-- Text contrast: `just test-contrast` (all tested stories in Chromium across light/dark themes and comfortable/compact density, plus every other preset at comfortable density; violations fail)
+- Text contrast: `just test-contrast` always runs on demand. A full pass across themes, densities, and presets restarts the seven-day interval for all linked worktrees. Filtered runs leave it unchanged. Violations fail the command.
 - Visual regression: `just test-visual` (selected stories across themes, densities, desktop and mobile widths); review intentional baseline updates with `just test-visual-update` on Ubuntu 24.04
 - Native browser checks: `just test-native` (Chromium checks including Carousel with reduced motion; Drawer also runs in Linux WebKit)
 - Reduced-motion interactions: `just test-reduced-motion` (full Storybook catalog with native reduced-motion preference)

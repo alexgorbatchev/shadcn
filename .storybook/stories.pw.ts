@@ -3,7 +3,7 @@ import { createRequire } from "node:module";
 import { availableParallelism } from "node:os";
 import { expect, test, type Page } from "@playwright/test";
 import { runStories } from "@alexgorbatchev/storybook-test-runner-bun";
-import type axe from "axe-core";
+import { auditStoryContrast } from "./auditStoryContrast";
 import type { PreviewWeb } from "storybook/preview-api";
 import type { ViewportGlobals, ViewportMap } from "storybook/viewport";
 import type { Renderer } from "storybook/internal/types";
@@ -15,34 +15,38 @@ import { createCoverageMap, type CoverageMapData } from "@vitest/istanbul-lib-co
 
 declare global {
   interface Window {
-    axe: typeof axe;
     __coverage__?: CoverageMapData;
   }
 }
 
 const require = createRequire(import.meta.url);
-const axeScriptPath = require.resolve("axe-core/axe.min.js");
 const escapeRegex = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const defaultWorkers =
-  Number(process.env.STORYBOOK_WORKERS) || Math.max(2, Math.min(8, Math.floor(availableParallelism() / 4)));
 const plan = z
   .object({ files: z.array(z.string()), namePattern: z.string().optional(), update: z.boolean() })
   .parse(JSON.parse(process.env.STORYBOOK_TEST_PLAN ?? '{"files":[],"update":false}'));
 const suite = process.env.STORYBOOK_SUITE ?? "stories";
+const isContrast = suite === "contrast";
+const cores = availableParallelism();
+// The contrast sweep runs alone after the interaction suite. Leave headroom for Chromium's renderer processes.
+const defaultWorkers =
+  Number(process.env.STORYBOOK_WORKERS) ||
+  Math.max(2, isContrast ? Math.min(20, Math.floor((cores * 2) / 3)) : Math.min(8, Math.floor(cores / 4)));
 const matrix =
-  suite === "contrast" || suite === "visual"
+  isContrast || suite === "visual"
     ? ["light", "dark"].flatMap((theme) =>
         ["comfortable", "compact"].map((density) => ({ theme, density, preset: DEFAULT_THEME_PRESET })),
       )
     : [{ theme: "dark", density: "comfortable", preset: DEFAULT_THEME_PRESET }];
 // The shadcn preset also changes the font and corners, so it renders every story itself, at one density.
-if (suite === "contrast") {
+if (isContrast) {
   matrix.push(...["light", "dark"].map((theme) => ({ theme, density: "comfortable", preset: "shadcn" })));
 }
 // The remaining presets change colour variables alone, so one comfortable visit to a story measures all of them.
 const colorPresets = THEME_PRESETS.map(({ value }) => value).filter(
   (value) => value !== DEFAULT_THEME_PRESET && value !== "shadcn",
 );
+// Stories can fix their own theme, density or preset. Reuse only successful scans of that same story and layout.
+const audited = new Map<string, "base" | "all-colors">();
 
 for (const { theme, density, preset } of matrix) {
   test(`${suite}: ${theme} ${density}${preset === DEFAULT_THEME_PRESET ? "" : ` ${preset}`}`, async ({
@@ -94,6 +98,8 @@ for (const { theme, density, preset } of matrix) {
     const defaultViewport = { width: 1280, height: suite === "visual" ? 900 : 720 };
     const pageViewport = new WeakMap<Page, { width: number; height: number }>();
     const pageTitle = new WeakMap<Page, string>();
+    const auditKeys = new WeakMap<Page, string>();
+    let scans = 0;
 
     const results = await runStories({
       url: baseURL,
@@ -119,18 +125,17 @@ for (const { theme, density, preset } of matrix) {
             await preview.ready();
             await preview.onUpdateGlobals({ globals });
           },
-          // Automated runs invoke axe-core directly in postVisit so contrast failures fail the test; disable
-          // addon-a11y's redundant afterEach pass that discards its report outside Vitest standalone mode.
+          // Only the dedicated contrast suite runs axe. Keep the addon from repeating its scan after each play.
           { theme, density, preset, a11y: { manual: true } },
         );
-        await page.addScriptTag({ path: axeScriptPath });
+        if (isContrast) await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
       },
       async preVisit(page, story) {
         if (!files.has(story.id)) throw new Error(`Unexpected story selection: ${story.id}`);
         const resetComponentState = pageTitle.get(page) !== undefined && pageTitle.get(page) !== story.title;
         pageTitle.set(page, story.title);
         const target = await page.evaluate(
-          async ({ storyId, reset }) => {
+          async ({ storyId, reset, defaults }) => {
             if (reset) {
               localStorage.clear();
               sessionStorage.clear();
@@ -144,21 +149,24 @@ for (const { theme, density, preset } of matrix) {
             }
             const preview = window.__STORYBOOK_PREVIEW__ as PreviewWeb<Renderer>;
             const loaded = await preview.loadStory({ storyId });
+            const effective = { ...defaults, ...loaded.storyGlobals };
+            const auditKey = JSON.stringify([storyId, effective.theme, effective.density, effective.preset]);
             const viewport: ViewportGlobals["viewport"] = loaded.storyGlobals.viewport;
             const name = typeof viewport === "string" ? viewport : viewport?.value;
-            if (!name) return null;
+            if (!name) return { auditKey, size: null };
             const options: ViewportMap | undefined = loaded.parameters.viewport?.options;
             const styles = options?.[name]?.styles;
             if (!styles) throw new Error(`Missing viewport "${name}" for ${storyId}`);
             const width = Number.parseInt(styles.width, 10);
             const height = Number.parseInt(styles.height, 10);
-            return typeof viewport === "object" && viewport.isRotated
-              ? { width: height, height: width }
-              : { width, height };
+            const size =
+              typeof viewport === "object" && viewport.isRotated ? { width: height, height: width } : { width, height };
+            return { auditKey, size };
           },
-          { storyId: story.id, reset: resetComponentState },
+          { storyId: story.id, reset: resetComponentState, defaults: { theme, density, preset } },
         );
-        const desired = target ?? defaultViewport;
+        if (isContrast) auditKeys.set(page, target.auditKey);
+        const desired = target.size ?? defaultViewport;
         const current = pageViewport.get(page);
         if (!current || current.width !== desired.width || current.height !== desired.height) {
           await page.setViewportSize(desired);
@@ -167,36 +175,17 @@ for (const { theme, density, preset } of matrix) {
         console.log(`Story: ${story.title}: ${story.name}`);
       },
       async postVisit(page, story) {
-        const violations = await page.evaluate(
-          async () =>
-            (
-              await window.axe.run(document.body, {
-                runOnly: { type: "rule", values: ["color-contrast"] },
-              })
-            ).violations,
-        );
-        expect(violations, `${story.title}: ${story.name}: color contrast`).toEqual([]);
-        if (suite === "contrast" && preset === DEFAULT_THEME_PRESET && density === "comfortable") {
-          const failures = await page.evaluate(async (presets) => {
-            const root = document.documentElement;
-            const original = root.dataset.themePreset;
-            const found: string[] = [];
-            for (const value of presets) {
-              root.dataset.themePreset = value;
-              // Components that measure the theme, such as terminal text, react to the attribute and render again.
-              await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-              for (const animation of document.getAnimations())
-                if (animation instanceof CSSTransition) animation.finish();
-              const result = await window.axe.run(document.body, {
-                runOnly: { type: "rule", values: ["color-contrast"] },
-              });
-              for (const { nodes } of result.violations)
-                for (const node of nodes) found.push(`${value}: ${node.html}: ${node.any[0]?.message ?? ""}`);
-            }
-            root.dataset.themePreset = original;
-            return found;
-          }, colorPresets);
-          expect(failures, `${story.title}: ${story.name}: color contrast in the colour presets`).toEqual([]);
+        if (isContrast) {
+          const key = auditKeys.get(page);
+          if (!key) throw new Error(`Missing contrast settings for ${story.id}`);
+          const prior = audited.get(key);
+          const presets = preset === DEFAULT_THEME_PRESET && density === "comfortable" ? colorPresets : [];
+          if (!prior || (prior === "base" && presets.length)) {
+            const audit = await auditStoryContrast(page, presets);
+            scans += audit.scans;
+            expect(audit.failures, `${story.title}: ${story.name}: color contrast`).toEqual([]);
+            audited.set(key, presets.length ? "all-colors" : "base");
+          }
         }
         if (suite === "visual") {
           await page.evaluate(() => document.fonts.ready);
@@ -232,7 +221,8 @@ for (const { theme, density, preset } of matrix) {
       },
       launchOptions: { ignoreDefaultArgs: suite === "visual" ? ["--hide-scrollbars"] : [] },
     });
-    expect(results.length).toBeGreaterThan(0);
+    expect(results.map(({ story }) => story.id).sort()).toEqual(entries.map(({ id }) => id).sort());
+    if (isContrast) console.log(`Contrast: ${scans} scans across ${entries.length} stories`);
     for (const result of results)
       expect.soft(result.error, `${result.story.title}: ${result.story.name}`).toBeUndefined();
     if (coverage) {

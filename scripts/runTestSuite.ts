@@ -1,45 +1,10 @@
-import { runTestCommand } from "./runTestCommand";
+import { createTestStages } from "./createTestStages";
+import { withTestController } from "./runTestCommand";
+import { runStorybookTests } from "./runStorybookTests";
 
-interface IStageResult {
-  name: string;
-  durationMs: number;
-}
-
-const controller = new AbortController();
-const cancel = () => controller.abort();
-process.on("SIGINT", cancel);
-process.on("SIGTERM", cancel);
-
-async function runStage(name: string, command: string[], env?: NodeJS.ProcessEnv): Promise<IStageResult> {
-  const started = performance.now();
-  console.log(`[${name}] starting...`);
-  try {
-    await runTestCommand(command, {
-      stdio: "pipe",
-      cancelSignal: controller.signal,
-      env,
-    });
-    const durationMs = performance.now() - started;
-    console.log(`[${name}] passed in ${(durationMs / 1000).toFixed(2)}s`);
-    return { name, durationMs };
-  } catch (error) {
-    controller.abort();
-    const durationMs = performance.now() - started;
-    console.error(`[${name}] failed in ${(durationMs / 1000).toFixed(2)}s`);
-    if (error && typeof error === "object") {
-      if ("stdout" in error && typeof error.stdout === "string" && error.stdout.trim()) {
-        console.error(error.stdout);
-      }
-      if ("stderr" in error && typeof error.stderr === "string" && error.stderr.trim()) {
-        console.error(error.stderr);
-      }
-    }
-    throw error;
-  }
-}
-
-const startedAll = performance.now();
-try {
+await withTestController(async (controller) => {
+  const { runStage, parallel } = createTestStages(controller);
+  const startedAll = performance.now();
   // Phase 1: generate LLM docs, run prototype tests (before dist/ exists), and run native browser tests.
   // Keep test-stories after test-native so the two heavy browser suites do not starve each other on shared hosts.
   const llmDocs = runStage("llm-docs", ["bun", "scripts/buildLlmDocs.ts"]);
@@ -69,23 +34,18 @@ try {
     runStage("test-preview", ["bun", "test", "scripts/storybookPreview.test.ts"]),
   );
 
-  const buildPackage = Promise.all([llmDocs, prototypeCli, prototypeVitest]).then(() =>
+  const buildPackage = parallel([llmDocs, prototypeCli, prototypeVitest]).then(() =>
     runStage("build", ["bun", "scripts/build.ts"], { SHADCN_SKIP_LLM_DOCS: "1" }),
   );
-  const sitePipeline = Promise.all([buildPackage, buildStorybook])
+  const sitePipeline = parallel([buildPackage, buildStorybook])
     .then(() => runStage("build-site", ["bun", "scripts/site/buildSite.tsx"], { NODE_ENV: "production" }))
     .then(() => runStage("test-site", ["bun", "test", "scripts/sitePreview.test.ts"]));
 
-  const storiesPipeline = nativeTests.then(() =>
-    runStage("test-stories", ["bun", "scripts/runStorybookTests.ts", "stories"]),
-  );
-  const packagePipeline = Promise.all([buildPackage, nativeTests]).then(() =>
+  const storiesPipeline = nativeTests.then(() => runStorybookTests("ordinary", [], runStage));
+  const packagePipeline = parallel([buildPackage, nativeTests]).then(() =>
     runStage("test-package", ["bun", "scripts/runPackageTests.ts"]),
   );
 
-  await Promise.all([storiesPipeline, previewPipeline, packagePipeline, sitePipeline]);
+  await parallel([storiesPipeline, previewPipeline, packagePipeline, sitePipeline]);
   console.log(`All test suites passed in ${((performance.now() - startedAll) / 1000).toFixed(2)}s`);
-} finally {
-  process.removeListener("SIGINT", cancel);
-  process.removeListener("SIGTERM", cancel);
-}
+});

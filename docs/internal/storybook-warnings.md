@@ -1,6 +1,6 @@
 ---
 created_on: 2026-10-21 16:03
-last_modified: 2026-12-25 10:33
+last_modified: 2026-12-26 04:37
 status: current
 ---
 
@@ -21,7 +21,7 @@ The native ThreadList's Cancel Rename interaction exercises focused-input teardo
 Run all rename, search, archive, and delete scenarios:
 
 ```sh
-just test-stories --project storybook src/components/stories/assistant-ui/native/conversations/ThreadList.stories.tsx
+just test-stories src/components/stories/assistant-ui/native/conversations/ThreadList.stories.tsx
 ```
 
 The focused regression is `--testNamePattern 'Cancel Rename'`. Removing the blur-path fix makes that test fail with React's unawaited synchronous `act` warning. This reproduces in a single story; it differs from [Storybook's separate multi-file act-environment issue](https://github.com/storybookjs/storybook/pull/34999).

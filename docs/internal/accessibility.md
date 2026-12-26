@@ -1,29 +1,39 @@
 ---
 created_on: 2026-10-09 11:00
-last_modified: 2026-12-25 09:42
+last_modified: 2026-12-26 04:37
 status: current
 ---
 
 # Storybook contrast tests
 
-For contributors checking the component catalog, Storybook runs axe-core's `color-contrast` rule against rendered browser content. Violations fail story tests and appear in the Accessibility panel. The rule checks WCAG 2.2 AA text contrast: at least 4.5:1 for ordinary text and 3:1 for large text. See [Deque's rule documentation](https://dequeuniversity.com/rules/axe/4.14/color-contrast).
+The contrast suite runs axe-core's `color-contrast` rule against rendered browser content. Violations fail the sweep and appear in Storybook's Accessibility panel. The rule checks WCAG 2.2 AA text contrast of at least 4.5:1 for ordinary text and 3:1 for large text. See [Deque's rule documentation](https://dequeuniversity.com/rules/axe/4.14/color-contrast).
 
-## Run the catalog
+## Weekly checks
+
+`just test` runs the full sweep after Storybook interactions when there is no previous success or at least seven days have elapsed. Both stages use the same preview build. Between sweeps the command prints the next due time. Nothing runs in the background.
+
+The ignored file `.state/contrast-last-success` in the primary checkout stores the UTC completion time. Linked worktrees share it. Separate clones have their own schedules. A missing, invalid, or future timestamp makes the next run due. Only a successful full sweep updates the file. If a weekly sweep fails, the next `just test` retries it.
+
+`just test-stories`, coverage, reduced motion, and visual regression runs skip the per-story axe scan. The Accessibility panel and the focused accessibility checks in native and preview tests remain available independently.
+
+## Run the catalog on demand
+
+Run a full sweep immediately and restart the weekly interval on success.
 
 ```sh
 just test-contrast
 ```
 
-The command uses headless Chromium through `@alexgorbatchev/storybook-test-runner-bun`, with native reduced-motion preference to measure settled content. It runs all stories tagged `test` in light and dark themes, each at comfortable and compact density with the `default` preset, and at comfortable density with the `shadcn` preset. The remaining presets change color variables alone, so the comfortable `default` visit to each story switches through them and repeats the scan for each instead of rendering the story again. Story-specific globals and component density overrides still apply. The command builds an unminified development-mode static test preview for full-catalog runs (or starts a Storybook dev server with a per-suite dependency cache for filtered runs). Each configuration runs parallel workers that reuse one page per worker with state reset between components, while keeping InputGroup and Table in one serial suite because they use Chromium's shared native clipboard. The regular and reduced-motion interaction suites retain their existing browser preferences. Axe runs after each play and fails the command on contrast violations; the Accessibility panel retains its own audit.
+The command uses headless Chromium through `@alexgorbatchev/storybook-test-runner-bun`, with native reduced-motion preference to measure settled content. It runs all stories tagged `test` in light and dark themes, each at comfortable and compact density with the `default` preset, and at comfortable density with the `shadcn` preset. The remaining presets change color variables alone, so the comfortable `default` visit switches through them on the rendered page. When a story pins its own theme, density, or preset, identical settings can occur more than once. Each play still runs. The sweep reuses successful measurements only within that story for settings already covered.
 
-For a focused run:
+Full runs use an unminified development-mode static preview. A file filter starts a Storybook dev server with a per-suite dependency cache. Workers reuse one page each and reset state between components. InputGroup and Table run serially because they use Chromium's shared clipboard. Set `STORYBOOK_WORKERS` to override the contrast worker count, which defaults to two thirds of available CPUs, with a minimum of two and a maximum of twenty.
+
+File and name filters leave the weekly timestamp unchanged.
 
 ```sh
 just test-contrast src/components/stories/actions/Button.stories.tsx
 just test-contrast src/components/stories/overlays/Drawer.stories.tsx --testNamePattern Open
 ```
-
-The regular `just test-stories` suite, included in `just test`, also checks contrast using the preview's default globals. `just check` checks types, formatting, package rendering, and the static Storybook build; run `just test-contrast` separately for the complete contrast matrix.
 
 ## Inspect results in Storybook
 
