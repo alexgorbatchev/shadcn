@@ -22,6 +22,7 @@ Applies to Storybook setup, Vite/Vitest configurations, preview plugins, Docs th
 - Storybook Docs has an independent theme. Keep `ThemedDocsContainer` connected to theme globals and the shared preview preference through Storybook's native Docs theme API; validate Docs backgrounds as well as story canvases.
 - Scope TypeScript docgen to component source; preview infrastructure and stories are not public component APIs.
 - Direct Storybook CLI invocations require `just llm-docs` first because `.cache/llm-docs-public/` stages `llms.txt` for Storybook's static-directory API. Documented preview commands generate it automatically.
+- After replacing packages in a checkout whose preview is running (`bun install`, a dependency upgrade, or a merge that changes `bun.lock`), restart that preview and load its root page in a browser. The running server mixes old and new Storybook files, and the manager fails with `No registered service with id "core/review"`, while `devhost stack info` still reports it ready.
 
 ## Vitest browser-test isolation
 

@@ -28,7 +28,7 @@ Load the owning guide before modifying or operating the affected subsystem:
 - Setup: `just setup` (locked dependencies, Chromium and WebKit, devhost check)
 - Preview: `just storybook` (loopback port 6006, no automatic browser launch)
 - Snapshot gallery: `just snapshots` (saved baselines, grouped by component, with virtual scrolling)
-- Devhost preview: `just run [devhost start flags...]` (requires devhost v0.0.14 or newer; loads `.env.local`, then runs `devhost start` with the given flags, such as `--local`)
+- Devhost preview: `just run [devhost start flags...]` (requires devhost v0.0.33 or newer; loads `.env.local`, then runs `devhost start` with the given flags, such as `--local`)
 - Format: `just fix`
 - Validate: `just check` (typecheck, lint/format/unused check, prototype coverage, declarations/package build, development/production package rendering, static site and Storybook build with preview smoke checks, snapshot gallery build)
 - Ordinary test suites: `just test` (prototype, Storybook interactions, native browser, package rendering, and built-preview checks). The first run and the first run seven days after a successful full contrast sweep include that sweep. Coverage, reduced-motion, and visual suites remain separate.
