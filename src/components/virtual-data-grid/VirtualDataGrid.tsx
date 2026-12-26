@@ -118,32 +118,38 @@ function revealRow(viewport: HTMLElement, row: HTMLElement, focus: boolean): (()
   };
 
   keepInView();
-  if (!focus) return undefined;
-  row.focus({ preventScroll: true });
+  if (focus) row.focus({ preventScroll: true });
   const table = row.closest("table");
-  if (row.ownerDocument.activeElement !== row || !table) return undefined;
+  const target = row.ownerDocument.activeElement;
+  if (!table || (focus && target !== row)) return undefined;
 
   // Virtual row measurements can change the spacers and adjust scrollTop after
-  // the jump. Keep the keyboard target visible until the user takes over.
+  // the jump. Follow a focused row until the user takes over. A sort leaves
+  // focus on its control, so release the row once measurements settle.
   const input = new AbortController();
   let frame = 0;
+  let settled = 0;
   const schedule = (): void => {
+    cancelAnimationFrame(settled);
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      if (row === row.ownerDocument.activeElement) keepInView();
+      if (target !== row.ownerDocument.activeElement || !row.isConnected) return stop();
+      keepInView();
+      if (!focus) settled = requestAnimationFrame(stop);
     });
   };
   const observer = new ResizeObserver(schedule);
   const stop = (): void => {
     cancelAnimationFrame(frame);
+    cancelAnimationFrame(settled);
     observer.disconnect();
     input.abort();
   };
   for (const event of ["wheel", "pointerdown", "touchstart", "keydown"]) {
     viewport.addEventListener(event, stop, { signal: input.signal, passive: true, capture: true });
   }
-  row.addEventListener("blur", stop, { signal: input.signal });
+  target?.addEventListener("blur", stop, { signal: input.signal });
   viewport.addEventListener("scroll", schedule, { signal: input.signal, passive: true });
   observer.observe(table);
   return stop;
