@@ -1223,3 +1223,13 @@ test("standalone voice orb preview renders its accessible GPU surface", async ()
     },
   );
 }, 30_000);
+
+test("dock examples keep the chosen width during the example and start fresh on reload", async () => {
+  for (const story of ["dock", "dock-opens-at-default-width"]) {
+    await checkStory(`alexgorbatchev-shadcn-components-layout-splitview--${story}`, async (page) => {
+      await waitForStory(page);
+      await page.reload();
+      await waitForStory(page);
+    });
+  }
+}, 20_000);

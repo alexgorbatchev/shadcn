@@ -11,6 +11,7 @@ import {
   XIcon,
 } from "lucide-react";
 import { useId, useRef, useState } from "react";
+import type { LayoutStorage } from "react-resizable-panels";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { SplitView } from "../../resizable/SplitView";
@@ -18,6 +19,18 @@ import { Button } from "../../Button";
 import { Field, FieldGroup, FieldLabel } from "../../Field";
 import { Input } from "../../Input";
 import { Switch } from "../../Switch";
+
+// A story can remount its panels, but reloading it should start with the documented width.
+function createLayoutStorage(onSave?: () => void): LayoutStorage {
+  const values = new Map<string, string>();
+  return {
+    getItem: (key) => values.get(key) ?? null,
+    setItem: (key, value) => {
+      values.set(key, value);
+      onSave?.();
+    },
+  };
+}
 
 const meta: Meta<typeof SplitView> = {
   title: "@alexgorbatchev/shadcn/components/layout/SplitView",
@@ -31,7 +44,7 @@ const meta: Meta<typeof SplitView> = {
     defaultSidebarSize: 220,
   },
   render: function Example(args) {
-    const key = useId();
+    const [storage] = useState(createLayoutStorage);
     const [isVisible, setVisible] = useState(true);
     return (
       <div className="flex w-[900px] max-w-full flex-col gap-4">
@@ -40,7 +53,7 @@ const meta: Meta<typeof SplitView> = {
           {isVisible ? "Hide panels" : "Show panels"}
         </Button>
         {isVisible && (
-          <SplitView {...args} storageKey={key} sidebar={<h2>Navigation heading</h2>}>
+          <SplitView {...args} storage={storage} sidebar={<h2>Navigation heading</h2>}>
             <h2>Content heading</h2>
             <p>Resizable content</p>
           </SplitView>
@@ -83,15 +96,8 @@ export const Persistent: Story = {
 export const ExternalStorage: Story = {
   render: function Example(args) {
     const visibilityToggle = useRef<HTMLButtonElement>(null);
-    const [values] = useState(() => new Map<string, string>());
     const [isSaved, setSaved] = useState(false);
-    const [storage] = useState(() => ({
-      getItem: (key: string) => values.get(key) ?? null,
-      setItem: (key: string, value: string) => {
-        values.set(key, value);
-        setSaved(true);
-      },
-    }));
+    const [storage] = useState(() => createLayoutStorage(() => setSaved(true)));
     const [isVisible, setVisible] = useState(true);
     return (
       <div className="flex w-[900px] max-w-full flex-col gap-4">
@@ -235,11 +241,12 @@ export const ToggleTrailingSidebar: Story = {
 export const StatefulPanels: Story = {
   render: function Example(args) {
     const key = useId();
+    const [storage] = useState(createLayoutStorage);
     return (
       <div className="w-[900px] max-w-full">
         <SplitView
           {...args}
-          storageKey={key}
+          storage={storage}
           sidebar={
             <FieldGroup>
               <Field>
@@ -285,7 +292,7 @@ export const StatefulPanels: Story = {
 /** A trailing dock: no divider while closed, bounded widths, and Expand to its maximum and back. */
 export const Dock: Story = {
   render: function Example(args) {
-    const key = useId();
+    const [storage] = useState(createLayoutStorage);
     const [open, setOpen] = useState(false);
     const [expanded, setExpanded] = useState(false);
     return (
@@ -302,7 +309,7 @@ export const Dock: Story = {
         </div>
         <SplitView
           {...args}
-          storageKey={key}
+          storage={storage}
           sidebarLabel="Dock"
           resizeLabel="Resize dock"
           sidebarPosition="end"
@@ -444,7 +451,7 @@ export const NarrowStrip: Story = {
 /** Expand raises a narrow strip to `maxStripSize`; turning it off restores the height it had. */
 export const NarrowStripExpand: Story = {
   render: function Example(args) {
-    const key = useId();
+    const [storage] = useState(createLayoutStorage);
     const [expanded, setExpanded] = useState(false);
     return (
       <div className="flex h-96 w-[600px] max-w-full flex-col gap-2">
@@ -454,7 +461,7 @@ export const NarrowStripExpand: Story = {
         </Button>
         <SplitView
           {...args}
-          storageKey={key}
+          storage={storage}
           sidebarLabel="Tags"
           resizeLabel="Resize tags"
           sidebarPosition="end"
@@ -487,7 +494,7 @@ export const NarrowStripExpand: Story = {
 /** A dock closed while its workspace was still narrow opens at its default width once there is room. */
 export const DockOpensAtDefaultWidth: Story = {
   render: function Example(args) {
-    const key = useId();
+    const [storage] = useState(createLayoutStorage);
     const [open, setOpen] = useState(false);
     const [isWideFrame, setWideFrame] = useState(false);
     return (
@@ -505,7 +512,7 @@ export const DockOpensAtDefaultWidth: Story = {
         <div className={isWideFrame ? "h-80 w-[1000px] max-w-full" : "h-80 w-[300px] max-w-full"}>
           <SplitView
             {...args}
-            storageKey={key}
+            storage={storage}
             sidebarLabel="Dock"
             resizeLabel="Resize dock"
             sidebarPosition="end"
