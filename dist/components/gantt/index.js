@@ -13,20 +13,20 @@ import {
   DragSource2,
   DropTarget2,
   Kanban2
-} from "../../chunk-2csdnryv.js";
+} from "../../chunk-zbc1xpk8.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-zx239exx.js";
-import"../../chunk-r4m2rwnx.js";
-import"../../chunk-sngtcwn2.js";
+import"../../chunk-7ny0vyek.js";
+import"../../chunk-8ssktt4b.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-y27kesza.js";
+import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-6n9kxzc2.js";
+} from "../../chunk-s38pbnez.js";
 import {
   OptionSelect2
-} from "../../chunk-3tpft7ym.js";
+} from "../../chunk-km2wp3jt.js";
 import {
   Table2,
   TableHeader2,
@@ -37,7 +37,7 @@ import {
   TableColumnGroup2,
   TableColumn2
 } from "../../chunk-73ywqgs0.js";
-import"../../chunk-7rgee5rs.js";
+import"../../chunk-5mydsjp3.js";
 
 // src/components/gantt/Gantt.tsx
 import { useId, useState } from "react";
@@ -148,7 +148,7 @@ function Gantt({
                 "aria-label": label,
                 layout: "fixed",
                 scrollContainer: "parent",
-                className: "[--gantt-task-width:min(224px,45cqw)]",
+                className: "border-separate border-spacing-0 border-border [--gantt-task-width:min(224px,45cqw)] group-data-has-overflow-x/timeline:border-b",
                 style: { minWidth: `calc(${TASK_COLUMN_WIDTH} + ${days * width}px)` },
                 children: [
                   /* @__PURE__ */ jsxs(TableColumnGroup2, {
@@ -163,18 +163,19 @@ function Gantt({
                     ]
                   }),
                   /* @__PURE__ */ jsx(TableHeader2, {
+                    className: "[&_tr>*]:border-b",
                     children: /* @__PURE__ */ jsxs(TableRow2, {
                       children: [
                         /* @__PURE__ */ jsx(TableHead2, {
                           scope: "col",
-                          className: "sticky start-0 z-20 bg-card",
+                          className: "sticky start-0 z-20 border-e border-border bg-card",
                           children: "Task"
                         }),
-                        ticks.map(({ date }, index) => /* @__PURE__ */ jsx(TableHead2, {
+                        ticks.map(({ date, span }) => /* @__PURE__ */ jsx(TableHead2, {
                           scope: "col",
-                          colSpan: isLastTickCut && index === ticks.length - 1 ? 2 : undefined,
+                          colSpan: span < tickDays ? 2 : undefined,
                           textAlign: hasWeeks ? "start" : "center",
-                          className: cn2("border-s border-border text-xs", hasWeeks ? "px-1" : "px-0"),
+                          className: cn2("border-border text-xs", span === tickDays && "border-e", hasWeeks ? "px-1" : "px-0"),
                           children: hasWeeks ? /* @__PURE__ */ jsx(TickLabel, {
                             date,
                             format: tickFormat
@@ -186,7 +187,7 @@ function Gantt({
                         }, date.toISOString())),
                         !isLastTickCut && /* @__PURE__ */ jsx(TableCell2, {
                           "aria-hidden": "true",
-                          className: "border-s border-border px-1 py-0 text-xs font-medium text-muted-foreground",
+                          className: "px-1 py-0 text-xs font-medium text-muted-foreground",
                           children: hasWeeks && /* @__PURE__ */ jsx(TickLabel, {
                             date: addDays(start, days),
                             format: tickFormat
@@ -196,6 +197,7 @@ function Gantt({
                     })
                   }),
                   /* @__PURE__ */ jsxs(TableBody2, {
+                    className: "[&_tr:not(:last-child)>*]:border-b",
                     children: [
                       tasks.map((task) => {
                         const offset = differenceInCalendarDays(new TZDate(task.start, timeZone), start);
@@ -206,7 +208,7 @@ function Gantt({
                           children: [
                             /* @__PURE__ */ jsx(TableHead2, {
                               scope: "row",
-                              className: "sticky start-0 z-10 bg-card",
+                              className: "sticky start-0 z-10 border-e border-border bg-card",
                               children: /* @__PURE__ */ jsxs("div", {
                                 className: "flex items-center gap-1 @max-[25rem]:flex-wrap @max-[25rem]:py-1",
                                 children: [
@@ -250,26 +252,22 @@ function Gantt({
                             }),
                             /* @__PURE__ */ jsx(TableCell2, {
                               colSpan: ticks.length,
-                              className: "p-0",
+                              className: "relative h-[calc(var(--ag-control-h)+16px)] p-0",
                               children: /* @__PURE__ */ jsxs("div", {
-                                className: "relative h-[calc(var(--ag-control-h)+16px)]",
-                                style: { width: days * width },
+                                className: "absolute inset-0 grid",
+                                style: { gridTemplateColumns: `repeat(${days},${width}px)` },
                                 children: [
-                                  /* @__PURE__ */ jsx("div", {
-                                    className: "absolute inset-0 grid",
-                                    style: { gridTemplateColumns: `repeat(${days},${width}px)` },
-                                    children: dates.map((date, index) => /* @__PURE__ */ jsx(DropTarget2, {
-                                      "data-date": format(date, "yyyy-MM-dd"),
-                                      accept: [type],
-                                      canDrop: (item) => Boolean(onTaskChange) && typeof item.data === "string" && tasks.some((candidate) => candidate.id === item.data),
-                                      onDrop: (item) => {
-                                        const source = tasks.find((candidate) => candidate.id === item.data);
-                                        if (source)
-                                          shift(source, differenceInCalendarDays(date, new TZDate(source.start, timeZone)));
-                                      },
-                                      className: cn2("border-border data-over:bg-accent", index % tickDays === 0 && "border-s")
-                                    }, date.toISOString()))
-                                  }),
+                                  dates.map((date, index) => /* @__PURE__ */ jsx(DropTarget2, {
+                                    "data-date": format(date, "yyyy-MM-dd"),
+                                    accept: [type],
+                                    canDrop: (item) => Boolean(onTaskChange) && typeof item.data === "string" && tasks.some((candidate) => candidate.id === item.data),
+                                    onDrop: (item) => {
+                                      const source = tasks.find((candidate) => candidate.id === item.data);
+                                      if (source)
+                                        shift(source, differenceInCalendarDays(date, new TZDate(source.start, timeZone)));
+                                    },
+                                    className: cn2("border-border data-over:bg-accent", (index + 1) % tickDays === 0 && "border-e")
+                                  }, date.toISOString())),
                                   right > left && /* @__PURE__ */ jsxs(DragSource2, {
                                     type,
                                     data: task.id,
@@ -290,7 +288,7 @@ function Gantt({
                                       if (viewport && taskColumn)
                                         revealTimelineBar(viewport, taskColumn, bar);
                                     },
-                                    className: "group/gantt-bar absolute inset-y-0 my-auto overflow-clip border border-input p-0 text-xs focus-visible:border-input focus-visible:ring-0 data-dragging:opacity-50",
+                                    className: "group/gantt-bar absolute inset-y-0 my-auto min-h-[calc(1lh+12px)] overflow-clip border border-input p-0 text-xs focus-visible:border-input focus-visible:ring-0 data-dragging:opacity-50",
                                     style: { insetInlineStart: left * width + 2, width: (right - left) * width - 4 },
                                     children: [
                                       task.progress !== undefined && /* @__PURE__ */ jsx("span", {
@@ -305,7 +303,7 @@ function Gantt({
                                         "data-slot": "gantt-bar-focus",
                                         className: "@container/gantt-bar sticky start-(--gantt-task-width) flex h-full w-full max-w-[calc(100cqw-var(--gantt-task-width)-4px)] items-center rounded-xs px-1.5 group-focus-visible/gantt-bar:outline-2 group-focus-visible/gantt-bar:-outline-offset-2 group-focus-visible/gantt-bar:outline-ring forced-colors:group-focus-visible/gantt-bar:outline-[Highlight]",
                                         children: /* @__PURE__ */ jsx("span", {
-                                          className: "hidden min-w-0 truncate @min-[3rem]/gantt-bar:block",
+                                          className: cn2("hidden min-w-0 truncate @min-[3rem]/gantt-bar:block", task.progress !== undefined && "pb-1"),
                                           children: task.title
                                         })
                                       })
@@ -316,7 +314,7 @@ function Gantt({
                             }),
                             /* @__PURE__ */ jsx(TableCell2, {
                               "aria-hidden": "true",
-                              className: cn2("border-border p-0", !isLastTickCut && "border-s")
+                              className: "p-0"
                             })
                           ]
                         }, task.id);
