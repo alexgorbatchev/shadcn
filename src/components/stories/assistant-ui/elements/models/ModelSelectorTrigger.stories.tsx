@@ -28,7 +28,7 @@ export const GhostSmall: Story = {
     const canvas = within(canvasElement);
     await userEvent.tab();
     await userEvent.keyboard("{ArrowUp}");
-    await expect(await canvas.findByRole("combobox", { name: "Model" })).toHaveFocus();
+    await waitFor(() => expect(canvas.getByRole("combobox", { name: "Model" })).toHaveFocus());
   },
 };
 export const MutedLarge: Story = {
