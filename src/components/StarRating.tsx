@@ -1,5 +1,5 @@
 import { AnalyticsButton } from "./analytics/AnalyticsButton.js";
-import { useState, type FocusEvent, type KeyboardEvent, type ReactElement } from "react";
+import { useState, type FocusEvent, type KeyboardEvent, type PointerEvent, type ReactElement } from "react";
 import { Radio } from "@base-ui/react/radio";
 import { RadioGroup } from "./RadioGroup.js";
 import { StarIcon, CircleOffIcon } from "lucide-react";
@@ -44,6 +44,24 @@ function isForeignEnter(event: KeyboardEvent): boolean {
   return event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey;
 }
 
+interface IStarState {
+  star: number;
+  shown: number;
+  /** The rating under the pointer, 0 for Unrated, or null when no rating is previewed. */
+  preview: number | null;
+  disabled: boolean;
+  readOnly: boolean;
+}
+
+/** A preview lights every star up to the pointer; only stars of the current rating are solid. */
+function starColors({ star, shown, preview, disabled, readOnly }: IStarState): string {
+  const isRated = star <= shown;
+  if (disabled) return isRated ? "fill-muted-foreground" : "";
+  if (readOnly) return isRated ? "fill-foreground text-foreground" : "";
+  if (star <= (preview ?? shown)) return isRated ? "fill-primary text-primary" : "text-primary";
+  return isRated ? "fill-muted-foreground" : "";
+}
+
 /** Five stars and Unrated as one radio group; compact density draws it to fit a single-line row. */
 export function StarRating({
   analytics,
@@ -66,6 +84,9 @@ export function StarRating({
   const draft = moved?.from === value ? moved.star : null;
   const setDraft = (star: number | null): void => setMoved(star === null ? null : { from: value, star });
   const shown = isConfirm ? (draft ?? value) : value;
+  const [hovered, setHovered] = useState<number | null>(null);
+  // The group clears the preview, so crossing the gap between two stars does not flicker.
+  const onPointerLeave = (): void => setHovered(null);
   const confirm = (star: number): void => {
     setDraft(null);
     if (star === value) onReselect?.(star);
@@ -88,10 +109,15 @@ export function StarRating({
     "aria-label": star === 0 ? "Unrated" : `${star} ${star === 1 ? "star" : "stars"}`,
     title: star === 0 ? "Clear rating" : `${star} stars`,
     disabled: disabled || readOnly,
+    onPointerEnter: (event: PointerEvent<HTMLElement>): void => {
+      // A tap has no hover, and its preview would outlast the touch.
+      if (event.pointerType !== "touch") setHovered(star);
+    },
     className: cn(
-      "inline-flex shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-primary focus-visible:z-1 focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed data-disabled:cursor-not-allowed",
+      "inline-flex shrink-0 items-center justify-center rounded-sm text-muted-foreground outline-none focus-visible:z-1 focus-visible:ring-(length:--focus-line) focus-visible:ring-focus disabled:cursor-not-allowed data-disabled:cursor-not-allowed",
       ITEM_SIZES[density],
-      readOnly && "hover:text-muted-foreground disabled:cursor-default data-disabled:cursor-default",
+      star === 0 && !readOnly && "hover:text-primary",
+      readOnly && "disabled:cursor-default data-disabled:cursor-default",
     ),
     children:
       star === 0 ? (
@@ -99,18 +125,10 @@ export function StarRating({
       ) : (
         <StarIcon
           aria-hidden="true"
-          className={
-            star <= shown
-              ? cn(
-                  STAR_SIZES[density],
-                  disabled
-                    ? "fill-muted-foreground"
-                    : readOnly
-                      ? "fill-foreground text-foreground"
-                      : "fill-primary text-primary",
-                )
-              : STAR_SIZES[density]
-          }
+          className={cn(
+            STAR_SIZES[density],
+            starColors({ star, shown, preview: hovered, disabled: Boolean(disabled), readOnly }),
+          )}
         />
       ),
   });
@@ -128,6 +146,7 @@ export function StarRating({
         data-density={densityProp}
         className={rootClassName}
         onBlur={onBlur}
+        onPointerLeave={onPointerLeave}
       >
         {stars.map((star, index) => (
           <AnalyticsButton
@@ -172,6 +191,7 @@ export function StarRating({
       className={rootClassName}
       onValueChange={isConfirm ? (next: number) => setDraft(next) : onValueChange}
       onBlur={onBlur}
+      onPointerLeave={onPointerLeave}
     >
       {stars.map((star) => (
         <Radio.Root

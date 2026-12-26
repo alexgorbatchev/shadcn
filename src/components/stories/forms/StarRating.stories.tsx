@@ -173,6 +173,40 @@ export const ConfirmInRowDisabled: Story = {
   },
 };
 
+type StarLook = "lit solid" | "lit outline" | "dim solid" | "dim outline";
+/** How each of the five stars is drawn, told apart from the group's own primary and muted colors. */
+function starLooks(canvas: ReturnType<typeof within>): StarLook[] {
+  const muted = getComputedStyle(canvas.getByRole("radio", { name: "1 star" })).color;
+  return ["1 star", "2 stars", "3 stars", "4 stars", "5 stars"].map((name): StarLook => {
+    const style = getComputedStyle(canvas.getByRole("radio", { name }).querySelector("svg")!);
+    const light = style.color === muted ? "dim" : "lit";
+    return `${light} ${style.fill === "none" ? "outline" : "solid"}`;
+  });
+}
+/** Every star up to the pointer lights up; the stars a lower rating would drop stay solid but dim. */
+export const HoverPreview: Story = {
+  args: { value: 3 },
+  play: async ({ canvasElement, userEvent, args }) => {
+    const canvas = within(canvasElement);
+    const saved: StarLook[] = ["lit solid", "lit solid", "lit solid", "dim outline", "dim outline"];
+    await userEvent.hover(canvas.getByRole("radio", { name: "5 stars" }));
+    await expect(starLooks(canvas)).toEqual(["lit solid", "lit solid", "lit solid", "lit outline", "lit outline"]);
+    await userEvent.hover(canvas.getByRole("radio", { name: "1 star" }));
+    await expect(starLooks(canvas)).toEqual(["lit solid", "dim solid", "dim solid", "dim outline", "dim outline"]);
+    await userEvent.hover(canvas.getByRole("radio", { name: "Unrated" }));
+    await expect(starLooks(canvas)).toEqual(["dim solid", "dim solid", "dim solid", "dim outline", "dim outline"]);
+    await userEvent.unhover(canvas.getByRole("radio", { name: "Unrated" }));
+    await expect(starLooks(canvas)).toEqual(saved);
+    await userEvent.pointer({ keys: "[TouchA]", target: canvas.getByRole("radio", { name: "3 stars" }) });
+    await expect(starLooks(canvas)).toEqual(saved);
+    await expect(args.onValueChange).not.toHaveBeenCalled();
+  },
+};
+export const HoverPreviewInRow: Story = {
+  args: { value: 3, commit: "confirm", focusable: false },
+  play: HoverPreview.play,
+};
+
 function ratingOpacities(canvas: ReturnType<typeof within>): string[] {
   return ["1 star", "2 stars", "3 stars", "5 stars"].map(
     (name) => getComputedStyle(canvas.getByRole("radio", { name })).opacity,
