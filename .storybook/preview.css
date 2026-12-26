@@ -146,6 +146,14 @@
   min-width: 10rem;
 }
 
+#storybook-docs .docblock-argstable td:first-child > [title="Required"] {
+  color: var(--foreground);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  margin-inline-start: 0.125rem;
+}
+
 #storybook-docs .docblock-argstable td:nth-child(2) {
   min-width: 17rem;
 }
@@ -284,10 +292,19 @@
     padding-block-start: 1.75rem;
     text-indent: calc(-1 * var(--name-col));
   }
+  /* Pin the name above both sets of columns without intercepting clicks on the controls below it. */
   #storybook-docs .docblock-argstable td:first-child {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
     white-space: nowrap;
+    pointer-events: none;
+    background: transparent;
   }
-  #storybook-docs .docblock-argstable td:nth-child(2) {
+  #storybook-docs .docblock-argstable td:first-child > span {
+    pointer-events: auto;
+  }
+  #storybook-docs .docblock-argstable td:not(:first-child) {
     padding-block-start: 2.125rem;
   }
   #storybook-docs .docblock-argstable td:nth-child(2) > div {

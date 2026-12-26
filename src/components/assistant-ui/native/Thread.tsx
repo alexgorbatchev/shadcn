@@ -623,9 +623,10 @@ const Composer: FC<{
             <AnalyticsTextarea
               component="Composer"
               className={cn(
-                "aui-composer-input caret-primary placeholder:text-muted-foreground field-sizing-content max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-lg leading-6 outline-none",
+                // WebKit omits vertical padding when sizing an empty field to a wrapped placeholder.
+                "aui-composer-input caret-primary placeholder:text-muted-foreground field-sizing-content max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-lg leading-6 outline-none placeholder-shown:mt-1 placeholder-shown:min-h-9 placeholder-shown:pt-0",
                 canUseInlineLayout &&
-                  "group-data-short-viewport/thread-viewport:@min-[240px]:min-h-control group-data-short-viewport/thread-viewport:@min-[240px]:px-1 group-data-short-viewport/thread-viewport:@min-[240px]:py-0 group-data-short-viewport/thread-viewport:@min-[240px]:text-sm group-data-short-viewport/thread-viewport:@min-[240px]:leading-5",
+                  "group-data-short-viewport/thread-viewport:@min-[240px]:mt-0 group-data-short-viewport/thread-viewport:@min-[240px]:min-h-control group-data-short-viewport/thread-viewport:@min-[240px]:px-1 group-data-short-viewport/thread-viewport:@min-[240px]:py-0 group-data-short-viewport/thread-viewport:@min-[240px]:text-sm group-data-short-viewport/thread-viewport:@min-[240px]:leading-5",
               )}
             />
           }

@@ -1158,6 +1158,17 @@ test("Docs gives the phone preview toolbar readable controls and the page its ow
         height: 1,
       });
       expect(contrast(surface!, border!)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+      const required = page.locator('.docblock-argstable td:first-child [title="Required"]').first();
+      await required.scrollIntoViewIfNeeded();
+      const marker = await required.boundingBox();
+      assert(marker);
+      const sample = await pixelsIn(page, {
+        x: Math.floor(marker.x),
+        y: Math.floor(marker.y),
+        width: Math.ceil(marker.width),
+        height: Math.ceil(marker.height),
+      });
+      expect(Math.max(...sample.map((pixel) => contrast(sample[0]!, pixel)))).toBeGreaterThanOrEqual(4.5);
     }
   } finally {
     await page.close();
@@ -1179,10 +1190,17 @@ test("Docs keeps the two phone value columns together without a sliver of the de
     for (const width of [320, 390, 575]) {
       await page.setViewportSize({ width, height: 810 });
       const edges = await row.evaluate((el) => {
-        const [, description, defaultCell, control] = el.querySelectorAll("td");
+        const [name, description, defaultCell, control] = el.querySelectorAll("td");
         control!.scrollIntoView({ block: "center", inline: "end", behavior: "instant" });
         const view = el.closest('[aria-label="Component properties"]')!.getBoundingClientRect();
         return [
+          ...(innerWidth < 480
+            ? [
+                view.left - name!.firstElementChild!.getBoundingClientRect().left,
+                name!.firstElementChild!.getBoundingClientRect().bottom -
+                  defaultCell!.firstElementChild!.getBoundingClientRect().top,
+              ]
+            : []),
           description!.firstElementChild!.getBoundingClientRect().right - view.left,
           view.left - defaultCell!.getBoundingClientRect().left,
           control!.getBoundingClientRect().right - view.right,
