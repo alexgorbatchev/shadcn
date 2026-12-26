@@ -52,7 +52,7 @@ type AccordionTriggerProps = AccordionPrimitive.Trigger.Props &
      */
     chevronPlacement?: "end" | "inline";
     /**
-     * The first line of the label: its capitals (`cap`, the default), which suits text, or a whole line of 20px (`text`)
+     * The first line of the label: its capitals (`cap`, the default), which suits text, or its whole line (`text`),
      * for a layout of your own, such as a grid with a title and a date, whose lines keep their full height.
      */
     line?: IconSlotLine;
