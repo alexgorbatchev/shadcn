@@ -69,7 +69,7 @@ export function TaskCard({
               <RowIcon>
                 <TriggerChevron />
               </RowIcon>
-              {isRenderable(result) && "Details"}
+              {isRenderable(result) && "Log"}
             </span>
           )}
         </span>

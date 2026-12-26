@@ -1133,6 +1133,90 @@ test("phone comparison controls share their right inset without clipping a label
   }
 }, 30_000);
 
+test("Docs gives the phone preview toolbar readable controls and the page its own color scheme", async () => {
+  assert(browser);
+  const page = await browser.newPage({
+    viewport: { width: 320, height: 810 },
+    colorScheme: "light",
+    reducedMotion: "reduce",
+  });
+  try {
+    for (const theme of ["dark", "light"]) {
+      await page.goto(
+        `${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-overlays-formdialog--docs&globals=theme:${theme}`,
+      );
+      const reload = page.getByRole("button", { name: "Reload story" }).first();
+      await reload.waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe(theme);
+      const box = await reload.boundingBox();
+      assert(box);
+      const [surface, , border] = await pixelsIn(page, {
+        x: Math.round(box.x) - 2,
+        y: Math.round(box.y + box.height / 2),
+        width: 3,
+        height: 1,
+      });
+      expect(contrast(surface!, border!)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+    }
+  } finally {
+    await page.close();
+  }
+}, 20_000);
+
+test("Docs keeps the two phone value columns together without a sliver of the description", async () => {
+  assert(browser);
+  const page = await browser.newPage({ viewport: { width: 320, height: 810 }, reducedMotion: "reduce" });
+  try {
+    await page.goto(`${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-layout-splitview--docs`);
+    const region = page.getByRole("region", { name: "Component properties" });
+    const row = region
+      .getByRole("row")
+      .filter({ has: page.getByRole("cell", { name: "storage", exact: true }) })
+      .first();
+    await row.waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 390, 575]) {
+      await page.setViewportSize({ width, height: 810 });
+      const edges = await row.evaluate((el) => {
+        const [, description, defaultCell, control] = el.querySelectorAll("td");
+        control!.scrollIntoView({ block: "center", inline: "end", behavior: "instant" });
+        const view = el.closest('[aria-label="Component properties"]')!.getBoundingClientRect();
+        return [
+          description!.firstElementChild!.getBoundingClientRect().right - view.left,
+          view.left - defaultCell!.getBoundingClientRect().left,
+          control!.getBoundingClientRect().right - view.right,
+        ];
+      });
+      expect(Math.max(...edges)).toBeLessThanOrEqual(1);
+    }
+  } finally {
+    await page.close();
+  }
+}, 20_000);
+
+test("Docs distinguishes an unset radio group from an explicit choice", async () => {
+  assert(browser);
+  const page = await browser.newPage({ viewport: { width: 320, height: 810 }, reducedMotion: "reduce" });
+  try {
+    await page.goto(
+      `${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-assistant-ui-elements-states-settings-optionlist--docs`,
+    );
+    const pick = page.getByRole("radio", { name: "embedded", exact: true }).first();
+    await pick.waitFor();
+    const row = page
+      .getByRole("row")
+      .filter({ has: page.getByRole("radio", { name: "embedded", exact: true }) })
+      .first();
+    expect(await row.ariaSnapshot()).toContain("No override");
+    await pick.check();
+    await page.locator('input[value="embedded"]:checked').first().waitFor();
+    expect(await row.ariaSnapshot()).not.toContain("No override");
+  } finally {
+    await page.close();
+  }
+}, 20_000);
+
 test("Docs describes theme and storage defaults without printing their implementations", async () => {
   assert(browser);
   const page = await browser.newPage({ reducedMotion: "reduce" });
