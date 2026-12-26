@@ -16,6 +16,19 @@ interface ITestCommandResult {
   exitCode: number | undefined;
 }
 
+export async function withTestController(run: (controller: AbortController) => Promise<void>): Promise<void> {
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  process.on("SIGINT", cancel);
+  process.on("SIGTERM", cancel);
+  try {
+    await run(controller);
+  } finally {
+    process.removeListener("SIGINT", cancel);
+    process.removeListener("SIGTERM", cancel);
+  }
+}
+
 export async function runTestCommand(
   command: string[],
   options: ITestCommandOptions = {},

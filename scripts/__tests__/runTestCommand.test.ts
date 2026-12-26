@@ -1,8 +1,9 @@
-import { expect, test } from "bun:test";
+import { expect, mock, test } from "bun:test";
 import { execa } from "execa";
 import assert from "node:assert/strict";
 import { mkdir, mkdtempDisposable, readdir, stat } from "node:fs/promises";
 import { basename, resolve } from "node:path";
+import { createTestStages } from "../createTestStages";
 import { runTestCommand } from "../runTestCommand";
 import { fixture_testArtifactWriter, fixture_testProcessTree, fixture_testSuiteWaiter } from "./fixtures";
 
@@ -11,6 +12,45 @@ interface IProcessReceipt {
   pid: number;
   scratch: string;
 }
+
+test("a failed parallel stage waits for sibling cleanup and reports the original error", async () => {
+  await mkdir(".tmp", { recursive: true });
+  await using directory = await mkdtempDisposable(resolve(".tmp/validation-stages-"));
+  await Bun.write(`${directory.path}/wait.ts`, fixture_testProcessTree);
+  const ready = Promise.withResolvers<IProcessReceipt>();
+  await using server = Bun.serve({
+    hostname: "127.0.0.1",
+    port: 0,
+    async fetch(request) {
+      ready.resolve(await request.json());
+      return new Response("ready");
+    },
+  });
+  const controller = new AbortController();
+  const output = { log: mock(() => {}), error: mock(() => {}) };
+  const { runStage, parallel } = createTestStages(controller, output);
+  const sibling = runStage("sibling", [
+    process.execPath,
+    `${directory.path}/wait.ts`,
+    "child",
+    server.url.href,
+    directory.path,
+  ]);
+  try {
+    const receipt = await Promise.race([ready.promise, sibling]);
+    assert(receipt);
+    const failure = runStage("failure", [process.execPath, "--eval", "process.exit(7)"]);
+    await expect(parallel([sibling, failure])).rejects.toMatchObject({ exitCode: 7 });
+    expect(output.error).toHaveBeenCalledTimes(1);
+    expect(output.error).toHaveBeenCalledWith(expect.stringContaining("[failure] failed"));
+    expect(() => process.kill(receipt.pid, 0)).toThrow();
+    await expect(stat(receipt.scratch)).rejects.toMatchObject({ code: "ENOENT" });
+    expect(await Bun.file(`${directory.path}/child`).text()).toBe("terminated");
+  } finally {
+    controller.abort();
+    await Promise.allSettled([sibling]);
+  }
+});
 
 test.each([0, 7])("validation isolates temporary artifacts and removes them after exit %s", async (exitCode) => {
   await mkdir(".tmp", { recursive: true });
