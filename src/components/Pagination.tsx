@@ -31,7 +31,7 @@ function PaginationContent({ density, className, ...props }: PaginationContentPr
     <ul
       data-density={density}
       data-slot="pagination-content"
-      className={cn("flex items-center gap-0.5", className)}
+      className={cn("flex items-center gap-1", className)}
       {...props}
     />
   );
@@ -60,7 +60,11 @@ function PaginationLink({
       component="PaginationLink"
       analytics={analytics}
       data-density={density}
-      className={cn(buttonVariants({ variant: "outline", size }), "control-text-trim", className)}
+      className={cn(
+        buttonVariants({ variant: "outline", size }),
+        "control-text-trim data-disabled:focus-visible:ring-2",
+        className,
+      )}
       aria-current={isActive ? "page" : undefined}
       data-slot="pagination-link"
       data-active={isActive}

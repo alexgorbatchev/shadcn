@@ -28,7 +28,10 @@ export const PageAndChat: Story = {
     await expect(button).toHaveFocus();
     await expect(canvas.getByRole("status", { name: "Page interactions" })).toHaveTextContent("Page clicks 1");
     await expect(canvas.getByRole("textbox", { name: "Message input" })).toBeVisible();
-    await expect(canvas.getByRole("separator")).toBeVisible();
+    const handle = canvas.getByRole("separator");
+    await expect(handle).toBeVisible();
+    await expect(handle.querySelector('[data-slot="resizable-handle-grip"]')).toBeVisible();
+    await expect(parseFloat(getComputedStyle(handle, "::before").width)).toBeGreaterThanOrEqual(2);
   },
 };
 

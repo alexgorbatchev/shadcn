@@ -65,9 +65,12 @@ export function TaskCard({
             <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>{elapsed}</span>
           )}
           {canToggle && (
-            <RowIcon>
-              <TriggerChevron />
-            </RowIcon>
+            <span className="inline-flex shrink-0 items-baseline gap-1 text-xs">
+              <RowIcon>
+                <TriggerChevron />
+              </RowIcon>
+              {isRenderable(result) && "Details"}
+            </span>
           )}
         </span>
       </PanelHeader>

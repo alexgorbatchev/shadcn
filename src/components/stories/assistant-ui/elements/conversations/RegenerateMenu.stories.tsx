@@ -1,6 +1,7 @@
 import { within } from "storybook/test";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor } from "storybook/test";
+import { boundaryContrast, minimumBoundaryContrast } from "../../../../../../.storybook/controlBoundary";
 import { RegenerateMenu } from "../../../../assistant-ui/elements/RegenerateMenu.js";
 import { RegenerateMenuFixture } from "../fixtures/nz/RegenerateMenuFixture.js";
 const meta: Meta<typeof RegenerateMenu> = {
@@ -58,6 +59,7 @@ export const EscapeDismissal: Story = {
     const canvas = within(canvasElement);
     const popup = within(canvasElement.ownerDocument.body);
     const trigger = canvas.getByRole("button", { name: "Regenerate with a different model" });
+    await expect(boundaryContrast(trigger)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
     await userEvent.click(trigger);
     await waitFor(() => expect(popup.getByRole("menu")).toBeVisible());
     await userEvent.keyboard("{Escape}");

@@ -1233,3 +1233,52 @@ test("dock examples keep the chosen width during the example and start fresh on 
     });
   }
 }, 20_000);
+
+test("Previous keeps a full focus ring when pressing Enter returns to page one", async () => {
+  await checkStory("alexgorbatchev-shadcn-components-navigation-pagination--default", async (page) => {
+    await page.setViewportSize({ width: 320, height: 540 });
+    await waitForStory(page);
+    await page.getByRole("link", { name: "2", exact: true }).click();
+    await page.keyboard.press("Shift+Tab");
+    await page.keyboard.press("Shift+Tab");
+    const previous = page.getByRole("link", { name: "Go to previous page" });
+    await page.keyboard.press("Enter");
+    expect(await previous.getAttribute("aria-disabled")).toBe("true");
+    expect(await previous.evaluate((link) => link.matches(":focus-visible"))).toBe(true);
+    const rect = await previous.boundingBox();
+    assert(rect);
+    const x = Math.round(rect.x + rect.width / 2);
+    const y = Math.round(rect.y);
+    const [backdrop, outer, inner] = await pixelsIn(page, { x, y: y - 3, width: 1, height: 3 });
+    expect(contrast(outer!, backdrop!)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
+    expect(inner).toEqual(outer);
+  });
+});
+
+test("the comparison names the temporary image and fits the phone preview to its image", async () => {
+  assert(browser);
+  const page = await browser.newPage({ reducedMotion: "reduce", viewport: { width: 575, height: 800 } });
+  try {
+    await page.goto(
+      `${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-data-display-imagecomparison--docs`,
+    );
+    const demo = page.locator(".docs-story").first();
+    const hold = demo.getByRole("button", { name: "Hold to show before" });
+    await hold.waitFor();
+    expect(await hold.innerText()).toBe("Hold to show before");
+    await page.setViewportSize({ width: 320, height: 740 });
+    const image = demo.locator('[data-slot="image-comparison-after"]').first();
+    await image.waitFor();
+    await page.waitForFunction(
+      (node) => node && node.getBoundingClientRect().width <= 240,
+      await image.elementHandle(),
+    );
+    const stage = await demo.locator('[data-slot="image-comparison-stage"]').boundingBox();
+    const frame = await image.boundingBox();
+    assert(stage && frame);
+    expect(frame.width).toBeGreaterThan(210);
+    expect(frame.y - stage.y).toBeLessThan(48);
+  } finally {
+    await page.close();
+  }
+}, 20_000);

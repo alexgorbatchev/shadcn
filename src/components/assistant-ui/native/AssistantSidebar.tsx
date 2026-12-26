@@ -19,7 +19,7 @@ export function AssistantSidebar({ children }: PropsWithChildren): ReactElement 
         <ResizablePanel>{children}</ResizablePanel>
         {!isMobile && (
           <>
-            <ResizableHandle />
+            <ResizableHandle withHandle thickness="strong" />
             <ResizablePanel>
               <Thread />
             </ResizablePanel>

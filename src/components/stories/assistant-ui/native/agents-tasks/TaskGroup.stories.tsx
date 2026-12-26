@@ -6,7 +6,7 @@ const meta: Meta<typeof TaskGroup> = {
   component: TaskGroup,
   title: "@alexgorbatchev/shadcn/components/assistant-ui/native/agents-tasks/TaskGroup",
   tags: ["autodocs", "test"],
-  render: () => <NativeTaskFixture group />,
+  render: () => <NativeTaskFixture group fitContent />,
 };
 export default meta;
 type Story = StoryObj<typeof TaskGroup>;
@@ -14,6 +14,9 @@ export const Paginated: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await waitFor(() => expect(canvas.getByText("6 tasks")).toBeVisible());
+    const first = canvas.getByRole("button", { name: /Inspect service 1/ });
+    const viewport = first.closest('[data-slot="aui_thread-viewport"]')!;
+    await waitFor(() => expect(viewport.scrollHeight).toBeLessThanOrEqual(viewport.clientHeight + 1));
     await expect(canvas.queryByRole("button", { name: /Inspect service 5/ })).not.toBeInTheDocument();
     await userEvent.click(canvas.getByRole("button", { name: "Show 2 more" }));
     await waitFor(() => expect(canvas.getByRole("button", { name: /Inspect service 6/ })).toBeVisible());
@@ -31,25 +34,25 @@ export const ComfortableLight: Story = {
   play: Paginated.play,
 };
 export const Running: Story = {
-  render: () => <NativeTaskFixture group state="running" count={2} />,
+  render: () => <NativeTaskFixture group fitContent state="running" count={2} />,
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(within(canvasElement).getByText("2 tasks · 2 running")).toBeVisible());
   },
 };
 export const Waiting: Story = {
-  render: () => <NativeTaskFixture group state="waiting" count={2} />,
+  render: () => <NativeTaskFixture group fitContent state="waiting" count={2} />,
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(within(canvasElement).getByText("2 tasks · 2 waiting")).toBeVisible());
   },
 };
 export const Failed: Story = {
-  render: () => <NativeTaskFixture group state="failed" count={2} />,
+  render: () => <NativeTaskFixture group fitContent state="failed" count={2} />,
   play: async ({ canvasElement }) => {
     await waitFor(() => expect(within(canvasElement).getByText("2 tasks · 2 failed")).toBeVisible());
   },
 };
 export const SingleTask: Story = {
-  render: () => <NativeTaskFixture group count={1} />,
+  render: () => <NativeTaskFixture group fitContent count={1} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.queryByText("1 tasks")).not.toBeInTheDocument();

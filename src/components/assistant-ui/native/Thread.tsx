@@ -365,9 +365,8 @@ const ThreadRoot: FC<ThreadRootContract> = ({
             <div
               className={cn(
                 "grid grid-cols-[minmax(0,1fr)] items-end",
-                // In a shallow thread the jump action shares a row with the input. Give its space back at the end.
-                !isEmpty &&
-                  "grid-cols-[minmax(0,1fr)_44px] gap-1 group-data-short-viewport/thread-viewport:has-[>button:disabled]:grid-cols-[minmax(0,1fr)]",
+                // Align the composer with the reply. Reserve space for the jump action only while it is visible.
+                !isEmpty && "mx-2 gap-1 has-[>button:enabled]:grid-cols-[minmax(0,1fr)_44px]",
               )}
             >
               <Composer autoFocus={autoFocus} inputRef={composerInputRef} />
@@ -540,7 +539,7 @@ const ThreadScrollToBottom: FC = () => {
         tooltip="Scroll to bottom"
         variant="default"
         hitArea="large"
-        className="mb-2 justify-self-center group-data-short-viewport/thread-viewport:mb-0 group-data-short-viewport/thread-viewport:self-center group-data-short-viewport/thread-viewport:disabled:hidden disabled:invisible"
+        className="mb-2 justify-self-center group-data-short-viewport/thread-viewport:mb-0 group-data-short-viewport/thread-viewport:self-center disabled:hidden"
       >
         <ArrowDownIcon aria-hidden="true" className="size-4 shrink-0" />
       </TooltipIconButton>

@@ -239,10 +239,7 @@ export function ImageComparisonToolbar({
               onContextMenu={(event) => event.preventDefault()}
             >
               <EyeIcon data-icon="inline-start" />
-              {/* Between a phone's stacked rows and a wide stage, the full label would push the group onto its own line. */}
-              <span>
-                Hold<span className="@md:@max-2xl:hidden">{holdLabel.slice("Hold".length)}</span>
-              </span>
+              {holdLabel}
             </Button>
           </div>
         )}

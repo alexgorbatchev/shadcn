@@ -15,6 +15,9 @@ export const Completed: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText(/checked/)).toBeVisible();
+    const header = canvas.getByRole("button", { name: /Inspect service 1/ });
+    await expect(within(header).getByText("Details")).toBeVisible();
+    await expect(header).toHaveAttribute("aria-expanded", "false");
     await userEvent.click(canvas.getByRole("button", { name: /Inspect service 1/ }));
     await expect(canvas.getByText("Inspection completed in the nested agent.")).toBeVisible();
     await userEvent.click(canvas.getByRole("button", { name: /Inspect service 1/ }));

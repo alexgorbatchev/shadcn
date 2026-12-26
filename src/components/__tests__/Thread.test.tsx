@@ -151,6 +151,36 @@ test("tool and action buttons clear the docked composer in a phone thread", asyn
   }
 });
 
+test("the composer lines up with the task cards again after jumping to the latest reply", async () => {
+  await page.viewport(390, 700);
+  const screen = await render(
+    <div style={{ width: 308 }}>
+      <NativeTaskFixture group />
+    </div>,
+  );
+  const input = screen.getByRole("textbox", { name: "Message input" });
+  const viewport = threadViewport(input.element().ownerDocument);
+  const composer = input.element().closest('[data-slot="aui_composer-shell"]')!;
+  const task = screen
+    .getByRole("button", { name: /Inspect service 4/ })
+    .element()
+    .closest('[data-slot="task-card"]')!;
+  const assertAligned = () => {
+    expect(composer.getBoundingClientRect().left).toBeCloseTo(task.getBoundingClientRect().left, 0);
+    expect(composer.getBoundingClientRect().right).toBeCloseTo(task.getBoundingClientRect().right, 0);
+  };
+  await settleScroll(viewport);
+  assertAligned();
+  viewport.scrollTop = 0;
+  const jump = screen.getByRole("button", { name: "Scroll to bottom" });
+  await expect.element(jump).toBeEnabled();
+  expect(jump.element().getBoundingClientRect().left).toBeGreaterThan(composer.getBoundingClientRect().right);
+  await jump.click();
+  await expect.poll(() => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop).toBeLessThanOrEqual(1);
+  await settleScroll(viewport);
+  assertAligned();
+});
+
 test.each(["ltr", "rtl"] as const)("the sixth task is tappable beside the jump control in %s", async (direction) => {
   await page.viewport(390, 700);
   const screen = await render(

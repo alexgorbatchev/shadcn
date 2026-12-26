@@ -8,6 +8,7 @@ import { NativeRuntimeFixture } from "../../helpers.js";
 interface INativeTaskFixtureProps {
   state?: "done" | "failed" | "cancelled" | "waiting" | "running";
   group?: boolean;
+  fitContent?: boolean;
   count?: number;
 }
 const nested = fromThreadMessageLike(
@@ -15,7 +16,12 @@ const nested = fromThreadMessageLike(
   "nested-inspection",
   { type: "complete", reason: "stop" },
 );
-export function NativeTaskFixture({ state = "done", group = false, count }: INativeTaskFixtureProps): ReactElement {
+export function NativeTaskFixture({
+  state = "done",
+  group = false,
+  count,
+  fitContent = false,
+}: INativeTaskFixtureProps): ReactElement {
   const content: ThreadMessageLike["content"] = Array.from({ length: count ?? (group ? 6 : 1) }, (_, index) => ({
     type: "tool-call",
     toolCallId: `task-${index}`,
@@ -35,7 +41,7 @@ export function NativeTaskFixture({ state = "done", group = false, count }: INat
           ? { type: "incomplete", reason: "cancelled" }
           : { type: "complete", reason: "stop" };
   return (
-    <NativeRuntimeFixture initialMessages={[{ role: "assistant", content, status }]}>
+    <NativeRuntimeFixture fitContent={fitContent} initialMessages={[{ role: "assistant", content, status }]}>
       {group ? (
         <Thread autoFocus={false} components={{ TaskGroup }} />
       ) : (

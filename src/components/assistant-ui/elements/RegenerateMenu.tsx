@@ -32,13 +32,15 @@ export function RegenerateMenu({
     <div
       data-testid="RegenerateMenu"
       data-slot="regenerate-menu"
-      className={cn(cn("flex w-full max-w-sm flex-col gap-2"), className)}
+      className={cn("flex w-full max-w-sm flex-col gap-2", className)}
       {...props}
     >
       <DropdownMenu open={open} onOpenChange={(next) => onOpenChange?.(next)}>
         <DropdownMenuTrigger
           disabled={!onOpenChange}
-          render={<Button aria-label="Regenerate with a different model" variant="ghost" size="icon" />}
+          render={
+            <Button aria-label="Regenerate with a different model" variant="outline" size="icon" hitArea="large" />
+          }
         >
           <RefreshCwIcon aria-hidden="true" />
         </DropdownMenuTrigger>

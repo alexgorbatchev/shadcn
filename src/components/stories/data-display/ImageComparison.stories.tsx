@@ -165,6 +165,14 @@ type Story = StoryObj<typeof ImageComparison>;
  * image.
  */
 export const Toggle: Story = {
+  // The screenshots are 16:10. Leave room for the stacked controls and status on a phone.
+  render: (args) => (
+    <div className="@container w-full">
+      <div className="h-[36rem] w-full border border-border @max-md:h-[min(36rem,calc(4rem+6*var(--ag-control-h)+62.5cqi))]">
+        <ImageComparison {...args} />
+      </div>
+    </div>
+  ),
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const afterImage = await findAfterImage(canvas);
