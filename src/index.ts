@@ -248,6 +248,8 @@ export { Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMe
 
 export { Progress, ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue } from "./components/Progress.js";
 
+export { CodeBlock, codeBlockVariants } from "./components/CodeBlock.js";
+export type { CodeBlockProps } from "./components/CodeBlock.js";
 export { Collapsible, CollapsibleTrigger, CollapsibleContent } from "./components/Collapsible.js";
 
 export { Spinner } from "./components/Spinner.js";
