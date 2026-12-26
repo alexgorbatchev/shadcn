@@ -7,11 +7,11 @@ interface IShareMeterProps {
     size?: "default" | "compact";
 }
 declare const TONE_CLASSES: {
-    readonly primary: "bg-primary";
-    readonly success: "bg-success";
-    readonly warning: "bg-warning";
-    readonly destructive: "bg-destructive";
-    readonly muted: "bg-foreground";
+    readonly primary: "bg-track-primary";
+    readonly success: "bg-track-success";
+    readonly warning: "bg-track-warning";
+    readonly destructive: "bg-track-destructive";
+    readonly muted: "bg-track-muted";
 };
 export declare function ShareMeter({ label, percentage, valueText, tone, size, }: IShareMeterProps): JSX.Element;
 export {};

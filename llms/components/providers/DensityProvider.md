@@ -34,23 +34,25 @@ import { Rows3Icon, InfoIcon } from "lucide-react";
 export function Example() {
   return (
     <DensityProvider density="compact">
-      <Button>
-        <Rows3Icon data-icon="inline-start" />
-        Compact control
-      </Button>
-      <Popover>
-        <PopoverTrigger render={<Button />}>
-          <InfoIcon data-icon="inline-start" />
-          Override details
-        </PopoverTrigger>
-        <PopoverContent density="comfortable">
-          <PopoverTitle>Explicit portal density</PopoverTitle>
-          <Button>
-            <Rows3Icon data-icon="inline-start" />
-            Comfortable control
-          </Button>
-        </PopoverContent>
-      </Popover>
+      <div className="flex flex-wrap gap-3">
+        <Button>
+          <Rows3Icon data-icon="inline-start" />
+          Compact control
+        </Button>
+        <Popover>
+          <PopoverTrigger render={<Button />}>
+            <InfoIcon data-icon="inline-start" />
+            Override details
+          </PopoverTrigger>
+          <PopoverContent density="comfortable">
+            <PopoverTitle>Explicit portal density</PopoverTitle>
+            <Button>
+              <Rows3Icon data-icon="inline-start" />
+              Comfortable control
+            </Button>
+          </PopoverContent>
+        </Popover>
+      </div>
     </DensityProvider>
   );
 }
@@ -171,12 +173,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           Compact override
         </Button>
         <DensityProvider density="compact">
-          <Button>
-            <Rows3Icon data-icon="inline-start"/>
-            Nested compact provider
-          </Button>
-          <DensityValueExample />
-          <DensityValueExample density="comfortable" label="Explicit density"/>
+          <div className="flex flex-col gap-control-gap">
+            <Button>
+              <Rows3Icon data-icon="inline-start"/>
+              Nested compact provider
+            </Button>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-sm">
+              <dt className="text-muted-foreground">Provider density</dt>
+              <dd>
+                <DensityValueExample label="Provider density"/>
+              </dd>
+              <dt className="text-muted-foreground">Explicit density</dt>
+              <dd>
+                <DensityValueExample density="comfortable" label="Explicit density"/>
+              </dd>
+            </dl>
+          </div>
         </DensityProvider>
         <Button>
           <Rows3Icon data-icon="inline-start"/>
@@ -224,23 +236,25 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<DensityProvider density="compact">
-      <Button>
-        <Rows3Icon data-icon="inline-start"/>
-        Compact control
-      </Button>
-      <Popover>
-        <PopoverTrigger render={<Button />}>
-          <InfoIcon data-icon="inline-start"/>
-          Override details
-        </PopoverTrigger>
-        <PopoverContent density="comfortable">
-          <PopoverTitle>Explicit portal density</PopoverTitle>
-          <Button>
-            <Rows3Icon data-icon="inline-start"/>
-            Comfortable control
-          </Button>
-        </PopoverContent>
-      </Popover>
+      <div className="flex flex-wrap gap-3">
+        <Button>
+          <Rows3Icon data-icon="inline-start"/>
+          Compact control
+        </Button>
+        <Popover>
+          <PopoverTrigger render={<Button />}>
+            <InfoIcon data-icon="inline-start"/>
+            Override details
+          </PopoverTrigger>
+          <PopoverContent density="comfortable">
+            <PopoverTitle>Explicit portal density</PopoverTitle>
+            <Button>
+              <Rows3Icon data-icon="inline-start"/>
+              Comfortable control
+            </Button>
+          </PopoverContent>
+        </Popover>
+      </div>
     </DensityProvider>)
 }
 ```

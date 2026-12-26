@@ -8,12 +8,13 @@ Source: src/components/stories/forms/Checkbox.stories.tsx
 ## Public imports
 
 ```tsx
-import { Checkbox, Field, FieldContent, FieldLabel, FieldDescription, FieldError, Button, DirectionProvider } from "@alexgorbatchev/shadcn";
+import { Checkbox, Field, FieldContent, FieldLabel, FieldDescription, FieldError, FieldGroup, Button, DirectionProvider } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
+import { RotateCcwIcon, SaveIcon } from "lucide-react";
 import { useId, useState } from "react";
 ```
 
@@ -171,18 +172,41 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: function Render(args) {
+        const id = useId();
         const [result, setResult] = useState("");
         const [isChecked, setIsChecked] = useState(true);
-        return (<form aria-label="Notification form" onReset={() => setIsChecked(true)} onSubmit={(event) => {
+        return (<form aria-label="Notification form" className="flex w-full max-w-md flex-col gap-4" onReset={() => {
+                setIsChecked(true);
+                setResult("");
+            }} onSubmit={(event) => {
                 event.preventDefault();
                 setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
             }}>
-        <Checkbox {...args} aria-label="Submit notifications" name="notifications" value="enabled" checked={isChecked} onCheckedChange={setIsChecked}/>
-        <Checkbox aria-label="Unchecked option" name="omitted"/>
-        <Checkbox aria-label="Explicit unchecked value" name="fallback" uncheckedValue="off"/>
-        <Button type="submit">Save preferences</Button>
-        <Button type="reset">Reset preferences</Button>
-        <output aria-label="Submitted preferences">{result}</output>
+        <FieldGroup>
+          <Field orientation="horizontal">
+            <Checkbox {...args} id={id + "-notifications"} name="notifications" value="enabled" checked={isChecked} onCheckedChange={setIsChecked}/>
+            <FieldLabel htmlFor={id + "-notifications"}>Enable notifications</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Checkbox id={id + "-digest"} name="omitted"/>
+            <FieldLabel htmlFor={id + "-digest"}>Weekly digest</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Checkbox id={id + "-reminders"} name="fallback" uncheckedValue="off"/>
+            <FieldLabel htmlFor={id + "-reminders"}>Event reminders</FieldLabel>
+          </Field>
+        </FieldGroup>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="submit">
+            <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+            Save preferences
+          </Button>
+          <Button type="reset" variant="outline">
+            <RotateCcwIcon aria-hidden="true" data-icon="inline-start"/>
+            Reset preferences
+          </Button>
+        </div>
+        <SubmissionResult label="Submitted preferences" value={result}/>
       </form>);
     }
 }

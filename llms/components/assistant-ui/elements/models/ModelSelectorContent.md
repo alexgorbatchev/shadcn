@@ -40,6 +40,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   // `panel` (the default) is a padded panel 18rem wide. `content` takes the size of its content and adds no padding,
   // for content that brings its own, such as a `Calendar`.
   fit?: "content" | "panel";
+  // Match the field, or open an 18rem panel for a compact trigger. Both fit the available width.
+  popupWidth?: "compact" | "trigger";
   searchable?: boolean;
 }
 ```

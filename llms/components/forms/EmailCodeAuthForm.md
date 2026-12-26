@@ -10,7 +10,14 @@ Source: src/components/stories/forms/EmailCodeAuthForm.stories.tsx
 ## Public imports
 
 ```tsx
+import { ButtonLink } from "@alexgorbatchev/shadcn";
 import { EmailCodeAuthForm } from "@alexgorbatchev/shadcn/input-otp";
+```
+
+## Supporting imports
+
+```tsx
+import { LogInIcon } from "lucide-react";
 ```
 
 ## Component props
@@ -130,8 +137,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         disabled: true,
         title: "Join the workspace",
         description: "Use the address your invitation was sent to.",
-        footer: <a href="#help">Need help?</a>,
-        alternativeActions: <a href="#provider">Continue with provider</a>,
+        footer: (<ButtonLink href="#help" size="inline" variant="link" className="underline">
+        Need help?
+      </ButtonLink>),
+        alternativeActions: (<ButtonLink href="#provider" variant="outline" className="self-start">
+        <LogInIcon aria-hidden="true" data-icon="inline-start"/>
+        Continue with provider
+      </ButtonLink>),
     }
 }
 ```

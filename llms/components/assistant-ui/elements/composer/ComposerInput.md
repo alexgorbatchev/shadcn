@@ -9,22 +9,13 @@ Source: src/components/stories/assistant-ui/elements/composer/ComposerInput.stor
 
 ```tsx
 import { ComposerInput } from "@alexgorbatchev/shadcn/assistant-ui/composer-input";
+import { ComposerBar } from "@alexgorbatchev/shadcn/assistant-ui/composer-bar";
 ```
 
 ## Supporting imports
 
 ```tsx
-import type { KeyboardEvent } from "react";
-```
-
-## React example
-
-```tsx
-import { ComposerInput } from "@alexgorbatchev/shadcn/assistant-ui/composer-input";
-
-export function Example() {
-  return <ComposerInput aria-label="Message" />;
-}
+import { useId, type KeyboardEvent } from "react";
 ```
 
 ## Component props
@@ -47,6 +38,22 @@ ComposerInput
 
 ```tsx
 { "aria-label": "Message", onSubmit: fn() }
+```
+
+## Default render
+
+```tsx
+function Render(args) {
+    const id = useId();
+    return (<div className="flex w-full max-w-lg flex-col gap-1.5">
+        <label htmlFor={id} className="text-sm text-muted-foreground">
+          Message
+        </label>
+        <ComposerBar>
+          <ComposerInput {...args} id={id}/>
+        </ComposerBar>
+      </div>);
+}
 ```
 
 ## Examples

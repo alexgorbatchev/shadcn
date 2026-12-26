@@ -14,7 +14,8 @@ import { InlineEdit, Button } from "@alexgorbatchev/shadcn";
 ## Supporting imports
 
 ```tsx
-import { useState, type ReactElement } from "react";
+import { useState, type ComponentProps, type ReactElement } from "react";
+import { PencilIcon } from "lucide-react";
 ```
 
 ## Component props
@@ -52,8 +53,10 @@ InlineEdit
 ## Default render
 
 ```tsx
-function Example(args, { id }): ReactElement {
+function Example(args, { id, viewMode }): ReactElement {
     const [value, setValue] = useState(args.value);
+    if (viewMode === "docs")
+        return <PlaylistTitle key={args.value} {...args}/>;
     return <InlineEdit key={id} {...args} value={value} onValueChange={setValue}/>;
 }
 ```

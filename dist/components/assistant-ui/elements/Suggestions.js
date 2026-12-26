@@ -1,7 +1,7 @@
 import {
   Suggestions2
-} from "../../../chunk-9ge6wmc1.js";
-import"../../../chunk-6w7x45f2.js";
+} from "../../../chunk-8mhysnf0.js";
+import"../../../chunk-s38pbnez.js";
 import"../../../chunk-x90xmrba.js";
 import"../../../chunk-311evavt.js";
 import"../../../chunk-jpvw9xqy.js";

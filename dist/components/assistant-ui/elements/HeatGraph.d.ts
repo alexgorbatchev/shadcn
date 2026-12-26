@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import { type JSX } from "react";
 import { type DataPoint } from "heat-graph";
 import type { IDensityProps } from "../../../density/types.js";
 interface IHeatGraphProps extends IDensityProps {

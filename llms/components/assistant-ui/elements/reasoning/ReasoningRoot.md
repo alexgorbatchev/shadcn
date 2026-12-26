@@ -46,7 +46,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
   // To render a controlled collapsible, use the `open` prop instead.
   defaultOpen?: boolean;
   // Called right before the disclosure animates, on toggle and on streaming transitions.
-  onAnimationStart?: (((event: BaseUIEvent<AnimationEvent<HTMLDivElement>>) => void) & (() => void));
+  onAnimationStart?: (() => void);
   onOpenChange?: ((open: boolean) => void);
   open?: boolean;
   // Whether the reasoning is currently streaming. While `true` the

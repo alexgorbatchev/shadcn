@@ -8,7 +8,7 @@ Source: src/components/stories/navigation/Pagination.stories.tsx
 ## Public imports
 
 ```tsx
-import { Field, FieldLabel, Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@alexgorbatchev/shadcn";
+import { Field, FieldLabel, Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue, Pagination, PaginationContent, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -53,9 +53,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <Pagination {...args}>
           <PaginationContent>
             <PaginationItem>
-              <PaginationPrevious href="#page-1" onClick={(event) => {
+              <PaginationPrevious href={`#page-${page === 1 ? page : page - 1}`} aria-disabled={page === 1} data-disabled={page === 1 ? "" : undefined} tabIndex={page === 1 ? -1 : undefined} onClick={(event) => {
                 event.preventDefault();
-                setPage(1);
+                if (page !== 1)
+                    setPage(page - 1);
             }}/>
             </PaginationItem>
             {[1, 2, 3].map((number) => (<PaginationItem key={number}>
@@ -67,17 +68,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 </PaginationLink>
               </PaginationItem>))}
             <PaginationItem>
-              <PaginationEllipsis />
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationNext href="#page-3" onClick={(event) => {
+              <PaginationNext href={`#page-${page === 3 ? page : page + 1}`} aria-disabled={page === 3} data-disabled={page === 3 ? "" : undefined} tabIndex={page === 3 ? -1 : undefined} onClick={(event) => {
                 event.preventDefault();
-                setPage(3);
+                if (page !== 3)
+                    setPage(page + 1);
             }}/>
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-        <output aria-label="Current page">{page}</output>
+        <output aria-label="Current page" className="mt-2 block text-center text-sm text-muted-foreground">
+          Page {page} of 3
+        </output>
       </div>);
     }
 }
@@ -93,9 +94,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <Pagination {...args}>
           <PaginationContent>
             <PaginationItem>
-              <PaginationPrevious href="#page-1" onClick={(event) => {
+              <PaginationPrevious href={`#page-${page === 1 ? page : page - 1}`} aria-disabled={page === 1} data-disabled={page === 1 ? "" : undefined} tabIndex={page === 1 ? -1 : undefined} onClick={(event) => {
                 event.preventDefault();
-                setPage(1);
+                if (page !== 1)
+                    setPage(page - 1);
             }}/>
             </PaginationItem>
             {[1, 2, 3].map((number) => (<PaginationItem key={number}>
@@ -107,17 +109,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 </PaginationLink>
               </PaginationItem>))}
             <PaginationItem>
-              <PaginationEllipsis />
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationNext href="#page-3" onClick={(event) => {
+              <PaginationNext href={`#page-${page === 3 ? page : page + 1}`} aria-disabled={page === 3} data-disabled={page === 3 ? "" : undefined} tabIndex={page === 3 ? -1 : undefined} onClick={(event) => {
                 event.preventDefault();
-                setPage(3);
+                if (page !== 3)
+                    setPage(page + 1);
             }}/>
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-        <output aria-label="Current page">{page}</output>
+        <output aria-label="Current page" className="mt-2 block text-center text-sm text-muted-foreground">
+          Page {page} of 3
+        </output>
       </div>);
     },
     args: { density: "compact" }
@@ -184,9 +186,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <Pagination {...args}>
           <PaginationContent>
             <PaginationItem>
-              <PaginationPrevious href="#page-1" onClick={(event) => {
+              <PaginationPrevious href={`#page-${page === 1 ? page : page - 1}`} aria-disabled={page === 1} data-disabled={page === 1 ? "" : undefined} tabIndex={page === 1 ? -1 : undefined} onClick={(event) => {
                 event.preventDefault();
-                setPage(1);
+                if (page !== 1)
+                    setPage(page - 1);
             }}/>
             </PaginationItem>
             {[1, 2, 3].map((number) => (<PaginationItem key={number}>
@@ -198,17 +201,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 </PaginationLink>
               </PaginationItem>))}
             <PaginationItem>
-              <PaginationEllipsis />
-            </PaginationItem>
-            <PaginationItem>
-              <PaginationNext href="#page-3" onClick={(event) => {
+              <PaginationNext href={`#page-${page === 3 ? page : page + 1}`} aria-disabled={page === 3} data-disabled={page === 3 ? "" : undefined} tabIndex={page === 3 ? -1 : undefined} onClick={(event) => {
                 event.preventDefault();
-                setPage(3);
+                if (page !== 3)
+                    setPage(page + 1);
             }}/>
             </PaginationItem>
           </PaginationContent>
         </Pagination>
-        <output aria-label="Current page">{page}</output>
+        <output aria-label="Current page" className="mt-2 block text-center text-sm text-muted-foreground">
+          Page {page} of 3
+        </output>
       </div>);
     },
     decorators: [

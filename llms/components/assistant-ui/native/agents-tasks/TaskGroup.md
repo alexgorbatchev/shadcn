@@ -31,7 +31,7 @@ TaskGroup
 ## Default render
 
 ```tsx
-() => <NativeTaskFixture group/>
+() => <NativeTaskFixture group fitContent/>
 ```
 
 ## Examples
@@ -64,7 +64,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => <NativeTaskFixture group state="running" count={2}/>
+    render: () => <NativeTaskFixture group fitContent state="running" count={2}/>
 }
 ```
 
@@ -72,7 +72,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => <NativeTaskFixture group state="waiting" count={2}/>
+    render: () => <NativeTaskFixture group fitContent state="waiting" count={2}/>
 }
 ```
 
@@ -80,7 +80,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => <NativeTaskFixture group state="failed" count={2}/>
+    render: () => <NativeTaskFixture group fitContent state="failed" count={2}/>
 }
 ```
 
@@ -88,6 +88,6 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => <NativeTaskFixture group count={1}/>
+    render: () => <NativeTaskFixture group fitContent count={1}/>
 }
 ```

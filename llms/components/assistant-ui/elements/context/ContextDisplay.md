@@ -11,6 +11,12 @@ Source: src/components/stories/assistant-ui/elements/context/ContextDisplay.stor
 import { ContextDisplay } from "@alexgorbatchev/shadcn/assistant-ui/context-display";
 ```
 
+## Supporting imports
+
+```tsx
+import { ChartPieIcon } from "lucide-react";
+```
+
 ## Component props
 
 Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
@@ -40,8 +46,11 @@ ContextDisplay
 
 ```tsx
 (args) => (<ContextDisplay {...args}>
-      <ContextDisplay.Trigger aria-label="Context usage">Usage</ContextDisplay.Trigger>
-      <ContextDisplay.Content />
+      <ContextDisplay.Trigger aria-label="Context usage">
+        <ChartPieIcon aria-hidden="true" data-icon="inline-start"/>
+        Usage
+      </ContextDisplay.Trigger>
+      <ContextDisplay.Content side="bottom"/>
     </ContextDisplay>)
 ```
 

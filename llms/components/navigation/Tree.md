@@ -8,15 +8,15 @@ Source: src/components/stories/navigation/Tree.stories.tsx
 ## Public imports
 
 ```tsx
-import { Tree, TreeItem, TreeItemAction, TreeItemDot, TreeItemStatusIcon, useTree, syncDataLoaderFeature, hotkeysCoreFeature, selectionFeature, type TreeItemStatus } from "@alexgorbatchev/shadcn/tree";
-import { Button, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuItem, InlineEdit } from "@alexgorbatchev/shadcn";
+import { Tree, TreeItem, TreeItemAction, TreeItemDot, TreeItemStatusIcon, useTree, syncDataLoaderFeature, hotkeysCoreFeature, selectionFeature, type ItemInstance, type TreeItemStatus } from "@alexgorbatchev/shadcn/tree";
+import { Button, ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuGroup, ContextMenuItem, DropdownMenu, DropdownMenuContent, IconText, InlineEdit, type MenuPoint } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { EllipsisIcon, InfoIcon, PencilIcon, ScanSearchIcon } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 ```
 
 ## Component props

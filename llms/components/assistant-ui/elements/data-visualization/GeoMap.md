@@ -15,6 +15,7 @@ import { GeoMap } from "@alexgorbatchev/shadcn/assistant-ui/geo-map";
 ## Supporting imports
 
 ```tsx
+import { ExpandIcon, MapPinIcon, RefreshCwIcon, XIcon } from "lucide-react";
 import { useState, type ComponentProps, type ReactElement } from "react";
 ```
 
@@ -148,7 +149,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: { height: "fill" },
     decorators: [
-        (Story) => (<div className="h-[480px] w-[520px]" data-scroll="none">
+        (Story) => (<div className="h-[480px] w-full max-w-[520px]" data-scroll="none" data-testid="GeoMapFrame">
         <Story />
       </div>),
     ]

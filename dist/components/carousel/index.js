@@ -6,8 +6,8 @@ import {
   CarouselControls2,
   CarouselPrevious2,
   CarouselNext2
-} from "../../chunk-sanzfjny.js";
-import"../../chunk-6w7x45f2.js";
+} from "../../chunk-zrazma3r.js";
+import"../../chunk-s38pbnez.js";
 import"../../chunk-x90xmrba.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-jpvw9xqy.js";

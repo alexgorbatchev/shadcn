@@ -13,6 +13,12 @@ import { ContextDisplayTrigger } from "@alexgorbatchev/shadcn/assistant-ui/conte
 import { ContextDisplayContent } from "@alexgorbatchev/shadcn/assistant-ui/context-display-content";
 ```
 
+## Supporting imports
+
+```tsx
+import { ChartPieIcon } from "lucide-react";
+```
+
 ## Component props
 
 Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
@@ -40,12 +46,15 @@ ContextDisplayRoot
 ## Default render
 
 ```tsx
-(args) => (<NativeRuntimeFixture initialMessages={[
+(args) => (<NativeRuntimeFixture fitContent initialMessages={[
         { role: "assistant", content: "Complete", metadata: { custom: { usage: { totalTokens: 4500 } } } },
     ]}>
       <ContextDisplayRoot {...args}>
-        <ContextDisplayTrigger aria-label="Context usage">Usage</ContextDisplayTrigger>
-        <ContextDisplayContent />
+        <ContextDisplayTrigger aria-label="Context usage">
+          <ChartPieIcon aria-hidden="true" data-icon="inline-start"/>
+          Usage
+        </ContextDisplayTrigger>
+        <ContextDisplayContent side="bottom"/>
       </ContextDisplayRoot>
     </NativeRuntimeFixture>)
 ```

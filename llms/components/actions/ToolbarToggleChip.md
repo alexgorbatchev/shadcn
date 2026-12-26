@@ -68,7 +68,7 @@ ToolbarToggleChip
 ```tsx
 function Example(args): ReactElement {
     const [pressed, setPressed] = useState<ToggleChipPressed>(args.pressed);
-    return (<Toolbar aria-label="Tags">
+    return (<Toolbar aria-label="Tags" className="flex-wrap">
         <ToolbarToggleChip {...args} pressed={pressed} onPressedChange={(next) => {
             setPressed(next);
             args.onPressedChange(next);
@@ -154,7 +154,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [onlyNew, setOnlyNew] = useState(true);
         const [onlyMine, setOnlyMine] = useState(false);
         const [order, setOrder] = useState("page");
-        return (<Toolbar aria-label="Filter and sort">
+        return (<Toolbar aria-label="Filter and sort" className="flex-wrap">
         <ToolbarToggleChip pressed={onlyNew} onPressedChange={setOnlyNew}>
           New
         </ToolbarToggleChip>

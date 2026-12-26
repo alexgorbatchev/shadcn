@@ -13,6 +13,12 @@ import { ContextDisplayRoot } from "@alexgorbatchev/shadcn/assistant-ui/context-
 import { ContextDisplayContent } from "@alexgorbatchev/shadcn/assistant-ui/context-display-content";
 ```
 
+## Supporting imports
+
+```tsx
+import { ChartPieIcon } from "lucide-react";
+```
+
 ## Default component
 
 ```tsx
@@ -29,8 +35,11 @@ ContextDisplayTrigger
 
 ```tsx
 (args) => (<ContextDisplayRoot modelContextWindow={10000} usage={{ totalTokens: 7500 }}>
-      <ContextDisplayTrigger {...args}/>
-      <ContextDisplayContent />
+      <ContextDisplayTrigger {...args}>
+        <ChartPieIcon aria-hidden="true" data-icon="inline-start"/>
+        {args.children}
+      </ContextDisplayTrigger>
+      <ContextDisplayContent side="bottom"/>
     </ContextDisplayRoot>)
 ```
 

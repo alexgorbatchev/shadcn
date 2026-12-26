@@ -90,7 +90,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { defaultOpen: true },
+    args: { defaultOpen: true, onOpenChange: undefined },
     beforeEach: () => {
         const warnings = spyOn(console, "warn");
         return () => warnings.mockRestore();

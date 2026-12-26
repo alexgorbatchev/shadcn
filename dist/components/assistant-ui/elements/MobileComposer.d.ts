@@ -1,4 +1,4 @@
-import type { JSX, ComponentProps } from "react";
+import { type JSX, type ComponentProps } from "react";
 export declare function MobileComposer({ value, keyboardOpen, running, actions, onAction, onAttach, onValueChange, onSend, onStop, onFocus, ...props }: IMobileComposerProps): JSX.Element;
 interface IMobileComposerProps extends Omit<ComponentProps<"div">, "children" | "className" | "style" | "onFocus"> {
     value: string;

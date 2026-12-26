@@ -286,7 +286,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 setValue("");
                 setInvalid(false);
             }}>
-        <Card className="w-80">
+        <Card className="w-80 max-w-full">
           <CardHeader>
             <CardTitle>Verify your login</CardTitle>
             <CardDescription>Enter the code sent to m@example.com.</CardDescription>
@@ -377,7 +377,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 setValue("");
                 setInvalid(false);
             }}>
-        <Card className="w-80">
+        <Card className="w-80 max-w-full">
           <CardHeader>
             <CardTitle>Verify your login</CardTitle>
             <CardDescription>Enter the code sent to m@example.com.</CardDescription>

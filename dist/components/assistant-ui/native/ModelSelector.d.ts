@@ -13,7 +13,7 @@ import { ModelSelectorSeparator } from "../elements/ModelSelectorSeparator.js";
 import { ModelSelectorItem } from "../elements/ModelSelectorItem.js";
 import { ModelSelectorEffort } from "../elements/ModelSelectorEffort.js";
 export declare const ModelSelector: import("react").NamedExoticComponent<IModelSelectorProps> & {
-    readonly type: ({ searchable, variant, size, align, ...rootProps }: IModelSelectorProps) => ReactElement;
+    readonly type: ({ searchable, variant, size, align, popupWidth, ...rootProps }: IModelSelectorProps) => ReactElement;
 } & {
     Root: typeof ModelSelectorRoot;
     Trigger: typeof ModelSelectorTrigger;

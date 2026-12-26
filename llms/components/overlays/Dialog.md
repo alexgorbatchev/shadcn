@@ -8,7 +8,7 @@ Source: src/components/stories/overlays/Dialog.stories.tsx
 ## Public imports
 
 ```tsx
-import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose, DialogPortal, DialogOverlay, Button, Field, FieldLabel, FieldGroup, Input, DensityProvider, DirectionProvider, ScrollArea } from "@alexgorbatchev/shadcn";
+import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose, DialogPortal, DialogOverlay, Button, buttonVariants, Field, FieldLabel, FieldGroup, Input, DensityProvider, DirectionProvider, ScrollArea } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -332,8 +332,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { modal: false },
-    render: (args) => (<>
-      <Button>
+    render: (args) => (<div className="flex flex-wrap items-center gap-control-gap">
+      <Button variant="outline">
         <PlayIcon data-icon="inline-start"/>
         Outside action
       </Button>
@@ -348,7 +348,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <Input aria-label="Name"/>
         </DialogContent>
       </Dialog>
-    </>)
+    </div>)
 }
 ```
 
@@ -401,7 +401,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [isOpen, setIsOpen] = useState(false);
-        return (<>
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Button onClick={() => setIsOpen(true)}>
           <PencilIcon data-icon="inline-start"/>
           Show controlled editor
@@ -412,8 +412,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <DialogFooter showCloseButton/>
           </DialogContent>
         </Dialog>
-        <output aria-label="Dialog state">{String(isOpen)}</output>
-      </>);
+        <output className="text-muted-foreground" aria-label="Dialog state">
+          {isOpen ? "Open" : "Closed"}
+        </output>
+      </div>);
     }
 }
 ```
@@ -539,13 +541,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const inputRef = useRef<HTMLInputElement>(null);
         const finalRef = useRef<HTMLButtonElement>(null);
         const popupRef = useRef<HTMLDivElement>(null);
-        return (<>
-        <Button ref={finalRef}>
+        return (<div className="flex flex-wrap items-center gap-control-gap">
+        <Button ref={finalRef} variant="outline">
           <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180"/>
           Return target
         </Button>
         <Dialog {...args}>
-          <DialogTrigger render={<button type="button"/>}>Custom focus editor</DialogTrigger>
+          <DialogTrigger render={<button type="button" className={buttonVariants()}/>}>
+            <PencilIcon aria-hidden="true" data-icon="inline-start"/>
+            <span>Custom focus editor</span>
+          </DialogTrigger>
           <DialogContent render={<section />} ref={popupRef} initialFocus={inputRef} finalFocus={finalRef}>
             <DialogTitle>Custom focus profile</DialogTitle>
             <Input ref={inputRef} aria-label="Preferred field"/>
@@ -559,7 +564,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </Button>
           </DialogContent>
         </Dialog>
-      </>);
+      </div>);
     }
 }
 ```
@@ -616,8 +621,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<Dialog<string>>
       {({ payload }) => (<>
-          <DialogTrigger<string> payload="Alex">Edit Alex</DialogTrigger>
-          <DialogTrigger<string> payload="Blair">Edit Blair</DialogTrigger>
+          <div className="flex flex-wrap items-center gap-control-gap">
+            <DialogTrigger<string> payload="Alex" render={<Button variant="outline"/>}>
+              <PencilIcon data-icon="inline-start"/>
+              Edit Alex
+            </DialogTrigger>
+            <DialogTrigger<string> payload="Blair" render={<Button variant="outline"/>}>
+              <PencilIcon data-icon="inline-start"/>
+              Edit Blair
+            </DialogTrigger>
+          </div>
           <DialogContent>
             <DialogTitle>Edit {payload}</DialogTitle>
             <DialogClose render={<Button />}>
@@ -636,23 +649,27 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [count, setCount] = useState(0);
-        return (<>
-        <Button onClick={() => setCount(count + 1)}>
-          <PlusIcon data-icon="inline-start"/>
-          Outside counter
-        </Button>
-        <output aria-label="Outside count">{count}</output>
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Dialog {...args} modal="trap-focus" disablePointerDismissal>
-          <DialogTrigger render={<Button />}>
-            <ExternalLinkIcon data-icon="inline-start"/>
-            Open focus trap
-          </DialogTrigger>
+          <div className="flex flex-wrap gap-control-gap">
+            <Button variant="outline" onClick={() => setCount(count + 1)}>
+              <PlusIcon data-icon="inline-start"/>
+              Outside counter
+            </Button>
+            <DialogTrigger render={<Button />}>
+              <ExternalLinkIcon data-icon="inline-start"/>
+              Open focus trap
+            </DialogTrigger>
+          </div>
           <DialogContent>
             <DialogTitle>Focus trap</DialogTitle>
             <Input aria-label="Trapped field"/>
           </DialogContent>
         </Dialog>
-      </>);
+        <output aria-label="Outside count" className="text-muted-foreground">
+          Outside count: {count}
+        </output>
+      </div>);
     }
 }
 ```
@@ -687,7 +704,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [isOpen, setIsOpen] = useState(false), [saved, setSaved] = useState("");
         const id = useId();
-        return (<>
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger render={<Button />}>
             <ExternalLinkIcon data-icon="inline-start"/>
@@ -704,19 +721,23 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 <FieldLabel htmlFor={id}>Name</FieldLabel>
                 <Input id={id} name="name" required defaultValue="Alex"/>
               </Field>
-              <Button type="reset">
-                <RotateCcwIcon data-icon="inline-start"/>
-                Reset name
-              </Button>
-              <Button type="submit">
-                <CheckIcon data-icon="inline-start"/>
-                Save profile
-              </Button>
+              <div className="mt-control-gap flex flex-wrap gap-control-gap">
+                <Button type="reset" variant="outline">
+                  <RotateCcwIcon data-icon="inline-start"/>
+                  Reset name
+                </Button>
+                <Button type="submit">
+                  <CheckIcon data-icon="inline-start"/>
+                  Save profile
+                </Button>
+              </div>
             </form>
           </DialogContent>
         </Dialog>
-        <output aria-label="Saved name">{saved}</output>
-      </>);
+        <output aria-label="Saved name" className="text-muted-foreground">
+          {saved && `Saved name: ${saved}`}
+        </output>
+      </div>);
     }
 }
 ```
@@ -728,14 +749,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [handle] = useState(() => DialogPrimitive.createHandle<string>());
         return (<>
-        <DialogTrigger handle={handle} payload="Alex" render={<Button />}>
-          <UserIcon data-icon="inline-start"/>
-          Detached Alex
-        </DialogTrigger>
-        <DialogTrigger handle={handle} payload="Blair" render={<Button />}>
-          <UserIcon data-icon="inline-start"/>
-          Detached Blair
-        </DialogTrigger>
+        <div className="flex flex-wrap items-center gap-control-gap">
+          <DialogTrigger handle={handle} payload="Alex" render={<Button variant="outline"/>}>
+            <UserIcon data-icon="inline-start"/>
+            Detached Alex
+          </DialogTrigger>
+          <DialogTrigger handle={handle} payload="Blair" render={<Button variant="outline"/>}>
+            <UserIcon data-icon="inline-start"/>
+            Detached Blair
+          </DialogTrigger>
+        </div>
         <Dialog handle={handle}>
           {({ payload }) => (<DialogContent>
               <DialogTitle>Detached {payload}</DialogTitle>

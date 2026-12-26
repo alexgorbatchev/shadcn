@@ -103,7 +103,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <MeterLabel className={() => "font-medium"}>Queue capacity</MeterLabel>
       <MeterValue className={() => "font-medium"}/>
       <MeterTrack className={() => "h-2"}>
-        <MeterIndicator className={() => "bg-primary"}/>
+        <MeterIndicator className={() => "rounded-sm"}/>
       </MeterTrack>
     </Meter>)
 }

@@ -35,7 +35,6 @@ Selected props defined by the package. Consult the public TypeScript declaration
 ```tsx
 {
   models: readonly ModelOption[];
-  align?: Align;
   defaultEffort?: string;
   defaultOpen?: boolean;
   defaultValue?: string;
@@ -44,6 +43,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   onOpenChange?: ((open: boolean) => void);
   onValueChange?: ((value: string) => void);
   open?: boolean;
+  // Match the field, or open an 18rem panel for a compact trigger. Both fit the available width.
+  popupWidth?: "compact" | "trigger";
   searchable?: boolean;
   size?: "default" | "sm" | "lg";
   value?: string;
@@ -83,6 +84,6 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { searchable: true }
+    args: { searchable: true, popupWidth: "compact" }
 }
 ```

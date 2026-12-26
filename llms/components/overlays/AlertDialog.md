@@ -8,7 +8,7 @@ Source: src/components/stories/overlays/AlertDialog.stories.tsx
 ## Public imports
 
 ```tsx
-import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction, AlertDialogMedia, AlertDialogPortal, AlertDialogOverlay, Button, DensityProvider, DirectionProvider } from "@alexgorbatchev/shadcn";
+import { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction, AlertDialogMedia, AlertDialogPortal, AlertDialogOverlay, Button, buttonVariants, DensityProvider, DirectionProvider } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -31,6 +31,7 @@ import {
   Rows3Icon,
   ShieldCheckIcon,
   UserIcon,
+  UserMinusIcon,
   XIcon,
 } from "lucide-react";
 ```
@@ -225,7 +226,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<AlertDialog {...args}>
-      <AlertDialogTrigger render={<Button />} className={(state) => (state.open ? "w-64" : "w-48")}>
+      <AlertDialogTrigger render={<Button />} className={(state) => (state.open ? "min-w-64" : "min-w-48")}>
         <ShieldCheckIcon data-icon="inline-start"/>
         Callback confirmation
       </AlertDialogTrigger>
@@ -357,13 +358,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const cancelRef = useRef<HTMLButtonElement>(null), finalRef = useRef<HTMLButtonElement>(null), popupRef = useRef<HTMLDivElement>(null);
-        return (<>
-        <Button ref={finalRef}>
+        return (<div className="flex flex-wrap items-center gap-control-gap">
+        <Button ref={finalRef} variant="outline">
           <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180"/>
           Return target
         </Button>
         <AlertDialog {...args}>
-          <AlertDialogTrigger render={<button type="button"/>}>Custom confirmation</AlertDialogTrigger>
+          <AlertDialogTrigger render={<button type="button" className={buttonVariants()}/>}>
+            <ShieldCheckIcon aria-hidden="true" data-icon="inline-start"/>
+            <span>Custom confirmation</span>
+          </AlertDialogTrigger>
           <AlertDialogContent render={<section />} ref={popupRef} initialFocus={cancelRef} finalFocus={finalRef}>
             <AlertDialogTitle>Custom confirmation title</AlertDialogTitle>
             <AlertDialogAction>
@@ -380,7 +384,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </Button>
           </AlertDialogContent>
         </AlertDialog>
-      </>);
+      </div>);
     }
 }
 ```
@@ -391,8 +395,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<AlertDialog<string>>
       {({ payload }) => (<>
-          <AlertDialogTrigger<string> payload="Alex">Remove Alex</AlertDialogTrigger>
-          <AlertDialogTrigger<string> payload="Blair">Remove Blair</AlertDialogTrigger>
+          <div className="flex flex-wrap items-center gap-control-gap">
+            <AlertDialogTrigger<string> payload="Alex" render={<Button variant="destructive"/>}>
+              <UserMinusIcon data-icon="inline-start"/>
+              Remove Alex
+            </AlertDialogTrigger>
+            <AlertDialogTrigger<string> payload="Blair" render={<Button variant="destructive"/>}>
+              <UserMinusIcon data-icon="inline-start"/>
+              Remove Blair
+            </AlertDialogTrigger>
+          </div>
           <AlertDialogContent>
             <AlertDialogTitle>Remove {payload}?</AlertDialogTitle>
             <AlertDialogCancel>
@@ -411,7 +423,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [isOpen, setIsOpen] = useState(false);
-        return (<>
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Button onClick={() => setIsOpen(true)}>
           <ExternalLinkIcon data-icon="inline-start"/>
           Open controlled confirmation
@@ -425,8 +437,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </AlertDialogCancel>
           </AlertDialogContent>
         </AlertDialog>
-        <output aria-label="Confirmation state">{String(isOpen)}</output>
-      </>);
+        <output className="text-muted-foreground" aria-label="Confirmation state">
+          {isOpen ? "Open" : "Closed"}
+        </output>
+      </div>);
     }
 }
 ```
@@ -466,14 +480,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [handle] = useState(() => AlertDialogPrimitive.createHandle<string>());
         return (<>
-        <AlertDialogTrigger handle={handle} payload="Alex" render={<Button />}>
-          <UserIcon data-icon="inline-start"/>
-          Detached Alex
-        </AlertDialogTrigger>
-        <AlertDialogTrigger handle={handle} payload="Blair" render={<Button />}>
-          <UserIcon data-icon="inline-start"/>
-          Detached Blair
-        </AlertDialogTrigger>
+        <div className="flex flex-wrap items-center gap-control-gap">
+          <AlertDialogTrigger handle={handle} payload="Alex" render={<Button variant="outline"/>}>
+            <UserIcon data-icon="inline-start"/>
+            Detached Alex
+          </AlertDialogTrigger>
+          <AlertDialogTrigger handle={handle} payload="Blair" render={<Button variant="outline"/>}>
+            <UserIcon data-icon="inline-start"/>
+            Detached Blair
+          </AlertDialogTrigger>
+        </div>
         <AlertDialog handle={handle}>
           {({ payload }) => (<AlertDialogContent>
               <AlertDialogTitle>Remove detached {payload}?</AlertDialogTitle>

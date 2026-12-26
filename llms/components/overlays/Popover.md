@@ -153,7 +153,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <InfoIcon data-icon="inline-start"/>
         Callback popup
       </PopoverTrigger>
-      <PopoverContent className={(state) => (state.open ? "min-w-80" : "min-w-0")}>
+      <PopoverContent className={(state) => (state.open ? "min-w-[min(20rem,calc(100vw-2rem))]" : "min-w-0")}>
         <PopoverTitle className={() => "h-12"}>Callback title</PopoverTitle>
         <PopoverDescription className={() => "min-h-10"}>Callback description</PopoverDescription>
       </PopoverContent>
@@ -193,14 +193,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<Popover<string>>
       {({ payload }) => (<>
-          <PopoverTrigger<string> payload="Alex" render={<Button />}>
-            <ExternalLinkIcon data-icon="inline-start"/>
-            View Alex
-          </PopoverTrigger>
-          <PopoverTrigger<string> payload="Blair" render={<Button />}>
-            <ExternalLinkIcon data-icon="inline-start"/>
-            View Blair
-          </PopoverTrigger>
+          <div className="flex flex-wrap items-center gap-control-gap">
+            <PopoverTrigger<string> payload="Alex" render={<Button variant="outline"/>}>
+              <ExternalLinkIcon data-icon="inline-start"/>
+              View Alex
+            </PopoverTrigger>
+            <PopoverTrigger<string> payload="Blair" render={<Button variant="outline"/>}>
+              <ExternalLinkIcon data-icon="inline-start"/>
+              View Blair
+            </PopoverTrigger>
+          </div>
           <PopoverContent>
             <PopoverTitle>Profile: {payload?.toUpperCase()}</PopoverTitle>
           </PopoverContent>
@@ -336,8 +338,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const inputRef = useRef<HTMLInputElement>(null);
         const finalRef = useRef<HTMLButtonElement>(null);
         const id = useId();
-        return (<>
-        <Button ref={finalRef}>
+        return (<div className="flex flex-wrap items-center gap-control-gap">
+        <Button ref={finalRef} variant="outline">
           <ArrowLeftIcon data-icon="inline-start" className="rtl:rotate-180"/>
           Return destination
         </Button>
@@ -358,7 +360,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </PopoverPrimitive.Close>
           </PopoverContent>
         </Popover>
-      </>);
+      </div>);
     }
 }
 ```

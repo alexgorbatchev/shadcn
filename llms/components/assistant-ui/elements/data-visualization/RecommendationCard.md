@@ -104,7 +104,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         (Story) => (
         // The width at which the two buttons no longer share a line depends on the text size.
         <DensityProvider density="comfortable">
-        <div className="w-76">
+        <div className="w-76 max-w-full">
           <Story />
         </div>
       </DensityProvider>),

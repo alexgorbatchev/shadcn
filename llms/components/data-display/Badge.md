@@ -15,7 +15,7 @@ import { Badge, Spinner, Button } from "@alexgorbatchev/shadcn";
 
 ```tsx
 import type { MouseEvent } from "react";
-import { BookmarkIcon, CheckIcon, ClockIcon } from "lucide-react";
+import { BookmarkIcon, CheckIcon, ClipboardCheckIcon, ClockIcon } from "lucide-react";
 ```
 
 ## React example
@@ -168,6 +168,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: { onClick: fn(), ref: fn() },
     render: (args) => (<Badge {...args} render={<button type="button" ref={renderedRef} onClick={renderedAction}/>}>
+      <ClipboardCheckIcon aria-hidden="true" data-icon="inline-start"/>
       Review status
     </Badge>)
 }
@@ -236,7 +237,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<div className="flex gap-4">
+    render: (args) => (<div className="flex flex-wrap gap-4">
       <div dir="ltr" className="flex gap-4">
         <Badge {...args} aria-label="Leading LTR">
           <CheckIcon data-icon="inline-start" data-testid="Badge--icon"/>

@@ -8,12 +8,13 @@ Source: src/components/stories/forms/Input.stories.tsx
 ## Public imports
 
 ```tsx
-import { Input, Field, FieldGroup, FieldLabel, FieldDescription, FieldError, Button, Badge, ButtonGroup, InputGroup, InputGroupInput, InputGroupAddon, InputGroupText, DirectionProvider, Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem } from "@alexgorbatchev/shadcn";
+import { Input, Field, FieldGroup, FieldLabel, FieldDescription, FieldError, Button, Badge, ButtonGroup, InputGroup, InputGroupInput, InputGroupAddon, InputGroupText, DirectionProvider, Select, SelectTrigger, SelectValue, SelectContent, SelectGroup, SelectItem, cn } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
+import { BanIcon, PaperclipIcon, RotateCcwIcon, SaveIcon, SearchIcon } from "lucide-react";
 import { useId, useState } from "react";
 import type { InputState } from "@base-ui/react/input";
 ```
@@ -46,12 +47,25 @@ Input
 ```tsx
 (args) => {
     const storyId = useId();
+    const { className, type } = args;
+    const input = (<Input id={`${storyId}-input-demo`} aria-describedby={`${storyId}-input-help`} aria-errormessage={args["aria-invalid"] ? `${storyId}-input-error` : undefined} {...args} className={type === "file"
+            ? (state) => cn("file:ps-6", typeof className === "function" ? className(state) : className)
+            : className}/>);
     return (<Field data-invalid={args["aria-invalid"]} data-disabled={args.disabled}>
         <FieldLabel htmlFor={`${storyId}-input-demo`}>
           {args.type === "file" ? "Project file" : args.type === "password" ? "Password" : "Email"}
         </FieldLabel>
-        <Input id={`${storyId}-input-demo`} aria-describedby={`${storyId}-input-help`} aria-errormessage={args["aria-invalid"] ? `${storyId}-input-error` : undefined} {...args}/>
-        <FieldDescription id={`${storyId}-input-help`}>Used for account notifications.</FieldDescription>
+        {type === "file" ? (<div className="relative has-[:disabled]:text-muted-foreground">
+            {input}
+            <PaperclipIcon aria-hidden="true" className="pointer-events-none absolute start-2.5 top-1/2 size-3 -translate-y-1/2"/>
+          </div>) : (input)}
+        <FieldDescription id={`${storyId}-input-help`}>
+          {args.type === "file"
+            ? "Choose a plain text (.txt) file."
+            : args.type === "password"
+                ? "Enter the password for your account."
+                : "Used for account notifications."}
+        </FieldDescription>
         {args["aria-invalid"] && <FieldError id={`${storyId}-input-error`}>Check this value.</FieldError>}
       </Field>);
 }
@@ -103,7 +117,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { type: "password", placeholder: "Password" }
+    args: { type: "password", placeholder: undefined, autoComplete: "current-password" }
 }
 ```
 
@@ -126,7 +140,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         return (<Field>
         <FieldLabel htmlFor={id}>Callback input</FieldLabel>
         <Input {...args} id={id} disabled={isDisabled}/>
-        <Button onClick={() => setIsDisabled(true)}>Disable input</Button>
+        <Button className="self-start" variant="outline" onClick={() => setIsDisabled(true)}>
+          <BanIcon aria-hidden="true" data-icon="inline-start"/>
+          Disable input
+        </Button>
       </Field>);
     }
 }
@@ -175,18 +192,33 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: function Render(args) {
+        const id = useId();
         const [result, setResult] = useState("");
-        return (<form aria-label="Profile form" onSubmit={(event) => {
+        return (<form aria-label="Profile form" className="flex w-full max-w-sm flex-col gap-4" onReset={() => setResult("")} onSubmit={(event) => {
                 event.preventDefault();
                 setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
             }}>
-        <Field>
-          <Input {...args} name="email" aria-label="Profile email" defaultValue="alex@example.com"/>
-          <Input name="omitted" aria-label="Disabled profile field" disabled defaultValue="hidden"/>
-          <Button type="submit">Save profile</Button>
-          <Button type="reset">Reset profile</Button>
-        </Field>
-        <output aria-label="Saved profile">{result}</output>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor={id}>Profile email</FieldLabel>
+            <Input {...args} id={id} name="email" type="email" defaultValue="alex@example.com"/>
+          </Field>
+          <Field data-disabled>
+            <FieldLabel htmlFor={id + "-disabled"}>Backup email</FieldLabel>
+            <Input id={id + "-disabled"} name="omitted" disabled defaultValue="backup@example.com"/>
+          </Field>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="submit">
+              <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+              Save profile
+            </Button>
+            <Button type="reset" variant="outline">
+              <RotateCcwIcon aria-hidden="true" data-icon="inline-start"/>
+              Reset profile
+            </Button>
+          </div>
+          <SubmissionResult label="Saved profile" value={result}/>
+        </FieldGroup>
       </form>);
     }
 }
@@ -208,7 +240,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             Search projects
           </FieldLabel>
           <Input {...args} id={id} name="query" required placeholder="Project name"/>
-          <Button type="submit">Search</Button>
+          <Button type="submit">
+            <SearchIcon aria-hidden="true" data-icon="inline-start"/>
+            Search
+          </Button>
         </Field>
         <output aria-label="Search query">{query}</output>
       </form>);
@@ -296,7 +331,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const id = useId();
         const [query, setQuery] = useState("");
-        return (<form aria-label="Joined project search" onSubmit={(event) => {
+        return (<form aria-label="Joined project search" className="flex w-full max-w-md flex-col gap-3" onSubmit={(event) => {
                 event.preventDefault();
                 setQuery(String(new FormData(event.currentTarget).get("query")));
             }}>
@@ -305,11 +340,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <ButtonGroup>
             <Input {...args} id={id} name="query" required/>
             <Button type="submit" variant="outline">
+              <SearchIcon aria-hidden="true" data-icon="inline-start"/>
               Find
             </Button>
           </ButtonGroup>
         </Field>
-        <output aria-label="Joined search query">{query}</output>
+        <output aria-label="Joined search query" className="block wrap-anywhere text-sm text-muted-foreground">
+          {query && (<>
+              Search query <bdi>{query}</bdi>
+            </>)}
+        </output>
       </form>);
     }
 }
@@ -323,24 +363,27 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const id = useId();
         const [result, setResult] = useState("");
         const [runtime, setRuntime] = useState<string | null>("bun");
-        return (<form aria-label="Project profile" className="w-80" onReset={() => setRuntime("bun")} onSubmit={(event) => {
+        return (<form aria-label="Project profile" className="w-full max-w-80" onReset={() => {
+                setRuntime("bun");
+                setResult("");
+            }} onSubmit={(event) => {
                 event.preventDefault();
                 setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
             }}>
         <FieldGroup>
           <Field>
             <FieldLabel htmlFor={id + "-name"}>Name</FieldLabel>
-            <Input {...args} id={id + "-name"} name="name" required/>
+            <Input {...args} id={id + "-name"} name="name" placeholder="Alex Smith" autoComplete="name" required/>
           </Field>
           <Field>
             <FieldLabel htmlFor={id + "-email"}>Contact email</FieldLabel>
-            <Input id={id + "-email"} type="email" name="email" aria-describedby={id + "-help"}/>
+            <Input id={id + "-email"} type="email" name="email" placeholder="alex@example.com" autoComplete="email" aria-describedby={id + "-help"}/>
             <FieldDescription id={id + "-help"}>Used for project updates.</FieldDescription>
           </Field>
           <FieldGroup className="grid grid-cols-2 gap-4">
             <Field>
               <FieldLabel htmlFor={id + "-phone"}>Phone</FieldLabel>
-              <Input id={id + "-phone"} type="tel" name="phone"/>
+              <Input id={id + "-phone"} type="tel" name="phone" placeholder="+1 555 0100" autoComplete="tel"/>
             </Field>
             <Field>
               <FieldLabel htmlFor={id + "-runtime"}>Runtime</FieldLabel>
@@ -360,16 +403,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </FieldGroup>
           <Field>
             <FieldLabel htmlFor={id + "-address"}>Address</FieldLabel>
-            <Input id={id + "-address"} name="address"/>
+            <Input id={id + "-address"} name="address" placeholder="123 Main St" autoComplete="street-address"/>
           </Field>
-          <Field orientation="horizontal">
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="submit">
+              <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+              Submit profile
+            </Button>
             <Button type="reset" variant="outline">
+              <RotateCcwIcon aria-hidden="true" data-icon="inline-start"/>
               Reset
             </Button>
-            <Button type="submit">Submit profile</Button>
-          </Field>
+          </div>
+          <SubmissionResult label="Submitted project profile" value={result}/>
         </FieldGroup>
-        <output aria-label="Submitted project profile">{result}</output>
       </form>);
     }
 }

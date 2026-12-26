@@ -21,11 +21,13 @@ import {
   DownloadIcon,
   ExternalLinkIcon,
   PlusIcon,
+  ShieldCheckIcon,
   Trash2Icon,
+  Undo2Icon,
   UploadIcon,
   XIcon,
 } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 ```
 
 ## Component props
@@ -58,19 +60,24 @@ Sonner
 
 ```tsx
 function Render(args) {
-    const [isUndone, setUndone] = useState(false);
-    return (<>
+    const [result, setResult] = useState<string>();
+    return (<div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args}/>
-        <Button onClick={() => toast.success("Saved", {
-            toasterId: args.id,
-            description: "Your changes are saved.",
-            action: { label: "Undo", onClick: () => setUndone(true) },
-        })}>
+        <Button onClick={() => {
+            setResult("Saved");
+            toast.success("Saved", {
+                toasterId: args.id,
+                description: "Your changes are saved.",
+                action: { label: undoLabel, onClick: () => setResult("Undone") },
+            });
+        }}>
           <CheckIcon data-icon="inline-start"/>
           Save changes
         </Button>
-        <output aria-label="Result">{isUndone ? "Undone" : "Saved"}</output>
-      </>);
+        <output aria-label="Result" className="text-sm text-muted-foreground empty:hidden">
+          {result}
+        </output>
+      </div>);
 }
 ```
 
@@ -98,18 +105,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => (<>
       <Sonner {...args}/>
-      <Button onClick={() => {
+      <div className="flex flex-wrap gap-control-gap">
+        <Button onClick={() => {
             toast.info("Information", { toasterId: args.id });
             toast.warning("Warning", { toasterId: args.id });
             toast.error("Error", { toasterId: args.id });
         }}>
-        <PlusIcon data-icon="inline-start"/>
-        Create notifications
-      </Button>
-      <Button onClick={() => toast.dismiss()}>
-        <XIcon data-icon="inline-start"/>
-        Dismiss notifications
-      </Button>
+          <PlusIcon data-icon="inline-start"/>
+          Create notifications
+        </Button>
+        <Button variant="outline" onClick={() => toast.dismiss()}>
+          <XIcon data-icon="inline-start"/>
+          Dismiss notifications
+        </Button>
+      </div>
     </>)
 }
 ```
@@ -122,23 +131,25 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [upload] = useState(() => Promise.withResolvers<string>());
         return (<>
         <Sonner {...args}/>
-        <Button onClick={() => toast.promise(upload.promise, {
+        <div className="flex flex-wrap gap-control-gap">
+          <Button onClick={() => toast.promise(upload.promise, {
                 toasterId: args.id,
                 loading: "Uploading",
                 success: (name) => `Uploaded ${name}`,
                 error: "Upload failed",
             })}>
-          <UploadIcon data-icon="inline-start"/>
-          Start upload
-        </Button>
-        <Button onClick={() => upload.resolve("report.csv")}>
-          <CheckIcon data-icon="inline-start"/>
-          Complete upload
-        </Button>
-        <Button onClick={() => upload.reject(new Error("Upload failed"))}>
-          <XIcon data-icon="inline-start"/>
-          Fail upload
-        </Button>
+            <UploadIcon data-icon="inline-start"/>
+            Start upload
+          </Button>
+          <Button variant="outline" onClick={() => upload.resolve("report.csv")}>
+            <CheckIcon data-icon="inline-start"/>
+            Complete upload
+          </Button>
+          <Button variant="outline" onClick={() => upload.reject(new Error("Upload failed"))}>
+            <XIcon data-icon="inline-start"/>
+            Fail upload
+          </Button>
+        </div>
       </>);
     }
 }
@@ -152,23 +163,25 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [upload] = useState(() => Promise.withResolvers<string>());
         return (<>
         <Sonner {...args}/>
-        <Button onClick={() => toast.promise(upload.promise, {
+        <div className="flex flex-wrap gap-control-gap">
+          <Button onClick={() => toast.promise(upload.promise, {
                 toasterId: args.id,
                 loading: "Uploading",
                 success: (name) => `Uploaded ${name}`,
                 error: "Upload failed",
             })}>
-          <UploadIcon data-icon="inline-start"/>
-          Start upload
-        </Button>
-        <Button onClick={() => upload.resolve("report.csv")}>
-          <CheckIcon data-icon="inline-start"/>
-          Complete upload
-        </Button>
-        <Button onClick={() => upload.reject(new Error("Upload failed"))}>
-          <XIcon data-icon="inline-start"/>
-          Fail upload
-        </Button>
+            <UploadIcon data-icon="inline-start"/>
+            Start upload
+          </Button>
+          <Button variant="outline" onClick={() => upload.resolve("report.csv")}>
+            <CheckIcon data-icon="inline-start"/>
+            Complete upload
+          </Button>
+          <Button variant="outline" onClick={() => upload.reject(new Error("Upload failed"))}>
+            <XIcon data-icon="inline-start"/>
+            Fail upload
+          </Button>
+        </div>
       </>);
     }
 }
@@ -179,18 +192,33 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: function Render(args) {
-        const [isCancelled, setCancelled] = useState(false);
-        return (<>
+        const [result, setResult] = useState<string>();
+        const dismissRequest = () => setResult("Request dismissed. Report kept.");
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args}/>
-        <Button onClick={() => toast("Delete report?", {
-                toasterId: args.id,
-                cancel: { label: "Keep report", onClick: () => setCancelled(true) },
-            })}>
+        <Button onClick={() => {
+                setResult(undefined);
+                toast("Report deletion requested", {
+                    toasterId: args.id,
+                    description: "Closing this notice keeps the report.",
+                    cancel: {
+                        label: (<>
+                    <ShieldCheckIcon aria-hidden="true" data-icon="inline-start"/>
+                    <span>Keep report</span>
+                  </>),
+                        onClick: () => setResult("Report kept"),
+                    },
+                    onDismiss: dismissRequest,
+                    onAutoClose: dismissRequest,
+                });
+            }}>
           <Trash2Icon data-icon="inline-start"/>
           Request deletion
         </Button>
-        <output aria-label="Deletion result">{isCancelled ? "Report kept" : "Awaiting decision"}</output>
-      </>);
+        <output aria-label="Deletion result" className="text-sm text-muted-foreground empty:hidden">
+          {result}
+        </output>
+      </div>);
     }
 }
 ```
@@ -201,7 +229,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [uploadId, setUploadId] = useState<string | number>();
-        return (<>
+        return (<div className="flex flex-wrap gap-control-gap">
         <Sonner {...args}/>
         <Button onClick={() => setUploadId(toast.loading("Uploading report", { toasterId: args.id }))}>
           <UploadIcon data-icon="inline-start"/>
@@ -214,7 +242,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <CheckIcon data-icon="inline-start"/>
           Complete upload
         </Button>
-      </>);
+      </div>);
     }
 }
 ```
@@ -245,7 +273,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { expand: false },
-    render: (args) => (<>
+    render: (args) => (<div className="flex flex-wrap gap-control-gap">
       <Sonner {...args}/>
       <Button onClick={() => {
             toast("First notification", { toasterId: args.id });
@@ -255,11 +283,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <PlusIcon data-icon="inline-start"/>
         Create stack
       </Button>
-      <Button onClick={() => toast.dismiss()}>
+      <Button variant="outline" onClick={() => toast.dismiss()}>
         <XIcon data-icon="inline-start"/>
         Dismiss stack
       </Button>
-    </>)
+    </div>)
 }
 ```
 
@@ -271,20 +299,30 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [autoClosedId, setAutoClosedId] = useState<string | number>();
         const [dismissedId, setDismissedId] = useState<string | number>();
-        return (<>
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args}/>
-        <Button onClick={() => toast("Callback notification", {
-                id: "callback-notification",
-                toasterId: args.id,
-                onAutoClose: (notification) => setAutoClosedId(notification.id),
-                onDismiss: (notification) => setDismissedId(notification.id),
-            })}>
+        <Button onClick={() => {
+                setAutoClosedId(undefined);
+                setDismissedId(undefined);
+                toast("Callback notification", {
+                    id: "callback-notification",
+                    toasterId: args.id,
+                    onAutoClose: (notification) => setAutoClosedId(notification.id),
+                    onDismiss: (notification) => setDismissedId(notification.id),
+                });
+            }}>
           <PlusIcon data-icon="inline-start"/>
           Create notification
         </Button>
-        <output aria-label="Automatic close result">{autoClosedId ?? "Not closed automatically"}</output>
-        <output aria-label="Dismiss result">{dismissedId ?? "Not dismissed"}</output>
-      </>);
+        <div className="flex flex-col gap-1 text-sm wrap-anywhere text-muted-foreground">
+          <p>
+            Automatic close: <output aria-label="Automatic close result">{autoClosedId ?? "None"}</output>
+          </p>
+          <p>
+            Manual dismissal: <output aria-label="Dismiss result">{dismissedId ?? "None"}</output>
+          </p>
+        </div>
+      </div>);
     }
 }
 ```
@@ -297,20 +335,30 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [autoClosedId, setAutoClosedId] = useState<string | number>();
         const [dismissedId, setDismissedId] = useState<string | number>();
-        return (<>
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args}/>
-        <Button onClick={() => toast("Callback notification", {
-                id: "callback-notification",
-                toasterId: args.id,
-                onAutoClose: (notification) => setAutoClosedId(notification.id),
-                onDismiss: (notification) => setDismissedId(notification.id),
-            })}>
+        <Button onClick={() => {
+                setAutoClosedId(undefined);
+                setDismissedId(undefined);
+                toast("Callback notification", {
+                    id: "callback-notification",
+                    toasterId: args.id,
+                    onAutoClose: (notification) => setAutoClosedId(notification.id),
+                    onDismiss: (notification) => setDismissedId(notification.id),
+                });
+            }}>
           <PlusIcon data-icon="inline-start"/>
           Create notification
         </Button>
-        <output aria-label="Automatic close result">{autoClosedId ?? "Not closed automatically"}</output>
-        <output aria-label="Dismiss result">{dismissedId ?? "Not dismissed"}</output>
-      </>);
+        <div className="flex flex-col gap-1 text-sm wrap-anywhere text-muted-foreground">
+          <p>
+            Automatic close: <output aria-label="Automatic close result">{autoClosedId ?? "None"}</output>
+          </p>
+          <p>
+            Manual dismissal: <output aria-label="Dismiss result">{dismissedId ?? "None"}</output>
+          </p>
+        </div>
+      </div>);
     }
 }
 ```
@@ -321,28 +369,33 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [isReportOpen, setReportOpen] = useState(false);
-        return (<>
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args}/>
-        <Button onClick={() => toast.custom((id) => (<Item size="xs">
+        <Button onClick={() => {
+                setReportOpen(false);
+                toast.custom((id) => (<Item size="xs">
                   <ItemContent>
                     <ItemTitle>Export ready</ItemTitle>
                     <ItemDescription>report.csv</ItemDescription>
                   </ItemContent>
                   <ItemActions>
                     <Button variant="outline" size="sm" onClick={() => {
-                    setReportOpen(true);
-                    toast.dismiss(id);
-                }}>
+                        setReportOpen(true);
+                        toast.dismiss(id);
+                    }}>
                       <ExternalLinkIcon data-icon="inline-start"/>
                       Open report
                     </Button>
                   </ItemActions>
-                </Item>), { toasterId: args.id })}>
+                </Item>), { toasterId: args.id });
+            }}>
           <DownloadIcon data-icon="inline-start"/>
           Export report
         </Button>
-        <output aria-label="Report result">{isReportOpen ? "Report opened" : "Report closed"}</output>
-      </>);
+        <output aria-label="Report result" className="text-sm text-muted-foreground">
+          {isReportOpen ? "Report opened" : "Report closed"}
+        </output>
+      </div>);
     }
 }
 ```
@@ -352,29 +405,49 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: function Render(args) {
-        const [isUploadClosed, setUploadClosed] = useState(false);
-        const [isBackgroundClosed, setBackgroundClosed] = useState(false);
+        const [isUploadClosed, setUploadClosed] = useState<boolean>();
+        const [isBackgroundClosed, setBackgroundClosed] = useState<boolean>();
+        const attempt = useRef(0);
         const uploadHost = `${args.id}-uploads`;
         const backgroundHost = `${args.id}-background`;
-        return (<>
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args} id={uploadHost} position="bottom-right" containerAriaLabel="Upload notifications"/>
         <Sonner {...args} id={backgroundHost} position="top-left" containerAriaLabel="Background notifications"/>
         <Button onClick={() => {
-                toast("Upload saved", { toasterId: uploadHost, duration: 500, onAutoClose: () => setUploadClosed(true) });
+                const currentAttempt = ++attempt.current;
+                const closeUpload = () => {
+                    if (attempt.current === currentAttempt)
+                        setUploadClosed(true);
+                };
+                const closeBackground = () => {
+                    if (attempt.current === currentAttempt)
+                        setBackgroundClosed(true);
+                };
+                setUploadClosed(false);
+                setBackgroundClosed(false);
+                toast("Upload saved", {
+                    toasterId: uploadHost,
+                    duration: 500,
+                    onAutoClose: closeUpload,
+                    onDismiss: closeUpload,
+                });
                 toast("Background job complete", {
                     toasterId: backgroundHost,
                     duration: 1000,
-                    onAutoClose: () => setBackgroundClosed(true),
+                    onAutoClose: closeBackground,
+                    onDismiss: closeBackground,
                 });
             }}>
           <PlusIcon data-icon="inline-start"/>
           Create notifications
         </Button>
-        <output aria-label="Upload close result">{isUploadClosed ? "Upload closed" : "Upload open"}</output>
-        <output aria-label="Background close result">
-          {isBackgroundClosed ? "Background closed" : "Background open"}
-        </output>
-      </>);
+        {isUploadClosed !== undefined && (<div className="flex flex-col gap-1 text-sm text-muted-foreground">
+            <output aria-label="Upload close result">{isUploadClosed ? "Upload closed" : "Upload open"}</output>
+            <output aria-label="Background close result">
+              {isBackgroundClosed ? "Background closed" : "Background open"}
+            </output>
+          </div>)}
+      </div>);
     }
 }
 ```
@@ -386,19 +459,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { live: false },
     render: function Render(args) {
         const [announcement, setAnnouncement] = useState("");
-        return (<>
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Sonner {...args}/>
-        <div aria-live="polite" data-testid="application-announcer">
-          {announcement}
-        </div>
         <Button onClick={() => {
-                toast("Archived Pricing", { toasterId: args.id, action: { label: "Undo", onClick() { } } });
+                toast("Archived Pricing", {
+                    toasterId: args.id,
+                    action: { label: undoLabel, onClick: () => setAnnouncement("Restored Pricing.") },
+                });
                 setAnnouncement("Archived Pricing. Undo is in Notifications.");
             }}>
           <ArchiveIcon data-icon="inline-start"/>
           Archive page
         </Button>
-      </>);
+        <div aria-live="polite" data-testid="application-announcer" className="text-sm text-muted-foreground empty:-mt-control-gap">
+          {announcement}
+        </div>
+      </div>);
     }
 }
 ```

@@ -1,6 +1,6 @@
 import {
   Frac2
-} from "../../../chunk-4mmxn1c3.js";
+} from "../../../chunk-xhgskc3x.js";
 export {
   Frac2 as Frac
 };

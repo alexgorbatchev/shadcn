@@ -51,6 +51,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### NarrowPagination
+
+```tsx
+{
+    render: () => (<div className="w-full max-w-[240px]">
+      <Example />
+    </div>)
+}
+```
+
 ### Loading
 
 ```tsx

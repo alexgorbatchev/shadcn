@@ -25,11 +25,12 @@ import {
   PlusIcon,
   Trash2Icon,
   TriangleAlertIcon,
+  Undo2Icon,
   UploadIcon,
   XIcon,
 } from "lucide-react";
 import type { ComponentProps } from "react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 ```
 
 ## Component props
@@ -126,12 +127,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [manager] = useState(() => createToastManager());
         const [id, setId] = useState<string>();
         return (<ToastToaster toastManager={manager} timeout={0}>
-        <div className="flex gap-control-gap">
+        <div className="flex flex-wrap gap-control-gap">
           <Button onClick={() => setId(manager.add({ id: "export-progress", title: "Preparing export", type: "loading" }))}>
             <DownloadIcon data-icon="inline-start"/>
             Start export
           </Button>
-          <Button disabled={!id} onClick={() => id &&
+          <Button variant="outline" disabled={!id} onClick={() => id &&
                 manager.update(id, (previous) => ({
                     title: "Export ready",
                     description: `${previous.title}: report.csv`,
@@ -140,7 +141,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <CheckIcon data-icon="inline-start"/>
             Complete export
           </Button>
-          <Button disabled={!id} onClick={() => manager.add({ id, title: "Export downloaded", description: "report.csv", type: "info" })}>
+          <Button variant="outline" disabled={!id} onClick={() => manager.add({ id, title: "Export downloaded", description: "report.csv", type: "info" })}>
             <DownloadIcon data-icon="inline-start"/>
             Download export
           </Button>
@@ -157,17 +158,30 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [manager] = useState(() => createToastManager());
         const [events, setEvents] = useState<string[]>([]);
+        const attempt = useRef(0);
         return (<ToastToaster toastManager={manager}>
-        <Button onClick={() => manager.add({
-                title: "Temporary notification",
-                timeout: 800,
-                onClose: () => setEvents((previous) => [...previous, "Closed"]),
-                onRemove: () => setEvents((previous) => [...previous, "Removed"]),
-            })}>
-          <PlusIcon data-icon="inline-start"/>
-          Create temporary notification
-        </Button>
-        <output aria-label="Lifecycle events">{events.join(", ") || "Waiting"}</output>
+        <div className="flex flex-col items-start gap-control-gap">
+          <Button onClick={() => {
+                const currentAttempt = ++attempt.current;
+                const record = (event: string) => {
+                    if (attempt.current === currentAttempt)
+                        setEvents((previous) => [...previous, event]);
+                };
+                setEvents([]);
+                manager.add({
+                    title: "Temporary notification",
+                    timeout: 800,
+                    onClose: () => record("Closed"),
+                    onRemove: () => record("Removed"),
+                });
+            }}>
+            <PlusIcon data-icon="inline-start"/>
+            Create temporary notification
+          </Button>
+          <output aria-label="Lifecycle events" className="text-sm text-muted-foreground">
+            Lifecycle events: {events.join(", ") || "Waiting"}
+          </output>
+        </div>
       </ToastToaster>);
     }
 }
@@ -198,25 +212,33 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [manager] = useState(() => createToastManager());
-        const [isUndone, setUndone] = useState(false);
+        const [result, setResult] = useState<string>();
         return (<ToastToaster toastManager={manager} timeout={0}>
-        <Button onClick={() => {
+        <div className="flex flex-col items-start gap-control-gap">
+          <Button onClick={() => {
+                setResult("Deleted");
                 const id = manager.add({
                     title: "File deleted",
                     type: "warning",
                     actionProps: {
-                        children: "Undo",
+                        children: (<>
+                      <Undo2Icon aria-hidden="true" data-icon="inline-start"/>
+                      <span>Undo</span>
+                    </>),
                         onClick: () => {
-                            setUndone(true);
+                            setResult("Restored");
                             manager.close(id);
                         },
                     },
                 });
             }}>
-          <Trash2Icon data-icon="inline-start"/>
-          Delete file
-        </Button>
-        <output aria-label="Result">{isUndone ? "Restored" : "Deleted"}</output>
+            <Trash2Icon data-icon="inline-start"/>
+            Delete file
+          </Button>
+          <output aria-label="Result" className="text-sm text-muted-foreground empty:hidden">
+            {result}
+          </output>
+        </div>
       </ToastToaster>);
     }
 }

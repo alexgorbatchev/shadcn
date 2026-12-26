@@ -8,13 +8,14 @@ Source: src/components/stories/feedback/Progress.stories.tsx
 ## Public imports
 
 ```tsx
-import { Progress, ProgressLabel, ProgressValue, Slider } from "@alexgorbatchev/shadcn";
+import { Button, Progress, ProgressLabel, ProgressValue, Slider } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+import { CircleXIcon } from "lucide-react";
 ```
 
 ## React example
@@ -137,13 +138,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [isFailed, setIsFailed] = useState(false);
-        return (<div className="w-80">
+        return (<div className="flex w-full max-w-80 flex-col gap-field-gap">
         <Progress value={40} tone={isFailed ? "destructive" : "success"}>
           <ProgressLabel>{isFailed ? "Upload failed" : "Upload active"}</ProgressLabel>
         </Progress>
-        <button type="button" onClick={() => setIsFailed(true)}>
+        <Button variant="outline" className="self-start" onClick={() => setIsFailed(true)}>
+          <CircleXIcon data-icon="inline-start"/>
           Fail upload
-        </button>
+        </Button>
       </div>);
     }
 }

@@ -13,7 +13,7 @@ import {
   TooltipTrigger2,
   TooltipContent2,
   Button2
-} from "../../chunk-6w7x45f2.js";
+} from "../../chunk-s38pbnez.js";
 import {
   ButtonLink2,
   Accordion2,
@@ -30,20 +30,20 @@ import {
   PaginationPrevious2,
   PaginationNext2,
   PaginationEllipsis2
-} from "../../chunk-eacagrj5.js";
-import"../../chunk-agwscg5r.js";
+} from "../../chunk-fm01k9sh.js";
+import"../../chunk-asz1fjrb.js";
 import"../../chunk-np94mjw0.js";
 import {
   MenuPopup,
   MenuItem2,
   MenuRadioGroup2,
   MenuRadioItem2
-} from "../../chunk-4eaqtbtd.js";
+} from "../../chunk-79s8xred.js";
 import {
   DropdownMenu2,
   DropdownMenuTrigger2
 } from "../../chunk-k9921w4y.js";
-import"../../chunk-d0rzkzxj.js";
+import"../../chunk-4wy2077k.js";
 import {
   Alert2,
   AlertTitle2,
@@ -55,8 +55,8 @@ import {
   DialogHeader2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-nt6jwbae.js";
-import"../../chunk-21g2ac7n.js";
+} from "../../chunk-k8en0hy4.js";
+import"../../chunk-fefyfnqp.js";
 import {
   Label2
 } from "../../chunk-n6edmbfq.js";
@@ -70,12 +70,12 @@ import {
 import"../../chunk-7jpsybag.js";
 import {
   Textarea2
-} from "../../chunk-7pg736ez.js";
+} from "../../chunk-rsk6rfjp.js";
 import {
   Collapsible2,
   CollapsibleTrigger2,
   CollapsibleContent2
-} from "../../chunk-fq7t0w2f.js";
+} from "../../chunk-htncpyzk.js";
 import {
   Popover2,
   PopoverTrigger2,
@@ -86,10 +86,10 @@ import {
 } from "../../chunk-503dszkb.js";
 import {
   Input2
-} from "../../chunk-g3ss3wf8.js";
+} from "../../chunk-trfa734x.js";
 import {
   Slider2
-} from "../../chunk-d4j2579f.js";
+} from "../../chunk-aqxm69dy.js";
 import {
   Switch2
 } from "../../chunk-9e9k8e6n.js";
@@ -108,18 +108,18 @@ import {
   CardDescription2,
   CardContent2
 } from "../../chunk-a4cm7qay.js";
-import"../../chunk-vv488x3p.js";
-import"../../chunk-724gs8e1.js";
+import"../../chunk-dkk2g9m6.js";
+import"../../chunk-7rmjrtn1.js";
 import {
   Tabs2,
   TabsList2,
   TabsTrigger2,
   TabsContent2
-} from "../../chunk-381mkqgw.js";
+} from "../../chunk-zbc1xpk8.js";
 import"../../chunk-1n9ja3gc.js";
 import"../../chunk-7rb1cjs0.js";
 import"../../chunk-ymm9xgtr.js";
-import"../../chunk-xcptq151.js";
+import"../../chunk-ggjpn687.js";
 import {
   Checkbox2
 } from "../../chunk-q1dv8q0e.js";
@@ -129,23 +129,23 @@ import {
   SelectTrigger2,
   SelectContent2,
   SelectItem2
-} from "../../chunk-twez9psk.js";
+} from "../../chunk-km2wp3jt.js";
 import"../../chunk-6a7mjjx1.js";
-import"../../chunk-dpedhp0c.js";
-import"../../chunk-3kb1gkke.js";
+import"../../chunk-4hak4t09.js";
+import"../../chunk-y53j97k1.js";
 import {
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
 } from "../../chunk-ram91m40.js";
-import"../../chunk-cpffdsz3.js";
+import"../../chunk-r3a8wq73.js";
 import {
   Spinner2
 } from "../../chunk-57kv1tft.js";
-import"../../chunk-w6rx1nd2.js";
+import"../../chunk-7x6sa387.js";
 import {
   Progress2
-} from "../../chunk-3k7zcfa2.js";
+} from "../../chunk-tk50g5wd.js";
 import {
   Table2,
   TableHeader2,
@@ -155,10 +155,11 @@ import {
   TableCell2,
   TableCaption2
 } from "../../chunk-73ywqgs0.js";
-import"../../chunk-9rbfjqwf.js";
+import"../../chunk-0be540y0.js";
+import"../../chunk-kbnp0a1p.js";
 import"../../chunk-m4geb1s5.js";
 import"../../chunk-6j3yk164.js";
-import"../../chunk-80s7c4sg.js";
+import"../../chunk-zgdh283q.js";
 import {
   Drawer2,
   DrawerContent2,
@@ -169,15 +170,15 @@ import {
 import"../../chunk-tn5xkfd5.js";
 import"../../chunk-myx0vqft.js";
 import"../../chunk-tcefvfr8.js";
-import"../../chunk-tam12src.js";
-import"../../chunk-xbe8w087.js";
-import"../../chunk-rqp755mn.js";
-import"../../chunk-zf0y8fwf.js";
+import"../../chunk-dh10q855.js";
+import"../../chunk-t57e5xwt.js";
+import"../../chunk-9d5qce15.js";
+import"../../chunk-ahdn44rt.js";
 import"../../chunk-e6b0shs6.js";
 import"../../chunk-paeyt5gz.js";
-import"../../chunk-wc7jy3q9.js";
+import"../../chunk-y3vh1p2j.js";
 import"../../chunk-1z72hr07.js";
-import"../../chunk-khyab9xh.js";
+import"../../chunk-33hmbvkg.js";
 import {
   Carousel2,
   CarouselContent2,
@@ -185,13 +186,13 @@ import {
   CarouselControls2,
   CarouselPrevious2,
   CarouselNext2
-} from "../../chunk-sanzfjny.js";
+} from "../../chunk-zrazma3r.js";
 import {
   FramedImage2
 } from "../../chunk-pbrnzbzh.js";
 import {
   componentDefinitions2
-} from "../../chunk-hkr93r4y.js";
+} from "../../chunk-z3admnjs.js";
 import"../../chunk-5mydsjp3.js";
 
 // src/components/json-render/JsonCard.tsx
@@ -261,6 +262,13 @@ import { jsx as jsx3 } from "react/jsx-runtime";
 var GAP_STEPS = { sm: 2, md: 3, lg: 4, xl: 6 };
 var MIN_COLUMN_WIDTHS = { xs: "8rem", sm: "12rem", md: "16rem", lg: "22rem" };
 var DEFAULT_MIN_COLUMN_WIDTH = "240px";
+var ALIGNMENTS = {
+  start: "items-start",
+  center: "items-center",
+  end: "items-end",
+  stretch: "items-stretch",
+  baseline: "items-baseline"
+};
 var JsonGrid = ({ props, children }) => {
   const columns = Math.max(1, Math.min(6, props.columns ?? 1));
   const minWidth = MIN_COLUMN_WIDTHS[props.minColumnWidth ?? ""] ?? DEFAULT_MIN_COLUMN_WIDTH;
@@ -268,7 +276,7 @@ var JsonGrid = ({ props, children }) => {
   const track = `minmax(min(100%, max(${minWidth}, (100% - ${columns - 1} * ${gap}) / ${columns})), 1fr)`;
   return /* @__PURE__ */ jsx3("div", {
     "data-slot": "json-grid",
-    className: cn2("grid w-full min-w-0", props.className),
+    className: cn2("grid w-full min-w-0", props.align && ALIGNMENTS[props.align], props.className),
     style: { gap, gridTemplateColumns: `repeat(auto-fill, ${track})` },
     children
   });
@@ -467,12 +475,13 @@ var JsonTabs = ({ props, children, bindings, emit }) => {
     children: [
       /* @__PURE__ */ jsx6("div", {
         "data-slot": "json-tabs-scroller",
-        className: "-m-1 flex scroll-fade-x no-scrollbar overflow-x-auto overscroll-x-contain p-1",
+        className: "relative -m-1 flex scroll-px-1 overflow-x-auto overscroll-x-contain p-1",
         children: /* @__PURE__ */ jsx6(TabsList2, {
           className: "shrink-0",
           onFocus: (event) => event.target.scrollIntoView({ block: "nearest", inline: "nearest" }),
           children: tabs.map((tab) => /* @__PURE__ */ jsx6(TabsTrigger2, {
             value: tab.value,
+            className: "focus-visible:z-10",
             children: tab.label
           }, tab.value))
         })
@@ -818,16 +827,23 @@ var JsonSpinner = ({ props }) => {
 };
 
 // src/components/json-render/JsonTooltip.tsx
+import { CircleHelpIcon } from "lucide-react";
 import { jsx as jsx22, jsxs as jsxs13 } from "react/jsx-runtime";
 var JsonTooltip = ({ props }) => {
   return /* @__PURE__ */ jsx22(TooltipProvider2, {
     children: /* @__PURE__ */ jsxs13(Tooltip2, {
       children: [
-        /* @__PURE__ */ jsx22(TooltipTrigger2, {
+        /* @__PURE__ */ jsxs13(TooltipTrigger2, {
           render: /* @__PURE__ */ jsx22(Button2, {
-            variant: "link"
+            variant: "outline"
           }),
-          children: props.text
+          children: [
+            /* @__PURE__ */ jsx22(CircleHelpIcon, {
+              "aria-hidden": "true",
+              "data-icon": "inline-start"
+            }),
+            props.text
+          ]
         }),
         /* @__PURE__ */ jsx22(TooltipContent2, {
           children: /* @__PURE__ */ jsx22("p", {
@@ -840,7 +856,7 @@ var JsonTooltip = ({ props }) => {
 };
 
 // src/components/json-render/JsonPopover.tsx
-import { ChevronDownIcon } from "lucide-react";
+import { ChevronDownIcon, MessageSquareTextIcon } from "lucide-react";
 import { jsx as jsx23, jsxs as jsxs14 } from "react/jsx-runtime";
 var JsonPopover = ({ props }) => {
   return /* @__PURE__ */ jsxs14(Popover2, {
@@ -850,6 +866,10 @@ var JsonPopover = ({ props }) => {
           variant: "outline"
         }),
         children: [
+          /* @__PURE__ */ jsx23(MessageSquareTextIcon, {
+            "aria-hidden": "true",
+            "data-icon": "inline-start"
+          }),
           props.trigger,
           /* @__PURE__ */ jsx23(ChevronDownIcon, {
             "data-icon": "inline-end",
@@ -1309,22 +1329,47 @@ var JsonSlider = ({ props, bindings, emit }) => {
   });
 };
 
-// src/components/json-render/JsonButton.tsx
+// src/components/json-render/JsonActionIcon.tsx
+import { PanelBottomIcon, PanelTopIcon, PinIcon, RefreshCwIcon, TrashIcon } from "lucide-react";
 import { jsx as jsx31 } from "react/jsx-runtime";
+var ACTION_ICONS = {
+  "panel-top": PanelTopIcon,
+  "panel-bottom": PanelBottomIcon,
+  trash: TrashIcon,
+  pin: PinIcon,
+  "refresh-cw": RefreshCwIcon
+};
+function JsonActionIcon({ name }) {
+  if (!name || !Object.hasOwn(ACTION_ICONS, name))
+    return null;
+  const Icon = ACTION_ICONS[name];
+  return /* @__PURE__ */ jsx31(Icon, {
+    "aria-hidden": "true",
+    "data-icon": "inline-start"
+  });
+}
+
+// src/components/json-render/JsonButton.tsx
+import { jsx as jsx32, jsxs as jsxs22 } from "react/jsx-runtime";
 var JsonButton = ({ props, emit }) => {
   const variant = props.variant === "danger" ? "destructive" : props.variant === "secondary" ? "secondary" : "default";
-  return /* @__PURE__ */ jsx31(Button2, {
+  return /* @__PURE__ */ jsxs22(Button2, {
     variant,
     disabled: props.disabled ?? false,
     onClick: () => emit("press"),
-    children: props.label
+    children: [
+      /* @__PURE__ */ jsx32(JsonActionIcon, {
+        name: props.icon
+      }),
+      props.label
+    ]
   });
 };
 
 // src/components/json-render/JsonLink.tsx
-import { jsx as jsx32 } from "react/jsx-runtime";
+import { jsx as jsx33 } from "react/jsx-runtime";
 var JsonLink = ({ props, on }) => {
-  return /* @__PURE__ */ jsx32(ButtonLink2, {
+  return /* @__PURE__ */ jsx33(ButtonLink2, {
     variant: "link",
     size: "inline",
     href: props.href ?? "#",
@@ -1341,30 +1386,34 @@ var JsonLink = ({ props, on }) => {
 // src/components/json-render/JsonDropdownMenu.tsx
 import { useId as useId9 } from "react";
 import { useBoundProp as useBoundProp9 } from "@json-render/react";
-import { ChevronDownIcon as ChevronDownIcon2 } from "lucide-react";
-import { jsx as jsx33, jsxs as jsxs22 } from "react/jsx-runtime";
+import { ChevronDownIcon as ChevronDownIcon2, MenuIcon } from "lucide-react";
+import { jsx as jsx34, jsxs as jsxs23 } from "react/jsx-runtime";
 var JsonDropdownMenu = ({ props, bindings, emit }) => {
   const labelId = useId9();
   const items = props.items ?? [];
   const [boundValue, setBoundValue] = useBoundProp9(props.value ?? undefined, bindings?.value);
   const field = useJsonField({ path: bindings?.value, label: props.label });
   if (!bindings?.value)
-    return /* @__PURE__ */ jsxs22(DropdownMenu2, {
+    return /* @__PURE__ */ jsxs23(DropdownMenu2, {
       children: [
-        /* @__PURE__ */ jsxs22(DropdownMenuTrigger2, {
-          render: /* @__PURE__ */ jsx33(Button2, {
+        /* @__PURE__ */ jsxs23(DropdownMenuTrigger2, {
+          render: /* @__PURE__ */ jsx34(Button2, {
             variant: "outline"
           }),
           children: [
+            /* @__PURE__ */ jsx34(MenuIcon, {
+              "aria-hidden": "true",
+              "data-icon": "inline-start"
+            }),
             props.label,
-            /* @__PURE__ */ jsx33(ChevronDownIcon2, {
+            /* @__PURE__ */ jsx34(ChevronDownIcon2, {
               "data-icon": "inline-end",
               "aria-hidden": "true"
             })
           ]
         }),
-        /* @__PURE__ */ jsx33(MenuPopup, {
-          children: items.map((item) => /* @__PURE__ */ jsx33(MenuItem2, {
+        /* @__PURE__ */ jsx34(MenuPopup, {
+          children: items.map((item) => /* @__PURE__ */ jsx34(MenuItem2, {
             onClick: () => {
               setBoundValue(item.value);
               emit("select");
@@ -1376,44 +1425,44 @@ var JsonDropdownMenu = ({ props, bindings, emit }) => {
     });
   const chosen = items.find((item) => item.value === boundValue);
   if (field.mode === "values")
-    return /* @__PURE__ */ jsx33(JsonFieldValue, {
+    return /* @__PURE__ */ jsx34(JsonFieldValue, {
       field,
       text: chosen?.label ?? ""
     });
-  return /* @__PURE__ */ jsxs22("div", {
+  return /* @__PURE__ */ jsxs23("div", {
     className: "space-y-2",
     children: [
-      /* @__PURE__ */ jsx33(JsonFieldLabel, {
+      /* @__PURE__ */ jsx34(JsonFieldLabel, {
         field,
         id: labelId
       }),
-      /* @__PURE__ */ jsxs22(DropdownMenu2, {
+      /* @__PURE__ */ jsxs23(DropdownMenu2, {
         children: [
-          /* @__PURE__ */ jsxs22(DropdownMenuTrigger2, {
-            render: /* @__PURE__ */ jsx33(Button2, {
+          /* @__PURE__ */ jsxs23(DropdownMenuTrigger2, {
+            render: /* @__PURE__ */ jsx34(Button2, {
               variant: "outline"
             }),
             disabled: field.mode === "locked",
             "aria-labelledby": field.label ? `${labelId} ${labelId}-value` : undefined,
             children: [
-              /* @__PURE__ */ jsx33("span", {
+              /* @__PURE__ */ jsx34("span", {
                 id: `${labelId}-value`,
                 children: chosen?.label ?? "Choose…"
               }),
-              /* @__PURE__ */ jsx33(ChevronDownIcon2, {
+              /* @__PURE__ */ jsx34(ChevronDownIcon2, {
                 "data-icon": "inline-end",
                 "aria-hidden": "true"
               })
             ]
           }),
-          /* @__PURE__ */ jsx33(MenuPopup, {
-            children: /* @__PURE__ */ jsx33(MenuRadioGroup2, {
+          /* @__PURE__ */ jsx34(MenuPopup, {
+            children: /* @__PURE__ */ jsx34(MenuRadioGroup2, {
               value: chosen?.value ?? "",
               onValueChange: (value) => {
                 setBoundValue(value);
                 emit("select");
               },
-              children: items.map((item) => /* @__PURE__ */ jsx33(MenuRadioItem2, {
+              children: items.map((item) => /* @__PURE__ */ jsx34(MenuRadioItem2, {
                 value: item.value,
                 closeOnClick: true,
                 children: item.label
@@ -1429,7 +1478,7 @@ var JsonDropdownMenu = ({ props, bindings, emit }) => {
 // src/components/json-render/JsonToggle.tsx
 import { useState as useState10 } from "react";
 import { useBoundProp as useBoundProp10 } from "@json-render/react";
-import { jsx as jsx34, jsxs as jsxs23 } from "react/jsx-runtime";
+import { jsx as jsx35, jsxs as jsxs24 } from "react/jsx-runtime";
 var JsonToggle = ({ props, bindings, emit }) => {
   const [boundPressed, setBoundPressed] = useBoundProp10(props.pressed ?? undefined, bindings?.pressed);
   const [localPressed, setLocalPressed] = useState10(props.pressed ?? false);
@@ -1439,11 +1488,11 @@ var JsonToggle = ({ props, bindings, emit }) => {
   const field = useJsonField({ path: bindings?.pressed, label: props.label });
   const mode = isBound ? field.mode : "edit";
   if (mode === "values")
-    return /* @__PURE__ */ jsx34(JsonFieldValue, {
+    return /* @__PURE__ */ jsx35(JsonFieldValue, {
       field,
       text: pressed ? "On" : "Off"
     });
-  const toggle = /* @__PURE__ */ jsx34(Toggle2, {
+  const toggle = /* @__PURE__ */ jsx35(Toggle2, {
     variant: props.variant ?? "outline",
     pressed,
     disabled: mode === "locked",
@@ -1453,11 +1502,11 @@ var JsonToggle = ({ props, bindings, emit }) => {
     },
     children: props.label
   });
-  return isBound && (field.isRequired || field.isDefault) ? /* @__PURE__ */ jsxs23("div", {
+  return isBound && (field.isRequired || field.isDefault) ? /* @__PURE__ */ jsxs24("div", {
     className: "flex flex-wrap items-center gap-2",
     children: [
       toggle,
-      /* @__PURE__ */ jsx34(JsonFieldTags, {
+      /* @__PURE__ */ jsx35(JsonFieldTags, {
         field
       })
     ]
@@ -1469,7 +1518,7 @@ import { useId as useId10, useState as useState11 } from "react";
 import { CheckIcon } from "lucide-react";
 import { useBoundProp as useBoundProp11 } from "@json-render/react";
 import { useFieldValidation as useFieldValidation7 } from "@json-render/react";
-import { jsx as jsx35, jsxs as jsxs24 } from "react/jsx-runtime";
+import { jsx as jsx36, jsxs as jsxs25 } from "react/jsx-runtime";
 var JsonToggleGroup = ({ props, bindings, emit }) => {
   const labelId = useId10();
   const descriptionId = useId10();
@@ -1487,24 +1536,24 @@ var JsonToggleGroup = ({ props, bindings, emit }) => {
   const mode = isBound ? field.mode : "edit";
   const selected = value ? value.split(",") : [];
   if (mode === "values")
-    return /* @__PURE__ */ jsx35(JsonFieldValue, {
+    return /* @__PURE__ */ jsx36(JsonFieldValue, {
       field,
       text: items.filter((item) => selected.includes(item.value)).map((item) => item.label).join(", ")
     });
   const describedBy = [props.description ? descriptionId : undefined, field.controlProps["aria-describedby"]].filter(Boolean).join(" ") || undefined;
-  return /* @__PURE__ */ jsxs24("div", {
+  return /* @__PURE__ */ jsxs25("div", {
     className: "space-y-2",
     children: [
-      /* @__PURE__ */ jsx35(JsonFieldLabel, {
+      /* @__PURE__ */ jsx36(JsonFieldLabel, {
         field,
         id: labelId
       }),
-      props.description && /* @__PURE__ */ jsx35("p", {
+      props.description && /* @__PURE__ */ jsx36("p", {
         id: descriptionId,
         className: "text-sm text-muted-foreground",
         children: props.description
       }),
-      /* @__PURE__ */ jsx35(ToggleGroup2, {
+      /* @__PURE__ */ jsx36(ToggleGroup2, {
         variant: "outline",
         multiple: type === "multiple",
         disabled: mode === "locked",
@@ -1519,18 +1568,20 @@ var JsonToggleGroup = ({ props, bindings, emit }) => {
             validate();
           emit("change");
         },
-        children: items.map((item) => /* @__PURE__ */ jsxs24(ToggleGroupItem2, {
+        children: items.map((item) => /* @__PURE__ */ jsxs25(ToggleGroupItem2, {
           value: item.value,
           children: [
-            selected.includes(item.value) && /* @__PURE__ */ jsx35(CheckIcon, {
+            selected.includes(item.value) ? /* @__PURE__ */ jsx36(CheckIcon, {
               "aria-hidden": "true",
               "data-slot": "toggle-group-item-check"
+            }) : /* @__PURE__ */ jsx36(JsonActionIcon, {
+              name: item.icon
             }),
             item.label
           ]
         }, item.value))
       }),
-      /* @__PURE__ */ jsx35(JsonFieldMessage, {
+      /* @__PURE__ */ jsx36(JsonFieldMessage, {
         field
       })
     ]
@@ -1540,7 +1591,7 @@ var JsonToggleGroup = ({ props, bindings, emit }) => {
 // src/components/json-render/JsonButtonGroup.tsx
 import { useState as useState12 } from "react";
 import { useBoundProp as useBoundProp12 } from "@json-render/react";
-import { jsx as jsx36 } from "react/jsx-runtime";
+import { jsx as jsx37 } from "react/jsx-runtime";
 var JsonButtonGroup = ({ props, bindings, emit }) => {
   const buttons = props.buttons ?? [];
   const [boundSelected, setBoundSelected] = useBoundProp12(props.selected ?? undefined, bindings?.selected);
@@ -1551,11 +1602,11 @@ var JsonButtonGroup = ({ props, bindings, emit }) => {
   const field = useJsonField({ path: bindings?.selected });
   const mode = isBound ? field.mode : "edit";
   if (mode === "values")
-    return /* @__PURE__ */ jsx36(JsonFieldValue, {
+    return /* @__PURE__ */ jsx37(JsonFieldValue, {
       field,
       text: buttons.find((button) => button.value === value)?.label ?? ""
     });
-  return /* @__PURE__ */ jsx36(ToggleGroup2, {
+  return /* @__PURE__ */ jsx37(ToggleGroup2, {
     variant: "outline",
     spacing: 0,
     disabled: mode === "locked",
@@ -1564,7 +1615,7 @@ var JsonButtonGroup = ({ props, bindings, emit }) => {
       setValue(values[0] ?? "");
       emit("change");
     },
-    children: buttons.map((button) => /* @__PURE__ */ jsx36(ToggleGroupItem2, {
+    children: buttons.map((button) => /* @__PURE__ */ jsx37(ToggleGroupItem2, {
       value: button.value,
       children: button.label
     }, button.value))
@@ -1598,7 +1649,7 @@ function getPaginationRange(current, total) {
 }
 
 // src/components/json-render/JsonPagination.tsx
-import { jsx as jsx37, jsxs as jsxs25 } from "react/jsx-runtime";
+import { jsx as jsx38, jsxs as jsxs26 } from "react/jsx-runtime";
 var JsonPagination = ({ props, bindings, emit }) => {
   const [boundPage, setBoundPage] = useBoundProp13(props.page ?? undefined, bindings?.page);
   const [localPage, setLocalPage] = useState13(props.page ?? 1);
@@ -1606,12 +1657,15 @@ var JsonPagination = ({ props, bindings, emit }) => {
   const setPage = bindings?.page ? setBoundPage : setLocalPage;
   const totalPages = props.totalPages ?? 1;
   const pages = getPaginationRange(currentPage, totalPages);
-  return /* @__PURE__ */ jsx37(Pagination2, {
-    children: /* @__PURE__ */ jsxs25(PaginationContent2, {
+  return /* @__PURE__ */ jsx38(Pagination2, {
+    children: /* @__PURE__ */ jsxs26(PaginationContent2, {
       children: [
-        /* @__PURE__ */ jsx37(PaginationItem2, {
-          children: /* @__PURE__ */ jsx37(PaginationPrevious2, {
+        /* @__PURE__ */ jsx38(PaginationItem2, {
+          children: /* @__PURE__ */ jsx38(PaginationPrevious2, {
             href: "#",
+            "aria-disabled": currentPage <= 1,
+            "data-disabled": currentPage <= 1 ? "" : undefined,
+            tabIndex: currentPage <= 1 ? -1 : undefined,
             onClick: (e) => {
               e.preventDefault();
               if (currentPage > 1) {
@@ -1621,10 +1675,10 @@ var JsonPagination = ({ props, bindings, emit }) => {
             }
           })
         }),
-        pages.map((page, idx) => page === "ellipsis" ? /* @__PURE__ */ jsx37(PaginationItem2, {
-          children: /* @__PURE__ */ jsx37(PaginationEllipsis2, {})
-        }, `ellipsis-${idx}`) : /* @__PURE__ */ jsx37(PaginationItem2, {
-          children: /* @__PURE__ */ jsx37(PaginationLink2, {
+        pages.map((page, idx) => page === "ellipsis" ? /* @__PURE__ */ jsx38(PaginationItem2, {
+          children: /* @__PURE__ */ jsx38(PaginationEllipsis2, {})
+        }, `ellipsis-${idx}`) : /* @__PURE__ */ jsx38(PaginationItem2, {
+          children: /* @__PURE__ */ jsx38(PaginationLink2, {
             href: "#",
             isActive: page === currentPage,
             onClick: (e) => {
@@ -1635,9 +1689,12 @@ var JsonPagination = ({ props, bindings, emit }) => {
             children: page
           })
         }, page)),
-        /* @__PURE__ */ jsx37(PaginationItem2, {
-          children: /* @__PURE__ */ jsx37(PaginationNext2, {
+        /* @__PURE__ */ jsx38(PaginationItem2, {
+          children: /* @__PURE__ */ jsx38(PaginationNext2, {
             href: "#",
+            "aria-disabled": currentPage >= totalPages,
+            "data-disabled": currentPage >= totalPages ? "" : undefined,
+            tabIndex: currentPage >= totalPages ? -1 : undefined,
             onClick: (e) => {
               e.preventDefault();
               if (currentPage < totalPages) {

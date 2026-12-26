@@ -89,7 +89,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { orientation: "vertical", layout: "fill", label: "Screenshot zoom", zoom: 1 }
+    args: { orientation: "vertical", layout: "fill", label: "Screenshot zoom", zoom: 1 },
+    globals: { density: "compact" }
 }
 ```
 

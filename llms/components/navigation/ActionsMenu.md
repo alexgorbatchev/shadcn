@@ -92,7 +92,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <ActionsMenu {...args}>
           <ActionsMenuContextTarget render={<tr ref={fixture_menuTargetRef}/>}>
             <td>Track title</td>
-            <td>
+            <td className="ps-3">
               <ActionsMenuTrigger />
               <ActionsMenuContextContent />
             </td>

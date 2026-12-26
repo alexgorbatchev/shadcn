@@ -20,9 +20,11 @@ VoiceConversation
 ## Default render
 
 ```tsx
-() => (<NativeVoiceFixture>
-      <VoiceConversation />
-    </NativeVoiceFixture>)
+() => (<div className="max-w-xs">
+      <NativeVoiceFixture>
+        <VoiceConversation />
+      </NativeVoiceFixture>
+    </div>)
 ```
 
 ## Examples

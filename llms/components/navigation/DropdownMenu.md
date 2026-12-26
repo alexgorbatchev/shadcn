@@ -16,7 +16,9 @@ import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGro
 ```tsx
 import { useState, type KeyboardEvent, type ReactElement } from "react";
 import {
+  AudioLinesIcon,
   BellIcon,
+  FileSymlinkIcon,
   Building2Icon,
   CreditCardIcon,
   FileIcon,
@@ -559,9 +561,23 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-        <output aria-label="Workspace preferences" dir="ltr">
-          {JSON.stringify({ action, sidebar, theme, push })}
-        </output>
+        <div className="space-y-1">
+          <p>
+            Last action: <output aria-label="Last action">{action}</output>
+          </p>
+          <p>
+            Sidebar: <output aria-label="Sidebar">{sidebar ? "Shown" : "Hidden"}</output>
+          </p>
+          <p>
+            Theme:{" "}
+            <output aria-label="Theme" className="capitalize">
+              {theme}
+            </output>
+          </p>
+          <p>
+            Push notifications: <output aria-label="Push notifications">{push ? "On" : "Off"}</output>
+          </p>
+        </div>
       </div>);
     }
 }
@@ -658,9 +674,23 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-        <output aria-label="Workspace preferences" dir="ltr">
-          {JSON.stringify({ action, sidebar, theme, push })}
-        </output>
+        <div className="space-y-1">
+          <p>
+            Last action: <output aria-label="Last action">{action}</output>
+          </p>
+          <p>
+            Sidebar: <output aria-label="Sidebar">{sidebar ? "Shown" : "Hidden"}</output>
+          </p>
+          <p>
+            Theme:{" "}
+            <output aria-label="Theme" className="capitalize">
+              {theme}
+            </output>
+          </p>
+          <p>
+            Push notifications: <output aria-label="Push notifications">{push ? "On" : "Off"}</output>
+          </p>
+        </div>
       </div>);
     },
     decorators: RightToLeft.decorators
@@ -673,8 +703,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [action, setAction] = useState("None");
-        const [announcements, setAnnouncements] = useState<string[]>([]);
-        return (<>
+        const [attempts, setAttempts] = useState(0);
+        return (<div className="flex flex-col items-start gap-3">
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="outline"/>}>
             <MenuIcon data-icon="inline-start"/>
@@ -686,17 +716,29 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 <FileIcon />
                 Edit track info…
               </DropdownMenuItem>
-              <DropdownMenuItem disabledReason="One track only" onClick={() => setAction("Move")} onDisabledSelect={() => setAnnouncements((current) => [...current, "One track only"])}>
-                <SaveIcon />
+              <DropdownMenuItem disabledReason="One track only" onClick={() => setAction("Move")} onDisabledSelect={() => setAttempts((current) => current + 1)}>
+                <FileSymlinkIcon aria-hidden="true"/>
                 Move audio file…
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setAction("Analyze")}>Analyze…</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => setAction("Analyze")}>
+                <AudioLinesIcon aria-hidden="true"/>
+                Analyze…
+              </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-        <output aria-label="Menu action">{action}</output>
-        <output aria-label="Announcements">{announcements.join(" | ")}</output>
-      </>);
+        <div className="space-y-1">
+          <p>
+            Last action: <output aria-label="Menu action">{action}</output>
+          </p>
+          <p>
+            Unavailable command:{" "}
+            <output aria-label="Announcements" className="inline-block">
+              {attempts ? `One track only (${attempts})` : "None"}
+            </output>
+          </p>
+        </div>
+      </div>);
     }
 }
 ```
@@ -720,10 +762,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 File tags…
               </DropdownMenuItem>
               <DropdownMenuItem description="moves the file" disabledReason="One track only">
-                <SaveIcon />
+                <FileSymlinkIcon aria-hidden="true"/>
                 Move audio file…
               </DropdownMenuItem>
-              <DropdownMenuItem description="reads the audio again">Analyze…</DropdownMenuItem>
+              <DropdownMenuItem description="reads the audio again">
+                <AudioLinesIcon aria-hidden="true"/>
+                Analyze…
+              </DropdownMenuItem>
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>

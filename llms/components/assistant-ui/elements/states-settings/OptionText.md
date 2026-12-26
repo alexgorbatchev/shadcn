@@ -29,6 +29,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
 {
   option: IOptionListOption;
   isPadded?: boolean;
+  isReadOnly?: boolean;
 }
 ```
 

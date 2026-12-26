@@ -57,9 +57,11 @@ Calendar
 ```tsx
 function Render(args) {
     const [date, setDate] = useState<Date | undefined>(new Date(2026, 9, 8));
-    return (<div>
+    return (<div className="flex flex-col items-start gap-control-gap">
         <Calendar {...args} mode="single" selected={date} onSelect={setDate}/>
-        <output aria-label="Selected day">{date?.getDate()}</output>
+        <output aria-label="Selected day" className="text-muted-foreground">
+          {date ? `Selected day: ${date.getDate()}` : "No day selected"}
+        </output>
       </div>);
 }
 ```
@@ -212,12 +214,28 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [date, setDate] = useState<Date | undefined>(new TZDate(2026, 9, 8, "Pacific/Kiritimati"));
-        return (<div>
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Calendar {...args} mode="single" timeZone="Pacific/Kiritimati" defaultMonth={new TZDate(2026, 9, 1, "Pacific/Kiritimati")} today={new TZDate(2026, 9, 8, "Pacific/Kiritimati")} selected={date} onSelect={setDate}/>
-        <output aria-label="Selected instant">{date?.toISOString()}</output>
-        <output aria-label="Selected zoned date">
-          {date && new Intl.DateTimeFormat("en-US", { timeZone: "Pacific/Kiritimati", dateStyle: "long" }).format(date)}
-        </output>
+        <dl className="grid max-w-full gap-2 text-sm">
+          <div>
+            <dt className="text-muted-foreground">Pacific/Kiritimati date</dt>
+            <dd>
+              <output aria-label="Selected zoned date">
+                {date
+                ? new Intl.DateTimeFormat("en-US", { timeZone: "Pacific/Kiritimati", dateStyle: "long" }).format(date)
+                : "No day selected"}
+              </output>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">ISO timestamp</dt>
+            <dd className="wrap-anywhere">
+              <output dir="ltr" aria-label="Selected instant">
+                {date?.toISOString()}
+              </output>
+            </dd>
+          </div>
+        </dl>
       </div>);
     }
 }
@@ -229,12 +247,28 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [date, setDate] = useState<Date | undefined>(new TZDate(2026, 9, 8, "Pacific/Kiritimati"));
-        return (<div>
+        return (<div className="flex flex-col items-start gap-control-gap">
         <Calendar {...args} mode="single" timeZone="Pacific/Kiritimati" defaultMonth={new TZDate(2026, 9, 1, "Pacific/Kiritimati")} today={new TZDate(2026, 9, 8, "Pacific/Kiritimati")} selected={date} onSelect={setDate}/>
-        <output aria-label="Selected instant">{date?.toISOString()}</output>
-        <output aria-label="Selected zoned date">
-          {date && new Intl.DateTimeFormat("en-US", { timeZone: "Pacific/Kiritimati", dateStyle: "long" }).format(date)}
-        </output>
+        <dl className="grid max-w-full gap-2 text-sm">
+          <div>
+            <dt className="text-muted-foreground">Pacific/Kiritimati date</dt>
+            <dd>
+              <output aria-label="Selected zoned date">
+                {date
+                ? new Intl.DateTimeFormat("en-US", { timeZone: "Pacific/Kiritimati", dateStyle: "long" }).format(date)
+                : "No day selected"}
+              </output>
+            </dd>
+          </div>
+          <div>
+            <dt className="text-muted-foreground">ISO timestamp</dt>
+            <dd className="wrap-anywhere">
+              <output dir="ltr" aria-label="Selected instant">
+                {date?.toISOString()}
+              </output>
+            </dd>
+          </div>
+        </dl>
       </div>);
     },
     args: { dir: "rtl" }

@@ -34,6 +34,11 @@
   --color-input: var(--input);
   --color-field: var(--field);
   --color-track: var(--track);
+  --color-track-primary: var(--track-primary);
+  --color-track-success: var(--track-success);
+  --color-track-warning: var(--track-warning);
+  --color-track-destructive: var(--track-destructive);
+  --color-track-muted: var(--track-muted);
   --color-ring: var(--ring);
   --color-frame-edge: var(--frame-edge);
   --color-frame-halo: var(--frame-halo);
@@ -231,14 +236,14 @@
     --warning: #964d00;
     --warning-foreground: #ffffff;
     --chart-1: #2a78d6;
-    --chart-2: #eb6834;
-    --chart-3: #1baf7a;
-    --chart-4: #eda100;
-    --chart-5: #e87ba4;
+    --chart-2: #df5d28;
+    --chart-3: #109f70;
+    --chart-4: #c37e00;
+    --chart-5: #d66a92;
     --border: #c7ccd4;
     --input: #747c88;
     --field: var(--background);
-    --track: #8d95a1;
+    --track: #89919d;
     --ring: #b8168c;
     --frame-edge: rgb(0 0 0 / 0.42);
     --media-edge: var(--input);
@@ -276,14 +281,14 @@
       --warning: #964d00;
       --warning-foreground: #ffffff;
       --chart-1: #2a78d6;
-      --chart-2: #eb6834;
-      --chart-3: #1baf7a;
-      --chart-4: #eda100;
-      --chart-5: #e87ba4;
+      --chart-2: #df5d28;
+      --chart-3: #109f70;
+      --chart-4: #c37e00;
+      --chart-5: #d66a92;
       --border: #c7ccd4;
       --input: #747c88;
       --field: var(--background);
-      --track: #8d95a1;
+      --track: #89919d;
       --ring: #b8168c;
       --frame-edge: rgb(0 0 0 / 0.42);
       --media-edge: var(--input);
@@ -335,7 +340,7 @@
     --field: oklch(0.205 0 0);
     --track: oklch(1 0 0 / 36%);
     --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
+    --chart-1: oklch(0.55 0.243 264.376);
     --chart-2: oklch(0.696 0.17 162.48);
     --chart-3: oklch(0.769 0.188 70.08);
     --chart-4: oklch(0.627 0.265 303.9);
@@ -381,8 +386,8 @@
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.704);
     --chart-3: oklch(0.398 0.07 227.392);
-    --chart-4: oklch(0.828 0.189 84.429);
-    --chart-5: oklch(0.769 0.188 70.08);
+    --chart-4: oklch(0.65 0.159 84.429);
+    --chart-5: oklch(0.605 0.187 65);
     --sidebar: oklch(0.985 0 0);
     --sidebar-foreground: oklch(0.145 0 0);
     --sidebar-primary: oklch(0.205 0 0);
@@ -972,6 +977,25 @@
     --chart-5: #4e966f;
   }
 
+  /* Indicator fills meet the middle tone of the empty track, so they need more contrast than
+     the same colours on the page. The two lightest dark-mode tracks need a lighter fill. */
+  :root,
+  [data-theme],
+  [data-theme-preset] {
+    --track-contrast: light-dark(black, white) 46%;
+    --track-primary: color-mix(in srgb, var(--primary), var(--track-contrast));
+    --track-success: color-mix(in srgb, var(--success), var(--track-contrast));
+    --track-warning: color-mix(in srgb, var(--warning), var(--track-contrast));
+    --track-destructive: color-mix(in srgb, var(--destructive), var(--track-contrast));
+    --track-muted: color-mix(in srgb, var(--muted-foreground), var(--track-contrast));
+  }
+  [data-theme-preset="monokai"][data-theme="dark"] {
+    --track-contrast: white 53%;
+  }
+  [data-theme-preset="nord"][data-theme="dark"] {
+    --track-contrast: white 63%;
+  }
+
   /* With Increase contrast (prefers-contrast: more), dividers and card and table borders take the input border colour,
      at least 3:1 against the page in both schemes. */
   @media (prefers-contrast: more) {
@@ -1506,6 +1530,13 @@
   &[class*="line-clamp-"] {
     text-box: trim-both cap text;
   }
+}
+
+/* Keep the error border visible while showing which invalid field has keyboard focus. */
+@utility field-error-focus {
+  outline: 2px solid var(--foreground);
+  outline-offset: 2px;
+  transition-property: background-color, border-color, color, box-shadow;
 }
 
 /* Trim half-leading and descender space from control labels so leading/trailing icons align optically with the

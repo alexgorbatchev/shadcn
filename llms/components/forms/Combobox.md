@@ -14,7 +14,8 @@ import { Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, C
 ## Supporting imports
 
 ```tsx
-import type { ComponentProps } from "react";
+import { CheckIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
+import type { ComponentProps, ReactElement } from "react";
 import type { ComboboxRootChangeEventDetails } from "@base-ui/react/combobox";
 import { useId, useState } from "react";
 ```
@@ -238,24 +239,31 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => {
+        const id = useId();
         const [value, setValue] = useState<string | null>("Bun");
-        return (<div className="flex flex-col gap-4">
-        <Combobox items={fixture_technologies} value={value} onValueChange={setValue}>
-          <ComboboxInput aria-label="Controlled technology" showClear/>
-          <ComboboxContent>
-            <ComboboxList>
-              <ComboboxGroup>
-                <ComboboxCollection>
-                  {(item: string) => (<ComboboxItem key={item} value={item}>
-                      {item}
-                    </ComboboxItem>)}
-                </ComboboxCollection>
-              </ComboboxGroup>
-            </ComboboxList>
-          </ComboboxContent>
-        </Combobox>
-        <output aria-label="Selected technology">{value ?? "none"}</output>
-        <Button onClick={() => setValue("React")}>Set React</Button>
+        return (<div className="flex flex-col gap-3">
+        <Field>
+          <FieldLabel htmlFor={id}>Technology</FieldLabel>
+          <Combobox items={fixture_technologies} value={value} onValueChange={setValue}>
+            <ComboboxInput id={id} placeholder="Choose a technology" showClear/>
+            <ComboboxContent>
+              <ComboboxList>
+                <ComboboxGroup>
+                  <ComboboxCollection>
+                    {(item: string) => (<ComboboxItem key={item} value={item}>
+                        {item}
+                      </ComboboxItem>)}
+                  </ComboboxCollection>
+                </ComboboxGroup>
+              </ComboboxList>
+            </ComboboxContent>
+          </Combobox>
+        </Field>
+        <SubmissionResult label="Selected technology" value={value ?? "None"} format="text"/>
+        <Button className="self-start" onClick={() => setValue("React")}>
+          <CheckIcon aria-hidden="true" data-icon="inline-start"/>
+          Set React
+        </Button>
       </div>);
     }
 }
@@ -340,7 +348,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     decorators: [
         (Story) => (<DensityProvider density="compact">
-        <div className="w-96">
+        <div className="w-96 max-w-full">
           <Story />
         </div>
       </DensityProvider>),
@@ -358,7 +366,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     decorators: [
         (Story) => (<DensityProvider density="comfortable">
-        <div className="w-96">
+        <div className="w-96 max-w-full">
           <Story />
         </div>
       </DensityProvider>),
@@ -468,7 +476,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => <ComboboxMultipleExample onValueChange={args.onValueChange}/>,
     decorators: [
         (Story) => (<DirectionProvider direction="rtl">
-        <div dir="rtl" className="w-96">
+        <div dir="rtl" className="w-full max-w-96">
           <Story />
         </div>
       </DirectionProvider>),
@@ -480,59 +488,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: function Render() {
-        const id = useId();
-        const [technology, setTechnology] = useState<string | null>(null);
-        const [technologies, setTechnologies] = useState<string[]>(["Bun"]);
-        const [result, setResult] = useState("");
-        return (<form aria-label="Technology form" onReset={() => {
-                setTechnology(null);
-                setTechnologies(["Bun"]);
-            }} onSubmit={(event) => {
-                event.preventDefault();
-                const data = new FormData(event.currentTarget);
-                setResult(JSON.stringify({
-                    technology: data.get("technology"),
-                    technologies: data.getAll("technologies"),
-                    omitted: data.get("omitted"),
-                }));
-            }}>
-        <FieldGroup className="w-96">
-          <Field>
-            <FieldLabel htmlFor={id}>Required technology</FieldLabel>
-            <Combobox<string> name="technology" required items={fixture_technologies} value={technology} onValueChange={setTechnology}>
-              <ComboboxInput id={id} showClear/>
-              <ComboboxContent>
-                <ComboboxList>
-                  <ComboboxGroup>
-                    <ComboboxCollection>
-                      {(item: string) => (<ComboboxItem key={item} value={item}>
-                          {item}
-                        </ComboboxItem>)}
-                    </ComboboxCollection>
-                  </ComboboxGroup>
-                </ComboboxList>
-              </ComboboxContent>
-            </Combobox>
-          </Field>
-          <Field>
-            <ComboboxMultipleExample name="technologies" defaultValue={undefined} value={technologies} onValueChange={setTechnologies}/>
-          </Field>
-          <Field>
-            <Combobox name="omitted" items={fixture_technologies} defaultValue="Deno" disabled>
-              <ComboboxInput aria-label="Disabled technology"/>
-            </Combobox>
-          </Field>
-          <Field orientation="horizontal">
-            <Button type="submit">Save technologies</Button>
-            <Button type="reset" variant="outline">
-              Reset technologies
-            </Button>
-          </Field>
-          <output aria-label="Saved technologies">{result}</output>
-        </FieldGroup>
-      </form>);
-    }
+    render: () => <TechnologyForm language="en"/>
 }
 ```
 
@@ -540,59 +496,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: function Render() {
-        const id = useId();
-        const [technology, setTechnology] = useState<string | null>(null);
-        const [technologies, setTechnologies] = useState<string[]>(["Bun"]);
-        const [result, setResult] = useState("");
-        return (<form aria-label="Technology form" onReset={() => {
-                setTechnology(null);
-                setTechnologies(["Bun"]);
-            }} onSubmit={(event) => {
-                event.preventDefault();
-                const data = new FormData(event.currentTarget);
-                setResult(JSON.stringify({
-                    technology: data.get("technology"),
-                    technologies: data.getAll("technologies"),
-                    omitted: data.get("omitted"),
-                }));
-            }}>
-        <FieldGroup className="w-96">
-          <Field>
-            <FieldLabel htmlFor={id}>Required technology</FieldLabel>
-            <Combobox<string> name="technology" required items={fixture_technologies} value={technology} onValueChange={setTechnology}>
-              <ComboboxInput id={id} showClear/>
-              <ComboboxContent>
-                <ComboboxList>
-                  <ComboboxGroup>
-                    <ComboboxCollection>
-                      {(item: string) => (<ComboboxItem key={item} value={item}>
-                          {item}
-                        </ComboboxItem>)}
-                    </ComboboxCollection>
-                  </ComboboxGroup>
-                </ComboboxList>
-              </ComboboxContent>
-            </Combobox>
-          </Field>
-          <Field>
-            <ComboboxMultipleExample name="technologies" defaultValue={undefined} value={technologies} onValueChange={setTechnologies}/>
-          </Field>
-          <Field>
-            <Combobox name="omitted" items={fixture_technologies} defaultValue="Deno" disabled>
-              <ComboboxInput aria-label="Disabled technology"/>
-            </Combobox>
-          </Field>
-          <Field orientation="horizontal">
-            <Button type="submit">Save technologies</Button>
-            <Button type="reset" variant="outline">
-              Reset technologies
-            </Button>
-          </Field>
-          <output aria-label="Saved technologies">{result}</output>
-        </FieldGroup>
-      </form>);
-    },
+    render: () => <TechnologyForm language="ar"/>,
     decorators: [
         (Story) => (<DirectionProvider direction="rtl">
         <div dir="rtl">

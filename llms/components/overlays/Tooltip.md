@@ -107,7 +107,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <InfoIcon data-icon="inline-start"/>
         Callback hint
       </TooltipTrigger>
-      <TooltipContent className={(state) => (state.open ? "min-w-80" : "min-w-0")}>
+      <TooltipContent className={(state) => (state.open ? "min-w-[min(20rem,calc(100vw-2rem))]" : "min-w-0")}>
         Native callback hint.
       </TooltipContent>
     </Tooltip>)
@@ -125,7 +125,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </div>
       </DirectionProvider>),
     ],
-    render: () => (<div className="p-32">
+    render: () => (<div className="py-32 sm:px-32">
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline"/>}>
           <InfoIcon data-icon="inline-start"/>
@@ -144,7 +144,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<Tooltip<string>>
-      {({ payload }) => (<div className="flex gap-4 p-32">
+      {({ payload }) => (<div className="flex flex-wrap gap-4 py-32 sm:px-32">
           <TooltipTrigger<string> payload="Alpha" render={<Button />}>
             <EyeIcon data-icon="inline-start"/>
             Preview Alpha
@@ -267,7 +267,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [count, setCount] = useState(0);
-        return (<div className="flex flex-col items-start gap-4 p-32">
+        return (<div className="flex flex-col items-start gap-4 py-32 sm:px-32">
         <Tooltip>
           <TooltipTrigger render={<Button variant="outline" size="icon-sm" aria-label="Save changes" onClick={() => setCount(count + 1)}/>}>
             <SaveIcon aria-hidden="true"/>
@@ -288,7 +288,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [count, setCount] = useState(0);
-        return (<div className="flex flex-col items-start gap-4 p-32">
+        return (<div className="flex flex-col items-start gap-4 py-32 sm:px-32">
         <Tooltip>
           <TooltipTrigger render={<Button variant="outline" size="icon-sm" aria-label="Save changes" onClick={() => setCount(count + 1)}/>}>
             <SaveIcon aria-hidden="true"/>
@@ -308,7 +308,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<div className="p-32">
+    render: () => (<div className="py-32 sm:px-32">
       <Tooltip>
         <TooltipTrigger render={<span tabIndex={0} aria-label="Feature availability" className="inline-block w-fit"/>}>
           <Button variant="outline" disabled>
@@ -326,7 +326,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<div className="p-32">
+    render: () => (<div className="py-32 sm:px-32">
       <Tooltip>
         <TooltipTrigger render={<span tabIndex={0} aria-label="Feature availability" className="inline-block w-fit"/>}>
           <Button variant="outline" disabled>

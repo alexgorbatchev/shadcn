@@ -13,18 +13,28 @@ import { ContextDisplayRoot } from "@alexgorbatchev/shadcn/assistant-ui/context-
 import { ContextDisplayTrigger } from "@alexgorbatchev/shadcn/assistant-ui/context-display-trigger";
 ```
 
+## Supporting imports
+
+```tsx
+import { ChartPieIcon } from "lucide-react";
+```
+
 ## React example
 
 ```tsx
 import { ContextDisplayRoot } from "@alexgorbatchev/shadcn/assistant-ui/context-display-root";
 import { ContextDisplayTrigger } from "@alexgorbatchev/shadcn/assistant-ui/context-display-trigger";
+import { ChartPieIcon } from "lucide-react";
 import { ContextDisplayContent } from "@alexgorbatchev/shadcn/assistant-ui/context-display-content";
 
 export function Example() {
   return (
     <ContextDisplayRoot modelContextWindow={10000} usage={{ totalTokens: 0 }}>
-      <ContextDisplayTrigger aria-label="Context usage">Usage</ContextDisplayTrigger>
-      <ContextDisplayContent />
+      <ContextDisplayTrigger aria-label="Context usage">
+        <ChartPieIcon aria-hidden="true" data-icon="inline-start" />
+        Usage
+      </ContextDisplayTrigger>
+      <ContextDisplayContent side="bottom" />
     </ContextDisplayRoot>
   );
 }
@@ -46,11 +56,20 @@ Selected props defined by the package. Consult the public TypeScript declaration
 ContextDisplayContent
 ```
 
+## Default args
+
+```tsx
+{ side: "bottom" }
+```
+
 ## Default render
 
 ```tsx
 (args) => (<ContextDisplayRoot modelContextWindow={10000} usage={{ totalTokens: 0 }}>
-      <ContextDisplayTrigger aria-label="Context usage">Usage</ContextDisplayTrigger>
+      <ContextDisplayTrigger aria-label="Context usage">
+        <ChartPieIcon aria-hidden="true" data-icon="inline-start"/>
+        Usage
+      </ContextDisplayTrigger>
       <ContextDisplayContent {...args}/>
     </ContextDisplayRoot>)
 ```

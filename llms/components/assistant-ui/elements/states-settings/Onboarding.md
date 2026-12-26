@@ -11,27 +11,6 @@ Source: src/components/stories/assistant-ui/elements/states-settings/Onboarding.
 import { Onboarding } from "@alexgorbatchev/shadcn/assistant-ui/onboarding";
 ```
 
-## React example
-
-```tsx
-import { Onboarding } from "@alexgorbatchev/shadcn/assistant-ui/onboarding";
-
-export function Example() {
-  return (
-    <Onboarding
-      steps={[
-        {
-          title: "Connect a workspace",
-          body: "Choose a folder to begin.",
-          example: "devhost run",
-        },
-      ]}
-      index={0}
-    />
-  );
-}
-```
-
 ## Component props
 
 Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
@@ -66,7 +45,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: {
-        steps: [{ title: "Connect a workspace", body: "Choose a folder to begin.", example: "devhost run" }],
+        steps: [workspaceStep],
         index: 0,
         onNext: fn(),
         onSkip: fn(),
@@ -81,7 +60,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: {
         ...Default.args,
         steps: [
-            { title: "Connect a workspace", body: "Choose a folder to begin.", example: "devhost run" },
+            { ...workspaceStep, body: "Run this command from the workspace folder, then select Next." },
             { title: "Review results", body: "Inspect the output.", example: "devhost status" },
         ],
         index: 0,
@@ -94,7 +73,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: {
-        steps: [{ title: "Connect a workspace", body: "Choose a folder to begin.", example: "devhost run" }],
+        steps: [workspaceStep],
         index: 0,
         onNext: fn(),
         onSkip: fn(),
@@ -108,7 +87,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: {
-        steps: [{ title: "Connect a workspace", body: "Choose a folder to begin.", example: "devhost run" }],
+        steps: [workspaceStep],
         index: 0,
         onNext: fn(),
         onSkip: fn(),

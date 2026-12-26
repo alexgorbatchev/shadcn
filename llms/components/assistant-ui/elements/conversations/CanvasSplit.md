@@ -85,7 +85,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     decorators: [
-        (Story) => (<div className="h-[400px] w-[960px]" data-scroll="none">
+        (Story) => (<div className="relative left-1/2 h-[504px] w-[min(960px,calc(100vw-3rem))] -translate-x-1/2 min-[816px]:h-[400px]" data-scroll="none">
         <Story />
       </div>),
     ],
@@ -98,7 +98,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     decorators: [
-        (Story) => (<div className="h-[520px] w-[360px]" data-scroll="none">
+        (Story) => (<div className="h-[520px] w-[360px] max-w-full" data-scroll="none">
         <Story />
       </div>),
     ],
@@ -111,7 +111,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     decorators: [
-        (Story) => (<div className="w-[960px]">
+        (Story) => (<div className="relative left-1/2 w-[min(960px,calc(100vw-3rem))] -translate-x-1/2">
         <Story />
       </div>),
     ]

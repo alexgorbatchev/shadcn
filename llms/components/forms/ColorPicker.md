@@ -71,7 +71,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { alpha: true, defaultValue: "#ff000000" }
+    args: { alpha: true, defaultValue: "#ffffff00" }
 }
 ```
 
@@ -83,7 +83,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [value, setValue] = useState("#00ff00");
         return (<>
         <ColorPicker {...args} value={value} onValueChange={setValue}/>
-        <output aria-label="Selected color">{value}</output>
+        <output aria-label="Selected color" className="mt-2 block text-sm text-muted-foreground">
+          Selected color: {value}
+        </output>
       </>);
     }
 }

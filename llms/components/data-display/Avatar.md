@@ -280,7 +280,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { onClick: fn() },
     render: (args) => (<DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="ghost" aria-label="Account menu"/>}>
-        <Avatar>
+        <Avatar size="control">
           <AvatarImage src={fixture_avatarImage} alt="Alex"/>
           <AvatarFallback>AG</AvatarFallback>
         </Avatar>

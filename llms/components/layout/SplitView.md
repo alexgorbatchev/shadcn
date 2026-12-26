@@ -27,7 +27,8 @@ import {
   Undo2Icon,
   XIcon,
 } from "lucide-react";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import type { LayoutStorage } from "react-resizable-panels";
 ```
 
 ## React example
@@ -122,6 +123,17 @@ Selected props defined by the package. Consult the public TypeScript declaration
 SplitView
 ```
 
+## Story controls
+
+```tsx
+{
+    storage: {
+        description: "Saves panel sizes to localStorage when available.",
+        table: { defaultValue: { summary: "Local storage" } },
+    },
+}
+```
+
 ## Default args
 
 ```tsx
@@ -138,14 +150,14 @@ SplitView
 
 ```tsx
 function Example(args) {
-    const key = useId();
+    const [storage] = useState(createLayoutStorage);
     const [isVisible, setVisible] = useState(true);
     return (<div className="flex w-[900px] max-w-full flex-col gap-4">
-        <Button onClick={() => setVisible(!isVisible)}>
+        <Button className="self-start" onClick={() => setVisible(!isVisible)}>
           {isVisible ? <EyeOffIcon data-icon="inline-start"/> : <EyeIcon data-icon="inline-start"/>}
           {isVisible ? "Hide panels" : "Show panels"}
         </Button>
-        {isVisible && (<SplitView {...args} storageKey={key} sidebar={<h2>Navigation heading</h2>}>
+        {isVisible && (<SplitView {...args} storage={storage} sidebar={<h2>Navigation heading</h2>}>
             <h2>Content heading</h2>
             <p>Resizable content</p>
           </SplitView>)}
@@ -168,25 +180,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: function Example(args) {
-        const [values] = useState(() => new Map<string, string>());
+        const visibilityToggle = useRef<HTMLButtonElement>(null);
         const [isSaved, setSaved] = useState(false);
-        const [storage] = useState(() => ({
-            getItem: (key: string) => values.get(key) ?? null,
-            setItem: (key: string, value: string) => {
-                values.set(key, value);
-                setSaved(true);
-            },
-        }));
+        const [storage] = useState(() => createLayoutStorage(() => setSaved(true)));
         const [isVisible, setVisible] = useState(true);
         return (<div className="flex w-[900px] max-w-full flex-col gap-4">
-        <Button onClick={() => setVisible(!isVisible)}>
+        <Button ref={visibilityToggle} className="self-start" onClick={() => setVisible(!isVisible)}>
           {isVisible ? <EyeOffIcon data-icon="inline-start"/> : <EyeIcon data-icon="inline-start"/>}
           {isVisible ? "Hide panels" : "Show panels"}
         </Button>
         {isVisible && (<SplitView {...args} storageKey="external-layout" storage={storage} sidebar={<h2>Navigation</h2>}>
             <h2>Content</h2>
           </SplitView>)}
-        <Button onClick={() => setVisible(values.has("split-view:external-layout:sidebar-px"))}>
+        <Button className="self-start" disabled={!isSaved || isVisible} onClick={() => {
+                setVisible(true);
+                visibilityToggle.current?.focus();
+            }}>
           <Undo2Icon data-icon="inline-start"/>
           Restore saved panels
         </Button>
@@ -225,11 +234,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [open, setOpen] = useState(true);
         return (<div className="h-96 w-[900px] max-w-full">
         <SplitView {...args} sidebarPosition="end" sidebarOpen={open} layout="fill" sidebar={<h2>Discussion</h2>}>
-          <Button onClick={() => setOpen(!open)}>
-            <MessageSquareIcon data-icon="inline-start"/>
-            Toggle discussion
-          </Button>
-          <input aria-label="Draft answer" defaultValue=""/>
+          <div className="flex flex-col items-start gap-2">
+            <Button onClick={() => setOpen(!open)}>
+              <MessageSquareIcon data-icon="inline-start"/>
+              Toggle discussion
+            </Button>
+            <Input aria-label="Draft answer"/>
+          </div>
         </SplitView>
       </div>);
     }
@@ -242,8 +253,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Example(args) {
         const key = useId();
+        const [storage] = useState(createLayoutStorage);
         return (<div className="w-[900px] max-w-full">
-        <SplitView {...args} storageKey={key} sidebar={<FieldGroup>
+        <SplitView {...args} storage={storage} sidebar={<FieldGroup>
               <Field>
                 <FieldLabel htmlFor={`${key}-filter`}>Filter pages</FieldLabel>
                 <Input id={`${key}-filter`}/>
@@ -274,11 +286,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: function Example(args) {
-        const key = useId();
+        const [storage] = useState(createLayoutStorage);
         const [open, setOpen] = useState(false);
         const [expanded, setExpanded] = useState(false);
         return (<div className="flex h-96 w-[1000px] max-w-full flex-col gap-2">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button onClick={() => setOpen(!open)}>
             {open ? <XIcon data-icon="inline-start"/> : <ExternalLinkIcon data-icon="inline-start"/>}
             {open ? "Close dock" : "Open dock"}
@@ -288,7 +300,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             {expanded ? "Restore width" : "Expand"}
           </Button>
         </div>
-        <SplitView {...args} storageKey={key} sidebarLabel="Dock" resizeLabel="Resize dock" sidebarPosition="end" sidebarOpen={open} sidebarExpanded={expanded} defaultSidebarSize={400} minSidebarSize={320} maxSidebarSize="60%" layout="fill" sidebar={<h2>Review</h2>}>
+        <SplitView {...args} storage={storage} sidebarLabel="Dock" resizeLabel="Resize dock" sidebarPosition="end" sidebarOpen={open} sidebarExpanded={expanded} defaultSidebarSize={400} minSidebarSize={320} maxSidebarSize="60%" layout="fill" sidebar={<h2>Review</h2>}>
           <input aria-label="Draft answer" defaultValue=""/>
         </SplitView>
       </div>);
@@ -339,14 +351,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: function Example(args) {
-        const key = useId();
+        const [storage] = useState(createLayoutStorage);
         const [expanded, setExpanded] = useState(false);
         return (<div className="flex h-96 w-[600px] max-w-full flex-col gap-2">
         <Button onClick={() => setExpanded(!expanded)}>
           {expanded ? <Undo2Icon data-icon="inline-start"/> : <Maximize2Icon data-icon="inline-start"/>}
           {expanded ? "Restore height" : "Expand"}
         </Button>
-        <SplitView {...args} storageKey={key} sidebarLabel="Tags" resizeLabel="Resize tags" sidebarPosition="end" sidebarExpanded={expanded} wideQuery="(min-width: 100000px)" narrowLayout="strip" maxStripSize="60%" layout="fill" sidebar={<button type="button">Dark</button>}>
+        <SplitView {...args} storage={storage} sidebarLabel="Tags" resizeLabel="Resize tags" sidebarPosition="end" sidebarExpanded={expanded} wideQuery="(min-width: 100000px)" narrowLayout="strip" maxStripSize="60%" layout="fill" sidebar={<button type="button">Dark</button>}>
           <input aria-label="Draft answer" defaultValue=""/>
         </SplitView>
       </div>);
@@ -359,11 +371,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: function Example(args) {
-        const key = useId();
+        const [storage] = useState(createLayoutStorage);
         const [open, setOpen] = useState(false);
         const [isWideFrame, setWideFrame] = useState(false);
         return (<div className="flex flex-col gap-2">
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button onClick={() => setWideFrame(true)}>
             <Maximize2Icon data-icon="inline-start"/>
             Widen workspace
@@ -374,7 +386,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </Button>
         </div>
         <div className={isWideFrame ? "h-80 w-[1000px] max-w-full" : "h-80 w-[300px] max-w-full"}>
-          <SplitView {...args} storageKey={key} sidebarLabel="Dock" resizeLabel="Resize dock" sidebarPosition="end" sidebarOpen={open} defaultSidebarSize={400} minSidebarSize={320} maxSidebarSize="60%" layout="fill" sidebar={<h2>Review</h2>}>
+          <SplitView {...args} storage={storage} sidebarLabel="Dock" resizeLabel="Resize dock" sidebarPosition="end" sidebarOpen={open} defaultSidebarSize={400} minSidebarSize={320} maxSidebarSize="60%" layout="fill" sidebar={<h2>Review</h2>}>
             <p>Workspace</p>
           </SplitView>
         </div>
@@ -390,7 +402,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Example(args) {
         const [open, setOpen] = useState(false);
         return (<div className="flex w-[600px] max-w-full flex-col gap-2">
-        <Button onClick={() => setOpen(true)}>
+        <Button className="self-start" onClick={() => setOpen(true)}>
           <PanelLeftOpenIcon data-icon="inline-start"/>
           Pages
         </Button>
@@ -414,11 +426,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [open, setOpen] = useState(false);
         const [expanded, setExpanded] = useState(false);
         return (<div className="flex w-[600px] max-w-full flex-col gap-2">
-        <Button onClick={() => setOpen(true)}>
+        <Button className="self-start" onClick={() => setOpen(true)}>
           <MessageSquareIcon data-icon="inline-start"/>
           Comments
         </Button>
-        <SplitView {...args} sidebarLabel="Comments" sidebarPosition="end" sidebarOpen={open} sidebarExpanded={expanded} onSidebarOpenChange={setOpen} wideQuery="(min-width: 100000px)" narrowLayout="drawer" layout="fill" sidebar={<div className="flex gap-2 p-panel">
+        <SplitView {...args} sidebarLabel="Comments" sidebarPosition="end" sidebarOpen={open} sidebarExpanded={expanded} onSidebarOpenChange={setOpen} wideQuery="(min-width: 100000px)" narrowLayout="drawer" layout="fill" sidebar={<div className="flex flex-wrap gap-2 p-panel">
               <Button variant="outline" onClick={() => setExpanded(!expanded)}>
                 {expanded ? <Minimize2Icon data-icon="inline-start"/> : <Maximize2Icon data-icon="inline-start"/>}
                 {expanded ? "Collapse" : "Full height"}
@@ -443,11 +455,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [open, setOpen] = useState(false);
         const [expanded, setExpanded] = useState(false);
         return (<div className="flex w-[600px] max-w-full flex-col gap-2">
-        <Button onClick={() => setOpen(true)}>
+        <Button className="self-start" onClick={() => setOpen(true)}>
           <MessageSquareIcon data-icon="inline-start"/>
           Comment on region
         </Button>
-        <SplitView {...args} sidebarLabel="Comments on this image" sidebarPosition="end" sidebarOpen={open} sidebarExpanded={expanded} drawerHeight="half" onSidebarOpenChange={setOpen} wideQuery="(min-width: 100000px)" narrowLayout="drawer" layout="fill" sidebar={<div className="flex gap-2 p-panel">
+        <SplitView {...args} sidebarLabel="Comments on this image" sidebarPosition="end" sidebarOpen={open} sidebarExpanded={expanded} drawerHeight="half" onSidebarOpenChange={setOpen} wideQuery="(min-width: 100000px)" narrowLayout="drawer" layout="fill" sidebar={<div className="flex flex-wrap gap-2 p-panel">
               <Button variant="outline" onClick={() => setExpanded(!expanded)}>
                 {expanded ? <Minimize2Icon data-icon="inline-start"/> : <Maximize2Icon data-icon="inline-start"/>}
                 {expanded ? "Collapse" : "Full height"}
@@ -467,7 +479,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Example(args) {
         const [open, setOpen] = useState(false);
         return (<div className="flex w-[600px] max-w-full flex-col gap-2">
-        <Button onClick={() => setOpen(true)}>
+        <Button className="self-start" onClick={() => setOpen(true)}>
           <PanelLeftOpenIcon data-icon="inline-start"/>
           Open navigation
         </Button>

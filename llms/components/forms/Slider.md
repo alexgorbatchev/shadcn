@@ -8,13 +8,14 @@ Source: src/components/stories/forms/Slider.stories.tsx
 ## Public imports
 
 ```tsx
-import { Slider, DensityProvider, DirectionProvider, Button, Field, FieldGroup } from "@alexgorbatchev/shadcn";
+import { Slider, DensityProvider, DirectionProvider, Button, Field, FieldGroup, FieldTitle } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState } from "react";
+import { BanIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
 ```
 
 ## Component props
@@ -114,7 +115,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [isDisabled, setIsDisabled] = useState(false);
         return (<Field>
         <Slider {...args} disabled={isDisabled}/>
-        <Button onClick={() => setIsDisabled(true)}>Disable slider</Button>
+        <Button onClick={() => setIsDisabled(true)}>
+          <BanIcon data-icon="inline-start"/>
+          Disable slider
+        </Button>
       </Field>);
     }
 }
@@ -225,12 +229,31 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 setResult(JSON.stringify({ volume: data.get("volume"), range: data.getAll("range"), omitted: data.get("omitted") }));
             }}>
         <FieldGroup>
-          <Slider<number> name="volume" value={volume} onValueChange={setVolume} getAriaLabel={() => "Form volume"}/>
-          <Slider<number[]> name="range" value={range} onValueChange={setRange} getAriaLabel={(index) => (index === 0 ? "Form low" : "Form high")}/>
-          <Slider name="omitted" disabled defaultValue={99} getAriaLabel={() => "Disabled volume"}/>
-          <Button type="submit">Save sliders</Button>
-          <Button type="reset">Reset sliders</Button>
-          <output aria-label="Saved sliders">{result}</output>
+          <Field>
+            <FieldTitle>Volume</FieldTitle>
+            <Slider<number> name="volume" value={volume} onValueChange={setVolume} getAriaLabel={() => "Volume"}/>
+          </Field>
+          <Field>
+            <FieldTitle>Volume range</FieldTitle>
+            <Slider<number[]> name="range" value={range} onValueChange={setRange} getAriaLabel={(index) => (index === 0 ? "Volume range minimum" : "Volume range maximum")}/>
+          </Field>
+          <Field data-disabled>
+            <FieldTitle>Disabled volume</FieldTitle>
+            <Slider name="omitted" disabled defaultValue={99} getAriaLabel={() => "Disabled volume"}/>
+          </Field>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit">
+              <SaveIcon data-icon="inline-start"/>
+              Save sliders
+            </Button>
+            <Button type="reset" variant="outline">
+              <RotateCcwIcon data-icon="inline-start"/>
+              Reset sliders
+            </Button>
+          </div>
+          <output className="wrap-anywhere font-mono text-sm" aria-label="Saved sliders">
+            {result}
+          </output>
         </FieldGroup>
       </form>);
     }

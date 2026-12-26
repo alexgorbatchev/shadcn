@@ -1,10 +1,11 @@
-import type { ReactElement } from "react";
+import type { ComponentProps, ReactElement } from "react";
 import type { ChartProps, ChartTooltipContentProps, ChartLegendContentProps } from "./types.js";
 import { Tooltip } from "recharts";
 import { ChartStyle } from "./ChartStyle.js";
-declare function Chart({ id, dir, density, className, children, config, initialDimension, height, style, ...props }: ChartProps): ReactElement;
+declare function Chart({ id, dir, density, className, children, config, initialDimension, height, style, ref, ...props }: ChartProps): ReactElement;
 declare function ChartTooltipContent({ density, active, payload, className, indicator, hideLabel, hideIndicator, label, labelFormatter, valueFormatter, labelClassName, formatter, color, nameKey, labelKey, htmlProps, contentStyle, itemStyle, labelStyle, wrapperClassName, itemSorter, }: ChartTooltipContentProps): ReactElement | null;
 declare function ChartLegendContent({ density, className, hideIcon, payload, verticalAlign, nameKey, onClick, onMouseEnter, onMouseLeave, formatter, htmlProps, labelStyle, inactiveColor, }: ChartLegendContentProps): ReactElement | null;
-declare const ChartTooltip: typeof Tooltip;
+type ChartTooltipProps = ComponentProps<typeof Tooltip>;
+declare function ChartTooltip({ portal, content, ...props }: ChartTooltipProps): ReactElement;
 declare const ChartLegend: import("react").MemoExoticComponent<(outsideProps: import("recharts").LegendProps) => React.ReactPortal | null>;
 export { Chart, Chart as ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartStyle, };

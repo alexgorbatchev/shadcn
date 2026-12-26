@@ -14,6 +14,7 @@ import { Label, Input, Checkbox, Field, FieldDescription, FieldGroup, FieldLabel
 ## Supporting imports
 
 ```tsx
+import { ArrowRightIcon } from "lucide-react";
 import { useId } from "react";
 ```
 
@@ -124,7 +125,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <Label {...args} htmlFor={`${storyId}-peer`}>
             Email address
           </Label>
-          <Button>Next field</Button>
+          <Button className="self-start" variant="outline">
+            <ArrowRightIcon aria-hidden="true" data-icon="inline-start"/>
+            Next field
+          </Button>
         </Field>
       </FieldGroup>);
     }

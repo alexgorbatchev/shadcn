@@ -157,7 +157,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { dir: "rtl" }
+    args: { dir: "rtl", lang: "ar" },
+    render: (args) => (<Alert {...args}>
+      <CircleAlertIcon aria-hidden="true"/>
+      <AlertTitle>تم حفظ التغييرات</AlertTitle>
+      <AlertDescription>مشروعك محدّث.</AlertDescription>
+    </Alert>)
 }
 ```
 
@@ -229,7 +234,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<div className="flex w-96 flex-col gap-2">
+    render: () => (<div className="flex w-96 max-w-full flex-col gap-2">
       {densities.map((density) => [true, false].map((hasAction) => (<div key={`${density}-${String(hasAction)}`} className="flex flex-col gap-2">
             <Alert density={density} data-case="title" data-action={hasAction}>
               <AlertTitle>Message archived</AlertTitle>
@@ -385,7 +390,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<div className="flex w-96 flex-col gap-2">
+    render: () => (<div className="flex w-96 max-w-full flex-col gap-2">
       <Alert variant="destructive" data-case="outer actions">
         <CircleAlertIcon aria-hidden="true"/>
         <AlertDescription>

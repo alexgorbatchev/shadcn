@@ -171,7 +171,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<MessageScrollerProvider defaultScrollPosition="start">
-      <div className="h-64 w-full max-w-96">
+      <div className="h-64 w-96">
         <MessageScroller>
           <MessageScrollerViewport>
             <MessageScrollerContent>
@@ -180,8 +180,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 </MessageScrollerItem>))}
             </MessageScrollerContent>
           </MessageScrollerViewport>
-          <MessageScrollerButton behavior="instant" onClick={customButtonClick} ref={customButtonRef} render={<Button variant="outline" size="sm" hitArea="large"/>}>
-            <ArrowDownIcon data-icon="inline-start"/>
+          <MessageScrollerButton behavior="instant" onClick={customButtonClick} ref={customButtonRef} render={<Button variant="outline" size="sm"/>}>
             Jump to latest
           </MessageScrollerButton>
         </MessageScroller>
@@ -213,35 +212,42 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<MessageScrollerProvider defaultScrollPosition="last-anchor" scrollPreviousItemPeek={24}>
-      <div className="h-64 w-full max-w-96">
-        <MessageScroller>
-          <MessageScrollerViewport>
-            <MessageScrollerContent className="gap-4 p-4">
-              {[0, 1, 2].map((index) => (<MessageScrollerItem key={index} messageId={`earlier-${index}`}>
+      <div className="flex w-full max-w-96 min-w-0 flex-col gap-4">
+        <div className="h-64">
+          <MessageScroller>
+            <MessageScrollerViewport>
+              <MessageScrollerContent className="gap-4 p-4">
+                {[0, 1, 2].map((index) => (<MessageScrollerItem key={index} messageId={`earlier-${index}`}>
+                    <Bubble variant="muted">
+                      <BubbleContent>
+                        <p className="h-20">Earlier reply {index}</p>
+                      </BubbleContent>
+                    </Bubble>
+                  </MessageScrollerItem>))}
+                <MessageScrollerItem messageId="handoff" scrollAnchor role="article" aria-label="Team handoff">
+                  <Marker variant="separator">
+                    <MarkerContent>Alex joined the review</MarkerContent>
+                  </Marker>
+                </MessageScrollerItem>
+                <MessageScrollerItem messageId="handoff-reply">
                   <Bubble variant="muted">
                     <BubbleContent>
-                      <p className="h-20">Earlier reply {index}</p>
+                      <div className="flex min-h-80 flex-col justify-between gap-4">
+                        <p>The review continues with Alex.</p>
+                        <p>Sam confirmed the draft and flagged two open questions for the team.</p>
+                        <p>Alex will share the next draft after the team reviews the accessibility notes.</p>
+                        <p>Next review is Thursday. Add any remaining feedback here.</p>
+                      </div>
                     </BubbleContent>
                   </Bubble>
-                </MessageScrollerItem>))}
-              <MessageScrollerItem messageId="handoff" scrollAnchor role="article" aria-label="Team handoff">
-                <Marker variant="separator">
-                  <MarkerContent>Alex joined the review</MarkerContent>
-                </Marker>
-              </MessageScrollerItem>
-              <MessageScrollerItem messageId="handoff-reply">
-                <Bubble>
-                  <BubbleContent>
-                    <p className="h-80">The review continues with Alex.</p>
-                  </BubbleContent>
-                </Bubble>
-              </MessageScrollerItem>
-            </MessageScrollerContent>
-          </MessageScrollerViewport>
-          <MessageScrollerButton behavior="instant"/>
-        </MessageScroller>
+                </MessageScrollerItem>
+              </MessageScrollerContent>
+            </MessageScrollerViewport>
+            <MessageScrollerButton behavior="instant"/>
+          </MessageScroller>
+        </div>
+        <Controls isSystemMarker/>
       </div>
-      <Controls />
     </MessageScrollerProvider>)
 }
 ```

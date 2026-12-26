@@ -34,6 +34,18 @@ Selected props defined by the package. Consult the public TypeScript declaration
 Thread
 ```
 
+## Story controls
+
+```tsx
+{
+    viewportProps: {
+        table: {
+            type: { summary: 'Omit<ComponentPropsWithRef<typeof ThreadPrimitive.Viewport>, "children" | "render">' },
+        },
+    },
+}
+```
+
 ## Default args
 
 ```tsx
@@ -56,7 +68,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<NativeRuntimeFixture>
+    render: () => (<NativeRuntimeFixture fitContent>
       <ThreadConsumerControlsFixture />
     </NativeRuntimeFixture>)
 }
@@ -100,7 +112,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<NativeRuntimeFixture initialMessages={fixture_groupedMessage}>
+    render: (args) => (<NativeRuntimeFixture fitContent initialMessages={fixture_groupedMessage}>
       <Thread {...args} components={{ ReasoningGroup: ThreadReasoningFixture, ToolGroup: ThreadToolsFixture }}/>
     </NativeRuntimeFixture>)
 }
@@ -116,8 +128,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<NativeRuntimeFixture>
-      <div data-testid="ShortConversationViewport" style={{ height: 140, width: 300, flexShrink: 0 }}>
+    render: (args) => (<NativeRuntimeFixture fitContent>
+      <div data-testid="ShortConversationViewport" className="h-35 w-75 max-w-full shrink-0">
         <Thread {...args}/>
       </div>
     </NativeRuntimeFixture>)

@@ -22,7 +22,7 @@ ThreadFollowupSuggestions
 
 ```tsx
 () => (<NativeRuntimeFixture options={{ adapters: { suggestion: fixture_suggestionAdapter } }}>
-      <Thread />
+      <Thread autoFocus={false}/>
     </NativeRuntimeFixture>)
 ```
 

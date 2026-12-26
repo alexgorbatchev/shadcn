@@ -64,7 +64,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     decorators: [
-        (Story) => (<div className="w-[900px]">
+        (Story) => (<div className="relative left-1/2 w-[min(900px,calc(100vw-3rem))] -translate-x-1/2">
         <Story />
       </div>),
     ]

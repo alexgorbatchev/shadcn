@@ -64,6 +64,13 @@ export declare const componentDefinitions: {
     Grid: {
         props: z.ZodObject<{
             columns: z.ZodNullable<z.ZodNumber>;
+            align: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                end: "end";
+                start: "start";
+                center: "center";
+                stretch: "stretch";
+                baseline: "baseline";
+            }>>>;
             minColumnWidth: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
                 xs: "xs";
                 sm: "sm";
@@ -449,6 +456,13 @@ export declare const componentDefinitions: {
     Button: {
         props: z.ZodObject<{
             label: z.ZodString;
+            icon: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                "panel-top": "panel-top";
+                "panel-bottom": "panel-bottom";
+                trash: "trash";
+                "refresh-cw": "refresh-cw";
+                pin: "pin";
+            }>>>;
             variant: z.ZodNullable<z.ZodEnum<{
                 secondary: "secondary";
                 primary: "primary";
@@ -461,6 +475,7 @@ export declare const componentDefinitions: {
         example: {
             label: string;
             variant: string;
+            icon: string;
         };
     };
     Link: {
@@ -500,6 +515,13 @@ export declare const componentDefinitions: {
             items: z.ZodArray<z.ZodObject<{
                 label: z.ZodString;
                 value: z.ZodString;
+                icon: z.ZodOptional<z.ZodNullable<z.ZodEnum<{
+                    "panel-top": "panel-top";
+                    "panel-bottom": "panel-bottom";
+                    trash: "trash";
+                    "refresh-cw": "refresh-cw";
+                    pin: "pin";
+                }>>>;
             }, z.core.$strip>>;
             type: z.ZodNullable<z.ZodEnum<{
                 multiple: "multiple";

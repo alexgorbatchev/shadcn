@@ -63,6 +63,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### RightToLeft
+
+```tsx
+{
+    args: { dir: "rtl", variants: ["الرد الأول.", "الرد الثاني."] }
+}
+```
+
 ### Single
 
 ```tsx

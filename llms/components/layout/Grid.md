@@ -99,7 +99,7 @@ Grid
             <CardHeader>
               <CardTitle>{venue}</CardTitle>
             </CardHeader>
-            <CardContent>Open until late.</CardContent>
+            <CardContent className="text-muted-foreground">Open until late.</CardContent>
           </Card>
         </GridItem>))}
     </Grid>)
@@ -129,7 +129,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: { columns: undefined, minColumnWidth: "sm" },
     decorators: [
-        (Story) => (<div className="w-[440px]">
+        (Story) => (<div className="w-[440px] max-w-full">
         <Story />
       </div>),
     ]

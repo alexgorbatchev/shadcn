@@ -270,13 +270,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<DirectionProvider direction="rtl">
-      <Tabs {...args} dir="rtl">
-        <TabsList aria-label="Project sections">
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="settings">Settings</TabsTrigger>
+      <Tabs {...args} dir="rtl" lang="ar">
+        <TabsList aria-label="أقسام المشروع">
+          <TabsTrigger value="overview">نظرة عامة</TabsTrigger>
+          <TabsTrigger value="settings">الإعدادات</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview">Project overview.</TabsContent>
-        <TabsContent value="settings">Project settings.</TabsContent>
+        <TabsContent value="overview">ملخص المشروع.</TabsContent>
+        <TabsContent value="settings">إعدادات المشروع.</TabsContent>
       </Tabs>
     </DirectionProvider>)
 }
@@ -288,13 +288,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: { orientation: "vertical" },
     render: (args) => (<DirectionProvider direction="rtl">
-      <Tabs {...args} dir="rtl">
-        <TabsList aria-label="Project sections" variant="line" activateOnFocus>
-          <TabsTrigger value="overview">Overview</TabsTrigger>
-          <TabsTrigger value="settings">Settings</TabsTrigger>
+      <Tabs {...args} dir="rtl" lang="ar">
+        <TabsList aria-label="أقسام المشروع" variant="line" activateOnFocus>
+          <TabsTrigger value="overview">نظرة عامة</TabsTrigger>
+          <TabsTrigger value="settings">الإعدادات</TabsTrigger>
         </TabsList>
-        <TabsContent value="overview">Project overview.</TabsContent>
-        <TabsContent value="settings">Project settings.</TabsContent>
+        <TabsContent value="overview">ملخص المشروع.</TabsContent>
+        <TabsContent value="settings">إعدادات المشروع.</TabsContent>
       </Tabs>
     </DirectionProvider>)
 }

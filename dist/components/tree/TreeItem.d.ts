@@ -20,6 +20,8 @@ type TreeItemProps<T> = useRender.ComponentProps<"div", TreeItemState> & IDensit
      * starts where the icon was; a tree whose disclosure already tells folders from leaves needs no icon.
      */
     hasIcon?: boolean;
+    /** Keep a file's final extension visible when its plain-text label truncates. */
+    preserveFileExtension?: boolean;
     /**
      * Calls attention to the row with the `warning` tone: a 2 px warning bar on its leading edge and a warning-coloured
      * start icon, such as a lightning bolt for something live. The row takes no fill, so fills keep meaning selection, and
@@ -82,7 +84,7 @@ type TreeItemActionProps = ComponentProps<typeof Button>;
  * A row's pointer shortcut for a command its item also offers through keys. It is never a Tab stop, including when a
  * menu trigger renders it, so the tree keeps one Tab stop.
  */
-export declare function TreeItemAction({ variant, size, ...props }: TreeItemActionProps): ReactElement;
+export declare function TreeItemAction({ variant, size, hitArea, ...props }: TreeItemActionProps): ReactElement;
 /**
  * A row's hand-back state, drawn by `TreeItemStatusIcon`: two waiting states, waiting with unsent answers, failed,
  * held for an Undo window, handed back, and handed back with unsent changes.
@@ -112,5 +114,5 @@ export declare function TreeItemDot({ count, className }: ITreeItemDotProps): Re
  * Registered tree row; compose menus with render, put counts in `description` and pointer shortcuts in `actions`.
  * `endEnhancer` holds controls that must stay keyboard reachable on their own.
  */
-export declare function TreeItem<T>({ analytics, item, children, startEnhancer, endEnhancer, description, descriptionLabel, actions, expandOn, isEditing, isDropTarget, isDimmed, isUnread, hasIcon, tone, selectionStyle, leading, marker, linkProps, dropHint, density, render, ref, ...props }: TreeItemProps<T>): ReactElement;
+export declare function TreeItem<T>({ analytics, item, children, startEnhancer, endEnhancer, description, descriptionLabel, actions, expandOn, isEditing, isDropTarget, isDimmed, isUnread, hasIcon, preserveFileExtension, tone, selectionStyle, leading, marker, linkProps, dropHint, density, render, ref, ...props }: TreeItemProps<T>): ReactElement;
 export type { TreeItemProps };

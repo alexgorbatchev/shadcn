@@ -8,13 +8,14 @@ Source: src/components/stories/forms/ImageCrop.stories.tsx
 ## Public imports
 
 ```tsx
-import { ImageCrop, cropToCanvas, type Crop } from "@alexgorbatchev/shadcn/image-crop";
+import { ImageCrop, cropToCanvas, convertToPercentCrop, type Crop, type PixelCrop } from "@alexgorbatchev/shadcn/image-crop";
 import { Button } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
+import { FileOutputIcon } from "lucide-react";
 import { useState } from "react";
 import "react-image-crop/dist/ReactCrop.css";
 ```
@@ -70,22 +71,31 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => {
+    render: (args) => {
         const [size, setSize] = useState("");
-        return (<>
-        <img src={image} alt="Source" width={320} height={240}/>
-        <Button onClick={async (event) => {
-                const source = event.currentTarget.parentElement?.querySelector("img");
-                if (!source)
-                    return;
+        return (<div className="flex flex-col items-start gap-3">
+        <div role="img" aria-label="Fixed 100 by 80 pixel crop of the source image" className="max-w-full">
+          <div inert>
+            <ImageCrop {...args} disabled crop={convertToPercentCrop(exportSelection, 320, 240)}>
+              <img src={image} alt="" width={320} height={240}/>
+            </ImageCrop>
+          </div>
+        </div>
+        <Button onClick={async () => {
+                setSize("");
+                // Use the original image's pixels even when the preview shrinks to fit a phone.
+                const source = new Image();
+                source.src = image;
+                await source.decode();
                 const canvas = document.createElement("canvas");
-                await cropToCanvas(source, canvas, { unit: "px", x: 20, y: 20, width: 100, height: 80 });
+                await cropToCanvas(source, canvas, exportSelection);
                 setSize(`${canvas.width} × ${canvas.height}`);
             }}>
+          <FileOutputIcon data-icon="inline-start"/>
           Export crop
         </Button>
-        <output aria-label="Export dimensions">{size}</output>
-      </>);
+        <output aria-label="Export dimensions">{size ? `Export dimensions: ${size}` : ""}</output>
+      </div>);
     }
 }
 ```

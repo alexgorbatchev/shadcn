@@ -16,14 +16,14 @@ import {
   Tooltip2,
   TooltipContent2,
   Button2
-} from "../../chunk-6w7x45f2.js";
+} from "../../chunk-s38pbnez.js";
 import"../../chunk-7jpsybag.js";
-import"../../chunk-g3ss3wf8.js";
-import"../../chunk-7pg736ez.js";
-import"../../chunk-vv488x3p.js";
+import"../../chunk-trfa734x.js";
+import"../../chunk-rsk6rfjp.js";
+import"../../chunk-dkk2g9m6.js";
 import {
   SearchField2
-} from "../../chunk-khyab9xh.js";
+} from "../../chunk-33hmbvkg.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-5mydsjp3.js";
@@ -53,10 +53,16 @@ var TreeTabStopContext = createContext(undefined);
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
 var DEFAULT_INDENT = 12;
 var SLOT_CLASS_NAME = "flex h-4 w-5 shrink-0 items-center justify-center";
-function TreeItemAction({ variant = "ghost", size = "icon-xs", ...props }) {
+function TreeItemAction({
+  variant = "outline",
+  size = "icon-xs",
+  hitArea = "large",
+  ...props
+}) {
   return /* @__PURE__ */ jsx(Button2, {
     variant,
     size,
+    hitArea,
     ...props,
     tabIndex: -1
   });
@@ -126,6 +132,7 @@ function TreeItem({
   isDimmed = false,
   isUnread = false,
   hasIcon = true,
+  preserveFileExtension = false,
   tone = "default",
   selectionStyle = "subtle",
   leading,
@@ -143,10 +150,14 @@ function TreeItem({
   const hasDescription = description !== undefined && description !== null || Boolean(descriptionLabel);
   const describedBy = [hasDescription && descriptionId, dropHint?.open && hintId].filter(Boolean).join(" ");
   const registered = item.getProps();
+  const labelText = children ?? item.getItemName();
+  const fileName = preserveFileExtension && !isEditing && !item.isFolder() && typeof labelText === "string" ? labelText : undefined;
+  const extensionIndex = fileName?.lastIndexOf(".") ?? -1;
+  const extension = fileName && extensionIndex > 0 && extensionIndex < fileName.length - 1 ? fileName.slice(extensionIndex) : null;
   const nativeProps = {
     ...registered,
     ...tabStop === undefined ? {} : { tabIndex: item.getId() === tabStop ? 0 : -1 },
-    "aria-label": endEnhancer || isEditing ? registered["aria-label"] : undefined,
+    "aria-label": endEnhancer || isEditing ? registered["aria-label"] : fileName,
     "aria-describedby": describedBy || undefined
   };
   const activate = useAnalyticsCallback("TreeItem", analytics, { name: "ui.activate" }, undefined);
@@ -192,8 +203,20 @@ function TreeItem({
       }),
       /* @__PURE__ */ jsx("div", {
         "data-slot": "tree-item-label",
-        className: cn2("min-w-0 flex-1 truncate", !isEditing && "text-trim-cap", isUnread && "font-semibold"),
-        children: children ?? item.getItemName()
+        title: fileName,
+        className: cn2("min-w-0 flex-1 truncate", extension && "flex", !isEditing && "text-trim-cap", isUnread && "font-semibold"),
+        children: extension && fileName ? /* @__PURE__ */ jsxs(Fragment, {
+          children: [
+            /* @__PURE__ */ jsx("span", {
+              className: "min-w-0 truncate",
+              children: fileName.slice(0, extensionIndex)
+            }),
+            /* @__PURE__ */ jsx("span", {
+              className: "max-w-1/2 shrink-0 truncate",
+              children: extension
+            })
+          ]
+        }) : labelText
       })
     ]
   });
@@ -260,7 +283,7 @@ function TreeItem({
       style: {
         paddingInlineStart: `${item.getItemMeta().level * (item.getTree().getConfig().indent ?? DEFAULT_INDENT) + 8}px`
       },
-      className: cn2("relative flex min-h-control min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11", isAriaDisabled ? "cursor-not-allowed focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid" : "hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset", (isSelected || isDropTarget || isInsideTarget) && (selectionStyle === "accent" && isSelected ? "border-primary bg-muted/60 font-medium text-foreground" : "bg-accent text-accent-foreground"), isSelected && "forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none forced-colors:[&_*]:text-[HighlightText]", tone === "warning" && "before:pointer-events-none before:absolute before:inset-y-1 before:start-0 before:w-0.5 before:rounded-full before:bg-warning", isDimmed && cn2("group/tree-item text-muted-foreground", !isAriaDisabled && "hover:text-foreground focus-within:text-foreground")),
+      className: cn2("relative flex min-h-control min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11", isAriaDisabled ? "cursor-not-allowed focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid" : "hover:bg-accent focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset", (isSelected || isDropTarget || isInsideTarget) && (selectionStyle === "accent" && isSelected ? "border-primary bg-muted/60 font-medium text-foreground" : "bg-accent text-accent-foreground"), isSelected && "forced-colors:bg-[Highlight] forced-colors:hover:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none forced-colors:[&_*]:text-[HighlightText]", tone === "warning" && "before:pointer-events-none before:absolute before:inset-y-1 before:start-0 before:w-0.5 before:rounded-full before:bg-warning", isDimmed && cn2("group/tree-item text-muted-foreground", !isAriaDisabled && "hover:text-foreground focus-within:text-foreground")),
       children: /* @__PURE__ */ jsxs(Fragment, {
         children: [
           item.isFolder() && expandOn === "disclosure" ? /* @__PURE__ */ jsx(Button2, {

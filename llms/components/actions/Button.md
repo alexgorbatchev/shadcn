@@ -8,21 +8,36 @@ Source: src/components/stories/actions/Button.stories.tsx
 ## Public imports
 
 ```tsx
-import { Button, buttonVariants, Alert, AlertDescription, Kbd, Input } from "@alexgorbatchev/shadcn";
+import { Button, buttonVariants, Collapsible, CollapsibleContent, CollapsibleTrigger, Alert, AlertDescription, Kbd, Input, IconText } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
-import { ArrowRightIcon, BookmarkIcon, RefreshCwIcon, SaveIcon } from "lucide-react";
+import {
+  ArrowRightIcon,
+  BookmarkIcon,
+  CheckIcon,
+  CommandIcon,
+  CornerDownLeftIcon,
+  FocusIcon,
+  ImportIcon,
+  LockOpenIcon,
+  LogInIcon,
+  RefreshCwIcon,
+  SaveIcon,
+  ScanTextIcon,
+  SendIcon,
+  XIcon,
+} from "lucide-react";
 import { useState, type ReactElement, type FormEvent, type ComponentProps } from "react";
 ```
 
 ## React example
 
 ```tsx
-import { SaveIcon } from "lucide-react";
 import { Button } from "@alexgorbatchev/shadcn";
+import { SaveIcon } from "lucide-react";
 
 export function Example() {
   return (
@@ -95,13 +110,7 @@ Button
 ## Default args
 
 ```tsx
-{
-    children: (<>
-        <SaveIcon aria-hidden data-icon="inline-start"/>
-        Save changes
-      </>),
-    onClick: fn(),
-}
+{ children: "Save changes", onClick: fn() }
 ```
 
 ## Examples
@@ -111,13 +120,19 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ### Default
 
 ```tsx
-{}
+{
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>)
+}
 ```
 
 ### HoverPrimaryLight
 
 ```tsx
 {
+    render: Default.render,
     globals: { theme: "light", density: "comfortable" }
 }
 ```
@@ -126,6 +141,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { variant: "outline" }
 }
 ```
@@ -134,6 +153,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { variant: "secondary" }
 }
 ```
@@ -142,6 +165,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { variant: "ghost" }
 }
 ```
@@ -155,9 +182,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         size: "icon",
         hitArea: "large",
         "aria-label": "Bookmarks",
-        "aria-expanded": true,
         children: <BookmarkIcon aria-hidden/>,
-    }
+    },
+    render: (args) => (<Collapsible defaultOpen>
+      <div className="flex w-fit rounded-sm border border-input">
+        <CollapsibleTrigger render={<Button {...args}/>}/>
+      </div>
+      <CollapsibleContent className="pt-2 text-sm">No bookmarks yet.</CollapsibleContent>
+    </Collapsible>)
 }
 ```
 
@@ -165,6 +197,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { variant: "destructive" }
 }
 ```
@@ -173,6 +209,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { variant: "success" }
 }
 ```
@@ -181,6 +221,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { variant: "warning" }
 }
 ```
@@ -189,6 +233,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { variant: "link" }
 }
 ```
@@ -197,6 +245,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { variant: "pad", size: "content" }
 }
 ```
@@ -205,6 +257,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: Default.render,
     args: { variant: "pad", size: "content", disabled: true }
 }
 ```
@@ -213,6 +266,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: Default.render,
     args: { disabled: true }
 }
 ```
@@ -223,8 +277,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: {
         children: (<>
+        <ArrowRightIcon aria-hidden data-icon="inline-start"/>
         Next
-        <ArrowRightIcon data-icon="inline-end"/>
       </>),
     }
 }
@@ -244,28 +298,30 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Example({ onClick }): ReactElement {
         const [isLoading, setIsLoading] = useState(false);
+        const startLoading = () => setIsLoading(true);
         return (<div className="flex flex-col items-start gap-2">
         <div className="flex gap-2">
           <Button loading={isLoading} onClick={(event) => {
                 onClick?.(event);
-                setIsLoading(true);
+                startLoading();
             }}>
             <RefreshCwIcon data-testid="Button--leading" data-icon="inline-start"/>
             Reload
             <ArrowRightIcon data-testid="Button--trailing" data-icon="inline-end"/>
           </Button>
           <Button variant="outline" onClick={() => setIsLoading(false)}>
+            <CheckIcon aria-hidden="true" data-icon="inline-start"/>
             Finish
           </Button>
         </div>
-        <Button loading={isLoading} size="icon-xs" variant="ghost" aria-label="Reconnect">
+        <Button loading={isLoading} size="icon-xs" variant="outline" aria-label="Reconnect" onClick={startLoading}>
           <RefreshCwIcon data-testid="Button--only"/>
         </Button>
-        <Button loading={isLoading} size="sm" variant="outline">
+        <Button loading={isLoading} size="sm" variant="outline" onClick={startLoading}>
           <RefreshCwIcon data-testid="Button--unmarked"/>
           Refresh
         </Button>
-        <Button loading={isLoading} size="sm" variant="outline" aria-label="Sync">
+        <Button loading={isLoading} size="sm" variant="outline" aria-label="Sync" onClick={startLoading}>
           <RefreshCwIcon data-testid="Button--sole"/>
         </Button>
       </div>);
@@ -279,12 +335,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Example(): ReactElement {
         const [submissions, setSubmissions] = useState(0);
-        return (<form className="flex items-center gap-2" onSubmit={(event) => {
+        return (<form className="flex flex-wrap items-center gap-2" onSubmit={(event) => {
                 event.preventDefault();
                 setSubmissions((count) => count + 1);
             }}>
-        <Input aria-label="Name"/>
+        <Input aria-label="Name" className="min-w-32 flex-1"/>
         <Button type="submit" loading={submissions > 0}>
+          <SaveIcon aria-hidden="true" data-icon="inline-start"/>
           Save
         </Button>
         <output>{submissions} submitted</output>
@@ -297,6 +354,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { size: "xs" }
 }
 ```
@@ -305,6 +366,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { size: "sm" }
 }
 ```
@@ -313,6 +378,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { size: "lg" }
 }
 ```
@@ -353,6 +422,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { className: fn(() => "font-normal") }
 }
 ```
@@ -361,6 +434,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: Default.render,
     args: { disabled: true, focusableWhenDisabled: true, className: fn(() => "font-normal") }
 }
 ```
@@ -369,7 +443,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { children: "Import tracks", disabledReason }
+    args: { children: "Import tracks", disabledReason },
+    render: ({ children, ...args }) => (<Button {...args}>
+      <ImportIcon aria-hidden="true" data-icon="inline-start"/>
+      {children}
+    </Button>)
 }
 ```
 
@@ -517,6 +595,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<Button {...args}>
+      <SaveIcon aria-hidden data-icon="inline-start"/>
+      {args.children}
+    </Button>),
     args: { className: "rounded-full" }
 }
 ```
@@ -529,6 +611,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             event.preventDefault();
             onLogin();
         }}>
+      <LogInIcon aria-hidden="true" data-icon="inline-start"/>
       Login
     </a>)
 }
@@ -588,15 +671,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: { size: "content", variant: "outline", align: "start", fullWidth: true },
     decorators: [
-        (Story) => (<section aria-label="Choice area" className="w-96">
+        (Story) => (<section aria-label="Choice area" className="w-full max-w-96">
         <Story />
       </section>),
     ],
     render: (args) => (<Button {...args}>
-      <span className="flex flex-col items-start">
+      <IconText startEnhancer={<ScanTextIcon aria-hidden="true" data-icon="inline-start"/>}>
         <span>Use selected context</span>
-        <span>Include the current page and annotations</span>
-      </span>
+        <span className="mt-1 block text-xs font-normal text-muted-foreground">
+          Include the current page and annotations
+        </span>
+      </IconText>
     </Button>)
 }
 ```
@@ -608,13 +693,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { variant: "outline", size: "sm", children: "Load update" },
     render: (args) => (<div className="flex flex-col gap-3">
       <Button type="button" variant="outline" size="sm">
+        <RefreshCwIcon aria-hidden="true" data-icon="inline-start"/>
         Baseline outline
       </Button>
       <Alert variant="destructive">
         <AlertDescription>
           <div className="flex flex-col items-start gap-2">
             <p>Could not deliver the update.</p>
-            <Button {...args}/>
+            <Button {...args}>
+              <RefreshCwIcon aria-hidden="true" data-icon="inline-start"/>
+              {args.children}
+            </Button>
           </div>
         </AlertDescription>
       </Alert>
@@ -626,13 +715,19 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<div className="flex items-center gap-2">
+    render: () => (<div className="flex flex-wrap items-center gap-2">
       <Button type="button" variant="outline" size="xs">
+        <XIcon aria-hidden="true" data-icon="inline-start"/>
         Cancel
       </Button>
       <Button type="button" variant="default" size="xs">
+        <SendIcon aria-hidden="true" data-icon="inline-start"/>
         Post comment
-        <Kbd>⌘⏎</Kbd>
+        <Kbd className="gap-0.5">
+          <span className="sr-only">Command Enter</span>
+          <CommandIcon aria-hidden="true" className="size-3.5 max-h-full" strokeWidth={2.5}/>
+          <CornerDownLeftIcon aria-hidden="true" className="size-3.5 max-h-full" strokeWidth={2.5}/>
+        </Kbd>
       </Button>
     </div>)
 }
@@ -645,6 +740,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     globals: { theme: "dark", density: "comfortable" },
     render: () => (<div className="flex flex-wrap items-center gap-4 p-panel">
       {filledVariants.map((variant) => (<Button key={variant} variant={variant}>
+          <FocusIcon aria-hidden="true" data-icon="inline-start"/>
           {`Focus ${variant}`}
         </Button>))}
     </div>)
@@ -658,6 +754,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     globals: { theme: "light", density: "comfortable" },
     render: () => (<div className="flex flex-wrap items-center gap-4 p-panel">
       {filledVariants.map((variant) => (<Button key={variant} variant={variant}>
+          <FocusIcon aria-hidden="true" data-icon="inline-start"/>
           {`Focus ${variant}`}
         </Button>))}
     </div>)
@@ -671,6 +768,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     globals: { theme: "dark", density: "comfortable", preset: "shadcn" },
     render: () => (<div className="flex flex-wrap items-center gap-4 p-panel">
       {filledVariants.map((variant) => (<Button key={variant} variant={variant}>
+          <FocusIcon aria-hidden="true" data-icon="inline-start"/>
           {`Focus ${variant}`}
         </Button>))}
     </div>)
@@ -684,6 +782,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     globals: { theme: "light", density: "comfortable", preset: "shadcn" },
     render: () => (<div className="flex flex-wrap items-center gap-4 p-panel">
       {filledVariants.map((variant) => (<Button key={variant} variant={variant}>
+          <FocusIcon aria-hidden="true" data-icon="inline-start"/>
           {`Focus ${variant}`}
         </Button>))}
     </div>)

@@ -12,6 +12,12 @@ import { VoiceConnectButton } from "@alexgorbatchev/shadcn/assistant-ui/native/v
 import { VoiceStatusDot } from "@alexgorbatchev/shadcn/assistant-ui/native/voice-status-dot";
 ```
 
+## Supporting imports
+
+```tsx
+import { AuiIf } from "@assistant-ui/react";
+```
+
 ## Default component
 
 ```tsx
@@ -22,8 +28,15 @@ VoiceConnectButton
 
 ```tsx
 () => (<NativeVoiceFixture>
-      <VoiceConnectButton />
-      <VoiceStatusDot />
+      <div className="flex min-h-control flex-wrap items-center gap-4 text-base">
+        <AuiIf condition={(state) => state.thread.voice === undefined || state.thread.voice.status.type === "ended"}>
+          <VoiceConnectButton />
+        </AuiIf>
+        <div className="flex items-center gap-2">
+          <VoiceStatusDot />
+          <VoiceStateLabel />
+        </div>
+      </div>
     </NativeVoiceFixture>)
 ```
 

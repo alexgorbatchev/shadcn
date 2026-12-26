@@ -8,7 +8,7 @@ Source: src/components/stories/layout/Resizable.stories.tsx
 ## Public imports
 
 ```tsx
-import { Button, DirectionProvider } from "@alexgorbatchev/shadcn";
+import { useMediaQuery, Button, DirectionProvider } from "@alexgorbatchev/shadcn";
 import { Resizable, ResizableHandle, ResizablePanel } from "@alexgorbatchev/shadcn/resizable";
 ```
 
@@ -18,32 +18,6 @@ import { Resizable, ResizableHandle, ResizablePanel } from "@alexgorbatchev/shad
 import { Maximize2Icon, Minimize2Icon, MoveHorizontalIcon } from "lucide-react";
 import { useState } from "react";
 import { usePanelRef } from "react-resizable-panels";
-```
-
-## React example
-
-```tsx
-import {
-  Resizable,
-  ResizablePanel,
-  ResizableHandle,
-} from "@alexgorbatchev/shadcn/resizable";
-
-export function Example() {
-  return (
-    <div className="h-64 w-96 border border-border">
-      <Resizable orientation="horizontal">
-        <ResizablePanel id="primary" defaultSize="50%" minSize="20%" maxSize="80%">
-          <div className="flex size-full items-center justify-center">Primary</div>
-        </ResizablePanel>
-        <ResizableHandle withHandle aria-label="Resize panels" />
-        <ResizablePanel id="secondary" defaultSize="50%" minSize="20%">
-          <div className="flex size-full items-center justify-center">Secondary</div>
-        </ResizablePanel>
-      </Resizable>
-    </div>
-  );
-}
 ```
 
 ## Component props
@@ -77,17 +51,20 @@ Resizable
 ## Default render
 
 ```tsx
-(args) => (<div className="h-64 w-96 border border-border">
-      <Resizable {...args}>
-        <ResizablePanel id="primary" defaultSize="50%" minSize="20%" maxSize="80%">
-          <div className="flex size-full items-center justify-center">Primary</div>
-        </ResizablePanel>
-        <ResizableHandle withHandle aria-label="Resize panels"/>
-        <ResizablePanel id="secondary" defaultSize="50%" minSize="20%">
-          <div className="flex size-full items-center justify-center">Secondary</div>
-        </ResizablePanel>
-      </Resizable>
-    </div>)
+function Example(args) {
+    const isNarrow = useMediaQuery("(max-width: 27rem)");
+    return (<div className="h-64 w-96 max-w-full border border-border">
+        <Resizable {...args} orientation={isNarrow ? "vertical" : args.orientation}>
+          <ResizablePanel id="primary" defaultSize="50%" minSize="30%" maxSize="70%">
+            <div className="flex size-full items-center justify-center">Primary</div>
+          </ResizablePanel>
+          <ResizableHandle withHandle aria-label="Resize panels"/>
+          <ResizablePanel id="secondary" defaultSize="50%" minSize="30%">
+            <div className="flex size-full items-center justify-center">Secondary</div>
+          </ResizablePanel>
+        </Resizable>
+      </div>);
+}
 ```
 
 ## Examples
@@ -120,7 +97,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<div className="h-64 w-96 border border-border">
+    render: (args) => (<div className="h-64 w-96 max-w-full border border-border">
       <Resizable {...args} orientation="horizontal">
         <ResizablePanel defaultSize="50%" minSize="20%" role="region" aria-label="Navigation panel">
           <div className="p-panel">Navigation</div>
@@ -146,7 +123,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<div className="h-64 w-96 border border-border">
+    render: (args) => (<div className="h-64 w-96 max-w-full border border-border">
       <Resizable {...args} orientation="horizontal">
         <ResizablePanel defaultSize="50%" minSize="20%" role="region" aria-label="Navigation panel">
           <div className="p-panel">Navigation</div>
@@ -179,7 +156,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<div className="h-64 w-96 border border-border">
+    render: (args) => (<div className="h-64 w-96 max-w-full border border-border">
       <Resizable {...args} orientation="horizontal">
         <ResizablePanel defaultSize="50%" minSize="20%" role="region" aria-label="First panel">
           <div className="p-panel">First</div>
@@ -197,7 +174,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<div className="h-64 w-96 border border-border">
+    render: (args) => (<div className="h-64 w-96 max-w-full border border-border">
       <Resizable {...args} orientation="horizontal">
         <ResizablePanel defaultSize="50%" minSize="20%" role="region" aria-label="First panel">
           <div className="p-panel">First</div>
@@ -219,8 +196,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const panelRef = usePanelRef();
         const [size, setSize] = useState(50);
+        const isNarrow = useMediaQuery("(max-width: 27rem)");
         return (<div className="flex flex-col items-start gap-panel">
-        <div className="flex gap-control-gap">
+        <div className="flex flex-wrap gap-control-gap">
           <Button onClick={() => panelRef.current?.collapse()}>
             <Minimize2Icon data-icon="inline-start"/>
             Collapse navigation
@@ -234,8 +212,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             Resize to sixty
           </Button>
         </div>
-        <div className="h-64 w-96 border border-border">
-          <Resizable orientation="horizontal">
+        <div className="h-64 w-96 max-w-full border border-border">
+          <Resizable orientation={isNarrow ? "vertical" : "horizontal"}>
             <ResizablePanel panelRef={panelRef} defaultSize="50%" minSize="20%" maxSize="80%" collapsible collapsedSize="0%" onResize={(next) => setSize(next.asPercentage)} role="region" aria-label="Collapsible navigation">
               <div className="p-panel">Navigation</div>
             </ResizablePanel>
@@ -258,8 +236,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const panelRef = usePanelRef();
         const [size, setSize] = useState(50);
+        const isNarrow = useMediaQuery("(max-width: 27rem)");
         return (<div className="flex flex-col items-start gap-panel">
-        <div className="flex gap-control-gap">
+        <div className="flex flex-wrap gap-control-gap">
           <Button onClick={() => panelRef.current?.collapse()}>
             <Minimize2Icon data-icon="inline-start"/>
             Collapse navigation
@@ -273,8 +252,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             Resize to sixty
           </Button>
         </div>
-        <div className="h-64 w-96 border border-border">
-          <Resizable orientation="horizontal">
+        <div className="h-64 w-96 max-w-full border border-border">
+          <Resizable orientation={isNarrow ? "vertical" : "horizontal"}>
             <ResizablePanel panelRef={panelRef} defaultSize="50%" minSize="20%" maxSize="80%" collapsible collapsedSize="0%" onResize={(next) => setSize(next.asPercentage)} role="region" aria-label="Collapsible navigation">
               <div className="p-panel">Navigation</div>
             </ResizablePanel>
@@ -298,8 +277,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const panelRef = usePanelRef();
         const [size, setSize] = useState(50);
+        const isNarrow = useMediaQuery("(max-width: 27rem)");
         return (<div className="flex flex-col items-start gap-panel">
-        <div className="flex gap-control-gap">
+        <div className="flex flex-wrap gap-control-gap">
           <Button onClick={() => panelRef.current?.collapse()}>
             <Minimize2Icon data-icon="inline-start"/>
             Collapse navigation
@@ -313,8 +293,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             Resize to sixty
           </Button>
         </div>
-        <div className="h-64 w-96 border border-border">
-          <Resizable orientation="horizontal">
+        <div className="h-64 w-96 max-w-full border border-border">
+          <Resizable orientation={isNarrow ? "vertical" : "horizontal"}>
             <ResizablePanel panelRef={panelRef} defaultSize="50%" minSize="20%" maxSize="80%" collapsible collapsedSize="0%" onResize={(next) => setSize(next.asPercentage)} role="region" aria-label="Collapsible navigation">
               <div className="p-panel">Navigation</div>
             </ResizablePanel>

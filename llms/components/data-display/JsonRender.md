@@ -120,8 +120,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                         ],
                     },
                 },
-                collapse: { type: "Collapsible", props: { title: "Expand section", defaultOpen: false }, children: ["text"] },
-                text: { type: "Text", props: { text: "Collapsed content" } },
+                collapse: { type: "Collapsible", props: { title: "Import options", defaultOpen: false }, children: ["text"] },
+                text: { type: "Text", props: { text: "Existing records are kept during import." } },
                 tooltip: { type: "Tooltip", props: { content: "Keyboard help", text: "Help trigger" } },
                 popover: { type: "Popover", props: { trigger: "Show popover", content: "Popover content" } },
                 dropdown: {
@@ -145,12 +145,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 card: {
                     type: "Card",
                     props: { title: "Archive", description: "Rendered from JSON", maxWidth: "full" },
-                    children: ["grid", "table", "progress", "spinner", "skeleton", "separator", "carousel"],
+                    children: ["measurementHeading", "grid", "table", "progress", "spinner", "skeleton", "separator", "carousel"],
+                },
+                measurementHeading: {
+                    type: "Grid",
+                    props: { columns: 2, align: "baseline" },
+                    children: ["heading", "text"],
                 },
                 grid: {
                     type: "Grid",
                     props: { columns: 2 },
-                    children: ["heading", "text", "badge", "alert", "avatar", "image", "link", "button"],
+                    children: ["badge", "alert", "avatar", "image", "link", "button"],
                 },
                 heading: { type: "Heading", props: { text: "Measurements", level: "h2" } },
                 text: { type: "Text", props: { text: "Last updated today", variant: "muted" } },
@@ -167,7 +172,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                     },
                 },
                 link: { type: "Link", props: { label: "Read documentation", href: "#docs" } },
-                button: { type: "Button", props: { label: "Sync records", variant: "secondary" } },
+                button: { type: "Button", props: { label: "Sync records", variant: "secondary", icon: "refresh-cw" } },
                 table: {
                     type: "Table",
                     props: { caption: "Measurements", columns: ["Day", "Score"], rows: [["Monday", "80"]] },
@@ -329,7 +334,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 pagination: { type: "Pagination", props: { page: { $bindState: "/page" }, totalPages: 20 } },
                 open: {
                     type: "Button",
-                    props: { label: "Open dialog" },
+                    props: { label: "Open dialog", icon: "panel-top" },
                     on: { press: { action: "setState", params: { statePath: "/show", value: true } } },
                 },
                 dialog: {
@@ -338,7 +343,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 },
                 openDrawer: {
                     type: "Button",
-                    props: { label: "Open drawer" },
+                    props: { label: "Open drawer", icon: "panel-bottom" },
                     on: { press: { action: "setState", params: { statePath: "/drawer", value: true } } },
                 },
                 drawer: {
@@ -456,7 +461,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                         ],
                     },
                 },
-                toggles: { type: "ToggleGroup", props: { value: "", items: [{ label: "Pin", value: "pin" }] } },
+                toggles: { type: "ToggleGroup", props: { value: "", items: [{ label: "Pin", value: "pin", icon: "pin" }] } },
                 pagination: { type: "Pagination", props: { totalPages: 3 } },
                 slider: { type: "Slider", props: { value: 20 } },
                 accordion: { type: "Accordion", props: { items: [{ title: "Single details", content: "Single expanded" }] } },
@@ -469,7 +474,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                     props: { name: "Ada", size: "sm", src: new URL("../fixtures/avatar.svg", import.meta.url).href },
                 },
                 spinner: { type: "Spinner", props: { size: "lg", label: "Large loader" } },
-                button: { type: "Button", props: { label: "Delete", variant: "danger", disabled: true } },
+                button: { type: "Button", props: { label: "Delete", variant: "danger", icon: "trash", disabled: true } },
             },
         },
     }
@@ -597,7 +602,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         },
     },
     decorators: [
-        (Story) => (<div data-testid="phone" className="w-80">
+        (Story) => (<div data-testid="phone" className="w-full max-w-80">
         <Story />
       </div>),
     ]

@@ -25,6 +25,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   // change of a few units in a series far from zero stays visible. A chart with a bar series always starts at zero.
   baseline?: "data" | "zero";
   density?: Density;
+  // Formats secondary-axis ticks and tooltip values. Defaults to locale-formatted numbers.
+  secondaryValueFormatter?: ((value: number) => string);
   showDots?: boolean;
   valueFormatter?: ((value: number) => string);
 }
@@ -43,15 +45,16 @@ AnalyticsChart
     label: "Revenue and signups",
     index: "month",
     data: [
-        { month: "Jan", revenue: 100, signups: 30, total: 130 },
-        { month: "Feb", revenue: 200, signups: 50, total: 250 },
-        { month: "Mar", revenue: 150, signups: 60, total: 210 },
+        { month: "Jan", revenue: 100, signups: 20 },
+        { month: "Feb", revenue: 200, signups: 50 },
+        { month: "Mar", revenue: 150, signups: 30 },
+        { month: "Apr", revenue: 175, signups: 60 },
     ],
     series: [
         { key: "revenue", label: "Revenue", type: "bar" },
-        { key: "signups", label: "Signups", type: "area" },
-        { key: "total", label: "Total" },
+        { key: "signups", label: "Signups", type: "line", axis: "secondary" },
     ],
+    showDots: true,
     valueFormatter: (value) => `$${value}`,
 }
 ```
@@ -64,6 +67,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {}
+```
+
+### TouchComparison
+
+```tsx
+{
+    args: { density: "touch" },
+    render: (args) => (<div className="w-full max-w-[272px]">
+      <AnalyticsChart {...args}/>
+    </div>)
+}
 ```
 
 ### MissingMeasurements
@@ -85,6 +99,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### MissingMeasurementsOnTouch
+
+```tsx
+{
+    args: { ...MissingMeasurements.args, density: "touch" },
+    render: (args) => (<div className="w-full max-w-[272px]">
+      <AnalyticsChart {...args}/>
+    </div>)
+}
+```
+
 ### SingleMeasurement
 
 ```tsx
@@ -97,6 +122,26 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         showDots: true,
         valueFormatter: (value) => `${value} °C`,
     }
+}
+```
+
+### NarrowMeasurement
+
+```tsx
+{
+    args: {
+        label: "Temperature deviation",
+        index: "date",
+        data: [{ date: "2026-10-01", temperature: -0.3 }],
+        series: [{ key: "temperature", label: "Temperature deviation" }],
+        showDots: true,
+        valueFormatter: (value) => `${value} °C`,
+    },
+    decorators: [
+        (Story) => (<div className="w-full max-w-[240px]">
+        <Story />
+      </div>),
+    ]
 }
 ```
 
@@ -113,7 +158,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         baseline: "data",
         valueFormatter: (value) => `${Math.round(value)} min`,
     },
-    render: (args) => (<div style={{ width: 448 }}>
+    render: (args) => (<div className="w-full max-w-[448px]">
       <AnalyticsChart {...args}/>
     </div>)
 }
@@ -132,7 +177,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         baseline: "data",
         valueFormatter: (value) => `${Math.round(value)} min`,
     },
-    render: (args) => (<div style={{ width: 310 }}>
+    render: (args) => (<div className="w-full max-w-[310px]">
       <AnalyticsChart {...args}/>
     </div>)
 }

@@ -14,7 +14,7 @@ import { Button, Kanban, type KanbanItem, Text } from "@alexgorbatchev/shadcn";
 ## Supporting imports
 
 ```tsx
-import { PlusIcon, XIcon } from "lucide-react";
+import { ArrowUpIcon, PlusIcon, XIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 ```
 
@@ -132,7 +132,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => <ReadOnlyExample width={1000}/>
+    decorators: [
+        (Story) => (<ScrollableExample label="Wide board preview" hint="Scroll to see all three columns">
+        <Story />
+      </ScrollableExample>),
+    ],
+    render: () => <ReadOnlyExample width={wideBoardWidth}/>
 }
 ```
 
@@ -148,7 +153,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<div style={{ width: 1000 }}>
+    decorators: [
+        (Story) => (<ScrollableExample label="Wide board preview" hint="Scroll to see all three columns">
+        <Story />
+      </ScrollableExample>),
+    ],
+    render: () => (<div style={{ width: wideBoardWidth }}>
       <Example />
     </div>)
 }
@@ -158,7 +168,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => <FillExample width={1000}/>
+    decorators: [
+        (Story) => (<ScrollableExample label="Wide board preview" hint="Scroll to see all three columns">
+        <Story />
+      </ScrollableExample>),
+    ],
+    render: () => <FillExample width={wideBoardWidth}/>
 }
 ```
 
@@ -166,7 +181,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => <FillExample width={1000} items={readOnlyItems}/>
+    decorators: [
+        (Story) => (<ScrollableExample label="Wide board preview" hint="Scroll to see all three columns">
+        <Story />
+      </ScrollableExample>),
+    ],
+    render: () => <FillExample width={wideBoardWidth} items={readOnlyItems}/>
 }
 ```
 
@@ -174,7 +194,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => <FillExample width={1000} items={readOnlyItems} isEditable/>
+    render: () => <FillExample width={1000} items={readOnlyItems} isEditable responsive/>
 }
 ```
 
@@ -190,7 +210,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => <FillExample width={1000} isEditable/>
+    decorators: [
+        (Story) => (<ScrollableExample label="Wide board preview" hint="Scroll to see all three columns">
+        <Story />
+      </ScrollableExample>),
+    ],
+    render: () => <FillExample width={wideBoardWidth} isEditable/>
 }
 ```
 
@@ -222,10 +247,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<>
-      <MovableExample width={1000}/>
-      <button type="button">After the board</button>
-    </>)
+    render: () => <MovableRefusalExample />
 }
 ```
 
@@ -249,7 +271,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => <MovableExample width={1000}/>
+    decorators: [
+        (Story) => (<ScrollableExample label="Wide board preview" hint="Scroll to see all three columns">
+        <Story />
+      </ScrollableExample>),
+    ],
+    render: () => <MovableExample width={wideBoardWidth}/>
 }
 ```
 

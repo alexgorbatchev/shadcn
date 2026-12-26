@@ -41,6 +41,17 @@ Selected props defined by the package. Consult the public TypeScript declaration
 ShikiHighlighter
 ```
 
+## Story controls
+
+```tsx
+{
+    theme: {
+        description: "Syntax colors follow the active theme by default.",
+        table: { defaultValue: { summary: "Theme tokens" } },
+    },
+}
+```
+
 ## Default render
 
 ```tsx

@@ -14,6 +14,7 @@ import { Button, OptionSelect } from "@alexgorbatchev/shadcn";
 ## Supporting imports
 
 ```tsx
+import { CheckIcon, SaveIcon } from "lucide-react";
 import { useId, useState } from "react";
 ```
 
@@ -127,12 +128,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<form onSubmit={(event) => {
+    render: (args) => (<form className="flex flex-col items-start gap-3" onSubmit={(event) => {
             event.preventDefault();
             onSubmit(new FormData(event.currentTarget).get("runtime"));
         }}>
       <OptionSelect {...args} name="runtime"/>
-      <Button type="submit">Save</Button>
+      <Button type="submit">
+        <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+        Save
+      </Button>
     </form>),
     args: { defaultValue: "" }
 }

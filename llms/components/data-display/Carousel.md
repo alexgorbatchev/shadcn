@@ -8,14 +8,25 @@ Source: src/components/stories/data-display/Carousel.stories.tsx
 ## Public imports
 
 ```tsx
+import { useDirection, Card, CardContent, DirectionProvider, IconText, Input, Button } from "@alexgorbatchev/shadcn";
 import { type CarouselApi, Carousel, CarouselContent, CarouselControls, CarouselItem, CarouselNext, CarouselPrevious } from "@alexgorbatchev/shadcn/carousel";
-import { Card, CardContent, DirectionProvider, Input, Button } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
-import { CheckIcon, ChevronsRightIcon, LockIcon, LockOpenIcon, PlayIcon, PlusIcon, SquareIcon } from "lucide-react";
+import {
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronsRightIcon,
+  LockIcon,
+  LockOpenIcon,
+  PlayIcon,
+  PlusIcon,
+  SquareIcon,
+} from "lucide-react";
+import { useDirection } from "@base-ui/react/direction-provider";
 import type { KeyboardEvent } from "react";
 import Autoplay from "embla-carousel-autoplay";
 import { useEffect, useState } from "react";
@@ -266,6 +277,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: function Render(args) {
+        const inheritedDirection = useDirection();
+        const direction = args.opts?.direction ?? inheritedDirection;
         const [api, setApi] = useState<CarouselApi>();
         const [count, setCount] = useState(3);
         const [snap, setSnap] = useState(1);
@@ -285,8 +298,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 api.off("reInit", update);
             };
         }, [api]);
-        return (<div className="flex flex-col items-start gap-panel p-12">
-        <Carousel {...args} setApi={setApi} className="w-64">
+        return (<div dir={direction} className="flex flex-col items-start gap-panel p-12">
+        <Carousel {...args} setApi={setApi} className="w-64 max-w-full">
           <CarouselContent>
             {Array.from({ length: count }, (_, index) => (<CarouselItem key={index} aria-label={`${index + 1} of ${count}`}>
                 <div className="flex min-h-40 items-center justify-center border border-border">
@@ -297,9 +310,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
-        <div className="flex gap-control-gap">
+        <div className="flex max-w-full flex-wrap gap-3">
           <Button disabled={!api} onClick={() => api?.scrollTo(snaps - 1, true)}>
-            <ChevronsRightIcon aria-hidden="true" data-icon="inline-start"/>
+            <ChevronsRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180"/>
             Go to last project
           </Button>
           <Button onClick={() => setCount(count + 1)}>
@@ -307,7 +320,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             Add project
           </Button>
         </div>
-        <output aria-label="API selection">
+        <output dir="ltr" aria-label="API selection">
           {snap} of {snaps}
         </output>
       </div>);
@@ -320,6 +333,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: function Render(args) {
+        const inheritedDirection = useDirection();
+        const direction = args.opts?.direction ?? inheritedDirection;
         const [api, setApi] = useState<CarouselApi>();
         const [count, setCount] = useState(3);
         const [snap, setSnap] = useState(1);
@@ -339,8 +354,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 api.off("reInit", update);
             };
         }, [api]);
-        return (<div className="flex flex-col items-start gap-panel p-12">
-        <Carousel {...args} setApi={setApi} className="w-64">
+        return (<div dir={direction} className="flex flex-col items-start gap-panel p-12">
+        <Carousel {...args} setApi={setApi} className="w-64 max-w-full">
           <CarouselContent>
             {Array.from({ length: count }, (_, index) => (<CarouselItem key={index} aria-label={`${index + 1} of ${count}`}>
                 <div className="flex min-h-40 items-center justify-center border border-border">
@@ -351,9 +366,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <CarouselPrevious />
           <CarouselNext />
         </Carousel>
-        <div className="flex gap-control-gap">
+        <div className="flex max-w-full flex-wrap gap-3">
           <Button disabled={!api} onClick={() => api?.scrollTo(snaps - 1, true)}>
-            <ChevronsRightIcon aria-hidden="true" data-icon="inline-start"/>
+            <ChevronsRightIcon aria-hidden="true" data-icon="inline-start" className="rtl:rotate-180"/>
             Go to last project
           </Button>
           <Button onClick={() => setCount(count + 1)}>
@@ -361,7 +376,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             Add project
           </Button>
         </div>
-        <output aria-label="API selection">
+        <output dir="ltr" aria-label="API selection">
           {snap} of {snaps}
         </output>
       </div>);
@@ -393,8 +408,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 api.off("autoplay:stop", stop);
             };
         }, [api]);
-        return (<div className="flex flex-col items-start gap-panel p-12">
-        <Carousel {...args} setApi={setApi} plugins={[plugin]} className="w-64">
+        return (<div className="flex min-w-0 flex-col items-start gap-panel">
+        <Carousel {...args} setApi={setApi} plugins={[plugin]} className="w-64 max-w-full">
           <CarouselContent>
             {Array.from({ length: 3 }, (_, index) => (<CarouselItem key={index} aria-label={`${index + 1} of 3`}>
                 <div className="flex min-h-40 flex-col items-center justify-center gap-panel border border-border p-panel">
@@ -403,10 +418,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 </div>
               </CarouselItem>))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselControls>
+            <CarouselPrevious />
+            <CarouselNext />
+          </CarouselControls>
         </Carousel>
-        <div className="flex gap-control-gap">
+        <div className="flex flex-wrap gap-control-gap">
           <Button disabled={!api || isPlaying} onClick={() => plugin.play()}>
             <PlayIcon aria-hidden="true" data-icon="inline-start"/>
             Start autoplay
@@ -446,8 +463,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 api.off("autoplay:stop", stop);
             };
         }, [api]);
-        return (<div className="flex flex-col items-start gap-panel p-12">
-        <Carousel {...args} setApi={setApi} plugins={[plugin]} className="w-64">
+        return (<div className="flex min-w-0 flex-col items-start gap-panel">
+        <Carousel {...args} setApi={setApi} plugins={[plugin]} className="w-64 max-w-full">
           <CarouselContent>
             {Array.from({ length: 3 }, (_, index) => (<CarouselItem key={index} aria-label={`${index + 1} of 3`}>
                 <div className="flex min-h-40 flex-col items-center justify-center gap-panel border border-border p-panel">
@@ -456,10 +473,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 </div>
               </CarouselItem>))}
           </CarouselContent>
-          <CarouselPrevious />
-          <CarouselNext />
+          <CarouselControls>
+            <CarouselPrevious />
+            <CarouselNext />
+          </CarouselControls>
         </Carousel>
-        <div className="flex gap-control-gap">
+        <div className="flex flex-wrap gap-control-gap">
           <Button disabled={!api || isPlaying} onClick={() => plugin.play()}>
             <PlayIcon aria-hidden="true" data-icon="inline-start"/>
             Start autoplay
@@ -484,22 +503,28 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [isLocked, setLocked] = useState(false);
         const [isCancelled, setCancelled] = useState(true);
-        return (<div className="flex flex-col items-start gap-panel p-48">
-        <Carousel {...args} opts={{ duration: 0 }} className="w-64">
+        return (<div className="flex min-w-0 flex-col items-start gap-panel">
+        <Carousel {...args} opts={{ duration: 0 }} className="w-full max-w-96">
           <CarouselContent>
             {["First", "Second", "Third"].map((label) => (<CarouselItem key={label} aria-label={label}>
                 <div className="flex h-40 items-center justify-center border border-border">{label}</div>
               </CarouselItem>))}
           </CarouselContent>
-          <CarouselPrevious size="default" className={(state) => (state.disabled ? "w-40" : "w-32")} disabled={isLocked} onClick={(event) => {
+          <CarouselControls className="flex-wrap gap-3">
+            <CarouselPrevious size="content" className={(state) => (state.disabled ? "w-44" : "w-40")} disabled={isLocked} onClick={(event) => {
                 if (isCancelled)
                     event.preventDefault();
             }}>
-            Earlier project
-          </CarouselPrevious>
-          <CarouselNext size="default" variant="secondary" className={() => "w-32"} disabled={isLocked}>
-            Later project
-          </CarouselNext>
+              <IconText className="text-start" startEnhancer={<ChevronLeftIcon aria-hidden="true" className="rtl:rotate-180"/>}>
+                Earlier project
+              </IconText>
+            </CarouselPrevious>
+            <CarouselNext size="content" variant="secondary" className={() => "w-40"} disabled={isLocked}>
+              <IconText className="text-start" startEnhancer={<ChevronRightIcon aria-hidden="true" className="rtl:rotate-180"/>}>
+                Later project
+              </IconText>
+            </CarouselNext>
+          </CarouselControls>
         </Carousel>
         <Button onClick={() => setLocked(!isLocked)}>
           {isLocked ? (<LockOpenIcon aria-hidden="true" data-icon="inline-start"/>) : (<LockIcon aria-hidden="true" data-icon="inline-start"/>)}

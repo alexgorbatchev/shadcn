@@ -16,6 +16,7 @@ import { AppShell, AppShellDock, AppShellStickyColumn, Button, Grid, PageHeader,
 
 ```tsx
 import { ActivityIcon, HomeIcon, PlayIcon, SearchIcon, SettingsIcon, UserIcon } from "lucide-react";
+import { useState } from "react";
 ```
 
 ## React example
@@ -149,12 +150,30 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: {
-        navigation: [
-            { id: "plans", label: "Plans", render: <ClientRouterLink to="/plans" onNavigate={navigate}/>, active: true },
-            { id: "settings", label: "Settings", render: <ClientRouterLink to="/settings" onNavigate={navigate}/> },
-            { id: "help", label: "Help", href: "#help" },
-        ],
+    render: function RouterExample(args) {
+        const [route, setRoute] = useState("/plans");
+        const titles = [
+            { id: "plans", label: "Plans" },
+            { id: "settings", label: "Settings" },
+        ];
+        const onNavigate = (destination: string): void => {
+            navigate(destination);
+            setRoute(destination);
+        };
+        return (<AppShell {...args} navigation={[
+                ...titles.map(({ id, label }) => ({
+                    id,
+                    label,
+                    render: <ClientRouterLink to={`/${id}`} onNavigate={onNavigate}/>,
+                    active: route === `/${id}`,
+                })),
+                { id: "help", label: "Help", href: "#help" },
+            ]}>
+        {route === "/plans" ? (<>
+            <PageHeader title="Plans" description="Review the plans for your workspace."/>
+            <StatCard label="Projects" value={24}/>
+          </>) : (<PageHeader title="Settings" description="Manage your workspace preferences."/>)}
+      </AppShell>);
     },
     decorators: [
         (Story) => (<AnalyticsProvider enabled transport={{ track: trackNavigation }}>
@@ -188,12 +207,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <PageHeader title="Saturday" description="One ten-minute recording."/>
         <Text>08:12 Conversation</Text>
         <AppShellDock aria-label="Player">
-          <Stack direction="horizontal" align="center" gap="control">
+          <Stack align="start" gap="control">
             <Button size="sm">
               <PlayIcon data-icon="inline-start"/>
               Play
             </Button>
-            <Text tabular>08:12:00</Text>
+            <Text tabular>
+              Playback time <bdi>08:12</bdi>
+            </Text>
           </Stack>
         </AppShellDock>
       </Stack>),
@@ -280,11 +301,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: {
         navigation: [
-            { id: "home", label: "Home", href: "#home" },
+            { id: "home", label: "Home", href: "#home", icon: <HomeIcon /> },
             { id: "settings", label: "Settings", href: "#settings", active: true },
         ],
         topBar: false,
         header: "Settings",
+        children: <PageHeader title="Workspace settings" description="Manage your workspace preferences."/>,
         tabs: ["home"],
     },
     globals: { viewport: { value: "phone", isRotated: false } }

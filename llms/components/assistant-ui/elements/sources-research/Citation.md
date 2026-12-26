@@ -39,7 +39,7 @@ Citation
         title: "Workspace design",
         snippet: "The source describes the workspace boundary.",
         url: "https://example.com/design",
-        publishedAt: "2026-06-12",
+        publishedAt: "2026-01-01",
     },
     onOpenChange: fn(),
 }

@@ -11,6 +11,12 @@ Source: src/components/stories/assistant-ui/elements/media-voice/File.stories.ts
 import { File, FileDownload, FileIconDisplay, FileName, FileRoot, FileSize, FilePlayer } from "@alexgorbatchev/shadcn/assistant-ui/file";
 ```
 
+## Supporting imports
+
+```tsx
+import { DownloadIcon } from "lucide-react";
+```
+
 ## React example
 
 ```tsx
@@ -138,7 +144,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <FileName />
       <FileSize bytes={1536}/>
       <FileDownload data="YQ==" mimeType="text/plain">
-        Save attachment
+        <DownloadIcon data-icon="inline-start"/>
+        Save file
       </FileDownload>
     </FileRoot>)
 }

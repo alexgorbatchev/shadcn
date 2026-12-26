@@ -10,7 +10,7 @@ import {
   TooltipTrigger2,
   TooltipContent2,
   Button2
-} from "../../chunk-6w7x45f2.js";
+} from "../../chunk-s38pbnez.js";
 import {
   formatShortcut2,
   foldText,
@@ -28,8 +28,8 @@ import {
   useCommand2,
   ShortcutKeys2,
   ShortcutHint2
-} from "../../chunk-wndzyq89.js";
-import"../../chunk-9rbfjqwf.js";
+} from "../../chunk-4v7jpny1.js";
+import"../../chunk-0be540y0.js";
 import"../../chunk-np94mjw0.js";
 import {
   MenuItem2,
@@ -42,21 +42,17 @@ import {
   MenuEmpty2,
   MenuSeparator2,
   MenuShortcut2
-} from "../../chunk-4eaqtbtd.js";
+} from "../../chunk-79s8xred.js";
 import {
   Text2
 } from "../../chunk-e6b0shs6.js";
 import {
-  DescriptionList2,
-  DescriptionListItem2,
-  DescriptionTerm2,
-  DescriptionDetails2,
   ConfirmationDialog2
-} from "../../chunk-xcptq151.js";
+} from "../../chunk-ggjpn687.js";
 import"../../chunk-yqdcvk8k.js";
 import {
   ScrollArea2
-} from "../../chunk-21g2ac7n.js";
+} from "../../chunk-fefyfnqp.js";
 import"../../chunk-57kv1tft.js";
 import {
   Dialog2,
@@ -66,7 +62,7 @@ import {
   DialogFooter2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-nt6jwbae.js";
+} from "../../chunk-k8en0hy4.js";
 import"../../chunk-n6edmbfq.js";
 import"../../chunk-ee38q7yp.js";
 import {
@@ -78,20 +74,26 @@ import {
 import"../../chunk-7jpsybag.js";
 import {
   Input2
-} from "../../chunk-g3ss3wf8.js";
-import"../../chunk-7pg736ez.js";
-import"../../chunk-vv488x3p.js";
+} from "../../chunk-trfa734x.js";
+import"../../chunk-rsk6rfjp.js";
+import"../../chunk-dkk2g9m6.js";
 import {
   SearchField2
-} from "../../chunk-khyab9xh.js";
+} from "../../chunk-33hmbvkg.js";
 import {
   OptionSelect2
-} from "../../chunk-twez9psk.js";
+} from "../../chunk-km2wp3jt.js";
 import {
   isCharacterShortcut2,
   isReservedShortcut2,
   recordShortcut2
 } from "../../chunk-7xhda2h9.js";
+import {
+  DescriptionList2,
+  DescriptionListItem2,
+  DescriptionTerm2,
+  DescriptionDetails2
+} from "../../chunk-kbnp0a1p.js";
 import {
   Switch2
 } from "../../chunk-9e9k8e6n.js";
@@ -509,6 +511,7 @@ function ShortcutEditorPanel() {
   const list = useRef2(null);
   const search = useRef2(null);
   const presetFieldId = useId();
+  const searchFieldId = useId();
   const words = foldText(query).split(/\s+/).filter(Boolean);
   const groups = groupEntries(entries, ({ entry, label, isOption }) => {
     if (entry.id === editing?.id)
@@ -542,7 +545,7 @@ function ShortcutEditorPanel() {
   };
   return /* @__PURE__ */ jsxs4("div", {
     "data-slot": "shortcut-editor",
-    className: "flex min-h-0 flex-1 flex-col gap-panel",
+    className: "flex min-h-0 flex-1 flex-col gap-panel pe-[max(0px,1rem-var(--ag-panel-padding))]",
     children: [
       presets.length > 0 && /* @__PURE__ */ jsxs4(Field2, {
         orientation: "horizontal",
@@ -562,19 +565,27 @@ function ShortcutEditorPanel() {
           })
         ]
       }),
-      /* @__PURE__ */ jsx5(SearchField2, {
-        ref: search,
+      /* @__PURE__ */ jsxs4(Field2, {
         className: "shrink-0",
-        label: "Filter commands",
-        placeholder: "Filter by name or shortcut…",
-        value: query,
-        onValueChange: setQuery
+        children: [
+          /* @__PURE__ */ jsx5(FieldLabel2, {
+            htmlFor: searchFieldId,
+            children: "Filter by name or shortcut"
+          }),
+          /* @__PURE__ */ jsx5(SearchField2, {
+            ref: search,
+            id: searchFieldId,
+            label: "Filter by name or shortcut",
+            value: query,
+            onValueChange: setQuery
+          })
+        ]
       }),
       /* @__PURE__ */ jsx5(ScrollArea2, {
         ref: list,
-        className: "-ms-1 -me-[min(0.625rem,var(--ag-panel-padding))] min-h-0 flex-1",
+        className: "-ms-1 -me-4 min-h-0 flex-1 border-y border-transparent data-overflow-y-start:border-t-border data-overflow-y-end:border-b-border [&>[data-slot=scroll-area-viewport]]:scroll-py-3",
         children: /* @__PURE__ */ jsxs4("div", {
-          className: "flex flex-col gap-panel ps-1 pe-[min(0.625rem,var(--ag-panel-padding))]",
+          className: "flex flex-col gap-panel ps-1 pe-4",
           children: [
             groups.map(({ heading, rows }) => /* @__PURE__ */ jsxs4("section", {
               "aria-label": heading,
@@ -594,14 +605,15 @@ function ShortcutEditorPanel() {
                     const isChanged = keymap[entry.id] !== undefined;
                     return /* @__PURE__ */ jsxs4("li", {
                       "data-command-id": entry.id,
-                      className: "flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-1.5",
+                      className: "flex min-w-0 flex-wrap items-start gap-x-4 gap-y-1 py-1.5",
                       children: [
                         /* @__PURE__ */ jsxs4("span", {
-                          className: "flex min-w-0 flex-1 basis-32 flex-col",
+                          className: "flex min-w-0 flex-[1_1_min(6rem,128px)] flex-col",
                           children: [
                             /* @__PURE__ */ jsx5(Text2, {
                               render: /* @__PURE__ */ jsx5("span", {}),
                               size: "sm",
+                              className: "pt-[max(0px,calc((var(--ag-control-h)-1lh)/2))]",
                               children: label
                             }),
                             entry.options && words.length === 0 && /* @__PURE__ */ jsxs4(Text2, {
@@ -617,7 +629,7 @@ function ShortcutEditorPanel() {
                           ]
                         }),
                         /* @__PURE__ */ jsxs4("span", {
-                          className: "ms-auto flex flex-wrap items-center justify-end gap-1",
+                          className: "ms-auto flex min-w-0 flex-wrap items-center justify-end gap-1",
                           children: [
                             entry.shortcuts.map((shortcut) => /* @__PURE__ */ jsx5(Button2, {
                               variant: "ghost",
@@ -630,14 +642,16 @@ function ShortcutEditorPanel() {
                             }, shortcut)),
                             /* @__PURE__ */ jsx5(Button2, {
                               size: "icon",
-                              variant: "ghost",
+                              variant: "outline",
+                              hitArea: "large",
                               "aria-label": `Add a shortcut for ${label}`,
                               onClick: () => setEditing({ id: entry.id }),
                               children: /* @__PURE__ */ jsx5(PlusIcon, {})
                             }),
                             isChanged && /* @__PURE__ */ jsx5(Button2, {
                               size: "icon",
-                              variant: "ghost",
+                              variant: "outline",
+                              hitArea: "large",
                               "aria-label": `Reset the shortcuts for ${label}`,
                               onClick: () => change({ [entry.id]: entry.defaultShortcuts }),
                               children: /* @__PURE__ */ jsx5(Undo2Icon, {})

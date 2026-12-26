@@ -114,7 +114,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<div className="flex flex-col gap-6 p-4">
       <p className="w-fit target-emphasis">A paragraph a jump landed on keeps a two-tone mark until you move on.</p>
-      <div className="h-24 w-72 target-emphasis" style={{ background: "#1e293b" }} role="img" aria-label="Dark chart"/>
+      <div className="h-24 w-72 max-w-full target-emphasis" style={{ background: "#1e293b" }} role="img" aria-label="Dark chart"/>
     </div>)
 }
 ```

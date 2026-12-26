@@ -1,7 +1,9 @@
+import type { LucideIcon } from "lucide-react";
 import type { JSX, ComponentProps } from "react";
 export interface IPaletteCommand {
     id: string;
     label: string;
+    icon?: LucideIcon;
     group: string;
     keys: readonly string[];
 }

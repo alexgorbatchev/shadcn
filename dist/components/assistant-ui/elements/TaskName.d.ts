@@ -4,6 +4,6 @@ interface ITaskNameProps {
     /** Secondary text, such as the agent that runs the task. */
     meta?: string | undefined;
 }
-/** A task's name with its agent at the end of the line. The agent moves below the name before the name is cut. */
+/** The agent moves to a new line first. Longer names wrap so their distinguishing suffix stays visible. */
 export declare function TaskName({ label, meta }: ITaskNameProps): JSX.Element;
 export {};

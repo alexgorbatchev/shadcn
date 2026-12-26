@@ -5,5 +5,5 @@ interface ITooltipIconButtonProps extends ComponentProps<typeof Button> {
     tooltip: string;
     side?: "top" | "bottom" | "left" | "right";
 }
-export declare function TooltipIconButton({ children, tooltip, side, className, ...props }: ITooltipIconButtonProps): ReactElement;
+export declare function TooltipIconButton({ children, tooltip, side, variant, className, ...props }: ITooltipIconButtonProps): ReactElement;
 export {};

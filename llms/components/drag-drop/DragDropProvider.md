@@ -14,6 +14,7 @@ import { DragDropProvider, DragSource, DropTarget, Button } from "@alexgorbatche
 ## Supporting imports
 
 ```tsx
+import { GripVerticalIcon, MoveIcon, SquareDashedMousePointerIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 ```
 

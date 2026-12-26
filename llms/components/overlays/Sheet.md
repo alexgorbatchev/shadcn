@@ -58,7 +58,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -83,7 +83,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -100,7 +100,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </SheetClose>
         </SheetFooter>
       </SheetContent>
-    </Sheet>)
+    </Sheet>),
+    args: { defaultOpen: true }
 }
 ```
 
@@ -108,7 +109,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -134,7 +135,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -160,7 +161,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -186,7 +187,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -278,7 +279,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -304,7 +305,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -330,7 +331,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -382,7 +383,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -417,14 +418,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<Sheet<string>>
       {({ payload }) => (<>
-          <SheetTrigger<string> payload="Alpha" render={<Button />}>
-            <PencilIcon data-icon="inline-start"/>
-            Edit Alpha
-          </SheetTrigger>
-          <SheetTrigger<string> payload="Beta" render={<Button />}>
-            <PencilIcon data-icon="inline-start"/>
-            Edit Beta
-          </SheetTrigger>
+          <div className="flex flex-wrap items-center gap-control-gap">
+            <SheetTrigger<string> payload="Alpha" render={<Button variant="outline"/>}>
+              <PencilIcon data-icon="inline-start"/>
+              Edit Alpha
+            </SheetTrigger>
+            <SheetTrigger<string> payload="Beta" render={<Button variant="outline"/>}>
+              <PencilIcon data-icon="inline-start"/>
+              Edit Beta
+            </SheetTrigger>
+          </div>
           <SheetContent>
             <SheetHeader>
               <SheetTitle>Edit {payload?.toUpperCase()}</SheetTitle>
@@ -445,7 +448,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -471,7 +474,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -498,7 +501,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -524,7 +527,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -551,7 +554,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences
@@ -695,7 +698,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<Sheet>
+    render: ({ defaultOpen, ...args }) => (<Sheet defaultOpen={defaultOpen}>
       <SheetTrigger render={<Button variant="outline"/>}>
         <ExternalLinkIcon data-icon="inline-start"/>
         Open preferences

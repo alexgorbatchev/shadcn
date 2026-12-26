@@ -45,6 +45,12 @@ Selected props defined by the package. Consult the public TypeScript declaration
 PanelHeader
 ```
 
+## Story controls
+
+```tsx
+{ headingProps: { table: { type: { summary: 'Omit<ComponentProps<"h2">, "children">' } } } }
+```
+
 ## Default args
 
 ```tsx
@@ -52,10 +58,10 @@ PanelHeader
     title: "Comments",
     count: 3,
     actions: (<Tooltip>
-        <TooltipTrigger render={<Button variant="ghost" size="icon-sm" aria-label="Close comments" aria-keyshortcuts="Escape" onClick={close}>
+        <TooltipTrigger render={<Button variant="secondary" size="icon-sm" hitArea="large" aria-label="Close comments" aria-keyshortcuts="Escape" onClick={close}>
               <XIcon />
             </Button>}/>
-        <TooltipContent>
+        <TooltipContent align="end">
           Close comments <Kbd>Esc</Kbd>
         </TooltipContent>
       </Tooltip>),
@@ -75,7 +81,7 @@ PanelHeader
 ## Default render
 
 ```tsx
-(args) => (<div className="max-w-sm border border-border p-panel">
+(args) => (<div className="mt-6 max-w-sm border border-border p-panel">
       <PanelHeader {...args}/>
     </div>)
 ```

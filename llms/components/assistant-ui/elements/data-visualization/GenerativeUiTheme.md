@@ -17,6 +17,7 @@ import { Button, DensityProvider } from "@alexgorbatchev/shadcn";
 ```tsx
 import type { ReactElement } from "react";
 import { useState } from "react";
+import { Rows3Icon, RulerIcon } from "lucide-react";
 ```
 
 ## Component props
@@ -45,7 +46,16 @@ GenerativeUi
         $action: { type: "save" },
         children: [
             { $type: "Input", label: "Workspace", name: "workspace" },
-            { $type: "Button", label: "Save plan", buttonStyle: "primary", submit: true },
+            {
+                $type: "Button",
+                label: "",
+                buttonStyle: "primary",
+                submit: true,
+                children: [
+                    { $type: "Icon", name: "check" },
+                    { $type: "Text", value: "Save plan", size: "sm" },
+                ],
+            },
         ],
     },
     context: { status: "done", dispatch: fn() },
@@ -60,8 +70,16 @@ function Render(args): ReactElement {
     return (<DensityProvider density={isCompact ? "compact" : "comfortable"}>
         <div className="flex flex-col gap-4">
           <GenerativeUi {...args}/>
-          <Button aria-label="Density reference">Native reference</Button>
-          <Button onClick={() => setIsCompact(true)}>Compact density</Button>
+          <div role="group" aria-label="Compare control density" className="flex flex-wrap items-center gap-2">
+            <Button variant="outline" aria-label="Density reference" disabled>
+              <RulerIcon aria-hidden="true" data-icon="inline-start"/>
+              Native reference
+            </Button>
+            <Button variant="outline" onClick={() => setIsCompact(true)}>
+              <Rows3Icon aria-hidden="true" data-icon="inline-start"/>
+              Compact density
+            </Button>
+          </div>
         </div>
       </DensityProvider>);
 }

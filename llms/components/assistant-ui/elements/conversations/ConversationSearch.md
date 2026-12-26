@@ -58,14 +58,27 @@ ConversationSearch
 function Interactive(args) {
     const [query, setQuery] = useState(args.query);
     const [activeIndex, setActiveIndex] = useState(args.activeIndex);
-    return (<ConversationSearch {...args} query={query} activeIndex={activeIndex} onQueryChange={args.onQueryChange &&
+    const needle = query.trim().toLowerCase();
+    const hits = needle
+        ? args.hits.flatMap((hit) => {
+            const text = hit.before + hit.match + hit.after;
+            const index = text.toLowerCase().indexOf(needle);
+            if (index === -1)
+                return [];
+            const end = index + needle.length;
+            return [{ ...hit, before: text.slice(0, index), match: text.slice(index, end), after: text.slice(end) }];
+        })
+        : [];
+    return (<ConversationSearch {...args} query={query} hits={hits} activeIndex={activeIndex} onQueryChange={args.onQueryChange &&
             ((value) => {
                 args.onQueryChange?.(value);
                 setQuery(value);
+                setActiveIndex(0);
             })} onStep={args.onStep &&
             ((delta) => {
                 args.onStep?.(delta);
-                setActiveIndex((index) => (index + delta + args.hits.length) % args.hits.length);
+                if (hits.length > 0)
+                    setActiveIndex((index) => (index + delta + hits.length) % hits.length);
             })}/>);
 }
 ```

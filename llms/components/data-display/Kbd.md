@@ -11,6 +11,12 @@ Source: src/components/stories/data-display/Kbd.stories.tsx
 import { Kbd, KbdGroup, Button, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuShortcut, DropdownMenuTrigger, Tooltip, TooltipProvider, TooltipContent, TooltipTrigger, InputGroup, InputGroupAddon, InputGroupInput } from "@alexgorbatchev/shadcn";
 ```
 
+## Supporting imports
+
+```tsx
+import { CheckIcon, CornerDownLeftIcon, ListMusicIcon, PencilIcon, PlayIcon, SaveIcon } from "lucide-react";
+```
+
 ## React example
 
 ```tsx
@@ -69,7 +75,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<Button variant="outline" onClick={onAccept}>
-      Accept <Kbd data-icon="inline-end">⏎</Kbd>
+      <CheckIcon data-icon="inline-start"/>
+      Accept
+      <Kbd data-icon="inline-end" className="text-foreground">
+        <EnterHint />
+      </Kbd>
     </Button>)
 }
 ```
@@ -80,7 +90,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<div className="flex flex-wrap gap-2">
       {(["default", "success", "warning", "outline"] as const).map((variant) => (<Button key={variant} variant={variant} disabled>
-          Accept <Kbd>⏎</Kbd>
+          <CheckIcon data-icon="inline-start"/>
+          Accept{" "}
+          <Kbd>
+            <EnterHint />
+          </Kbd>
         </Button>))}
     </div>)
 }
@@ -90,15 +104,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<>
+    render: () => (<div className="flex flex-wrap items-center gap-2">
       <Kbd>R</Kbd>
       <Button>
+        <PlayIcon data-icon="inline-start"/>
         Primary <Kbd>P</Kbd>
       </Button>
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline"/>}>Track actions</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={<Button variant="outline"/>}>
+          <ListMusicIcon data-icon="inline-start"/>
+          Track actions
+        </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuItem>
+            <PencilIcon aria-hidden="true" data-icon="inline-start"/>
             Edit
             <DropdownMenuShortcut>
               <Kbd>E</Kbd>
@@ -106,7 +125,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-    </>)
+    </div>)
 }
 ```
 
@@ -114,15 +133,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<>
+    render: () => (<div className="flex flex-wrap items-center gap-2">
       <Kbd>R</Kbd>
       <Button>
+        <PlayIcon data-icon="inline-start"/>
         Primary <Kbd>P</Kbd>
       </Button>
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline"/>}>Track actions</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={<Button variant="outline"/>}>
+          <ListMusicIcon data-icon="inline-start"/>
+          Track actions
+        </DropdownMenuTrigger>
         <DropdownMenuContent>
           <DropdownMenuItem>
+            <PencilIcon aria-hidden="true" data-icon="inline-start"/>
             Edit
             <DropdownMenuShortcut>
               <Kbd>E</Kbd>
@@ -130,7 +154,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-    </>),
+    </div>),
     globals: { theme: "dark" }
 }
 ```
@@ -142,6 +166,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: () => (<TooltipProvider>
       <Tooltip>
         <TooltipTrigger render={<Button variant="outline"/>} aria-label="Save changes">
+          <SaveIcon data-icon="inline-start"/>
           Save
         </TooltipTrigger>
         <TooltipContent>

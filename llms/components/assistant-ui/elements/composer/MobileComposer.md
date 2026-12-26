@@ -24,12 +24,14 @@ import { MobileComposer } from "@alexgorbatchev/shadcn/assistant-ui/mobile-compo
 
 export function Example() {
   return (
-    <MobileComposer
-      value="Continue"
-      keyboardOpen
-      running
-      actions={["Explain", "Summarize"]}
-    />
+    <div className="w-full max-w-[272px]">
+      <MobileComposer
+        value=""
+        keyboardOpen={false}
+        running={false}
+        actions={["Explain", "Summarize", "Suggest a title", "Translate"]}
+      />
+    </div>
   );
 }
 ```
@@ -84,13 +86,29 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    args: { keyboardOpen: false },
     render: function Render(args) {
         const [value, setValue] = useState(args.value);
-        return (<MobileComposer {...args} value={value} onValueChange={(next) => {
+        const [keyboardOpen, setKeyboardOpen] = useState(args.keyboardOpen);
+        return (<MobileComposer {...args} value={value} keyboardOpen={keyboardOpen} onFocus={() => {
+                setKeyboardOpen(true);
+                args.onFocus?.();
+            }} onValueChange={(next) => {
                 setValue(next);
                 args.onValueChange?.(next);
             }}/>);
     }
+}
+```
+
+### OverflowActions
+
+```tsx
+{
+    args: { actions: ["Explain", "Summarize", "Suggest a title", "Translate"] },
+    render: (args) => (<div className="w-full max-w-[272px]">
+      <MobileComposer {...args}/>
+    </div>)
 }
 ```
 
@@ -99,6 +117,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { value: "Continue", running: true, keyboardOpen: true }
+}
+```
+
+### RunningWithoutDraft
+
+```tsx
+{
+    args: { value: "", running: true, keyboardOpen: true }
 }
 ```
 

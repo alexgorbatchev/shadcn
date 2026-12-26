@@ -214,24 +214,24 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { dir: "rtl" },
+    args: { dir: "rtl", lang: "ar" },
     render: (args) => (<Empty {...args}>
       <EmptyHeader>
         <EmptyMedia variant="icon">
           <FolderIcon aria-hidden="true"/>
         </EmptyMedia>
-        <EmptyTitle>No projects yet</EmptyTitle>
-        <EmptyDescription>Create or import a project.</EmptyDescription>
+        <EmptyTitle>لا توجد مشاريع بعد</EmptyTitle>
+        <EmptyDescription>أنشئ مشروعًا أو استورده.</EmptyDescription>
       </EmptyHeader>
       <EmptyContent>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap justify-center gap-2">
           <Button onClick={onCreate}>
             <PlusIcon data-icon="inline-start"/>
-            Create project
+            إنشاء مشروع
           </Button>
           <Button variant="outline" onClick={onImport}>
             <UploadIcon data-icon="inline-start"/>
-            Import project
+            استيراد مشروع
           </Button>
         </div>
       </EmptyContent>

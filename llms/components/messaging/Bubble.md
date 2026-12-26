@@ -8,13 +8,13 @@ Source: src/components/stories/messaging/Bubble.stories.tsx
 ## Public imports
 
 ```tsx
-import { Bubble, BubbleContent, BubbleGroup, BubbleReactions, Button, Collapsible, CollapsibleContent, CollapsibleTrigger, Tooltip, TooltipContent, TooltipTrigger, Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@alexgorbatchev/shadcn";
+import { Bubble, BubbleContent, BubbleGroup, BubbleReactions, Button, IconText, Collapsible, CollapsibleContent, CollapsibleTrigger, Tooltip, TooltipContent, TooltipTrigger, Popover, PopoverContent, PopoverDescription, PopoverTitle, PopoverTrigger } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
-import { EyeIcon, ThumbsUpIcon } from "lucide-react";
+import { EyeIcon, RotateCwIcon, ThumbsUpIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import { useState } from "react";
 ```
@@ -255,7 +255,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: () => (<Bubble variant="tinted">
       <BubbleContent onClick={bubbleAction} ref={contentRef} render={<button type="button" onClick={renderedAction}/>}>
-        Retry request
+        <IconText startEnhancer={<RotateCwIcon aria-hidden="true"/>}>Retry request</IconText>
       </BubbleContent>
     </Bubble>)
 }
@@ -374,10 +374,80 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { variant: "ghost" },
-    render: (args) => (<div dir="rtl" className="w-full max-w-2xl">
+    render: (args) => (<div dir="rtl" lang="ar" className="w-full max-w-2xl">
       <Bubble {...args} className="w-full">
         <BubbleContent className="w-full">
-          <TypesetDocumentExample />
+          <article className="typeset" aria-label="مراجعة التغييرات">
+            <h1>مراجعة التغييرات</h1>
+            <p>تؤكد الفحوص أن الوثائق جاهزة للنشر.</p>
+            <h2>النتائج</h2>
+            <p>
+              راجع <a href="#rtl-review-notes">ملاحظات التنفيذ</a> قبل المتابعة.
+            </p>
+            <h3>التفاصيل</h3>
+            <p>
+              <strong>حافظ على بنية المستند.</strong> يُبرز <mark>النص المحدد</mark> الملاحظات المهمة، ويعرض{" "}
+              <bdi lang="en" dir="ltr">
+                HTML report
+              </bdi>{" "}
+              النتائج. استخدم عينة من{" "}
+              <bdi dir="ltr">
+                H<sub>2</sub>O
+              </bdi>{" "}
+              للتحقق من تنسيق الصيغ.
+            </p>
+            <h4>خطوات التحقق</h4>
+            <ol>
+              <li>افتح التقرير.</li>
+              <li>قارن النتيجة بالنسخة السابقة.</li>
+              <li>سجّل النتيجة النهائية.</li>
+            </ol>
+            <ul className="contains-task-list">
+              <li className="task-list-item">
+                <input type="checkbox" aria-label="اكتملت المراجعة" defaultChecked/>
+                اكتملت المراجعة
+              </li>
+            </ul>
+            <h5>نتيجة الفحص</h5>
+            <blockquote>
+              <p>حافظت النسخة الجديدة على ترتيب الفقرات.</p>
+            </blockquote>
+            <p>
+              شغّل <code dir="ltr">bun run build</code>، ثم اضغط{" "}
+              <bdi lang="en" dir="ltr">
+                <kbd>Ctrl</kbd> + <kbd>Enter</kbd>
+              </bdi>
+              .
+            </p>
+            <pre dir="ltr" aria-label="مثال برمجي">
+              <code>{'const result = "verified";\nconsole.log(result);'}</code>
+            </pre>
+            <details>
+              <summary>إظهار ملاحظات التنفيذ</summary>
+              <p id="rtl-review-notes">تفتح الملاحظات بلوحة المفاتيح أيضاً.</p>
+            </details>
+            <figure>
+              <img src={fixture_avatarImage} alt="صورة توضيحية للمراجع" width="64" height="64"/>
+              <figcaption>صورة المراجع</figcaption>
+            </figure>
+            <table>
+              <caption>الفحوص المكتملة</caption>
+              <thead>
+                <tr>
+                  <th scope="col">الفحص</th>
+                  <th scope="col">النتيجة</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">المصدر</th>
+                  <td>
+                    <bdi dir="ltr">2 / 3</bdi>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </article>
         </BubbleContent>
       </Bubble>
     </div>)
@@ -426,39 +496,58 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<article className="typeset w-72" aria-label="Responsive findings">
+    render: () => (<article className="typeset w-72 max-w-full" aria-label="Responsive findings">
       <table aria-label="Wrapped findings">
         <caption>Readable findings</caption>
         <thead>
           <tr>
             <th scope="col">Description</th>
-            <th scope="col">Result</th>
+            <th scope="col" className="w-px ps-2 pe-0">
+              Result
+            </th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td>A normal sentence wraps within the document width.</td>
-            <td>Verified</td>
+            <td className="ps-2 pe-0 whitespace-nowrap">Verified</td>
           </tr>
         </tbody>
       </table>
-      <div className="typeset-scroll" role="region" aria-label="Wide findings" tabIndex={0}>
-        <table aria-label="Scrollable findings">
-          <thead>
-            <tr>
-              <th scope="col">Detailed description of the observed behavior</th>
-              <th scope="col">Additional verification and supporting notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>The earlier columns remain available when scrolling horizontally.</td>
-              <td>
-                <a href="#final-findings">Open final findings</a>
-              </td>
-            </tr>
-          </tbody>
-        </table>
+      <div className="mt-3">
+        <ScrollableExample label="Wide findings" hint="Scroll sideways for more columns" viewportClassName="typeset-scroll mt-0 scroll-px-0.5">
+          <table aria-label="Scrollable findings">
+            <thead>
+              <tr>
+                <th scope="col" className="min-w-[100cqi]">
+                  Detailed description of the observed behavior
+                </th>
+                <th scope="col" className="min-w-[100cqi]">
+                  Additional verification and supporting notes
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>The earlier columns remain available when scrolling horizontally.</td>
+                <td>
+                  <a href="#final-findings" onFocus={(event) => {
+            // Keep the column heading in view along with the focused link.
+            if (event.currentTarget.matches(":focus-visible")) {
+                event.currentTarget.closest("td")?.scrollIntoView({
+                    block: "nearest",
+                    inline: "center",
+                    behavior: "instant",
+                });
+            }
+        }}>
+                    Open final findings
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </ScrollableExample>
       </div>
       <p id="final-findings">Final findings are available.</p>
     </article>)

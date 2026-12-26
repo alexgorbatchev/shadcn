@@ -243,11 +243,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    args: { className: "h-64 w-full max-w-96" },
     render: function Render(args) {
         const [isHidden, setHidden] = useState(false);
         return (<ChartContainer {...args}>
         <BarChart accessibilityLayer data={data}>
+          <XAxis dataKey="month" axisLine={false} tickLine={false}/>
           <Bar dataKey="desktop" fill="var(--color-desktop)" isAnimationActive={false} hide={isHidden}/>
+          <ChartTooltip content={<ChartTooltipContent />} isAnimationActive={false}/>
           <ChartLegend content={<ChartLegendContent htmlProps={{ "aria-label": "Visible series" }}/>} onClick={() => setHidden(!isHidden)}/>
         </BarChart>
       </ChartContainer>);
@@ -400,7 +403,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { config: { ...config, views: { label: "Page Views" } }, className: "h-64 w-full" },
+    args: { className: "h-64 w-full" },
     render: function Render(args) {
         const [activeSeries, setActiveSeries] = useState<"desktop" | "mobile">("desktop");
         return (<Card dir={args.dir} className="w-96 max-w-full">
@@ -422,7 +425,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <CartesianGrid vertical={false} orientation={args.dir === "rtl" ? "right" : "left"}/>
               <XAxis dataKey="month" reversed={args.dir === "rtl"}/>
               <Bar dataKey={activeSeries} fill={`var(--color-${activeSeries})`} isAnimationActive={false}/>
-              <ChartTooltip content={<ChartTooltipContent nameKey="views"/>} isAnimationActive={false}/>
+              <ChartTooltip content={<ChartTooltipContent />} isAnimationActive={false}/>
             </BarChart>
           </ChartContainer>
         </CardContent>
@@ -457,7 +460,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <CartesianGrid vertical={false} orientation={args.dir === "rtl" ? "right" : "left"}/>
               <XAxis dataKey="month" reversed={args.dir === "rtl"}/>
               <Bar dataKey={activeSeries} fill={`var(--color-${activeSeries})`} isAnimationActive={false}/>
-              <ChartTooltip content={<ChartTooltipContent nameKey="views"/>} isAnimationActive={false}/>
+              <ChartTooltip content={<ChartTooltipContent />} isAnimationActive={false}/>
             </BarChart>
           </ChartContainer>
         </CardContent>

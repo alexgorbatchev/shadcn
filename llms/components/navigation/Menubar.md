@@ -46,7 +46,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [action, setAction] = useState("No action");
         const [checked, setChecked] = useState(false);
         const [zoom, setZoom] = useState("100");
-        return (<div>
+        return (<div className="space-y-3">
         <Menubar {...args} className={stateClassName} aria-label="Editor commands">
           <MenubarMenu>
             <MenubarTrigger className={stateClassName}>File</MenubarTrigger>
@@ -86,9 +86,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </MenubarContent>
           </MenubarMenu>
         </Menubar>
-        <output aria-label="Document action">{action}</output>
-        <output aria-label="Details enabled">{String(checked)}</output>
-        <output aria-label="Zoom">{zoom}</output>
+        <div className="space-y-1">
+          <p>
+            Last action: <output aria-label="Document action">{action}</output>
+          </p>
+          <p>
+            Details enabled: <output aria-label="Details enabled">{checked ? "Yes" : "No"}</output>
+          </p>
+          <p>
+            Zoom: <output aria-label="Zoom">{zoom}%</output>
+          </p>
+        </div>
       </div>);
     }
 }
@@ -102,7 +110,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [action, setAction] = useState("No action");
         const [checked, setChecked] = useState(false);
         const [zoom, setZoom] = useState("100");
-        return (<div>
+        return (<div className="space-y-3">
         <Menubar {...args} className={stateClassName} aria-label="Editor commands">
           <MenubarMenu>
             <MenubarTrigger className={stateClassName}>File</MenubarTrigger>
@@ -142,9 +150,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </MenubarContent>
           </MenubarMenu>
         </Menubar>
-        <output aria-label="Document action">{action}</output>
-        <output aria-label="Details enabled">{String(checked)}</output>
-        <output aria-label="Zoom">{zoom}</output>
+        <div className="space-y-1">
+          <p>
+            Last action: <output aria-label="Document action">{action}</output>
+          </p>
+          <p>
+            Details enabled: <output aria-label="Details enabled">{checked ? "Yes" : "No"}</output>
+          </p>
+          <p>
+            Zoom: <output aria-label="Zoom">{zoom}%</output>
+          </p>
+        </div>
       </div>);
     },
     globals: { density: "compact" }
@@ -159,7 +175,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [action, setAction] = useState("No action");
         const [checked, setChecked] = useState(false);
         const [zoom, setZoom] = useState("100");
-        return (<div>
+        return (<div className="space-y-3">
         <Menubar {...args} className={stateClassName} aria-label="Editor commands">
           <MenubarMenu>
             <MenubarTrigger className={stateClassName}>File</MenubarTrigger>
@@ -199,9 +215,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </MenubarContent>
           </MenubarMenu>
         </Menubar>
-        <output aria-label="Document action">{action}</output>
-        <output aria-label="Details enabled">{String(checked)}</output>
-        <output aria-label="Zoom">{zoom}</output>
+        <div className="space-y-1">
+          <p>
+            Last action: <output aria-label="Document action">{action}</output>
+          </p>
+          <p>
+            Details enabled: <output aria-label="Details enabled">{checked ? "Yes" : "No"}</output>
+          </p>
+          <p>
+            Zoom: <output aria-label="Zoom">{zoom}%</output>
+          </p>
+        </div>
       </div>);
     }
 }
@@ -215,7 +239,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [action, setAction] = useState("No action");
         const [checked, setChecked] = useState(false);
         const [zoom, setZoom] = useState("100");
-        return (<div>
+        return (<div className="space-y-3">
         <Menubar {...args} className={stateClassName} aria-label="Editor commands">
           <MenubarMenu>
             <MenubarTrigger className={stateClassName}>File</MenubarTrigger>
@@ -255,9 +279,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </MenubarContent>
           </MenubarMenu>
         </Menubar>
-        <output aria-label="Document action">{action}</output>
-        <output aria-label="Details enabled">{String(checked)}</output>
-        <output aria-label="Zoom">{zoom}</output>
+        <div className="space-y-1">
+          <p>
+            Last action: <output aria-label="Document action">{action}</output>
+          </p>
+          <p>
+            Details enabled: <output aria-label="Details enabled">{checked ? "Yes" : "No"}</output>
+          </p>
+          <p>
+            Zoom: <output aria-label="Zoom">{zoom}%</output>
+          </p>
+        </div>
       </div>);
     },
     decorators: [

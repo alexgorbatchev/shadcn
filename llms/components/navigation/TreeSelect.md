@@ -8,12 +8,14 @@ Source: src/components/stories/navigation/TreeSelect.stories.tsx
 ## Public imports
 
 ```tsx
+import { Button } from "@alexgorbatchev/shadcn";
 import { TreeSelect, type ITreeSelectNode, type ITreeSelectProps } from "@alexgorbatchev/shadcn/tree";
 ```
 
 ## Supporting imports
 
 ```tsx
+import { ShieldBanIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 ```
 
@@ -119,9 +121,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             });
         return (<div className="flex w-[360px] flex-col gap-2">
         <TreeSelect nodes={dynamicNodes} value="homepage" currentId="navigation" label="Destination" onValueChange={choose}/>
-        <button type="button" onClick={() => setRefused(true)}>
+        <Button variant="outline" onClick={() => setRefused(true)}>
+          <ShieldBanIcon data-icon="inline-start" aria-hidden="true"/>
           Refuse choice
-        </button>
+        </Button>
       </div>);
     }
 }

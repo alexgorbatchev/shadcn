@@ -10,13 +10,13 @@ import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-6w7x45f2.js";
-import"../../chunk-nt6jwbae.js";
+} from "../../chunk-s38pbnez.js";
+import"../../chunk-k8en0hy4.js";
 import"../../chunk-np94mjw0.js";
 import"../../chunk-7jpsybag.js";
-import"../../chunk-g3ss3wf8.js";
-import"../../chunk-7pg736ez.js";
-import"../../chunk-vv488x3p.js";
+import"../../chunk-trfa734x.js";
+import"../../chunk-rsk6rfjp.js";
+import"../../chunk-dkk2g9m6.js";
 import {
   Command2,
   CommandDialog2,
@@ -26,7 +26,7 @@ import {
   CommandGroup2,
   CommandItem2,
   CommandShortcut2
-} from "../../chunk-t8tbvx22.js";
+} from "../../chunk-xq56x38s.js";
 import {
   Text2
 } from "../../chunk-e6b0shs6.js";
@@ -36,8 +36,8 @@ import {
   useCommandContext,
   useCommands2,
   ShortcutKeys2
-} from "../../chunk-wndzyq89.js";
-import"../../chunk-9rbfjqwf.js";
+} from "../../chunk-4v7jpny1.js";
+import"../../chunk-0be540y0.js";
 import"../../chunk-5mydsjp3.js";
 import {
   createPaletteModel2
@@ -53,7 +53,7 @@ var CLOSE_PALETTE_ID = "palette.close";
 var DEFAULT_SHORTCUTS = ["Mod+K"];
 function PaletteItemContent({ item, icon }) {
   const { entry, parentLabel, matchedKeyword } = item;
-  const note = cn2("truncate text-xs text-muted-foreground", icon && "ps-[calc(1rem+var(--ag-control-gap))]");
+  const note = cn2("wrap-anywhere whitespace-normal text-xs text-muted-foreground", icon && "ps-[calc(1rem+var(--ag-control-gap))]");
   return /* @__PURE__ */ jsxs("span", {
     className: "flex min-w-0 flex-1 flex-col",
     children: [
@@ -129,7 +129,7 @@ function PaletteDialog({
     open: true,
     size: "wide",
     density,
-    className: "top-[10dvh] max-h-[80dvh] translate-y-0",
+    className: "top-[10dvh] bottom-auto my-0 max-h-[80dvh]",
     onOpenChange: (isOpen) => {
       if (!isOpen)
         onClose();
@@ -172,6 +172,7 @@ function PaletteDialog({
         }),
         /* @__PURE__ */ jsxs(CommandList2, {
           label: parent?.label ?? title,
+          className: "max-h-[min(28rem,65dvh)]",
           children: [
             !isLoading && failedGroups.length === 0 && /* @__PURE__ */ jsx(CommandEmpty2, {
               children: renderEmpty(query)

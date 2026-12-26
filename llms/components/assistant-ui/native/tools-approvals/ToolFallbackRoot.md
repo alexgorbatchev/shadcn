@@ -38,7 +38,7 @@ ToolFallbackRoot
 
 ```tsx
 () => (<NativeRuntimeFixture initialMessages={fixture_toolCallMessages}>
-      <Thread />
+      <Thread autoFocus={false}/>
     </NativeRuntimeFixture>)
 ```
 

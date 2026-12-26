@@ -1,4 +1,10 @@
 import {
+  ScrollBar2
+} from "../../chunk-fefyfnqp.js";
+import {
+  cn2
+} from "../../chunk-sz57pn6b.js";
+import {
   Tabs2,
   TabsList2,
   TabsTrigger2,
@@ -7,10 +13,7 @@ import {
   DragSource2,
   DropTarget2,
   Kanban2
-} from "../../chunk-381mkqgw.js";
-import {
-  cn2
-} from "../../chunk-sz57pn6b.js";
+} from "../../chunk-zbc1xpk8.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-zx239exx.js";
 import"../../chunk-7ny0vyek.js";
@@ -20,10 +23,10 @@ import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-6w7x45f2.js";
+} from "../../chunk-s38pbnez.js";
 import {
   OptionSelect2
-} from "../../chunk-twez9psk.js";
+} from "../../chunk-km2wp3jt.js";
 import {
   Table2,
   TableHeader2,
@@ -38,12 +41,25 @@ import"../../chunk-5mydsjp3.js";
 
 // src/components/gantt/Gantt.tsx
 import { useId, useState } from "react";
+import { ScrollArea as ScrollAreaPrimitive } from "@base-ui/react/scroll-area";
 import { TZDate } from "@date-fns/tz";
 import { addDays, differenceInCalendarDays, format, startOfDay } from "date-fns";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { jsx, jsxs } from "react/jsx-runtime";
-var TASK_COLUMN_WIDTH = 224;
-var LABEL_INSET = 8;
+var TASK_COLUMN_WIDTH = "var(--gantt-task-width)";
+function revealTimelineBar(viewport, taskColumn, bar) {
+  const bounds = viewport.getBoundingClientRect();
+  const box = bar.getBoundingClientRect();
+  const rtl = getComputedStyle(viewport).direction === "rtl";
+  const contentLeft = bounds.left + viewport.clientLeft;
+  const contentRight = contentLeft + viewport.clientWidth;
+  const taskWidth = taskColumn.getBoundingClientRect().width;
+  const start = rtl ? contentRight - taskWidth - box.right : box.left - contentLeft - taskWidth;
+  const available = viewport.clientWidth - taskWidth;
+  const delta = start < 0 || box.width > available ? start - 2 : Math.max(0, start + box.width + 2 - available);
+  if (delta !== 0)
+    viewport.scrollLeft += rtl ? -delta : delta;
+}
 var DAY_SCALE = { dayWidth: 56, tickDays: 1, tickFormat: "EEE d" };
 var TIMELINE_SCALES = {
   day: DAY_SCALE,
@@ -100,197 +116,231 @@ function Gantt({
           className: "flex items-center justify-between gap-3",
           children: [
             /* @__PURE__ */ jsx("h2", {
-              className: "font-semibold",
+              className: "min-w-0 font-semibold wrap-anywhere",
               children: label
             }),
-            /* @__PURE__ */ jsx(OptionSelect2, {
-              "aria-label": "Timeline zoom",
-              value: zoom,
-              onValueChange: setZoom,
-              options: [
-                { value: "day", label: "Day scale" },
-                { value: "week", label: "Week scale" },
-                { value: "month", label: "Month scale" }
-              ]
+            /* @__PURE__ */ jsx("div", {
+              className: "w-44 max-w-[75%] shrink-0",
+              children: /* @__PURE__ */ jsx(OptionSelect2, {
+                width: "full",
+                "aria-label": "Timeline zoom",
+                value: zoom,
+                onValueChange: setZoom,
+                options: [
+                  { value: "day", label: "Day scale" },
+                  { value: "week", label: "Week scale" },
+                  { value: "month", label: "Month scale" }
+                ]
+              })
             })
           ]
         }),
-        /* @__PURE__ */ jsx("div", {
-          role: "region",
-          "aria-label": `${label} timeline`,
-          tabIndex: 0,
-          className: "isolate max-h-[65vh] overflow-auto rounded-sm border border-border",
-          children: /* @__PURE__ */ jsxs(Table2, {
-            "aria-label": label,
-            layout: "fixed",
-            scrollContainer: "parent",
-            style: { minWidth: TASK_COLUMN_WIDTH + days * width },
-            children: [
-              /* @__PURE__ */ jsxs(TableColumnGroup2, {
+        /* @__PURE__ */ jsxs(ScrollAreaPrimitive.Root, {
+          className: "group/timeline relative min-w-0",
+          children: [
+            /* @__PURE__ */ jsx(ScrollAreaPrimitive.Viewport, {
+              role: "region",
+              "aria-label": `${label} timeline`,
+              "data-gantt-timeline": "",
+              tabIndex: 0,
+              className: "@container isolate max-h-[65vh] w-full overflow-auto rounded-sm border border-border group-data-has-overflow-x/timeline:pb-3 group-data-has-overflow-y/timeline:pe-3 focus-visible:-outline-offset-2",
+              children: /* @__PURE__ */ jsxs(Table2, {
+                "aria-label": label,
+                layout: "fixed",
+                scrollContainer: "parent",
+                className: "[--gantt-task-width:min(224px,45cqw)]",
+                style: { minWidth: `calc(${TASK_COLUMN_WIDTH} + ${days * width}px)` },
                 children: [
-                  /* @__PURE__ */ jsx(TableColumn2, {
-                    width: TASK_COLUMN_WIDTH
+                  /* @__PURE__ */ jsxs(TableColumnGroup2, {
+                    children: [
+                      /* @__PURE__ */ jsx(TableColumn2, {
+                        width: TASK_COLUMN_WIDTH
+                      }),
+                      ticks.map(({ date, span }) => /* @__PURE__ */ jsx(TableColumn2, {
+                        width: span * width
+                      }, date.toISOString())),
+                      /* @__PURE__ */ jsx(TableColumn2, {})
+                    ]
                   }),
-                  ticks.map(({ date, span }) => /* @__PURE__ */ jsx(TableColumn2, {
-                    width: span * width
-                  }, date.toISOString())),
-                  /* @__PURE__ */ jsx(TableColumn2, {})
-                ]
-              }),
-              /* @__PURE__ */ jsx(TableHeader2, {
-                children: /* @__PURE__ */ jsxs(TableRow2, {
-                  children: [
-                    /* @__PURE__ */ jsx(TableHead2, {
-                      scope: "col",
-                      className: "sticky start-0 z-20 bg-card",
-                      children: "Task"
-                    }),
-                    ticks.map(({ date }, index) => /* @__PURE__ */ jsx(TableHead2, {
-                      scope: "col",
-                      colSpan: isLastTickCut && index === ticks.length - 1 ? 2 : undefined,
-                      textAlign: hasWeeks ? "start" : "center",
-                      className: cn2("border-s border-border text-xs", hasWeeks ? "px-1" : "px-0"),
-                      children: hasWeeks ? /* @__PURE__ */ jsx(TickLabel, {
-                        date,
-                        format: tickFormat
-                      }) : /* @__PURE__ */ jsx("abbr", {
-                        title: format(date, "PPP"),
-                        className: "no-underline",
-                        children: format(date, tickFormat)
-                      })
-                    }, date.toISOString())),
-                    !isLastTickCut && /* @__PURE__ */ jsx(TableCell2, {
-                      "aria-hidden": "true",
-                      className: "border-s border-border px-1 py-0 text-xs font-medium text-muted-foreground",
-                      children: hasWeeks && /* @__PURE__ */ jsx(TickLabel, {
-                        date: addDays(start, days),
-                        format: tickFormat
-                      })
-                    })
-                  ]
-                })
-              }),
-              /* @__PURE__ */ jsxs(TableBody2, {
-                children: [
-                  tasks.map((task) => {
-                    const offset = differenceInCalendarDays(new TZDate(task.start, timeZone), start);
-                    const duration = differenceInCalendarDays(new TZDate(task.end, timeZone), new TZDate(task.start, timeZone)) + 1;
-                    const left = Math.max(0, offset);
-                    const right = Math.min(days, offset + duration);
-                    return /* @__PURE__ */ jsxs(TableRow2, {
+                  /* @__PURE__ */ jsx(TableHeader2, {
+                    children: /* @__PURE__ */ jsxs(TableRow2, {
                       children: [
                         /* @__PURE__ */ jsx(TableHead2, {
-                          scope: "row",
-                          className: "sticky start-0 z-10 bg-card",
-                          children: /* @__PURE__ */ jsxs("div", {
-                            className: "flex items-center gap-1",
-                            children: [
-                              /* @__PURE__ */ jsx(Button2, {
-                                type: "button",
-                                variant: "link",
-                                size: "xs",
-                                align: "start",
-                                truncate: true,
-                                title: task.title,
-                                className: "-ms-1 flex-1 px-[calc(0.25rem-1px)]",
-                                onClick: () => onTaskSelect(task),
-                                children: task.title
-                              }),
-                              /* @__PURE__ */ jsx(Button2, {
-                                type: "button",
-                                variant: "ghost",
-                                size: "icon-xs",
-                                "aria-label": `Move ${task.title} one day earlier`,
-                                disabled: !onTaskChange,
-                                onClick: () => shift(task, -1),
-                                children: /* @__PURE__ */ jsx(ArrowLeftIcon, {
-                                  className: "rtl:rotate-180"
-                                })
-                              }),
-                              /* @__PURE__ */ jsx(Button2, {
-                                type: "button",
-                                variant: "ghost",
-                                size: "icon-xs",
-                                "aria-label": `Move ${task.title} one day later`,
-                                disabled: !onTaskChange,
-                                onClick: () => shift(task, 1),
-                                children: /* @__PURE__ */ jsx(ArrowRightIcon, {
-                                  className: "rtl:rotate-180"
-                                })
-                              })
-                            ]
-                          })
+                          scope: "col",
+                          className: "sticky start-0 z-20 bg-card",
+                          children: "Task"
                         }),
-                        /* @__PURE__ */ jsx(TableCell2, {
-                          colSpan: ticks.length,
-                          className: "p-0",
-                          children: /* @__PURE__ */ jsxs("div", {
-                            className: "relative h-[calc(var(--ag-control-h)+16px)]",
-                            style: { width: days * width },
-                            children: [
-                              /* @__PURE__ */ jsx("div", {
-                                className: "absolute inset-0 grid",
-                                style: { gridTemplateColumns: `repeat(${days},${width}px)` },
-                                children: dates.map((date, index) => /* @__PURE__ */ jsx(DropTarget2, {
-                                  "data-date": format(date, "yyyy-MM-dd"),
-                                  accept: [type],
-                                  canDrop: (item) => Boolean(onTaskChange) && typeof item.data === "string" && tasks.some((candidate) => candidate.id === item.data),
-                                  onDrop: (item) => {
-                                    const source = tasks.find((candidate) => candidate.id === item.data);
-                                    if (source)
-                                      shift(source, differenceInCalendarDays(date, new TZDate(source.start, timeZone)));
-                                  },
-                                  className: cn2("border-border data-over:bg-accent", index % tickDays === 0 && "border-s")
-                                }, date.toISOString()))
-                              }),
-                              right > left && /* @__PURE__ */ jsxs(DragSource2, {
-                                type,
-                                data: task.id,
-                                labels: [task.title],
-                                disabled: !onTaskChange,
-                                render: /* @__PURE__ */ jsx(Button2, {
-                                  type: "button",
-                                  variant: "secondary",
-                                  align: "start",
-                                  title: task.title,
-                                  onClick: () => onTaskSelect(task)
-                                }),
-                                "aria-label": `${task.title}: ${format(new TZDate(task.start, timeZone), "PPP")} to ${format(new TZDate(task.end, timeZone), "PPP")}${task.progress === undefined ? "" : `, ${task.progress}% complete`}`,
-                                className: "absolute inset-y-0 my-auto overflow-clip border border-input px-1.5 text-xs data-dragging:opacity-50",
-                                style: { insetInlineStart: left * width + 2, width: (right - left) * width - 4 },
+                        ticks.map(({ date }, index) => /* @__PURE__ */ jsx(TableHead2, {
+                          scope: "col",
+                          colSpan: isLastTickCut && index === ticks.length - 1 ? 2 : undefined,
+                          textAlign: hasWeeks ? "start" : "center",
+                          className: cn2("border-s border-border text-xs", hasWeeks ? "px-1" : "px-0"),
+                          children: hasWeeks ? /* @__PURE__ */ jsx(TickLabel, {
+                            date,
+                            format: tickFormat
+                          }) : /* @__PURE__ */ jsx("abbr", {
+                            title: format(date, "PPP"),
+                            className: "no-underline",
+                            children: format(date, tickFormat)
+                          })
+                        }, date.toISOString())),
+                        !isLastTickCut && /* @__PURE__ */ jsx(TableCell2, {
+                          "aria-hidden": "true",
+                          className: "border-s border-border px-1 py-0 text-xs font-medium text-muted-foreground",
+                          children: hasWeeks && /* @__PURE__ */ jsx(TickLabel, {
+                            date: addDays(start, days),
+                            format: tickFormat
+                          })
+                        })
+                      ]
+                    })
+                  }),
+                  /* @__PURE__ */ jsxs(TableBody2, {
+                    children: [
+                      tasks.map((task) => {
+                        const offset = differenceInCalendarDays(new TZDate(task.start, timeZone), start);
+                        const duration = differenceInCalendarDays(new TZDate(task.end, timeZone), new TZDate(task.start, timeZone)) + 1;
+                        const left = Math.max(0, offset);
+                        const right = Math.min(days, offset + duration);
+                        return /* @__PURE__ */ jsxs(TableRow2, {
+                          children: [
+                            /* @__PURE__ */ jsx(TableHead2, {
+                              scope: "row",
+                              className: "sticky start-0 z-10 bg-card",
+                              children: /* @__PURE__ */ jsxs("div", {
+                                className: "flex items-center gap-1 @max-[25rem]:flex-wrap @max-[25rem]:py-1",
                                 children: [
-                                  task.progress !== undefined && /* @__PURE__ */ jsx("span", {
-                                    "aria-hidden": "true",
-                                    className: "absolute inset-y-0 start-0 bg-primary/15",
-                                    style: { width: `${Math.max(0, Math.min(100, task.progress))}%` }
-                                  }),
-                                  /* @__PURE__ */ jsx("span", {
-                                    className: "sticky min-w-0 truncate",
-                                    style: { insetInlineStart: TASK_COLUMN_WIDTH + LABEL_INSET },
+                                  /* @__PURE__ */ jsx(Button2, {
+                                    type: "button",
+                                    variant: "link",
+                                    size: "xs",
+                                    align: "start",
+                                    truncate: true,
+                                    title: task.title,
+                                    className: "-ms-1 flex-1 px-[calc(0.25rem-1px)] @max-[25rem]:flex-[0_0_100%]",
+                                    onClick: () => onTaskSelect(task),
                                     children: task.title
+                                  }),
+                                  /* @__PURE__ */ jsx(Button2, {
+                                    type: "button",
+                                    variant: "outline",
+                                    size: "icon-xs",
+                                    hitArea: "large",
+                                    "aria-label": `Move ${task.title} one day earlier`,
+                                    disabled: !onTaskChange,
+                                    onClick: () => shift(task, -1),
+                                    children: /* @__PURE__ */ jsx(ArrowLeftIcon, {
+                                      className: "rtl:rotate-180"
+                                    })
+                                  }),
+                                  /* @__PURE__ */ jsx(Button2, {
+                                    type: "button",
+                                    variant: "outline",
+                                    size: "icon-xs",
+                                    hitArea: "large",
+                                    "aria-label": `Move ${task.title} one day later`,
+                                    disabled: !onTaskChange,
+                                    onClick: () => shift(task, 1),
+                                    children: /* @__PURE__ */ jsx(ArrowRightIcon, {
+                                      className: "rtl:rotate-180"
+                                    })
                                   })
                                 ]
                               })
-                            ]
-                          })
-                        }),
-                        /* @__PURE__ */ jsx(TableCell2, {
-                          "aria-hidden": "true",
-                          className: cn2("border-border p-0", !isLastTickCut && "border-s")
+                            }),
+                            /* @__PURE__ */ jsx(TableCell2, {
+                              colSpan: ticks.length,
+                              className: "p-0",
+                              children: /* @__PURE__ */ jsxs("div", {
+                                className: "relative h-[calc(var(--ag-control-h)+16px)]",
+                                style: { width: days * width },
+                                children: [
+                                  /* @__PURE__ */ jsx("div", {
+                                    className: "absolute inset-0 grid",
+                                    style: { gridTemplateColumns: `repeat(${days},${width}px)` },
+                                    children: dates.map((date, index) => /* @__PURE__ */ jsx(DropTarget2, {
+                                      "data-date": format(date, "yyyy-MM-dd"),
+                                      accept: [type],
+                                      canDrop: (item) => Boolean(onTaskChange) && typeof item.data === "string" && tasks.some((candidate) => candidate.id === item.data),
+                                      onDrop: (item) => {
+                                        const source = tasks.find((candidate) => candidate.id === item.data);
+                                        if (source)
+                                          shift(source, differenceInCalendarDays(date, new TZDate(source.start, timeZone)));
+                                      },
+                                      className: cn2("border-border data-over:bg-accent", index % tickDays === 0 && "border-s")
+                                    }, date.toISOString()))
+                                  }),
+                                  right > left && /* @__PURE__ */ jsxs(DragSource2, {
+                                    type,
+                                    data: task.id,
+                                    labels: [task.title],
+                                    disabled: !onTaskChange,
+                                    render: /* @__PURE__ */ jsx(Button2, {
+                                      type: "button",
+                                      variant: "secondary",
+                                      align: "start",
+                                      title: task.title,
+                                      onClick: () => onTaskSelect(task)
+                                    }),
+                                    "aria-label": `${task.title}: ${format(new TZDate(task.start, timeZone), "PPP")} to ${format(new TZDate(task.end, timeZone), "PPP")}${task.progress === undefined ? "" : `, ${task.progress}% complete`}`,
+                                    onFocus: (event) => {
+                                      const bar = event.currentTarget;
+                                      const viewport = bar.closest("[data-gantt-timeline]");
+                                      const taskColumn = bar.closest("tr")?.querySelector("th");
+                                      if (viewport && taskColumn)
+                                        revealTimelineBar(viewport, taskColumn, bar);
+                                    },
+                                    className: "group/gantt-bar absolute inset-y-0 my-auto overflow-clip border border-input p-0 text-xs focus-visible:border-input focus-visible:ring-0 data-dragging:opacity-50",
+                                    style: { insetInlineStart: left * width + 2, width: (right - left) * width - 4 },
+                                    children: [
+                                      task.progress !== undefined && /* @__PURE__ */ jsx("span", {
+                                        "aria-hidden": "true",
+                                        className: "absolute inset-x-[3px] bottom-[3px]",
+                                        children: /* @__PURE__ */ jsx("span", {
+                                          className: "block h-[3px] bg-primary forced-colors:bg-[Highlight]",
+                                          style: { width: `${Math.max(0, Math.min(100, task.progress))}%` }
+                                        })
+                                      }),
+                                      /* @__PURE__ */ jsx("span", {
+                                        "data-slot": "gantt-bar-focus",
+                                        className: "@container/gantt-bar sticky start-(--gantt-task-width) flex h-full w-full max-w-[calc(100cqw-var(--gantt-task-width)-4px)] items-center rounded-xs px-1.5 group-focus-visible/gantt-bar:outline-2 group-focus-visible/gantt-bar:-outline-offset-2 group-focus-visible/gantt-bar:outline-ring forced-colors:group-focus-visible/gantt-bar:outline-[Highlight]",
+                                        children: /* @__PURE__ */ jsx("span", {
+                                          className: "hidden min-w-0 truncate @min-[3rem]/gantt-bar:block",
+                                          children: task.title
+                                        })
+                                      })
+                                    ]
+                                  })
+                                ]
+                              })
+                            }),
+                            /* @__PURE__ */ jsx(TableCell2, {
+                              "aria-hidden": "true",
+                              className: cn2("border-border p-0", !isLastTickCut && "border-s")
+                            })
+                          ]
+                        }, task.id);
+                      }),
+                      !tasks.length && /* @__PURE__ */ jsx(TableRow2, {
+                        children: /* @__PURE__ */ jsx(TableCell2, {
+                          colSpan: ticks.length + 2,
+                          children: "No tasks scheduled."
                         })
-                      ]
-                    }, task.id);
-                  }),
-                  !tasks.length && /* @__PURE__ */ jsx(TableRow2, {
-                    children: /* @__PURE__ */ jsx(TableCell2, {
-                      colSpan: ticks.length + 2,
-                      children: "No tasks scheduled."
-                    })
+                      })
+                    ]
                   })
                 ]
               })
-            ]
-          })
+            }),
+            /* @__PURE__ */ jsx(ScrollBar2, {
+              orientation: "horizontal",
+              className: "mx-0.5 mb-0.5"
+            }),
+            /* @__PURE__ */ jsx(ScrollBar2, {
+              className: "me-0.5 my-0.5"
+            }),
+            /* @__PURE__ */ jsx(ScrollAreaPrimitive.Corner, {})
+          ]
         })
       ]
     })

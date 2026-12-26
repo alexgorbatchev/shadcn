@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 ## Supporting imports
 
 ```tsx
+import { ChevronsUpDownIcon, FocusIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
@@ -213,10 +214,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const id = useId();
-        return (<Field data-invalid>
+        const [hasRequiredRuntime, setHasRequiredRuntime] = useState(false);
+        const errorId = hasRequiredRuntime ? undefined : `${id}-error`;
+        return (<Field data-invalid={hasRequiredRuntime ? undefined : true}>
         <FieldLabel htmlFor={id}>Runtime</FieldLabel>
-        <Select {...args}>
-          <SelectTrigger id={id} aria-invalid aria-describedby={`${id}-error`} aria-errormessage={`${id}-error`}>
+        <Select {...args} onValueChange={(value, details) => {
+                args.onValueChange?.(value, details);
+                if (!details.isCanceled) {
+                    setHasRequiredRuntime(Array.isArray(value) ? value.includes("deno") : value === "deno");
+                }
+            }}>
+          <SelectTrigger id={id} aria-invalid={!hasRequiredRuntime} aria-describedby={errorId} aria-errormessage={errorId}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -229,7 +237,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </SelectGroup>
           </SelectContent>
         </Select>
-        <FieldError id={`${id}-error`}>Choose a runtime.</FieldError>
+        {errorId && <FieldError id={errorId}>Choose Deno for this project.</FieldError>}
       </Field>);
     }
 }
@@ -254,7 +262,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </SelectGroup>
           </SelectContent>
         </Select>
-        <Button onClick={() => ref.current?.focus()}>Focus runtime ref</Button>
+        <Button className="self-start" variant="outline" onClick={() => ref.current?.focus()}>
+          <FocusIcon aria-hidden="true" data-icon="inline-start"/>
+          Focus runtime ref
+        </Button>
       </Field>);
     }
 }
@@ -389,6 +400,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         return (<form aria-label="Runtime form" onReset={() => {
                 setRuntime(null);
                 setRuntimes(["bun"]);
+                setResult("");
             }} onSubmit={(event) => {
                 event.preventDefault();
                 const data = new FormData(event.currentTarget);
@@ -414,28 +426,42 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               </SelectContent>
             </Select>
           </Field>
-          <Select<string, true> name="runtimes" multiple value={runtimes} onValueChange={setRuntimes} items={fixture_runtimes}>
-            <SelectTrigger aria-label="Supported runtimes">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectGroup>
-                {fixture_runtimes
+          <Field>
+            <FieldLabel htmlFor={id + "-supported"}>Supported runtimes</FieldLabel>
+            <Select<string, true> name="runtimes" multiple value={runtimes} onValueChange={setRuntimes} items={fixture_runtimes}>
+              <SelectTrigger id={id + "-supported"}>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectGroup>
+                  {fixture_runtimes
                 .filter((item) => item.value !== null)
                 .map((item) => (<SelectItem key={item.value} value={item.value}>
-                      {item.label}
-                    </SelectItem>))}
-              </SelectGroup>
-            </SelectContent>
-          </Select>
-          <Select name="omitted" disabled defaultValue="deno" items={fixture_runtimes}>
-            <SelectTrigger aria-label="Disabled runtime">
-              <SelectValue />
-            </SelectTrigger>
-          </Select>
-          <Button type="submit">Save runtimes</Button>
-          <Button type="reset">Reset runtimes</Button>
-          <output aria-label="Saved runtimes">{result}</output>
+                        {item.label}
+                      </SelectItem>))}
+                </SelectGroup>
+              </SelectContent>
+            </Select>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={id + "-disabled"}>Disabled runtime</FieldLabel>
+            <Select name="omitted" disabled defaultValue="deno" items={fixture_runtimes}>
+              <SelectTrigger id={id + "-disabled"}>
+                <SelectValue />
+              </SelectTrigger>
+            </Select>
+          </Field>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="submit">
+              <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+              Save runtimes
+            </Button>
+            <Button type="reset" variant="outline">
+              <RotateCcwIcon aria-hidden="true" data-icon="inline-start"/>
+              Reset runtimes
+            </Button>
+          </div>
+          <SubmissionResult label="Saved runtimes" value={result}/>
         </FieldGroup>
       </form>);
     }
@@ -457,7 +483,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const [isOpen, setIsOpen] = useState(false);
         return (<Field>
-        <Button onClick={() => setIsOpen(true)}>Open runtime choices</Button>
+        <Button className="self-start" variant="outline" onClick={() => setIsOpen(true)}>
+          <ChevronsUpDownIcon aria-hidden="true" data-icon="inline-start"/>
+          Open runtime choices
+        </Button>
         <Select open={isOpen} onOpenChange={setIsOpen} items={fixture_runtimes}>
           <SelectTrigger aria-label="Controlled popup">
             <SelectValue />
@@ -470,7 +499,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </SelectGroup>
           </SelectContent>
         </Select>
-        <output aria-label="Popup state">{String(isOpen)}</output>
+        <output aria-label="Popup state">Runtime choices {isOpen ? "open" : "closed"}</output>
       </Field>);
     }
 }
@@ -555,10 +584,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const id = useId();
-        return (<Field data-invalid>
+        const [hasRequiredRuntime, setHasRequiredRuntime] = useState(false);
+        const errorId = hasRequiredRuntime ? undefined : `${id}-error`;
+        return (<Field data-invalid={hasRequiredRuntime ? undefined : true}>
         <FieldLabel htmlFor={id}>Runtime</FieldLabel>
-        <Select {...args}>
-          <SelectTrigger id={id} aria-invalid aria-describedby={`${id}-error`} aria-errormessage={`${id}-error`}>
+        <Select {...args} onValueChange={(value, details) => {
+                args.onValueChange?.(value, details);
+                if (!details.isCanceled) {
+                    setHasRequiredRuntime(Array.isArray(value) ? value.includes("deno") : value === "deno");
+                }
+            }}>
+          <SelectTrigger id={id} aria-invalid={!hasRequiredRuntime} aria-describedby={errorId} aria-errormessage={errorId}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -571,7 +607,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </SelectGroup>
           </SelectContent>
         </Select>
-        <FieldError id={`${id}-error`}>Choose a runtime.</FieldError>
+        {errorId && <FieldError id={errorId}>Choose Deno for this project.</FieldError>}
       </Field>);
     },
     decorators: [

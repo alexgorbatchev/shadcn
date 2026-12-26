@@ -127,7 +127,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => <VirtualDataGridExample files={fixture_gridFiles} width={420} fitColumns preferredFillSize={240}/>
+    render: () => (<VirtualDataGridExample files={fixture_gridFiles} width={420} responsive fitColumns preferredFillSize={240} showFittedColumnsInPicker/>)
 }
 ```
 
@@ -144,7 +144,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<div style={{ height: 400 }}>
-      <VirtualDataGridExample files={fixture_gridFiles} height="fill" width={300} fitColumns/>
+      <VirtualDataGridExample files={fixture_gridFiles} height="fill" width={300} responsive fitColumns/>
     </div>)
 }
 ```

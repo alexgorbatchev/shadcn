@@ -15,7 +15,7 @@ import { Button, Avatar, AvatarFallback, AvatarGroup, AvatarImage, DropdownMenu,
 
 ```tsx
 import type { Separator } from "@base-ui/react/separator";
-import { useState, type MouseEvent } from "react";
+import { useState, type ComponentProps, type MouseEvent } from "react";
 import {
   CheckIcon,
   ChevronRightIcon,
@@ -86,39 +86,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: function Render(args) {
-        const [saved, setSaved] = useState(false);
-        return (<ItemGroup aria-label="Documents">
-        <Item {...args} role="listitem">
-          <ItemHeader>Workspace</ItemHeader>
-          <ItemMedia variant="icon">
-            <FileIcon data-testid="default-item-icon" aria-hidden="true"/>
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Project notes</ItemTitle>
-            <ItemDescription>Shared notes for the team.</ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Button onClick={() => setSaved(true)}>
-              <CheckIcon aria-hidden="true" data-icon="inline-start"/>
-              Save notes
-            </Button>
-          </ItemActions>
-          <ItemFooter>
-            <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
-          </ItemFooter>
-        </Item>
-        <ItemSeparator />
-        <div role="listitem">
-          <Item render={<a href="#archive"/>}>
-            <ItemContent>
-              <ItemTitle>Archive</ItemTitle>
-              <ItemDescription>Browse earlier notes.</ItemDescription>
-            </ItemContent>
-          </Item>
-        </div>
-      </ItemGroup>);
-    }
+    render: (args) => <DocumentItems args={args}/>
 }
 ```
 
@@ -126,39 +94,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: function Render(args) {
-        const [saved, setSaved] = useState(false);
-        return (<ItemGroup aria-label="Documents">
-        <Item {...args} role="listitem">
-          <ItemHeader>Workspace</ItemHeader>
-          <ItemMedia variant="icon">
-            <FileIcon data-testid="default-item-icon" aria-hidden="true"/>
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Project notes</ItemTitle>
-            <ItemDescription>Shared notes for the team.</ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Button onClick={() => setSaved(true)}>
-              <CheckIcon aria-hidden="true" data-icon="inline-start"/>
-              Save notes
-            </Button>
-          </ItemActions>
-          <ItemFooter>
-            <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
-          </ItemFooter>
-        </Item>
-        <ItemSeparator />
-        <div role="listitem">
-          <Item render={<a href="#archive"/>}>
-            <ItemContent>
-              <ItemTitle>Archive</ItemTitle>
-              <ItemDescription>Browse earlier notes.</ItemDescription>
-            </ItemContent>
-          </Item>
-        </div>
-      </ItemGroup>);
-    },
+    render: (args) => <DocumentItems args={args}/>,
     args: { variant: "outline" }
 }
 ```
@@ -167,39 +103,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: function Render(args) {
-        const [saved, setSaved] = useState(false);
-        return (<ItemGroup aria-label="Documents">
-        <Item {...args} role="listitem">
-          <ItemHeader>Workspace</ItemHeader>
-          <ItemMedia variant="icon">
-            <FileIcon data-testid="default-item-icon" aria-hidden="true"/>
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Project notes</ItemTitle>
-            <ItemDescription>Shared notes for the team.</ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Button onClick={() => setSaved(true)}>
-              <CheckIcon aria-hidden="true" data-icon="inline-start"/>
-              Save notes
-            </Button>
-          </ItemActions>
-          <ItemFooter>
-            <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
-          </ItemFooter>
-        </Item>
-        <ItemSeparator />
-        <div role="listitem">
-          <Item render={<a href="#archive"/>}>
-            <ItemContent>
-              <ItemTitle>Archive</ItemTitle>
-              <ItemDescription>Browse earlier notes.</ItemDescription>
-            </ItemContent>
-          </Item>
-        </div>
-      </ItemGroup>);
-    },
+    render: (args) => <DocumentItems args={args}/>,
     args: { variant: "muted", size: "sm" }
 }
 ```
@@ -208,39 +112,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: function Render(args) {
-        const [saved, setSaved] = useState(false);
-        return (<ItemGroup aria-label="Documents">
-        <Item {...args} role="listitem">
-          <ItemHeader>Workspace</ItemHeader>
-          <ItemMedia variant="icon">
-            <FileIcon data-testid="default-item-icon" aria-hidden="true"/>
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Project notes</ItemTitle>
-            <ItemDescription>Shared notes for the team.</ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Button onClick={() => setSaved(true)}>
-              <CheckIcon aria-hidden="true" data-icon="inline-start"/>
-              Save notes
-            </Button>
-          </ItemActions>
-          <ItemFooter>
-            <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
-          </ItemFooter>
-        </Item>
-        <ItemSeparator />
-        <div role="listitem">
-          <Item render={<a href="#archive"/>}>
-            <ItemContent>
-              <ItemTitle>Archive</ItemTitle>
-              <ItemDescription>Browse earlier notes.</ItemDescription>
-            </ItemContent>
-          </Item>
-        </div>
-      </ItemGroup>);
-    },
+    render: (args) => <DocumentItems args={args}/>,
     args: { density: "compact", size: "xs" }
 }
 ```
@@ -314,7 +186,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => {
         const longTitle = "Q1 · Should the homelab security audit accept the webhook endpoint as an approved ingress route?";
         return (<div className="flex flex-col gap-4">
-        <div data-testid="narrow-item" className="w-80">
+        <div data-testid="narrow-item" className="w-80 max-w-full">
           <Item {...args} size="xs" variant="outline">
             <ItemContent>
               <ItemTitle truncate title={longTitle}>
@@ -326,18 +198,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </ItemActions>
           </Item>
         </div>
-        <div data-testid="wide-item" className="w-[64rem]">
-          <Item {...args} size="xs" variant="outline">
-            <ItemContent>
-              <ItemTitle truncate title={longTitle}>
-                {longTitle}
-              </ItemTitle>
-            </ItemContent>
-            <ItemActions>
-              <ItemDescription>waiting 1 d</ItemDescription>
-            </ItemActions>
-          </Item>
-        </div>
+        <ScrollableExample label="Wide item" hint="Scroll to see the full-width row">
+          <div data-testid="wide-item" className="w-[64rem]">
+            <Item {...args} size="xs" variant="outline">
+              <ItemContent>
+                <ItemTitle truncate title={longTitle}>
+                  {longTitle}
+                </ItemTitle>
+              </ItemContent>
+              <ItemActions>
+                <ItemDescription>waiting 1 d</ItemDescription>
+              </ItemActions>
+            </Item>
+          </div>
+        </ScrollableExample>
       </div>);
     }
 }
@@ -350,20 +224,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: () => {
         const [orientation, setOrientation] = useState<"horizontal" | "vertical">("horizontal");
         return (<ItemGroup aria-label="Orientation-aware documents" className={orientation === "horizontal" ? "flex-col" : "flex-row"}>
-        <Item role="listitem">
+        <Item role="listitem" className="min-w-0 flex-1 flex-col items-start">
           <ItemContent>
             <ItemTitle>Project notes</ItemTitle>
             <ItemDescription>Adjust the document separator.</ItemDescription>
           </ItemContent>
-          <ItemActions>
-            <Button onClick={() => setOrientation(orientation === "horizontal" ? "vertical" : "horizontal")}>
+          <ItemActions className="max-w-full">
+            <Button size="content" className="max-w-full" onClick={() => setOrientation(orientation === "horizontal" ? "vertical" : "horizontal")}>
               <RotateCwIcon aria-hidden="true" data-icon="inline-start"/>
-              Change separator orientation
+              Rotate separator
             </Button>
           </ItemActions>
         </Item>
         <ItemSeparator orientation={orientation} className={separatorClassName}/>
-        <Item role="listitem">
+        <Item role="listitem" className="min-w-0 flex-1">
           <ItemContent>
             <ItemTitle>Archive</ItemTitle>
             <ItemDescription>Earlier project notes.</ItemDescription>
@@ -378,39 +252,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: function Render(args) {
-        const [saved, setSaved] = useState(false);
-        return (<ItemGroup aria-label="Documents">
-        <Item {...args} role="listitem">
-          <ItemHeader>Workspace</ItemHeader>
-          <ItemMedia variant="icon">
-            <FileIcon data-testid="default-item-icon" aria-hidden="true"/>
-          </ItemMedia>
-          <ItemContent>
-            <ItemTitle>Project notes</ItemTitle>
-            <ItemDescription>Shared notes for the team.</ItemDescription>
-          </ItemContent>
-          <ItemActions>
-            <Button onClick={() => setSaved(true)}>
-              <CheckIcon aria-hidden="true" data-icon="inline-start"/>
-              Save notes
-            </Button>
-          </ItemActions>
-          <ItemFooter>
-            <output aria-label="Save status">{saved ? "Saved" : "Unsaved"}</output>
-          </ItemFooter>
-        </Item>
-        <ItemSeparator />
-        <div role="listitem">
-          <Item render={<a href="#archive"/>}>
-            <ItemContent>
-              <ItemTitle>Archive</ItemTitle>
-              <ItemDescription>Browse earlier notes.</ItemDescription>
-            </ItemContent>
-          </Item>
-        </div>
-      </ItemGroup>);
-    },
+    render: (args) => <DocumentItems args={args} isRtl/>,
     decorators: [
         (Story) => (<div dir="rtl">
         <Story />
@@ -683,7 +525,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [owner, setOwner] = useState("");
-        return (<div>
+        return (<div className="flex flex-col items-start gap-3">
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="outline"/>}>
             <UserIcon aria-hidden="true" data-icon="inline-start"/>
@@ -720,7 +562,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </DropdownMenuGroup>
           </DropdownMenuContent>
         </DropdownMenu>
-        <output aria-label="Selected owner">{owner}</output>
+        <p>
+          Selected owner: <output aria-label="Selected owner">{owner || "None"}</output>
+        </p>
       </div>);
     }
 }

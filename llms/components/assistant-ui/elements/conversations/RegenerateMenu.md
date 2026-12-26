@@ -18,14 +18,16 @@ import { RegenerateMenu } from "@alexgorbatchev/shadcn/assistant-ui/regenerate-m
 
 export function Example() {
   return (
-    <RegenerateMenu
-      options={[
-        { id: "fast", label: "Fast model", detail: "Short answers" },
-        { id: "deep", label: "Deep model", detail: "Detailed reasoning" },
-      ]}
-      open
-      currentId="fast"
-    />
+    <div className="pb-28">
+      <RegenerateMenu
+        options={[
+          { id: "fast", label: "Fast model", detail: "Short answers" },
+          { id: "deep", label: "Deep model", detail: "Detailed reasoning" },
+        ]}
+        open
+        currentId="fast"
+      />
+    </div>
   );
 }
 ```
@@ -64,6 +66,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<div className="pb-28">
+      <RegenerateMenu {...args}/>
+    </div>),
     args: {
         options: [
             { id: "fast", label: "Fast model", detail: "Short answers" },
@@ -81,6 +86,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<div className="pb-28">
+      <RegenerateMenu {...args}/>
+    </div>),
     args: {
         options: [
             { id: "fast", label: "Fast model", detail: "Short answers" },
@@ -99,6 +107,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    render: (args) => (<div className="pb-28">
+      <RegenerateMenu {...args}/>
+    </div>),
     args: {
         options: [
             { id: "fast", label: "Fast model", detail: "Short answers" },
@@ -117,16 +128,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: {
-        options: [
-            { id: "fast", label: "Fast model", detail: "Short answers" },
-            { id: "deep", label: "Deep model", detail: "Detailed reasoning" },
-        ],
-        open: true,
-        currentId: "fast",
-        onOpenChange: fn(),
-        onPick: fn(),
-    },
+    args: Default.args,
     render: (args) => <RegenerateMenuFixture {...args}/>
 }
 ```
@@ -135,16 +137,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: {
-        options: [
-            { id: "fast", label: "Fast model", detail: "Short answers" },
-            { id: "deep", label: "Deep model", detail: "Detailed reasoning" },
-        ],
-        open: true,
-        currentId: "fast",
-        onOpenChange: fn(),
-        onPick: fn(),
-    },
+    args: Default.args,
     render: (args) => <RegenerateMenuFixture {...args}/>
 }
 ```

@@ -1,6 +1,7 @@
 import type { IAnalyticsProps } from "../analytics/types.js";
 import { type ReactElement } from "react";
 import type { IDensityProps } from "../density/types.js";
+import type { MenuPopupProps } from "../menu/types.js";
 import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
 type ToolbarProps = ToolbarPrimitive.Root.Props & IDensityProps & {
     /** `framed` (the default) draws a card around the controls; `plain` lays them out inside another surface. */
@@ -9,6 +10,8 @@ type ToolbarProps = ToolbarPrimitive.Root.Props & IDensityProps & {
      * Names the button that opens the menu with the controls that do not fit. "More actions" by default.
      */
     overflowLabel?: string;
+    /** Distance from the overflow trigger to the menu, in pixels. Can depend on the side where the menu opens. */
+    overflowSideOffset?: MenuPopupProps["sideOffset"];
     /**
      * The element that gets focus after someone uses a control from that menu, such as the editor the toolbar works on.
      * The menu's button gets it by default, and always after Escape.
@@ -21,7 +24,7 @@ type ToolbarProps = ToolbarPrimitive.Root.Props & IDensityProps & {
  * there is room. A control that a menu item cannot stand for stays in the toolbar: a `ToolbarInput`, a button that opens
  * a popup or has its own `render`, and any other element.
  */
-declare function Toolbar({ density, className, variant, overflowLabel, overflowFinalFocus, children, ...props }: ToolbarProps): ReactElement;
+declare function Toolbar({ density, className, variant, overflowLabel, overflowSideOffset, overflowFinalFocus, children, ...props }: ToolbarProps): ReactElement;
 /**
  * `outline` (the default) gives a text action a visible boundary at rest. `ghost` is borderless and is only for
  * icon-only buttons whose icon identifies them as controls, such as a formatting toolbar.

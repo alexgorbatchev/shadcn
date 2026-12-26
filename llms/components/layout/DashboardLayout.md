@@ -41,6 +41,12 @@ Selected props defined by the package. Consult the public TypeScript declaration
 DashboardLayout
 ```
 
+## Story controls
+
+```tsx
+{ actions: { control: false }, children: { control: false }, footer: { control: false } }
+```
+
 ## Default args
 
 ```tsx
@@ -52,7 +58,13 @@ DashboardLayout
         Export report
       </Button>),
     stats: [
-        { id: "revenue", label: "Revenue", value: "$24,580", change: "+12%", changeIntent: "positive" },
+        {
+            id: "revenue",
+            label: "Revenue",
+            value: formatRevenue(FEBRUARY_REVENUE),
+            change: "+12%",
+            changeIntent: "positive",
+        },
         { id: "customers", label: "Customers", value: "1,240", change: "+8%", changeIntent: "positive" },
         { id: "churn", label: "Churn", value: "2.1%", change: "-0.4%", changeIntent: "positive" },
         { id: "uptime", label: "Uptime", value: "99.99%" },
@@ -64,9 +76,9 @@ DashboardLayout
           </CardHeader>
           <CardContent>
             <AnalyticsChart label="Monthly revenue" data={[
-            { month: "Jan", value: 10 },
-            { month: "Feb", value: 20 },
-        ]} index="month" series={[{ key: "value", label: "Revenue", type: "area" }]}/>
+            { month: "Jan", value: 22000 },
+            { month: "Feb", value: FEBRUARY_REVENUE },
+        ]} index="month" series={[{ key: "value", label: "Revenue", type: "area" }]} valueFormatter={formatRevenue}/>
           </CardContent>
         </Card>
         <Card>

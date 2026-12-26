@@ -44,6 +44,16 @@ Selected props defined by the package. Consult the public TypeScript declaration
 PageHeader
 ```
 
+## Story controls
+
+```tsx
+{
+    headingProps: { table: { type: { summary: 'Omit<ComponentProps<"h1">, "children">' } } },
+    actions: { control: false },
+    breadcrumbs: { control: false },
+}
+```
+
 ## Default args
 
 ```tsx

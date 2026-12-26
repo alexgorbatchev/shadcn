@@ -139,8 +139,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<>
+    render: (args) => (<div className="flex flex-col gap-panel-sm">
       {CONDITIONS.map((condition) => (<WeatherSummary key={condition} {...args} label={condition} condition={condition}/>))}
-    </>)
+    </div>)
 }
 ```

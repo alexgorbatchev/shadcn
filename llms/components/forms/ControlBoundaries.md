@@ -28,7 +28,7 @@ import {
   EllipsisIcon,
   FileTextIcon,
   ItalicIcon,
-  MessageSquareIcon,
+  ReplyIcon,
   MessageSquarePlusIcon,
   RulerIcon,
   ScanTextIcon,
@@ -78,11 +78,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: () => (<ButtonGroup size="sm" aria-label="Comment actions">
       <Button>
         <MessageSquarePlusIcon data-icon="inline-start"/>
-        Comment on whole page
+        Comment
       </Button>
       <Button variant="outline">
-        <MessageSquareIcon data-icon="inline-start"/>
-        Comment on…
+        <ReplyIcon data-icon="inline-start"/>
+        Reply
       </Button>
       <Button variant="outline" size="icon-sm" aria-label="More">
         <EllipsisIcon />

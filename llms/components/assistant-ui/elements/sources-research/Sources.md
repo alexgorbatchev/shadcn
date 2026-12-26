@@ -144,6 +144,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### MixedSources
+
+```tsx
+{
+    args: {
+        ...Default.args,
+        sources: [...(Default.args?.sources ?? []), { title: "Local notes", snippet: "A local reference" }],
+    }
+}
+```
+
 ### MissingDomains
 
 ```tsx

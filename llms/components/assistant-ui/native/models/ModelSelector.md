@@ -19,7 +19,6 @@ Selected props defined by the package. Consult the public TypeScript declaration
 ```tsx
 {
   models: readonly ModelOption[];
-  align?: Align;
   defaultEffort?: string;
   defaultOpen?: boolean;
   defaultValue?: string;
@@ -28,6 +27,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   onOpenChange?: ((open: boolean) => void);
   onValueChange?: ((value: string) => void);
   open?: boolean;
+  // Match the field, or open an 18rem panel for a compact trigger. Both fit the available width.
+  popupWidth?: "compact" | "trigger";
   searchable?: boolean;
   size?: "default" | "sm" | "lg";
   value?: string;
@@ -59,7 +60,7 @@ ModelSelector
 ```tsx
 (args) => (<NativeRuntimeFixture adapter={fixture_modelContextAdapter}>
       <ModelSelector {...args}/>
-      <Thread />
+      <Thread autoFocus={false}/>
     </NativeRuntimeFixture>)
 ```
 

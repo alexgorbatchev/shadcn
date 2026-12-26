@@ -96,7 +96,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { focusable: false },
     render: function Example(args): ReactElement {
         const [value, setValue] = useState(args.value);
-        return (<div className="flex items-center gap-2">
+        return (<div className="flex flex-wrap items-center gap-2">
         <button type="button">Before</button>
         <StarRating {...args} value={value} onValueChange={setValue}/>
         <button type="button">After</button>
@@ -128,7 +128,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { commit: "confirm", busy: true },
     render: function Example(args): ReactElement {
         const [value, setValue] = useState(args.value);
-        return (<div className="flex items-center gap-2">
+        return (<div className="flex flex-wrap items-center gap-2">
         <StarRating {...args} value={value} onValueChange={(next) => {
                 setValue(next);
                 args.onValueChange(next);

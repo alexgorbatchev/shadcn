@@ -8,12 +8,13 @@ Source: src/components/stories/forms/OptionCardGroup.stories.tsx
 ## Public imports
 
 ```tsx
-import { OptionCard, OptionCardGroup, OptionCheckboxCard, OptionCheckboxGroup, Field, FieldError, FieldLegend, FieldSet, Button } from "@alexgorbatchev/shadcn";
+import { OptionCard, OptionCardGroup, OptionCheckboxCard, OptionCheckboxGroup, FieldError, FieldLegend, FieldSet, Button } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
+import { SaveIcon, RotateCcwIcon } from "lucide-react";
 import { useId, useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
 ```
@@ -168,7 +169,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [result, setResult] = useState("");
         const [value, setValue] = useState<string | null>(null);
-        return (<form aria-label="Strategy form" onReset={() => setValue(null)} onSubmit={(event) => {
+        return (<form aria-label="Strategy form" onReset={() => {
+                setValue(null);
+                setResult("");
+            }} onSubmit={(event) => {
                 event.preventDefault();
                 setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
             }}>
@@ -177,12 +181,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <OptionCardGroup {...args} aria-label="Deployment strategy" value={value} onValueChange={setValue}>
             <StrategyOptions />
           </OptionCardGroup>
-          <Field orientation="horizontal">
-            <Button type="submit">Save strategy</Button>
-            <Button type="reset">Reset strategy</Button>
-          </Field>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit">
+              <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+              Save strategy
+            </Button>
+            <Button type="reset" variant="outline">
+              <RotateCcwIcon aria-hidden="true" data-icon="inline-start"/>
+              Reset strategy
+            </Button>
+          </div>
+          <SubmissionResult label="Saved strategy" value={result}/>
         </FieldSet>
-        <output aria-label="Saved strategy">{result}</output>
       </form>);
     }
 }
@@ -237,14 +247,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<div className="flex flex-col gap-6">
-      <div className="w-[56rem]" data-testid="wide">
+      <div className="w-full max-w-[56rem]" data-testid="wide">
         <OptionCardGroup aria-label="Hero direction" layout="row" {...args}>
           <HeroOption value="quiet" label="Quiet"/>
           <HeroOption value="bold" label="Bold"/>
           <HeroOption value="playful" label="Playful"/>
         </OptionCardGroup>
       </div>
-      <div className="w-72" data-testid="narrow">
+      <div className="w-full max-w-72" data-testid="narrow">
         <OptionCheckboxGroup aria-label="Hero directions" layout="row">
           <OptionCheckboxCard value="quiet" label="Quiet narrow"/>
           <OptionCheckboxCard value="bold" label="Bold narrow"/>
@@ -259,7 +269,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<div className="flex flex-col gap-6">
-      <div className="w-[56rem]" data-testid="radio-row">
+      <div className="w-full max-w-[56rem]" data-testid="radio-row">
         <OptionCardGroup aria-label="Hero direction" layout="row" {...args}>
           <OptionCard value="quiet" label="Quiet" description="Short description." image={<img src={fixture_attachmentImage} alt="Quiet" className="block h-auto w-full"/>}/>
           <OptionCard value="bold" label="Bold" description="A noticeably longer trade-off description that wraps onto multiple lines so sibling row cards must stretch to match its height." image={<img src={fixture_attachmentImage} alt="Bold" className="block h-auto w-full"/>}/>
@@ -267,7 +277,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <OptionCard value="other" label="Something else" span="full"/>
         </OptionCardGroup>
       </div>
-      <div className="w-[56rem]" data-testid="checkbox-row">
+      <div className="w-full max-w-[56rem]" data-testid="checkbox-row">
         <OptionCheckboxGroup aria-label="Extra directions" layout="row">
           <OptionCheckboxCard value="a" label="Alpha" description="Short."/>
           <OptionCheckboxCard value="b" label="Beta" description="Multiple lines of description text that make this card taller than its sibling."/>
@@ -295,7 +305,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<div className="w-96">
+    render: (args) => (<div className="w-full max-w-96">
       <OptionCardGroup aria-label="Hero layout" {...args}>
         <OptionCard value="split" label="Split hero" image={<img src={fixture_attachmentImage} alt="Split hero layout" className="block w-full"/>} description="Text on the left, product shot on the right." recommended reason="It keeps the call to action above the fold at every width."/>
         <OptionCard value="full" label="Full-bleed hero" description="One large image behind the headline."/>

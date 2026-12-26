@@ -196,16 +196,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { direction: "horizontal", gap: "panel", height: "full" },
+    args: { direction: "horizontal", gap: "panel", height: "full", padding: "control" },
     decorators: [
-        (Story) => (<div className="h-24 w-96">
+        (Story) => (<div className="h-24 w-96 max-w-full">
         <Story />
       </div>),
     ],
     render: (args) => (<Stack {...args}>
       <Text>Fixed</Text>
-      <Stack grow padding="control" render={<section aria-label="Remaining space"/>}>
-        <Text truncate>A very long description that must shrink to the remaining width instead of overflowing</Text>
+      <Stack grow render={<section aria-label="Remaining space"/>}>
+        <Text>A long description wraps within the remaining space instead of overflowing the row.</Text>
       </Stack>
     </Stack>)
 }

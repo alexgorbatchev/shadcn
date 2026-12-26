@@ -14,6 +14,7 @@ import { RadioGroup, RadioGroupItem, Field, FieldContent, FieldLabel, FieldSet, 
 ## Supporting imports
 
 ```tsx
+import { SaveIcon, RotateCcwIcon } from "lucide-react";
 import { useId, useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
 ```
@@ -218,7 +219,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [result, setResult] = useState("");
         const [value, setValue] = useState<string | null>(null);
-        return (<form aria-label="Frequency form" onReset={() => setValue(null)} onSubmit={(event) => {
+        return (<form aria-label="Frequency form" onReset={() => {
+                setValue(null);
+                setResult("");
+            }} onSubmit={(event) => {
                 event.preventDefault();
                 setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
             }}>
@@ -227,12 +231,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <RadioGroup {...args} aria-label="Update frequency" value={value} onValueChange={setValue}>
             <FrequencyOptions />
           </RadioGroup>
-          <Field orientation="horizontal">
-            <Button type="submit">Save frequency</Button>
-            <Button type="reset">Reset frequency</Button>
-          </Field>
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit">
+              <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+              Save frequency
+            </Button>
+            <Button type="reset" variant="outline">
+              <RotateCcwIcon aria-hidden="true" data-icon="inline-start"/>
+              Reset frequency
+            </Button>
+          </div>
+          <SubmissionResult label="Saved frequency" value={result}/>
         </FieldSet>
-        <output aria-label="Saved frequency">{result}</output>
       </form>);
     }
 }
@@ -248,16 +258,19 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [result, setResult] = useState("");
         return (<FieldSet>
         <FieldLegend>Update frequency</FieldLegend>
-        <form id={formId} aria-label="External frequency form" onSubmit={(event) => {
-                event.preventDefault();
-                setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
-            }}>
-          <Button type="submit">Save external frequency</Button>
-          <output aria-label="Saved external frequency">{result}</output>
-        </form>
         <RadioGroup {...args} name="frequency" form={formId} aria-label="Update frequency">
           <FrequencyOptions />
         </RadioGroup>
+        <form id={formId} className="flex flex-col items-start gap-3" aria-label="External frequency form" onSubmit={(event) => {
+                event.preventDefault();
+                setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
+            }}>
+          <Button type="submit">
+            <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+            Save external frequency
+          </Button>
+          <SubmissionResult label="Saved external frequency" value={result}/>
+        </form>
       </FieldSet>);
     }
 }

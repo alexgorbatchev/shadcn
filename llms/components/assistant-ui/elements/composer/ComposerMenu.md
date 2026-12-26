@@ -9,9 +9,17 @@ Source: src/components/stories/assistant-ui/elements/composer/ComposerMenu.stori
 
 ```tsx
 import { Composer } from "@alexgorbatchev/shadcn/assistant-ui/composer";
+import { ComposerBar } from "@alexgorbatchev/shadcn/assistant-ui/composer-bar";
 import { ComposerInput } from "@alexgorbatchev/shadcn/assistant-ui/composer-input";
 import { ComposerMenu } from "@alexgorbatchev/shadcn/assistant-ui/composer-menu";
 import { ComposerMenuItem } from "@alexgorbatchev/shadcn/assistant-ui/composer-menu-item";
+import { ComposerCommandItem } from "@alexgorbatchev/shadcn/assistant-ui/composer-command-item";
+```
+
+## Supporting imports
+
+```tsx
+import { ListChecksIcon } from "lucide-react";
 ```
 
 ## Component props
@@ -34,7 +42,11 @@ ComposerMenu
 ## Default args
 
 ```tsx
-{ open: true, children: <ComposerMenuItem>Review change</ComposerMenuItem>, onClick: fn() }
+{
+    open: true,
+    children: (<ComposerCommandItem command={{ name: "review", description: "Review changes", icon: ListChecksIcon }} active={false}/>),
+    onClick: fn(),
+}
 ```
 
 ## Default render
@@ -42,7 +54,9 @@ ComposerMenu
 ```tsx
 (args) => (<Composer>
       <ComposerMenu {...args}/>
-      <ComposerInput aria-label="Message"/>
+      <ComposerBar>
+        <ComposerInput aria-label="Message" placeholder="Message" defaultValue={args.open ? "/rev" : ""}/>
+      </ComposerBar>
     </Composer>)
 ```
 
@@ -69,5 +83,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { align: "end" }
+}
+```
+
+### Scrollable
+
+```tsx
+{
+    args: {
+        children: Array.from({ length: 36 }, (_, index) => (<ComposerMenuItem key={index}>
+        <ListChecksIcon aria-hidden="true" data-icon="inline-start"/>
+        Review change {index + 1}
+      </ComposerMenuItem>)),
+    }
 }
 ```

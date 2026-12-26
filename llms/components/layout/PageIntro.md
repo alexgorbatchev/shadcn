@@ -47,6 +47,17 @@ Selected props defined by the package. Consult the public TypeScript declaration
 PageIntro
 ```
 
+## Story controls
+
+```tsx
+{
+    headingProps: { table: { type: { summary: 'Omit<ComponentProps<"h1">, "children">' } } },
+    actions: { control: false },
+    icon: { control: false },
+    highlights: { control: false },
+}
+```
+
 ## Default args
 
 ```tsx

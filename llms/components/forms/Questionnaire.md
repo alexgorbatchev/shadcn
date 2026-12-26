@@ -15,6 +15,7 @@ import { Button, DensityProvider, Dialog, DialogClose, DialogContent, DialogDesc
 ## Supporting imports
 
 ```tsx
+import { RotateCcwIcon, SettingsIcon, XIcon } from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
 import { useId, useMemo, useState } from "react";
 import { z } from "zod";
@@ -223,12 +224,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<Dialog>
-      <DialogTrigger>Configure project</DialogTrigger>
+      <DialogTrigger render={<Button />}>
+        <SettingsIcon aria-hidden="true" data-icon="inline-start"/>
+        Configure project
+      </DialogTrigger>
       <DialogContent>
         <DialogTitle>Project configuration</DialogTitle>
         <DialogDescription>Complete the survey or cancel.</DialogDescription>
         <Survey {...args}/>
-        <DialogClose>Cancel configuration</DialogClose>
+        <DialogClose render={<Button variant="outline" className="justify-self-start"/>}>
+          <XIcon aria-hidden="true" data-icon="inline-start"/>
+          Cancel configuration
+        </DialogClose>
       </DialogContent>
     </Dialog>)
 }

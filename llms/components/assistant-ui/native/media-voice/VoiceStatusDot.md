@@ -21,7 +21,10 @@ VoiceStatusDot
 
 ```tsx
 () => (<NativeVoiceFixture>
-      <VoiceStatusDot />
+      <div className="flex items-center gap-2 text-base">
+        <VoiceStatusDot />
+        <VoiceStateLabel />
+      </div>
     </NativeVoiceFixture>)
 ```
 

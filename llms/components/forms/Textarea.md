@@ -14,6 +14,7 @@ import { Textarea, Field, FieldGroup, FieldLabel, FieldDescription, FieldError, 
 ## Supporting imports
 
 ```tsx
+import { RotateCcwIcon, SaveIcon, SendIcon } from "lucide-react";
 import { useId, useState } from "react";
 ```
 
@@ -179,18 +180,25 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const id = useId();
         const [message, setMessage] = useState("");
-        return (<form aria-label="Message form" className="w-80" onSubmit={(event) => {
+        const isRtl = args.dir === "rtl";
+        const labels = messageLabels[isRtl ? "rtl" : "ltr"];
+        return (<form aria-label={labels.form} dir={isRtl ? "rtl" : "ltr"} lang={isRtl ? "ar" : undefined} className="w-full max-w-80" onSubmit={(event) => {
                 event.preventDefault();
                 setMessage(String(new FormData(event.currentTarget).get("message")));
             }}>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor={`${id}-message`}>Message</FieldLabel>
-            <Textarea {...args} id={`${id}-message`} name="message" required aria-describedby={`${id}-help`}/>
-            <FieldDescription id={`${id}-help`}>Share an update with your team.</FieldDescription>
+            <FieldLabel htmlFor={`${id}-message`}>{labels.field}</FieldLabel>
+            <Textarea {...args} id={`${id}-message`} name="message" dir="auto" required aria-describedby={`${id}-help`}/>
+            <FieldDescription id={`${id}-help`}>{labels.description}</FieldDescription>
           </Field>
-          <Button type="submit">Send message</Button>
-          <output aria-label="Sent message">{message}</output>
+          <div>
+            <Button type="submit">
+              <SendIcon aria-hidden="true" data-icon="inline-start"/>
+              {labels.send}
+            </Button>
+          </div>
+          <SubmissionResult label={labels.sent} value={message} format="text"/>
         </FieldGroup>
       </form>);
     }
@@ -204,21 +212,29 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const id = useId();
         const [message, setMessage] = useState("");
-        return (<form aria-label="Message form" className="w-80" onSubmit={(event) => {
+        const isRtl = args.dir === "rtl";
+        const labels = messageLabels[isRtl ? "rtl" : "ltr"];
+        return (<form aria-label={labels.form} dir={isRtl ? "rtl" : "ltr"} lang={isRtl ? "ar" : undefined} className="w-full max-w-80" onSubmit={(event) => {
                 event.preventDefault();
                 setMessage(String(new FormData(event.currentTarget).get("message")));
             }}>
         <FieldGroup>
           <Field>
-            <FieldLabel htmlFor={`${id}-message`}>Message</FieldLabel>
-            <Textarea {...args} id={`${id}-message`} name="message" required aria-describedby={`${id}-help`}/>
-            <FieldDescription id={`${id}-help`}>Share an update with your team.</FieldDescription>
+            <FieldLabel htmlFor={`${id}-message`}>{labels.field}</FieldLabel>
+            <Textarea {...args} id={`${id}-message`} name="message" dir="auto" required aria-describedby={`${id}-help`}/>
+            <FieldDescription id={`${id}-help`}>{labels.description}</FieldDescription>
           </Field>
-          <Button type="submit">Send message</Button>
-          <output aria-label="Sent message">{message}</output>
+          <div>
+            <Button type="submit">
+              <SendIcon aria-hidden="true" data-icon="inline-start"/>
+              {labels.send}
+            </Button>
+          </div>
+          <SubmissionResult label={labels.sent} value={message} format="text"/>
         </FieldGroup>
       </form>);
     },
+    args: { dir: "rtl" },
     decorators: [
         (Story) => (<div dir="rtl">
         <Story />
@@ -233,17 +249,32 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [result, setResult] = useState("");
-        return (<form aria-label="Notes form" onSubmit={(event) => {
+        const id = useId();
+        return (<form aria-label="Notes form" className="w-full max-w-md" onReset={() => setResult("")} onSubmit={(event) => {
                 event.preventDefault();
                 setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
             }}>
-        <Field>
-          <Textarea {...args} name="notes" aria-label="Project notes" defaultValue="Initial notes" required/>
-          <Textarea name="omitted" aria-label="Disabled notes" disabled defaultValue="hidden"/>
-          <Button type="submit">Save notes</Button>
-          <Button type="reset">Reset notes</Button>
-        </Field>
-        <output aria-label="Saved notes">{result}</output>
+        <FieldGroup>
+          <Field>
+            <FieldLabel htmlFor={id}>Project notes</FieldLabel>
+            <Textarea {...args} id={id} name="notes" defaultValue="Initial notes" required/>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={id + "-disabled"}>Disabled notes</FieldLabel>
+            <Textarea id={id + "-disabled"} name="omitted" disabled defaultValue="hidden"/>
+          </Field>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button type="submit">
+              <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+              Save notes
+            </Button>
+            <Button type="reset" variant="outline">
+              <RotateCcwIcon aria-hidden="true" data-icon="inline-start"/>
+              Reset notes
+            </Button>
+          </div>
+          <SubmissionResult label="Saved notes" value={result}/>
+        </FieldGroup>
       </form>);
     }
 }

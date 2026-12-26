@@ -8,7 +8,7 @@ Source: src/components/stories/forms/InputGroup.stories.tsx
 ## Public imports
 
 ```tsx
-import { InputGroup, InputGroupInput, InputGroupTextarea, InputGroupAddon, InputGroupButton, InputGroupText, Field, FieldGroup, FieldLabel, FieldError, FieldDescription, Button, DirectionProvider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem } from "@alexgorbatchev/shadcn";
+import { InputGroup, InputGroupInput, InputGroupTextarea, InputGroupAddon, InputGroupButton, InputGroupText, Field, FieldGroup, FieldLabel, FieldError, FieldDescription, Button, DirectionProvider, DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, Kbd } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -17,7 +17,17 @@ import { InputGroup, InputGroupInput, InputGroupTextarea, InputGroupAddon, Input
 import { useId, useRef, useState } from "react";
 import type { InputState } from "@base-ui/react/input";
 import type { ButtonState } from "@base-ui/react/button";
-import { SearchIcon, CopyIcon } from "lucide-react";
+import {
+  BanIcon,
+  CopyIcon,
+  EyeIcon,
+  FocusIcon,
+  MousePointerClickIcon,
+  RotateCcwIcon,
+  SaveIcon,
+  SearchIcon,
+  SendIcon,
+} from "lucide-react";
 ```
 
 ## React example
@@ -27,7 +37,7 @@ import {
   InputGroup,
   InputGroupInput,
   InputGroupAddon,
-  InputGroupText,
+  Kbd,
 } from "@alexgorbatchev/shadcn";
 import { SearchIcon } from "lucide-react";
 
@@ -39,7 +49,9 @@ export function Example() {
         <SearchIcon aria-hidden />
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">
-        <InputGroupText>⌘K</InputGroupText>
+        <Kbd dir="ltr" aria-label="Command K">
+          ⌘K
+        </Kbd>
       </InputGroupAddon>
     </InputGroup>
   );
@@ -77,7 +89,9 @@ InputGroup
         <SearchIcon aria-hidden/>
       </InputGroupAddon>
       <InputGroupAddon align="inline-end">
-        <InputGroupText>⌘K</InputGroupText>
+        <Kbd dir="ltr" aria-label="Command K">
+          ⌘K
+        </Kbd>
       </InputGroupAddon>
     </InputGroup>)
 ```
@@ -189,7 +203,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <InputGroupText>Project</InputGroupText>
           </InputGroupAddon>
           <InputGroupAddon align="inline-end">
-            <InputGroupButton onClick={() => setDetails("Project AG-42")}>Details</InputGroupButton>
+            <InputGroupButton onClick={() => setDetails("Project AG-42")}>
+              <EyeIcon aria-hidden="true" data-icon="inline-start"/>
+              Details
+            </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <output aria-label="Project details">{details}</output>
@@ -227,14 +244,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <Field>
           <InputGroup {...args}>
             <InputGroupTextarea name="comment" aria-label="Comment" placeholder="Write a comment"/>
-            <InputGroupAddon align="block-end">
+            <InputGroupAddon align="block-end" className="flex-wrap justify-between gap-x-4 gap-y-2">
               <InputGroupText>Markdown supported</InputGroupText>
               <InputGroupButton type="submit" variant="default" size="sm">
+                <SendIcon aria-hidden="true" data-icon="inline-start"/>
                 Post
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
-          <output aria-label="Posted comment">{result}</output>
+          <SubmissionResult label="Posted comment" value={result} format="text"/>
         </Field>
       </form>);
     }
@@ -259,7 +277,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<FieldGroup>
-      <Button>Keep focus</Button>
+      <Button className="self-start" variant="outline">
+        <FocusIcon aria-hidden="true" data-icon="inline-start"/>
+        Keep focus
+      </Button>
       <InputGroup {...args}>
         <InputGroupInput aria-label="Cancelled search"/>
         <InputGroupAddon onClick={(event) => event.preventDefault()}>
@@ -277,7 +298,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => (<InputGroup {...args}>
       <InputGroupInput aria-label="Help search"/>
       <InputGroupAddon align="inline-end">
-        <a href="#input-group-help" onClick={(event) => event.preventDefault()}>
+        <a className="underline" href="#input-group-help" onClick={(event) => event.preventDefault()}>
           Search help
         </a>
       </InputGroupAddon>
@@ -292,13 +313,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [isDisabled, setIsDisabled] = useState(false);
         return (<Field>
-        <InputGroup {...args}>
-          <InputGroupInput aria-label="Native callback input" disabled={isDisabled} className={(state: InputState) => (state.disabled ? "h-12" : "h-8")}/>
+        <InputGroup {...args} aria-label="Callback field">
+          <InputGroupInput aria-label="Native callback input" defaultValue="Example" disabled={isDisabled} className={(state: InputState) => (state.disabled ? "font-semibold" : "font-normal")}/>
           <InputGroupAddon>
             <InputGroupText>Native state</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
-        <Button onClick={() => setIsDisabled(true)}>Disable callback input</Button>
+        <Button className="self-start" variant="outline" onClick={() => setIsDisabled(true)}>
+          <BanIcon aria-hidden="true" data-icon="inline-start"/>
+          Disable callback input
+        </Button>
       </Field>);
     }
 }
@@ -310,10 +334,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [isDisabled, setIsDisabled] = useState(false);
-        return (<InputGroup {...args}>
+        return (<InputGroup {...args} aria-label="Action field">
         <InputGroupInput aria-label="Native button input"/>
         <InputGroupAddon align="inline-end">
-          <InputGroupButton disabled={isDisabled} className={(state: ButtonState) => (state.disabled ? "h-12" : "h-8")} onClick={() => setIsDisabled(true)}>
+          <InputGroupButton disabled={isDisabled} className={(state: ButtonState) => (state.disabled ? "px-3" : "px-1")} onClick={() => setIsDisabled(true)}>
+            <BanIcon aria-hidden="true" data-icon="inline-start"/>
             Disable action
           </InputGroupButton>
         </InputGroupAddon>
@@ -335,6 +360,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <InputGroupInput aria-label="Rendered input" render={<input data-testid="InputGroup--custom-input"/>} ref={inputRef}/>
           <InputGroupAddon align="inline-end">
             <InputGroupButton render={<button data-testid="InputGroup--custom-button"/>} ref={buttonRef}>
+              <MousePointerClickIcon aria-hidden="true" data-icon="inline-start"/>
               Native button
             </InputGroupButton>
           </InputGroupAddon>
@@ -342,9 +368,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <InputGroup>
           <InputGroupTextarea aria-label="Native textarea" ref={textareaRef}/>
         </InputGroup>
-        <Button onClick={() => inputRef.current?.focus()}>Focus input ref</Button>
-        <Button onClick={() => textareaRef.current?.focus()}>Focus textarea ref</Button>
-        <Button onClick={() => buttonRef.current?.focus()}>Focus button ref</Button>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" onClick={() => inputRef.current?.focus()}>
+            <FocusIcon aria-hidden="true" data-icon="inline-start"/>
+            Focus input ref
+          </Button>
+          <Button variant="outline" onClick={() => textareaRef.current?.focus()}>
+            <FocusIcon aria-hidden="true" data-icon="inline-start"/>
+            Focus textarea ref
+          </Button>
+          <Button variant="outline" onClick={() => buttonRef.current?.focus()}>
+            <FocusIcon aria-hidden="true" data-icon="inline-start"/>
+            Focus button ref
+          </Button>
+        </div>
       </FieldGroup>);
     }
 }
@@ -357,7 +394,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const [result, setResult] = useState("");
         const id = useId();
-        return (<form aria-label="Group form" onSubmit={(event) => {
+        return (<form aria-label="Group form" onReset={() => setResult("")} onSubmit={(event) => {
                 event.preventDefault();
                 setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
             }}>
@@ -367,21 +404,37 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <InputGroup {...args}>
               <InputGroupInput id={id} name="name" defaultValue="alex" required/>
               <InputGroupAddon align="inline-end">
-                <InputGroupButton>Preview</InputGroupButton>
+                <InputGroupButton>
+                  <EyeIcon aria-hidden="true" data-icon="inline-start"/>
+                  Preview
+                </InputGroupButton>
               </InputGroupAddon>
             </InputGroup>
           </Field>
-          <InputGroup>
-            <InputGroupInput aria-label="Omitted name" name="omitted" defaultValue="hidden" disabled/>
-          </InputGroup>
-          <InputGroup>
-            <InputGroupTextarea aria-label="Profile notes" name="notes" defaultValue="Initial notes"/>
-            <InputGroupAddon align="block-end">
-              <InputGroupButton type="submit">Save group</InputGroupButton>
-              <InputGroupButton type="reset">Reset group</InputGroupButton>
-            </InputGroupAddon>
-          </InputGroup>
-          <output aria-label="Saved group">{result}</output>
+          <Field data-disabled>
+            <FieldLabel htmlFor={id + "-archived"}>Archived profile name</FieldLabel>
+            <InputGroup>
+              <InputGroupInput id={id + "-archived"} aria-describedby={id + "-archived-help"} name="omitted" defaultValue="alex-old" disabled/>
+            </InputGroup>
+            <FieldDescription id={id + "-archived-help"}>Archived names are excluded when you save.</FieldDescription>
+          </Field>
+          <Field>
+            <FieldLabel htmlFor={id + "-notes"}>Profile notes</FieldLabel>
+            <InputGroup>
+              <InputGroupTextarea id={id + "-notes"} name="notes" defaultValue="Initial notes"/>
+              <InputGroupAddon align="block-end" className="flex-wrap">
+                <InputGroupButton type="submit" variant="default" size="sm">
+                  <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+                  Save group
+                </InputGroupButton>
+                <InputGroupButton type="reset" variant="outline" size="sm">
+                  <RotateCcwIcon aria-hidden="true" data-icon="inline-start"/>
+                  Reset group
+                </InputGroupButton>
+              </InputGroupAddon>
+            </InputGroup>
+          </Field>
+          <SubmissionResult label="Saved group" value={result}/>
         </FieldGroup>
       </form>);
     }
@@ -418,7 +471,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { dir: "rtl", density: "comfortable" }
+    args: { dir: "rtl", density: "comfortable" },
+    render: (args) => (<InputGroup {...args} lang="ar" aria-label="البحث عن المشاريع">
+      <InputGroupInput aria-label="بحث" placeholder="ابحث عن مشروع" dir="auto"/>
+      <InputGroupAddon aria-label="أيقونة البحث">
+        <SearchIcon aria-hidden/>
+      </InputGroupAddon>
+      <InputGroupAddon align="inline-end">
+        <Kbd dir="ltr" aria-label="Command K">
+          ⌘K
+        </Kbd>
+      </InputGroupAddon>
+    </InputGroup>)
 }
 ```
 

@@ -4,7 +4,7 @@ import { Collapsible } from "../../Collapsible.js";
 declare const reasoningVariants: (props?: ({
     variant?: "outline" | "ghost" | "muted" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
-export type ReasoningRootProps = Omit<ComponentProps<typeof Collapsible>, "open" | "onOpenChange"> & VariantProps<typeof reasoningVariants> & {
+export type ReasoningRootProps = Omit<ComponentProps<typeof Collapsible>, "open" | "onOpenChange" | "onAnimationStart"> & VariantProps<typeof reasoningVariants> & {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     defaultOpen?: boolean;

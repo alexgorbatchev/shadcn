@@ -15,6 +15,19 @@ import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText, Button, DirectionPr
 
 ```tsx
 import { useId, useState } from "react";
+import {
+  ArchiveIcon,
+  ArrowLeftRightIcon,
+  ChevronDownIcon,
+  EllipsisIcon,
+  FlipHorizontalIcon,
+  InfoIcon,
+  PlayIcon,
+  SaveIcon,
+  SearchIcon,
+  SendIcon,
+  XIcon,
+} from "lucide-react";
 import type { Separator } from "@base-ui/react/separator";
 ```
 
@@ -56,10 +69,14 @@ ButtonGroup
 (args) => (<ButtonGroup {...args}>
       <ButtonGroupText>Draft</ButtonGroupText>
       <Button variant="outline" onClick={onSave}>
+        <SaveIcon aria-hidden="true" data-icon="inline-start"/>
         Save
       </Button>
       <ButtonGroupSeparator />
-      <Button variant="outline">More</Button>
+      <Button variant="outline">
+        <EllipsisIcon aria-hidden="true" data-icon="inline-start"/>
+        More
+      </Button>
     </ButtonGroup>)
 ```
 
@@ -112,10 +129,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [orientation, setOrientation] = useState<"horizontal" | "vertical">("vertical");
         return (<ButtonGroup {...args} orientation={orientation === "vertical" ? "horizontal" : "vertical"}>
         <Button onClick={() => setOrientation(orientation === "vertical" ? "horizontal" : "vertical")}>
-          Change separator orientation
+          <FlipHorizontalIcon aria-hidden="true" data-icon="inline-start"/>
+          Rotate separator
         </Button>
         <ButtonGroupSeparator orientation={orientation} className={separatorClassName} ref={separatorRef}/>
-        <Button>Save</Button>
+        <Button>
+          <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+          Save
+        </Button>
       </ButtonGroup>);
     }
 }
@@ -130,9 +151,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         return (<DirectionProvider direction={direction}>
         <ButtonGroup {...args} dir={direction}>
           <Button variant="outline" onClick={() => setDirection(direction === "rtl" ? "ltr" : "rtl")}>
+            <ArrowLeftRightIcon aria-hidden="true" data-icon="inline-start"/>
             Change direction
           </Button>
-          <Button variant="outline">Save</Button>
+          <Button variant="outline">
+            <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+            Save
+          </Button>
         </ButtonGroup>
       </DirectionProvider>);
     }
@@ -156,6 +181,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <ButtonGroupText render={<Label htmlFor={id}/>}>Search</ButtonGroupText>
               <Input id={id} name="query" required/>
               <Button variant="outline" type="submit">
+                <SearchIcon aria-hidden="true" data-icon="inline-start"/>
                 Find
               </Button>
             </ButtonGroup>
@@ -179,6 +205,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <ButtonGroup {...args} aria-label="Message composer">
             <ButtonGroup aria-label="Message actions">
               <Button variant="outline" onClick={() => setMessage("")}>
+                <XIcon aria-hidden="true" data-icon="inline-start"/>
                 Clear
               </Button>
             </ButtonGroup>
@@ -187,6 +214,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 <InputGroupInput aria-label="Message" value={message} onValueChange={setMessage}/>
                 <InputGroupAddon align="inline-end" aria-label="Send action">
                   <InputGroupButton disabled={!message} onClick={() => setSent(message)}>
+                    <SendIcon aria-hidden="true" data-icon="inline-start"/>
                     Send
                   </InputGroupButton>
                 </InputGroupAddon>
@@ -207,13 +235,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => (<div className="flex flex-col items-start gap-4">
       <ButtonGroup {...args}>
         <Button variant="outline" size="sm" onClick={onSave}>
+          <SaveIcon aria-hidden="true" data-icon="inline-start"/>
           Save
         </Button>
         <Button variant="outline" size="sm">
+          <ArchiveIcon aria-hidden="true" data-icon="inline-start"/>
           Archive
         </Button>
       </ButtonGroup>
-      <Button variant="outline">Default size</Button>
+      <Button variant="outline">
+        <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+        Default size
+      </Button>
     </div>)
 }
 ```
@@ -225,13 +258,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => (<div className="flex flex-col items-start gap-4">
       <ButtonGroup {...args}>
         <Button variant="outline" size="lg" onClick={onSave}>
+          <SaveIcon aria-hidden="true" data-icon="inline-start"/>
           Save
         </Button>
         <Button variant="outline" size="lg">
+          <ArchiveIcon aria-hidden="true" data-icon="inline-start"/>
           Archive
         </Button>
       </ButtonGroup>
-      <Button variant="outline">Default size</Button>
+      <Button variant="outline">
+        <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+        Default size
+      </Button>
     </div>)
 }
 ```
@@ -244,10 +282,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [result, setResult] = useState("Draft");
         return (<div className="flex flex-col items-start gap-4">
         <ButtonGroup {...args}>
-          <Button onClick={() => setResult("Saved")}>Save</Button>
+          <Button onClick={() => setResult("Saved")}>
+            <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+            Save
+          </Button>
           <ButtonGroupSeparator />
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button />}>Save options</DropdownMenuTrigger>
+            <DropdownMenuTrigger render={<Button />}>
+              <ChevronDownIcon aria-hidden="true" data-icon="inline-start"/>
+              Save options
+            </DropdownMenuTrigger>
             <DropdownMenuContent>
               <DropdownMenuGroup>
                 <DropdownMenuItem onClick={() => setResult("Saved as copy")}>Save a copy</DropdownMenuItem>
@@ -279,6 +323,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </SelectContent>
       </Select>
       <Button variant="outline" onClick={onSave}>
+        <PlayIcon aria-hidden="true" data-icon="inline-start"/>
         Run
       </Button>
     </ButtonGroup>)
@@ -291,10 +336,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => (<ButtonGroup {...args}>
       <Button variant="outline" onClick={onSave}>
+        <PlayIcon aria-hidden="true" data-icon="inline-start"/>
         Run
       </Button>
       <Popover>
-        <PopoverTrigger render={<Button variant="outline"/>}>Run details</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="outline"/>}>
+          <InfoIcon aria-hidden="true" data-icon="inline-start"/>
+          Run details
+        </PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle>Local workspace</PopoverTitle>

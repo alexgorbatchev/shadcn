@@ -14,6 +14,7 @@ import { Field, FieldContent, FieldLabel, FieldTitle, FieldDescription, FieldErr
 ## Supporting imports
 
 ```tsx
+import { FlipHorizontalIcon, ListChecksIcon, RotateCcwIcon, ScalingIcon, SendIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import { useId, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
@@ -105,9 +106,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const id = useId();
         const [isWide, setIsWide] = useState(false);
-        return (<>
-        <Button onClick={() => setIsWide((current) => !current)}>Resize fields</Button>
-        <FieldGroup style={{ width: isWide ? 600 : 360 }}>
+        return (<div className="flex min-w-0 flex-col items-start gap-4">
+        <Button onClick={() => setIsWide((current) => !current)}>
+          <ScalingIcon aria-hidden="true" data-icon="inline-start"/>
+          Resize fields
+        </Button>
+        <FieldGroup data-testid="responsive-fields" style={{ maxWidth: isWide ? 600 : 360 }}>
           <Field orientation="responsive">
             <FieldContent>
               <FieldLabel htmlFor={id}>Responsive name</FieldLabel>
@@ -116,7 +120,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <Input id={id} aria-describedby={id + "-help"}/>
           </Field>
         </FieldGroup>
-      </>);
+      </div>);
     }
 }
 ```
@@ -234,7 +238,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render() {
         const id = useId();
         const [isHorizontal, setIsHorizontal] = useState(true);
-        return (<FieldGroup className="w-80">
+        return (<FieldGroup className="w-80 max-w-full">
         <Field orientation={isHorizontal ? "horizontal" : "vertical"}>
           <Checkbox id={id}/>
           <FieldContent>
@@ -244,7 +248,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </FieldDescription>
           </FieldContent>
         </Field>
-        <Button onClick={() => setIsHorizontal((current) => !current)}>Change orientation</Button>
+        <Button className="self-start" variant="outline" onClick={() => setIsHorizontal((current) => !current)}>
+          <FlipHorizontalIcon aria-hidden="true" data-icon="inline-start"/>
+          Change orientation
+        </Button>
       </FieldGroup>);
     }
 }
@@ -528,8 +535,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <Input id={id + "-team"} name="team" aria-invalid={!!issues} aria-describedby={issues ? id + "-errors" : undefined}/>
           </Field>
           <FieldError id={id + "-errors"} errors={issues}/>
-          <Button type="submit">Validate profile</Button>
-          <output aria-label="Validated profile">{result}</output>
+          <Button className="self-start" type="submit">
+            <ListChecksIcon aria-hidden="true" data-icon="inline-start"/>
+            Validate profile
+          </Button>
+          <output className="block max-w-full min-w-0 wrap-anywhere" aria-label="Validated profile">
+            {result}
+          </output>
         </FieldGroup>
       </form>);
     }

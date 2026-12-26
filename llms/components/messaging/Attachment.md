@@ -202,6 +202,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: () => (<form onSubmit={formSubmit}>
       <Attachment>
         <AttachmentTrigger aria-label="Open attachment" onClick={triggerClick} ref={triggerRef}/>
+        <AttachmentMedia>
+          <FileIcon aria-hidden="true"/>
+        </AttachmentMedia>
         <AttachmentContent>
           <AttachmentTitle>review.pdf</AttachmentTitle>
         </AttachmentContent>

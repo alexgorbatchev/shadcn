@@ -1,9 +1,9 @@
 import"../../chunk-7ny0vyek.js";
 import"../../chunk-8ssktt4b.js";
-import"../../chunk-dpedhp0c.js";
+import"../../chunk-4hak4t09.js";
 import {
   useTheme2
-} from "../../chunk-3kb1gkke.js";
+} from "../../chunk-y53j97k1.js";
 import {
   useDensity
 } from "../../chunk-e6hk39ev.js";
@@ -15,7 +15,7 @@ import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   buttonVariants2
-} from "../../chunk-6w7x45f2.js";
+} from "../../chunk-s38pbnez.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-5mydsjp3.js";
@@ -1270,15 +1270,15 @@ function Sonner({
         closeButtonAriaLabel: toastOptions?.closeButtonAriaLabel ?? "Close toast",
         classNames: {
           ...toastOptions?.classNames,
-          toast: cn2("flex w-full items-center gap-control-gap rounded-md border border-frame-edge bg-popover p-panel text-sm text-popover-foreground shadow-frame outline-none focus-visible:ring-2 focus-visible:ring-ring", "data-[expanded=false]:data-[front=false]:[&>*]:opacity-0 data-[expanded=false]:data-[front=false]:[--y:translateY(calc(var(--lift-amount)*var(--toasts-before)))]!", toastOptions?.classNames?.toast),
+          toast: cn2("flex w-full items-center gap-control-gap rounded-md border border-frame-edge bg-popover p-panel text-sm leading-normal text-popover-foreground shadow-frame outline-none focus-visible:ring-2 focus-visible:ring-ring", "max-[360px]:has-[>[data-button]]:flex-wrap", "data-[expanded=false]:data-[front=false]:[&>*]:opacity-0 data-[expanded=false]:data-[front=false]:[--y:translateY(calc(var(--lift-amount)*var(--toasts-before)))]!", toastOptions?.classNames?.toast),
           title: cn2("font-medium", toastOptions?.classNames?.title),
           description: cn2("text-muted-foreground!", toastOptions?.classNames?.description),
-          content: cn2("flex min-w-0 flex-1 flex-col gap-1", toastOptions?.classNames?.content),
-          icon: cn2("relative flex size-4 shrink-0 [&_svg]:size-4", toastOptions?.classNames?.icon),
+          content: cn2("flex min-w-0 flex-1 flex-col gap-1", "max-[360px]:[[data-sonner-toast]:has(>[data-button])>&]:basis-full", "max-[360px]:[[data-sonner-toast]:has(>[data-button])>[data-icon]+&]:basis-[calc(100%-1rem-var(--ag-control-gap))]", toastOptions?.classNames?.content),
+          icon: cn2("relative flex w-4 shrink-0 items-center self-stretch [container-type:size] [&_svg]:size-4", "[@container_(height>=2lh)]:[&>span]:mt-[calc((1lh-1rem)/2)] [@container_(height>=2lh)]:[&>span]:self-start", toastOptions?.classNames?.icon),
           loader: cn2("[&.sonner-loader[data-visible=false]]:[transform:translate(-50%,-50%)]", toastOptions?.classNames?.loader),
-          actionButton: cn2(buttonVariants2({ variant: "outline", size: "sm" }), "ml-auto", toastOptions?.classNames?.actionButton),
-          cancelButton: cn2(buttonVariants2({ variant: "ghost", size: "sm" }), toastOptions?.classNames?.cancelButton),
-          closeButton: cn2(buttonVariants2({ variant: "ghost", size: "icon-sm" }), "relative order-last shrink-0 [&_svg]:size-4", "border-transparent! bg-transparent! text-inherit! hover:bg-muted! hover:text-foreground! focus-visible:border-ring!", toastOptions?.classNames?.closeButton)
+          actionButton: cn2(buttonVariants2({ variant: "outline", size: "sm" }), "ms-auto", toastOptions?.classNames?.actionButton),
+          cancelButton: cn2(buttonVariants2({ variant: "ghost", size: "sm" }), "max-[360px]:[[data-sonner-toast]:not(:has(>[data-action]))>&]:ms-auto", toastOptions?.classNames?.cancelButton),
+          closeButton: cn2(buttonVariants2({ variant: "outline", size: "icon-sm", hitArea: "large" }), "relative order-last shrink-0 [&_svg]:size-4", "[[data-sonner-toast]:has(>[data-button])>&]:ms-[max(0px,calc((46px-var(--ag-control-h))/2-var(--ag-control-gap)))]", "border-input! bg-background! text-foreground! hover:bg-muted! focus-visible:border-ring!", "data-[disabled=false]:border-solid!", toastOptions?.classNames?.closeButton)
         }
       },
       ...props

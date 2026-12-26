@@ -8,7 +8,7 @@ Source: src/components/stories/navigation/Sidebar.stories.tsx
 ## Public imports
 
 ```tsx
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, useSidebar, Button, DensityProvider, DirectionProvider, Collapsible, CollapsibleContent, CollapsibleTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@alexgorbatchev/shadcn";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupAction, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarInput, SidebarInset, SidebarMenu, SidebarMenuAction, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, SidebarMenuSkeleton, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, SidebarProvider, SidebarRail, SidebarSeparator, SidebarTrigger, useSidebar, useMediaQuery, Button, Field, FieldLabel, cn, DensityProvider, DirectionProvider, Collapsible, CollapsibleContent, CollapsibleTrigger, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -16,7 +16,7 @@ import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupActio
 ```tsx
 import type { Input } from "@base-ui/react/input";
 import type { ComponentProps, ReactElement } from "react";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import {
   ArrowRightIcon,
   BanIcon,
@@ -118,7 +118,7 @@ Sidebar
 ## Default render
 
 ```tsx
-(args) => (<SidebarProvider>
+(args) => (<SidebarProvider className={args.collapsible === "none" ? "max-md:flex-col" : undefined}>
       <Layout {...args}/>
     </SidebarProvider>)
 ```
@@ -199,7 +199,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { collapsible: "none" },
     globals: { theme: "dark", preset: "default" },
     render: (args) => (<div data-theme="light" data-testid="Sidebar--nested-theme" className="bg-background text-foreground">
-      <SidebarProvider>
+      <SidebarProvider className="max-md:flex-col">
         <Layout {...args}/>
       </SidebarProvider>
     </div>)
@@ -399,18 +399,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => {
         const [isDisabled, setIsDisabled] = useState(false);
-        return (<SidebarProvider>
-        <Sidebar {...args} collapsible="none" aria-label="Input callback navigation">
+        const searchId = useId();
+        return (<SidebarProvider className="min-h-0">
+        <Sidebar {...args} className="h-auto w-full max-w-sm" collapsible="none" aria-label="Input callback navigation">
           <SidebarHeader>
-            <SidebarInput aria-label="State-aware search" disabled={isDisabled} className={inputClassName} ref={inputRef} onValueChange={inputValueChange}/>
+            <Field>
+              <FieldLabel htmlFor={searchId}>State-aware search</FieldLabel>
+              <div className="flex items-center gap-control-gap">
+                <SidebarInput id={searchId} disabled={isDisabled} className={inputClassName} ref={inputRef} onValueChange={inputValueChange}/>
+                <Button variant="outline" className={isDisabled ? "h-12" : "h-8"} onClick={() => setIsDisabled(!isDisabled)}>
+                  {isDisabled ? <CheckIcon data-icon="inline-start"/> : <BanIcon data-icon="inline-start"/>}
+                  {isDisabled ? "Enable search" : "Disable search"}
+                </Button>
+              </div>
+            </Field>
           </SidebarHeader>
         </Sidebar>
-        <SidebarInset>
-          <Button onClick={() => setIsDisabled(!isDisabled)}>
-            {isDisabled ? <CheckIcon data-icon="inline-start"/> : <BanIcon data-icon="inline-start"/>}
-            {isDisabled ? "Enable search" : "Disable search"}
-          </Button>
-        </SidebarInset>
       </SidebarProvider>);
     }
 }
@@ -439,16 +443,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<div className="flex flex-col gap-4">
-      <button type="button">Host control</button>
-      <SidebarProvider data-testid="First sidebar" className="min-h-0">
-        <SidebarInput aria-label="First search"/>
-        <SidebarTrigger aria-label="First toggle"/>
-      </SidebarProvider>
-      <SidebarProvider data-testid="Second sidebar" className="min-h-0">
-        <SidebarInput aria-label="Second search"/>
-        <SidebarTrigger aria-label="Second toggle"/>
-      </SidebarProvider>
+    render: () => (<div className="flex w-full max-w-sm flex-col items-start gap-4">
+      <Button variant="outline">
+        <SettingsIcon data-icon="inline-start"/>
+        Host control
+      </Button>
+      <IsolatedSearch name="First"/>
+      <IsolatedSearch name="Second"/>
     </div>)
 }
 ```

@@ -29,6 +29,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
 {
   over: ReactNode;
   under: ReactNode;
+  // Use the smaller math fraction when it sits within a line of text.
+  inline?: boolean;
 }
 ```
 

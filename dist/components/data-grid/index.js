@@ -7,7 +7,7 @@ import {
   DataGridColumnHeader2,
   DataGridFilter2,
   DataGridPagination2
-} from "../../chunk-62hrqy4h.js";
+} from "../../chunk-25mnyt6b.js";
 import"../../chunk-7ny0vyek.js";
 import"../../chunk-8ssktt4b.js";
 import"../../chunk-sz57pn6b.js";
@@ -17,13 +17,13 @@ import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-6w7x45f2.js";
+} from "../../chunk-s38pbnez.js";
 import"../../chunk-ymm9xgtr.js";
-import"../../chunk-ttf9zggq.js";
+import"../../chunk-ejhd0knb.js";
 import"../../chunk-73ywqgs0.js";
-import"../../chunk-twez9psk.js";
+import"../../chunk-km2wp3jt.js";
 import"../../chunk-7jpsybag.js";
-import"../../chunk-g3ss3wf8.js";
+import"../../chunk-trfa734x.js";
 import {
   Badge2
 } from "../../chunk-zx239exx.js";
@@ -48,7 +48,7 @@ import {
   SheetHeader2,
   SheetTitle2,
   SheetDescription2
-} from "../../chunk-80s7c4sg.js";
+} from "../../chunk-zgdh283q.js";
 import {
   Combobox2,
   ComboboxValue2,
@@ -62,17 +62,17 @@ import {
   ComboboxChip2,
   ComboboxChipsInput2,
   useComboboxAnchor2
-} from "../../chunk-724gs8e1.js";
-import"../../chunk-7pg736ez.js";
-import"../../chunk-vv488x3p.js";
+} from "../../chunk-7rmjrtn1.js";
+import"../../chunk-rsk6rfjp.js";
+import"../../chunk-dkk2g9m6.js";
 import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-xbe8w087.js";
+} from "../../chunk-t57e5xwt.js";
 import {
   ScrollArea2
-} from "../../chunk-21g2ac7n.js";
+} from "../../chunk-fefyfnqp.js";
 import"../../chunk-5mydsjp3.js";
 // src/components/data-grid/DataGridColumnOptions.tsx
 import { Subscribe } from "@tanstack/react-table";
@@ -154,8 +154,9 @@ function DataGridColumnOptions({
                       ]
                     }),
                     /* @__PURE__ */ jsx(Button2, {
-                      variant: "ghost",
+                      variant: "outline",
                       size: "icon-sm",
+                      hitArea: "large",
                       "aria-label": `Move ${name} earlier`,
                       disabled: index === 0,
                       onClick: () => move(column.id, -1),
@@ -164,8 +165,9 @@ function DataGridColumnOptions({
                       })
                     }),
                     /* @__PURE__ */ jsx(Button2, {
-                      variant: "ghost",
+                      variant: "outline",
                       size: "icon-sm",
+                      hitArea: "large",
                       "aria-label": `Move ${name} later`,
                       disabled: index === columns.length - 1,
                       onClick: () => move(column.id, 1),
@@ -230,6 +232,7 @@ function DataGridColumnOptions({
         children: body
       }) : /* @__PURE__ */ jsx(PopoverContent2, {
         align: "end",
+        className: "max-w-(--available-width)",
         children: body
       })
     ]
@@ -327,21 +330,36 @@ function DataGridRangeFilterControl({
 }) {
   const labelId = useId();
   const reasonId = useId();
+  const availableId = useId();
   const [min, max] = readDataGridRange(column.getFilterValue());
   const available = column.getFacetedMinMaxValues();
   const formatter = useMemo(() => new Intl.NumberFormat(undefined, filter.format), [filter.format]);
+  const availableLabel = available?.map((bound) => formatter.format(bound));
   const isDisabled = disabledReason !== undefined;
-  const describedBy = isDisabled ? reasonId : undefined;
+  const describedBy = [available && availableId, isDisabled && reasonId].filter(Boolean).join(" ") || undefined;
   const update = (next) => column.setFilterValue(next[0] === null && next[1] === null ? undefined : next);
   return /* @__PURE__ */ jsxs2("div", {
     role: "group",
     "aria-labelledby": labelId,
-    className: "grid gap-1.5",
+    className: "grid gap-1.5 [@media(max-height:600px)]:gap-1",
     children: [
-      /* @__PURE__ */ jsx2("span", {
-        id: labelId,
-        className: "text-xs font-medium text-muted-foreground",
-        children: label
+      /* @__PURE__ */ jsxs2("div", {
+        className: "flex flex-wrap items-baseline justify-between gap-x-2 text-xs",
+        children: [
+          /* @__PURE__ */ jsx2("span", {
+            id: labelId,
+            className: "font-medium text-foreground",
+            children: label
+          }),
+          availableLabel && /* @__PURE__ */ jsxs2("span", {
+            id: availableId,
+            className: "text-muted-foreground",
+            children: [
+              "Available: ",
+              [...new Set(availableLabel)].join("–")
+            ]
+          })
+        ]
       }),
       filter.presets && /* @__PURE__ */ jsx2("div", {
         className: "flex flex-wrap gap-1",
@@ -375,8 +393,7 @@ function DataGridRangeFilterControl({
                 }),
                 /* @__PURE__ */ jsx2(NumberFieldInput2, {
                   "aria-label": `Minimum ${label}`,
-                  "aria-describedby": describedBy,
-                  placeholder: available ? formatter.format(available[0]) : undefined
+                  "aria-describedby": describedBy
                 })
               ]
             })
@@ -394,8 +411,7 @@ function DataGridRangeFilterControl({
                 }),
                 /* @__PURE__ */ jsx2(NumberFieldInput2, {
                   "aria-label": `Maximum ${label}`,
-                  "aria-describedby": describedBy,
-                  placeholder: available ? formatter.format(available[1]) : undefined
+                  "aria-describedby": describedBy
                 })
               ]
             })
@@ -454,7 +470,7 @@ function DataGridOptionsFilterControl({
     ]
   });
   return /* @__PURE__ */ jsxs2("div", {
-    className: "grid gap-1.5",
+    className: "grid gap-1.5 [@media(max-height:600px)]:gap-1",
     children: [
       /* @__PURE__ */ jsx2("span", {
         id: labelId,
@@ -566,7 +582,7 @@ function DataGridFilters({
       }),
       /* @__PURE__ */ jsxs2(PopoverContent2, {
         align: "end",
-        className: "max-h-(--available-height) w-80",
+        className: "max-h-(--available-height) w-80 max-w-(--available-width) [@media(max-height:600px)]:gap-2 [@media(max-height:600px)]:py-2",
         children: [
           /* @__PURE__ */ jsx2(PopoverHeader2, {
             children: /* @__PURE__ */ jsx2(PopoverTitle2, {
@@ -578,9 +594,9 @@ function DataGridFilters({
             children: (filters) => /* @__PURE__ */ jsxs2(Fragment2, {
               children: [
                 /* @__PURE__ */ jsx2(ScrollArea2, {
-                  className: "-my-1 -ms-1 -me-2.5 flex-1",
+                  className: "-my-1 -ms-1 -me-2.5 flex-1 border-y border-transparent data-overflow-y-start:border-t-border data-overflow-y-end:border-b-border [&>[data-slot=scroll-area-viewport]]:scroll-py-3",
                   children: /* @__PURE__ */ jsx2("div", {
-                    className: "grid gap-3 py-1 ps-1 pe-2.5",
+                    className: "grid gap-3 py-1 ps-1 pe-2.5 group-data-has-overflow-y/scroll-area:pe-4 [@media(max-height:600px)]:gap-1.5",
                     children: table.getAllLeafColumns().map((column) => {
                       const filter = column.columnDef.meta?.filter;
                       if (!filter)

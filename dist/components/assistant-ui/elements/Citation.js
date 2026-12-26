@@ -1,6 +1,6 @@
 import {
   Citation2
-} from "../../../chunk-s5v307wt.js";
+} from "../../../chunk-gm33hnb9.js";
 import"../../../chunk-6j3yk164.js";
 import"../../../chunk-m4geb1s5.js";
 import"../../../chunk-tcefvfr8.js";

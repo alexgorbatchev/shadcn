@@ -1,6 +1,6 @@
 import {
   componentDefinitions2
-} from "../../chunk-hkr93r4y.js";
+} from "../../chunk-z3admnjs.js";
 export {
   componentDefinitions2 as componentDefinitions
 };

@@ -8,13 +8,13 @@ Source: src/components/stories/data-display/StatCard.stories.tsx
 ## Public imports
 
 ```tsx
-import { StatCard } from "@alexgorbatchev/shadcn";
+import { StatCard, ButtonLink } from "@alexgorbatchev/shadcn";
 ```
 
 ## React example
 
 ```tsx
-import { StatCard } from "@alexgorbatchev/shadcn";
+import { ButtonLink, StatCard } from "@alexgorbatchev/shadcn";
 
 export function Example() {
   return (
@@ -25,7 +25,9 @@ export function Example() {
       changeIntent="positive"
       description="Compared with the previous month."
     >
-      <a href="#revenue">View revenue report</a>
+      <ButtonLink href="#revenue" size="inline" variant="link" className="underline">
+        View revenue report
+      </ButtonLink>
     </StatCard>
   );
 }
@@ -63,7 +65,9 @@ StatCard
     change: "+12%",
     changeIntent: "positive",
     description: "Compared with the previous month.",
-    children: <a href="#revenue">View revenue report</a>,
+    children: (<ButtonLink href="#revenue" size="inline" variant="link" className="underline">
+        View revenue report
+      </ButtonLink>),
 }
 ```
 

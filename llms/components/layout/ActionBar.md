@@ -97,11 +97,11 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: {
         children: (<ActionBarRow justify="between" align="start" wrap={false}>
-        <div data-testid="status" className="flex w-40 flex-wrap items-center gap-2">
+        <div data-testid="status" className="flex w-40 min-w-0 flex-wrap items-center gap-2">
           <Button type="button" variant="outline">
             7 of 11
           </Button>
-          <Button type="button" variant="outline">
+          <Button type="button" variant="outline" size="content" className="max-w-full">
             <ArrowRightIcon data-icon="inline-start" className="rtl:rotate-180"/>
             Next unanswered
           </Button>

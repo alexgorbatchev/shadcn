@@ -223,8 +223,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<DirectionProvider direction="rtl">
-      <div dir="rtl">
-        <InvoiceTable {...args}/>
+      <div dir="rtl" lang="ar">
+        <InvoiceTable {...args} isRtl/>
       </div>
     </DirectionProvider>)
 }
@@ -235,8 +235,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<DirectionProvider direction="rtl">
-      <div dir="rtl">
-        <InvoiceTable {...args}/>
+      <div dir="rtl" lang="ar">
+        <InvoiceTable {...args} isRtl/>
       </div>
     </DirectionProvider>),
     args: { density: "compact" }

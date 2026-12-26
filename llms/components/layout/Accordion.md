@@ -224,7 +224,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
               <EyeIcon data-icon="inline-start"/>
               Show more details
             </Button>
-            {hasMore && (<p>
+            {hasMore && (<p className="mt-3">
                 Additional details.
                 <br />
                 Second line.
@@ -327,7 +327,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<Accordion className="w-[40rem]">
+    render: () => (<Accordion className="w-[40rem] max-w-full">
       <AccordionItem value="badges">
         <AccordionTrigger chevronPlacement="inline">Badge printing for the workshop</AccordionTrigger>
         <AccordionContent>Their team name, printed on the front.</AccordionContent>

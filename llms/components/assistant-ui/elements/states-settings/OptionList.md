@@ -51,6 +51,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   maxSelections?: number;
   minSelections?: number;
   onConfirm?: ((ids: string[]) => void | Promise<void>);
+  // Label for the multiple-choice confirm action after submission fails.
+  retryLabel?: string;
   selectionMode?: "multiple" | "single";
   variant?: "embedded" | "surface";
 }

@@ -99,7 +99,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<form aria-label="Dates">
+    render: () => (<form aria-label="Dates" className="flex flex-wrap items-center gap-control-gap">
       <DatePicker label="Appointment" name="appointment" defaultValue={new Date(2026, 9, 9)}/>
       <DateRangePicker label="Period" startName="start" endName="end" defaultValue={{ from: new Date(2026, 9, 9), to: new Date(2026, 9, 12) }}/>
       <DatePicker label="Unavailable date" name="disabled-date" defaultValue={new Date(2026, 9, 9)} disabled/>

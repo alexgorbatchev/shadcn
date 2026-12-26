@@ -17,13 +17,13 @@ import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   buttonVariants2
-} from "../../chunk-6w7x45f2.js";
+} from "../../chunk-s38pbnez.js";
 import {
   ChoiceMark
 } from "../../chunk-613ka4j2.js";
 import {
   Input2
-} from "../../chunk-g3ss3wf8.js";
+} from "../../chunk-trfa734x.js";
 import {
   markBaselineClasses,
   choiceCardClasses
@@ -682,7 +682,7 @@ function QuestionnaireActions({ density, className, ...props }) {
   return /* @__PURE__ */ jsx2("div", {
     "data-density": density,
     "data-slot": "questionnaire-actions",
-    className: cn2("grid min-h-control w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-control-gap", className),
+    className: cn2("flex min-h-control w-full flex-row-reverse flex-wrap-reverse items-center gap-control-gap", className),
     ...props
   });
 }
@@ -714,7 +714,7 @@ function QuestionnairePrevious({
     "data-slot": "questionnaire-previous",
     "data-size": size,
     "data-variant": variant,
-    className: cn2(buttonVariants2({ size, variant }), "col-start-1 row-start-1 motion-reduce:transition-none justify-self-start", className),
+    className: cn2(buttonVariants2({ size, variant }), "order-last me-auto motion-reduce:transition-none", className),
     ...props,
     onClick: trackedOnClick,
     children: renderActionLabel(/* @__PURE__ */ jsx2(ArrowLeftIcon, {
@@ -739,7 +739,7 @@ function QuestionnaireSkip({
     "data-slot": "questionnaire-skip",
     "data-size": size,
     "data-variant": variant,
-    className: cn2(buttonVariants2({ size, variant }), "col-start-2 row-start-1 motion-reduce:transition-none justify-self-end", className),
+    className: cn2(buttonVariants2({ size, variant }), "motion-reduce:transition-none", className),
     ...props,
     onClick: trackedOnClick,
     children: renderActionLabel(/* @__PURE__ */ jsx2(SkipForwardIcon, {
@@ -764,7 +764,7 @@ function QuestionnaireNext({
     "data-slot": "questionnaire-next",
     "data-size": size,
     "data-variant": variant,
-    className: cn2(buttonVariants2({ size, variant }), "col-start-3 row-start-1 motion-reduce:transition-none justify-self-end", className),
+    className: cn2(buttonVariants2({ size, variant }), "order-first motion-reduce:transition-none", className),
     ...props,
     onClick: trackedOnClick,
     children: renderActionLabel(/* @__PURE__ */ jsx2(ArrowRightIcon, {
@@ -789,7 +789,7 @@ function QuestionnaireSubmit({
     "data-slot": "questionnaire-submit",
     "data-size": size,
     "data-variant": variant,
-    className: cn2(buttonVariants2({ size, variant }), "col-start-3 row-start-1 motion-reduce:transition-none justify-self-end", className),
+    className: cn2(buttonVariants2({ size, variant }), "order-first motion-reduce:transition-none", className),
     ...props,
     onClick: trackedOnClick,
     children: renderActionLabel(/* @__PURE__ */ jsx2(CheckIcon, {

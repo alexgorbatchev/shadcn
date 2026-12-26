@@ -14,6 +14,7 @@ import { NumberField, NumberFieldGroup, NumberFieldInput, NumberFieldIncrement, 
 ## Supporting imports
 
 ```tsx
+import { ScalingIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
 ```
 

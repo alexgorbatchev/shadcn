@@ -10,7 +10,13 @@ Source: src/components/stories/forms/AuthForm.stories.tsx
 ## Public imports
 
 ```tsx
-import { AuthForm } from "@alexgorbatchev/shadcn";
+import { ButtonLink, AuthForm } from "@alexgorbatchev/shadcn";
+```
+
+## Supporting imports
+
+```tsx
+import { LogInIcon } from "lucide-react";
 ```
 
 ## Component props
@@ -94,8 +100,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: {
         disabled: true,
-        footer: <a href="#terms">Terms of service</a>,
-        alternativeActions: <a href="#provider">Continue with provider</a>,
+        footer: (<ButtonLink href="#terms" size="inline" variant="link" className="underline">
+        Terms of service
+      </ButtonLink>),
+        alternativeActions: (<ButtonLink href="#provider" variant="outline" className="self-start">
+        <LogInIcon aria-hidden="true" data-icon="inline-start"/>
+        Continue with provider
+      </ButtonLink>),
     }
 }
 ```

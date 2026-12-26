@@ -236,8 +236,13 @@
       margin-block-end: 0;
     }
     &:where(summary) {
+      border-radius: var(--radius-sm);
       cursor: pointer;
       font-weight: 500;
+      padding-inline: 0.25em;
+    }
+    &:where(summary:focus-visible) {
+      outline-offset: -2px;
     }
     &:where(summary)::marker {
       color: var(--typeset-muted);
@@ -389,8 +394,10 @@
        fades follow the box's own scroll position on any surface colour; a box
        with nothing to scroll has no timeline and shows no fade. */
     &:where(.typeset-scroll) {
+      container-type: inline-size;
       overflow-x: auto;
       margin-block-start: var(--typeset-flow);
+      scroll-padding-inline: 2em;
       mask-image: linear-gradient(
         to right,
         transparent,
@@ -400,6 +407,13 @@
       );
       animation: typeset-scroll-fade linear both;
       animation-timeline: scroll(self inline);
+    }
+    &:where(.typeset-scroll:focus-visible) {
+      mask-image: none;
+      outline-offset: 2px;
+    }
+    &:where(.typeset-scroll:has(:focus-visible)) {
+      mask-image: none;
     }
     &:where(.typeset-scroll > *) {
       margin-block-start: 0;
@@ -413,6 +427,13 @@
       text-align: start;
       white-space: nowrap;
       padding: 0.65em 1em;
+    }
+    /* Scroll between columns, but wrap the prose inside a single column to the reader's viewport. */
+    &:where(.typeset-scroll :is(th, td)) {
+      box-sizing: border-box;
+      max-inline-size: 100cqi;
+      overflow-wrap: anywhere;
+      white-space: normal;
     }
     &:where(:is(tbody, tfoot) :is(td, th)) {
       padding: 0.75em 1em;

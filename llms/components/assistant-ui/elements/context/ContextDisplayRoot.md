@@ -13,11 +13,18 @@ import { ContextDisplayTrigger } from "@alexgorbatchev/shadcn/assistant-ui/conte
 import { ContextDisplayContent } from "@alexgorbatchev/shadcn/assistant-ui/context-display-content";
 ```
 
+## Supporting imports
+
+```tsx
+import { ChartPieIcon } from "lucide-react";
+```
+
 ## React example
 
 ```tsx
 import { ContextDisplayRoot } from "@alexgorbatchev/shadcn/assistant-ui/context-display-root";
 import { ContextDisplayTrigger } from "@alexgorbatchev/shadcn/assistant-ui/context-display-trigger";
+import { ChartPieIcon } from "lucide-react";
 import { ContextDisplayContent } from "@alexgorbatchev/shadcn/assistant-ui/context-display-content";
 
 export function Example() {
@@ -31,8 +38,11 @@ export function Example() {
         outputTokens: 1500,
       }}
     >
-      <ContextDisplayTrigger aria-label="Context usage">Usage</ContextDisplayTrigger>
-      <ContextDisplayContent />
+      <ContextDisplayTrigger aria-label="Context usage">
+        <ChartPieIcon aria-hidden="true" data-icon="inline-start" />
+        Usage
+      </ContextDisplayTrigger>
+      <ContextDisplayContent side="bottom" />
     </ContextDisplayRoot>
   );
 }
@@ -70,8 +80,11 @@ ContextDisplayRoot
 
 ```tsx
 (args) => (<ContextDisplayRoot {...args}>
-      <ContextDisplayTrigger aria-label="Context usage">Usage</ContextDisplayTrigger>
-      <ContextDisplayContent />
+      <ContextDisplayTrigger aria-label="Context usage">
+        <ChartPieIcon aria-hidden="true" data-icon="inline-start"/>
+        Usage
+      </ContextDisplayTrigger>
+      <ContextDisplayContent side="bottom"/>
     </ContextDisplayRoot>)
 ```
 

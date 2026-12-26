@@ -35,8 +35,10 @@ Selected props defined by the package. Consult the public TypeScript declaration
 ```tsx
 {
   state: ApprovalState;
+  // Context for an active permission request. After a decision, the receipt describes the outcome.
   subtitle: string;
   title: string;
+  allowForSessionLabel?: string;
   allowOnceLabel?: string;
   alwaysAllowLabel?: string;
   command?: string;
@@ -44,6 +46,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
   description?: string;
   details?: readonly ILabelValue[];
   icon?: ReactNode;
+  onAllowForSession?: (() => void);
   onAllowOnce?: (() => void);
   onAlwaysAllow?: (() => void);
   onDeny?: (() => void);
@@ -86,14 +89,23 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { variant: "destructive", description: "Remove the selected element from the page." }
+    args: {
+        variant: "destructive",
+        title: "Remove the selected element",
+        description: "Remove the selected element from the page layout.",
+        command: undefined,
+        allowOnceLabel: "Remove element",
+        alwaysAllowLabel: "Always allow removal",
+    }
 }
 ```
 
 ### AllowForSession
 
 ```tsx
-{}
+{
+    args: { onAllowForSession: fn(), onAlwaysAllow: undefined }
+}
 ```
 
 ### Running
@@ -108,7 +120,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { state: "done", details: [{ label: "File", value: "src/Layout.tsx" }] }
+    args: {
+        state: "done",
+        title: "Updated the selected component",
+        command: undefined,
+        details: [{ label: "File", value: "src/Layout.tsx" }],
+    }
 }
 ```
 

@@ -16,6 +16,7 @@ import { AnalyticsProvider } from "@alexgorbatchev/shadcn/analytics";
 
 ```tsx
 import { useState } from "react";
+import { CheckIcon } from "lucide-react";
 ```
 
 ## React example
@@ -131,6 +132,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
+    args: { variant: "outline" },
     beforeEach: () => {
         submitRequiredForm.mockClear();
     },
@@ -138,7 +140,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [value, setValue] = useState<[
             string
         ]>(["bold"]);
-        return (<form onSubmit={(event) => {
+        return (<form className="flex flex-col items-start gap-3" onSubmit={(event) => {
                 event.preventDefault();
                 submitRequiredForm(value);
             }}>
@@ -151,7 +153,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <ToggleGroupItem value="bold">Bold</ToggleGroupItem>
           <ToggleGroupItem value="italic">Italic</ToggleGroupItem>
         </ToggleGroup>
-        <Button type="submit">Apply formatting</Button>
+        <Button type="submit">
+          <CheckIcon aria-hidden="true" data-icon="inline-start"/>
+          Apply formatting
+        </Button>
       </form>);
     }
 }

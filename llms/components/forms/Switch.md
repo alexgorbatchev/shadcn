@@ -14,6 +14,7 @@ import { Switch, Field, FieldContent, FieldLabel, FieldDescription, FieldError, 
 ## Supporting imports
 
 ```tsx
+import { RotateCcwIcon, SaveIcon } from "lucide-react";
 import { useId, useState } from "react";
 ```
 
@@ -151,18 +152,41 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: function Render(args) {
+        const id = useId();
         const [result, setResult] = useState("");
         const [isChecked, setIsChecked] = useState(true);
-        return (<form aria-label="Notification form" onReset={() => setIsChecked(true)} onSubmit={(event) => {
+        return (<form aria-label="Notification form" className="flex w-full max-w-md flex-col gap-4" onReset={() => {
+                setIsChecked(true);
+                setResult("");
+            }} onSubmit={(event) => {
                 event.preventDefault();
                 setResult(JSON.stringify(Object.fromEntries(new FormData(event.currentTarget))));
             }}>
-        <Switch {...args} aria-label="Submit notifications" name="notifications" value="enabled" checked={isChecked} onCheckedChange={setIsChecked}/>
-        <Switch aria-label="Unchecked option" name="omitted"/>
-        <Switch aria-label="Explicit unchecked value" name="fallback" uncheckedValue="off"/>
-        <Button type="submit">Save preferences</Button>
-        <Button type="reset">Reset preferences</Button>
-        <output aria-label="Submitted preferences">{result}</output>
+        <FieldGroup>
+          <Field orientation="horizontal">
+            <Switch {...args} id={id + "-notifications"} name="notifications" value="enabled" checked={isChecked} onCheckedChange={setIsChecked}/>
+            <FieldLabel htmlFor={id + "-notifications"}>Enable notifications</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch id={id + "-digest"} name="omitted"/>
+            <FieldLabel htmlFor={id + "-digest"}>Weekly digest</FieldLabel>
+          </Field>
+          <Field orientation="horizontal">
+            <Switch id={id + "-reminders"} name="fallback" uncheckedValue="off"/>
+            <FieldLabel htmlFor={id + "-reminders"}>Event reminders</FieldLabel>
+          </Field>
+        </FieldGroup>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button type="submit">
+            <SaveIcon aria-hidden="true" data-icon="inline-start"/>
+            Save preferences
+          </Button>
+          <Button type="reset" variant="outline">
+            <RotateCcwIcon aria-hidden="true" data-icon="inline-start"/>
+            Reset preferences
+          </Button>
+        </div>
+        <SubmissionResult label="Submitted preferences" value={result}/>
       </form>);
     }
 }

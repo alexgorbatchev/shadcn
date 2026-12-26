@@ -14,37 +14,8 @@ import { CommandPalette } from "@alexgorbatchev/shadcn/assistant-ui/command-pale
 ## Supporting imports
 
 ```tsx
+import { DownloadIcon, MessageSquarePlusIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
-```
-
-## React example
-
-```tsx
-import { CommandPalette } from "@alexgorbatchev/shadcn/assistant-ui/command-palette";
-
-export function Example() {
-  return (
-    <CommandPalette
-      commands={[
-        {
-          id: "new",
-          label: "New conversation",
-          group: "Conversations",
-          keys: ["Ctrl", "N"],
-        },
-        { id: "export", label: "Export conversation", group: "Conversations", keys: [] },
-        {
-          id: "settings",
-          label: "Open settings",
-          group: "Settings",
-          keys: ["Ctrl", ","],
-        },
-      ]}
-      query="missing"
-      activeId="new"
-    />
-  );
-}
 ```
 
 ## Component props
@@ -73,9 +44,15 @@ CommandPalette
 ```tsx
 {
     commands: [
-        { id: "new", label: "New conversation", group: "Conversations", keys: ["Ctrl", "N"] },
-        { id: "export", label: "Export conversation", group: "Conversations", keys: [] },
-        { id: "settings", label: "Open settings", group: "Settings", keys: ["Ctrl", ","] },
+        {
+            id: "new",
+            icon: MessageSquarePlusIcon,
+            label: "New conversation",
+            group: "Conversations",
+            keys: ["Ctrl", "N"],
+        },
+        { id: "export", icon: DownloadIcon, label: "Export conversation", group: "Conversations", keys: [] },
+        { id: "settings", icon: SettingsIcon, label: "Open settings", group: "Settings", keys: ["Ctrl", ","] },
     ],
     query: "",
     activeId: "new",

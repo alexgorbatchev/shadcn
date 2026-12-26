@@ -12,7 +12,7 @@ import"../../chunk-x90xmrba.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-6w7x45f2.js";
+} from "../../chunk-s38pbnez.js";
 import {
   Toggle2,
   ToggleGroup2,
@@ -20,7 +20,7 @@ import {
 } from "../../chunk-ram91m40.js";
 import {
   ThemeContext
-} from "../../chunk-dpedhp0c.js";
+} from "../../chunk-4hak4t09.js";
 import {
   Label2
 } from "../../chunk-n6edmbfq.js";
@@ -35,7 +35,7 @@ import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-xbe8w087.js";
+} from "../../chunk-t57e5xwt.js";
 import {
   FramedImage2
 } from "../../chunk-pbrnzbzh.js";
@@ -48,7 +48,7 @@ import {
   DialogHeader2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-nt6jwbae.js";
+} from "../../chunk-k8en0hy4.js";
 import {
   Switch2
 } from "../../chunk-9e9k8e6n.js";
@@ -406,7 +406,7 @@ function ImageViewport({
         onPointerUp: handlePointerEnd,
         onPointerCancel: handlePointerEnd,
         onClickCapture: handleClickCapture,
-        className: cn2("flex min-h-0 min-w-0 flex-1 overscroll-contain outline-none select-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset data-pannable:cursor-grab data-panning:cursor-grabbing", allowVerticalScroll && zoom === "fit" ? "touch-pan-y" : "touch-none", zoom === "fit" ? "overflow-hidden" : "overflow-auto"),
+        className: cn2("peer relative z-0 flex min-h-0 min-w-0 flex-1 overscroll-contain outline-none select-none data-pannable:cursor-grab data-panning:cursor-grabbing forced-colors:-outline-offset-2!", allowVerticalScroll && zoom === "fit" ? "touch-pan-y" : "touch-none", zoom === "fit" ? "overflow-hidden" : "overflow-auto"),
         children: fallback ?? /* @__PURE__ */ jsx("div", {
           ref: stageRef,
           "data-slot": "image-stage",
@@ -420,7 +420,11 @@ function ImageViewport({
         "data-edge": edge,
         "aria-hidden": "true",
         className: cn2("pointer-events-none absolute from-input/80 to-transparent", SCROLL_HINT_CLASSES[edge])
-      }, edge))
+      }, edge)),
+      /* @__PURE__ */ jsx("div", {
+        "aria-hidden": "true",
+        className: "pointer-events-none absolute inset-0 z-10 hidden peer-focus-visible:block outline-2 -outline-offset-2 outline-ring forced-colors:outline-[Highlight]"
+      })
     ]
   });
 }
@@ -1223,6 +1227,7 @@ function useMermaidTheme(element) {
 // src/components/image-viewer/ImageZoomToggle.tsx
 import { ImageIcon, ScanIcon as ScanIcon2 } from "lucide-react";
 import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
+var zoomOptionFocus = "min-h-6.5 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring forced-colors:focus-visible:-outline-offset-2!";
 function ImageZoomToggle({
   zoom,
   onZoomChange,
@@ -1252,6 +1257,7 @@ function ImageZoomToggle({
     children: [
       /* @__PURE__ */ jsxs6(ToggleGroupItem2, {
         value: "fit",
+        className: zoomOptionFocus,
         children: [
           /* @__PURE__ */ jsx6(ScanIcon2, {
             "data-icon": "inline-start"
@@ -1261,6 +1267,7 @@ function ImageZoomToggle({
       }),
       /* @__PURE__ */ jsxs6(ToggleGroupItem2, {
         value: "original",
+        className: zoomOptionFocus,
         children: [
           /* @__PURE__ */ jsx6(ImageIcon, {
             "data-icon": "inline-start"
@@ -1959,7 +1966,7 @@ function formatSize(size) {
 }
 var tightControlClasses = "in-data-[density=touch]:@max-md:[--ag-control-gap:6px] in-data-[density=touch]:@max-md:[--ag-control-x:10px]";
 var segmentClasses = cn2("w-full *:grow @md:w-fit @md:*:grow-0", tightControlClasses);
-var iconSegmentClasses = cn2(segmentClasses, "@max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden");
+var iconSegmentClasses = cn2(segmentClasses, "@max-[18rem]:*:[--ag-control-x:6px]! @max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden", "@max-[18rem]:*:h-auto @max-[18rem]:*:min-h-[max(1.625rem,var(--spacing-control-sm))] @max-[18rem]:*:min-w-min @max-[18rem]:*:shrink @max-[18rem]:*:self-stretch @max-[18rem]:*:py-1 @max-[18rem]:*:text-balance @max-[18rem]:*:whitespace-normal");
 var buttonClasses = cn2("grow gap-control-gap @md:grow-0", tightControlClasses);
 function ImageComparisonToolbar({
   mode,
@@ -2117,15 +2124,7 @@ function ImageComparisonToolbar({
                   /* @__PURE__ */ jsx12(EyeIcon, {
                     "data-icon": "inline-start"
                   }),
-                  /* @__PURE__ */ jsxs10("span", {
-                    children: [
-                      "Hold",
-                      /* @__PURE__ */ jsx12("span", {
-                        className: "@md:@max-2xl:hidden",
-                        children: holdLabel.slice("Hold".length)
-                      })
-                    ]
-                  })
+                  holdLabel
                 ]
               })
             ]
@@ -2671,7 +2670,7 @@ function ComparisonPane({ header, children }) {
     "data-scroll": "none",
     className: "flex min-h-0 min-w-0 flex-1 flex-col",
     children: [
-      /* @__PURE__ */ jsx15("div", {
+      header && /* @__PURE__ */ jsx15("div", {
         "data-slot": "image-comparison-pane-header",
         className: "flex h-control shrink-0 items-center justify-between gap-2 px-2 text-xs font-medium text-muted-foreground",
         children: header
@@ -2989,17 +2988,19 @@ ${after.src}`;
       ]
     });
   } else if (mode === "swipe") {
+    const hasFittedImage = zoom === "fit" && afterImage.size !== undefined && !fallback;
+    const swipeLabels = /* @__PURE__ */ jsxs12(Fragment2, {
+      children: [
+        /* @__PURE__ */ jsx15("span", {
+          children: beforeLabel
+        }),
+        /* @__PURE__ */ jsx15("span", {
+          children: afterLabel
+        })
+      ]
+    });
     content = /* @__PURE__ */ jsx15(ComparisonPane, {
-      header: /* @__PURE__ */ jsxs12(Fragment2, {
-        children: [
-          /* @__PURE__ */ jsx15("span", {
-            children: beforeLabel
-          }),
-          /* @__PURE__ */ jsx15("span", {
-            children: afterLabel
-          })
-        ]
-      }),
+      header: hasFittedImage ? null : swipeLabels,
       children: /* @__PURE__ */ jsxs12(ImageViewport, {
         label: `${beforeLabel} and ${afterLabel}`,
         zoom,
@@ -3013,6 +3014,11 @@ ${after.src}`;
         children: [
           renderAfterImage(),
           renderBeforeImage(undefined, { clipPath: `inset(0 ${100 - position}% 0 0)` }),
+          hasFittedImage && /* @__PURE__ */ jsx15("div", {
+            dir: "ltr",
+            className: "pointer-events-none absolute inset-x-2 top-2 flex justify-between gap-2 text-xs font-medium [&>span]:min-w-0 [&>span]:truncate [&>span]:rounded-sm [&>span]:border [&>span]:border-frame-edge [&>span]:bg-card [&>span]:px-1.5 [&>span]:py-0.5 [&>span]:text-card-foreground",
+            children: swipeLabels
+          }),
           beforeOverlay,
           afterOverlay,
           diffOverlay,

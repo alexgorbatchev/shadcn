@@ -45,8 +45,10 @@ Selected props defined by the package. Consult the public TypeScript declaration
   // keeps its accessible name and keyboard focus, and reports `aria-busy`.
   loading?: boolean;
   // Called after each attempt with whether the browser accepted the text.
-  onCopy?: (((event: BaseUIEvent<ClipboardEvent<HTMLButtonElement>>) => void) & ((isCopied: boolean) => void));
+  onCopy?: ((isCopied: boolean) => void);
   size?: "default" | "content" | "inline" | "xs" | "sm" | "lg" | "icon" | "icon-xs" | "icon-sm" | "icon-lg" | null;
+  // Preferred tooltip side for an icon button.
+  tooltipSide?: Side;
   variant?: "plain" | "pad" | "default" | "outline" | "secondary" | "ghost" | "destructive" | "success" | "warning" | "link" | null;
 }
 ```

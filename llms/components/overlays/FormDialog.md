@@ -74,19 +74,10 @@ FormDialog
 ## Default render
 
 ```tsx
-function Example(args): ReactElement {
-    const [open, setOpen] = useState(false);
-    return (<>
-        <Button onClick={() => setOpen(true)}>
+(args) => (<ProjectFormExample {...args} trigger={<>
           <PencilIcon data-icon="inline-start"/>
-          Edit project
-        </Button>
-        <FormDialog {...args} open={open} onOpenChange={(next) => {
-            args.onOpenChange(next);
-            setOpen(next);
-        }}/>
-      </>);
-}
+          <span>Edit project</span>
+        </>}/>)
 ```
 
 ## Examples
@@ -141,9 +132,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: {
         title: "Add project",
+        description: "Name the project to add.",
+        children: <Input aria-label="Project name"/>,
         submitLabel: "Add project",
         submitIcon: <PlusIcon aria-hidden="true" data-icon="inline-start"/>,
-    }
+    },
+    render: (args) => (<ProjectFormExample {...args} trigger={<>
+          <PlusIcon data-icon="inline-start"/>
+          <span>Add project</span>
+        </>}/>)
 }
 ```
 

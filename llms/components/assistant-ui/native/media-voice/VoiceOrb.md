@@ -32,7 +32,10 @@ VoiceOrb
 
 ```tsx
 (args) => (<NativeVoiceFixture>
-      <VoiceOrb {...args}/>
+      <div className="flex items-center gap-2 text-base">
+        <VoiceOrb {...args}/>
+        <VoiceStateLabel state={args.state}/>
+      </div>
     </NativeVoiceFixture>)
 ```
 

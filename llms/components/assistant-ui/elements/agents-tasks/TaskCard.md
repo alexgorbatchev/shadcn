@@ -137,3 +137,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     globals: { theme: "dark" }
 }
 ```
+
+### Narrow
+
+```tsx
+{
+    args: { ...Default.args, label: "Inspect service 1", meta: "explorer", state: "done" },
+    globals: { density: "touch" },
+    render: (args) => (<div className="w-54 max-w-full">
+      <TaskCard {...args}/>
+    </div>)
+}
+```

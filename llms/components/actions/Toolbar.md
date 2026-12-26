@@ -14,7 +14,18 @@ import { Input, Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarLink,
 ## Supporting imports
 
 ```tsx
-import { BoldIcon, CircleHelpIcon, CopyIcon, PanelRightIcon, Redo2Icon, Undo2Icon } from "lucide-react";
+import {
+  ArchiveIcon,
+  BoldIcon,
+  CircleHelpIcon,
+  CopyIcon,
+  InboxIcon,
+  PanelRightIcon,
+  PlusIcon,
+  Redo2Icon,
+  SearchIcon,
+  Undo2Icon,
+} from "lucide-react";
 import { useState } from "react";
 ```
 
@@ -30,6 +41,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   overflowFinalFocus?: (() => HTMLElement | null);
   // Names the button that opens the menu with the controls that do not fit. "More actions" by default.
   overflowLabel?: string;
+  // Distance from the overflow trigger to the menu, in pixels. Can depend on the side where the menu opens.
+  overflowSideOffset?: number | OffsetFunction;
   // `framed` (the default) draws a card around the controls; `plain` lays them out inside another surface.
   variant?: "plain" | "framed";
 }
@@ -95,10 +108,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => (<div className="w-64">
       <Toolbar {...args} aria-label="Pages tools" orientation="vertical" variant="plain">
         <ToolbarGroup>
-          <ToolbarButton>Find a page…</ToolbarButton>
-          <ToolbarButton aria-pressed>Needs you</ToolbarButton>
-          <ToolbarButton>New project</ToolbarButton>
-          <ToolbarButton>Show archived</ToolbarButton>
+          <ToolbarButton>
+            <SearchIcon aria-hidden="true" data-icon="inline-start"/>
+            Find a page…
+          </ToolbarButton>
+          <ToolbarButton aria-pressed>
+            <InboxIcon aria-hidden="true" data-icon="inline-start"/>
+            Needs you
+          </ToolbarButton>
+          <ToolbarButton>
+            <PlusIcon aria-hidden="true" data-icon="inline-start"/>
+            New project
+          </ToolbarButton>
+          <ToolbarButton>
+            <ArchiveIcon aria-hidden="true" data-icon="inline-start"/>
+            Show archived
+          </ToolbarButton>
         </ToolbarGroup>
       </Toolbar>
     </div>)
