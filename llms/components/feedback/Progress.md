@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/feedback/Progress
 Source: src/components/stories/feedback/Progress.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/feedback/Progress.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/feedback/Progress.stories.tsx)
 
 ## Public imports
 

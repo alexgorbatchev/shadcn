@@ -5,7 +5,7 @@ Try form controls, overlays, charts, tables and feedback together in the active 
 Story: @alexgorbatchev/shadcn/components/showcase/KitchenSink
 Source: src/components/stories/showcase/KitchenSink.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/showcase/KitchenSink.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/showcase/KitchenSink.stories.tsx)
 
 ## Public imports
 

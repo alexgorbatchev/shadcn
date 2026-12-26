@@ -5,7 +5,7 @@ ThemeProvider installs LayoutGuard in development. Mark a surface with data-layo
 Story: @alexgorbatchev/shadcn/components/providers/LayoutGuard
 Source: src/components/stories/providers/LayoutGuard.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/providers/LayoutGuard.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/LayoutGuard.stories.tsx)
 
 ## Public imports
 

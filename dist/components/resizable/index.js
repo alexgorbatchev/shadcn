@@ -166,10 +166,18 @@ function SplitView({
     const panel = sidebarRef.current;
     if (!isWide || !panel)
       return;
-    if (sidebarOpen)
+    if (sidebarOpen) {
       panel.resize(openSize.current);
-    else
-      panel.collapse();
+      return;
+    }
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled)
+        panel.collapse();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [isWide, sidebarOpen, sidebarRef]);
   const unexpandedSize = useRef(null);
   const unexpandedStripSize = useRef(null);

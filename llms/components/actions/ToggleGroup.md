@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/ToggleGroup
 Source: src/components/stories/actions/ToggleGroup.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/actions/ToggleGroup.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/actions/ToggleGroup.stories.tsx)
 
 ## Public imports
 

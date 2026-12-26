@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/messaging/MessageScroller
 Source: src/components/stories/messaging/MessageScroller.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/messaging/MessageScroller.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/messaging/MessageScroller.stories.tsx)
 
 ## Public imports
 

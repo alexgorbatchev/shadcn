@@ -3544,8 +3544,10 @@ function ImagePicker2({
         shape: "square",
         children: [
           /* @__PURE__ */ jsx30(AvatarImage2, {
+            keepMounted: true,
             src: image,
-            alt: label
+            alt: label,
+            className: "aria-hidden:hidden"
           }),
           /* @__PURE__ */ jsx30(AvatarFallback2, {
             children: /* @__PURE__ */ jsx30(ImageIcon, {

@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/SelectionAction
 Source: src/components/stories/actions/SelectionAction.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/actions/SelectionAction.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/actions/SelectionAction.stories.tsx)
 
 ## Public imports
 

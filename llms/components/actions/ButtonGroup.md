@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/actions/ButtonGroup
 Source: src/components/stories/actions/ButtonGroup.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/actions/ButtonGroup.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/actions/ButtonGroup.stories.tsx)
 
 ## Public imports
 

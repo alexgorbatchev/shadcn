@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/planning/Roadmap
 Source: src/components/stories/planning/Roadmap.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/planning/Roadmap.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/planning/Roadmap.stories.tsx)
 
 ## Public imports
 

@@ -5,7 +5,7 @@ ThemeProvider mounts ScrollGuard automatically in development. Mark any HTML ele
 Story: @alexgorbatchev/shadcn/components/providers/ScrollGuard
 Source: src/components/stories/providers/ScrollGuard.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/providers/ScrollGuard.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/providers/ScrollGuard.stories.tsx)
 
 ## Public imports
 

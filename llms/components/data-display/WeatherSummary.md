@@ -5,7 +5,7 @@ WeatherSummary shows one day's forecast: a `label` such as a date, a `condition`
 Story: @alexgorbatchev/shadcn/components/data-display/WeatherSummary
 Source: src/components/stories/data-display/WeatherSummary.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/data-display/WeatherSummary.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/data-display/WeatherSummary.stories.tsx)
 
 ## Public imports
 

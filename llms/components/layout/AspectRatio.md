@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/layout/AspectRatio
 Source: src/components/stories/layout/AspectRatio.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/layout/AspectRatio.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/layout/AspectRatio.stories.tsx)
 
 ## Public imports
 

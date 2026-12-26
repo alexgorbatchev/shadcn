@@ -5,7 +5,7 @@ AudioPlayer plays an audio file with a seek bar and its position. Import it from
 Story: @alexgorbatchev/shadcn/components/media/AudioPlayer
 Source: src/components/stories/media/AudioPlayer.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/media/AudioPlayer.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/media/AudioPlayer.stories.tsx)
 
 ## Public imports
 

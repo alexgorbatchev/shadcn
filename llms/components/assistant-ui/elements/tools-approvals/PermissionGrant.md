@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/tools-approvals/PermissionGrant
 Source: src/components/stories/assistant-ui/elements/tools-approvals/PermissionGrant.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/assistant-ui/elements/tools-approvals/PermissionGrant.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/assistant-ui/elements/tools-approvals/PermissionGrant.stories.tsx)
 
 ## Public imports
 

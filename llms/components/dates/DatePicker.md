@@ -3,7 +3,7 @@
 Story: @alexgorbatchev/shadcn/components/dates/DatePicker
 Source: src/components/stories/dates/DatePicker.stories.tsx
 
-[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/v0.0.264/src/components/stories/dates/DatePicker.stories.tsx)
+[Full source and local helpers](https://github.com/alexgorbatchev/shadcn/blob/main/src/components/stories/dates/DatePicker.stories.tsx)
 
 ## Public imports
 
