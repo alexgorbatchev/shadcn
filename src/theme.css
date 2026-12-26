@@ -1590,7 +1590,9 @@
    lines follow, for a component that takes its icon among its children. Everything else uses IconText or IconSlot. A row
    whose first line is taller than its text, such as a menu row, sets --icon-line to that height. */
 @utility icon-first-line {
-  & > svg {
+  & > svg,
+  & > [data-slot="badge"],
+  & > [data-slot="kbd"] {
     position: relative;
     top: calc(var(--icon-line, 1lh) / 2);
     translate: 0 -50%;

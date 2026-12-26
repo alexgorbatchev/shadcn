@@ -145,6 +145,21 @@ function Row({ label = LABELS.wrapped, className }: { label?: string; className:
   );
 }
 
+test("a badge in a wrapped button stands on the first line of the label", () => {
+  const { container } = render(
+    <Button size="content" variant="outline" className="w-56">
+      <CheckIcon />
+      <span>{LABELS.wrapped}</span>
+      <Badge>New</Badge>
+    </Button>,
+  );
+  const getMiddle = (selector: string): number => {
+    const { top, height } = container.querySelector(selector)!.getBoundingClientRect();
+    return top + height / 2;
+  };
+  expect(Math.abs(getMiddle("[data-slot=badge]") - getMiddle("svg"))).toBeLessThanOrEqual(0.5);
+});
+
 test("reports the direction and the text of an icon centred on a wrapped label", () => {
   const { container } = render(<Row className="flex items-center gap-2" />);
   const [found] = findMisalignedIcons(container);

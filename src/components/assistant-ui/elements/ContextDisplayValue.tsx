@@ -32,7 +32,7 @@ export function ContextDisplayValue({ variant }: IContextDisplayValueProps): Rea
       line="text"
       gap="sm"
       startEnhancer={
-        <svg aria-hidden="true" width={18} height={18} viewBox="0 0 18 18" className="size-4.5 -rotate-90">
+        <svg aria-hidden="true" width={18} height={18} viewBox="0 0 18 18" className="size-3.5 -rotate-90">
           <circle cx={9} cy={9} r={7.75} fill="none" strokeWidth={2.5} className="stroke-track" />
           <circle
             cx={9}

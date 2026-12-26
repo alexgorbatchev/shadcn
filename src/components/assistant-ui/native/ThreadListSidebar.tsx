@@ -12,7 +12,7 @@ import {
   SidebarMenuItem,
   SidebarRail,
 } from "../../Sidebar.js";
-import { IconText } from "../../IconText.js";
+import { IconSlot } from "../../IconSlot.js";
 import { ThreadList } from "./ThreadList.js";
 export function ThreadListSidebar({ ...props }: ComponentProps<typeof Sidebar>): ReactElement {
   return (
@@ -57,17 +57,15 @@ export function ThreadListSidebar({ ...props }: ComponentProps<typeof Sidebar>):
                 />
               }
             >
-              <IconText
-                render={<div />}
-                className="group-data-[collapsible=icon]:**:data-[slot=icon-text-content]:sr-only"
-                gap="md"
-                startEnhancer={<GitHubIcon />}
-              >
-                <span className="aui-sidebar-footer-heading flex flex-col gap-0.5">
-                  <span className="aui-sidebar-footer-title font-semibold text-trim-cap">GitHub</span>
+              <div className="flex items-start gap-control-gap">
+                <IconSlot className="leading-none">
+                  <GitHubIcon />
+                </IconSlot>
+                <span className="aui-sidebar-footer-heading flex flex-col gap-0.5 leading-none group-data-[collapsible=icon]:sr-only">
+                  <span className="aui-sidebar-footer-title font-semibold">GitHub</span>
                   <span>View Source</span>
                 </span>
-              </IconText>
+              </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
