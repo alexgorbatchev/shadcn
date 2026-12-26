@@ -48,9 +48,12 @@ export const Default: Story = {
     await userEvent.click(c.getByRole("tab", { name: "Timeline" }));
     await userEvent.click(c.getByRole("button", { name: "Move Design one day later" }));
     await userEvent.click(c.getByRole("tab", { name: "List" }));
-    await expect(c.getByRole("table")).toHaveTextContent("Done");
-    await expect(c.getByRole("table")).toHaveTextContent("Oct 21, 2026");
-    await userEvent.click(c.getByRole("button", { name: "Design" }));
+    // The outgoing timeline can keep its own table mounted during the tab transition.
+    const list = within(await c.findByRole("tabpanel", { name: "List" }));
+    const table = list.getByRole("table", { name: "Product roadmap" });
+    await expect(table).toHaveTextContent("Done");
+    await expect(table).toHaveTextContent("Oct 21, 2026");
+    await userEvent.click(list.getByRole("button", { name: "Design" }));
     await expect(select).toHaveBeenLastCalledWith(
       expect.objectContaining({ columnId: "done", start: new Date(2026, 9, 21) }),
     );

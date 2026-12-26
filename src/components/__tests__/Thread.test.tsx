@@ -180,8 +180,29 @@ test("the composer lines up with the task cards again after jumping to the lates
   await expect.poll(() => viewport.scrollTop).toBe(0);
   const jump = screen.getByRole("button", { name: "Scroll to bottom" });
   await expect.element(jump).toBeEnabled();
-  expect(jump.element().getBoundingClientRect().left).toBeGreaterThan(composer.getBoundingClientRect().right);
-  await jump.click();
+  const button = jump.element();
+  const bounds = button.getBoundingClientRect();
+  expect(bounds.left).toBeGreaterThan(composer.getBoundingClientRect().right);
+  // Locator clicks scroll the sticky footer to its natural position before pressing the button.
+  // Tap where it is visible and check that the activation itself starts at the top of the transcript.
+  const frame = viewport.getBoundingClientRect();
+  let scrollAtPress: number | undefined;
+  button.addEventListener(
+    "pointerdown",
+    () => {
+      scrollAtPress = viewport.scrollTop;
+    },
+    { once: true },
+  );
+  await commands.nativeTouch('[data-slot="aui_thread-viewport"]', [
+    [
+      {
+        x: bounds.x + bounds.width / 2 - (frame.x + frame.width / 2),
+        y: bounds.y + bounds.height / 2 - (frame.y + frame.height / 2),
+      },
+    ],
+  ]);
+  expect(scrollAtPress).toBe(0);
   await expect.poll(distanceToEnd).toBeLessThanOrEqual(1);
   await settleScroll(viewport);
   assertAligned();
