@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 import { Heading } from "../../Heading";
 
 const meta: Meta<typeof Heading> = {
@@ -125,21 +125,35 @@ export const Truncated: Story = {
   },
 };
 
-/** Programmatic focus on a tabIndex={-1} heading uses the theme focus ring instead of the browser default outline. */
+/**
+ * A heading with tabIndex={-1} takes focus from code and draws nothing, because it cannot be operated. One that is a Tab
+ * stop shows the theme's focus outline.
+ */
 export const ProgrammaticFocus: Story = {
   render: () => (
-    <div className="p-4">
+    <div className="flex flex-col gap-4 p-4">
       <Heading level={1} tabIndex={-1}>
         Choose a hero direction
+      </Heading>
+      <Heading level={2} tabIndex={0}>
+        Compare both directions
       </Heading>
     </div>
   ),
   play: async ({ canvasElement }) => {
-    const heading = within(canvasElement).getByRole("heading", { name: "Choose a hero direction", level: 1 });
+    const canvas = within(canvasElement);
+    // The browser shows focus set from code only after keyboard use.
+    await userEvent.tab();
+    const tabStop = canvas.getByRole("heading", { name: "Compare both directions", level: 2 });
+    await expect(tabStop).toHaveFocus();
+    await expect(getComputedStyle(tabStop).outlineStyle).toBe("solid");
+
+    const heading = canvas.getByRole("heading", { name: "Choose a hero direction", level: 1 });
     heading.focus();
     await expect(heading).toHaveFocus();
+    await expect(heading.matches(":focus-visible")).toBe(true);
     const style = getComputedStyle(heading);
     await expect(style.outlineStyle).toBe("none");
-    await expect(style.boxShadow).not.toBe("none");
+    await expect(style.boxShadow).toBe("none");
   },
 };
