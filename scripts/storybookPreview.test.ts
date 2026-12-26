@@ -853,6 +853,39 @@ test("the phone palette shows the last command and separates selection from sear
   });
 });
 
+test("Docs keeps the selected theme when an embedded dialog loads with the opposite theme", async () => {
+  assert(browser);
+  const page = await browser.newPage({ viewport: { width: 390, height: 810 }, reducedMotion: "reduce" });
+  try {
+    const id = "alexgorbatchev-shadcn-components-overlays-formdialog";
+    for (const theme of ["dark", "light"]) {
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=${id}--docs&globals=theme:${theme}`);
+      const opposite = theme === "light" ? "dark" : "light";
+      await page
+        .frameLocator(`iframe[src*="${id}--error-action-${opposite}"]`)
+        .getByRole("dialog", { name: "Edit project" })
+        .waitFor();
+      const previews = page.frames().filter((frame) => frame.url().includes(`${id}--error-action-`));
+      await Promise.all(previews.map(waitForStory));
+      const example = previews.find((frame) => frame.url().includes(`${id}--error-action-${opposite}`));
+      assert(example);
+      // Finish this one last so the outcome cannot depend on the network.
+      await example.goto(example.url());
+      await waitForStory(example);
+      await example.getByRole("dialog", { name: "Edit project" }).waitFor();
+      const dark = await page.locator(".sbdocs-wrapper").evaluate(async (element) => {
+        await new Promise<void>((resolve) => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        const rgb = getComputedStyle(element).backgroundColor.match(/\d+/g);
+        if (!rgb) throw new Error("Missing Docs background");
+        return Number(rgb[0]) < 128;
+      });
+      expect(dark).toBe(theme === "dark");
+    }
+  } finally {
+    await page.close();
+  }
+}, 15_000);
+
 test("Docs keeps the light example legible alongside a dark page header", async () => {
   assert(browser);
   const page = await browser.newPage({
