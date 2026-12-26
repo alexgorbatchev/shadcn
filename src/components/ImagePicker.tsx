@@ -31,7 +31,8 @@ export function ImagePicker({
   return (
     <figure className="flex min-w-0 flex-col items-center gap-3" aria-label={label}>
       <Avatar size="preview" shape="square">
-        <AvatarImage src={image} alt={label} />
+        {/* Load directly in the preview so uncached images aren't downloaded again after a preload. */}
+        <AvatarImage keepMounted src={image} alt={label} className="aria-hidden:hidden" />
         <AvatarFallback>
           <ImageIcon className="size-12" aria-hidden="true" />
         </AvatarFallback>

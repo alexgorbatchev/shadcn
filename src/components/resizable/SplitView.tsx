@@ -251,8 +251,19 @@ export function SplitView({
   useEffect(() => {
     const panel = sidebarRef.current;
     if (!isWide || !panel) return;
-    if (sidebarOpen) panel.resize(openSize.current);
-    else panel.collapse();
+    if (sidebarOpen) {
+      panel.resize(openSize.current);
+      return;
+    }
+    // The group registers the new collapsible constraint in a follow-up render.
+    // Wait for that commit before asking it to close the dock.
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) panel.collapse();
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [isWide, sidebarOpen, sidebarRef]);
   // The width beside the content, or the strip's height, before Expand, which turning it off restores.
   const unexpandedSize = useRef<number | null>(null);

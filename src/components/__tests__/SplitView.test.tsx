@@ -522,6 +522,48 @@ test("the sidebar keeps its width in pixels when the window resizes and after a 
     .toBe(chosen);
 });
 
+test("closing the dock returns its full width to the workspace and preserves the open size", async () => {
+  await page.viewport(1280, 720);
+  function Workspace(): ReactElement {
+    const [open, setOpen] = useState(false);
+    return (
+      <div style={{ width: 950, height: 500 }}>
+        <SplitView
+          storageKey="native-controlled-dock"
+          sidebarLabel="Dock"
+          contentLabel="Workspace"
+          resizeLabel="Resize dock"
+          sidebarPosition="end"
+          minSidebarSize={320}
+          defaultSidebarSize={400}
+          maxSidebarSize="60%"
+          sidebarOpen={open}
+          layout="fill"
+          sidebar={<input aria-label="Draft" />}
+        >
+          <button type="button" onClick={() => setOpen(!open)}>
+            Toggle dock
+          </button>
+        </SplitView>
+      </div>
+    );
+  }
+  const screen = await render(<Workspace />);
+  const content = screen.getByRole("region", { name: "Workspace" });
+  const dock = screen.getByRole("complementary", { name: "Dock" });
+  const toggle = screen.getByRole("button", { name: "Toggle dock" });
+  await expect.poll(() => Math.round(getBox(content).width)).toBe(950);
+  await toggle.click();
+  await expect.poll(() => Math.round(getBox(dock).width)).toBe(400);
+  const draft = screen.getByRole("textbox", { name: "Draft" }).element();
+  await toggle.click();
+  await expect.element(dock).not.toBeInTheDocument();
+  await expect.poll(() => Math.round(getBox(content).width)).toBe(950);
+  await toggle.click();
+  await expect.poll(() => Math.round(getBox(dock).width)).toBe(400);
+  expect(screen.getByRole("textbox", { name: "Draft" }).element()).toBe(draft);
+});
+
 test("keyboard resizing cannot collapse an open dock at its minimum width", async () => {
   const storageKey = "native-open-dock";
   onTestFinished(() => localStorage.removeItem(`split-view:${storageKey}:sidebar-px`));
