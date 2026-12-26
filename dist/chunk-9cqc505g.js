@@ -9,7 +9,7 @@ import {
 } from "./chunk-t52zjs20.js";
 import {
   CollapsibleTrigger2
-} from "./chunk-gmergmgc.js";
+} from "./chunk-872qvca1.js";
 import {
   disclosureTrigger
 } from "./chunk-51t1v798.js";

@@ -86,7 +86,7 @@ import {
   Collapsible2,
   CollapsibleTrigger2,
   CollapsibleContent2
-} from "./chunk-gmergmgc.js";
+} from "./chunk-872qvca1.js";
 import {
   Skeleton2
 } from "./chunk-503dszkb.js";
@@ -510,6 +510,7 @@ function AccordionTrigger2({
   className,
   children,
   chevronPlacement = "end",
+  line = "cap",
   ...props
 }) {
   return /* @__PURE__ */ jsx3(AccordionPrimitive.Header, {
@@ -523,7 +524,8 @@ function AccordionTrigger2({
       children: [
         wrapControlText(children),
         /* @__PURE__ */ jsx3(DisclosureChevron, {
-          placement: chevronPlacement
+          placement: chevronPlacement,
+          line
         })
       ]
     })

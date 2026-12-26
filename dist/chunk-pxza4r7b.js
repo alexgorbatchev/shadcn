@@ -3,7 +3,7 @@ import {
 } from "./chunk-sz57pn6b.js";
 import {
   CollapsibleContent2
-} from "./chunk-gmergmgc.js";
+} from "./chunk-872qvca1.js";
 import {
   collapsePanel
 } from "./chunk-fw9zexth.js";

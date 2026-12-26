@@ -13,10 +13,10 @@ import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { jsx, jsxs } from "react/jsx-runtime";
 var disclosureHeaderClassName = "group/disclosure relative flex w-full min-w-0 flex-1 items-start gap-2 border border-input bg-muted px-control-x py-[calc((max(var(--ag-control-h),var(--ag-target-min))-1cap)/2-1px)] text-start text-sm font-semibold text-foreground wrap-break-word transition-colors outline-none hover:not-data-disabled:underline focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset data-disabled:cursor-not-allowed data-disabled:opacity-50 control-text-trim";
 var disclosureContentClassName = "min-w-0 px-[calc(var(--ag-control-x)+1px)] pt-3 pb-4";
-function DisclosureChevron({ placement }) {
+function DisclosureChevron({ placement, line = "cap" }) {
   return /* @__PURE__ */ jsxs("span", {
     "data-slot": "accordion-trigger-icon-wrap",
-    className: cn2("pointer-events-none inline-flex h-[1cap] shrink-0 items-center text-muted-foreground", placement === "end" && "ms-auto"),
+    className: cn2("pointer-events-none inline-flex shrink-0 items-center text-muted-foreground", line === "cap" ? "h-[1cap]" : "h-[1lh]", placement === "end" && "ms-auto"),
     children: [
       /* @__PURE__ */ jsx(ChevronDownIcon, {
         "aria-hidden": "true",

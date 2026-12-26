@@ -23,7 +23,7 @@ import {
   Collapsible2,
   CollapsibleTrigger2,
   CollapsibleContent2
-} from "./chunk-gmergmgc.js";
+} from "./chunk-872qvca1.js";
 import {
   formatPublishedAt
 } from "./chunk-p0r9dkgt.js";

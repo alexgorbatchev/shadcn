@@ -364,3 +364,21 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     </div>)
 }
 ```
+
+### TitleAndDate
+
+```tsx
+{
+    render: () => (<Accordion className="w-80">
+      <AccordionItem value="submitted">
+        <AccordionTrigger line="text">
+          <span className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] gap-x-4">
+            <span>Submitted for transcription to the service in the office</span>
+            <time className="font-normal text-muted-foreground">09:41</time>
+          </span>
+        </AccordionTrigger>
+        <AccordionContent>The recording reached the service.</AccordionContent>
+      </AccordionItem>
+    </Accordion>)
+}
+```

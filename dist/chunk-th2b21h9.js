@@ -1,7 +1,7 @@
 import {
   ToolFallbackResult2,
   ToolFallbackApproval2
-} from "./chunk-etqvwnmv.js";
+} from "./chunk-k7fv8h50.js";
 
 // src/components/assistant-ui/utils/askQuestion.ts
 var readOutcome = (result, isError) => {

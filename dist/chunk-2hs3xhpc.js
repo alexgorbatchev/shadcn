@@ -9,7 +9,7 @@ import {
 } from "./chunk-1wz92wgg.js";
 import {
   Collapsible2
-} from "./chunk-gmergmgc.js";
+} from "./chunk-872qvca1.js";
 
 // src/components/assistant-ui/elements/ReasoningRoot.tsx
 import { forwardRef, useCallback, useRef, useState } from "react";

@@ -1,7 +1,7 @@
 // src/testing/iconAlignment.ts
 var MAX_ICON_SIZE = 24;
 var MIN_TILE_SIZE = 28;
-var CENTRED = "[data-slot=icon-text][data-align=center], [data-slot=item-media]:last-child:not(:first-child), [data-slot=tree-item-status-marker]";
+var CENTRED = "[data-slot=icon-text][data-align=center], [data-slot=item-media]:last-child:not(:first-child), [data-slot=item-actions] > svg, [data-slot=tree-item-status-marker]";
 var CONTROL = "button, a, input, select, textarea, summary, [role=button], [role=checkbox], [role=radio], [role=switch]";
 var LABELLED_CONTROL = "button, select, textarea, [role=button]";
 function isShown(element) {
