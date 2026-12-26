@@ -13,6 +13,7 @@ import {
   UserPlusIcon,
 } from "lucide-react";
 import { Button } from "../../Button";
+import { ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger } from "../../ContextMenu";
 import { ScrollableExample } from "../ScrollableExample";
 import { Avatar, AvatarFallback, AvatarGroup, AvatarImage } from "../../Avatar";
 import {
@@ -742,5 +743,38 @@ export const InDropdown: Story = {
     await expect(canvas.getByRole("status", { name: "Selected owner" })).toHaveTextContent("Jordan");
     await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
     await expect(trigger).toHaveFocus();
+  },
+};
+
+/** The row whose menu is open stays tinted, because the menu covers part of the rows it sits on. */
+export const WithOpenMenu: Story = {
+  parameters: { docs: { story: { inline: false, iframeHeight: 240 } } },
+  render: () => (
+    <div className="flex w-72 flex-col gap-2">
+      {["Cache policy", "Release notes"].map((name) => (
+        <ContextMenu key={name}>
+          <ContextMenuTrigger>
+            <Item variant="outline" size="xs" data-testid={name} render={<a href="#item" />}>
+              <ItemContent>
+                <ItemTitle>{name}</ItemTitle>
+              </ItemContent>
+            </Item>
+          </ContextMenuTrigger>
+          <ContextMenuContent aria-label={`Manage ${name}`}>
+            <ContextMenuItem>Archive</ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const open = canvas.getByTestId("Cache policy");
+    const other = canvas.getByTestId("Release notes");
+    await userEvent.pointer({ keys: "[MouseRight]", target: open });
+    await within(document.body).findByRole("menu", { name: "Manage Cache policy" });
+    await waitFor(() =>
+      expect(getComputedStyle(open).backgroundColor).not.toBe(getComputedStyle(other).backgroundColor),
+    );
   },
 };

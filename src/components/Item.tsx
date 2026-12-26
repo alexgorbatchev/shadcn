@@ -40,7 +40,7 @@ function ItemSeparator({ density, className, ...props }: ComponentProps<typeof S
 const itemVariants = cva(
   // An item holding an ItemLink is the link's positioning frame, so the link's hit area covers the whole row, and it
   // takes a link row's hover and focus treatment from the link.
-  "has-data-[slot=item-link]:relative has-[[data-slot=item-link]:hover]:bg-muted has-[[data-slot=item-link]:focus-visible]:border-ring has-[[data-slot=item-link]:focus-visible]:ring-1 has-[[data-slot=item-link]:focus-visible]:ring-ring group/item flex w-full flex-wrap items-center rounded-sm border text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring [&:is(a,button)]:cursor-pointer [&:is(a,button)]:text-start [&:is(a,button)]:transition-colors [&:is(a,button)]:hover:bg-muted aria-[current=true]:border-primary aria-[current=true]:bg-muted/60",
+  "has-data-[slot=item-link]:relative has-[[data-slot=item-link]:hover]:bg-muted has-[[data-slot=item-link]:focus-visible]:border-ring has-[[data-slot=item-link]:focus-visible]:ring-1 has-[[data-slot=item-link]:focus-visible]:ring-ring group/item flex w-full flex-wrap items-center rounded-sm border text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring [&:is(a,button)]:cursor-pointer [&:is(a,button)]:text-start [&:is(a,button)]:transition-colors [&:is(a,button)]:hover:bg-muted aria-[current=true]:border-primary aria-[current=true]:bg-muted/60 in-data-popup-open:bg-accent data-popup-open:bg-accent",
   {
     variants: {
       variant: {

@@ -217,6 +217,10 @@ export { AspectRatio } from "./components/AspectRatio.js";
 export type { IAspectRatioProps } from "./components/AspectRatio.js";
 export { DirectionProvider, useDirection } from "./components/DirectionProvider.js";
 
+export { AnnotationMarker, annotationMarkerVariants } from "./components/AnnotationMarker.js";
+export type { AnnotationMarkerProps, IAnnotationBox } from "./components/AnnotationMarker.js";
+export { FocusTarget } from "./components/FocusTarget.js";
+export type { FocusTargetProps } from "./components/FocusTarget.js";
 export { Alert, AlertTitle, AlertDescription, AlertAction, AlertActions } from "./components/Alert.js";
 export { ErrorAlert } from "./components/ErrorAlert.js";
 export type { ErrorAlertProps } from "./components/ErrorAlert.js";
@@ -561,6 +565,8 @@ export type {
 } from "./components/WeatherSummary.js";
 export { WeatherForecast } from "./components/WeatherForecast.js";
 export type { WeatherForecastDay, WeatherForecastProps } from "./components/WeatherForecast.js";
+export { PageBar, pageBarVariants } from "./components/PageBar.js";
+export type { PageBarProps } from "./components/PageBar.js";
 export { PageHeader } from "./components/PageHeader.js";
 export type { PageHeaderProps } from "./components/PageHeader.js";
 export { PanelHeader } from "./components/PanelHeader.js";

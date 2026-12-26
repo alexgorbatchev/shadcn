@@ -16,6 +16,8 @@ type IconSlotProps = ComponentProps<"span"> &
     line?: IconSlotLine;
     /** As wide as the icon. By default a slot of a whole line is 16px wide, so icons of different sizes form a column. */
     fit?: boolean;
+    /** Fades the icon in and out while work it stands for runs, such as saving. With reduced motion it stays dimmed. */
+    pulse?: boolean;
   };
 
 const TEXT_CLASSES: Record<IconSlotTextSize, string> = {
@@ -40,6 +42,7 @@ function IconSlot({
   text = "inherit",
   line = "text",
   fit = false,
+  pulse = false,
   density,
   className,
   ...props
@@ -48,10 +51,12 @@ function IconSlot({
     <span
       data-slot="icon-slot"
       data-density={density}
+      data-pulse={pulse ? "" : undefined}
       className={cn(
         "inline-flex shrink-0 items-center justify-center [&_svg]:shrink-0",
         LINE_CLASSES[line],
         line === "text" && !fit && "w-4",
+        pulse && "animate-pulse motion-reduce:animate-none motion-reduce:opacity-50",
         TEXT_CLASSES[text],
         className,
       )}

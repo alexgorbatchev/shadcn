@@ -58,3 +58,22 @@ export const RowWithMoreColumns: Story = {
     }
   },
 };
+
+/** The check fades in and out while a save runs, and the words beside it stay still. */
+export const Pulsing: Story = {
+  args: { pulse: true },
+  render: (args) => (
+    <span className="flex items-start gap-1 text-sm">
+      <IconSlot {...args} data-testid="slot">
+        <CheckIcon className="size-4" />
+      </IconSlot>
+      Saved, not sent
+    </span>
+  ),
+  play: async ({ canvas }) => {
+    const slot = canvas.getByTestId("slot");
+    await expect(slot).toHaveAttribute("data-pulse");
+    const isReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    await expect(getComputedStyle(slot).animationName).toBe(isReduced ? "none" : "pulse");
+  },
+};
