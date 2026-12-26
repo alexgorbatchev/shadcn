@@ -346,3 +346,16 @@ test("leaves out icons that belong to no line of text", () => {
   );
   expect(findMisalignedIcons(container)).toEqual([]);
 });
+
+test("leaves out an icon that only a screen reader gets", () => {
+  const { container } = render(
+    <div>
+      <div className="sr-only">
+        <CheckIcon />
+        <input aria-label="Search" />
+      </div>
+      <p className="ps-12 text-lg">Fast</p>
+    </div>,
+  );
+  expect(findMisalignedIcons(container)).toEqual([]);
+});

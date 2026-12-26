@@ -131,7 +131,8 @@ export function findMisalignedIcons(
   return [...root.querySelectorAll("svg")].flatMap((icon) => {
     const { width, height, top } = icon.getBoundingClientRect();
     if (width === 0 || width > MAX_ICON_SIZE || height > MAX_ICON_SIZE || !isShown(icon)) return [];
-    if (icon.closest(CENTRED) || (ignore && icon.closest(ignore))) return [];
+    // A screen reader's copy of a control is clipped to a pixel, so its icon stands beside no visible text.
+    if (icon.closest(".sr-only") || icon.closest(CENTRED) || (ignore && icon.closest(ignore))) return [];
     const lines = findTextBeside(icon, root);
     const first = lines.reduce<ITextLine | undefined>(
       (highest, line) => (!highest || line.rect.top < highest.rect.top ? line : highest),

@@ -12,7 +12,7 @@ import { DEFAULT_THEME_PRESET, THEME_PRESETS } from "../src/theme/constants";
 import { PortalProvider } from "../src/components/PortalProvider";
 import { findBorderlessTextButtons } from "./controlBoundary";
 import { findMismatchedSiblingHeights } from "./controlHeights";
-import { findMisalignedIcons } from "../src/testing";
+import { assertIconAlignment } from "../src/testing";
 import "./preview.css";
 
 function isEmbedded(): boolean {
@@ -44,7 +44,7 @@ const preview: Preview = {
     if (viewMode === "docs" || isEmbedded()) return;
     expect(findBorderlessTextButtons(document.body), "text buttons without a visible affordance").toEqual([]);
     expect(findMismatchedSiblingHeights(document.body), "sibling controls of different heights").toEqual([]);
-    expect(findMisalignedIcons(document.body), "icons off the first line of their text").toEqual([]);
+    assertIconAlignment(document.body);
   },
   tags: ["autodocs", "!test"],
   initialGlobals: { theme: "dark", density: "comfortable", preset: DEFAULT_THEME_PRESET, focusRing: "quiet" },
