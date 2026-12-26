@@ -19,6 +19,24 @@ import { IconSlot } from "@alexgorbatchev/shadcn";
 import { CheckIcon, CircleAlertIcon, ClockIcon } from "lucide-react";
 ```
 
+## React example
+
+```tsx
+import { IconSlot } from "@alexgorbatchev/shadcn";
+import { CheckIcon } from "lucide-react";
+
+export function Example() {
+  return (
+    <span className="flex items-start gap-1 text-sm">
+      <IconSlot pulse data-testid="slot">
+        <CheckIcon className="size-4" />
+      </IconSlot>
+      Saved, not sent
+    </span>
+  );
+}
+```
+
 ## Component props
 
 Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
@@ -31,6 +49,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   // The height of the slot, which matches the box of the text beside it: a whole line (`text`, the default), or the
   // capitals of one line (`cap`) beside text with `text-trim-cap` or `control-text-trim`.
   line?: IconSlotLine;
+  // Fades the icon in and out while work it stands for runs, such as saving. With reduced motion it stays dimmed.
+  pulse?: boolean;
   // Text size of the first line beside the icon, when the row itself does not set it.
   text?: IconSlotTextSize;
 }
@@ -66,5 +86,19 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           <span className="text-muted-foreground tabular-nums">{time}</span>
         </li>))}
     </ul>)
+}
+```
+
+### Pulsing
+
+```tsx
+{
+    args: { pulse: true },
+    render: (args) => (<span className="flex items-start gap-1 text-sm">
+      <IconSlot {...args} data-testid="slot">
+        <CheckIcon className="size-4"/>
+      </IconSlot>
+      Saved, not sent
+    </span>)
 }
 ```

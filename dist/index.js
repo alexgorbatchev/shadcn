@@ -52,6 +52,9 @@ import {
   useReducedMotion2,
   ThemeToggle2,
   AspectRatio2,
+  annotationMarkerVariants2,
+  AnnotationMarker2,
+  FocusTarget2,
   LoadState2,
   Avatar2,
   AvatarImage2,
@@ -175,6 +178,8 @@ import {
   AudioClipButton2,
   WeatherSummary2,
   WeatherForecast2,
+  pageBarVariants2,
+  PageBar2,
   PageHeader2,
   PanelHeader3,
   PageIntro2,
@@ -196,7 +201,7 @@ import {
   formatDuration2,
   formatBytes2,
   SelectionAction2
-} from "./chunk-4sskh0sk.js";
+} from "./chunk-v6m3hbbb.js";
 import {
   useCopy2,
   CopyButton2
@@ -379,7 +384,7 @@ import {
 } from "./chunk-7rb1cjs0.js";
 import {
   IconSlot2
-} from "./chunk-t52zjs20.js";
+} from "./chunk-fsemjvmp.js";
 import {
   formatDataLabel2,
   DataViewer2
@@ -506,7 +511,7 @@ import {
 } from "./chunk-tn5xkfd5.js";
 import {
   IconText2
-} from "./chunk-0rhqk965.js";
+} from "./chunk-gtnw2a5n.js";
 import"./chunk-5fcqm47c.js";
 import {
   useSidebar2,
@@ -560,7 +565,7 @@ import {
 } from "./chunk-ep969213.js";
 import {
   Text2
-} from "./chunk-xkmkng6z.js";
+} from "./chunk-p9p2zqfh.js";
 import"./chunk-paeyt5gz.js";
 import {
   claimAudioPlayback2,
@@ -603,6 +608,7 @@ export {
   AlertDialogTitle2 as AlertDialogTitle,
   AlertDialogTrigger2 as AlertDialogTrigger,
   AlertTitle2 as AlertTitle,
+  AnnotationMarker2 as AnnotationMarker,
   AppShell2 as AppShell,
   AppShellDock2 as AppShellDock,
   AppShellStickyColumn2 as AppShellStickyColumn,
@@ -761,6 +767,7 @@ export {
   FieldTitle2 as FieldTitle,
   FilterBar2 as FilterBar,
   FilterChip2 as FilterChip,
+  FocusTarget2 as FocusTarget,
   FormDialog2 as FormDialog,
   Grid2 as Grid,
   GridItem2 as GridItem,
@@ -872,6 +879,7 @@ export {
   Outline2 as Outline,
   OutlineItem2 as OutlineItem,
   OutlineSection2 as OutlineSection,
+  PageBar2 as PageBar,
   PageHeader2 as PageHeader,
   PageIntro2 as PageIntro,
   PageMessage2 as PageMessage,
@@ -1013,6 +1021,7 @@ export {
   WeatherForecast2 as WeatherForecast,
   WeatherSummary2 as WeatherSummary,
   WorkspaceSwitcher2 as WorkspaceSwitcher,
+  annotationMarkerVariants2 as annotationMarkerVariants,
   badgeVariants2 as badgeVariants,
   buttonGroupVariants2 as buttonGroupVariants,
   buttonVariants2 as buttonVariants,
@@ -1027,6 +1036,7 @@ export {
   formatRelativeTime2 as formatRelativeTime,
   markerVariants2 as markerVariants,
   navigationMenuTriggerStyle2 as navigationMenuTriggerStyle,
+  pageBarVariants2 as pageBarVariants,
   quoteVariants2 as quoteVariants,
   statusDotVariants2 as statusDotVariants,
   tabsListVariants2 as tabsListVariants,

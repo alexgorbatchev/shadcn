@@ -361,7 +361,7 @@ The oxlint rule `shadcn/icon-text` reports a flex or grid row that aligns an ico
 }
 ```
 
-An icon in `IconText` is as large as the text. Give it a size of its own with `size={14}` or a `size-*` class.
+An icon in `IconText` is as large as the text. Give it a size of its own with `size={14}` or a `size-*` class; `size={24}` is the icon library's default and counts as no size.
 
 The rule recognises `lucide-react` icons, components whose name ends in `Icon`, and values named `icon` or `glyph`. It accepts two exceptions:
 

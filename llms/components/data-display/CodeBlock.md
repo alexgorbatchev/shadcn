@@ -58,7 +58,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { "data-testid": "code" }
+    render: (args) => <CodeBlock {...args} data-testid="code"/>
 }
 ```
 
@@ -79,7 +79,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { "data-testid": "code", children: `https://example.com/${"segment".repeat(40)}` },
+    args: { children: `https://example.com/${"segment".repeat(40)}` },
+    render: (args) => <CodeBlock {...args} data-testid="code"/>,
     decorators: [
         (Story) => (<div data-testid="column" className="w-56">
         <Story />

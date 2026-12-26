@@ -12,12 +12,14 @@ type IconSlotProps = ComponentProps<"span"> & IDensityProps & {
     line?: IconSlotLine;
     /** As wide as the icon. By default a slot of a whole line is 16px wide, so icons of different sizes form a column. */
     fit?: boolean;
+    /** Fades the icon in and out while work it stands for runs, such as saving. With reduced motion it stays dimmed. */
+    pulse?: boolean;
 };
 /**
  * Centres an icon or state marker on the first line of the text beside it, however many lines follow. `IconText` places
  * its icons with it. Use it directly in a row or grid with more columns than an icon and a text, with `items-start`, or
  * `items-baseline` when the row mixes text sizes.
  */
-declare function IconSlot({ text, line, fit, density, className, ...props }: IconSlotProps): ReactElement;
+declare function IconSlot({ text, line, fit, pulse, density, className, ...props }: IconSlotProps): ReactElement;
 export { IconSlot };
 export type { IconSlotLine, IconSlotProps, IconSlotTextSize };

@@ -8,7 +8,7 @@ Source: src/components/stories/data-display/Item.stories.tsx
 ## Public imports
 
 ```tsx
-import { Button, Avatar, AvatarFallback, AvatarGroup, AvatarImage, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger, Item, ItemActions, ItemContent, ItemDescription, ItemFooter, ItemGroup, ItemHeader, ItemLink, ItemMedia, ItemSeparator, ItemTitle } from "@alexgorbatchev/shadcn";
+import { Button, ContextMenu, ContextMenuContent, ContextMenuItem, ContextMenuTrigger, Avatar, AvatarFallback, AvatarGroup, AvatarImage, DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuTrigger, Item, ItemActions, ItemContent, ItemDescription, ItemFooter, ItemGroup, ItemHeader, ItemLink, ItemMedia, ItemSeparator, ItemTitle } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -567,5 +567,26 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         </p>
       </div>);
     }
+}
+```
+
+### WithOpenMenu
+
+```tsx
+{
+    render: () => (<div className="flex w-72 flex-col gap-2">
+      {["Cache policy", "Release notes"].map((name) => (<ContextMenu key={name}>
+          <ContextMenuTrigger>
+            <Item variant="outline" size="xs" data-testid={name} render={<a href="#item"/>}>
+              <ItemContent>
+                <ItemTitle>{name}</ItemTitle>
+              </ItemContent>
+            </Item>
+          </ContextMenuTrigger>
+          <ContextMenuContent aria-label={`Manage ${name}`}>
+            <ContextMenuItem>Archive</ContextMenuItem>
+          </ContextMenuContent>
+        </ContextMenu>))}
+    </div>)
 }
 ```

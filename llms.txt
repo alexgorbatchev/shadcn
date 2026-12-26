@@ -341,6 +341,7 @@ Generated from the public package exports and Storybook sources.
 ## data-display
 
 - [AnalyticsChart](./llms/components/data-display/AnalyticsChart.md)
+- [AnnotationMarker](./llms/components/data-display/AnnotationMarker.md): AnnotationMarker marks a passage or an element from a layer above it, without touching the content. `text` tints a commented passage and draws a line under it, `tint` covers a whole element, `line` draws the line alone and `target` is the two-tone mark of a jump target. Place it with `box` in a positioned layer over the content; `color` takes an author's colour. `interactive` lets it take the pointer: it is hidden from assistive technology, so give the same action to a control people reach by keyboard. Use `ImageRegionMarker` for a region of an image.
 - [Avatar](./llms/components/data-display/Avatar.md)
 - [Badge](./llms/components/data-display/Badge.md)
 - [BarList](./llms/components/data-display/BarList.md)
@@ -466,6 +467,7 @@ Generated from the public package exports and Storybook sources.
 - [Container](./llms/components/layout/Container.md): Container centers a column with a maximum width: xs 20rem, sm 24rem, md 42rem, lg 64rem (default), xl 80rem, or full. `padding` uses the density-aware spacing tokens. For a centered single-column page such as sign-in, wrap it in a `Stack` with `height="min-viewport"`, `align="center"`, and `justify="center"`, and render the page landmark with `render={<main />}`.
 - [DashboardLayout](./llms/components/layout/DashboardLayout.md)
 - [Grid](./llms/components/layout/Grid.md): Grid lays out equal columns without consumer classes. `columns` is 1–6 or 12, or a viewport breakpoint map such as `{ base: 1, md: 2, xl: 4 }`. `minColumnWidth` (xs 8rem, sm 12rem, md 16rem, lg 22rem) instead fits as many columns as the grid's own width allows, which suits card grids inside panes of any size. `gap` defaults to the density-aware `panel` token. GridItem `span` (1–6 or `full`, optionally per breakpoint) widens a cell; `full` always spans every column. Both accept `render` for semantic elements such as `<ul />` and `<li />`.
+- [PageBar](./llms/components/layout/PageBar.md): PageBar is a bar across a page or a pane with a rule on one edge: a header, a strip that carries a notice, or a pinned footer. `layout` is `row` for one line of controls, `stack` for rows under each other and `block` for one child that owns its layout. `sticky` keeps it at the top or bottom of its scrolling container, over its own `surface`. Render a page's header as `render={<header />}`. Use `PageHeader` for a page's title, `PanelHeader` for a panel's and `ActionBar` for the status and actions that end a form.
 - [PageHeader](./llms/components/layout/PageHeader.md)
 - [PageIntro](./llms/components/layout/PageIntro.md)
 - [PanelHeader](./llms/components/layout/PanelHeader.md): A side panel or drawer header: one heading row with the title, an optional count and trailing icon buttons, and an optional action row beneath it.
@@ -497,6 +499,7 @@ Generated from the public package exports and Storybook sources.
 - [Command](./llms/components/navigation/Command.md)
 - [ContextMenu](./llms/components/navigation/ContextMenu.md)
 - [DropdownMenu](./llms/components/navigation/DropdownMenu.md)
+- [FocusTarget](./llms/components/navigation/FocusTarget.md): FocusTarget is content the app moves focus to, such as the message a link opens, so the next Tab and a screen reader continue from there. The Tab key skips it and it draws no focus ring, because nothing on it can be operated. Set `marked` to show where a jump landed with the two-tone mark. Pass `render` for a semantic element, such as `render={<li />}`.
 - [Menubar](./llms/components/navigation/Menubar.md)
 - [NavigationMenu](./llms/components/navigation/NavigationMenu.md)
 - [Outline](./llms/components/navigation/Outline.md): A list of a document's parts, each a button that goes to its part, grouped into titled sections.
