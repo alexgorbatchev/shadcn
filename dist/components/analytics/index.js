@@ -1,7 +1,7 @@
 import {
   AnalyticsContext,
   useAnalytics2
-} from "../../chunk-7ny0vyek.js";
+} from "../../chunk-r4m2rwnx.js";
 
 // src/components/analytics/AnalyticsProvider.tsx
 import { useContext, useLayoutEffect, useRef } from "react";

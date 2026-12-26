@@ -4,20 +4,20 @@ import {
 import {
   useElementSize
 } from "../../chunk-fecmzpgx.js";
-import"../../chunk-7ny0vyek.js";
-import"../../chunk-8ssktt4b.js";
+import"../../chunk-r4m2rwnx.js";
+import"../../chunk-sngtcwn2.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-x90xmrba.js";
+import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-s38pbnez.js";
+} from "../../chunk-6n9kxzc2.js";
 import {
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "../../chunk-ram91m40.js";
+} from "../../chunk-sc3ys0w4.js";
 import {
   ThemeContext
 } from "../../chunk-4hak4t09.js";
@@ -35,7 +35,7 @@ import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-t57e5xwt.js";
+} from "../../chunk-9zqa9pak.js";
 import {
   FramedImage2
 } from "../../chunk-pbrnzbzh.js";
@@ -48,11 +48,11 @@ import {
   DialogHeader2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-k8en0hy4.js";
+} from "../../chunk-h5w41x4c.js";
 import {
   Switch2
-} from "../../chunk-9e9k8e6n.js";
-import"../../chunk-5mydsjp3.js";
+} from "../../chunk-1tjqar6p.js";
+import"../../chunk-7rgee5rs.js";
 
 // src/components/image-viewer/ImageViewer.tsx
 import { useControlled } from "@base-ui/utils/useControlled";
