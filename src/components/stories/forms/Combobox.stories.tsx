@@ -613,7 +613,7 @@ export const CompactMultiple: Story = {
     await userEvent.type(input, "Deno");
     const body = within(canvasElement.ownerDocument.body);
     const option = await body.findByRole("option", { name: "Deno" });
-    await expect(option).toBeVisible();
+    await waitFor(() => expect(option).toBeVisible());
     await userEvent.keyboard("{ArrowDown}");
     await waitFor(() => expect(input).toHaveAttribute("aria-activedescendant", option.id));
     const style = getComputedStyle(option);
