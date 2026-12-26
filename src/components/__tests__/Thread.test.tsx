@@ -262,6 +262,8 @@ function contrast(first: number, second: number): number {
 
 /** Sample the painted top centre of the composer, including the surrounding surface. */
 async function composerEdge(root: Element, shell: Element): Promise<{ border: number; ring: number }> {
+  // Sample the settled border and its outer pixel in the same frame.
+  for (const animation of shell.getAnimations()) animation.finish();
   const image = new Image();
   image.src = `data:image/png;base64,${await page.screenshot({ element: root, save: false })}`;
   await image.decode();
@@ -304,17 +306,17 @@ test.each(combinations)(
     const resting = await composerEdge(root, shell);
     await userEvent.keyboard("{Tab}");
     await expect.element(input).toHaveFocus();
-    await expect.poll(() => composerEdge(root, shell).then(({ ring }) => ring)).toBeGreaterThanOrEqual(3);
     const focused = await composerEdge(root, shell);
     await userEvent.keyboard("{Tab}");
     await expect.element(screen.getByRole("button", { name: "Add Attachment" })).toHaveFocus();
-    await expect.poll(() => composerEdge(root, shell).then(({ ring }) => ring)).toBeLessThan(1.1);
     const toolbar = await composerEdge(root, shell);
     console.info(
       `composer ${preset}/${mode} rest=${resting.border.toFixed(2)} focus=${focused.border.toFixed(2)}/${focused.ring.toFixed(2)} toolbar=${toolbar.border.toFixed(2)}`,
     );
     expect(resting.border).toBeGreaterThanOrEqual(3);
     expect(focused.border).toBeGreaterThanOrEqual(3);
+    expect(focused.ring).toBeGreaterThanOrEqual(3);
     expect(toolbar.border).toBeGreaterThanOrEqual(3);
+    expect(toolbar.ring).toBeLessThan(1.1);
   },
 );
