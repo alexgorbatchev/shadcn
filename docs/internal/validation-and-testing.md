@@ -22,7 +22,7 @@ Standing test-runner, browser environment, coverage, regression, package-verific
 
 - `just check` verifies compilation, builds, and focused validation (including a browser smoke check of the built standalone preview); run `just test` for the ordinary suites and `just test-coverage` for runtime coverage, and report exclusions and coverage failures.
 - Scope Storybook plays with CLI file filters and `--testNamePattern`; unmatched selections fail.
-- The Storybook preview measures every icon after each story in every suite and fails when one is more than 1px off the first line of its text. `src/testing/__tests__/` runs the same check over each component that places icons, in every density and with labels that wrap; add a component there when it starts to place an icon beside a text. Test the static rule in `lint/__tests__/` (`just test-lint-rules`).
+- The Storybook preview measures every icon after each story in every suite and fails when one is more than 1px off the first line of its text. `src/testing/__tests__/` runs the same check over each component that places icons, in every density and with labels that wrap; add a component there when it starts to place an icon beside a text. Test the static rules in `lint/__tests__/` (`just test-lint-rules`).
 - Match reduced-motion selector specificity to state-dependent animation rules and validate using native browser preference emulation (`just test-reduced-motion`).
 
 ## Coverage and regression discipline

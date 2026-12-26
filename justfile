@@ -67,7 +67,7 @@ typecheck:
 lint: lint-source fmt-check unused
 
 lint-source:
-    bun run oxlint --deny-warnings src lint .storybook scripts cli templates/prototype/src templates/prototype/vite.config.ts
+    bun lint --no-script src lint .storybook scripts cli templates/prototype/src templates/prototype/vite.config.ts
 
 test-lint-rules:
     bun test ./lint

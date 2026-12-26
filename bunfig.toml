@@ -1,0 +1,11 @@
+[lint]
+plugins = ["./lint/index.ts"]
+denyWarnings = true
+
+[lint.rules]
+"shadcn/icon-text" = "error"
+
+[[lint.overrides]]
+# These tests render misplaced icons on purpose, to prove that the browser check reports them.
+files = ["src/testing/__tests__/**"]
+rules = { "shadcn/icon-text" = "off" }

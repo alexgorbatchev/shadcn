@@ -10,9 +10,28 @@ interface ILintReport {
 }
 
 const consumerRoot = await createTestDirectory("lint-consumer");
-const config = {
-  jsPlugins: [{ name: "shadcn", specifier: "@alexgorbatchev/shadcn/oxlint" }],
-  rules: { "shadcn/icon-text": "error" },
+const rules = { "shadcn/icon-text": "error", "shadcn/no-hand-styling": "error" };
+const oxlintConfig = { jsPlugins: [{ name: "shadcn", specifier: "@alexgorbatchev/shadcn/oxlint" }], rules };
+const bunConfig = `[lint]
+plugins = ["@alexgorbatchev/shadcn/oxlint"]
+[lint.rules]
+${Object.entries(rules)
+  .map(([name, severity]) => `"${name}" = "${severity}"`)
+  .join("\n")}
+`;
+// The scratch directory is git-ignored, which both linters would skip. `bun lint` would also load a file named
+// `.oxlintrc.json`, and the plugin twice.
+const LINTERS = {
+  "bun lint": [process.execPath, "lint", "--no-script", "--no-ignore", "--format", "json"],
+  oxlint: [
+    "node",
+    resolve("node_modules/oxlint/bin/oxlint"),
+    "--config",
+    "oxlint.json",
+    "--no-ignore",
+    "--format",
+    "json",
+  ],
 };
 const icon = 'import { CheckIcon } from "lucide-react";\n';
 
@@ -23,10 +42,15 @@ beforeAll(async () => {
     ...[...files].map(([path, file]) =>
       Bun.write(`${consumerRoot}/node_modules/@alexgorbatchev/shadcn/${path.replace(/^package\//, "")}`, file),
     ),
-    Bun.write(`${consumerRoot}/.oxlintrc.json`, JSON.stringify(config)),
+    Bun.write(`${consumerRoot}/oxlint.json`, JSON.stringify(oxlintConfig)),
+    Bun.write(`${consumerRoot}/bunfig.toml`, bunConfig),
     Bun.write(
       `${consumerRoot}/manual.tsx`,
       `${icon}export const Row = () => <p className="flex items-center"><CheckIcon />Saved</p>;\n`,
+    ),
+    Bun.write(
+      `${consumerRoot}/styled.tsx`,
+      `export const Bar = () => <header className="flex border-b">Saved</header>;\n`,
     ),
     Bun.write(
       `${consumerRoot}/owned.tsx`,
@@ -36,16 +60,19 @@ beforeAll(async () => {
 }, 30_000);
 afterAll(() => rm(consumerRoot, { recursive: true, force: true }));
 
-function lint(file: string): string[] {
-  // The scratch directory is git-ignored, which oxlint would skip.
-  const oxlint = resolve("node_modules/oxlint/bin/oxlint");
-  const { stdout } = Bun.spawnSync(["node", oxlint, "--no-ignore", "--format", "json", file], { cwd: consumerRoot });
+function lint(command: string[], file: string): string[] {
+  const { stdout } = Bun.spawnSync([...command, file], { cwd: consumerRoot });
   const report: ILintReport = JSON.parse(stdout.toString());
   expect(report.number_of_files).toBe(1);
   return report.diagnostics.map(({ code }) => code);
 }
 
-test("the packed lint plugin rejects a hand-made icon row and accepts IconText without other packages", () => {
-  expect(lint("manual.tsx")).toEqual(["shadcn(icon-text)"]);
-  expect(lint("owned.tsx")).toEqual([]);
-}, 30_000);
+test.each(Object.entries(LINTERS))(
+  "the packed lint plugin runs in %s without other packages",
+  (_name, command) => {
+    expect(lint(command, "manual.tsx")).toEqual(["shadcn(icon-text)"]);
+    expect(lint(command, "styled.tsx")).toEqual(["shadcn(no-hand-styling)"]);
+    expect(lint(command, "owned.tsx")).toEqual([]);
+  },
+  30_000,
+);

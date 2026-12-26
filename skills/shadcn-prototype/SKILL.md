@@ -10,7 +10,7 @@ metadata:
 
 # Local React prototypes
 
-Run `bunx --bun --package @alexgorbatchev/shadcn shadcn-prototype <args>` with Bun 1.4.2, or `bun node_modules/.bin/shadcn-prototype` from an installed consumer.
+Run `bunx --bun --package @alexgorbatchev/shadcn shadcn-prototype <args>` with Bun 1.5.0, or `bun node_modules/.bin/shadcn-prototype` from an installed consumer.
 
 ## Workflow
 

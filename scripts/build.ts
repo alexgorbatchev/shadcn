@@ -8,7 +8,7 @@ import { writeTailwindSources } from "./writeTailwindSources";
 
 const PATCHED_PEERS = ["@shadcn/react", "sonner", "input-otp", "@headless-tree/core", "@headless-tree/react"];
 
-// The lint plugin runs in oxlint, not in an application, so it is built on its own.
+// The lint plugin runs in a linter, not in an application, so it is built on its own.
 const { "./oxlint": lintPlugin, ...applicationExports } = manifest.exports;
 
 const entrypoints = await Promise.all(

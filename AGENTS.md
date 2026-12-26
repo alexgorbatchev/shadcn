@@ -9,7 +9,7 @@ Load the owning guide before modifying or operating the affected subsystem:
 - Components, hooks, theme CSS, public entry points, or stories under `src/`: read [src/AGENTS.md](./src/AGENTS.md).
 - Storybook configuration, Vite/Vitest configs, preview plugins, Docs theming, or `devhost.toml` preview routing: read [.storybook/AGENTS.md](./.storybook/AGENTS.md).
 - `shadcn-prototype` CLI (`cli/`), workspace template (`templates/prototype/`), or `skills/shadcn-prototype/`: read [cli/AGENTS.md](./cli/AGENTS.md).
-- Oxlint plugin under `lint/` or the exported browser checks under `src/testing/`: read [packaging and build contracts](./docs/internal/packaging-and-build.md) and [validation and testing contracts](./docs/internal/validation-and-testing.md).
+- Lint plugin under `lint/` or the exported browser checks under `src/testing/`: read [packaging and build contracts](./docs/internal/packaging-and-build.md) and [validation and testing contracts](./docs/internal/validation-and-testing.md).
 - Build, LLM docs, validation/test runners, site builder, or snapshot gallery under `scripts/`: read [scripts/AGENTS.md](./scripts/AGENTS.md).
 - Component visuals, layout, scrolling, portals, themes, presets, density, focus, contrast, or pointer effects: read [design contracts](./docs/internal/design-contracts.md).
 - Public exports, peer/patched dependencies, `tsconfig.json`, bundling, toolchain (`tsc`/`tsc6`/`ts-unused`), or LLM docs generation: read [packaging and build contracts](./docs/internal/packaging-and-build.md).
@@ -47,7 +47,7 @@ Load the owning guide before modifying or operating the affected subsystem:
 
 ## Development Setup
 
-- Run commands from this standalone repository, not from the sibling devhost checkout. Use Bun 1.4.2 as declared in `package.json`; `just` is required for validation and packaging recipes.
+- Run commands from this standalone repository, not from the sibling devhost checkout. Use Bun 1.5.0 as declared in `package.json`; `just` is required for validation and packaging recipes.
 - TypeScript 7 (`@typescript/native`) owns `tsc`; `typescript` aliases `@typescript/typescript6` (CLI `node_modules/typescript/bin/tsc6`; `node_modules/typescript/bin/tsc` does not exist). `ts-unused` runs on native Node 24/26, never through Bun. See [packaging and build contracts](./docs/internal/packaging-and-build.md) for toolchain and dependency rules.
 - Keep the single `bun.lock` in sync with manifest changes. `just check` and package verification require npm and Playwright Chromium; the full native suite also requires WebKit. See [validation and testing contracts](./docs/internal/validation-and-testing.md) for Linux browser dependencies, CI image, and exact npm release-qualification requirements.
 - For routed preview prerequisites and hostname configuration, see [README.md](./README.md#devhost-preview). Direct Storybook preview needs no devhost service. Share previews as devhost HTTPS URLs started with `just run`; never share IP addresses or loopback ports, and keep private hostnames out of the repository.
