@@ -1065,27 +1065,71 @@ test("phone comparison controls share their right inset without clipping a label
   const page = await browser.newPage({ viewport: { width: 320, height: 844 }, reducedMotion: "reduce" });
   page.setDefaultTimeout(8000);
   try {
-    await page.goto(
-      `${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-data-display-imagecomparison--docs`,
-    );
-    const controls = page.locator(".docs-story").first().getByRole("group", { name: "Comparison controls" });
-    await controls.getByRole("button", { name: "Hold to show before" }).waitFor();
-    await page.evaluate(() => document.fonts.ready);
-    const edges = await controls.evaluate((group) =>
-      [...group.querySelectorAll("button:last-child")].map((button) => ({
-        end: group.getBoundingClientRect().right - button.getBoundingClientRect().right,
-        overflow: button.scrollWidth - button.clientWidth,
-      })),
-    );
-    expect(edges.length).toBeGreaterThanOrEqual(4);
-    for (const edge of edges) {
-      expect(edge.end).toBeGreaterThanOrEqual(7.5);
-      expect(edge.overflow).toBeLessThanOrEqual(1);
+    for (const density of ["comfortable", "compact", "touch"]) {
+      await page.goto(
+        `${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-data-display-imagecomparison--docs&globals=density:${density}`,
+      );
+      const controls = page.locator(".docs-story").first().getByRole("group", { name: "Comparison controls" });
+      await controls.getByRole("button", { name: "Hold to show before" }).waitFor();
+      for (const width of [320, 348]) {
+        await page.setViewportSize({ width, height: 844 });
+        const edges = await controls.evaluate(async (group) => {
+          await document.fonts.ready;
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          return [...group.querySelectorAll("button:last-child")].map((button) => {
+            const text = document.createRange();
+            text.selectNodeContents(button);
+            const rect = button.getBoundingClientRect();
+            return {
+              end: group.getBoundingClientRect().right - rect.right,
+              overflow: button.scrollWidth - button.clientWidth,
+              clipped: text.getBoundingClientRect().height > rect.height + 1,
+            };
+          });
+        });
+        expect(edges.length).toBeGreaterThanOrEqual(4);
+        for (const edge of edges) {
+          expect(Math.abs(edge.end - 8)).toBeLessThanOrEqual(0.5);
+          expect(edge.overflow).toBeLessThanOrEqual(1);
+          expect(edge.clipped).toBe(false);
+        }
+      }
     }
   } finally {
     await page.close();
   }
-}, 20_000);
+}, 30_000);
+
+test("Docs describes theme and storage defaults without printing their implementations", async () => {
+  assert(browser);
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  page.setDefaultTimeout(8000);
+  try {
+    for (const [component, property, summary] of [
+      ["assistant-ui-elements-code-diffs-shikihighlighter", "theme", "Theme tokens"],
+      ["layout-splitview", "storage", "Local storage"],
+    ] as const) {
+      await page.goto(`${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-${component}--docs`);
+      const row = page
+        .locator(".docblock-argstable tbody tr")
+        .filter({
+          has: page.locator("td:first-child", { hasText: new RegExp(`^${property}$`, "i") }),
+        })
+        .first();
+      await row.waitFor();
+      await page.evaluate(() => document.fonts.ready);
+      for (const width of [320, 1152]) {
+        await page.setViewportSize({ width, height: 844 });
+        const cell = row.getByRole("cell").nth(2);
+        expect(await cell.evaluate((el) => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+        expect((await cell.innerText()).trim()).toBe(summary);
+        expect(await row.evaluate((element) => element.getBoundingClientRect().height)).toBeLessThan(200);
+      }
+    }
+  } finally {
+    await page.close();
+  }
+}, 25_000);
 
 test("Docs keeps wide controls inside the table on small and large screens", async () => {
   if (!browser) throw new Error("Preview browser was not started");

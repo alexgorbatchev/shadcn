@@ -131,6 +131,11 @@
   min-width: 17rem;
 }
 
+/* Storybook gives the default value a 100px minimum even when its column is narrower. */
+#storybook-docs .docblock-argstable td:nth-child(3) > div {
+  min-width: 0;
+}
+
 #storybook-docs .docblock-argstable td:nth-child(2) code {
   display: inline;
   white-space: normal;
@@ -159,7 +164,7 @@
     --name-col: clamp(10rem, 47cqi, 10.25rem);
     --description-col: max(7.875rem, 100cqi - var(--name-col) - 3px);
     --value-cols: clamp(16rem, 100cqi - 4px, 20rem);
-    --default-col: clamp(4rem, 100cqi - 15.25rem, 6rem);
+    --default-col: clamp(4.75rem, 100cqi - 15.25rem, 6rem);
     width: calc(var(--name-col) + var(--description-col) + var(--value-cols));
     min-width: 0;
     table-layout: fixed;
@@ -258,9 +263,11 @@
   #storybook-docs .docblock-argstable :is(td, th):nth-child(2) {
     padding-inline: 0.25rem;
   }
+  #storybook-docs .docblock-argstable td:nth-child(3) span,
   #storybook-docs .docblock-argstable td:nth-child(2) span[class] {
     padding-inline: 0.125rem;
   }
+  #storybook-docs .docblock-argstable td:nth-child(3) span,
   #storybook-docs .docblock-argstable td:nth-child(2) :is(code, span[class]) {
     font-size: 0.6875rem;
   }

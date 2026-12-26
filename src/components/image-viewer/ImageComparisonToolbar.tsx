@@ -101,10 +101,11 @@ const tightControlClasses =
   "in-data-[density=touch]:@max-md:[--ag-control-gap:6px] in-data-[density=touch]:@max-md:[--ag-control-x:10px]";
 // On a phone a segmented control fills its line, sharing the extra width so its longest option still fits.
 const segmentClasses = cn("w-full *:grow @md:w-fit @md:*:grow-0", tightControlClasses);
-// The modes need 322px with their icons and the zoom pair nearly as much; on a narrower stage their labels keep the line.
+// Drop icons first, then wrap large labels within equally tall segments on the narrowest stages.
 const iconSegmentClasses = cn(
   segmentClasses,
-  "@max-[16rem]:*:[--ag-control-x:6px]! @max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden",
+  "@max-[18rem]:*:[--ag-control-x:6px]! @max-[20.25rem]:*:ps-control-x! @max-[20.25rem]:[&_[data-icon]]:hidden",
+  "@max-[18rem]:*:h-auto @max-[18rem]:*:min-h-[max(1.625rem,var(--spacing-control-sm))] @max-[18rem]:*:min-w-min @max-[18rem]:*:shrink @max-[18rem]:*:self-stretch @max-[18rem]:*:py-1 @max-[18rem]:*:text-balance @max-[18rem]:*:whitespace-normal",
 );
 // A small button's own gap is narrower than a segment's; the controls stand side by side, so they share the wider one.
 const buttonClasses = cn("grow gap-control-gap @md:grow-0", tightControlClasses);

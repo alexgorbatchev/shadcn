@@ -35,6 +35,12 @@ function createLayoutStorage(onSave?: () => void): LayoutStorage {
 const meta: Meta<typeof SplitView> = {
   title: "@alexgorbatchev/shadcn/components/layout/SplitView",
   component: SplitView,
+  argTypes: {
+    storage: {
+      description: "Saves panel sizes to localStorage when available.",
+      table: { defaultValue: { summary: "Local storage" } },
+    },
+  },
   tags: ["autodocs", "test", "wide"],
   args: {
     sidebarLabel: "Navigation",

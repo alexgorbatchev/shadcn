@@ -5,6 +5,12 @@ import { ShikiHighlighter } from "../../../../assistant-ui/elements/ShikiHighlig
 import { fixture_reviewLanguage, fixture_reviewLanguageLoader } from "../fixtures/highlighter.js";
 const meta: Meta<typeof ShikiHighlighter> = {
   component: ShikiHighlighter,
+  argTypes: {
+    theme: {
+      description: "Syntax colors follow the active theme by default.",
+      table: { defaultValue: { summary: "Theme tokens" } },
+    },
+  },
   render: (args) => <ShikiHighlighter {...args} />,
   title: "@alexgorbatchev/shadcn/components/assistant-ui/elements/code-diffs/ShikiHighlighter",
   tags: ["autodocs", "test"],
