@@ -1551,6 +1551,7 @@
       [data-slot="icon-text-icon"],
       [data-slot="kbd"],
       [data-slot="kbd-group"],
+      [data-slot="item-link"],
       [data-slot="spinner"],
       [data-slot="badge"],
       [data-slot="status-dot"],
@@ -1582,6 +1583,22 @@
     &[class*="line-clamp-"] {
       text-box: trim-both cap text;
     }
+  }
+}
+
+/* Centres the icons that are direct children of a row or grid on the first line of the text beside them, however many
+   lines follow, for a component that takes its icon among its children. Everything else uses IconText or IconSlot. A row
+   whose first line is taller than its text, such as a menu row, sets --icon-line to that height. */
+@utility icon-first-line {
+  & > svg,
+  & > [data-slot="badge"],
+  & > [data-slot="kbd"] {
+    position: relative;
+    top: calc(var(--icon-line, 1lh) / 2);
+    translate: 0 -50%;
+    align-self: flex-start;
+    /* An icon taller than the line never makes the line taller. */
+    margin-block-end: -2rem;
   }
 }
 

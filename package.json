@@ -1,6 +1,6 @@
 {
   "name": "@alexgorbatchev/shadcn",
-  "version": "0.0.264",
+  "version": "0.0.265",
   "description": "Sharp, monospace React components with compact, comfortable, and touch densities.",
   "homepage": "https://alexgorbatchev.github.io/shadcn/",
   "license": "MIT",
@@ -34,6 +34,14 @@
     "./typeset.css": "./dist/typeset.css",
     "./fonts.css": "./dist/fonts.css",
     "./sources/*.css": "./dist/sources/*.css",
+    "./oxlint": {
+      "types": "./dist/oxlint.d.ts",
+      "import": "./dist/oxlint.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    },
     "./chart": {
       "types": "./dist/components/chart/index.d.ts",
       "import": "./dist/components/chart/index.js"
@@ -1099,6 +1107,7 @@
     "@hookform/resolvers": "7.0.29",
     "@json-render/core": "0.24.0",
     "@json-render/react": "0.24.0",
+    "@oxlint/plugins": "1.99.0",
     "@playwright/test": "1.66.1",
     "@shadcn/react": "0.3.1",
     "@storybook/addon-a11y": "^11.1.0",

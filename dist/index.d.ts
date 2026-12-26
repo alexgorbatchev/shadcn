@@ -143,6 +143,8 @@ export type { ContainerProps } from "./components/Container.js";
 export type { ContainerWidth, GridAlign, GridColumns, GridMinColumnWidth, GridSpan, LayoutBreakpoint, LayoutHeight, LayoutSpacing, ResponsiveValue, StackAlign, StackDirection, StackJustify, } from "./layout/types.js";
 export { Text } from "./components/Text.js";
 export type { TextLines, TextProps, TextSize, TextTone, TextWeight } from "./components/Text.js";
+export { IconSlot } from "./components/IconSlot.js";
+export type { IconSlotLine, IconSlotProps, IconSlotTextSize } from "./components/IconSlot.js";
 export { IconText } from "./components/IconText.js";
 export type { IconTextAlign, IconTextGap, IconTextProps } from "./components/IconText.js";
 export type { TextAlign } from "./typography/types.js";

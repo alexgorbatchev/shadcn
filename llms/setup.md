@@ -348,6 +348,34 @@ Override tokens after the theme imports. This example uses the existing success 
 }
 ```
 
+# Icon and text alignment
+
+`IconText` puts an icon beside a text and keeps it on the first line when the text wraps. Use `IconSlot` for the icon of a row with more columns. Two checks keep an application on them.
+
+The oxlint rule `shadcn/icon-text` reports a flex or grid row that aligns an icon with a text by hand, and an icon moved with a margin or an offset. Add it to `.oxlintrc.json`:
+
+```json
+{
+  "jsPlugins": [{ "name": "shadcn", "specifier": "@alexgorbatchev/shadcn/oxlint" }],
+  "rules": { "shadcn/icon-text": "error" }
+}
+```
+
+The rule recognises `lucide-react` icons, components whose name ends in `Icon`, and values named `icon` or `glyph`. It accepts two exceptions:
+
+- To centre an icon on a whole block of text, write `<IconText align="center">`.
+- To leave out a picture whose name ends in `Icon`, such as a coin logo, list it: `["error", { "media": ["CoinIcon"] }]`.
+
+`assertIconAlignment` measures the rendered page, in any browser test with your real styles. It throws when an icon is more than 1px off the first line of its text:
+
+```ts
+import { assertIconAlignment } from "@alexgorbatchev/shadcn/testing";
+
+assertIconAlignment(document.body);
+```
+
+Pass `{ ignore: "<selector>" }` to leave out a layout that centres a picture on purpose, or `{ tolerance: 2 }` to accept a larger distance. `findMisalignedIcons` returns the same findings as a list.
+
 # Local React Prototypes
 
 The package includes `shadcn-prototype`, a local runner for editable React mockups. Its generated workspace includes a preview host and complete dashboard, editable project directory, and settings recipes. Helpers and sample data are included; the recipes do not import Storybook files.

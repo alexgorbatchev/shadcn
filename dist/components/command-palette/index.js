@@ -1,7 +1,10 @@
-import"../../chunk-xgxrckbs.js";
 import {
   cn2
 } from "../../chunk-sz57pn6b.js";
+import {
+  IconSlot2
+} from "../../chunk-kmx549f5.js";
+import"../../chunk-xgxrckbs.js";
 import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import"../../chunk-311evavt.js";
@@ -10,13 +13,13 @@ import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-6n9kxzc2.js";
-import"../../chunk-h5w41x4c.js";
+} from "../../chunk-yscdz662.js";
+import"../../chunk-jdc2mrsd.js";
 import"../../chunk-np94mjw0.js";
 import"../../chunk-gthhk560.js";
 import"../../chunk-matp54pw.js";
 import"../../chunk-15kgb7k8.js";
-import"../../chunk-b5xeea1h.js";
+import"../../chunk-pwpq40nx.js";
 import {
   Command2,
   CommandDialog2,
@@ -26,10 +29,11 @@ import {
   CommandGroup2,
   CommandItem2,
   CommandShortcut2
-} from "../../chunk-p2h18pj2.js";
+} from "../../chunk-qpx94jgk.js";
+import"../../chunk-y9s4gxsg.js";
 import {
   Text2
-} from "../../chunk-e6b0shs6.js";
+} from "../../chunk-j85t7nyv.js";
 import {
   UNGROUPED_HEADING,
   getAriaShortcuts,
@@ -57,9 +61,11 @@ function PaletteItemContent({ item, icon }) {
     className: "flex min-w-0 flex-1 flex-col",
     children: [
       /* @__PURE__ */ jsxs("span", {
-        className: "flex min-w-0 items-center gap-control-gap",
+        className: "flex min-w-0 items-start gap-control-gap",
         children: [
-          icon,
+          icon && /* @__PURE__ */ jsx(IconSlot2, {
+            children: icon
+          }),
           /* @__PURE__ */ jsxs("span", {
             className: "truncate",
             children: [
@@ -70,9 +76,11 @@ function PaletteItemContent({ item, icon }) {
                     children: [
                       parentLabel,
                       " ",
-                      /* @__PURE__ */ jsx(ChevronRightIcon, {
-                        "aria-hidden": true,
-                        className: "inline-block size-4 align-[calc(0.5cap-0.5rem)] rtl:rotate-180"
+                      /* @__PURE__ */ jsx(IconSlot2, {
+                        children: /* @__PURE__ */ jsx(ChevronRightIcon, {
+                          "aria-hidden": true,
+                          className: "size-4 rtl:rotate-180"
+                        })
                       })
                     ]
                   }),

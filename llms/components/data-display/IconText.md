@@ -37,6 +37,9 @@ Selected props defined by the package. Consult the public TypeScript declaration
   gap?: IconTextGap;
   // Render as `inline-flex` (default) instead of block `flex`.
   inline?: boolean;
+  // The height of a line: the capitals of the text (`cap`, the default), which suits a control with its own padding, or
+  // the whole line (`text`), which keeps the ordinary spacing to the text above and below.
+  line?: IconSlotLine;
   // Leading icon or visual optically aligned with the text.
   startEnhancer?: ReactNode;
   // Keep the text on one line and end overflowing text with an ellipsis; otherwise long words wrap.
@@ -112,6 +115,23 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         A longer item label that wraps across two lines while keeping both leading and trailing icons aligned to line 1
       </IconText>
     </div>)
+}
+```
+
+### FullLineHeight
+
+```tsx
+{
+    args: {
+        line: "text",
+        startEnhancer: <InfoIcon aria-hidden="true"/>,
+        children: "A note between two paragraphs keeps their line spacing, and its icon stays on the first line.",
+    },
+    decorators: [
+        (Story) => (<div className="w-64 text-sm">
+        <Story />
+      </div>),
+    ]
 }
 ```
 

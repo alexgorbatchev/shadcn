@@ -2,7 +2,7 @@ import type { ReactElement, ReactNode } from "react";
 import { useRender } from "@base-ui/react/use-render";
 import type { Density, IDensityProps } from "../density/types.js";
 import type { TextAlign } from "../typography/types.js";
-import type { IconTextAlign } from "./IconText.js";
+import { type IconTextAlign } from "./IconText.js";
 type TextSize = "xs" | "sm" | "base" | "lg";
 type TextTone = "default" | "muted" | "faint" | "primary" | "success" | "warning" | "destructive";
 type TextWeight = "normal" | "medium" | "semibold";

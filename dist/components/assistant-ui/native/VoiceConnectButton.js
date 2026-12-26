@@ -5,10 +5,10 @@ import"../../../chunk-311evavt.js";
 import"../../../chunk-e6hk39ev.js";
 import"../../../chunk-y27kesza.js";
 import"../../../chunk-jpvw9xqy.js";
-import"../../../chunk-6n9kxzc2.js";
+import"../../../chunk-yscdz662.js";
 import {
   VoiceConnectButton2
-} from "../../../chunk-09n57s16.js";
+} from "../../../chunk-nxjxtn4g.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   VoiceConnectButton2 as VoiceConnectButton
