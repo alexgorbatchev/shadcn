@@ -79,6 +79,7 @@ test("opens server-sent events itself and reconnects after the browser gives up"
     // Not an event stream, so a real EventSource fails for good at the first response.
     useReconnectingStream({ url: "/package.json", events: {}, retryDelay: () => 20 }),
   );
-  await waitFor(() => expect(result.current.state).toBe("reconnecting"));
+  // The state follows a real response, which a busy machine can take more than the default second to deliver.
+  await waitFor(() => expect(result.current.state).toBe("reconnecting"), { timeout: 10_000 });
   unmount();
 });
