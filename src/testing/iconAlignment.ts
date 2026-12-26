@@ -32,6 +32,8 @@ const CENTRED =
 /** Controls that stand in the row beside a text, not in its line. */
 const CONTROL =
   "button, a, input, select, textarea, summary, [role=button], [role=checkbox], [role=radio], [role=switch]";
+/** Controls whose label is not the text of an icon outside them. A link is left out: it is often the text of a row. */
+const LABELLED_CONTROL = "button, select, textarea, [role=button]";
 
 function isShown(element: Element): boolean {
   return element.checkVisibility({ opacityProperty: true, visibilityProperty: true });
@@ -97,7 +99,10 @@ function findTextBeside(icon: Element, root: Element): ITextLine[] {
         })
         .filter(({ isBeside }) => isBeside)
         .sort((first, second) => first.distance - second.distance);
-      return beside[0]?.lines ?? [];
+      return (beside[0]?.lines ?? []).filter(({ node }) => {
+        const control = node.parentElement?.closest(LABELLED_CONTROL);
+        return !control || control.contains(icon);
+      });
     }
     if (outer === root || outer.matches(CONTROL)) return [];
   }

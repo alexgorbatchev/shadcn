@@ -186,6 +186,27 @@ test("a tilted picture is left out, a turned icon is not", () => {
   expect([upright, turned, transformed]).toEqual([1, 0, 0]);
 });
 
+test("the label of a separate button is not the text of an icon, the label of a link is", () => {
+  const { container } = render(
+    <>
+      <div className="flex items-start gap-2 text-sm">
+        <CheckIcon size={12} />
+        <button type="button" className="pt-1.5">
+          {LABELS.short}
+        </button>
+      </div>
+      <div className="flex items-start gap-2 text-sm">
+        <CheckIcon size={12} />
+        <a href="#top" className="pt-1.5">
+          {LABELS.short}
+        </a>
+      </div>
+    </>,
+  );
+  const [button, link] = [...container.children].map((child) => findMisalignedIcons(child).length);
+  expect([button, link]).toEqual([0, 1]);
+});
+
 test("a control around the text sets the size of its icons", () => {
   const { container } = render(
     <Button size="content">
