@@ -95,3 +95,24 @@ export const NothingToExpand: Story = {
 };
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };
 export const DarkTheme: Story = { ...Default, globals: { theme: "dark" }, play: Default.play };
+
+export const Narrow: Story = {
+  ...Default,
+  args: { ...Default.args, label: "Inspect service 1", meta: "explorer", state: "done" },
+  globals: { density: "touch" },
+  render: (args) => (
+    <div className="w-54 max-w-full">
+      <TaskCard {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const header = canvas.getByRole("button", { name: /Inspect service 1/ });
+    const name = canvas.getByText("Inspect service 1");
+    await expect(name.scrollWidth).toBeLessThanOrEqual(name.clientWidth + 1);
+    await expect(name.clientHeight).toBeLessThanOrEqual(2 * parseFloat(getComputedStyle(name).lineHeight) + 1);
+    await expect(header.scrollWidth).toBeLessThanOrEqual(header.clientWidth + 1);
+    await userEvent.click(header);
+    await expect(canvas.getByText("Read package manifests")).toBeVisible();
+  },
+};

@@ -55,7 +55,7 @@ export function TaskCard({
       {...props}
     >
       <PanelHeader component="TaskCard" isOpen={isOpen} onToggle={canToggle ? toggle : undefined}>
-        <span className="flex min-w-0 flex-1 items-baseline gap-2.5">
+        <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
           <RowIcon>
             <TaskStateIcon state={state} />
           </RowIcon>
