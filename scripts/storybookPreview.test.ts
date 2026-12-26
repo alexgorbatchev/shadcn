@@ -1131,6 +1131,56 @@ test("Docs describes theme and storage defaults without printing their implement
   }
 }, 25_000);
 
+test("Docs keeps icon defaults and their expanded code clear of neighboring controls", async () => {
+  assert(browser);
+  const page = await browser.newPage({ viewport: { width: 320, height: 810 }, reducedMotion: "reduce" });
+  page.setDefaultTimeout(8000);
+  try {
+    await page.goto(
+      `${origin}/iframe.html?viewMode=docs&id=alexgorbatchev-shadcn-components-overlays-formdialog--docs`,
+    );
+    const table = page.locator(".docblock-argstable").first();
+    const trigger = table.getByRole("button", { name: /CheckIcon/ }).first();
+    const popup = page.getByRole("dialog", { name: "Arg value details" });
+    await trigger.waitFor();
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 390]) {
+      await page.setViewportSize({ width, height: 810 });
+      const overflow = await table
+        .locator("td:nth-child(4)")
+        .evaluateAll((cells) => Math.max(...cells.map((cell) => cell.scrollWidth - cell.clientWidth)));
+      expect(overflow).toBeLessThanOrEqual(1);
+      await trigger.focus();
+      const gap = await trigger.evaluate(
+        (button) => button.closest("td")!.getBoundingClientRect().right - button.getBoundingClientRect().right,
+      );
+      expect(gap).toBeGreaterThanOrEqual(3);
+      await trigger.press("Enter");
+      await popup.locator("pre").filter({ hasText: "CheckIcon" }).waitFor();
+      const close = popup.getByRole("button", { name: "Close" });
+      const bounds = await close.boundingBox();
+      assert(bounds);
+      const clearance = await popup.locator("pre > div").evaluate((code, button) => {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const right = Math.max(
+          ...[...range.getClientRects()]
+            .filter((rect) => rect.width > 0 && rect.top < button.y + button.height && rect.bottom > button.y)
+            .map((rect) => rect.right),
+        );
+        return button.x - right;
+      }, bounds);
+      expect(Number.isFinite(clearance)).toBe(true);
+      expect(clearance).toBeGreaterThanOrEqual(4);
+      await page.keyboard.press("Escape");
+      await popup.waitFor({ state: "hidden" });
+      await trigger.and(page.locator(":focus")).waitFor();
+    }
+  } finally {
+    await page.close();
+  }
+}, 25_000);
+
 test("Docs keeps wide controls inside the table on small and large screens", async () => {
   if (!browser) throw new Error("Preview browser was not started");
   const page = await browser.newPage({ reducedMotion: "reduce" });

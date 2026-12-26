@@ -136,6 +136,34 @@
   min-width: 0;
 }
 
+/* Firefox sizes the editor to its intrinsic column count unless both flex items can shrink. */
+#storybook-docs .docblock-argstable td:nth-child(4) :is(textarea, :has(> textarea)) {
+  min-width: 0;
+}
+
+#storybook-docs .docblock-argstable td:nth-child(3) > .sbdocs-expandable {
+  max-width: 100%;
+  white-space: normal;
+}
+
+/* Storybook renders the popup outside Docs with inline white-space: pre. Keep the code clear of Close. */
+[role="dialog"][aria-label="Arg value details"] {
+  & pre.prismjs {
+    padding-inline-end: 8px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  & pre.prismjs > div {
+    white-space: pre-wrap !important;
+  }
+
+  & button[aria-label="Close"] {
+    color: inherit;
+    border: 1px solid currentColor;
+  }
+}
+
 #storybook-docs .docblock-argstable td:nth-child(2) code {
   display: inline;
   white-space: normal;
@@ -168,6 +196,10 @@
     width: calc(var(--name-col) + var(--description-col) + var(--value-cols));
     min-width: 0;
     table-layout: fixed;
+  }
+  /* Allow room for the icon name and disclosure arrow without widening the scroll viewport. */
+  #storybook-docs .docblock-argstable:has(td:nth-child(3) > .sbdocs-expandable) {
+    --default-col: 8.5rem;
   }
   #storybook-docs .docblock-argstable :is(td, th):nth-child(-n + 2) {
     min-width: 0;
