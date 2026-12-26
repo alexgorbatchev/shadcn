@@ -1,21 +1,21 @@
-import"../../chunk-7ny0vyek.js";
-import"../../chunk-8ssktt4b.js";
+import"../../chunk-r4m2rwnx.js";
+import"../../chunk-sngtcwn2.js";
 import"../../chunk-sz57pn6b.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-x90xmrba.js";
+import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Tooltip2,
   TooltipTrigger2,
   TooltipContent2,
   Button2
-} from "../../chunk-s38pbnez.js";
+} from "../../chunk-6n9kxzc2.js";
 import {
   formatShortcut2,
   foldText,
   rankEntries2
-} from "../../chunk-b0bhek2g.js";
+} from "../../chunk-xgxrckbs.js";
 import {
   SHOW_SHORTCUTS_ID,
   EDIT_SHORTCUTS_ID,
@@ -28,7 +28,7 @@ import {
   useCommand2,
   ShortcutKeys2,
   ShortcutHint2
-} from "../../chunk-4v7jpny1.js";
+} from "../../chunk-ct1srwqv.js";
 import"../../chunk-0be540y0.js";
 import"../../chunk-np94mjw0.js";
 import {
@@ -42,13 +42,13 @@ import {
   MenuEmpty2,
   MenuSeparator2,
   MenuShortcut2
-} from "../../chunk-79s8xred.js";
+} from "../../chunk-edv4f3zg.js";
 import {
   Text2
 } from "../../chunk-e6b0shs6.js";
 import {
   ConfirmationDialog2
-} from "../../chunk-ggjpn687.js";
+} from "../../chunk-mfckhjhk.js";
 import"../../chunk-yqdcvk8k.js";
 import {
   ScrollArea2
@@ -62,32 +62,32 @@ import {
   DialogFooter2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-k8en0hy4.js";
-import"../../chunk-n6edmbfq.js";
+} from "../../chunk-h5w41x4c.js";
+import"../../chunk-p5gzdj91.js";
 import"../../chunk-ee38q7yp.js";
 import {
   Field2,
   FieldContent2,
   FieldLabel2,
   FieldDescription2
-} from "../../chunk-zqrp9r1n.js";
-import"../../chunk-7jpsybag.js";
+} from "../../chunk-9m125kxy.js";
+import"../../chunk-gthhk560.js";
 import {
   Input2
-} from "../../chunk-trfa734x.js";
-import"../../chunk-rsk6rfjp.js";
-import"../../chunk-dkk2g9m6.js";
+} from "../../chunk-matp54pw.js";
+import"../../chunk-15kgb7k8.js";
+import"../../chunk-b5xeea1h.js";
 import {
   SearchField2
-} from "../../chunk-33hmbvkg.js";
+} from "../../chunk-bw1r9e1m.js";
 import {
   OptionSelect2
-} from "../../chunk-km2wp3jt.js";
+} from "../../chunk-7jrpkwbk.js";
 import {
   isCharacterShortcut2,
   isReservedShortcut2,
   recordShortcut2
-} from "../../chunk-7xhda2h9.js";
+} from "../../chunk-g4k3bmxq.js";
 import {
   DescriptionList2,
   DescriptionListItem2,
@@ -96,12 +96,11 @@ import {
 } from "../../chunk-kbnp0a1p.js";
 import {
   Switch2
-} from "../../chunk-9e9k8e6n.js";
-import"../../chunk-5mydsjp3.js";
+} from "../../chunk-1tjqar6p.js";
+import"../../chunk-7rgee5rs.js";
 
 // src/components/shortcuts/CommandButton.tsx
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
-"use client";
 function CommandButton({ commandId, hint, children, size, ...props }) {
   const { commands, renderIcon } = useCommandContext();
   const entry = useCommand2(commandId);
@@ -167,7 +166,6 @@ function useCommandEntries() {
 
 // src/components/shortcuts/CommandMenuItems.tsx
 import { jsx as jsx2, jsxs as jsxs2, Fragment as Fragment3 } from "react/jsx-runtime";
-"use client";
 var OPTION_LIMIT = 10;
 function EntryMenuItem({ entry, ...props }) {
   const { commands, renderIcon } = useCommandContext();
@@ -279,7 +277,6 @@ function CommandMenuItems({ sections }) {
 // src/components/shortcuts/CommandProvider.tsx
 import { useEffect, useMemo, useState as useState2 } from "react";
 import { jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
-"use client";
 var ANNOUNCEMENT_MS = 5000;
 function CommandProvider({ commands, children, renderIcon }) {
   const [announcement, setAnnouncement] = useState2();
@@ -345,7 +342,6 @@ function useShortcutSettings() {
 // src/components/shortcuts/ShortcutInput.tsx
 import { useEffect as useEffect2, useRef, useState as useState3 } from "react";
 import { jsx as jsx4 } from "react/jsx-runtime";
-"use client";
 function ShortcutInput({
   value,
   onValueChange,
@@ -392,7 +388,6 @@ function ShortcutInput({
 
 // src/components/shortcuts/ShortcutEditor.tsx
 import { jsx as jsx5, jsxs as jsxs4 } from "react/jsx-runtime";
-"use client";
 var NO_PRESET = "";
 function isSameList(left, right) {
   return left.length === right.length && left.every((value, index) => value === right[index]);
@@ -766,7 +761,6 @@ function ShortcutEditor({
 import { Fragment as Fragment4, useId as useId2, useState as useState5 } from "react";
 import { PencilIcon } from "lucide-react";
 import { jsx as jsx6, jsxs as jsxs5 } from "react/jsx-runtime";
-"use client";
 function SingleKeySwitch() {
   const commands = useCommandRegistry2();
   const { isSingleKeyEnabled } = useShortcutSettings();

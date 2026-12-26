@@ -1,12 +1,11 @@
 import {
   AnalyticsContext,
   useAnalytics2
-} from "../../chunk-7ny0vyek.js";
+} from "../../chunk-r4m2rwnx.js";
 
 // src/components/analytics/AnalyticsProvider.tsx
 import { useContext, useLayoutEffect, useRef } from "react";
 import { jsx } from "react/jsx-runtime";
-"use client";
 function AnalyticsProvider({ children, ...configuration }) {
   const parent = useContext(AnalyticsContext);
   const enabled = configuration.enabled !== false && parent?.enabled !== false;
@@ -54,7 +53,6 @@ function AnalyticsProvider({ children, ...configuration }) {
 // src/components/analytics/AnalyticsScope.tsx
 import { useContext as useContext2, useLayoutEffect as useLayoutEffect2, useRef as useRef2 } from "react";
 import { jsx as jsx2 } from "react/jsx-runtime";
-"use client";
 function AnalyticsScope({ children, name, properties, enabled = true }) {
   const parent = useContext2(AnalyticsContext);
   const current = useRef2(enabled);
@@ -81,7 +79,6 @@ function AnalyticsScope({ children, name, properties, enabled = true }) {
 // src/components/analytics/AnalyticsImpression.tsx
 import { useContext as useContext3, useEffect, useEffectEvent, useRef as useRef3, useState } from "react";
 import { useRender } from "@base-ui/react/use-render";
-"use client";
 function AnalyticsImpression({
   analytics,
   component,

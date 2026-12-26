@@ -1,22 +1,22 @@
-import"../../chunk-b0bhek2g.js";
+import"../../chunk-xgxrckbs.js";
 import {
   cn2
 } from "../../chunk-sz57pn6b.js";
-import"../../chunk-7ny0vyek.js";
-import"../../chunk-8ssktt4b.js";
+import"../../chunk-r4m2rwnx.js";
+import"../../chunk-sngtcwn2.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-x90xmrba.js";
+import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-s38pbnez.js";
-import"../../chunk-k8en0hy4.js";
+} from "../../chunk-6n9kxzc2.js";
+import"../../chunk-h5w41x4c.js";
 import"../../chunk-np94mjw0.js";
-import"../../chunk-7jpsybag.js";
-import"../../chunk-trfa734x.js";
-import"../../chunk-rsk6rfjp.js";
-import"../../chunk-dkk2g9m6.js";
+import"../../chunk-gthhk560.js";
+import"../../chunk-matp54pw.js";
+import"../../chunk-15kgb7k8.js";
+import"../../chunk-b5xeea1h.js";
 import {
   Command2,
   CommandDialog2,
@@ -26,7 +26,7 @@ import {
   CommandGroup2,
   CommandItem2,
   CommandShortcut2
-} from "../../chunk-xq56x38s.js";
+} from "../../chunk-p2h18pj2.js";
 import {
   Text2
 } from "../../chunk-e6b0shs6.js";
@@ -36,18 +36,17 @@ import {
   useCommandContext,
   useCommands2,
   ShortcutKeys2
-} from "../../chunk-4v7jpny1.js";
+} from "../../chunk-ct1srwqv.js";
 import"../../chunk-0be540y0.js";
-import"../../chunk-5mydsjp3.js";
+import"../../chunk-7rgee5rs.js";
 import {
   createPaletteModel2
-} from "../../chunk-62rnc31r.js";
+} from "../../chunk-e9m9qwkk.js";
 
 // src/components/command-palette/CommandPalette.tsx
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
-"use client";
 var OPEN_PALETTE_ID = "palette.open";
 var CLOSE_PALETTE_ID = "palette.close";
 var DEFAULT_SHORTCUTS = ["Mod+K"];

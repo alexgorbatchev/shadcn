@@ -1,32 +1,32 @@
 import {
   useAnalytics2
-} from "../../chunk-7ny0vyek.js";
+} from "../../chunk-r4m2rwnx.js";
 import {
   cn2
 } from "../../chunk-sz57pn6b.js";
 import {
   StatusDot2
 } from "../../chunk-1z72hr07.js";
-import"../../chunk-8ssktt4b.js";
+import"../../chunk-sngtcwn2.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
-import"../../chunk-x90xmrba.js";
+import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Tooltip2,
   TooltipContent2,
   Button2
-} from "../../chunk-s38pbnez.js";
-import"../../chunk-7jpsybag.js";
-import"../../chunk-trfa734x.js";
-import"../../chunk-rsk6rfjp.js";
-import"../../chunk-dkk2g9m6.js";
+} from "../../chunk-6n9kxzc2.js";
+import"../../chunk-gthhk560.js";
+import"../../chunk-matp54pw.js";
+import"../../chunk-15kgb7k8.js";
+import"../../chunk-b5xeea1h.js";
 import {
   SearchField2
-} from "../../chunk-33hmbvkg.js";
+} from "../../chunk-bw1r9e1m.js";
 import {
   useAnalyticsCallback
-} from "../../chunk-5mydsjp3.js";
+} from "../../chunk-7rgee5rs.js";
 
 // src/components/tree/TreeItem.tsx
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -471,7 +471,7 @@ var __getOwnPropDescs = Object.getOwnPropertyDescriptors;
 var __getOwnPropSymbols = Object.getOwnPropertySymbols;
 var __hasOwnProp = Object.prototype.hasOwnProperty;
 var __propIsEnum = Object.prototype.propertyIsEnumerable;
-var __defNormalProp = (obj, key, value) => (key in obj) ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __spreadValues = (a, b) => {
   for (var prop in b || (b = {}))
     if (__hasOwnProp.call(b, prop))
@@ -507,7 +507,7 @@ var __getOwnPropDescs2 = Object.getOwnPropertyDescriptors;
 var __getOwnPropSymbols2 = Object.getOwnPropertySymbols;
 var __hasOwnProp2 = Object.prototype.hasOwnProperty;
 var __propIsEnum2 = Object.prototype.propertyIsEnumerable;
-var __defNormalProp2 = (obj, key, value) => (key in obj) ? __defProp2(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __defNormalProp2 = (obj, key, value) => key in obj ? __defProp2(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __spreadValues2 = (a, b) => {
   for (var prop in b || (b = {}))
     if (__hasOwnProp2.call(b, prop))
@@ -1762,7 +1762,7 @@ var syncDataLoaderFeature = {
     hasLoadedData: () => true
   }
 };
-var isOrderedDragTarget = (dragTarget) => ("childIndex" in dragTarget);
+var isOrderedDragTarget = (dragTarget) => "childIndex" in dragTarget;
 var canDrop = (dataTransfer, target, tree) => {
   var _a, _b, _c;
   const draggedItems = (_a = tree.getState().dnd) == null ? undefined : _a.draggedItems;
@@ -2668,7 +2668,7 @@ var getDefaultLabel = (dnd, assistiveState, hotkeys) => {
   if (!hotkeys.startDrag)
     return "";
   const itemNames = (_b = (_a = dnd == null ? undefined : dnd.draggedItems) == null ? undefined : _a.map((item) => item.getItemName()).join(", ")) != null ? _b : "";
-  const position = !(dnd == null ? undefined : dnd.dragTarget) ? "None" : ("childIndex" in dnd.dragTarget) ? `${dnd.dragTarget.childIndex} of ${dnd.dragTarget.item.getChildren().length} in ${dnd.dragTarget.item.getItemName()}` : `in ${dnd.dragTarget.item.getItemName()}`;
+  const position = !(dnd == null ? undefined : dnd.dragTarget) ? "None" : "childIndex" in dnd.dragTarget ? `${dnd.dragTarget.childIndex} of ${dnd.dragTarget.item.getChildren().length} in ${dnd.dragTarget.item.getItemName()}` : `in ${dnd.dragTarget.item.getItemName()}`;
   const navGuide = `Press ${(_c = hotkeys.dragUp) == null ? undefined : _c.hotkey} and ${(_d = hotkeys.dragDown) == null ? undefined : _d.hotkey} to move up or down, ${(_e = hotkeys.completeDrag) == null ? undefined : _e.hotkey} to drop, ${(_f = hotkeys.cancelDrag) == null ? undefined : _f.hotkey} to abort.`;
   switch (assistiveState) {
     case AssistiveDndState.Started:

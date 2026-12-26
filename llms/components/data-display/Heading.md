@@ -132,9 +132,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<div className="p-4">
+    render: () => (<div className="flex flex-col gap-4 p-4">
       <Heading level={1} tabIndex={-1}>
         Choose a hero direction
+      </Heading>
+      <Heading level={2} tabIndex={0}>
+        Compare both directions
       </Heading>
     </div>)
 }
