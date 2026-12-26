@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 import { ArrowUpRightIcon, FileTextIcon, ImageIcon, PaperclipIcon, type LucideIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { field } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export interface IMessageAttachmentItem {
   id: string;
   name: string;
@@ -41,9 +41,9 @@ export function MessageAttachments({ attachments, onOpen, ...props }: IMessageAt
               {thumbnail ? (
                 <img src={thumbnail} alt="" className="size-10 rounded-sm object-cover" />
               ) : (
-                <RowIcon text="base">
+                <IconSlot text="base">
                   <KindIcon aria-hidden="true" className="size-4 text-muted-foreground" />
-                </RowIcon>
+                </IconSlot>
               )}
             </span>
             <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -54,9 +54,9 @@ export function MessageAttachments({ attachments, onOpen, ...props }: IMessageAt
               </span>
             </span>
             {EndIcon ? (
-              <RowIcon text="base">
+              <IconSlot text="base">
                 <EndIcon aria-hidden="true" className="size-4 text-muted-foreground" />
-              </RowIcon>
+              </IconSlot>
             ) : null}
           </span>
         );

@@ -1,3 +1,4 @@
+import { IconSlot } from "../../IconSlot.js";
 import { Progress } from "../../Progress.js";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 import type { JSX } from "react";
@@ -41,8 +42,10 @@ export function SubagentList({
         const percentage = pct(width, 100);
         return (
           <div key={agent.name} className={cn(card, "gap-2")}>
-            <div className="flex items-center gap-2">
-              <TaskStateIcon state={done ? "done" : "working"} />
+            <div className="flex items-baseline gap-2">
+              <IconSlot text="base">
+                <TaskStateIcon state={done ? "done" : "working"} />
+              </IconSlot>
               <span className="flex-1 truncate text-base">{agent.name}</span>
               <span className={"text-sm text-muted-foreground"}>{agent.model}</span>
             </div>
@@ -52,8 +55,10 @@ export function SubagentList({
       })}
       {showSummary && (
         <div className={cn(card, "fade-in slide-in-from-bottom-2 animate-in gap-2 duration-300")}>
-          <div className="flex items-center gap-2">
-            <TaskStateIcon state="working" />
+          <div className="flex items-baseline gap-2">
+            <IconSlot text="base">
+              <TaskStateIcon state="working" />
+            </IconSlot>
             <span className="flex-1 truncate text-base">{summaryAgent.name}</span>
             <span className={"text-sm text-muted-foreground"}>{summaryAgent.model}</span>
           </div>

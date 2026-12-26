@@ -22,7 +22,7 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Colla
 import { Button } from "../../Button.js";
 import { DescriptionDetails, DescriptionList, DescriptionListItem, DescriptionTerm } from "../../DescriptionList.js";
 import { disclosureTrigger } from "../elements/disclosureTrigger.js";
-import { RowIcon } from "../elements/RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TaskStateIcon } from "../elements/TaskStateIcon.js";
 import { TriggerChevron } from "../elements/TriggerChevron.js";
 import { Textarea } from "../../Textarea.js";
@@ -156,9 +156,9 @@ export function ToolFallbackTrigger({ toolName, status, responseDeliveryStatus, 
         />
       }
     >
-      <RowIcon>
+      <IconSlot>
         <TaskStateIcon state={toolState(status, isReplyQueued)} />
-      </RowIcon>
+      </IconSlot>
       <span
         data-slot="tool-fallback-trigger-label"
         className={cn(
@@ -170,9 +170,9 @@ export function ToolFallbackTrigger({ toolName, status, responseDeliveryStatus, 
         {label}: <b>{toolName}</b>
       </span>
       <ToolFallbackDuration className="shrink-0" />
-      <RowIcon>
+      <IconSlot>
         <TriggerChevron closed="down" />
-      </RowIcon>
+      </IconSlot>
     </CollapsibleTrigger>
   );
 }
@@ -379,7 +379,7 @@ function ToolFallbackApprovalReceipt({
         <p className="aui-tool-fallback-approval-prompt text-muted-foreground whitespace-pre-line">{approval.prompt}</p>
       ) : null}
       <p className="aui-tool-fallback-approval-receipt-label flex items-start gap-2">
-        <RowIcon aria-hidden>{receiptIcons[receipt.outcome]}</RowIcon>
+        <IconSlot aria-hidden>{receiptIcons[receipt.outcome]}</IconSlot>
         <span className="min-w-0 font-medium wrap-anywhere">{receipt.label}</span>
       </p>
       {details.length > 0 && (

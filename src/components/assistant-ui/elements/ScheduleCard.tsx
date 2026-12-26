@@ -15,7 +15,7 @@ import type { ComponentProps } from "react";
 import { ClockIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { card, field } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 export interface IScheduleRun {
   id: string;
@@ -42,9 +42,9 @@ export function ScheduleCard({
     >
       <div className="flex items-center gap-2.5">
         <div className="flex min-w-0 flex-1 items-start gap-2.5">
-          <RowIcon text="base">
+          <IconSlot text="base">
             <ClockIcon aria-hidden="true" className="size-4" />
-          </RowIcon>
+          </IconSlot>
           <div className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-base font-medium">{name}</span>
             <span className={"text-sm text-muted-foreground"}>{cadence}</span>
@@ -66,8 +66,10 @@ export function ScheduleCard({
       <div className="flex flex-col gap-1">
         <span className={"text-sm text-muted-foreground"}>recent runs</span>
         {history.map((run) => (
-          <div key={run.id} className="flex items-center gap-2">
-            <TaskStateIcon state={run.ok ? "done" : "failed"} />
+          <div key={run.id} className="flex items-start gap-2">
+            <IconSlot text="sm">
+              <TaskStateIcon state={run.ok ? "done" : "failed"} />
+            </IconSlot>
             <span className="text-muted-foreground min-w-0 flex-1 truncate text-sm">{run.at}</span>
             <span className={"shrink-0 text-sm text-muted-foreground"}>{run.ok ? "ok" : "failed"}</span>
           </div>

@@ -9,7 +9,7 @@ type StoppedRunProps = Omit<ComponentProps<"div">, "children" | "words" | "reaso
 import type { ComponentProps } from "react";
 import { ArrowRightIcon, SquareIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export function StoppedRun({
   words,
   reason,
@@ -41,9 +41,9 @@ export function StoppedRun({
             "text-muted-foreground inline-flex max-w-full items-start gap-1.5 rounded-sm px-2 py-1",
           )}
         >
-          <RowIcon>
+          <IconSlot>
             <SquareIcon aria-hidden="true" className="size-3.5" />
-          </RowIcon>
+          </IconSlot>
           <span className="min-w-0 wrap-anywhere">{reason}</span>
         </span>
 

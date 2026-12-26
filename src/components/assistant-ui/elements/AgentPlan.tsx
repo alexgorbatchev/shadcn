@@ -2,7 +2,7 @@ import { Progress } from "../../Progress.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 import { pct, progressOf } from "../utils/range.js";
 export interface IAgentPlanStep {
@@ -37,9 +37,9 @@ export function AgentPlan({ steps, activeIndex, title = "Plan", ...props }: IAge
           const status = done ? "done" : active ? "in progress" : "not started";
           return (
             <li key={typeof step === "string" ? i : (step.id ?? i)} className="flex items-start gap-2.5 text-base">
-              <RowIcon>
+              <IconSlot>
                 <TaskStateIcon state={done ? "done" : active ? "working" : "waiting"} />
-              </RowIcon>
+              </IconSlot>
               <span className="min-w-0 wrap-anywhere">
                 <span className={done ? "text-foreground/85" : "text-foreground"}>{item.label}</span>
                 <span className="sr-only">{` ${status}`}</span>

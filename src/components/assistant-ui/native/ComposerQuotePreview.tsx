@@ -5,7 +5,7 @@ import { memo } from "react";
 
 import { ComposerPrimitive } from "@assistant-ui/react";
 import { QuoteIcon, XIcon } from "lucide-react";
-import { RowIcon } from "../elements/RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 
 type ComposerQuotePreviewRootProps = Omit<ComponentProps<typeof ComposerPrimitive.Quote>, "className" | "style">;
 type ComposerQuotePreviewTextProps = Omit<ComponentProps<typeof ComposerPrimitive.QuoteText>, "className" | "style">;
@@ -29,9 +29,9 @@ export function ComposerQuotePreviewRoot(props: ComposerQuotePreviewRootProps): 
 }
 export function ComposerQuotePreviewIcon(): ReactElement {
   return (
-    <RowIcon text="sm">
+    <IconSlot text="sm">
       <QuoteIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
-    </RowIcon>
+    </IconSlot>
   );
 }
 export function ComposerQuotePreviewText(props: ComposerQuotePreviewTextProps): ReactElement {

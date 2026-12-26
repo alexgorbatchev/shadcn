@@ -44,8 +44,9 @@ const buttonVariants = cva(
       },
       hitArea: { control: "", large: "relative touch-target-large" },
       size: {
+        // The padding makes one line as tall as a control and keeps its place when the label wraps, icon included.
         content:
-          "relative touch-target min-h-control h-auto gap-control-gap px-control-x py-2 whitespace-normal control-text-trim",
+          "relative touch-target h-auto items-start gap-control-gap px-control-x py-[calc((max(var(--ag-control-h),16px)-1cap)/2-1px)] whitespace-normal control-text-trim icon-first-line [--icon-line:1cap]",
         // Inline buttons sit in running text, which sets their size; the touch floor applies to standalone controls.
         inline:
           "h-auto gap-1 border-0 p-0 leading-[inherit] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",

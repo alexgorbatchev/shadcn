@@ -95,7 +95,8 @@ const itemMediaVariants = cva(
     variants: {
       variant: {
         default: "bg-transparent",
-        icon: "[&_svg:not([class*='size-'])]:size-4",
+        // Beside a title and a description the icon stays on the title's line.
+        icon: "text-sm leading-snug group-has-data-[slot=item-description]/item:h-[1lh] [&_svg:not([class*='size-'])]:size-4",
         image:
           "size-10 overflow-hidden rounded-sm group-data-[size=sm]/item:size-8 group-data-[size=xs]/item:size-6 [&_img]:size-full [&_img]:object-cover",
       },
@@ -176,7 +177,7 @@ function ItemTitle({
               "flex w-fit gap-2 text-sm leading-snug font-medium underline-offset-4",
               // An icon as tall as a line of the text stays centred on the first line, however many follow.
               wrap
-                ? "min-w-0 max-w-full items-start wrap-anywhere [&>[data-slot=item-media]]:h-[1lh] [&>svg]:h-[1lh] [&>svg]:shrink-0"
+                ? "min-w-0 max-w-full items-start wrap-anywhere [&>[data-slot=item-media]]:h-[1lh] [&>svg]:shrink-0 icon-first-line"
                 : "items-center",
             ],
         className,

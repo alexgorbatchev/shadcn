@@ -3,7 +3,7 @@ import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { ArrowUpRightIcon, FileTextIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { ShimmerLabel } from "./ShimmerLabel.js";
 export function ArtifactCard({
   title,
@@ -26,9 +26,9 @@ export function ArtifactCard({
       {...props}
     >
       <span className="flex w-full min-w-0 items-start gap-2.5">
-        <RowIcon text="base">
+        <IconSlot text="base">
           <FileTextIcon aria-hidden="true" className={cn(generating && "animate-pulse motion-reduce:animate-none")} />
-        </RowIcon>
+        </IconSlot>
         <span className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="truncate text-base font-medium">{title}</span>
           {generating ? (
@@ -48,9 +48,9 @@ export function ArtifactCard({
             </span>
           )}
         </span>
-        <RowIcon text="base">
+        <IconSlot text="base">
           <ArrowUpRightIcon aria-hidden="true" />
-        </RowIcon>
+        </IconSlot>
       </span>
     </Button>
   );

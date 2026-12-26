@@ -1,3 +1,4 @@
+import { IconText } from "../../IconText.js";
 import { StatusDot } from "../../StatusDot.js";
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { AnalyticsTextarea } from "../../analytics/AnalyticsTextarea.js";
@@ -16,7 +17,7 @@ import { ReasoningText } from "../elements/ReasoningText.js";
 import { ReasoningTrigger } from "../elements/ReasoningTrigger.js";
 import { ToolFallback } from "./ToolFallbackRoot.js";
 import { ToolGroupContent, ToolGroupRoot, ToolGroupTrigger } from "./ToolGroup.js";
-import { RowIcon } from "../elements/RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TooltipIconButton } from "../elements/TooltipIconButton.js";
 import { UserBubble } from "../elements/UserBubble.js";
 import { Button } from "../../Button.js";
@@ -427,9 +428,9 @@ const SpokenMessage: FC = () => {
           data-slot="aui_spoken-exchange-header"
           className="text-muted-foreground mb-1.5 flex items-start gap-2 text-sm"
         >
-          <RowIcon>
+          <IconSlot>
             <PhoneIcon aria-hidden="true" className="size-3.5 shrink-0" />
-          </RowIcon>
+          </IconSlot>
           <span>Voice conversation</span>
         </div>
       )}
@@ -437,13 +438,13 @@ const SpokenMessage: FC = () => {
         data-slot="aui_spoken-message-content"
         className="text-foreground flex items-start gap-2 text-sm leading-relaxed"
       >
-        <RowIcon className="text-muted-foreground" aria-hidden>
+        <IconSlot className="text-muted-foreground" aria-hidden>
           {role === "user" ? (
             <MicIcon aria-hidden="true" className="size-3.5 shrink-0" />
           ) : (
             <AudioLinesIcon aria-hidden="true" className="size-3.5 shrink-0" />
           )}
-        </RowIcon>
+        </IconSlot>
         <span className="sr-only">{role === "user" ? "You said" : "Assistant said"}</span>
         <div className="min-w-0 flex-1 wrap-break-word">
           <MessagePrimitive.Parts components={{ Text: SpokenText }} />
@@ -575,9 +576,9 @@ const ThreadSuggestionItem: FC = () => {
           />
         }
       >
-        <RowIcon className="text-muted-foreground transition-colors group-hover:text-foreground motion-reduce:transition-none">
+        <IconSlot className="text-muted-foreground transition-colors group-hover:text-foreground motion-reduce:transition-none">
           <ChevronRightIcon aria-hidden="true" className="size-4 rtl:rotate-180" />
-        </RowIcon>
+        </IconSlot>
         <span className="min-w-0 flex-1 truncate">
           <SuggestionPrimitive.Title
             render={<span className="aui-thread-welcome-suggestion-text-1 text-foreground" />}
@@ -896,10 +897,16 @@ const AssistantActionBar: FC = () => {
               <div className="aui-action-bar-more-content bg-popover text-popover-foreground data-[state=open]:fade-in-0  data-[state=open]:animate-in data-[state=closed]:fade-out-0  data-[state=closed]:animate-out data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 min-w-[128px] overflow-hidden rounded-md border p-1.5">
                 <ActionBarPrimitive.ExportMarkdown asChild>
                   <ActionBarMorePrimitive.Item asChild>
-                    <div className="aui-action-bar-more-item hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground flex cursor-pointer items-center gap-2 rounded-md px-2.5 py-1.5 text-sm outline-none select-none">
-                      <DownloadIcon aria-hidden="true" className="size-4 shrink-0" />
+                    <IconText
+                      render={<div />}
+                      inline={false}
+                      line="text"
+                      gap="md"
+                      startEnhancer={<DownloadIcon aria-hidden="true" className="size-4" />}
+                      className="aui-action-bar-more-item hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground cursor-pointer rounded-md px-2.5 py-1.5 text-sm outline-none select-none"
+                    >
                       Export as Markdown
-                    </div>
+                    </IconText>
                   </ActionBarMorePrimitive.Item>
                 </ActionBarPrimitive.ExportMarkdown>
               </div>

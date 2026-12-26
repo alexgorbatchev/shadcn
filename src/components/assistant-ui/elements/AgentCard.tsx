@@ -5,7 +5,7 @@ import { Button } from "../../Button.js";
 import { BotIcon, CheckIcon, PlugIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { card, mono } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export interface IAgentSkill {
   name: string;
   description: string;
@@ -36,9 +36,9 @@ export function AgentCard({
       {...props}
     >
       <div className="flex items-start gap-3">
-        <RowIcon text="base">
+        <IconSlot text="base">
           <BotIcon aria-hidden="true" className="size-4" />
-        </RowIcon>
+        </IconSlot>
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="flex items-baseline gap-2">
             <span id={titleId} className="truncate text-base font-medium">

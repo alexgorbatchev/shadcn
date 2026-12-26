@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 import { RotateCcwIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { card } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export interface ICheckpoint {
   id: string;
   label: string;
@@ -38,14 +38,14 @@ export function CheckpointHistory({
               current ? "bg-foreground/[0.05]" : "hover:bg-foreground/[0.03]",
             )}
           >
-            <RowIcon text="base" aria-hidden>
+            <IconSlot text="base" aria-hidden>
               <span
                 className={cn(
                   "size-2 rounded-full",
                   current ? "bg-primary" : ahead ? "border border-muted-foreground" : "bg-muted-foreground",
                 )}
               />
-            </RowIcon>
+            </IconSlot>
 
             <span className="flex min-w-0 flex-1 flex-col">
               <span className={cn("truncate text-base", ahead && "text-foreground/85")}>{checkpoint.label}</span>

@@ -3,7 +3,7 @@ import type { ComponentProps, JSX, ReactNode } from "react";
 import { CheckIcon, ListIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { card } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 type RecommendationCardProps = Omit<ComponentProps<"div">, "children"> & {
   state: RecommendationState;
@@ -97,13 +97,13 @@ export function RecommendationCard({
             tabIndex={-1}
             className="fade-in animate-in text-muted-foreground flex items-start gap-2 text-sm duration-300"
           >
-            <RowIcon>
+            <IconSlot>
               {state === "accepted" ? (
                 <CheckIcon aria-hidden="true" className="size-4 text-success" />
               ) : (
                 <XIcon aria-hidden="true" className="size-4" />
               )}
-            </RowIcon>
+            </IconSlot>
             <span className="min-w-0 wrap-anywhere">{state === "accepted" ? acceptedLabel : rejectedLabel}</span>
           </div>
         )}

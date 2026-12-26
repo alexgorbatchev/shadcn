@@ -8,7 +8,7 @@ import { useId, useRef, type ComponentProps } from "react";
 import { PinIcon, SearchIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { card } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export interface ISearchableThread {
   id: string;
   title: string;
@@ -120,9 +120,9 @@ export function ThreadSearch({
           <span className="truncate text-sm font-normal text-muted-foreground">{thread.preview}</span>
         </span>
         {thread.pinned && !onPinnedChange && (
-          <RowIcon text="base">
+          <IconSlot text="base">
             <PinIcon aria-hidden="true" className="size-4 fill-current text-muted-foreground" />
-          </RowIcon>
+          </IconSlot>
         )}
       </span>
     );
@@ -166,7 +166,7 @@ export function ThreadSearch({
       <div key={thread.id} role="row" className="flex items-start gap-1">
         {option}
         <div role="gridcell" className="flex shrink-0 border border-transparent py-2">
-          <RowIcon text="base" className="w-auto">
+          <IconSlot text="base" className="w-auto">
             <Button
               type="button"
               variant="outline"
@@ -176,7 +176,7 @@ export function ThreadSearch({
             >
               <PinIcon aria-hidden="true" className={thread.pinned ? "fill-current" : undefined} />
             </Button>
-          </RowIcon>
+          </IconSlot>
         </div>
       </div>
     );

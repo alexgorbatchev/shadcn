@@ -2,7 +2,7 @@ import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { collapsePanel } from "./constants.js";
 import { disclosureTrigger } from "./disclosureTrigger.js";
 import type { JSX } from "react";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TriggerChevron } from "./TriggerChevron.js";
 import { cn } from "../../../utils/cn.js";
 import { mono } from "./constants.js";
@@ -65,14 +65,14 @@ export function ReasoningPanel({
                 key={step.title}
                 className="fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex gap-3 duration-300"
               >
-                <RowIcon text="base" className="w-1.5" aria-hidden>
+                <IconSlot text="base" className="w-1.5" aria-hidden>
                   <span
                     className={cn(
                       "size-1.5 shrink-0 rounded-full transition-colors duration-300 motion-reduce:animate-none",
                       active ? "animate-pulse bg-primary" : "bg-muted-foreground",
                     )}
                   />
-                </RowIcon>
+                </IconSlot>
                 <span className="flex min-w-0 flex-1 flex-col">
                   <p className="text-foreground text-base font-medium">{step.title}</p>
                   <p className="text-muted-foreground mt-0.5 text-sm leading-relaxed break-words">{step.body}</p>

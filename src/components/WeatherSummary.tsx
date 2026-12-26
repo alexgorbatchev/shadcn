@@ -1,3 +1,4 @@
+import { IconText } from "./IconText.js";
 import type { ReactElement, ReactNode } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
@@ -141,13 +142,15 @@ function WeatherSummary({
                 </span>
               </div>
               {probabilityText !== undefined && (
-                <div className="flex items-center gap-1 text-xs text-muted-foreground tabular-nums">
-                  <DropletIcon aria-hidden="true" className="size-3 shrink-0" />
-                  <span>
-                    {probabilityText}
-                    <span className="sr-only"> chance of precipitation</span>
-                  </span>
-                </div>
+                <IconText
+                  line="text"
+                  gap="xs"
+                  startEnhancer={<DropletIcon aria-hidden="true" className="size-3" />}
+                  className="text-xs text-muted-foreground tabular-nums"
+                >
+                  {probabilityText}
+                  <span className="sr-only"> chance of precipitation</span>
+                </IconText>
               )}
             </div>
           </>

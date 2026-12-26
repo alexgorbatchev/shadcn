@@ -4,7 +4,7 @@ import { cn } from "../../../utils/cn.js";
 import type { JSX } from "react";
 import type { LucideIcon } from "lucide-react";
 import { disclosureTrigger } from "./disclosureTrigger.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TriggerChevron } from "./TriggerChevron.js";
 import { Collapsible } from "../../Collapsible.js";
 import { CollapsibleContent } from "../../Collapsible.js";
@@ -70,9 +70,9 @@ export function ToolTimeline({
                 key={step.id ? `id:${step.id}` : index}
                 className="fade-in slide-in-from-bottom-1 animate-in fill-mode-both text-muted-foreground flex items-baseline gap-2 text-base duration-300"
               >
-                <RowIcon>
+                <IconSlot>
                   <Glyph aria-hidden="true" className="size-4" />
-                </RowIcon>
+                </IconSlot>
                 <ShimmerLabel active={active}>{step.verb}</ShimmerLabel>
                 <span className="bg-foreground/[0.06] text-muted-foreground min-w-0 rounded-sm px-1.5 py-0.5 font-mono text-sm wrap-anywhere">
                   {step.chip}

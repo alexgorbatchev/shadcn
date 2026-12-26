@@ -16,7 +16,7 @@ import type { FileMessagePartComponent } from "@assistant-ui/react";
 import { cn } from "../../../utils/cn.js";
 import { AudioPlayer } from "./AudioPlayer.js";
 import { VideoPlayer } from "./VideoPlayer.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 const fileVariants = cva("inline-flex max-w-full items-center gap-2 rounded-md text-foreground transition-colors", {
   variants: {
     variant: {
@@ -57,9 +57,9 @@ interface IFileIconDisplayProps extends Omit<React.ComponentProps<"span">, "clas
 export function FileIconDisplay({ mimeType, children, ...props }: IFileIconDisplayProps): JSX.Element {
   const IconComponent = mimeType ? getMimeTypeIcon(mimeType) : FileIcon;
   return (
-    <RowIcon data-testid="FileIconDisplay" data-slot="file-icon" {...props}>
+    <IconSlot data-testid="FileIconDisplay" data-slot="file-icon" {...props}>
       {children ?? <IconComponent aria-hidden="true" className={cn("size-4", "text-muted-foreground")} />}
-    </RowIcon>
+    </IconSlot>
   );
 }
 export function FileName({ children, ...props }: FileNameProps): JSX.Element {

@@ -1,6 +1,7 @@
 import { useId, type ReactElement, type ReactNode } from "react";
 import { CheckIcon, TriangleAlertIcon } from "lucide-react";
 import { cn } from "../utils/cn.js";
+import { IconSlot } from "./IconSlot.js";
 
 /** `done`: finished. `current`: being worked on. `attention`: needs another look. `planned`: still to come. */
 type TreeDiagramState = "done" | "current" | "attention" | "planned";
@@ -89,8 +90,8 @@ const NODE_CLASSES: Record<TreeDiagramState, string> = {
   planned: "border-dashed border-input",
 };
 const STATE_ICONS: Partial<Record<TreeDiagramState, ReactElement>> = {
-  done: <CheckIcon aria-hidden className="mt-0.5 size-3.5 shrink-0 text-success" />,
-  attention: <TriangleAlertIcon aria-hidden className="mt-0.5 size-3.5 shrink-0 text-warning" />,
+  done: <CheckIcon aria-hidden className="size-3.5 text-success" />,
+  attention: <TriangleAlertIcon aria-hidden className="size-3.5 text-warning" />,
 };
 
 function Node({ node, className }: { node: ITreeDiagramNode; className: string }): ReactElement {
@@ -98,7 +99,7 @@ function Node({ node, className }: { node: ITreeDiagramNode; className: string }
   const actionId = useId();
   const content = (
     <>
-      {STATE_ICONS[state]}
+      {STATE_ICONS[state] && <IconSlot>{STATE_ICONS[state]}</IconSlot>}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="break-words">{label}</span>
         <span className="line-clamp-3 text-xs font-normal break-words text-muted-foreground">
@@ -118,9 +119,7 @@ function Node({ node, className }: { node: ITreeDiagramNode; className: string }
           <span id={actionId} hidden>
             {action.label}
           </span>
-          <span aria-hidden className="mt-0.5 shrink-0 text-muted-foreground [&_svg]:size-3.5">
-            {action.icon}
-          </span>
+          <IconSlot className="text-muted-foreground [&_svg]:size-3.5">{action.icon}</IconSlot>
         </>
       )}
     </>

@@ -1,4 +1,4 @@
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TaskName } from "./TaskName.js";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 import { PanelHeader } from "./PanelHeader.js";
@@ -56,9 +56,9 @@ export function TaskCard({
     >
       <PanelHeader component="TaskCard" isOpen={isOpen} onToggle={canToggle ? toggle : undefined}>
         <span className="flex min-w-0 flex-1 items-baseline gap-1.5">
-          <RowIcon>
+          <IconSlot>
             <TaskStateIcon state={state} />
-          </RowIcon>
+          </IconSlot>
           <span className="sr-only">{state}</span>
           <TaskName label={label} meta={meta} />
           {elapsed !== undefined && (
@@ -66,9 +66,10 @@ export function TaskCard({
           )}
           {canToggle && (
             <span className="inline-flex shrink-0 items-baseline gap-1 text-xs">
-              <RowIcon>
+              {/* Without a label of its own the chevron belongs to the task's name. */}
+              <IconSlot text={isRenderable(result) ? "inherit" : "base"}>
                 <TriggerChevron />
-              </RowIcon>
+              </IconSlot>
               {isRenderable(result) && "Log"}
             </span>
           )}

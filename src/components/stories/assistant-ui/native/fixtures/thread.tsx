@@ -1,3 +1,4 @@
+import { IconText } from "../../../../IconText";
 import { useRef, useState, type PropsWithChildren, type ReactElement } from "react";
 import type { TextMessagePartProps } from "@assistant-ui/react";
 import { TooltipIconButton } from "../../../../assistant-ui/elements/TooltipIconButton.js";
@@ -6,7 +7,7 @@ import { Button } from "../../../../Button.js";
 import type { ThreadMessageLike } from "@assistant-ui/react";
 import type { ThreadGroupPart } from "../../../../assistant-ui/native/Thread.js";
 import { disclosureTrigger } from "../../../../assistant-ui/elements/disclosureTrigger.js";
-import { RowIcon } from "../../../../assistant-ui/elements/RowIcon.js";
+import { IconSlot } from "../../../../IconSlot.js";
 import {
   CheckIcon,
   ChevronDownIcon,
@@ -75,12 +76,16 @@ function ThreadUserTextFixture({ text }: TextMessagePartProps): ReactElement {
   const [open, setOpen] = useState(false);
   return (
     <details onToggle={(event) => setOpen(event.currentTarget.open)}>
-      <summary className="flex cursor-pointer list-none items-start gap-1 [&::-webkit-details-marker]:hidden">
-        <ChevronDownIcon
-          aria-hidden="true"
-          className={open ? "mt-1 size-3 shrink-0" : "mt-1 size-3 shrink-0 -rotate-90 rtl:rotate-90"}
-        />
-        <span>{open ? "Collapse user text" : "Expand user text"}</span>
+      <summary className="flex cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+        <IconText
+          line="text"
+          gap="xs"
+          startEnhancer={
+            <ChevronDownIcon aria-hidden="true" className={open ? "size-3" : "size-3 -rotate-90 rtl:rotate-90"} />
+          }
+        >
+          {open ? "Collapse user text" : "Expand user text"}
+        </IconText>
       </summary>
       <p className="mt-2">{text}</p>
     </details>
@@ -142,12 +147,12 @@ function ThreadReviewGroup({ children, label }: PropsWithChildren<{ label: strin
   return (
     <details className="group/review py-1">
       <summary className={`${disclosureTrigger} w-fit list-none items-start [&::-webkit-details-marker]:hidden`}>
-        <RowIcon>
+        <IconSlot>
           <ChevronRightIcon
             aria-hidden
             className="size-4 group-open/review:rotate-90 rtl:rotate-180 rtl:group-open/review:rotate-90"
           />
-        </RowIcon>
+        </IconSlot>
         {label}
       </summary>
       <div className="pt-1 ps-7">{children}</div>

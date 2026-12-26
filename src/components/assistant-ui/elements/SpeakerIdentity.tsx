@@ -5,7 +5,7 @@ type SpeakerIdentityProps = Omit<ComponentProps<"div">, "children" | "turns"> & 
 import type { ComponentProps } from "react";
 import { BotIcon, UserIcon, WrenchIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export type SpeakerKind = "user" | "agent" | "subagent" | "tool";
 export interface ISpeakerTurn {
   id: string;
@@ -30,7 +30,7 @@ export function SpeakerIdentity({ turns, className, ...props }: SpeakerIdentityP
     >
       {turns.map((turn) => (
         <div key={turn.id} className="flex gap-2.5">
-          <RowIcon text="base" className="w-6">
+          <IconSlot text="base" className="w-6">
             <span
               className={cn(
                 "flex size-6 shrink-0 items-center justify-center rounded-sm",
@@ -46,7 +46,7 @@ export function SpeakerIdentity({ turns, className, ...props }: SpeakerIdentityP
                 <BotIcon aria-hidden="true" className="size-4" />
               )}
             </span>
-          </RowIcon>
+          </IconSlot>
 
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="flex items-baseline gap-1.5">

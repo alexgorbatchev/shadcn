@@ -1,3 +1,4 @@
+import { IconText } from "../../IconText.js";
 import type { JSX } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import { TaskStateIcon } from "./TaskStateIcon.js";
@@ -20,14 +21,22 @@ export function AgentStatus({
       className={cn(paper, "flex min-h-control min-w-0 items-center gap-2 rounded-sm px-2.5 py-1.5", className)}
       {...props}
     >
-      <TaskStateIcon state={state} />
-      <span className="sr-only">{state}</span>
-      <span
-        key={label}
-        className="fade-in blur-in-[2px] animate-in min-w-0 flex-1 truncate text-sm duration-300 motion-reduce:animate-none"
+      <IconText
+        line="text"
+        gap="md"
+        truncate
+        startEnhancer={
+          <>
+            <TaskStateIcon state={state} />
+            <span className="sr-only">{state}</span>
+          </>
+        }
+        className="flex-1 text-sm"
       >
-        {label}
-      </span>
+        <span key={label} className="fade-in blur-in-[2px] animate-in duration-300 motion-reduce:animate-none">
+          {label}
+        </span>
+      </IconText>
       {elapsed !== undefined && state !== "done" && state !== "failed" && (
         <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>{elapsed}</span>
       )}

@@ -1,3 +1,4 @@
+import { IconText } from "../../IconText.js";
 import { StatusDot } from "../../StatusDot.js";
 import { Button } from "../../Button.js";
 import type { JSX } from "react";
@@ -43,8 +44,14 @@ export function MessageQueue({ running, queued, onCancel, ...props }: IMessageQu
             )}
           >
             <span className={cn(mono, "text-muted-foreground w-3 shrink-0 tabular-nums")}>{index + 1}</span>
-            <span className="text-muted-foreground min-w-0 flex-1 truncate text-base">{message.text}</span>
-            <ArrowUpIcon aria-hidden="true" className={cn("size-3.5")} />
+            <IconText
+              line="text"
+              truncate
+              endEnhancer={<ArrowUpIcon aria-hidden="true" className="size-3.5 text-foreground" />}
+              className="text-muted-foreground flex-1 gap-2.5 text-base"
+            >
+              {message.text}
+            </IconText>
             {onCancel && (
               <Button
                 type="button"

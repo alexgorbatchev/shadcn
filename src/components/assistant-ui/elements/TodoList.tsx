@@ -9,7 +9,7 @@ type TodoListProps = Omit<ComponentProps<"div">, "children" | "items" | "revisio
 };
 import { useId, useState, type ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 import { clamp } from "../utils/range.js";
 export type TodoStatus = "pending" | "active" | "done" | "failed" | "cancelled";
@@ -68,9 +68,9 @@ export function TodoList({
             "fade-in slide-in-from-bottom-1 animate-in fill-mode-both flex items-start gap-2.5 py-0.5 text-base duration-300 motion-reduce:animate-none";
           const row = (
             <>
-              <RowIcon>
+              <IconSlot>
                 <TaskStateIcon state={ICON_STATES[item.status]} />
-              </RowIcon>
+              </IconSlot>
               <span className="sr-only">{item.status}</span>
               <div className="min-w-0 flex-1 break-words">
                 <span

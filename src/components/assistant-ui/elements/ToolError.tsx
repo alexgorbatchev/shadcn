@@ -18,7 +18,7 @@ import type { ComponentProps } from "react";
 import { AlertCircleIcon, RotateCcwIcon, SkipForwardIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { card, field, mono } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export function ToolError({
   name,
   target,
@@ -34,9 +34,9 @@ export function ToolError({
   return (
     <div data-testid="ToolError" data-slot="tool-error" className={cn(card, "max-w-sm gap-3", className)} {...props}>
       <div className="flex items-baseline gap-2.5">
-        <RowIcon text="base">
+        <IconSlot text="base">
           <AlertCircleIcon aria-hidden="true" className="size-4 text-destructive" />
-        </RowIcon>
+        </IconSlot>
         <span className={cn(mono, "text-muted-foreground min-w-0 wrap-anywhere")}>{name}</span>
         <span className="text-foreground min-w-0 flex-1 truncate text-base">{target}</span>
         <span className={cn(mono, "text-muted-foreground shrink-0 tabular-nums")}>

@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 import { PencilLineIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { paper } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export function DraftRestore({ draft, savedAt, onRestore, onDiscard, ...props }: IDraftRestoreProps): JSX.Element {
   return (
     <div
@@ -17,9 +17,9 @@ export function DraftRestore({ draft, savedAt, onRestore, onDiscard, ...props }:
       {...props}
     >
       <div className="flex min-w-0 flex-[1_1_12rem] items-start gap-2.5">
-        <RowIcon text="base">
+        <IconSlot text="base">
           <PencilLineIcon aria-hidden="true" className="size-4" />
-        </RowIcon>
+        </IconSlot>
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-base text-foreground">{draft}</span>
           <span className={"truncate text-sm text-muted-foreground"}>unsent draft · {savedAt}</span>

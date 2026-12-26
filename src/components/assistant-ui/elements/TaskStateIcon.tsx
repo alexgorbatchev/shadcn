@@ -27,7 +27,7 @@ function StateGlyph({ state }: TaskStateIconProps): JSX.Element {
 
 /**
  * The one marker for a finished, running, waiting, failed or cancelled piece of work. It is decorative: name the state in
- * text beside it. Wrap it in `RowIcon` where the text can wrap, so the marker stays on the first line.
+ * text beside it. Wrap it in `IconSlot` where the text can wrap, so the marker stays on the first line.
  */
 export function TaskStateIcon({ state }: TaskStateIconProps): JSX.Element {
   return (

@@ -15,7 +15,7 @@ import type { ComponentProps } from "react";
 import { CheckIcon, KeyRoundIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { card } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 export type GrantScope = "session" | "always" | "denied";
 export function PermissionGrant({
@@ -37,9 +37,9 @@ export function PermissionGrant({
       {...focusHandlers}
     >
       <div className="flex items-start gap-2">
-        <RowIcon text="base">
+        <IconSlot text="base">
           <KeyRoundIcon aria-hidden="true" className="size-4" />
-        </RowIcon>
+        </IconSlot>
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-base font-medium">{capability}</span>
           <span className="text-muted-foreground truncate text-sm">requested by {requester}</span>
@@ -50,9 +50,9 @@ export function PermissionGrant({
         <span className="text-sm text-muted-foreground">this grants</span>
         {reach.map((item) => (
           <span key={item} className="text-muted-foreground flex items-start gap-2 text-sm">
-            <RowIcon aria-hidden>
+            <IconSlot aria-hidden>
               <span className="size-1 rounded-full bg-muted-foreground" />
-            </RowIcon>
+            </IconSlot>
             <span className="min-w-0 wrap-anywhere">{item}</span>
           </span>
         ))}

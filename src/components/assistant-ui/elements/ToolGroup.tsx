@@ -1,5 +1,5 @@
 import { PanelHeader } from "./PanelHeader.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 import { TriggerChevron } from "./TriggerChevron.js";
 import type { JSX } from "react";
@@ -61,9 +61,9 @@ export function ToolGroup({ label, tools, open, onOpenChange, className, ...prop
               key={tool.id}
               className={cn(cardBand, "col-span-full grid grid-cols-subgrid items-baseline gap-x-2.5")}
             >
-              <RowIcon text="base">
+              <IconSlot text="base">
                 <TaskStateIcon state={tool.state === "running" ? "working" : tool.state} />
-              </RowIcon>
+              </IconSlot>
               <span className="sr-only">{tool.state}</span>
               <span className={cn(mono, "min-w-0 text-muted-foreground wrap-anywhere")}>{tool.name}</span>
               <span className="text-foreground min-w-0 wrap-anywhere text-base">{tool.target}</span>

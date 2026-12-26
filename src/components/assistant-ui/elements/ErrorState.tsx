@@ -4,7 +4,7 @@ import { useId, type ComponentProps } from "react";
 import { Button } from "../../Button.js";
 import { CircleAlertIcon, RefreshCwIcon, RotateCcwIcon } from "lucide-react";
 import { ShimmerLabel } from "./ShimmerLabel.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export interface IErrorStateProps extends Omit<ComponentProps<"div">, "children" | "role" | "className" | "style"> {
   title: string;
   detail: string;
@@ -40,9 +40,9 @@ export function ErrorState({ title, detail, retrying, onRetry, ...props }: IErro
       className="flex w-full max-w-sm items-start gap-2 rounded-md border border-destructive/30 bg-destructive/10 p-2 text-sm"
       {...props}
     >
-      <RowIcon>
+      <IconSlot>
         <CircleAlertIcon aria-hidden="true" className="size-4 text-destructive" />
-      </RowIcon>
+      </IconSlot>
       <div className="min-w-0 flex-1">
         <p id={titleId} className="font-medium text-destructive">
           {title}

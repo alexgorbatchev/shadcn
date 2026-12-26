@@ -7,7 +7,7 @@ import { cn } from "../../../utils/cn.js";
 import { AgentStatus as AgentStatusBase } from "../elements/AgentStatus.js";
 import type { AgentStatus } from "./AgentStatus.js";
 import { mono } from "../elements/constants.js";
-import { RowIcon } from "../elements/RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TaskName } from "../elements/TaskName.js";
 import { TriggerChevron } from "../elements/TriggerChevron.js";
 import { TaskStateIcon } from "../elements/TaskStateIcon.js";
@@ -29,9 +29,9 @@ const TaskTrayItem: FC<TaskTrayItemContract> = ({ task }) => {
       className="flex items-baseline gap-2.5 py-2 pe-2.5 text-sm"
       style={{ paddingInlineStart: `${0.625 + task.depth * 0.75}rem` }}
     >
-      <RowIcon>
+      <IconSlot>
         <TaskStateIcon state={state} />
-      </RowIcon>
+      </IconSlot>
       <span className="sr-only">{state}</span>
       <TaskName label={taskLabel(task.toolName, task.args)} meta={meta} />
       {elapsedMs !== undefined && (

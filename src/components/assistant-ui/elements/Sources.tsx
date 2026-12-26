@@ -2,7 +2,8 @@ import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { AnalyticsLink } from "../../analytics/AnalyticsLink.js";
 import { ExternalLinkIcon } from "lucide-react";
 import { collapsePanel, fieldInteractive } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconText } from "../../IconText.js";
+import { IconSlot } from "../../IconSlot.js";
 import { SourceGlyph } from "./SourceGlyph.js";
 import type { JSX } from "react";
 import { TriggerChevron } from "./TriggerChevron.js";
@@ -96,8 +97,10 @@ export function Sources({
                 : "gap-1.5 border border-frame-edge bg-card p-3 text-card-foreground",
             );
             const glyph = <SourceGlyph domain={domain ?? source.title} />;
-            const linkIcon = href ? (
-              <ExternalLinkIcon aria-hidden="true" className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
+            const linkMark = href ? (
+              <IconSlot text="base">
+                <ExternalLinkIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
+              </IconSlot>
             ) : null;
             const details = (
               <>
@@ -117,7 +120,7 @@ export function Sources({
               layout === "list" ? (
                 <>
                   <div className="flex min-w-0 items-start gap-2.5">
-                    <RowIcon text="base">{glyph}</RowIcon>
+                    <IconSlot text="base">{glyph}</IconSlot>
                     <span className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2.5">
                       <span
                         className={cn(
@@ -131,7 +134,7 @@ export function Sources({
                         <span className={cn(mono, "text-muted-foreground min-w-0 truncate")}>{domain}</span>
                       ) : null}
                     </span>
-                    {linkIcon}
+                    {linkMark}
                   </div>
                   {source.snippet || hasMeta ? (
                     <div className="flex min-w-0 flex-col gap-1 ps-6.5">{details}</div>
@@ -140,10 +143,16 @@ export function Sources({
               ) : (
                 <>
                   {domain ? (
-                    <div className="flex items-center gap-1.5">
-                      {glyph}
-                      <span className={cn(mono, "text-muted-foreground truncate")}>{domain}</span>
-                    </div>
+                    <IconText
+                      inline={false}
+                      line="text"
+                      gap="sm"
+                      truncate
+                      startEnhancer={glyph}
+                      className={cn(mono, "text-muted-foreground")}
+                    >
+                      {domain}
+                    </IconText>
                   ) : null}
                   <div className="flex min-w-0 flex-col gap-1">
                     <div className="flex justify-between gap-2">
@@ -155,7 +164,7 @@ export function Sources({
                       >
                         {source.title}
                       </span>
-                      {linkIcon}
+                      {linkMark}
                     </div>
                     {details}
                   </div>

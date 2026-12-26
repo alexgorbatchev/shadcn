@@ -7,7 +7,7 @@ import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 import type { ILabelValue } from "../../../options/types.js";
 import { cn } from "../../../utils/cn.js";
 import { card } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 
 export type ApprovalState = "request" | "running" | "done" | "denied";
@@ -77,14 +77,14 @@ export function ApprovalCard({
       className={cn(card, "@container max-w-sm gap-3")}
     >
       <div className="flex items-start gap-2">
-        <RowIcon text="base">
+        <IconSlot text="base">
           {icon ?? (
             <TerminalIcon
               aria-hidden="true"
               className={variant === "destructive" ? "size-4 text-destructive" : "size-4"}
             />
           )}
-        </RowIcon>
+        </IconSlot>
         <div className="flex min-w-0 flex-col">
           <p id={titleId} className="text-base font-medium">
             {title}
@@ -158,13 +158,13 @@ export function ApprovalCard({
             role="status"
             className="flex items-start gap-2 text-sm text-muted-foreground outline-none"
           >
-            <RowIcon>
+            <IconSlot>
               {state === "denied" ? (
                 <XIcon aria-hidden="true" className="size-4" />
               ) : (
                 <TaskStateIcon state={state === "running" ? "working" : "done"} />
               )}
-            </RowIcon>
+            </IconSlot>
             <span className="min-w-0 break-words">{statusLabel ?? receiptText[state]}</span>
           </div>
         )}

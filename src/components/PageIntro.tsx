@@ -2,6 +2,7 @@ import type { ComponentProps, ReactElement, ReactNode } from "react";
 import type { IDensityProps } from "../density/types.js";
 import { cn } from "../utils/cn.js";
 import { Card } from "./Card.js";
+import { IconSlot } from "./IconSlot.js";
 import { Heading } from "./Heading.js";
 import type { HeadingSize } from "./Heading.js";
 
@@ -86,11 +87,11 @@ function PageIntro({
             className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-panel border-t border-border p-(--card-spacing)"
           >
             {highlights.map((highlight) => (
-              <li key={highlight.title} data-slot="page-intro-highlight" className="flex min-w-0 gap-2">
+              <li key={highlight.title} data-slot="page-intro-highlight" className="flex min-w-0 items-start gap-2">
                 {highlight.icon != null && (
-                  <span aria-hidden="true" className="mt-0.5 shrink-0 text-primary [&_svg]:size-4">
+                  <IconSlot aria-hidden="true" text="sm" className="text-primary [&_svg]:size-4">
                     {highlight.icon}
-                  </span>
+                  </IconSlot>
                 )}
                 <div className="min-w-0">
                   <div className="text-sm font-medium text-foreground">{highlight.title}</div>

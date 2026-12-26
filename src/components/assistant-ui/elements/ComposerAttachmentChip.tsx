@@ -5,7 +5,7 @@ import { type ComponentProps } from "react";
 import { CheckIcon, FileArchiveIcon, FileImageIcon, FileTextIcon, XIcon, type LucideIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { field } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { Progress } from "../../Progress.js";
 import type { IComposerAttachment } from "./composer/types.js";
 export function ComposerAttachmentChip({ attachment, onRemove, ...props }: IComposerAttachmentChipProps): JSX.Element {
@@ -16,13 +16,13 @@ export function ComposerAttachmentChip({ attachment, onRemove, ...props }: IComp
       data-slot="composer-attachment"
       data-state={attachment.state}
       role={attachment.state === "error" ? "alert" : undefined}
-      className={cn(field, "relative flex items-center gap-2 overflow-hidden rounded-sm px-control-x py-1.5")}
+      className={cn(field, "relative flex items-start gap-2 overflow-hidden rounded-sm px-control-x py-1.5")}
       {...props}
     >
       <span className="flex min-w-0 flex-1 items-start gap-2">
-        <RowIcon text="sm">
+        <IconSlot text="sm">
           <AttachmentGlyph aria-hidden="true" className="size-4 text-muted-foreground" />
-        </RowIcon>
+        </IconSlot>
         <span className="flex flex-col">
           <span className="max-w-36 truncate text-sm font-medium text-foreground">{attachment.name}</span>
           <span className={cn("text-xs", attachment.state === "error" ? "text-destructive" : "text-muted-foreground")}>
@@ -32,9 +32,9 @@ export function ComposerAttachmentChip({ attachment, onRemove, ...props }: IComp
       </span>
       <>
         {attachment.state === "uploading" ? (
-          <RowIcon text="sm" className="self-start">
+          <IconSlot text="sm">
             <DecorativeSpinner />
-          </RowIcon>
+          </IconSlot>
         ) : attachment.state === "done" && onRemove ? (
           <Button
             type="button"
@@ -42,13 +42,14 @@ export function ComposerAttachmentChip({ attachment, onRemove, ...props }: IComp
             onClick={() => onRemove(attachment.name)}
             variant="ghost"
             size="icon-sm"
+            className="self-center"
           >
             <XIcon aria-hidden="true" />
           </Button>
         ) : attachment.state === "done" ? (
-          <RowIcon text="sm" className="self-start">
+          <IconSlot text="sm">
             <CheckIcon aria-hidden="true" className="size-4 text-success" />
-          </RowIcon>
+          </IconSlot>
         ) : null}
       </>
       {attachment.state === "uploading" && (

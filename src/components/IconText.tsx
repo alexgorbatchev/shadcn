@@ -3,6 +3,7 @@ import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import type { Density, IDensityProps } from "../density/types.js";
 import { cn } from "../utils/cn.js";
+import { IconSlot, type IconSlotLine } from "./IconSlot.js";
 
 type IconTextAlign = "first-line" | "center";
 type IconTextGap = "xs" | "sm" | "default" | "md";
@@ -33,6 +34,11 @@ type IconTextProps = useRender.ComponentProps<"span", IconTextState> &
      * - `"center"`: centers icons vertically on the trimmed text box, suited for single-line labels and counts.
      */
     align?: IconTextAlign;
+    /**
+     * The height of a line: the capitals of the text (`cap`, the default), which suits a control with its own padding, or
+     * the whole line (`text`), which keeps the ordinary spacing to the text above and below.
+     */
+    line?: IconSlotLine;
     /** Horizontal gap between enhancers and text. Defaults to `"default"` (`gap-control-gap`). */
     gap?: IconTextGap;
     /** Keep the text on one line and end overflowing text with an ellipsis; otherwise long words wrap. */
@@ -45,6 +51,51 @@ function hasEnhancer(node: ReactNode): boolean {
   return node !== undefined && node !== null && typeof node !== "boolean";
 }
 
+interface IIconTextPartsProps {
+  startEnhancer: ReactNode;
+  endEnhancer: ReactNode;
+  align: IconTextAlign;
+  line: IconSlotLine;
+  contentClassName: string;
+  children: ReactNode;
+}
+
+/** The icons and the text between them, for a flex parent whose items start (`first-line`) or centre (`center`). */
+function IconTextParts({
+  startEnhancer,
+  endEnhancer,
+  align,
+  line,
+  contentClassName,
+  children,
+}: IIconTextPartsProps): ReactElement {
+  const renderIcon = (icon: ReactNode): ReactNode =>
+    hasEnhancer(icon) && (
+      <IconSlot
+        data-slot="icon-text-icon"
+        line={line}
+        className={cn(
+          "w-auto [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-[1em]",
+          align === "center" && "h-auto",
+        )}
+      >
+        {icon}
+      </IconSlot>
+    );
+  return (
+    <>
+      {renderIcon(startEnhancer)}
+      <span
+        data-slot="icon-text-content"
+        className={cn("min-w-0 flex-1", line === "cap" && "text-trim-cap", contentClassName)}
+      >
+        {children}
+      </span>
+      {renderIcon(endEnhancer)}
+    </>
+  );
+}
+
 /**
  * Aligns leading and trailing icons optically with text's cap-to-alphabetic ink box for both single-line labels and
  * multi-line wrapped paragraphs. Renders a `<span>` by default; pass `render={<div />}` or `render={<p />}` to change
@@ -54,6 +105,7 @@ function IconText({
   startEnhancer,
   endEnhancer,
   align = "first-line",
+  line = "cap",
   gap = "default",
   truncate = false,
   inline = true,
@@ -63,11 +115,6 @@ function IconText({
   children,
   ...props
 }: IconTextProps): ReactElement {
-  const iconClassName = cn(
-    "inline-flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[1em]",
-    align === "first-line" && "h-[1cap]",
-  );
-
   return useRender({
     defaultTagName: "span",
     props: mergeProps<"span">(
@@ -80,24 +127,15 @@ function IconText({
           className,
         ),
         children: (
-          <>
-            {hasEnhancer(startEnhancer) && (
-              <span data-slot="icon-text-icon" className={iconClassName}>
-                {startEnhancer}
-              </span>
-            )}
-            <span
-              data-slot="icon-text-content"
-              className={cn("min-w-0 flex-1 text-trim-cap", truncate ? "truncate" : "wrap-break-word")}
-            >
-              {children}
-            </span>
-            {hasEnhancer(endEnhancer) && (
-              <span data-slot="icon-text-icon" className={iconClassName}>
-                {endEnhancer}
-              </span>
-            )}
-          </>
+          <IconTextParts
+            startEnhancer={startEnhancer}
+            endEnhancer={endEnhancer}
+            align={align}
+            line={line}
+            contentClassName={truncate ? "truncate" : "wrap-break-word"}
+          >
+            {children}
+          </IconTextParts>
         ),
       },
       props,
@@ -107,5 +145,5 @@ function IconText({
   });
 }
 
-export { IconText };
+export { hasEnhancer, IconText, IconTextParts };
 export type { IconTextAlign, IconTextGap, IconTextProps };

@@ -10,7 +10,7 @@ const alertVariants = cva(
     "has-[>svg]:grid-cols-[auto_1fr] has-data-[slot=alert-action]:grid-cols-[1fr_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_1fr_auto]",
     // The icon is centred on the first line of the text: the title, or the description without one. It may be taller
     // than that line, so it also spans the description's row and never pushes the description down.
-    "*:[svg]:relative *:[svg]:top-[0.5lh] *:[svg]:col-start-1 *:[svg]:row-start-1 *:[svg]:-translate-y-1/2 *:[svg]:self-start not-has-[>[data-slot=alert-actions]]:has-data-[slot=alert-title]:has-data-[slot=alert-description]:*:[svg]:row-span-2",
+    "icon-first-line *:[svg]:col-start-1 *:[svg]:row-start-1 not-has-[>[data-slot=alert-actions]]:has-data-[slot=alert-title]:has-data-[slot=alert-description]:*:[svg]:row-span-2",
     // The description stops where the action's column starts: a button is taller than the title's line, so it would
     // cover the end of a description that ran under it.
     "has-[>[data-slot=alert-action]]:*:data-[slot=alert-description]:col-end-[-2]",

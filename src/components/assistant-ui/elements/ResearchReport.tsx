@@ -1,3 +1,4 @@
+import { IconSlot } from "../../IconSlot.js";
 import type { JSX } from "react";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 type ResearchReportProps = Omit<ComponentProps<"div">, "children" | "title" | "sections" | "sourcesRead"> & {
@@ -44,10 +45,12 @@ export function ResearchReport({
             key={section.id}
             className="border-foreground/[0.06] flex flex-col gap-1 border-t py-2 first:border-t-0 first:pt-0"
           >
-            <div className="flex items-center gap-2">
-              <TaskStateIcon
-                state={section.state === "done" ? "done" : section.state === "writing" ? "working" : "waiting"}
-              />
+            <div className="flex items-baseline gap-2">
+              <IconSlot text="base">
+                <TaskStateIcon
+                  state={section.state === "done" ? "done" : section.state === "writing" ? "working" : "waiting"}
+                />
+              </IconSlot>
               <span
                 className={cn(
                   "min-w-0 flex-1 truncate text-base",

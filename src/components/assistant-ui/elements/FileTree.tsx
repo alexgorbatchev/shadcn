@@ -4,7 +4,7 @@ import { cn } from "../../../utils/cn.js";
 import { card, mono } from "./constants.js";
 import { DiffViewerStats } from "./DiffViewerStats.js";
 import { take } from "../utils/range.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 
 export interface IFileTreeNode {
   path: string;
@@ -44,9 +44,9 @@ export function FileTree({
                 className="flex min-w-0 items-start gap-control-gap"
                 style={{ paddingInlineStart: `${Math.max(0, depth)}em` }}
               >
-                <RowIcon>
+                <IconSlot>
                   <Icon aria-hidden="true" className="size-4" />
-                </RowIcon>
+                </IconSlot>
                 <span className="min-w-0 truncate">{name}</span>
               </div>
               {kind === "file" && additions ? (

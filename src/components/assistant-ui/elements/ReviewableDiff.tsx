@@ -1,3 +1,4 @@
+import { IconText } from "../../IconText.js";
 import { Button } from "../../Button.js";
 import type { JSX } from "react";
 type ReviewableDiffProps = Omit<
@@ -93,12 +94,18 @@ export function ReviewableDiff({
                     )}
                   </>
                 ) : (
-                  <span className="fade-in animate-in flex items-center gap-1.5 text-sm text-muted-foreground duration-300">
-                    {hunk.decision !== "pending" && (
-                      <TaskStateIcon state={hunk.decision === "kept" ? "done" : "cancelled"} />
-                    )}
+                  <IconText
+                    line="text"
+                    gap="sm"
+                    startEnhancer={
+                      hunk.decision !== "pending" && (
+                        <TaskStateIcon state={hunk.decision === "kept" ? "done" : "cancelled"} />
+                      )
+                    }
+                    className="fade-in animate-in text-sm text-muted-foreground duration-300"
+                  >
                     {hunk.decision}
-                  </span>
+                  </IconText>
                 )}
               </span>
             </div>

@@ -2,7 +2,7 @@ import type { JSX, ComponentProps } from "react";
 import { Button } from "../../Button.js";
 import { cn } from "../../../utils/cn.js";
 import { card } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 
 export type BackgroundState = "running" | "ready" | "failed";
@@ -33,20 +33,20 @@ export function BackgroundInbox({ runs, onCollect, ...props }: IBackgroundInboxP
         {runs.map((run) => {
           const content = (
             <span className="flex w-full min-w-0 items-start gap-2">
-              <RowIcon text="base">
+              <IconSlot text="base">
                 <TaskStateIcon
                   state={run.state === "running" ? "working" : run.state === "failed" ? "failed" : "done"}
                 />
-              </RowIcon>
+              </IconSlot>
               <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span className="truncate text-base">{run.title}</span>
                 {run.summary && (
                   <span className="truncate text-sm font-normal text-muted-foreground">{run.summary}</span>
                 )}
               </span>
-              <RowIcon text="base" className="w-auto">
+              <IconSlot text="base" className="w-auto">
                 <span className="text-sm font-normal text-muted-foreground tabular-nums">{run.elapsed}</span>
-              </RowIcon>
+              </IconSlot>
             </span>
           );
           return onCollect ? (

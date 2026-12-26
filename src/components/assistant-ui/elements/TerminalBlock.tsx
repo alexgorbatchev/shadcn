@@ -1,3 +1,5 @@
+import { IconSlot } from "../../IconSlot.js";
+import { IconText } from "../../IconText.js";
 import { ShowMoreButton } from "./ShowMoreButton.js";
 import { parseTerminalLine } from "../utils/parseTerminalLine.js";
 import { TerminalAnsiFragment } from "./TerminalAnsiFragment.js";
@@ -96,12 +98,14 @@ export function TerminalBlock({
         </span>
         {done ? (
           <div className="flex h-[1lh] shrink-0 items-center gap-2">
-            <span
-              className={cn(mono, "flex items-center gap-1.5", failed ? "text-destructive" : "text-muted-foreground")}
+            <IconText
+              line="text"
+              gap="sm"
+              startEnhancer={<TaskStateIcon state={failed ? "failed" : "done"} />}
+              className={cn(mono, failed ? "text-destructive" : "text-muted-foreground")}
             >
-              <TaskStateIcon state={failed ? "failed" : "done"} />
               exit {exitCode}
-            </span>
+            </IconText>
             {durationMs !== undefined ? (
               <>
                 <span aria-hidden="true" className={cn(mono, "text-muted-foreground")}>
@@ -120,9 +124,9 @@ export function TerminalBlock({
             ) : null}
           </div>
         ) : (
-          <div className="flex h-[1lh] items-center">
+          <IconSlot>
             <TaskStateIcon state="working" />
-          </div>
+          </IconSlot>
         )}
       </div>
       <div className="flex min-h-[136px] flex-col gap-1 px-panel-sm pt-1 pb-panel-sm text-muted-foreground">

@@ -1,3 +1,4 @@
+import { IconText } from "../../IconText.js";
 import { Button } from "../../Button.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
@@ -5,7 +6,7 @@ import { CheckIcon, CopyIcon, FileTextIcon, XIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { UserBubble } from "./UserBubble.js";
 import { paper } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export function CanvasSplit({ layout = "card", children, ...props }: ICanvasSplitProps): JSX.Element {
   return (
     <div
@@ -88,9 +89,9 @@ export function CanvasSplitHeader({
       {...props}
     >
       <div className="flex min-w-0 flex-1 items-start gap-2">
-        <RowIcon text="base">
+        <IconSlot text="base">
           <FileTextIcon aria-hidden="true" className="size-4" />
-        </RowIcon>
+        </IconSlot>
         <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-2">
           {/* Its width counts in full when the line breaks, so the version and state wrap below before the title shortens. */}
           <span className="min-w-0 grow truncate text-base font-medium">{title}</span>
@@ -98,10 +99,13 @@ export function CanvasSplitHeader({
             <span>v{version}</span>
             <span className={cn("transition-colors duration-300", saved && "text-success")}>
               {saved ? (
-                <span className="flex items-center gap-1">
-                  <CheckIcon aria-hidden="true" className="size-3.5 text-success" />
+                <IconText
+                  line="text"
+                  gap="xs"
+                  startEnhancer={<CheckIcon aria-hidden="true" className="size-3.5 text-success" />}
+                >
                   saved
-                </span>
+                </IconText>
               ) : (
                 "editing"
               )}

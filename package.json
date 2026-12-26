@@ -1099,6 +1099,7 @@
     "@hookform/resolvers": "7.0.29",
     "@json-render/core": "0.24.0",
     "@json-render/react": "0.24.0",
+    "@oxlint/plugins": "1.99.0",
     "@playwright/test": "1.66.1",
     "@shadcn/react": "0.3.1",
     "@storybook/addon-a11y": "^11.1.0",

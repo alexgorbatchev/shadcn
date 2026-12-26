@@ -1,3 +1,4 @@
+import { IconText } from "../../IconText.js";
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { memo, useRef, type ComponentPropsWithoutRef, type FC } from "react";
 import {
@@ -143,10 +144,14 @@ const Items: FC<ItemsProps> = ({ iconMap, fallbackIcon, backLabel, emptyLabel, l
                     />
                   }
                 >
-                  <span className="flex items-center gap-2 text-sm font-medium">
-                    <Icon className="text-primary size-3.5" />
+                  <IconText
+                    line="text"
+                    gap="md"
+                    startEnhancer={<Icon className="text-primary size-3.5" />}
+                    className="text-sm font-medium"
+                  >
                     {item.label}
-                  </span>
+                  </IconText>
                   {item.description && (
                     <span className="text-muted-foreground ms-5.5 text-sm leading-tight">{item.description}</span>
                   )}

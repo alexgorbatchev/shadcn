@@ -1,3 +1,4 @@
+import { IconText } from "../../IconText.js";
 import { Button } from "../../Button.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
@@ -21,12 +22,15 @@ export function MemoryChips({ chips, onForget, ...props }: IMemoryChipsProps): J
       className={cn("flex w-full max-w-sm flex-col gap-2")}
       {...props}
     >
-      <div className="flex items-center gap-1.5">
-        <BrainIcon aria-hidden="true" className={cn("size-4")} />
-        <span className="text-sm text-muted-foreground">
-          {changeCount === 0 ? "Memory" : `Memory · ${changeCount} ${changeCount === 1 ? "change" : "changes"}`}
-        </span>
-      </div>
+      <IconText
+        inline={false}
+        line="text"
+        gap="sm"
+        startEnhancer={<BrainIcon aria-hidden="true" className="size-4 text-foreground" />}
+        className="text-sm text-muted-foreground"
+      >
+        {changeCount === 0 ? "Memory" : `Memory · ${changeCount} ${changeCount === 1 ? "change" : "changes"}`}
+      </IconText>
 
       <div className="flex flex-wrap gap-1.5">
         {chips.map((chip) => (

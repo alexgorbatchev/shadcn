@@ -1,3 +1,4 @@
+import { IconSlot } from "../../IconSlot.js";
 import type { JSX } from "react";
 import type { ComponentProps, ReactNode } from "react";
 import { ArrowRightIcon } from "lucide-react";
@@ -48,11 +49,9 @@ export function DiffViewerHeader({
           {oldName && newName && oldName !== newName ? (
             <>
               <span className="text-muted-foreground">{oldName}</span>
-              <ArrowRightIcon
-                role="img"
-                aria-label="renamed to"
-                className="mx-1.5 inline size-3.5 align-[-0.125em] text-muted-foreground rtl:rotate-180"
-              />
+              <IconSlot className="mx-1.5 w-auto text-muted-foreground">
+                <ArrowRightIcon role="img" aria-label="renamed to" className="size-3.5 rtl:rotate-180" />
+              </IconSlot>
               {newName}
             </>
           ) : (

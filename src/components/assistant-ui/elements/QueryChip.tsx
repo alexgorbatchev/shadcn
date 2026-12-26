@@ -1,5 +1,5 @@
 import type { JSX, ReactNode } from "react";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 interface IQueryChipProps {
   icon: ReactNode;
   children: string;
@@ -12,7 +12,7 @@ export function QueryChip({ icon, children }: IQueryChipProps): JSX.Element {
       data-testid="QueryChip"
       className="inline-flex w-fit max-w-full items-start gap-1.5 rounded-sm bg-secondary px-3 py-1.5 text-sm text-muted-foreground"
     >
-      <RowIcon>{icon}</RowIcon>
+      <IconSlot>{icon}</IconSlot>
       <span className="min-w-0 wrap-anywhere">{children}</span>
     </span>
   );

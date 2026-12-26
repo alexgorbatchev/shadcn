@@ -1,3 +1,4 @@
+import { IconText } from "../../IconText.js";
 import type { ComponentProps, JSX } from "react";
 import { CheckIcon } from "lucide-react";
 import type { ILabelValue } from "../../../options/types.js";
@@ -21,14 +22,18 @@ export function ReadOnlySegments({ segments, value, ...props }: IReadOnlySegment
         <span
           key={segment.value}
           className={cn(
-            "flex min-w-0 flex-1 items-center justify-center gap-1.5 px-control-x text-sm font-medium",
+            "flex min-w-0 flex-1 items-center justify-center px-control-x text-sm font-medium",
             segment.value === value ? "rounded-sm bg-secondary text-foreground" : "text-muted-foreground",
           )}
         >
-          {segment.value === value && <CheckIcon aria-hidden="true" className="size-3.5 shrink-0" />}
-          <span className="truncate" aria-current={segment.value === value ? "true" : undefined}>
-            {segment.label}
-          </span>
+          <IconText
+            line="text"
+            gap="sm"
+            truncate
+            startEnhancer={segment.value === value && <CheckIcon aria-hidden="true" className="size-3.5" />}
+          >
+            <span aria-current={segment.value === value ? "true" : undefined}>{segment.label}</span>
+          </IconText>
         </span>
       ))}
     </div>

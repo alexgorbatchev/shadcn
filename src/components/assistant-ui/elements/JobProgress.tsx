@@ -1,3 +1,4 @@
+import { IconText } from "../../IconText.js";
 import { Button } from "../../Button.js";
 import { Progress } from "../../Progress.js";
 import { formatJobElapsed } from "../utils/formatJobElapsed.js";
@@ -53,10 +54,18 @@ export function JobProgress({
       {...props}
     >
       <div className="flex items-center gap-2.5">
-        <TaskStateIcon
-          state={running ? "working" : outcome && outcome.status !== "success" ? outcome.status : "done"}
-        />
-        <span className="min-w-0 flex-1 truncate text-base font-medium">{title}</span>
+        <IconText
+          line="text"
+          truncate
+          startEnhancer={
+            <TaskStateIcon
+              state={running ? "working" : outcome && outcome.status !== "success" ? outcome.status : "done"}
+            />
+          }
+          className="flex-1 gap-2.5 text-base font-medium"
+        >
+          {title}
+        </IconText>
         <span className={"shrink-0 text-sm text-muted-foreground tabular-nums"}>
           {elapsed ? <time dateTime={elapsed.dateTime}>{elapsed.label}</time> : !running ? statusWord : eta}
         </span>

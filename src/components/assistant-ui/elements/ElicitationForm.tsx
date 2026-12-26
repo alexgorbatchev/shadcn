@@ -7,7 +7,7 @@ import { Field, FieldGroup, FieldLabel, FieldLegend, FieldSet } from "../../Fiel
 import { RadioGroup, RadioGroupItem } from "../../RadioGroup.js";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from "../../Card.js";
 import { Switch } from "../../Switch.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TaskStateIcon } from "./TaskStateIcon.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 export type ElicitationState = "request" | "accepted" | "declined";
@@ -126,9 +126,9 @@ export function ElicitationForm({
             tabIndex={-1}
             className="flex items-start gap-2 text-sm text-muted-foreground outline-none"
           >
-            <RowIcon>
+            <IconSlot>
               {state === "accepted" ? <TaskStateIcon state="done" /> : <XIcon aria-hidden="true" className="size-4" />}
-            </RowIcon>
+            </IconSlot>
             <span className="min-w-0 break-words">{state === "accepted" ? `Sent to ${server}` : "Declined"}</span>
           </span>
         )}

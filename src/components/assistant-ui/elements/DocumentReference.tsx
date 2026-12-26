@@ -4,7 +4,7 @@ import type { ComponentProps } from "react";
 import { FileTextIcon } from "lucide-react";
 import { cn } from "../../../utils/cn.js";
 import { card } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export interface IDocumentAnchor {
   page: number;
   quote: string;
@@ -25,9 +25,9 @@ export function DocumentReference({
       {...props}
     >
       <div className="flex items-start gap-2.5">
-        <RowIcon text="base">
+        <IconSlot text="base">
           <FileTextIcon aria-hidden="true" className="size-4 text-muted-foreground" />
-        </RowIcon>
+        </IconSlot>
         <div className="flex min-w-0 flex-1 flex-col">
           <span className="truncate text-base font-medium">{title}</span>
           <span className="text-sm text-muted-foreground">

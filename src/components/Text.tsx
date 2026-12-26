@@ -4,7 +4,7 @@ import { useRender } from "@base-ui/react/use-render";
 import type { Density, IDensityProps } from "../density/types.js";
 import type { TextAlign } from "../typography/types.js";
 import { cn } from "../utils/cn.js";
-import type { IconTextAlign } from "./IconText.js";
+import { hasEnhancer, IconTextParts, type IconTextAlign } from "./IconText.js";
 
 type TextSize = "xs" | "sm" | "base" | "lg";
 type TextTone = "default" | "muted" | "faint" | "primary" | "success" | "warning" | "destructive";
@@ -43,10 +43,6 @@ const LINES_CLASSES: Record<TextLines, string> = {
   5: "line-clamp-5",
   6: "line-clamp-6",
 };
-
-function hasEnhancer(node: ReactNode): boolean {
-  return node !== undefined && node !== null && typeof node !== "boolean";
-}
 
 /** `clamp` marks text that can cut itself short (`data-clamp`), which a Kanban card checks before offering the whole text. */
 type TextState = { slot: "text"; density?: Density; clamp: boolean };
@@ -95,10 +91,6 @@ function Text({
   ...props
 }: TextProps): ReactElement {
   const withEnhancers = hasEnhancer(startEnhancer) || hasEnhancer(endEnhancer);
-  const iconClassName = cn(
-    "inline-flex shrink-0 items-center justify-center [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[1em]",
-    iconAlign === "first-line" && "h-[1cap]",
-  );
 
   return useRender({
     defaultTagName: "p",
@@ -122,28 +114,18 @@ function Text({
           className,
         ),
         children: withEnhancers ? (
-          <>
-            {hasEnhancer(startEnhancer) && (
-              <span data-slot="icon-text-icon" className={iconClassName}>
-                {startEnhancer}
-              </span>
+          <IconTextParts
+            startEnhancer={startEnhancer}
+            endEnhancer={endEnhancer}
+            align={iconAlign}
+            line="cap"
+            contentClassName={cn(
+              truncate ? "truncate" : "break-words",
+              !truncate && lines !== undefined && LINES_CLASSES[lines],
             )}
-            <span
-              data-slot="icon-text-content"
-              className={cn(
-                "min-w-0 flex-1 text-trim-cap",
-                truncate ? "truncate" : "break-words",
-                !truncate && lines !== undefined && LINES_CLASSES[lines],
-              )}
-            >
-              {children}
-            </span>
-            {hasEnhancer(endEnhancer) && (
-              <span data-slot="icon-text-icon" className={iconClassName}>
-                {endEnhancer}
-              </span>
-            )}
-          </>
+          >
+            {children}
+          </IconTextParts>
         ) : (
           children
         ),

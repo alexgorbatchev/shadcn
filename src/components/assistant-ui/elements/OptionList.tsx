@@ -7,7 +7,7 @@ import { cn } from "../../../utils/cn.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 import { clamp } from "../utils/range.js";
 import { OptionText } from "./OptionText.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import type { IOptionListOption } from "./types.js";
 
 interface IOptionListProps extends Omit<
@@ -115,9 +115,9 @@ export function OptionList({
         ) : (
           chosen.map((option) => (
             <div key={option.id} className="flex items-start gap-2 p-2">
-              <RowIcon text="lg">
+              <IconSlot text="lg">
                 <CheckIcon aria-hidden="true" className="size-4 text-success" />
-              </RowIcon>
+              </IconSlot>
               <span className="sr-only">Selected:</span>
               <OptionText option={option} />
             </div>
@@ -145,9 +145,9 @@ export function OptionList({
         >
           {options.map((option) => (
             <li key={option.id} className="flex items-start gap-2">
-              <RowIcon text="base">
+              <IconSlot text="base">
                 {selectedIds.includes(option.id) && <CheckIcon aria-hidden="true" className="size-4 text-success" />}
-              </RowIcon>
+              </IconSlot>
               <OptionText option={option} isReadOnly />
               {selectedIds.includes(option.id) && <span className="text-sm text-muted-foreground">Selected</span>}
             </li>
@@ -181,9 +181,9 @@ export function OptionList({
               isSelected && "bg-accent",
             )}
           >
-            <RowIcon text="lg">
+            <IconSlot text="lg">
               <Checkbox checked={isSelected} disabled={isUnavailable} onCheckedChange={() => toggle(option.id)} />
-            </RowIcon>
+            </IconSlot>
             <OptionText option={option} />
           </label>
         ) : (

@@ -29,7 +29,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, Di
 import { Input } from "../../Input.js";
 import { Label } from "../../Label.js";
 import { Separator } from "../../Separator.js";
-import { RowIcon } from "../elements/RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { STATUS_LABEL } from "../utils/mcpConfigState.js";
 import { useCustomServersSection } from "../hooks/useCustomServersSection.js";
 import { useServerActionFocus } from "../hooks/useServerActionFocus.js";
@@ -263,9 +263,9 @@ const ServerError: FC = () => {
   if (!message) return null;
   return (
     <div className="border-destructive/40 bg-destructive/5 text-destructive flex items-start gap-2 rounded-md border px-2 py-1.5 text-sm">
-      <RowIcon>
+      <IconSlot>
         <ShieldAlertIcon aria-hidden="true" className="size-3.5" />
-      </RowIcon>
+      </IconSlot>
       <span className="min-w-0 break-words">{message}</span>
     </div>
   );

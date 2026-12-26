@@ -1,5 +1,7 @@
 "use client";
 
+import { IconSlot } from "../IconSlot.js";
+import { IconText } from "../IconText.js";
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactElement, type ReactNode } from "react";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import { createPaletteModel } from "../command-core/createPaletteModel.js";
@@ -50,23 +52,19 @@ function PaletteItemContent({ item, icon }: IPaletteItemContentProps): ReactElem
   );
   return (
     <span className="flex min-w-0 flex-1 flex-col">
-      <span className="flex min-w-0 items-center gap-control-gap">
-        {icon}
-        <span className="truncate">
-          {parentLabel && (
-            <>
-              <span className="text-muted-foreground">
-                {parentLabel} {/* Part of the line, so it truncates with it, and centred on the capitals. */}
-                <ChevronRightIcon
-                  aria-hidden
-                  className="inline-block size-4 align-[calc(0.5cap-0.5rem)] rtl:rotate-180"
-                />
-              </span>{" "}
-            </>
-          )}
-          {entry.label}
-        </span>
-      </span>
+      <IconText line="text" truncate startEnhancer={icon}>
+        {parentLabel && (
+          <>
+            <span className="text-muted-foreground">
+              {parentLabel} {/* Part of the line, so it truncates with it. */}
+              <IconSlot>
+                <ChevronRightIcon aria-hidden className="size-4 rtl:rotate-180" />
+              </IconSlot>
+            </span>{" "}
+          </>
+        )}
+        {entry.label}
+      </IconText>
       {entry.description && <span className={note}>{entry.description}</span>}
       {matchedKeyword && <span className={note}>Matches {matchedKeyword}</span>}
     </span>

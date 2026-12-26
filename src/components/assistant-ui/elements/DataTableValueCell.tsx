@@ -1,3 +1,4 @@
+import { IconSlot } from "../../IconSlot.js";
 import { AnalyticsLink } from "../../analytics/AnalyticsLink.js";
 import type { JSX } from "react";
 import { ArrowDownIcon, ArrowRightIcon, ArrowUpIcon } from "lucide-react";
@@ -83,7 +84,9 @@ export function DataTableValueCell({ column, row, locale, relativeTo }: IDataTab
         )}
       >
         {/* The number carries no sign, so the icon names the direction. It sits in the text, whose baseline the cell keeps. */}
-        <DirectionIcon role="img" aria-label={direction} className="me-1 inline size-3.5 align-[-0.125em]" />
+        <IconSlot className="me-1 w-auto">
+          <DirectionIcon role="img" aria-label={direction} className="size-3.5" />
+        </IconSlot>
         {withUnit(content, format.unit)}
       </span>
     );

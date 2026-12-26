@@ -4,7 +4,7 @@ import { Fragment, useId } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
 import { floating } from "./constants.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 export type Confidence = "grounded" | "inferred" | "uncertain";
 export interface IConfidenceClaim {
   id: string;
@@ -65,7 +65,7 @@ export function ConfidenceMarker({ claims, hoveredId, onHover, ...props }: IConf
               "fade-in animate-in text-muted-foreground flex min-w-0 items-start gap-1.5 rounded-sm px-2.5 py-1.5 text-sm duration-150",
             )}
           >
-            <RowIcon aria-hidden className="w-2">
+            <IconSlot aria-hidden className="w-2">
               <span
                 className={cn(
                   "size-2 rounded-full",
@@ -74,7 +74,7 @@ export function ConfidenceMarker({ claims, hoveredId, onHover, ...props }: IConf
                   hovered.confidence === "uncertain" && "bg-destructive",
                 )}
               />
-            </RowIcon>
+            </IconSlot>
             <span className="min-w-0 wrap-anywhere">
               {LABEL[hovered.confidence]} · {hovered.basis}
             </span>

@@ -2,7 +2,7 @@ import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { collapsePanel } from "./constants.js";
 import type { JSX } from "react";
 import type { ReactNode } from "react";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { TriggerChevron } from "./TriggerChevron.js";
 import { cn } from "../../../utils/cn.js";
 import { Collapsible } from "../../Collapsible.js";
@@ -69,9 +69,9 @@ export function RunActivity({
               />
             }
           >
-            <RowIcon>
+            <IconSlot>
               <TriggerChevron />
-            </RowIcon>
+            </IconSlot>
             {summary}
           </CollapsibleTrigger>
           <CollapsibleContent render={<div className={cn(collapsePanel, "peer")} />}>

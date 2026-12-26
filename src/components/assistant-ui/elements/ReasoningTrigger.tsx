@@ -3,7 +3,7 @@ import type { JSX } from "react";
 import { BrainIcon } from "lucide-react";
 import { disclosureTrigger } from "./disclosureTrigger.js";
 import { TriggerChevron } from "./TriggerChevron.js";
-import { RowIcon } from "./RowIcon.js";
+import { IconSlot } from "../../IconSlot.js";
 import { cn } from "../../../utils/cn.js";
 import { CollapsibleTrigger } from "../../Collapsible.js";
 type ReasoningTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
@@ -25,9 +25,9 @@ export function ReasoningTrigger({ active, duration, className, ...props }: Reas
         )
       }
     >
-      <RowIcon>
+      <IconSlot>
         <BrainIcon aria-hidden="true" className="size-4" />
-      </RowIcon>
+      </IconSlot>
       <span
         data-slot="reasoning-trigger-label"
         className="aui-reasoning-trigger-label-wrapper min-w-0 wrap-anywhere tabular-nums"
@@ -37,9 +37,9 @@ export function ReasoningTrigger({ active, duration, className, ...props }: Reas
         </span>
         {durationText}
       </span>
-      <RowIcon>
+      <IconSlot>
         <TriggerChevron closed="down" />
-      </RowIcon>
+      </IconSlot>
     </CollapsibleTrigger>
   );
 }

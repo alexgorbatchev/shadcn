@@ -1,3 +1,4 @@
+import { IconText } from "../../IconText.js";
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
 import { CheckIcon, MinusIcon } from "lucide-react";
@@ -53,16 +54,23 @@ export function ComparisonCard({
                   const trait = option.traits[i];
                   const absent = !trait;
                   return (
-                    <span key={`${i}-${label}`} className="flex items-center gap-1.5 text-sm">
-                      {absent ? (
-                        <MinusIcon aria-hidden="true" className={cn("size-3.5")} />
-                      ) : (
-                        <CheckIcon aria-hidden="true" className={cn("size-3.5", "text-success")} />
-                      )}
-                      <span className={cn("min-w-0 truncate", absent && "text-muted-foreground")}>
-                        {absent ? label : trait}
-                      </span>
-                    </span>
+                    <IconText
+                      key={`${i}-${label}`}
+                      inline={false}
+                      line="text"
+                      gap="sm"
+                      truncate
+                      startEnhancer={
+                        absent ? (
+                          <MinusIcon aria-hidden="true" className="size-3.5" />
+                        ) : (
+                          <CheckIcon aria-hidden="true" className="size-3.5 text-success" />
+                        )
+                      }
+                      className="text-sm"
+                    >
+                      <span className={cn(absent && "text-muted-foreground")}>{absent ? label : trait}</span>
+                    </IconText>
                   );
                 })}
               </div>
