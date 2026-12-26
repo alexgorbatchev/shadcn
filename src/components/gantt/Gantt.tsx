@@ -148,7 +148,8 @@ function Gantt<T extends GanttTask>({
               aria-label={label}
               layout="fixed"
               scrollContainer="parent"
-              className="[--gantt-task-width:min(224px,45cqw)]"
+              // Keep header and body rules on the same pixel, including when the task column is a fractional width.
+              className="border-separate border-spacing-0 border-border [--gantt-task-width:min(224px,45cqw)] group-data-has-overflow-x/timeline:border-b"
               style={{ minWidth: `calc(${TASK_COLUMN_WIDTH} + ${days * width}px)` }}
             >
               <TableColumnGroup>
@@ -158,18 +159,22 @@ function Gantt<T extends GanttTask>({
                 ))}
                 <TableColumn />
               </TableColumnGroup>
-              <TableHeader>
+              <TableHeader className="[&_tr>*]:border-b">
                 <TableRow>
-                  <TableHead scope="col" className="sticky start-0 z-20 bg-card">
+                  <TableHead scope="col" className="sticky start-0 z-20 border-e border-border bg-card">
                     Task
                   </TableHead>
-                  {ticks.map(({ date }, index) => (
+                  {ticks.map(({ date, span }) => (
                     <TableHead
                       key={date.toISOString()}
                       scope="col"
-                      colSpan={isLastTickCut && index === ticks.length - 1 ? 2 : undefined}
+                      colSpan={span < tickDays ? 2 : undefined}
                       textAlign={hasWeeks ? "start" : "center"}
-                      className={cn("border-s border-border text-xs", hasWeeks ? "px-1" : "px-0")}
+                      className={cn(
+                        "border-border text-xs",
+                        span === tickDays && "border-e",
+                        hasWeeks ? "px-1" : "px-0",
+                      )}
                     >
                       {hasWeeks ? (
                         <TickLabel date={date} format={tickFormat} />
@@ -181,17 +186,14 @@ function Gantt<T extends GanttTask>({
                     </TableHead>
                   ))}
                   {!isLastTickCut && (
-                    <TableCell
-                      aria-hidden="true"
-                      className="border-s border-border px-1 py-0 text-xs font-medium text-muted-foreground"
-                    >
+                    <TableCell aria-hidden="true" className="px-1 py-0 text-xs font-medium text-muted-foreground">
                       {/* The date the space after the timeline starts on, so no week line stands without one. */}
                       {hasWeeks && <TickLabel date={addDays(start, days)} format={tickFormat} />}
                     </TableCell>
                   )}
                 </TableRow>
               </TableHeader>
-              <TableBody>
+              <TableBody className="[&_tr:not(:last-child)>*]:border-b">
                 {tasks.map((task) => {
                   const offset = differenceInCalendarDays(new TZDate(task.start, timeZone), start);
                   const duration =
@@ -200,7 +202,7 @@ function Gantt<T extends GanttTask>({
                   const right = Math.min(days, offset + duration);
                   return (
                     <TableRow key={task.id}>
-                      <TableHead scope="row" className="sticky start-0 z-10 bg-card">
+                      <TableHead scope="row" className="sticky start-0 z-10 border-e border-border bg-card">
                         <div className="flex items-center gap-1 @max-[25rem]:flex-wrap @max-[25rem]:py-1">
                           <Button
                             type="button"
@@ -238,34 +240,33 @@ function Gantt<T extends GanttTask>({
                           </Button>
                         </div>
                       </TableHead>
-                      <TableCell colSpan={ticks.length} className="p-0">
-                        <div className="relative h-[calc(var(--ag-control-h)+16px)]" style={{ width: days * width }}>
-                          <div
-                            className="absolute inset-0 grid"
-                            style={{ gridTemplateColumns: `repeat(${days},${width}px)` }}
-                          >
-                            {dates.map((date, index) => (
-                              <DropTarget
-                                key={date.toISOString()}
-                                data-date={format(date, "yyyy-MM-dd")}
-                                accept={[type]}
-                                canDrop={(item) =>
-                                  Boolean(onTaskChange) &&
-                                  typeof item.data === "string" &&
-                                  tasks.some((candidate) => candidate.id === item.data)
-                                }
-                                onDrop={(item) => {
-                                  const source = tasks.find((candidate) => candidate.id === item.data);
-                                  if (source)
-                                    shift(source, differenceInCalendarDays(date, new TZDate(source.start, timeZone)));
-                                }}
-                                className={cn(
-                                  "border-border data-over:bg-accent",
-                                  index % tickDays === 0 && "border-s",
-                                )}
-                              />
-                            ))}
-                          </div>
+                      {/* A cell height sets the row minimum. The grid fills any extra height from wrapped task controls. */}
+                      <TableCell colSpan={ticks.length} className="relative h-[calc(var(--ag-control-h)+16px)] p-0">
+                        <div
+                          className="absolute inset-0 grid"
+                          style={{ gridTemplateColumns: `repeat(${days},${width}px)` }}
+                        >
+                          {dates.map((date, index) => (
+                            <DropTarget
+                              key={date.toISOString()}
+                              data-date={format(date, "yyyy-MM-dd")}
+                              accept={[type]}
+                              canDrop={(item) =>
+                                Boolean(onTaskChange) &&
+                                typeof item.data === "string" &&
+                                tasks.some((candidate) => candidate.id === item.data)
+                              }
+                              onDrop={(item) => {
+                                const source = tasks.find((candidate) => candidate.id === item.data);
+                                if (source)
+                                  shift(source, differenceInCalendarDays(date, new TZDate(source.start, timeZone)));
+                              }}
+                              className={cn(
+                                "border-border data-over:bg-accent",
+                                (index + 1) % tickDays === 0 && "border-e",
+                              )}
+                            />
+                          ))}
                           {right > left && (
                             <DragSource
                               type={type}
@@ -289,7 +290,7 @@ function Gantt<T extends GanttTask>({
                                 if (viewport && taskColumn) revealTimelineBar(viewport, taskColumn, bar);
                               }}
                               // The sticky inner surface paints the focus outline within the visible part of a wide bar.
-                              className="group/gantt-bar absolute inset-y-0 my-auto overflow-clip border border-input p-0 text-xs focus-visible:border-input focus-visible:ring-0 data-dragging:opacity-50"
+                              className="group/gantt-bar absolute inset-y-0 my-auto min-h-[calc(1lh+12px)] overflow-clip border border-input p-0 text-xs focus-visible:border-input focus-visible:ring-0 data-dragging:opacity-50"
                               style={{ insetInlineStart: left * width + 2, width: (right - left) * width - 4 }}
                             >
                               {task.progress !== undefined && (
@@ -304,7 +305,12 @@ function Gantt<T extends GanttTask>({
                                 data-slot="gantt-bar-focus"
                                 className="@container/gantt-bar sticky start-(--gantt-task-width) flex h-full w-full max-w-[calc(100cqw-var(--gantt-task-width)-4px)] items-center rounded-xs px-1.5 group-focus-visible/gantt-bar:outline-2 group-focus-visible/gantt-bar:-outline-offset-2 group-focus-visible/gantt-bar:outline-ring forced-colors:group-focus-visible/gantt-bar:outline-[Highlight]"
                               >
-                                <span className="hidden min-w-0 truncate @min-[3rem]/gantt-bar:block">
+                                <span
+                                  className={cn(
+                                    "hidden min-w-0 truncate @min-[3rem]/gantt-bar:block",
+                                    task.progress !== undefined && "pb-1",
+                                  )}
+                                >
                                   {task.title}
                                 </span>
                               </span>
@@ -312,7 +318,7 @@ function Gantt<T extends GanttTask>({
                           )}
                         </div>
                       </TableCell>
-                      <TableCell aria-hidden="true" className={cn("border-border p-0", !isLastTickCut && "border-s")} />
+                      <TableCell aria-hidden="true" className="p-0" />
                     </TableRow>
                   );
                 })}

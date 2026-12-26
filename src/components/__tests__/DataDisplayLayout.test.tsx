@@ -152,6 +152,47 @@ test("the zoom controls stay inside a narrow viewer at touch density, with the s
   expect(box("Zoom out").top).toBeCloseTo(box("Zoom in").top, 0);
 });
 
+test.each(["compact", "comfortable", "touch"] as const)(
+  "the narrow Gantt grid fills wrapped rows and keeps progress clear of the label at %s density",
+  async (density) => {
+    await page.viewport(272, 568);
+    const start = new Date(2026, 9, 20);
+    const screen = await render(
+      <Stage density={density}>
+        <Gantt
+          label="Plan"
+          tasks={["Design", "Build"].map((title) => ({
+            id: title,
+            title,
+            start,
+            end: new Date(2026, 9, 23),
+            progress: 50,
+          }))}
+          startDate={start}
+          days={7}
+          onTaskSelect={() => undefined}
+        />
+      </Stage>,
+    );
+    const headers = screen.getByRole("columnheader").elements().slice(1);
+    const columns = headers.map((header) => header.getBoundingClientRect().left);
+    for (const task of screen.getByRole("rowheader").elements()) {
+      const row = task.closest("tr")!;
+      const bounds = row.getBoundingClientRect();
+      const days = Array.from(row.querySelectorAll("[data-date]"), (day) => day.getBoundingClientRect());
+      expect(days.map((day) => day.left)).toEqual(columns);
+      for (const day of days) {
+        expect(day.top).toBeCloseTo(bounds.top, 0);
+        expect(Math.abs(day.bottom - bounds.bottom)).toBeLessThanOrEqual(1);
+      }
+    }
+    const bar = screen.getByRole("button", { name: /^Design: / }).element();
+    const progress = bar.querySelector('[aria-hidden="true"]')!;
+    const label = bar.querySelector('[data-slot="gantt-bar-focus"] > span')!;
+    expect(textBox(label).bottom).toBeLessThanOrEqual(progress.getBoundingClientRect().top);
+  },
+);
+
 test("the open scale menu covers the chart's pinned task column", async () => {
   // A 320px page with panel padding leaves 272px, where the menu actually overlaps the pinned column.
   await page.viewport(272, 800);
