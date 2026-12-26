@@ -112,10 +112,14 @@ function TableRow(rowProps: TableRowProps): ReactElement {
       data-stripe-lane={"stripe" in rowProps ? "" : undefined}
       style={stripe ? { ...style, ["--row-stripe" as string]: stripe } : style}
       className={cn(
-        "border-b transition-colors outline-none hover:bg-muted/50 has-aria-expanded:bg-muted/50 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
+        "border-b transition-colors outline-none hover:bg-muted/50 has-aria-expanded:bg-muted/50 focus-visible:outline-(length:--focus-line) focus-visible:-outline-offset-(--focus-line) focus-visible:outline-focus focus-visible:outline-solid",
         // Scroll containers clip anything outside a row, so the ring stays inside it; `!` outranks the forced-colors outline in
         // theme.css, which would otherwise draw it outside.
         "forced-colors:focus-visible:-outline-offset-2!",
+        // An opaque pinned cell hides the row's ring, so it draws its own part of it again. The other cells stay unpositioned:
+        // they show the row's ring, and a position would cover a pinned cell and capture a link stretched over the row.
+        // Every row but the last has a bottom border, which lies outside its cells but inside the row's ring.
+        "[&:focus-visible>:is(.sticky,[style*=sticky])]:after:pointer-events-none [&:focus-visible>:is(.sticky,[style*=sticky])]:after:absolute [&:focus-visible>:is(.sticky,[style*=sticky])]:after:inset-0 [&:focus-visible:not(:last-child)>:is(.sticky,[style*=sticky])]:after:-bottom-px [&:focus-visible>:is(.sticky,[style*=sticky])]:after:border-y-(length:--focus-line) [&:focus-visible>:is(.sticky,[style*=sticky])]:after:border-focus [&:focus-visible>:is(.sticky,[style*=sticky]):first-child]:after:border-s-(length:--focus-line) [&:focus-visible>:is(.sticky,[style*=sticky]):last-child]:after:border-e-(length:--focus-line) forced-colors:[&:focus-visible>:is(.sticky,[style*=sticky])]:after:border-y-2 forced-colors:[&:focus-visible>:is(.sticky,[style*=sticky])]:after:border-[Highlight]",
         selectedRowClasses,
         "*:[--row-lane:0px] [&>:first-child]:[--row-lane:calc(var(--table-lane,3px)+5px)]",
         "data-stripe:[&>td:first-child]:shadow-[inset_calc(4*var(--row-lead))_0_0_var(--row-stripe)] data-stripe:[&:is([aria-selected=true],[data-state=selected])>td:first-child]:shadow-[inset_calc(3*var(--row-lead))_0_0_var(--primary),inset_calc(7*var(--row-lead))_0_0_var(--row-stripe)]",

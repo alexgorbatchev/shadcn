@@ -74,7 +74,7 @@ function Slider<Value extends number | readonly number[] = number | readonly num
             index={index}
             getAriaLabel={getAriaLabel}
             getAriaValueText={getAriaValueText}
-            className="touch-target relative block size-(--ag-slider-thumb) shrink-0 rounded-full border border-ring bg-background ring-ring transition-[color,box-shadow] select-none after:absolute after:-inset-2 hover:ring-3 has-focus-visible:ring-1 active:ring-3 data-indeterminate:size-[calc(var(--ag-slider-thumb)+2px)] data-indeterminate:border-dashed data-indeterminate:border-foreground/75 data-indeterminate:bg-background data-disabled:pointer-events-none data-disabled:border-dashed data-disabled:border-muted-foreground"
+            className="touch-target relative block size-(--ag-slider-thumb) shrink-0 rounded-full border border-ring bg-background ring-ring transition-[color,box-shadow] select-none after:absolute after:-inset-2 hover:ring-3 has-focus-visible:ring-(length:--focus-line) has-focus-visible:ring-focus active:ring-3 data-indeterminate:size-[calc(var(--ag-slider-thumb)+2px)] data-indeterminate:border-dashed data-indeterminate:border-foreground/75 data-indeterminate:bg-background data-disabled:pointer-events-none data-disabled:border-dashed data-disabled:border-muted-foreground"
           />
         ))}
       </SliderPrimitive.Control>

@@ -248,7 +248,6 @@ export const NativeButton: Story = {
     await expect(triggerRef).toHaveBeenCalledWith(trigger);
     await waitFor(() => {
       expect(getComputedStyle(surface).borderTopColor).not.toBe(restingBorder);
-      expect(getComputedStyle(surface).boxShadow).toMatch(/0px 0px 0px 1px/);
     });
   },
 };

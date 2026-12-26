@@ -331,7 +331,7 @@ export function TreeItem<T>({
         ...nativeProps,
         ref: undefined,
         className: cn(
-          "-mx-1 -my-1 flex min-w-0 flex-1 items-center gap-2 self-stretch rounded-sm px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset",
+          "-mx-1 -my-1 flex min-w-0 flex-1 items-center gap-2 self-stretch rounded-sm px-1 py-1 outline-none focus-visible:ring-(length:--focus-line) focus-visible:ring-focus focus-visible:ring-inset",
         ),
         children: label,
         onFocus: () => item.setFocused(),
@@ -399,8 +399,8 @@ export function TreeItem<T>({
         className: cn(
           "relative flex min-h-control min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11",
           isAriaDisabled
-            ? "cursor-not-allowed focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid"
-            : "hover:bg-accent focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset",
+            ? "cursor-not-allowed focus-visible:outline-(length:--focus-line) focus-visible:-outline-offset-2 focus-visible:outline-focus focus-visible:outline-solid"
+            : "hover:bg-accent focus-visible:border-focus focus-visible:ring-(length:--focus-extra) focus-visible:ring-focus focus-visible:ring-inset",
           (isSelected || isDropTarget || isInsideTarget) &&
             (selectionStyle === "accent" && isSelected
               ? "border-primary bg-muted/60 font-medium text-foreground"

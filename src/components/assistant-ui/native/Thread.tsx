@@ -312,7 +312,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
       render={
         <div
           className={cn(
-            "aui-root aui-thread-root bg-background @container flex h-full min-h-0 flex-col",
+            "aui-root aui-thread-root bg-background @container relative isolate flex h-full min-h-0 flex-col",
             "[--thread-max-width:704px] [--composer-radius:var(--radius-md)] [--composer-padding:6px]",
           )}
         />
@@ -324,7 +324,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
         ref={mergedViewportRef}
         data-slot="aui_thread-viewport"
         render={
-          <div className="group/thread-viewport relative flex min-h-0 flex-1 flex-col overflow-auto scroll-pt-4 scroll-fade-y [--scroll-fade-size:2px] [--scroll-fade-reveal:1rem] focus-visible:mask-none [scroll-padding-bottom:calc(var(--thread-footer-inset,0px)+4px)] focus-visible:-outline-offset-2" />
+          <div className="peer/thread-viewport group/thread-viewport relative flex min-h-0 flex-1 flex-col overflow-auto outline-none scroll-pt-4 scroll-fade-y [--scroll-fade-size:2px] [--scroll-fade-reveal:1rem] focus-visible:mask-none [scroll-padding-bottom:calc(var(--thread-footer-inset,0px)+4px)]" />
         }
       >
         <div
@@ -379,6 +379,11 @@ const ThreadRoot: FC<ThreadRootContract> = ({
           </ThreadPrimitive.ViewportFooter>
         </div>
       </ThreadPrimitive.Viewport>
+      {/* The composer paints over the viewport's own edge, so a layer above both draws it. */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 hidden outline-1 -outline-offset-1 outline-muted-foreground peer-focus-visible/thread-viewport:block"
+      />
     </ThreadPrimitive.Root>
   );
 };
@@ -572,7 +577,7 @@ const ThreadSuggestionItem: FC = () => {
           <AnalyticsButton
             component="ThreadSuggestionItem"
             type="button"
-            className="aui-thread-welcome-suggestion group hover:bg-foreground/[0.03] focus-visible:ring-ring flex w-full items-start gap-2.5 rounded-md px-2 py-2 text-start text-sm transition-colors outline-none focus-visible:ring-2 motion-reduce:transition-none"
+            className="aui-thread-welcome-suggestion group hover:bg-foreground/[0.03] focus-visible:ring-focus flex w-full items-start gap-2.5 rounded-md px-2 py-2 text-start text-sm transition-colors outline-none focus-visible:ring-(length:--focus-line) motion-reduce:transition-none"
           />
         }
       >
@@ -605,7 +610,7 @@ const Composer: FC<{
           <div
             data-slot="aui_composer-shell"
             className={cn(
-              "border-input bg-field ring-ring data-[dragging=true]:border-ring flex w-full cursor-text flex-col gap-2 rounded-(--composer-radius) border p-(--composer-padding) transition-[border-color] has-[>textarea:focus-visible]:border-ring has-[>textarea:focus-visible]:ring-1 data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))] motion-reduce:transition-none forced-colors:has-[>textarea:focus-visible]:outline-2 forced-colors:has-[>textarea:focus-visible]:outline-solid",
+              "border-input bg-field ring-focus data-[dragging=true]:border-ring flex w-full cursor-text flex-col gap-2 rounded-(--composer-radius) border p-(--composer-padding) transition-[border-color] has-[>textarea:focus-visible]:border-focus has-[>textarea:focus-visible]:ring-(length:--focus-extra) data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))] motion-reduce:transition-none forced-colors:has-[>textarea:focus-visible]:outline-2 forced-colors:has-[>textarea:focus-visible]:outline-solid",
               canUseInlineLayout &&
                 "group-data-short-viewport/thread-viewport:@min-[240px]:grid group-data-short-viewport/thread-viewport:@min-[240px]:grid-cols-[minmax(0,1fr)_auto] group-data-short-viewport/thread-viewport:@min-[240px]:items-end group-data-short-viewport/thread-viewport:@min-[240px]:[&>.aui-composer-attachments]:col-span-full",
             )}

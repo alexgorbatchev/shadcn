@@ -47,7 +47,7 @@ function ReadMore({ maxHeight, density, className, style, children, ...props }: 
         data-folded={(isFolded && isOverflowing) || undefined}
         tabIndex={isOpen ? -1 : undefined}
         className={cn(
-          "w-full min-w-0 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid data-folded:mask-b-from-[calc(100%-2rem)] data-folded:mask-b-to-100%",
+          "w-full min-w-0 outline-none focus-visible:outline-(length:--focus-line) focus-visible:outline-offset-2 focus-visible:outline-focus focus-visible:outline-solid data-folded:mask-b-from-[calc(100%-2rem)] data-folded:mask-b-to-100%",
           isFolded && "overflow-hidden",
           className,
         )}

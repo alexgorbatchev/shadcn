@@ -85,7 +85,7 @@ export function ImageGallery({ images, maxVisible = 6, onOpen, ...props }: IImag
               onClick={(event) => open(imageIndex, event.currentTarget)}
               className={cn(
                 field,
-                "focus-visible:ring-ring relative aspect-square overflow-hidden rounded-md transition-colors duration-150 outline-none focus-visible:ring-2 motion-reduce:transition-none",
+                "focus-visible:ring-focus relative aspect-square overflow-hidden rounded-md transition-colors duration-150 outline-none focus-visible:ring-(length:--focus-line) motion-reduce:transition-none",
               )}
             >
               {failed ? (

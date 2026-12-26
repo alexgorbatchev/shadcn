@@ -26,7 +26,7 @@ type ColorPickerProps = IAnalyticsProps &
 const pickerClasses = cn(
   "!h-48 !w-full gap-1 [&>*]:!rounded-sm [&>*]:outline [&>*]:outline-input",
   "[&_[class*=interactive]]:!inset-x-2.5 [&>:first-child>[class*=interactive]]:!top-2.5 [&_[class*=interactive]]:before:absolute [&_[class*=interactive]]:before:-inset-x-2.5 [&_[class*=interactive]]:before:inset-y-0 [&>:first-child>[class*=interactive]]:before:-top-2.5",
-  "[&_[class*=interactive]>*]:!size-5 [&_[class*=interactive]>*]:!transform-[translate(-50%,-50%)] [&_[class*=interactive]>*]:!border-black [&_[class*=interactive]>*]:!shadow-none [&_[class*=interactive]>*>*]:inset-ring-2 [&_[class*=interactive]>*>*]:inset-ring-white [&_[class*=interactive]:focus-visible>*]:outline-2 [&_[class*=interactive]:focus-visible>*]:outline-ring [&_[class*=interactive]:focus-visible>*]:outline-offset-2",
+  "[&_[class*=interactive]>*]:!size-5 [&_[class*=interactive]>*]:!transform-[translate(-50%,-50%)] [&_[class*=interactive]>*]:!border-black [&_[class*=interactive]>*]:!shadow-none [&_[class*=interactive]>*>*]:inset-ring-2 [&_[class*=interactive]>*>*]:inset-ring-white [&_[class*=interactive]:focus-visible>*]:outline-(length:--focus-line) [&_[class*=interactive]:focus-visible>*]:outline-focus [&_[class*=interactive]:focus-visible>*]:outline-offset-2 [&_[class*=interactive]:focus-visible>*]:!shadow-[0_0_0_2px_var(--background)]",
   "[&>:nth-child(2)]:!bg-[red] [&>:nth-child(2)]:!bg-[linear-gradient(90deg,red,#ff0_17%,#0f0_33%,#0ff_50%,#00f_67%,#f0f_83%,red)] [&>:nth-child(2)]:!bg-no-repeat [&>:nth-child(2)]:!bg-origin-content [&>:nth-child(2)]:!px-2.5",
 );
 

@@ -150,7 +150,7 @@ export const Keyboard: Story = {
     await expect(view).toHaveFocus();
     const focusStyle = getComputedStyle(view);
     await expect(focusStyle.outlineStyle).toBe("solid");
-    await expect(focusStyle.outlineWidth).toBe("2px");
+    await expect(focusStyle.outlineWidth).toBe("1px");
     await userEvent.keyboard("{ArrowDown}");
     const checkbox = await body.findByRole("menuitemcheckbox", { name: "Show details" });
     await waitFor(() => expect(checkbox).toHaveFocus());

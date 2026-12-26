@@ -13,7 +13,7 @@ import { ButtonSizeContext } from "./ButtonSizeContext.js";
 // A keyboard hint child (Kbd or KbdGroup) sits at the trailing edge, so the label and icon keep the leading edge and the
 // hint never reads as part of the label.
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center [&>[data-slot=kbd-group]]:ms-auto [&>[data-slot=kbd-group]]:shrink-0 [&>[data-slot=kbd]]:ms-auto [&>[data-slot=kbd]]:shrink-0 rounded-sm border border-transparent text-sm font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:bg-transparent data-disabled:text-muted-foreground data-disabled:font-normal aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[min(1rem,16px)]",
+  "group/button inline-flex shrink-0 items-center [&>[data-slot=kbd-group]]:ms-auto [&>[data-slot=kbd-group]]:shrink-0 [&>[data-slot=kbd]]:ms-auto [&>[data-slot=kbd]]:shrink-0 rounded-sm border border-transparent text-sm font-medium whitespace-nowrap transition-colors outline-none select-none focus-visible:border-focus focus-visible:ring-(length:--focus-extra) focus-visible:ring-focus disabled:pointer-events-none data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:bg-transparent data-disabled:text-muted-foreground data-disabled:font-normal data-disabled:focus-visible:ring-(length:--focus-line) aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[min(1rem,16px)]",
   {
     variants: {
       truncate: { true: "max-w-full min-w-0" },
@@ -25,19 +25,19 @@ const buttonVariants = cva(
         // Filled variants paint up to their edge, where a theme may set the ring to the fill colour. A background-coloured
         // offset separates the ring from the fill so focus reads against both the fill and the surface.
         default:
-          "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "bg-primary text-primary-foreground hover:bg-primary/90 focus-visible:border-transparent focus-visible:ring-(length:--focus-line) focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         outline:
           // A link to the current page in a set of outline links, such as a view switch, reads as selected, as a pressed Toggle does.
-          "border-input bg-background text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground aria-[current=page]:border-primary aria-[current=page]:bg-primary/15",
+          "border-input bg-background text-foreground hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground aria-[current=page]:border-primary aria-[current=page]:bg-primary/15 aria-[current=page]:focus-visible:ring-(length:--focus-line)",
         secondary:
           "border-input bg-muted text-foreground hover:bg-[color-mix(in_oklch,var(--muted),var(--foreground)_10%)]",
         ghost: "hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground ",
         destructive:
-          "border-destructive bg-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground focus-visible:border-destructive focus-visible:ring-2 focus-visible:ring-offset-1 focus-visible:ring-offset-background",
+          "border-destructive bg-transparent text-destructive hover:bg-destructive hover:text-destructive-foreground focus-visible:border-destructive focus-visible:ring-(length:--focus-line) focus-visible:ring-offset-1 focus-visible:ring-offset-background",
         success:
-          "bg-success text-success-foreground hover:bg-success/90 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "bg-success text-success-foreground hover:bg-success/90 focus-visible:border-transparent focus-visible:ring-(length:--focus-line) focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         warning:
-          "bg-warning text-warning-foreground hover:bg-warning/90 focus-visible:border-transparent focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "bg-warning text-warning-foreground hover:bg-warning/90 focus-visible:border-transparent focus-visible:ring-(length:--focus-line) focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         // The shadcn and signal presets have a near-black or white primary colour in at least one mode, which alone does
         // not tell a link from text.
         link: "text-primary underline-offset-4 hover:underline in-data-[theme-preset=shadcn]:underline in-data-[theme-preset=signal]:underline",
@@ -49,7 +49,7 @@ const buttonVariants = cva(
           "relative touch-target h-auto items-start gap-control-gap px-control-x py-[calc((max(var(--ag-control-h),16px)-1cap)/2-1px)] whitespace-normal control-text-trim icon-first-line [--icon-line:1cap]",
         // Inline buttons sit in running text, which sets their size; the touch floor applies to standalone controls.
         inline:
-          "h-auto gap-1 border-0 p-0 leading-[inherit] focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid",
+          "h-auto gap-1 border-0 p-0 leading-[inherit] focus-visible:ring-0 focus-visible:outline-(length:--focus-line) focus-visible:outline-offset-2 focus-visible:outline-focus focus-visible:outline-solid",
         default:
           "relative touch-target h-control gap-control-gap px-control-x has-data-[icon=inline-end]:pe-control-icon-x has-data-[icon=inline-start]:ps-control-icon-x control-text-trim",
         xs: "relative touch-target h-control-xs gap-1 rounded-sm px-2 text-xs in-data-[slot=button-group]:rounded-sm has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 [&_svg:not([class*='size-'])]:size-[min(0.75rem,12px)] control-text-trim",

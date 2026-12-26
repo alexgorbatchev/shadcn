@@ -1474,7 +1474,7 @@ test("dock examples keep the chosen width during the example and start fresh on 
   }
 }, 20_000);
 
-test("Previous keeps a full focus ring when pressing Enter returns to page one", async () => {
+test("Previous keeps its focus edge when pressing Enter returns to page one", async () => {
   await checkStory("alexgorbatchev-shadcn-components-navigation-pagination--default", async (page) => {
     await page.setViewportSize({ width: 320, height: 540 });
     await waitForStory(page);
@@ -1489,9 +1489,10 @@ test("Previous keeps a full focus ring when pressing Enter returns to page one",
     assert(rect);
     const x = Math.round(rect.x + rect.width / 2);
     const y = Math.round(rect.y);
-    const [backdrop, outer, inner] = await pixelsIn(page, { x, y: y - 3, width: 1, height: 3 });
-    expect(contrast(outer!, backdrop!)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
-    expect(inner).toEqual(outer);
+    // The edge is the control's border, or one pixel outside a border that keeps its own colour.
+    const [backdrop, outer, border] = await pixelsIn(page, { x, y: y - 2, width: 1, height: 3 });
+    const edge = Math.max(contrast(outer!, backdrop!), contrast(border!, backdrop!));
+    expect(edge).toBeGreaterThanOrEqual(minimumBoundaryContrast);
   });
 });
 

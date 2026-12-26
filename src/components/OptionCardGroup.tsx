@@ -134,7 +134,7 @@ interface IOptionCardSpanProps {
 // A recommended card keeps the plain frame: only the checked card has a coloured frame, so a recommendation never
 // reads as the selection. Its Recommended tag says it. The leading column fits its mark, so a radio card's label and a
 // checkbox card's label start at the same x when the two kinds stack.
-const CARD_CLASS = `group/option-card grid h-full w-full cursor-pointer grid-cols-[max-content_minmax(0,1fr)] content-start items-baseline gap-x-2 bg-card p-panel-sm text-start text-sm text-card-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid aria-invalid:not-data-checked:border-destructive data-folding:pb-10 ${choiceCardClasses}`;
+const CARD_CLASS = `group/option-card grid h-full w-full cursor-pointer grid-cols-[max-content_minmax(0,1fr)] content-start items-baseline gap-x-2 bg-card p-panel-sm text-start text-sm text-card-foreground outline-none focus-visible:outline-(length:--focus-line) focus-visible:outline-offset-2 focus-visible:outline-focus focus-visible:outline-solid aria-invalid:not-data-checked:border-destructive data-folding:pb-10 ${choiceCardClasses}`;
 
 const CARD_CONTROL_SELECTOR = '[data-slot="option-card"], [data-slot="option-checkbox-card"]';
 

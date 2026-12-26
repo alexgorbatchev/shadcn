@@ -53,7 +53,7 @@ function CodeBlock({ size, maxHeight, density, className, ...props }: CodeBlockP
       className={cn(
         codeBlockVariants({ size, maxHeight }),
         scrolls &&
-          "overflow-y-auto overscroll-contain outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring",
+          "overflow-y-auto overscroll-contain outline-none focus-visible:border-focus focus-visible:ring-(length:--focus-extra) focus-visible:ring-focus",
         className,
       )}
       {...props}

@@ -33,6 +33,8 @@ function ImageCrop({ analytics, className, density, ...props }: ImageCropProps):
         onComplete={onComplete}
         className={cn(
           "block w-fit max-w-full [--rc-border-color:var(--foreground)] [--rc-drag-handle-bg-colour:var(--background)] [--rc-focus-color:var(--ring)] [&_[class*=drag-handle]]:rounded-mark",
+          // The library's unlayered stylesheet draws a ring here, hence `!`. White beside black shows on any picture.
+          "[&_[class*=crop-selection]:focus-visible]:outline-1! [&_[class*=crop-selection]:focus-visible]:-outline-offset-1! [&_[class*=crop-selection]:focus-visible]:outline-white! [&_[class*=crop-selection]:focus-visible]:shadow-[0_0_0_1px_black]",
           className,
         )}
       />

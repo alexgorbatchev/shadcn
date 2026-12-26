@@ -29,7 +29,7 @@ function StatusTracker({ label, items, onItemSelect, density }: StatusTrackerPro
               aria-label={`${item.label}: ${item.status}`}
               onClick={() => onItemSelect?.(item)}
               className={cn(
-                "h-8 min-w-2 flex-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "h-8 min-w-2 flex-1 rounded-sm outline-none focus-visible:ring-(length:--focus-line) focus-visible:ring-focus",
                 statusClasses[item.status],
               )}
             />

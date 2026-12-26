@@ -377,10 +377,11 @@ export function ImageViewport({
           className={cn("pointer-events-none absolute from-input/80 to-transparent", SCROLL_HINT_CLASSES[edge])}
         />
       ))}
-      {/* Paint above the stage and scroll hints without moving with the scrolled content. */}
+      {/* Paint above the stage and scroll hints without moving with the scrolled content. The background line inside the edge
+          keeps it apart from a picture of the edge's own colour. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 hidden peer-focus-visible:block outline-2 -outline-offset-2 outline-ring forced-colors:outline-[Highlight]"
+        className="pointer-events-none absolute inset-0 z-10 hidden peer-focus-visible:block shadow-[inset_0_0_0_2px_var(--background)] outline-1 -outline-offset-1 outline-muted-foreground forced-colors:outline-[Highlight]"
       />
     </div>
   );

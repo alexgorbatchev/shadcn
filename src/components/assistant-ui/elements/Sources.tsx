@@ -60,7 +60,7 @@ export function Sources({
               type="button"
               className={cn(
                 fieldInteractive,
-                "group/trigger text-muted-foreground hover:text-foreground inline-flex w-fit items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "group/trigger text-muted-foreground hover:text-foreground inline-flex w-fit items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm outline-none focus-visible:ring-(length:--focus-line) focus-visible:ring-focus",
               )}
             />
           }
@@ -181,7 +181,7 @@ export function Sources({
                   rel="noopener noreferrer"
                   className={cn(
                     cardClassName,
-                    "outline-none transition-colors hover:bg-foreground/[0.03] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none",
+                    "outline-none transition-colors hover:bg-foreground/[0.03] focus-visible:ring-(length:--focus-line) focus-visible:ring-focus focus-visible:ring-inset motion-reduce:transition-none",
                   )}
                 >
                   {content}

@@ -166,7 +166,7 @@ export function ReviewList({
               ref={cellRef(0)}
               role="gridcell"
               tabIndex={tabIndex(0)}
-              className="flex h-[1lh] shrink-0 items-center rounded-xs outline-offset-0"
+              className="flex h-[1lh] shrink-0 items-center rounded-xs outline-offset-1"
               onClick={(event) => onRowClick(event, row, index, 0)}
             >
               <Checkbox
@@ -189,7 +189,7 @@ export function ReviewList({
               role="gridcell"
               tabIndex={tabIndex(1)}
               className={cn(
-                "-mx-1 flex min-w-0 flex-1 items-start gap-1 rounded-xs px-1 -outline-offset-2",
+                "-mx-1 flex min-w-0 flex-1 items-start gap-1 rounded-xs px-1",
                 !row.isIncluded && "text-muted-foreground",
               )}
               style={isTree ? { paddingInlineStart: `${((row.level ?? 1) - 1) * 1.25 + 0.25}rem` } : undefined}
@@ -225,7 +225,7 @@ export function ReviewList({
                 role="gridcell"
                 tabIndex={tabIndex(offset + 2)}
                 className={cn(
-                  "shrink-0 rounded-xs outline-offset-0",
+                  "shrink-0 rounded-xs outline-offset-1",
                   // A control in the cell works whatever the row's tick, so only plain text fades with the row.
                   !row.isIncluded && "not-has-[a,button,input]:text-muted-foreground",
                 )}

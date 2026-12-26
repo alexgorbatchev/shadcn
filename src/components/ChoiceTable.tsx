@@ -105,7 +105,7 @@ export function ChoiceTable({
       aria-multiselectable={false}
       aria-activedescendant={chosenIndex >= 0 ? rowId(rows[chosenIndex].id) : undefined}
       tabIndex={0}
-      className="flex min-w-0 flex-col rounded-md text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className="flex min-w-0 flex-col rounded-md text-sm"
       onKeyDown={onKeyDown}
     >
       <div

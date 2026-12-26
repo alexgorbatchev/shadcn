@@ -364,7 +364,7 @@ export function GeoMap({
           aria-busy={!mapReady || undefined}
           style={isFill ? undefined : { height }}
           data-theme={theme}
-          className={cn(field, "relative min-w-0 flex-1 overflow-hidden rounded-md focus-visible:-outline-offset-2")}
+          className={cn(field, "relative min-w-0 flex-1 overflow-hidden rounded-md")}
         >
           {!mapReady ? (
             <span className="text-muted-foreground absolute inset-0 flex items-center justify-center text-sm">

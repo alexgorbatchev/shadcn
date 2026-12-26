@@ -169,7 +169,7 @@ function useCardDescriptions<T extends KanbanItem>(
     };
   };
 }
-const readOnlyCardClassName = `${cardClassName} outline-none focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring`;
+const readOnlyCardClassName = `${cardClassName} outline-none focus-visible:border-focus focus-visible:ring-(length:--focus-extra) focus-visible:ring-focus`;
 function ColumnHeader({
   label,
   count,

@@ -141,7 +141,7 @@ function Gantt<T extends GanttTask>({
             data-gantt-timeline=""
             tabIndex={0}
             // Isolated, so the pinned task column stays below menus and dialogs opened over the chart.
-            className="@container isolate max-h-[65vh] w-full overflow-auto rounded-sm border border-border group-data-has-overflow-x/timeline:pb-3 group-data-has-overflow-y/timeline:pe-3 focus-visible:-outline-offset-2"
+            className="@container isolate max-h-[65vh] w-full overflow-auto rounded-sm border border-border group-data-has-overflow-x/timeline:pb-3 group-data-has-overflow-y/timeline:pe-3"
           >
             {/* The day columns keep exact widths, so header, grid and bars share their lines; the last column takes the rest. */}
             <Table
@@ -303,7 +303,7 @@ function Gantt<T extends GanttTask>({
                               )}
                               <span
                                 data-slot="gantt-bar-focus"
-                                className="@container/gantt-bar sticky start-(--gantt-task-width) flex h-full w-full max-w-[calc(100cqw-var(--gantt-task-width)-4px)] items-center rounded-xs px-1.5 group-focus-visible/gantt-bar:outline-2 group-focus-visible/gantt-bar:-outline-offset-2 group-focus-visible/gantt-bar:outline-ring forced-colors:group-focus-visible/gantt-bar:outline-[Highlight]"
+                                className="@container/gantt-bar sticky start-(--gantt-task-width) flex h-full w-full max-w-[calc(100cqw-var(--gantt-task-width)-4px)] items-center rounded-xs px-1.5 group-focus-visible/gantt-bar:outline-(length:--focus-line) group-focus-visible/gantt-bar:-outline-offset-2 group-focus-visible/gantt-bar:outline-focus forced-colors:group-focus-visible/gantt-bar:outline-[Highlight]"
                               >
                                 <span
                                   className={cn(

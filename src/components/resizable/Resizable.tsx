@@ -59,7 +59,7 @@ function ResizableHandle({
           ? "before:inset-y-0 before:left-1/2 before:w-0.5 before:-translate-x-1/2 aria-[orientation=horizontal]:before:inset-x-0 aria-[orientation=horizontal]:before:inset-y-auto aria-[orientation=horizontal]:before:top-1/2 aria-[orientation=horizontal]:before:left-0 aria-[orientation=horizontal]:before:h-0.5 aria-[orientation=horizontal]:before:w-full aria-[orientation=horizontal]:before:translate-x-0 aria-[orientation=horizontal]:before:-translate-y-1/2"
           : "before:inset-y-0 before:left-1/2 before:w-px before:-translate-x-1/2 aria-[orientation=horizontal]:before:inset-x-0 aria-[orientation=horizontal]:before:inset-y-auto aria-[orientation=horizontal]:before:top-1/2 aria-[orientation=horizontal]:before:left-0 aria-[orientation=horizontal]:before:h-px aria-[orientation=horizontal]:before:w-full aria-[orientation=horizontal]:before:translate-x-0 aria-[orientation=horizontal]:before:-translate-y-1/2",
         // The clipped rail hides anything drawn around the separator, so keyboard focus thickens and colours its line.
-        "focus-visible:before:bg-ring aria-[orientation=vertical]:focus-visible:before:w-1 aria-[orientation=horizontal]:focus-visible:before:h-1 forced-colors:focus-visible:before:bg-[Highlight]",
+        "focus-visible:before:bg-focus aria-[orientation=vertical]:focus-visible:before:w-1 aria-[orientation=horizontal]:focus-visible:before:h-1 forced-colors:focus-visible:before:bg-[Highlight]",
         "[&[aria-orientation=horizontal]>div]:rotate-90",
         className,
       )}
@@ -69,7 +69,7 @@ function ResizableHandle({
         <div
           aria-hidden="true"
           data-slot="resizable-handle-grip"
-          className="relative z-10 h-8 w-1.5 shrink-0 rounded-full border border-input bg-background transition-colors group-hover/handle:border-primary group-hover/handle:bg-primary/15 group-data-[separator=active]/handle:border-primary group-data-[separator=active]/handle:bg-primary/20 group-focus-visible/handle:border-foreground group-focus-visible/handle:bg-ring group-focus-visible/handle:ring-1 group-focus-visible/handle:ring-foreground forced-colors:group-focus-visible/handle:border-[Highlight] forced-colors:group-focus-visible/handle:bg-[Highlight]"
+          className="relative z-10 h-8 w-1.5 shrink-0 rounded-full border border-input bg-background transition-colors group-hover/handle:border-primary group-hover/handle:bg-primary/15 group-data-[separator=active]/handle:border-primary group-data-[separator=active]/handle:bg-primary/20 group-focus-visible/handle:border-background group-focus-visible/handle:bg-focus group-focus-visible/handle:ring-1 group-focus-visible/handle:ring-foreground forced-colors:group-focus-visible/handle:border-[Highlight] forced-colors:group-focus-visible/handle:bg-[Highlight]"
         />
       )}
       {children}

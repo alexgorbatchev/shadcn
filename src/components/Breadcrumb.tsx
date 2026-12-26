@@ -102,7 +102,7 @@ function BreadcrumbLink({ analytics, density, className, render, ...props }: Bre
       {
         title,
         className: cn(
-          "inline-block cursor-pointer rounded-xs px-0.5 -mx-0.5 text-muted-foreground no-underline visited:text-muted-foreground active:text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+          "inline-block cursor-pointer rounded-xs px-0.5 -mx-0.5 text-muted-foreground no-underline visited:text-muted-foreground active:text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-(length:--focus-line) focus-visible:ring-focus",
           className,
         ),
       },

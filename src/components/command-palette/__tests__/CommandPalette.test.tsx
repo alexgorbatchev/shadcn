@@ -34,11 +34,13 @@ test("narrow results show the full instruction and mark the active command", asy
   expect.soft(instruction.scrollWidth).toBeLessThanOrEqual(instruction.clientWidth);
   const walk = page.getByRole("option", { name: /Walk/ });
   await expect.element(walk).toHaveAttribute("aria-selected", "true");
-  await expect.element(walk).toHaveStyle({ outlineWidth: "2px", outlineStyle: "solid" });
+  await expect.element(walk).toHaveStyle({ outlineStyle: "none" });
+  await userEvent.keyboard("{Home}");
+  await expect.element(walk).toHaveStyle({ outlineWidth: "1px", outlineStyle: "solid" });
   await userEvent.keyboard("{ArrowDown}");
   await expect.element(walk).toHaveAttribute("aria-selected", "false");
   await expect.element(walk).toHaveStyle({ outlineStyle: "none" });
-  await expect.element(page.getByRole("option", { name: "Stop" })).toHaveStyle({ outlineWidth: "2px" });
+  await expect.element(page.getByRole("option", { name: "Stop" })).toHaveStyle({ outlineWidth: "1px" });
 });
 
 test("a command chosen in the palette runs once the focus is back where it was", async () => {

@@ -42,7 +42,7 @@
   font-weight: 600;
 }
 .ag-event-calendar .rbc-event:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: 2px;
 }
 .ag-event-calendar .rbc-event:focus-visible:not(.rbc-selected) {
@@ -126,7 +126,7 @@
 }
 /* A week clips what lies outside it, so the ring of a date or of "more" stays inside its button. */
 .ag-event-calendar .rbc-button-link:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: -2px;
 }
 .ag-event-calendar .rbc-date-cell {

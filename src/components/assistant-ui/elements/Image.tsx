@@ -215,7 +215,7 @@ export function ImageZoom({ src, alt = "Image preview", children }: ImageZoomPro
               component="ImageZoom"
               data-testid="ImageZoom--trigger"
               type="button"
-              className="relative block w-full cursor-zoom-in outline-none focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-ring forced-colors:-outline-offset-2! forced-colors:focus-visible:after:outline-[Highlight]"
+              className="relative block w-full cursor-zoom-in outline-none focus-visible:after:pointer-events-none focus-visible:after:absolute focus-visible:after:inset-0 focus-visible:after:outline-(length:--focus-line) focus-visible:after:-outline-offset-2 focus-visible:after:outline-focus forced-colors:-outline-offset-2! forced-colors:focus-visible:after:outline-[Highlight]"
               aria-label="Zoom image"
             />
           }

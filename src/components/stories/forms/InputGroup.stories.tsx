@@ -93,7 +93,7 @@ export const ControlFill: Story = {
       control.focus();
       await expect(control).toHaveFocus();
       const group = canvas.getByRole("group", { name: `Project ${name.toLowerCase()}` });
-      await expect(focusIndicatorContrasts(group)).toHaveLength(2);
+      await expect(focusIndicatorContrasts(group)).toHaveLength(1);
       await expect(focusIndicatorContrasts(control)).toHaveLength(1);
     }
     // An icon button inside the field draws no box of its own.
@@ -319,7 +319,7 @@ export const LinkAddon: Story = {
     const { lineHeight, outlineStyle, outlineWidth } = getComputedStyle(link);
     await expect(link.getBoundingClientRect().height).toBeGreaterThanOrEqual(Number.parseFloat(lineHeight) - 0.5);
     await expect(outlineStyle).toBe("solid");
-    await expect(outlineWidth).toBe("2px");
+    await expect(outlineWidth).toBe("1px");
   },
 };
 export const NativeInputCallbacks: Story = {

@@ -74,9 +74,9 @@ function InputOTPSlot({ index, className, ...props }: InputOTPSlotProps): ReactE
       className={cn(
         // 12px above a control at every density, and the digit follows. Slots give up width, never height, so a long
         // code still fits a narrow form.
-        "[--slot-ring:var(--ring)] relative flex h-[calc(var(--ag-control-h)+12px)] w-[calc(var(--ag-control-h)+12px)] min-w-0 items-center justify-center border-y border-e border-input bg-field text-[length:calc((var(--ag-control-h)+12px)*0.45)] leading-none first:rounded-s-sm first:border-s last:rounded-e-sm data-[active=true]:z-10 data-[active=true]:border-(--slot-ring) data-[active=true]:ring-1 data-[active=true]:ring-(--slot-ring)",
-        // A slot after the first borrows its neighbour's border, so its ring is a pixel wider on that side.
-        "data-[active=true]:not-first:shadow-[-1px_0_0_1px_var(--slot-ring)] rtl:data-[active=true]:not-first:shadow-[1px_0_0_1px_var(--slot-ring)]",
+        "[--slot-ring:var(--focus-color)] relative flex h-[calc(var(--ag-control-h)+12px)] w-[calc(var(--ag-control-h)+12px)] min-w-0 items-center justify-center border-y border-e border-input bg-field text-[length:calc((var(--ag-control-h)+12px)*0.45)] leading-none first:rounded-s-sm first:border-s last:rounded-e-sm data-[active=true]:z-10 data-[active=true]:border-(--slot-ring) data-[active=true]:ring-(length:--focus-extra) data-[active=true]:ring-(--slot-ring)",
+        // A slot after the first borrows its neighbour's border, so its edge is a pixel wider on that side.
+        "data-[active=true]:not-first:shadow-[-1px_0_0_var(--focus-extra)_var(--slot-ring)] rtl:data-[active=true]:not-first:shadow-[1px_0_0_var(--focus-extra)_var(--slot-ring)]",
         className,
       )}
       {...props}

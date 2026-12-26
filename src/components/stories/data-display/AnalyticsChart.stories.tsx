@@ -34,7 +34,7 @@ function centreY(element: Element): number {
 async function expectKeyboardOutline(chart: HTMLElement): Promise<void> {
   const { outlineStyle, outlineWidth } = getComputedStyle(chart);
   await expect(outlineStyle).toBe("solid");
-  await expect(outlineWidth).toBe("2px");
+  await expect(outlineWidth).toBe("1px");
 }
 
 async function expectIndexLabelsInside(chart: HTMLElement): Promise<void> {

@@ -62,7 +62,7 @@ function PaginationLink({
       data-density={density}
       className={cn(
         buttonVariants({ variant: "outline", size }),
-        "control-text-trim data-disabled:focus-visible:ring-2",
+        "control-text-trim data-disabled:focus-visible:ring-(length:--focus-line)",
         className,
       )}
       aria-current={isActive ? "page" : undefined}

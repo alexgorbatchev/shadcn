@@ -75,7 +75,7 @@ const appearances = presets.flatMap((preset) =>
 );
 
 test.each(appearances)(
-  "Tab draws a 3:1 focus ring inside each row in the $preset preset, $theme theme and $density density",
+  "Tab draws a 3:1 focus edge inside each row in the $preset preset, $theme theme and $density density",
   async ({ preset, theme, density }) => {
     const screen = await render(<FocusableRows preset={preset} theme={theme} density={density} />);
     screen.getByRole("button", { name: "Before" }).element().focus();
@@ -85,7 +85,7 @@ test.each(appearances)(
       expect(row).toHaveTextContent(name);
       const style = getComputedStyle(row);
       expect(style.outlineStyle).toBe("solid");
-      expect(Number.parseFloat(style.outlineWidth)).toBeGreaterThanOrEqual(2);
+      expect(style.outlineWidth).toBe("1px");
       expect(ringOutset(row)).toBeLessThanOrEqual(0);
       const surface = paint(style.backgroundColor, surfaceBehind(row));
       expect(contrast(paint(style.outlineColor, surface), surface)).toBeGreaterThanOrEqual(minimumBoundaryContrast);

@@ -2,6 +2,7 @@ import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
 import type { IDensityProps } from "../density/types.js";
 import { useDensity } from "../hooks/useDensity.js";
+import { useHighlightSource } from "../hooks/useHighlightSource.js";
 import { usePortalContainer } from "../hooks/usePortalContainer.js";
 import { usePortalNode } from "../hooks/usePortalNode.js";
 import { PortalProvider } from "./PortalProvider.js";
@@ -65,6 +66,7 @@ function ContextMenuContent({
 }: ContextMenuContentProps): ReactElement {
   const resolvedDensity = useDensity(density);
   const direction = useDirection();
+  const highlightSource = useHighlightSource();
   return (
     <ContextMenuPortal>
       <ContextMenuPrimitive.Positioner
@@ -79,6 +81,7 @@ function ContextMenuContent({
           dir={direction}
           data-density={resolvedDensity}
           data-slot="context-menu-content"
+          {...highlightSource}
           // Menus never scroll: the development ScrollGuard reports one whose content outgrows the viewport.
           data-scroll="none"
           className={(state) =>

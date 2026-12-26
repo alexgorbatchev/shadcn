@@ -619,7 +619,7 @@ export const CompactMultiple: Story = {
     const style = getComputedStyle(option);
     const background = surfaceBehind(option);
     await expect(style.outlineStyle).toBe("solid");
-    await expect(style.outlineWidth).toBe("2px");
+    await expect(style.outlineWidth).toBe("1px");
     await expect(contrast(paint(style.outlineColor, background), background)).toBeGreaterThanOrEqual(3);
     await userEvent.keyboard("{Enter}");
     await expect(canvas.getByText("Deno")).toBeVisible();

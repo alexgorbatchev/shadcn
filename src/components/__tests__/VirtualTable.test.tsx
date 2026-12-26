@@ -89,7 +89,7 @@ test("keyboard focus draws one ring around the whole scroll region, above its he
   const ring = region.nextElementSibling;
   if (!ring) throw new Error("Expected a ring layer after the scroll region");
   expect(getComputedStyle(ring).outlineStyle).toBe("solid");
-  expect(Number.parseFloat(getComputedStyle(ring).outlineWidth)).toBeGreaterThanOrEqual(2);
+  expect(getComputedStyle(ring).outlineWidth).toBe("1px");
   const area = region.getBoundingClientRect();
   const layer = ring.getBoundingClientRect();
   for (const side of ["left", "top", "right", "bottom"] as const) expect(layer[side]).toBeCloseTo(area[side], 0);

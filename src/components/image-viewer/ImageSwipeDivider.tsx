@@ -48,7 +48,7 @@ export function ImageSwipeDivider({
             />
             <span
               aria-hidden="true"
-              className="relative flex h-8 w-5 items-center justify-center rounded-sm border border-border bg-background text-foreground shadow-frame group-has-[:focus-visible]/divider:border-ring group-has-[:focus-visible]/divider:ring-1 group-has-[:focus-visible]/divider:ring-ring group-data-dragging/divider:border-ring"
+              className="relative flex h-8 w-5 items-center justify-center rounded-sm border border-border bg-background text-foreground shadow-frame group-has-[:focus-visible]/divider:border-focus group-has-[:focus-visible]/divider:ring-(length:--focus-extra) group-has-[:focus-visible]/divider:ring-focus group-data-dragging/divider:border-ring"
             >
               <ChevronsLeftRightIcon className="size-3.5" />
             </span>

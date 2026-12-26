@@ -19,6 +19,8 @@ function MessageScroller({ density, className, ...props }: MessageScrollerProps)
       data-density={density}
       className={cn(
         "group/message-scroller relative grid size-full min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden has-[>[data-slot=message-scroller-button]]:grid-cols-[minmax(0,1fr)_minmax(3.5rem,max-content)]",
+        // Messages paint over an edge of the viewport itself, so a layer above them draws it.
+        "after:pointer-events-none after:z-1 after:col-start-1 after:row-start-1 has-[>[data-slot=message-scroller-viewport]:focus-visible]:after:content-[''] has-[>[data-slot=message-scroller-viewport]:focus-visible]:after:outline-1 has-[>[data-slot=message-scroller-viewport]:focus-visible]:after:-outline-offset-1 has-[>[data-slot=message-scroller-viewport]:focus-visible]:after:outline-muted-foreground",
         className,
       )}
       {...props}
@@ -32,7 +34,7 @@ function MessageScrollerViewport({ density, className, ...props }: MessageScroll
       data-slot="message-scroller-viewport"
       data-density={density}
       className={cn(
-        "col-start-1 row-start-1 size-full min-h-0 min-w-0 scroll-fade-y [--scroll-fade-size:2px] [--scroll-fade-reveal:1rem] [scrollbar-width:thin] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain contain-content focus-visible:-outline-offset-2 data-autoscrolling:[scrollbar-color:transparent_transparent] data-pending-scroll:invisible",
+        "col-start-1 row-start-1 size-full min-h-0 min-w-0 scroll-fade-y [--scroll-fade-size:2px] [--scroll-fade-reveal:1rem] [scrollbar-width:thin] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain contain-content outline-none data-autoscrolling:[scrollbar-color:transparent_transparent] data-pending-scroll:invisible",
         className,
       )}
       {...props}

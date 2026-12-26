@@ -151,7 +151,7 @@ export const KeyboardTimeline: Story = {
             expect(box.width).toBeGreaterThan(0);
             expect(box.left).toBeGreaterThanOrEqual(start - 1);
             expect(box.right).toBeLessThan(end);
-            expect(getComputedStyle(focus!).outlineWidth).toBe("2px");
+            expect(getComputedStyle(focus!).outlineWidth).toBe("1px");
           });
         }
       }

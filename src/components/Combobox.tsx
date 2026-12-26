@@ -5,7 +5,7 @@ import { usePortalContainer } from "../hooks/usePortalContainer.js";
 import { usePortalNode } from "../hooks/usePortalNode.js";
 import { PortalProvider } from "./PortalProvider.js";
 import type { IDensityProps } from "../density/types.js";
-import type { ComponentPropsWithRef, ReactElement } from "react";
+import { createContext, use, useState, type ComponentPropsWithRef, type ReactElement } from "react";
 import { useDirection } from "@base-ui/react/direction-provider";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 import { cn } from "../utils/cn.js";
@@ -14,6 +14,14 @@ import { wrapControlText } from "../utils/wrapControlText.js";
 import { Button } from "./Button.js";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./InputGroup.js";
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react";
+
+interface IComboboxHighlight {
+  isKeyboard: boolean;
+  setIsKeyboard: (isKeyboard: boolean) => void;
+}
+
+/** Whether the keyboard moved the highlight last. Focus stays in the input, so the rows cannot tell by themselves. */
+const ComboboxHighlightContext = createContext<IComboboxHighlight | null>(null);
 
 function Combobox<Value, Multiple extends boolean | undefined = false, Item = Value>({
   analytics,
@@ -26,12 +34,28 @@ function Combobox<Value, Multiple extends boolean | undefined = false, Item = Va
     (open, _details) => ({ name: "ui.open-request", open }),
     props.onOpenChange,
   );
+  const [isKeyboard, setIsKeyboard] = useState(false);
   return (
-    <ComboboxPrimitive.Root<Value, Multiple, Item>
-      {...props}
-      onValueChange={onValueChange}
-      onOpenChange={onOpenChange}
-    />
+    <ComboboxHighlightContext value={{ isKeyboard, setIsKeyboard }}>
+      <ComboboxPrimitive.Root<Value, Multiple, Item>
+        {...props}
+        onValueChange={onValueChange}
+        onOpenChange={(open, details) => {
+          // Typing opens the list after it has set the source, so only closing and the arrow keys decide here.
+          if (!open) setIsKeyboard(false);
+          else if (details.reason === "list-navigation") setIsKeyboard(true);
+          onOpenChange(open, details);
+        }}
+        onInputValueChange={(value, details) => {
+          if (details.reason === "input-change") setIsKeyboard(true);
+          props.onInputValueChange?.(value, details);
+        }}
+        onItemHighlighted={(item, details) => {
+          if (details.reason === "keyboard") setIsKeyboard(true);
+          props.onItemHighlighted?.(item, details);
+        }}
+      />
+    </ComboboxHighlightContext>
   );
 }
 
@@ -174,10 +198,13 @@ function ComboboxContent({
 type ComboboxListProps = ComboboxPrimitive.List.Props & IDensityProps;
 
 function ComboboxList({ density, className, ...props }: ComboboxListProps): ReactElement {
+  const highlight = use(ComboboxHighlightContext);
   return (
     <ComboboxPrimitive.List
       data-density={density}
       data-slot="combobox-list"
+      data-highlight-source={highlight?.isKeyboard ? "keyboard" : undefined}
+      onPointerMoveCapture={() => highlight?.setIsKeyboard(false)}
       className={(state) =>
         cn(
           "no-scrollbar scroll-fade-b max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto overscroll-contain p-1 data-empty:p-0",
@@ -198,7 +225,7 @@ function ComboboxItem({ density, className, children, ...props }: ComboboxItemPr
       data-slot="combobox-item"
       className={(state) =>
         cn(
-          "relative flex min-h-(--ag-item-min-h) w-full cursor-default items-center gap-2 rounded-md py-1 pe-[calc(max(4px,var(--ag-control-x)-4px)+1.5rem)] ps-[calc(var(--ag-control-x)-4px)] text-base outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground data-highlighted:outline-solid data-highlighted:outline-2 data-highlighted:-outline-offset-2 data-highlighted:outline-muted-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim",
+          "relative flex min-h-(--ag-item-min-h) w-full cursor-default items-center gap-2 rounded-md py-1 pe-[calc(max(4px,var(--ag-control-x)-4px)+1.5rem)] ps-[calc(var(--ag-control-x)-4px)] text-base outline-hidden select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground in-data-[highlight-source=keyboard]:data-highlighted:outline-solid in-data-[highlight-source=keyboard]:data-highlighted:outline-(length:--focus-line) in-data-[highlight-source=keyboard]:data-highlighted:-outline-offset-2 in-data-[highlight-source=keyboard]:data-highlighted:outline-muted-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim",
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -296,7 +323,7 @@ function ComboboxChips({ density, className, ...props }: ComboboxChipsProps): Re
       data-slot="combobox-chips"
       className={(state) =>
         cn(
-          "flex min-h-control flex-wrap items-center gap-1 rounded-sm border border-input bg-field bg-clip-padding pe-control-icon-x ps-control-x py-px text-sm transition-colors focus-within:not-has-aria-invalid:border-ring focus-within:not-has-aria-invalid:ring-1 focus-within:ring-ring has-aria-invalid:border-destructive has-aria-invalid:has-[:focus-visible]:field-error-focus has-data-[slot=combobox-chip]:ps-1 has-[[data-slot=combobox-chip-input]:disabled]:cursor-not-allowed has-[[data-slot=combobox-chip-input]:disabled]:border-dashed has-[[data-slot=combobox-chip-input]:disabled]:border-muted-foreground has-[[data-slot=combobox-chip-input]:disabled]:bg-transparent has-[[data-slot=combobox-chip-input][readonly]:not(:disabled)]:bg-muted has-[[data-slot=combobox-chip-input][readonly]:not(:disabled,:focus-visible,[aria-invalid=true])]:border-border",
+          "flex min-h-control flex-wrap items-center gap-1 rounded-sm border border-input bg-field bg-clip-padding pe-control-icon-x ps-control-x py-px text-sm transition-colors focus-within:not-has-aria-invalid:border-focus focus-within:not-has-aria-invalid:ring-(length:--focus-extra) focus-within:ring-focus has-aria-invalid:border-destructive has-aria-invalid:has-[:focus-visible]:field-error-focus has-data-[slot=combobox-chip]:ps-1 has-[[data-slot=combobox-chip-input]:disabled]:cursor-not-allowed has-[[data-slot=combobox-chip-input]:disabled]:border-dashed has-[[data-slot=combobox-chip-input]:disabled]:border-muted-foreground has-[[data-slot=combobox-chip-input]:disabled]:bg-transparent has-[[data-slot=combobox-chip-input][readonly]:not(:disabled)]:bg-muted has-[[data-slot=combobox-chip-input][readonly]:not(:disabled,:focus-visible,[aria-invalid=true])]:border-border",
           typeof className === "function" ? className(state) : className,
         )
       }

@@ -59,7 +59,7 @@ test.each(["fit", 1] as const)(
     await expect.element(stage).toHaveFocus();
     const focused = edgePixels(await captureFrame());
     focused.forEach((pixel, edge) => {
-      // Fractional screen pixels can blend the inner edge of the ring with the image.
+      // Fractional screen pixels can blend the focus edge with the image.
       const change = Math.max(...pixel.map((channel, index) => Math.abs(channel - unfocused[edge][index])));
       expect(change, `edge ${edge + 1}`).toBeGreaterThan(40);
     });

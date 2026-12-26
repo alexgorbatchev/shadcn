@@ -66,7 +66,7 @@ export function ScrollAnchor({
           isFollowingRef.current = isAtLatest;
           if (isAtLatest !== isFollowing) onFollowingChange(isAtLatest);
         }}
-        className="h-full p-panel focus-visible:-outline-offset-2"
+        className="h-full p-panel"
       >
         <ScrollAreaContent ref={contentRef} className="flex flex-col gap-2.5" style={{ minWidth: 0 }}>
           {messages.map((message, index) =>

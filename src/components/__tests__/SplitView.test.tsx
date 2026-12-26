@@ -695,7 +695,7 @@ test.each([1280, 390])(
     await userEvent.tab();
     await expect.element(page.elementLocator(handle)).toHaveFocus();
     const ring = document.createElement("div");
-    ring.style.background = "var(--ring)";
+    ring.style.background = "var(--focus-color)";
     document.body.append(ring);
     onTestFinished(() => ring.remove());
     expect(line().backgroundColor).toBe(getComputedStyle(ring).backgroundColor);

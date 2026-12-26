@@ -315,7 +315,7 @@ test.each(combinations)(
     );
     expect(resting.border).toBeGreaterThanOrEqual(3);
     expect(focused.border).toBeGreaterThanOrEqual(3);
-    expect(focused.ring).toBeGreaterThanOrEqual(3);
+    expect(focused.border).toBeGreaterThan(resting.border);
     expect(toolbar.border).toBeGreaterThanOrEqual(3);
     expect(toolbar.ring).toBeLessThan(1.1);
   },

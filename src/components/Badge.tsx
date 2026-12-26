@@ -7,7 +7,7 @@ import { cn } from "../utils/cn.js";
 import { wrapControlText } from "../utils/wrapControlText.js";
 
 const badgeVariants = cva(
-  "group/badge inline-flex w-fit items-center justify-center gap-1 overflow-hidden rounded-sm border border-transparent px-tag-x text-xs font-medium transition-colors focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive [&>svg]:pointer-events-none [&>svg]:size-3! control-text-trim",
+  "group/badge inline-flex w-fit items-center justify-center gap-1 overflow-hidden rounded-sm border border-transparent px-tag-x text-xs font-medium transition-colors focus-visible:border-focus focus-visible:ring-(length:--focus-extra) focus-visible:ring-focus has-data-[icon=inline-end]:pe-1.5 has-data-[icon=inline-start]:ps-1.5 aria-invalid:border-destructive aria-invalid:ring-destructive [&>svg]:pointer-events-none [&>svg]:size-3! control-text-trim",
   {
     variants: {
       variant: {

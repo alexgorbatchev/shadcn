@@ -119,7 +119,7 @@ function RichTextEditor({ editor, label, density, analytics }: RichTextEditorPro
       data-density={density}
       data-scroll="none"
       aria-busy={editor ? undefined : true}
-      className="min-w-0 rounded-sm border border-input bg-field"
+      className="min-w-0 rounded-sm border border-input bg-field has-[.tiptap:focus-visible]:border-focus has-[.tiptap:focus-visible]:ring-(length:--focus-extra) has-[.tiptap:focus-visible]:ring-focus"
     >
       <Toolbar
         density={density}

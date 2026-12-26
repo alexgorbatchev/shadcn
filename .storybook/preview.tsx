@@ -47,7 +47,7 @@ const preview: Preview = {
     expect(findMisalignedIcons(document.body), "icons off the first line of their text").toEqual([]);
   },
   tags: ["autodocs", "!test"],
-  initialGlobals: { theme: "dark", density: "comfortable", preset: DEFAULT_THEME_PRESET },
+  initialGlobals: { theme: "dark", density: "comfortable", preset: DEFAULT_THEME_PRESET, focusRing: "quiet" },
   globalTypes: {
     preset: {
       description: "Design preset",
@@ -85,6 +85,19 @@ const preview: Preview = {
           { value: "compact", title: "Compact" },
           { value: "comfortable", title: "Comfortable" },
           { value: "touch", title: "Touch" },
+        ],
+      },
+    },
+    // Last, so the older tools keep their place on a phone.
+    focusRing: {
+      description: "Keyboard focus style",
+      toolbar: {
+        title: "Focus",
+        icon: "accessibility",
+        dynamicTitle: true,
+        items: [
+          { value: "quiet", title: "Quiet focus" },
+          { value: "bold", title: "Bold focus" },
         ],
       },
     },
@@ -132,6 +145,7 @@ const preview: Preview = {
           embedded={isEmbedded()}
           wide={context.tags.includes("landing") || context.tags.includes("wide")}
           preset={THEME_PRESETS.find(({ value }) => value === context.globals.preset)?.value}
+          focusRing={context.globals.focusRing === "bold" ? "bold" : "quiet"}
           theme={context.globals.theme === "light" ? "light" : context.globals.theme === "system" ? "system" : "dark"}
           density={
             context.globals.density === "compact" || context.globals.density === "touch"

@@ -184,11 +184,11 @@ export function VirtualTable<T>({
           </TableBody>
         </Table>
       </div>
-      {/* The sticky header and the row borders paint over an outline of the scroll region itself, so its ring is a layer
+      {/* The sticky header and the row borders paint over an outline of the scroll region itself, so its edge is a layer
           above them. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 peer-focus-visible:outline-2 peer-focus-visible:-outline-offset-2 peer-focus-visible:outline-ring peer-focus-visible:outline-solid"
+        className="pointer-events-none absolute inset-0 peer-focus-visible:outline-1 peer-focus-visible:-outline-offset-1 peer-focus-visible:outline-muted-foreground peer-focus-visible:outline-solid"
       />
     </div>
   );

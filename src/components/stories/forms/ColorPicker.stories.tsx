@@ -39,7 +39,7 @@ export const Alpha: Story = {
     await expect(alpha).toHaveAttribute("aria-valuenow", "0");
     const thumb = alpha.firstElementChild!;
     await expect(getComputedStyle(thumb).outlineStyle).toBe("solid");
-    await expect(getComputedStyle(thumb).outlineWidth).toBe("2px");
+    await expect(getComputedStyle(thumb).outlineWidth).toBe("1px");
   },
 };
 export const Controlled: Story = {

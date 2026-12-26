@@ -158,7 +158,7 @@ test("keyboard focus identifies the transparent alpha thumb and the arrow change
   await expect.element(alpha).toHaveFocus();
   await expect.element(alpha).toHaveAttribute("aria-valuenow", "0");
   const thumb = query(alpha.element(), ".react-colorful__alpha-pointer");
-  expect(getComputedStyle(thumb).outlineWidth).toBe("2px");
+  expect(getComputedStyle(thumb).outlineWidth).toBe("1px");
   expect(getComputedStyle(thumb).outlineOffset).toBe("2px");
 
   await userEvent.keyboard("{ArrowRight}");

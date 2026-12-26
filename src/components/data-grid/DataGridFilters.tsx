@@ -233,7 +233,7 @@ function DataGridOptionsFilterControl<T extends RowData>({
                   <ComboboxTrigger
                     aria-label={`Show ${label} choices`}
                     aria-describedby={describedBy}
-                    className="ms-auto shrink-0 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="ms-auto shrink-0 rounded-sm outline-none focus-visible:ring-(length:--focus-line) focus-visible:ring-focus"
                     onKeyDown={handleEscape}
                   />
                 </>

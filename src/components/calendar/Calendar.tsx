@@ -63,7 +63,7 @@ function CalendarDayButton({ className, day, modifiers, ...props }: ComponentPro
       data-range-middle={modifiers.range_middle}
       className={cn(
         buttonVariants({ variant: "ghost", size: "icon" }),
-        "relative h-(--cell-size) w-full border-0 p-0 font-normal data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:bg-transparent data-[range-middle=true]:text-foreground",
+        "relative h-(--cell-size) w-full border-0 p-0 font-normal focus-visible:z-10 focus-visible:ring-(length:--focus-line) focus-visible:ring-offset-1 focus-visible:ring-offset-background data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:bg-transparent data-[range-middle=true]:text-foreground",
         className,
       )}
       {...props}

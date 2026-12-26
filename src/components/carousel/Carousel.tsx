@@ -133,7 +133,8 @@ function Carousel({
         role="region"
         aria-roledescription="carousel"
         tabIndex={0}
-        className={cn("relative outline-none focus-visible:ring-2 focus-visible:ring-ring", className)}
+        // Slides fill the carousel and would paint over an edge inside it.
+        className={cn("relative focus-visible:outline-offset-0", className)}
         {...props}
         onKeyDown={handleKeyDown}
       >

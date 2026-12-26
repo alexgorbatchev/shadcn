@@ -142,7 +142,7 @@ function QuestionnaireChoice({
       data-slot="questionnaire-choice"
       className={cn(
         // A 16px mark keeps 3px above and below it, so the row is taller than a compact control.
-        "group/questionnaire-choice relative flex min-h-control cursor-pointer items-baseline gap-control-gap px-control-x py-[calc((max(var(--ag-control-h),24px)-1lh)/2-1px)] has-data-[slot=questionnaire-choice-description]:py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug select-none has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-ring data-disabled:pointer-events-none motion-reduce:transition-none",
+        "group/questionnaire-choice relative flex min-h-control cursor-pointer items-baseline gap-control-gap px-control-x py-[calc((max(var(--ag-control-h),24px)-1lh)/2-1px)] has-data-[slot=questionnaire-choice-description]:py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug select-none has-[>input:focus-visible]:outline-(length:--focus-line) has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-focus data-disabled:pointer-events-none motion-reduce:transition-none",
         choiceCardClasses,
         "data-invalid:not-data-checked:border-destructive",
         className,

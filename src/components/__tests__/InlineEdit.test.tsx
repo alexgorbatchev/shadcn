@@ -7,7 +7,7 @@ import { InlineEdit } from "../InlineEdit.js";
 
 afterEach(cleanup);
 
-test("the focused editor paints a two-pixel ring inside a clipped label", () => {
+test("the focused editor paints its focus edge inside a clipped label", () => {
   const view = render(
     <div className="overflow-hidden">
       <InlineEdit label="File name" value="README.md" onValueChange={vi.fn()} onCancel={vi.fn()} onCommit={vi.fn()} />
@@ -15,7 +15,7 @@ test("the focused editor paints a two-pixel ring inside a clipped label", () => 
   );
   const input = view.getByRole("textbox", { name: "File name" });
   expect(input).toHaveFocus();
-  expect(getComputedStyle(input).boxShadow).toMatch(/0px 0px 0px 2px inset/);
+  expect(getComputedStyle(input).boxShadow).toMatch(/0px 0px 0px 1px inset/);
 });
 
 interface IFailedDraftProps {

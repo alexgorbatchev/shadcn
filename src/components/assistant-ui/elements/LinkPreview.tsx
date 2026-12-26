@@ -62,7 +62,7 @@ export function LinkPreview({
       data-layout={layout}
       className={cn(
         paper,
-        "relative flex w-full max-w-sm overflow-hidden rounded-md transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] has-focus-visible:border-ring has-focus-visible:ring-1 has-focus-visible:ring-ring hover:-translate-y-px motion-reduce:transition-none",
+        "relative flex w-full max-w-sm overflow-hidden rounded-md transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] has-focus-visible:border-focus has-focus-visible:ring-(length:--focus-extra) has-focus-visible:ring-focus hover:-translate-y-px motion-reduce:transition-none",
         layout === "card" ? "flex-col" : "items-stretch",
       )}
       {...props}

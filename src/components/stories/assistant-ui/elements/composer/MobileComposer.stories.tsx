@@ -97,7 +97,7 @@ export const OverflowActions: Story = {
     });
     const style = getComputedStyle(last);
     await expect(style.outlineStyle).toBe("solid");
-    await expect(style.outlineWidth).toBe("2px");
+    await expect(style.outlineWidth).toBe("1px");
     const fill = paint(style.backgroundColor, surfaceBehind(last));
     await expect(contrast(paint(style.outlineColor, fill), fill)).toBeGreaterThanOrEqual(minimumBoundaryContrast);
     await userEvent.keyboard("{Enter}");

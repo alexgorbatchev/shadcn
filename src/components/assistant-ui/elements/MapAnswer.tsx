@@ -57,7 +57,7 @@ export function MapAnswer({ pins, activeId, route, onSelect, ...props }: IMapAns
 
         {pins.map((pin) => {
           const className =
-            "absolute flex size-6 touch-target -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-background focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-foreground";
+            "absolute flex size-6 touch-target -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full focus-visible:outline-(length:--focus-line) focus-visible:outline-background focus-visible:ring-(length:--focus-line) focus-visible:ring-offset-2 focus-visible:ring-foreground";
           const content = (
             <span
               className={cn(

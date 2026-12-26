@@ -1,5 +1,6 @@
 "use client";
 import { useDensity } from "../hooks/useDensity.js";
+import { useHighlightSource } from "../hooks/useHighlightSource.js";
 import { usePortalContainer } from "../hooks/usePortalContainer.js";
 import { usePortalNode } from "../hooks/usePortalNode.js";
 import { PortalProvider } from "./PortalProvider.js";
@@ -54,6 +55,7 @@ function MenuPopup({
   const resolvedDensity = useDensity(density);
   const direction = useDirection();
   const anchor = usePointAnchor(point);
+  const highlightSource = useHighlightSource();
   // A menu flips to the side with room, then `sticky` lets it shift along that side's axis too, over its trigger or
   // point if it must, so a menu shorter than the window always lies wholly inside it instead of shrinking into a
   // scroller. Menus never scroll; the development ScrollGuard reports one taller than the window.
@@ -68,6 +70,7 @@ function MenuPopup({
           dir={direction}
           data-density={resolvedDensity}
           data-slot="dropdown-menu-content"
+          {...highlightSource}
           // Menus never scroll: the development ScrollGuard reports one whose content outgrows the viewport.
           data-scroll="none"
           className={(state) =>

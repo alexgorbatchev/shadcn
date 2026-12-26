@@ -43,7 +43,7 @@ function Chart({
         data-slot="chart"
         data-chart={chartId}
         className={cn(
-          "flex aspect-video min-w-0 justify-center text-xs [&_.recharts-cartesian-axis-tick-value[fill='#666']]:fill-muted-foreground! [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden [&_.recharts-surface:focus-visible]:-outline-offset-2 [&_.recharts-surface:focus-visible]:outline-2 [&_.recharts-surface:focus-visible]:outline-solid [&_.recharts-surface:focus-visible]:outline-ring",
+          "flex aspect-video min-w-0 justify-center text-xs [&_.recharts-cartesian-axis-tick-value[fill='#666']]:fill-muted-foreground! [&_.recharts-cartesian-grid_line[stroke='#ccc']]:stroke-border/50 [&_.recharts-curve.recharts-tooltip-cursor]:stroke-border [&_.recharts-dot[stroke='#fff']]:stroke-transparent [&_.recharts-layer]:outline-hidden [&_.recharts-polar-grid_[stroke='#ccc']]:stroke-border [&_.recharts-radial-bar-background-sector]:fill-muted [&_.recharts-rectangle.recharts-tooltip-cursor]:fill-muted [&_.recharts-reference-line_[stroke='#ccc']]:stroke-border [&_.recharts-sector]:outline-hidden [&_.recharts-sector[stroke='#fff']]:stroke-transparent [&_.recharts-surface]:outline-hidden [&_.recharts-surface:focus-visible]:-outline-offset-1 [&_.recharts-surface:focus-visible]:outline-1 [&_.recharts-surface:focus-visible]:outline-solid [&_.recharts-surface:focus-visible]:outline-muted-foreground",
           height !== undefined && "aspect-auto w-full",
           className,
         )}
@@ -275,7 +275,7 @@ function ChartLegendContent({
               aria-pressed={item.inactive === undefined ? undefined : !item.inactive}
               className={cn(
                 classes,
-                "min-h-7 rounded-sm border border-input bg-field px-2 py-1 leading-normal outline-none hover:bg-muted focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring aria-[pressed=false]:text-muted-foreground",
+                "min-h-7 rounded-sm border border-input bg-field px-2 py-1 leading-normal outline-none hover:bg-muted focus-visible:border-focus focus-visible:ring-(length:--focus-extra) focus-visible:ring-focus aria-[pressed=false]:text-muted-foreground",
               )}
               onClick={(event) => onClick(item, index, event)}
               onMouseEnter={(event) => onMouseEnter?.(item, index, event)}

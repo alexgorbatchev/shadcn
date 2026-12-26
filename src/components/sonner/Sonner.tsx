@@ -98,7 +98,7 @@ function Sonner({
           classNames: {
             ...toastOptions?.classNames,
             toast: cn(
-              "flex w-full items-center gap-control-gap rounded-md border border-frame-edge bg-popover p-panel text-sm leading-normal text-popover-foreground shadow-frame outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              "flex w-full items-center gap-control-gap rounded-md border border-frame-edge bg-popover p-panel text-sm leading-normal text-popover-foreground shadow-frame outline-none focus-visible:ring-(length:--focus-line) focus-visible:ring-focus",
               "max-[360px]:has-[>[data-button]]:flex-wrap",
               "data-[expanded=false]:data-[front=false]:[&>*]:opacity-0 data-[expanded=false]:data-[front=false]:[--y:translateY(calc(var(--lift-amount)*var(--toasts-before)))]!",
               toastOptions?.classNames?.toast,
@@ -135,7 +135,7 @@ function Sonner({
               buttonVariants({ variant: "outline", size: "icon-sm", hitArea: "large" }),
               "relative order-last shrink-0 [&_svg]:size-4",
               "[[data-sonner-toast]:has(>[data-button])>&]:ms-[max(0px,calc((46px-var(--ag-control-h))/2-var(--ag-control-gap)))]",
-              "border-input! bg-background! text-foreground! hover:bg-muted! focus-visible:border-ring!",
+              "border-input! bg-background! text-foreground! hover:bg-muted! focus-visible:border-focus!",
               // Sonner writes data-disabled="false" on its enabled close button.
               "data-[disabled=false]:border-solid!",
               toastOptions?.classNames?.closeButton,

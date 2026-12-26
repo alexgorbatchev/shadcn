@@ -253,7 +253,7 @@ test.each(INVALID_FOCUS_CONFIGURATIONS)(
       const focused = getComputedStyle(frame!);
       expect(focused.borderTopColor).toBe(errorBorder);
       expect(focused.outlineStyle).toBe("solid");
-      expect(focused.outlineWidth).toBe("2px");
+      expect(focused.outlineWidth).toBe("1px");
       expect(focused.outlineOffset).toBe("2px");
       expect(focused.outlineColor, control.getAttribute("aria-label") ?? control.id).not.toBe(errorBorder);
       if (previousFrame) expect(getComputedStyle(previousFrame).outlineStyle).toBe("none");

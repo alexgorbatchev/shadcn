@@ -31,7 +31,7 @@ export function PanelHeader({ component, isOpen, onToggle, children }: IPanelHea
       onClick={onToggle}
       className={cn(
         layout,
-        "group/trigger min-h-[max(var(--ag-control-h),var(--ag-target-min))] cursor-pointer transition-colors outline-none hover:bg-foreground/[0.03] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset motion-reduce:transition-none",
+        "group/trigger min-h-[max(var(--ag-control-h),var(--ag-target-min))] cursor-pointer transition-colors outline-none hover:bg-foreground/[0.03] focus-visible:ring-(length:--focus-line) focus-visible:ring-focus focus-visible:ring-inset motion-reduce:transition-none",
         "rounded-t-[max(0px,calc(var(--radius-md)-1px))] last:rounded-b-[max(0px,calc(var(--radius-md)-1px))]",
       )}
     >

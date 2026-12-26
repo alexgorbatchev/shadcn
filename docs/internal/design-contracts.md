@@ -50,7 +50,9 @@ Standing UI, accessibility, layout, portal, theme, density, focus, contrast, and
 
 ## Focus, surfaces, and contrast
 
-- Show keyboard focus as one complete 2px ring everywhere: a control with a border colours it and adds `ring-1`; anything without a border takes `ring-2` or the theme's default outline.
+- Show keyboard focus on a control with the theme's focus tokens, never a fixed width or `ring-ring`: a control with a border takes `border-focus ring-focus ring-(length:--focus-extra)`; anything without a border takes `ring-focus ring-(length:--focus-line)` or the theme's default outline. They draw a complete 1px neutral edge by default and the preset's 2px ring where an app sets `focusRing="bold"` on `ThemeProvider`. Where a selected state keeps its own border colour, add the `--focus-line` ring outside it.
+- Show keyboard focus on an area that only scrolls or is read with the arrow keys, such as a scroll region, table, chart, or carousel, on a grid cell, and on a video, as the theme's 1px neutral edge. `theme.css` applies it by role, with either setting, so add none to such an area.
+- Never draw keyboard focus for the pointer. Menu, combobox, and command rows show only their fill on hover and add the edge when a key moves the highlight; use `useHighlightSource` where `:focus-visible` cannot tell the two apart. A combobox or command row's edge is muted, because the search field above it still has focus and shows the focus edge.
 - Paint field surfaces with `bg-field` and the empty part of a meter, slider, or switch with `bg-track`, so both keep their contrast in each preset.
 - Keep control boundaries at 3:1 contrast or more and text at 4.5:1 in every preset; `just test-contrast` covers text in all of them. See [accessibility](./accessibility.md) for contrast testing and manual-review limits.
 

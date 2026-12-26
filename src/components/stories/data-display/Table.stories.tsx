@@ -792,7 +792,7 @@ export const KeyboardFocus: Story = {
       await expect(row).toHaveFocus();
       const style = getComputedStyle(row);
       await expect(style.outlineStyle).toBe("solid");
-      await expect(Number.parseFloat(style.outlineWidth)).toBeGreaterThanOrEqual(2);
+      await expect(Number.parseFloat(style.outlineWidth)).toBe(1);
       // The whole ring lies inside the row, and the row inside its scroll container.
       const outset = Number.parseFloat(style.outlineWidth) + Number.parseFloat(style.outlineOffset);
       const bounds = row.getBoundingClientRect();

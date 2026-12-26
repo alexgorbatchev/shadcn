@@ -112,7 +112,7 @@ const AttachmentUI: FC = () => {
                   component="AttachmentUI"
                   type="button"
                   aria-label={src ? `Preview ${name}` : `${typeLabel} attachment ${name}`}
-                  className="relative flex size-14 items-center justify-center overflow-hidden rounded-sm border border-border bg-secondary hover:bg-muted focus-visible:outline-2 focus-visible:outline-ring"
+                  className="relative flex size-14 items-center justify-center overflow-hidden rounded-sm border border-border bg-secondary hover:bg-muted focus-visible:outline-(length:--focus-line) focus-visible:outline-focus"
                 />
               }
             >
