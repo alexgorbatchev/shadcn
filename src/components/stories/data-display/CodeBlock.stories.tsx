@@ -29,7 +29,7 @@ export default meta;
 type Story = StoryObj<typeof CodeBlock>;
 
 export const Default: Story = {
-  args: { "data-testid": "code" },
+  render: (args) => <CodeBlock {...args} data-testid="code" />,
   play: async ({ canvasElement }) => {
     const block = within(canvasElement).getByTestId("code");
     await expect(block.tagName).toBe("PRE");
@@ -56,7 +56,8 @@ export const Large: Story = {
 };
 
 export const LongLine: Story = {
-  args: { "data-testid": "code", children: `https://example.com/${"segment".repeat(40)}` },
+  args: { children: `https://example.com/${"segment".repeat(40)}` },
+  render: (args) => <CodeBlock {...args} data-testid="code" />,
   decorators: [
     (Story) => (
       <div data-testid="column" className="w-56">
