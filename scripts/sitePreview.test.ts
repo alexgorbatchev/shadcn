@@ -586,11 +586,12 @@ test("the example scrollbar tracks table width before the first scroll", async (
     const table = frame.getByRole("table", { name: "Primitive tracks" });
     const owner = table.getByRole("columnheader", { name: "Owner" });
     await owner.waitFor();
-    const resized = await thumb.evaluate(async (item) => {
-      await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-      return item.getBoundingClientRect().width;
-    });
-    expect(resized / initial).toBeCloseTo(399 / 641, 2);
+    // The thumb follows a resize observer, which a busy machine can run several frames later.
+    const handle = await thumb.elementHandle();
+    await page.waitForFunction(
+      ({ item, expected }) => Math.abs((item?.getBoundingClientRect().width ?? 0) - expected) < 0.005 * expected,
+      { item: handle, expected: (initial * 399) / 641 },
+    );
     await owner.scrollIntoViewIfNeeded();
     expect(
       await owner.evaluate((cell) => cell.getBoundingClientRect().right <= document.documentElement.clientWidth),
