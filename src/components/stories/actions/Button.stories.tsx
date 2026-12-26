@@ -279,14 +279,17 @@ export const LoadingWithIcon: Story = {
     const canvas = within(canvasElement);
     const button = canvas.getByRole("button", { name: "Reload" });
     const iconButton = canvas.getByRole("button", { name: "Reconnect" });
-    const iconWidth = canvas.getByTestId("Button--only").getBoundingClientRect().width;
+    const iconWidth = canvas.getByTestId("Button--only").clientWidth;
     const width = button.getBoundingClientRect().width;
-    const iconOffset = (name: string, selector: string): number => {
+    const iconSlot = (name: string, selector: string) => {
       const host = canvas.getByRole("button", { name });
-      return host.querySelector(selector)!.getBoundingClientRect().left - host.getBoundingClientRect().left;
+      const icon = host.querySelector(selector)!;
+      const bounds = icon.getBoundingClientRect();
+      // Rotation changes the bounding rectangle but preserves the centre and the layout width.
+      return { center: bounds.left + bounds.width / 2 - host.getBoundingClientRect().left, width: icon.clientWidth };
     };
     const buttonNames = ["Reload", "Refresh", "Sync"];
-    const iconOffsets = buttonNames.map((name) => iconOffset(name, "svg"));
+    const icons = buttonNames.map((name) => iconSlot(name, "svg"));
     await userEvent.tab();
     await userEvent.keyboard("{Enter}");
     await expect(button).toHaveAttribute("aria-busy", "true");
@@ -296,13 +299,12 @@ export const LoadingWithIcon: Story = {
     await expect(canvas.getByTestId("Button--only")).not.toBeVisible();
     // The label weight changes with the disabled style; the icon swap itself adds no width.
     await expect(Math.abs(button.getBoundingClientRect().width - width)).toBeLessThan(4);
-    await expect(iconButton.querySelector("[data-slot=spinner]")!.getBoundingClientRect().width).toBeCloseTo(
-      iconWidth,
-      0,
-    );
+    await expect(iconButton.querySelector("[data-slot=spinner]")!.clientWidth).toBe(iconWidth);
     // The spinner sits exactly where the icon was, with or without a `data-icon` on that icon.
     for (const [index, name] of buttonNames.entries()) {
-      await expect(iconOffset(name, "[data-slot=spinner]")).toBeCloseTo(iconOffsets[index]!, 0);
+      const spinner = iconSlot(name, "[data-slot=spinner]");
+      await expect(spinner.width).toBe(icons[index]!.width);
+      await expect(spinner.center).toBeCloseTo(icons[index]!.center, 0);
     }
     await userEvent.keyboard("{Enter} ");
     await userEvent.click(button);

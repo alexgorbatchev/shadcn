@@ -24,20 +24,21 @@ export const Default: Story = {
   },
 };
 
+// Measure the layout box. The bounding rectangle of a rotating square grows at intermediate angles.
 export const Small: Story = {
   args: { className: "size-3" },
   play: async ({ canvasElement }) => {
     const spinner = within(canvasElement).getByRole("status", { name: "Loading" });
-    await expect(spinner.getBoundingClientRect().width).toBe(12);
-    await expect(spinner.getBoundingClientRect().height).toBe(12);
+    await expect(spinner.clientWidth).toBe(12);
+    await expect(spinner.clientHeight).toBe(12);
   },
 };
 export const Large: Story = {
   args: { className: "size-8" },
   play: async ({ canvasElement }) => {
     const spinner = within(canvasElement).getByRole("status", { name: "Loading" });
-    await expect(spinner.getBoundingClientRect().width).toBe(32);
-    await expect(spinner.getBoundingClientRect().height).toBe(32);
+    await expect(spinner.clientWidth).toBe(32);
+    await expect(spinner.clientHeight).toBe(32);
   },
 };
 export const CustomLabel: Story = {
