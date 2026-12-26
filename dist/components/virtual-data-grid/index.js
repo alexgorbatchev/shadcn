@@ -163,33 +163,39 @@ function revealRow(viewport, row, focus) {
       viewport.scrollTop += bounds.bottom - bottom;
   };
   keepInView();
-  if (!focus)
-    return;
-  row.focus({ preventScroll: true });
+  if (focus)
+    row.focus({ preventScroll: true });
   const table = row.closest("table");
-  if (row.ownerDocument.activeElement !== row || !table)
+  const target = row.ownerDocument.activeElement;
+  if (!table || focus && target !== row)
     return;
   const input = new AbortController;
   let frame = 0;
+  let settled = 0;
   const schedule = () => {
+    cancelAnimationFrame(settled);
     if (frame)
       return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      if (row === row.ownerDocument.activeElement)
-        keepInView();
+      if (target !== row.ownerDocument.activeElement || !row.isConnected)
+        return stop();
+      keepInView();
+      if (!focus)
+        settled = requestAnimationFrame(stop);
     });
   };
   const observer = new ResizeObserver(schedule);
   const stop = () => {
     cancelAnimationFrame(frame);
+    cancelAnimationFrame(settled);
     observer.disconnect();
     input.abort();
   };
   for (const event of ["wheel", "pointerdown", "touchstart", "keydown"]) {
     viewport.addEventListener(event, stop, { signal: input.signal, passive: true, capture: true });
   }
-  row.addEventListener("blur", stop, { signal: input.signal });
+  target?.addEventListener("blur", stop, { signal: input.signal });
   viewport.addEventListener("scroll", schedule, { signal: input.signal, passive: true });
   observer.observe(table);
   return stop;
