@@ -37,7 +37,8 @@ Standing UI, accessibility, layout, portal, theme, density, focus, contrast, and
 ## Controls, icons, and layout ergonomics
 
 - Give every text action button a leading icon that names the action, including Cancel, Save, and confirm buttons in dialogs. Choices, filters, and segmented options can use text alone.
-- Centre a leading icon on the first line of its text so it stays in place when the text wraps or gains a second line. Use `IconText` or an equivalent first-line slot instead of centring on the whole block.
+- Centre a leading icon on the first line of its text so it stays in place when the text wraps or gains a second line. Use `IconText`, which owns this alignment. In a row or grid with more columns, put the icon in `IconSlot`; in a component that takes its icon among its children, such as `Alert`, use the `icon-first-line` utility. Never position an icon with a margin, an offset, or `items-center` beside a text.
+- Centre an icon on the whole block only with `IconText align="center"`. Exempt a picture that merely looks like an icon, such as a coin logo, by name in the lint rule's `media` option, with a comment that gives the reason.
 - In lists of records, align each kind of value in a column across rows. Draw an item's title brighter than its description and metadata.
 - Keep a header that opens content, such as an accordion trigger, visibly distinct from the content below it.
 - Make an action look like a control at rest. An icon that can be pressed, such as unpin, is a button with an accessible name, not a passive marker.

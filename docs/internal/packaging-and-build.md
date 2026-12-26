@@ -14,6 +14,8 @@ Standing architecture rules for `@alexgorbatchev/shadcn` exports, dependency iso
 - Keep one root `tsconfig.json` for development and typechecking. The package build derives declaration compiler options from it and emits declarations from the public entry points; do not add a separate build tsconfig.
 - Build all public JavaScript entry points together with code splitting so shared React contexts retain their identity across imports. Optional feature peers stay external; keep their development copies installed for Storybook and tests.
 - Define standalone Tailwind v4 tokens in `src/theme.css`. Keep consumers independent of absolute devhost imports, symlinks, and workspace dependencies. Consumers generate utilities from the source lists the build writes to `dist/sources/<entry>.css`, or by scanning `dist`, so package class strings must remain discoverable by Tailwind in the built modules.
+- Build the lint plugin (`lint/`, exported as `./oxlint`) on its own for Node, with declarations that name no oxlint package, so a consumer installs nothing for it. Import its modules with `.ts` extensions: this repository's own oxlint loads the source through Node.
+- Keep `/testing` free of React and test-runner imports, so an application can use it from Vitest, Playwright, or Storybook.
 - Keep optional font imports in `src/fonts.css`.
 
 ## Zero-dependency peer model

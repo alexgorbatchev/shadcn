@@ -97,6 +97,7 @@ export default defineConfig({
       "src/format/__tests__/*.test.ts",
       "src/hooks/__tests__/*.test.ts",
       "src/utils/__tests__/*.test.ts",
+      "src/testing/__tests__/*.test.tsx",
       "src/components/{command-core,shortcuts,command-palette}/__tests__/*.test.{ts,tsx}",
       "src/components/reconnecting-stream/__tests__/*.test.ts",
       "src/components/reconnecting-stream/hooks/__tests__/*.test.ts",

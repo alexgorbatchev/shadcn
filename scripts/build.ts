@@ -1,4 +1,5 @@
 import { mkdir, rm } from "node:fs/promises";
+import { basename } from "node:path";
 import ts from "typescript";
 import manifest from "../package.json";
 import config from "../tsconfig.json";
@@ -7,8 +8,11 @@ import { writeTailwindSources } from "./writeTailwindSources";
 
 const PATCHED_PEERS = ["@shadcn/react", "sonner", "input-otp", "@headless-tree/core", "@headless-tree/react"];
 
+// The lint plugin runs in oxlint, not in an application, so it is built on its own.
+const { "./oxlint": lintPlugin, ...applicationExports } = manifest.exports;
+
 const entrypoints = await Promise.all(
-  Object.values(manifest.exports)
+  Object.values(applicationExports)
     .filter((entry) => typeof entry !== "string")
     .map(async (entry) => {
       const sourcePath = entry.import.replace("./dist/", "src/").replace(/\.js$/, ".ts");
@@ -43,6 +47,14 @@ const prototypeBuildPromise = Bun.build({
   format: "esm",
   packages: "bundle",
 });
+const lintBuildPromise = Bun.build({
+  entrypoints: ["lint/index.ts"],
+  outdir: "dist",
+  naming: basename(lintPlugin.import),
+  target: "node",
+  format: "esm",
+  packages: "bundle",
+});
 const parsed = ts.parseJsonConfigFileContent(config, ts.sys, process.cwd(), {
   module: ts.ModuleKind.NodeNext,
   moduleResolution: ts.ModuleResolutionKind.NodeNext,
@@ -68,13 +80,23 @@ if (diagnostics.length > 0) {
     }),
   );
 }
-const [result, prototypeBuild] = await Promise.all([libraryBuildPromise, prototypeBuildPromise]);
+const [result, prototypeBuild, lintBuild] = await Promise.all([
+  libraryBuildPromise,
+  prototypeBuildPromise,
+  lintBuildPromise,
+]);
 if (!result.success) {
   throw new AggregateError(result.logs, "Library build failed");
 }
 if (!prototypeBuild.success) throw new AggregateError(prototypeBuild.logs, "Prototype CLI build failed");
+if (!lintBuild.success) throw new AggregateError(lintBuild.logs, "Lint plugin build failed");
 const [, sourceCount] = await Promise.all([
   Promise.all([
+    // Oxlint's own plugin types would make it a dependency of every consumer that type-checks this package.
+    Bun.write(
+      lintPlugin.types,
+      "declare const plugin: { meta: { name: string }; rules: Record<string, object> };\nexport default plugin;\n",
+    ),
     Bun.write("dist/theme.css", Bun.file("src/theme.css")),
     Bun.write("dist/typeset.css", Bun.file("src/typeset.css")),
     Bun.write("dist/fonts.css", Bun.file("src/fonts.css")),
@@ -87,8 +109,8 @@ const [, sourceCount] = await Promise.all([
   writeTailwindSources(
     "dist",
     Object.fromEntries(
-      Object.entries(manifest.exports).flatMap(([path, entry]) =>
-        typeof entry === "string"
+      Object.entries(applicationExports).flatMap(([path, entry]) =>
+        typeof entry === "string" || path === "./testing"
           ? []
           : [[path === "." ? "core" : path.replace("./", ""), entry.import.replace("./dist/", "")]],
       ),

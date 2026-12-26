@@ -1,5 +1,5 @@
 import type { Plugin } from "@oxlint/plugins";
-import { iconTextRule } from "./iconTextRule.js";
+import { iconTextRule } from "./iconTextRule.ts";
 
 /** Oxlint rules that keep an application on this package's components. */
 const plugin: Plugin = {

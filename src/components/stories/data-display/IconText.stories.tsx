@@ -110,6 +110,31 @@ export const LeadingAndTrailingIcons: Story = {
   },
 };
 
+/** `line="text"` keeps the height of ordinary lines, for an icon inside running copy or a list. */
+export const FullLineHeight: Story = {
+  args: {
+    line: "text",
+    startEnhancer: <InfoIcon aria-hidden="true" />,
+    children: "A note between two paragraphs keeps their line spacing, and its icon stays on the first line.",
+  },
+  decorators: [
+    (Story) => (
+      <div className="w-64 text-sm">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const content = canvasElement.querySelector<HTMLElement>("[data-slot=icon-text-content]")!;
+    const icon = canvasElement.querySelector<HTMLElement>("[data-slot=icon-text-icon]")!;
+    await expect(getComputedStyle(content).textBoxTrim).toBe("none");
+    await expect(icon.getBoundingClientRect().height).toBeCloseTo(
+      Number.parseFloat(getComputedStyle(content).lineHeight),
+      0,
+    );
+  },
+};
+
 export const CenteredAlign: Story = {
   render: () => (
     <div className="flex items-center gap-4">

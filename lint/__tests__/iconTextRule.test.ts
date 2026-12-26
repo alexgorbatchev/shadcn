@@ -84,6 +84,27 @@ tester.run("icon-text", iconTextRule, {
       `<li className="flex gap-2"><span>{item.icon}</span><p>{item.title}</p></li>`,
       "manualRow",
     ],
+    [
+      "a row whose layout depends on a condition",
+      `<div className={cn("gap-2", isRow && "flex", isWide ? "p-2" : ["p-1"])}><CheckIcon /><p>{title}</p></div>`,
+      "manualRow",
+    ],
+    [
+      "a row described by a template",
+      "<div className={`flex ${isWide ? 'gap-4' : 'gap-2'}`}><CheckIcon /><p>{title}</p></div>",
+      "manualRow",
+    ],
+    [
+      "an icon or a fallback beside a text",
+      `<div className="flex">{mark || <CheckIcon />}<p>Done</p></div>`,
+      "manualRow",
+    ],
+    ["a text in a fragment", `<div className="flex"><CheckIcon /><>{/* The name. */}Done</></div>`, "manualRow"],
+    [
+      "an icon nudged through a template selector",
+      "<Alert className={`[&>svg]:top-1 ${className}`}><AlertTitle>{title}</AlertTitle></Alert>",
+      "iconOffset",
+    ],
     ["an icon nudged on its own", `<Link icon={<CheckIcon className="mt-0.5" />} />`, "iconOffset"],
     ["an icon nudged inside a component", `<Button><CheckIcon className="mt-0.5" />Save</Button>`, "iconOffset"],
     [

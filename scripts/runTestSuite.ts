@@ -9,6 +9,7 @@ await withTestController(async (controller) => {
   // Keep test-stories after test-native so the two heavy browser suites do not starve each other on shared hosts.
   const llmDocs = runStage("llm-docs", ["bun", "scripts/buildLlmDocs.ts"]);
   const prototypeCli = runStage("prototype-cli", ["bun", "test", "--config=./cli/bunfig.toml", "--coverage", "cli"]);
+  const lintRules = runStage("test-lint-rules", ["bun", "test", "./lint"]);
   const prototypeVitest = runStage("prototype-vitest", [
     "bun",
     "run",
@@ -46,6 +47,6 @@ await withTestController(async (controller) => {
     runStage("test-package", ["bun", "scripts/runPackageTests.ts"]),
   );
 
-  await parallel([storiesPipeline, previewPipeline, packagePipeline, sitePipeline]);
+  await parallel([lintRules, storiesPipeline, previewPipeline, packagePipeline, sitePipeline]);
   console.log(`All test suites passed in ${((performance.now() - startedAll) / 1000).toFixed(2)}s`);
 });

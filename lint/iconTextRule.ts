@@ -1,5 +1,5 @@
 import type { ESTree, Rule, Scope } from "@oxlint/plugins";
-import { type IClassToken, parseClassNames, readClassTokens } from "./classNames.js";
+import { type IClassToken, parseClassNames, readClassTokens } from "./classNames.ts";
 
 type AnyNode = ESTree.Node;
 

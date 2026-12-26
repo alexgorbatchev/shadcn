@@ -98,7 +98,7 @@ export function Sources({
             );
             const glyph = <SourceGlyph domain={domain ?? source.title} />;
             const linkMark = href ? (
-              <IconSlot text="base">
+              <IconSlot text="base" className={cn(layout !== "list" && "leading-snug")}>
                 <ExternalLinkIcon aria-hidden="true" className="size-3.5 text-muted-foreground" />
               </IconSlot>
             ) : null;

@@ -59,7 +59,7 @@ package-commit: build
 llm-docs:
     bun scripts/buildLlmDocs.ts
 
-check: typecheck lint test-prototype test-package build-site test-preview test-site build-gallery
+check: typecheck lint test-lint-rules test-prototype test-package build-site test-preview test-site build-gallery
 
 typecheck:
     bun run tsc --noEmit
@@ -67,7 +67,10 @@ typecheck:
 lint: lint-source fmt-check unused
 
 lint-source:
-    bun run oxlint --deny-warnings src .storybook scripts cli templates/prototype/src templates/prototype/vite.config.ts
+    bun run oxlint --deny-warnings src lint .storybook scripts cli templates/prototype/src templates/prototype/vite.config.ts
+
+test-lint-rules:
+    bun test ./lint
 
 fmt-check:
     bun run oxfmt --check .

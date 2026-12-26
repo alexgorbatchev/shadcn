@@ -5,6 +5,7 @@ import { UserBubble } from "../../../src/components/assistant-ui/elements/UserBu
 import { Badge } from "../../../src/components/Badge";
 import { Bubble, BubbleContent } from "../../../src/components/Bubble";
 import { Button } from "../../../src/components/Button";
+import { IconText } from "../../../src/components/IconText";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "../../../src/components/Popover";
 import { ScrollArea, ScrollAreaContent } from "../../../src/components/ScrollArea";
 import { Spinner } from "../../../src/components/Spinner";
@@ -84,13 +85,16 @@ function History({ exchanges, pending }: { exchanges: IExchange[]; pending: stri
           <Bubble variant="tinted">
             <BubbleContent>
               {reply.text}
-              <a
-                className="mt-2 flex w-fit items-center gap-1 font-medium underline underline-offset-4"
-                href={reply.path}
+              <IconText
+                render={<a href={reply.path} />}
+                className="mt-2 w-fit font-medium underline underline-offset-4"
+                endEnhancer={<ArrowUpRightIcon aria-hidden className="size-4" />}
+                gap="xs"
+                inline={false}
+                line="text"
               >
                 {reply.name}
-                <ArrowUpRightIcon aria-hidden className="size-4" />
-              </a>
+              </IconText>
             </BubbleContent>
           </Bubble>
         </Fragment>

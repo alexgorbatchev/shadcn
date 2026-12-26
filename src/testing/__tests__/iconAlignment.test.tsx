@@ -1,0 +1,217 @@
+import "../../../.storybook/preview.css";
+import type { ReactElement } from "react";
+import { CheckIcon, ChevronRightIcon } from "lucide-react";
+import { cleanup, render } from "@testing-library/react";
+import { afterEach, describe, expect, test } from "vitest";
+import { Alert, AlertDescription, AlertTitle } from "../../components/Alert.js";
+import { Badge } from "../../components/Badge.js";
+import { Button } from "../../components/Button.js";
+import { IconSlot } from "../../components/IconSlot.js";
+import { IconText } from "../../components/IconText.js";
+import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "../../components/Item.js";
+import { Tabs, TabsList, TabsTrigger } from "../../components/Tabs.js";
+import { Command, CommandItem, CommandList } from "../../components/command/index.js";
+import { assertIconAlignment, findMisalignedIcons } from "../index.js";
+
+afterEach(cleanup);
+
+const LABELS = {
+  short: "Saved",
+  descenders: "Copying page",
+  wrapped: "Which hosts should the build keep when the queue is longer than the number of free workers?",
+};
+const COMPONENTS: Record<string, (label: string) => ReactElement> = {
+  "icon text": (label) => (
+    <IconText startEnhancer={<CheckIcon />} endEnhancer={<ChevronRightIcon />}>
+      {label}
+    </IconText>
+  ),
+  "icon text with full lines": (label) => (
+    <IconText line="text" startEnhancer={<CheckIcon />}>
+      {label}
+    </IconText>
+  ),
+  "a row around an icon slot": (label) => (
+    <div className="flex items-start gap-2">
+      <IconSlot>
+        <CheckIcon className="size-3.5" />
+      </IconSlot>
+      <p className="min-w-0 flex-1">{label}</p>
+    </div>
+  ),
+  "a row around a large icon slot": (label) => (
+    <div className="flex items-start gap-2">
+      <IconSlot text="lg">
+        <CheckIcon className="size-5" />
+      </IconSlot>
+      <p className="min-w-0 flex-1 text-lg">{label}</p>
+    </div>
+  ),
+  alert: (label) => (
+    <Alert>
+      <CheckIcon />
+      <AlertTitle>{label}</AlertTitle>
+      <AlertDescription>{label}</AlertDescription>
+    </Alert>
+  ),
+  "alert without a title": (label) => (
+    <Alert>
+      <CheckIcon />
+      <AlertDescription>{label}</AlertDescription>
+    </Alert>
+  ),
+  button: () => (
+    <Button>
+      <CheckIcon data-icon="inline-start" />
+      Save page
+    </Button>
+  ),
+  "button that wraps": (label) => (
+    <Button size="content" variant="outline">
+      <CheckIcon />
+      <span>{label}</span>
+    </Button>
+  ),
+  item: (label) => (
+    <Item>
+      <ItemMedia variant="icon">
+        <CheckIcon />
+      </ItemMedia>
+      <ItemContent>
+        <ItemTitle>{label}</ItemTitle>
+        <ItemDescription>{label}</ItemDescription>
+      </ItemContent>
+    </Item>
+  ),
+  badge: () => (
+    <Badge>
+      <CheckIcon data-icon="inline-start" />
+      Copying
+    </Badge>
+  ),
+  tab: () => (
+    <Tabs defaultValue="page">
+      <TabsList>
+        <TabsTrigger value="page">
+          <CheckIcon />
+          Page
+        </TabsTrigger>
+      </TabsList>
+    </Tabs>
+  ),
+  "command item": (label) => (
+    <Command>
+      <CommandList>
+        <CommandItem>
+          <CheckIcon />
+          <span>{label}</span>
+        </CommandItem>
+      </CommandList>
+    </Command>
+  ),
+};
+
+describe.each(Object.entries(COMPONENTS))("%s", (_name, renderComponent) => {
+  test.each(["compact", "comfortable", "desktop", "touch"])("keeps its icon on the first line in %s", (density) => {
+    for (const label of Object.values(LABELS)) {
+      for (const width of [280, 640]) {
+        const { container, unmount } = render(
+          <div data-density={density} style={{ width }}>
+            {renderComponent(label)}
+          </div>,
+        );
+        expect(
+          findMisalignedIcons(container).map(({ offset }) => `${offset.toFixed(1)}px at ${width}px: ${label}`),
+        ).toEqual([]);
+        // The same icon moved by hand must fail, or the check never measured it.
+        const icon = container.querySelector("svg");
+        expect(icon).not.toBeNull();
+        if (icon) icon.style.transform = "translateY(4px)";
+        expect(findMisalignedIcons(container).map((found) => found.icon)).toContain(icon);
+        unmount();
+      }
+    }
+  });
+});
+
+function Row({ label = LABELS.wrapped, className }: { label?: string; className: string }): ReactElement {
+  return (
+    <div className="w-56">
+      <div className={className}>
+        <CheckIcon className="size-4 shrink-0" />
+        <p>{label}</p>
+      </div>
+    </div>
+  );
+}
+
+test("reports the direction and the text of an icon centred on a wrapped label", () => {
+  const { container } = render(<Row className="flex items-center gap-2" />);
+  const [found] = findMisalignedIcons(container);
+  expect(found?.offset).toBeGreaterThan(10);
+  expect(found?.text).toBe(LABELS.wrapped);
+  expect(() => assertIconAlignment(container)).toThrow(/below the first line of "Which hosts/);
+});
+
+test("reports an icon laid beside an alert title by hand", () => {
+  const { container } = render(
+    <Alert className="w-56">
+      <AlertTitle>
+        <span className="relative block ps-6">
+          <span className="absolute inset-y-0 start-0 flex items-center">
+            <CheckIcon className="size-4" />
+          </span>
+          {LABELS.wrapped}
+        </span>
+      </AlertTitle>
+    </Alert>,
+  );
+  expect(findMisalignedIcons(container)).toHaveLength(1);
+});
+
+test("reports an icon above the line, and accepts it within a wider tolerance or when it is left out", () => {
+  const { container } = render(
+    <div className="flex items-start gap-2">
+      <CheckIcon className="relative -top-2 size-4" />
+      <p>{LABELS.short}</p>
+    </div>,
+  );
+  expect(() => assertIconAlignment(container)).toThrow(/above the first line/);
+  expect(findMisalignedIcons(container, { tolerance: 20 })).toEqual([]);
+  expect(() => assertIconAlignment(container, { ignore: ".lucide-check" })).not.toThrow();
+});
+
+test("leaves out icons that belong to no line of text", () => {
+  const { container } = render(
+    <div className="w-56">
+      <IconText align="center" startEnhancer={<CheckIcon />}>
+        {LABELS.wrapped}
+      </IconText>
+      <div className="flex items-center gap-2">
+        <span className="grid size-9 shrink-0 place-items-center">
+          <CheckIcon className="size-4" />
+        </span>
+        <p>{LABELS.wrapped}</p>
+      </div>
+      <div className="flex items-center gap-2">
+        <button type="button" aria-label="Close">
+          <CheckIcon className="size-4" />
+        </button>
+        <p>{LABELS.wrapped}</p>
+      </div>
+      <div className="flex flex-col items-center">
+        <CheckIcon className="size-4" />
+        <p>{LABELS.short}</p>
+      </div>
+      <span className="relative inline-flex">
+        <CheckIcon className="size-4" />
+        <span className="absolute start-3 -top-3 text-xs">3</span>
+      </span>
+      <div className="flex items-center">
+        <CheckIcon className="invisible size-4" />
+        <p>{LABELS.wrapped}</p>
+      </div>
+    </div>,
+  );
+  expect(findMisalignedIcons(container)).toEqual([]);
+});

@@ -34,6 +34,14 @@
     "./typeset.css": "./dist/typeset.css",
     "./fonts.css": "./dist/fonts.css",
     "./sources/*.css": "./dist/sources/*.css",
+    "./oxlint": {
+      "types": "./dist/oxlint.d.ts",
+      "import": "./dist/oxlint.js"
+    },
+    "./testing": {
+      "types": "./dist/testing/index.d.ts",
+      "import": "./dist/testing/index.js"
+    },
     "./chart": {
       "types": "./dist/components/chart/index.d.ts",
       "import": "./dist/components/chart/index.js"

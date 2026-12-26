@@ -332,7 +332,7 @@ function CommandItem({
         "data-[selected=true]:outline-solid data-[selected=true]:outline-2 data-[selected=true]:-outline-offset-2 data-[selected=true]:outline-muted-foreground",
         // The content brings its own space, so the first line sits where the only line of a one-line row does and a row
         // of several lines grows. Icons and shortcuts stay beside that first line.
-        "[&>[data-slot=control-label]]:my-[calc((var(--command-item-h)-1cap)/2)] [&>:not(svg,[data-slot])]:my-[max(2px,calc((var(--command-item-h)-1lh)/2))] icon-first-line [--icon-line:var(--command-item-h)]",
+        "[&>[data-slot=control-label]]:my-[calc((var(--command-item-h)-1cap)/2)] [&>:not(svg,[data-slot])]:[text-box:normal] [&>:not(svg,[data-slot])]:my-[max(2px,calc((var(--command-item-h)-1lh)/2))] icon-first-line [--icon-line:var(--command-item-h)]",
         touchTarget && "pointer-coarse:[--command-item-h:max(2.75rem,var(--ag-control-h))]",
         className,
       )}

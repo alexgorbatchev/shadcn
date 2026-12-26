@@ -19,7 +19,8 @@ export async function buildLlmDocs(
   if (!storyPaths.length) throw new Error("No Storybook stories found");
   const entrypoints = await Promise.all(
     Object.entries(manifest.exports).flatMap(([path, target]) => {
-      if (typeof target === "string") return [];
+      // The lint plugin has no module under src and nothing a story could document.
+      if (typeof target === "string" || path === "./oxlint") return [];
       return [
         (async () => {
           const sourcePath = resolve(
