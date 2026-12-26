@@ -6,13 +6,14 @@ import { cn } from "../utils/cn.js";
 import { IconSlot, type IconSlotLine } from "./IconSlot.js";
 
 type IconTextAlign = "first-line" | "center";
-type IconTextGap = "xs" | "sm" | "default" | "md";
+type IconTextGap = "xs" | "sm" | "default" | "md" | "lg";
 
 const GAP_CLASSES: Record<IconTextGap, string> = {
   xs: "gap-1",
   sm: "gap-1.5",
   default: "gap-control-gap",
   md: "gap-2",
+  lg: "gap-3",
 };
 
 type IconTextState = {
@@ -23,7 +24,7 @@ type IconTextState = {
 
 type IconTextProps = useRender.ComponentProps<"span", IconTextState> &
   IDensityProps & {
-    /** Leading icon or visual optically aligned with the text. */
+    /** Leading icon or visual optically aligned with the text. It is as large as the text unless it sets a size. */
     startEnhancer?: ReactNode;
     /** Trailing icon or visual optically aligned with the text. */
     endEnhancer?: ReactNode;
@@ -75,7 +76,9 @@ function IconTextParts({
         data-slot="icon-text-icon"
         line={line}
         className={cn(
-          "w-auto [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-[1em]",
+          // An icon takes the size of the text, unless it brings its own; 24 is what lucide draws without a size.
+          // This is stronger than a plain `[&_svg]:size-*` around it, and weaker than the rule of a control for unsized icons.
+          "w-auto [&_svg]:pointer-events-none [&:is(span)_svg:where(:not([class*='size-'],[width]:not([width='24'])))]:size-[1em]",
           align === "center" && "h-auto",
         )}
       >
@@ -145,5 +148,5 @@ function IconText({
   });
 }
 
-export { hasEnhancer, IconText, IconTextParts };
+export { GAP_CLASSES, hasEnhancer, IconText, IconTextParts };
 export type { IconTextAlign, IconTextGap, IconTextProps };

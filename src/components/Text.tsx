@@ -4,7 +4,8 @@ import { useRender } from "@base-ui/react/use-render";
 import type { Density, IDensityProps } from "../density/types.js";
 import type { TextAlign } from "../typography/types.js";
 import { cn } from "../utils/cn.js";
-import { hasEnhancer, IconTextParts, type IconTextAlign } from "./IconText.js";
+import type { IconSlotLine } from "./IconSlot.js";
+import { GAP_CLASSES, hasEnhancer, IconTextParts, type IconTextAlign, type IconTextGap } from "./IconText.js";
 
 type TextSize = "xs" | "sm" | "base" | "lg";
 type TextTone = "default" | "muted" | "faint" | "primary" | "success" | "warning" | "destructive";
@@ -70,6 +71,13 @@ type TextProps = useRender.ComponentProps<"p", TextState> &
      * cap-height whether the text is single-line or wrapped; `"center"` centers icons on the full trimmed text box.
      */
     iconAlign?: IconTextAlign;
+    /**
+     * The height of a line beside `startEnhancer` or `endEnhancer`: the capitals (`cap`, the default), or the whole line
+     * (`text`), which keeps the height the text has without an icon.
+     */
+    iconLine?: IconSlotLine;
+    /** The space between an icon and the text, as on `IconText`. */
+    iconGap?: IconTextGap;
   };
 
 /** Body text with semantic size, tone, and weight. Renders a paragraph; use `render={<span />}` for inline text. */
@@ -84,6 +92,8 @@ function Text({
   startEnhancer,
   endEnhancer,
   iconAlign = "first-line",
+  iconLine = "cap",
+  iconGap = "default",
   density,
   className,
   render,
@@ -105,7 +115,8 @@ function Text({
           tabular && "tabular-nums",
           withEnhancers
             ? [
-                "flex gap-control-gap",
+                "flex",
+                GAP_CLASSES[iconGap],
                 iconAlign === "first-line" ? "items-start" : "items-center",
                 align === "center" && "justify-center",
                 align === "end" && "justify-end",
@@ -118,7 +129,7 @@ function Text({
             startEnhancer={startEnhancer}
             endEnhancer={endEnhancer}
             align={iconAlign}
-            line="cap"
+            line={iconLine}
             contentClassName={cn(
               truncate ? "truncate" : "break-words",
               !truncate && lines !== undefined && LINES_CLASSES[lines],

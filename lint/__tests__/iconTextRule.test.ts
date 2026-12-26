@@ -17,6 +17,10 @@ tester.run("icon-text", iconTextRule, {
       "IconSlot holds the icon of a row with more columns",
       `<div className="flex items-start gap-2"><IconSlot><CheckIcon /></IconSlot><p>{title}</p><time>{date}</time></div>`,
     ],
+    [
+      "an icon in a grid cell of its own",
+      `<a className="grid grid-cols-[1fr_auto]"><time className="col-start-2 row-start-1">{date}</time><span className="col-start-2 row-start-2"><CheckIcon /></span></a>`,
+    ],
     ["a row of icons without text", `<div className="flex items-center gap-2"><CheckIcon /><XIcon /></div>`],
     ["a row of controls", `<div className="flex items-center"><Button><XIcon />Close</Button><p>{title}</p></div>`],
     [

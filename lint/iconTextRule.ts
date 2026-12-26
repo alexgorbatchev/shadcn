@@ -98,6 +98,11 @@ function isHidden(node: AnyNode): boolean {
   return node.type === "JSXElement" && hasUtility(getClassTokens(node), HIDDEN);
 }
 
+/** A cell with a place of its own in a grid, which is not in line with the parts written before and after it. */
+function isPlacedCell(node: AnyNode): boolean {
+  return node.type === "JSXElement" && hasUtility(getClassTokens(node), /^(?:col|row)-start-/);
+}
+
 /** A column of stacked parts, where an icon stands above its text and not beside it. */
 function isStack(tokens: readonly IClassToken[]): boolean {
   return (
@@ -263,6 +268,7 @@ export const iconTextRule: Rule = {
         if (isStack(tokens)) return;
         // Only the parts right before and after an icon share its alignment; a control between them has its own.
         const isBesideText = (branch: IBranch): boolean => {
+          if (isPlacedCell(branch.node)) return false;
           const others = branches.filter(
             (other) => other !== branch && canMeet(branch, other) && !isHidden(other.node),
           );

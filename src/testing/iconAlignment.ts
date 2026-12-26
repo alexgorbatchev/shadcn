@@ -104,6 +104,20 @@ function findTextBeside(icon: Element, root: Element): ITextLine[] {
   return [];
 }
 
+/** Whether an icon and its text are turned or slanted together, so that their boxes on the screen say nothing. */
+function isTilted(icon: Element, text: Text): boolean {
+  let shared = icon.parentElement;
+  while (shared && !shared.contains(text)) shared = shared.parentElement;
+  for (let element = shared; element; element = element.parentElement) {
+    const { rotate, transform } = getComputedStyle(element);
+    if (rotate !== "none") return true;
+    if (transform === "none") continue;
+    const { b, c } = new DOMMatrixReadOnly(transform);
+    if (Math.abs(b) > 0.001 || Math.abs(c) > 0.001) return true;
+  }
+  return false;
+}
+
 /** Finds the icons in an element that do not stand on the first line of the text beside them. */
 export function findMisalignedIcons(
   root: Element,
@@ -122,7 +136,9 @@ export function findMisalignedIcons(
     const [start, end] = getMiddle(first);
     const centre = top + height / 2;
     const offset = centre < start ? centre - start : centre > end ? centre - end : 0;
-    return Math.abs(offset) > tolerance ? [{ icon, text: first.node.data.trim(), offset }] : [];
+    return Math.abs(offset) > tolerance && !isTilted(icon, first.node)
+      ? [{ icon, text: first.node.data.trim(), offset }]
+      : [];
   });
 }
 

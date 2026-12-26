@@ -9,6 +9,7 @@ import { Button } from "../../components/Button.js";
 import { IconSlot } from "../../components/IconSlot.js";
 import { IconText } from "../../components/IconText.js";
 import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "../../components/Item.js";
+import { Text } from "../../components/Text.js";
 import { Tabs, TabsList, TabsTrigger } from "../../components/Tabs.js";
 import { Command, CommandItem, CommandList } from "../../components/command/index.js";
 import { assertIconAlignment, findMisalignedIcons } from "../index.js";
@@ -144,6 +145,76 @@ function Row({ label = LABELS.wrapped, className }: { label?: string; className:
     </div>
   );
 }
+
+test("an icon is as large as its text unless it sets a size, and keeps the line height on request", () => {
+  const { container } = render(
+    <>
+      <IconText className="text-sm" startEnhancer={<CheckIcon />} endEnhancer={<ChevronRightIcon size={20} />}>
+        {LABELS.short}
+      </IconText>
+      <Text size="sm">{LABELS.short}</Text>
+      <Text size="sm" iconLine="text" startEnhancer={<CheckIcon size={12} />}>
+        {LABELS.short}
+      </Text>
+    </>,
+  );
+  const [inherited, large, small] = [...container.querySelectorAll("svg")].map((icon) => icon.clientWidth);
+  const [plain, withIcon] = [...container.querySelectorAll("p")].map((text) => text.getBoundingClientRect().height);
+  expect(inherited).toBeLessThan(16);
+  expect([large, small]).toEqual([20, 12]);
+  expect(withIcon).toBeCloseTo(plain ?? 0, 1);
+  expect(findMisalignedIcons(container)).toEqual([]);
+});
+
+test("a tilted picture is left out, a turned icon is not", () => {
+  const row = (
+    <div className="flex w-60 items-start gap-2 text-sm">
+      <span className="flex h-10 rotate-90 items-center">
+        <CheckIcon size={12} />
+      </span>
+      <span>{LABELS.short}</span>
+    </div>
+  );
+  const { container } = render(
+    <>
+      <div>{row}</div>
+      <div className="rotate-6">{row}</div>
+      <div style={{ transform: "rotate(-9deg)" }}>{row}</div>
+    </>,
+  );
+  const [upright, turned, transformed] = [...container.children].map((child) => findMisalignedIcons(child).length);
+  expect([upright, turned, transformed]).toEqual([1, 0, 0]);
+});
+
+test("a control around the text sets the size of its icons", () => {
+  const { container } = render(
+    <Button size="content">
+      <IconText startEnhancer={<CheckIcon />}>{LABELS.short}</IconText>
+    </Button>,
+  );
+  expect(container.querySelector("svg")!.getBoundingClientRect().width).toBe(16);
+});
+
+test("a slot is 16px wide, or as wide as its icon", () => {
+  const { container } = render(
+    <div className="flex items-start gap-2 text-sm">
+      <IconSlot>
+        <CheckIcon size={12} />
+      </IconSlot>
+      <IconSlot fit>
+        <CheckIcon size={20} />
+      </IconSlot>
+      <Text size="sm" iconGap="xs" startEnhancer={<CheckIcon />}>
+        {LABELS.short}
+      </Text>
+    </div>,
+  );
+  const [column, fitted] = [...container.querySelectorAll("[data-slot=icon-slot]")].map(
+    (slot) => slot.getBoundingClientRect().width,
+  );
+  expect([column, fitted]).toEqual([16, 20]);
+  expect(getComputedStyle(container.querySelector("p")!).columnGap).toBe("4px");
+});
 
 test("a badge in a wrapped button stands on the first line of the label", () => {
   const { container } = render(

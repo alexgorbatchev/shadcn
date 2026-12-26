@@ -14,6 +14,8 @@ type IconSlotProps = ComponentProps<"span"> &
      * capitals of one line (`cap`) beside text with `text-trim-cap` or `control-text-trim`.
      */
     line?: IconSlotLine;
+    /** As wide as the icon. By default a slot of a whole line is 16px wide, so icons of different sizes form a column. */
+    fit?: boolean;
   };
 
 const TEXT_CLASSES: Record<IconSlotTextSize, string> = {
@@ -25,7 +27,7 @@ const TEXT_CLASSES: Record<IconSlotTextSize, string> = {
 
 const LINE_CLASSES: Record<IconSlotLine, string> = {
   // The preserved space gives the box a text baseline, which `items-baseline` rows and running text align.
-  text: "h-[1lh] w-4 before:w-0 before:whitespace-pre before:content-['_']",
+  text: "h-[1lh] before:w-0 before:whitespace-pre before:content-['_']",
   cap: "h-[1cap]",
 };
 
@@ -34,7 +36,14 @@ const LINE_CLASSES: Record<IconSlotLine, string> = {
  * its icons with it. Use it directly in a row or grid with more columns than an icon and a text, with `items-start`, or
  * `items-baseline` when the row mixes text sizes.
  */
-function IconSlot({ text = "inherit", line = "text", density, className, ...props }: IconSlotProps): ReactElement {
+function IconSlot({
+  text = "inherit",
+  line = "text",
+  fit = false,
+  density,
+  className,
+  ...props
+}: IconSlotProps): ReactElement {
   return (
     <span
       data-slot="icon-slot"
@@ -42,6 +51,7 @@ function IconSlot({ text = "inherit", line = "text", density, className, ...prop
       className={cn(
         "inline-flex shrink-0 items-center justify-center [&_svg]:shrink-0",
         LINE_CLASSES[line],
+        line === "text" && !fit && "w-4",
         TEXT_CLASSES[text],
         className,
       )}
