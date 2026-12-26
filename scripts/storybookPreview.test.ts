@@ -1169,6 +1169,17 @@ test("Docs gives the phone preview toolbar readable controls and the page its ow
         height: Math.ceil(marker.height),
       });
       expect(Math.max(...sample.map((pixel) => contrast(sample[0]!, pixel)))).toBeGreaterThanOrEqual(4.5);
+
+      // The type spans the first two columns on phones. No column shadow should run through it.
+      const cell = await page.locator(".docblock-argstable tbody td").first().boundingBox();
+      assert(cell);
+      const stripe = await pixelsIn(page, {
+        x: Math.round(cell.x + cell.width) - 8,
+        y: Math.floor(cell.y + cell.height) - 3,
+        width: 16,
+        height: 1,
+      });
+      expect(new Set(stripe.map((pixel) => pixel.join())).size).toBe(1);
     }
   } finally {
     await page.close();

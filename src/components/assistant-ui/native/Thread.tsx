@@ -847,7 +847,7 @@ const AssistantActionBar: FC = () => {
       hideWhenRunning
       autohide="not-last"
       render={
-        <div className="aui-assistant-action-bar-root text-muted-foreground animate-in fade-in col-start-3 row-start-2 -ms-1 flex flex-wrap gap-control-gap duration-200" />
+        <div className="aui-assistant-action-bar-root text-muted-foreground animate-in fade-in col-start-3 row-start-2 flex flex-wrap gap-control-gap duration-200" />
       }
     >
       <TooltipProvider>

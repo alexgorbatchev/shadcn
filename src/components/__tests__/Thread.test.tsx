@@ -165,18 +165,24 @@ test("the composer lines up with the task cards again after jumping to the lates
     .getByRole("button", { name: /Inspect service 4/ })
     .element()
     .closest('[data-slot="task-card"]')!;
+  const copy = screen.getByRole("button", { name: "Copy", exact: true });
   const assertAligned = () => {
+    expect(copy.element().getBoundingClientRect().left).toBeCloseTo(task.getBoundingClientRect().left, 0);
     expect(composer.getBoundingClientRect().left).toBeCloseTo(task.getBoundingClientRect().left, 0);
     expect(composer.getBoundingClientRect().right).toBeCloseTo(task.getBoundingClientRect().right, 0);
   };
+  const distanceToEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop;
+  await expect.poll(distanceToEnd).toBeLessThanOrEqual(1);
   await settleScroll(viewport);
   assertAligned();
-  viewport.scrollTop = 0;
+  // A reader's upward gesture cancels pending automatic scrolling. Setting scrollTop alone does not.
+  await commands.nativeWheel('[data-slot="aui_thread-viewport"]', -viewport.scrollHeight);
+  await expect.poll(() => viewport.scrollTop).toBe(0);
   const jump = screen.getByRole("button", { name: "Scroll to bottom" });
   await expect.element(jump).toBeEnabled();
   expect(jump.element().getBoundingClientRect().left).toBeGreaterThan(composer.getBoundingClientRect().right);
   await jump.click();
-  await expect.poll(() => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop).toBeLessThanOrEqual(1);
+  await expect.poll(distanceToEnd).toBeLessThanOrEqual(1);
   await settleScroll(viewport);
   assertAligned();
 });
