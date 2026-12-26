@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { cn } from "../utils/cn.js";
+import type { IconSlotLine } from "./IconSlot.js";
 
 /**
  * The full-width bar that opens and closes the content below it, shared by `AccordionTrigger` and a `section`
@@ -16,15 +17,18 @@ const disclosureContentClassName = "min-w-0 px-[calc(var(--ag-control-x)+1px)] p
 interface IDisclosureChevronProps {
   /** At the header's trailing edge (`end`), or directly after its label (`inline`). */
   placement: "end" | "inline";
+  /** The height of the label's first line, as on `IconSlot`. */
+  line?: IconSlotLine;
 }
 
 /** Points down on a closed header and up on an open one, level with the label's first line. */
-function DisclosureChevron({ placement }: IDisclosureChevronProps): ReactElement {
+function DisclosureChevron({ placement, line = "cap" }: IDisclosureChevronProps): ReactElement {
   return (
     <span
       data-slot="accordion-trigger-icon-wrap"
       className={cn(
-        "pointer-events-none inline-flex h-[1cap] shrink-0 items-center text-muted-foreground",
+        "pointer-events-none inline-flex shrink-0 items-center text-muted-foreground",
+        line === "cap" ? "h-[1cap]" : "h-[1lh]",
         placement === "end" && "ms-auto",
       )}
     >

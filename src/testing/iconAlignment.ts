@@ -24,11 +24,11 @@ const MAX_ICON_SIZE = 24;
 /** A box this large around an icon is a picture tile beside the text, like an avatar. */
 const MIN_TILE_SIZE = 28;
 /**
- * Icons that belong to the whole block on purpose: `IconText` with `align="center"`, the disclosure mark at the end of
- * an item, and a mark laid over another icon.
+ * Icons that belong to the whole block on purpose: `IconText` with `align="center"`, the arrow at the end of an item, and a
+ * mark laid over another icon.
  */
 const CENTRED =
-  "[data-slot=icon-text][data-align=center], [data-slot=item-media]:last-child:not(:first-child), [data-slot=tree-item-status-marker]";
+  "[data-slot=icon-text][data-align=center], [data-slot=item-media]:last-child:not(:first-child), [data-slot=item-actions] > svg, [data-slot=tree-item-status-marker]";
 /** Controls that stand in the row beside a text, not in its line. */
 const CONTROL =
   "button, a, input, select, textarea, summary, [role=button], [role=checkbox], [role=radio], [role=switch]";

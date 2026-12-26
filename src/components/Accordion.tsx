@@ -6,6 +6,7 @@ import { Accordion as AccordionPrimitive } from "@base-ui/react/accordion";
 import { cn } from "../utils/cn.js";
 import { wrapControlText } from "../utils/wrapControlText.js";
 import { DisclosureChevron, disclosureContentClassName, disclosureHeaderClassName } from "./DisclosureHeader.js";
+import type { IconSlotLine } from "./IconSlot.js";
 
 type AccordionProps = IAnalyticsProps & AccordionPrimitive.Root.Props & IDensityProps;
 
@@ -50,6 +51,11 @@ type AccordionTriggerProps = AccordionPrimitive.Trigger.Props &
      * so on a wide row it stays beside the words it expands instead of hundreds of pixels away.
      */
     chevronPlacement?: "end" | "inline";
+    /**
+     * The first line of the label: its capitals (`cap`, the default), which suits text, or a whole line of 20px (`text`)
+     * for a layout of your own, such as a grid with a title and a date, whose lines keep their full height.
+     */
+    line?: IconSlotLine;
   };
 
 function AccordionTrigger({
@@ -57,6 +63,7 @@ function AccordionTrigger({
   className,
   children,
   chevronPlacement = "end",
+  line = "cap",
   ...props
 }: AccordionTriggerProps): ReactElement {
   return (
@@ -71,7 +78,7 @@ function AccordionTrigger({
         {...props}
       >
         {wrapControlText(children)}
-        <DisclosureChevron placement={chevronPlacement} />
+        <DisclosureChevron placement={chevronPlacement} line={line} />
       </AccordionPrimitive.Trigger>
     </AccordionPrimitive.Header>
   );

@@ -8,7 +8,7 @@ import { Badge } from "../../components/Badge.js";
 import { Button } from "../../components/Button.js";
 import { IconSlot } from "../../components/IconSlot.js";
 import { IconText } from "../../components/IconText.js";
-import { Item, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "../../components/Item.js";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from "../../components/Item.js";
 import { Text } from "../../components/Text.js";
 import { Tabs, TabsList, TabsTrigger } from "../../components/Tabs.js";
 import { Command, CommandItem, CommandList } from "../../components/command/index.js";
@@ -205,6 +205,30 @@ test("the label of a separate button is not the text of an icon, the label of a 
   );
   const [button, link] = [...container.children].map((child) => findMisalignedIcons(child).length);
   expect([button, link]).toEqual([0, 1]);
+});
+
+test("the arrow at the end of an item is centred on purpose, a button there is measured", () => {
+  const { container } = render(
+    <>
+      <Item>
+        <ItemContent>
+          <ItemTitle>{LABELS.short}</ItemTitle>
+          <ItemDescription>{LABELS.wrapped}</ItemDescription>
+        </ItemContent>
+        <ItemActions>
+          <ChevronRightIcon />
+        </ItemActions>
+      </Item>
+      <ItemActions>
+        <button type="button" className="flex w-24 items-center gap-2">
+          <CheckIcon size={12} />
+          <span>{LABELS.wrapped}</span>
+        </button>
+      </ItemActions>
+    </>,
+  );
+  const [arrow, button] = [...container.children].map((child) => findMisalignedIcons(child).length);
+  expect([arrow, button]).toEqual([0, 1]);
 });
 
 test("a control around the text sets the size of its icons", () => {
