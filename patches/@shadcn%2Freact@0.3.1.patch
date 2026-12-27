@@ -1,18 +1,3 @@
-diff --git a/node_modules/@shadcn/react/.bun-tag-4d6ed6b90ab5ee83 b/.bun-tag-4d6ed6b90ab5ee83
-new file mode 100644
-index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
-diff --git a/node_modules/@shadcn/react/.bun-tag-8345adf9169f1ef7 b/.bun-tag-8345adf9169f1ef7
-new file mode 100644
-index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
-diff --git a/node_modules/@shadcn/react/.bun-tag-87cb917473cec6a b/.bun-tag-87cb917473cec6a
-new file mode 100644
-index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
-diff --git a/node_modules/@shadcn/react/.bun-tag-a9a0e11f24a07e83 b/.bun-tag-a9a0e11f24a07e83
-new file mode 100644
-index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
-diff --git a/node_modules/@shadcn/react/.bun-tag-ea8a96194e675a1b b/.bun-tag-ea8a96194e675a1b
-new file mode 100644
-index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
 diff --git a/dist/message-scroller/index.js b/dist/message-scroller/index.js
 index ba994f34a6286cc533f388f61de59b5948a290b9..85fdfa2b1f3f8f3c3992b918d1488e76fc7df040 100644
 --- a/dist/message-scroller/index.js
