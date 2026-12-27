@@ -30,7 +30,13 @@ export const TypeScale: Story = {
     await expect(large.width).toBeGreaterThan(small.width);
     await expect(canvas.getByText("Codex")).toBeVisible();
     await expect(canvas.getByText("Claude")).toBeVisible();
-    await expect(canvas.getByText("Antigravity workspace")).toBeVisible();
+    const antigravity = canvas.getByText("Antigravity workspace");
+    await expect(antigravity).toBeVisible();
+    const image = antigravity.parentElement?.querySelector("img");
+    if (!image) throw new Error("Missing Antigravity image");
+    const textSize = Number.parseFloat(getComputedStyle(antigravity).fontSize);
+    await expect(image.getBoundingClientRect().width).toBeCloseTo(textSize, 1);
+    await expect(image.getBoundingClientRect().height).toBeCloseTo(textSize, 1);
   },
 };
 

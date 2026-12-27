@@ -35,10 +35,10 @@ function HarnessName({ kind, size, weight, children, density }: HarnessNameProps
       iconLine="text"
       startEnhancer={
         <span className="w-[1em]">
-          {/* Keep the full line box. The zero-size inline box sits on its alphabetic baseline. */}
+          {/* The zero-height box sits on the baseline and gives the image its full width. */}
           <span
             className={cn(
-              "relative inline-block size-0 align-baseline [&>*]:absolute [&>*]:start-0 [&>*]:translate-y-1/2",
+              "relative inline-block h-0 w-full align-baseline [&>*]:absolute [&>*]:start-0 [&>*]:translate-y-1/2",
               useXHeight ? "[&>*]:bottom-[0.5ex]" : "[&>*]:bottom-[0.5cap]",
             )}
           >
