@@ -8,16 +8,8 @@ import type { ICommandPaletteOptions, IPaletteItem } from "../command-core/types
 import type { IDensityProps } from "../../density/types.js";
 import { cn } from "../../utils/cn.js";
 import { Button } from "../Button.js";
-import {
-  Command,
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandShortcut,
-} from "../command/Command.js";
+import { Command, CommandDialog, CommandInput } from "../command/Command.js";
+import { CommandPaletteList } from "../command/CommandPaletteList.js";
 import { Text } from "../Text.js";
 import { UNGROUPED_HEADING } from "../shortcuts/constants.js";
 import { getAriaShortcuts } from "../shortcuts/getAriaShortcuts.js";
@@ -157,51 +149,43 @@ function PaletteDialog({
             </Button>
           </div>
         )}
-        <CommandList label={parent?.label ?? title} className="max-h-[min(28rem,65dvh)]">
-          {!isLoading && failedGroups.length === 0 && <CommandEmpty>{renderEmpty(query)}</CommandEmpty>}
-          {groups.map((group) => (
-            <CommandGroup
-              key={group.heading ?? ""}
-              heading={group.heading ?? (groups.length > 1 ? UNGROUPED_HEADING : undefined)}
-            >
-              {group.items.map((item) => {
-                const { entry, key } = item;
-                const [shortcut] = entry.activeShortcuts;
-                return (
-                  <CommandItem
-                    key={key}
-                    value={key}
-                    touchTarget
-                    aria-keyshortcuts={getAriaShortcuts(entry, commands.platform)}
-                    disabledReason={entry.disabledReason}
-                    // Running it reports the refusal, which reads the reason out.
-                    onDisabledSelect={() => void model.choose(item)?.()}
-                    onSelect={() => {
-                      const run = model.choose(item);
-                      if (!run) return;
-                      onClose();
-                      // Focus returns to where it was when the dialog unmounts. A command that moves focus, or that
-                      // acts on what has it, runs after that.
-                      setTimeout(run, 0);
-                    }}
-                  >
-                    {renderItem?.(item) ?? <PaletteItemContent item={item} icon={renderIcon?.(entry)} />}
-                    {shortcut !== undefined && (
-                      <CommandShortcut>
-                        <ShortcutKeys shortcut={shortcut} isDecorative />
-                      </CommandShortcut>
-                    )}
-                  </CommandItem>
-                );
-              })}
-              {group.hiddenCount > 0 && (
+        <CommandPaletteList
+          label={parent?.label ?? title}
+          className="max-h-[min(28rem,65dvh)]"
+          empty={!isLoading && failedGroups.length === 0 ? <>{renderEmpty(query)}</> : undefined}
+          groups={groups.map((group) => ({
+            key: group.heading ?? "",
+            heading: group.heading ?? (groups.length > 1 ? UNGROUPED_HEADING : undefined),
+            items: group.items,
+            footer:
+              group.hiddenCount > 0 ? (
                 <Text size="xs" tone="muted" className="px-control-x py-1">
                   {group.hiddenCount} more, type to narrow
                 </Text>
-              )}
-            </CommandGroup>
-          ))}
-        </CommandList>
+              ) : undefined,
+          }))}
+          getRow={(item) => {
+            const { entry, key } = item;
+            const [shortcut] = entry.activeShortcuts;
+            return {
+              value: key,
+              touchTarget: true,
+              "aria-keyshortcuts": getAriaShortcuts(entry, commands.platform),
+              disabledReason: entry.disabledReason,
+              // Running it reports the refusal, which reads the reason out.
+              onDisabledSelect: () => void model.choose(item)?.(),
+              onSelect: () => {
+                const run = model.choose(item);
+                if (!run) return;
+                onClose();
+                // Run after the dialog restores focus so the command can act on it.
+                setTimeout(run, 0);
+              },
+              children: renderItem?.(item) ?? <PaletteItemContent item={item} icon={renderIcon?.(entry)} />,
+              shortcut: shortcut !== undefined ? <ShortcutKeys shortcut={shortcut} isDecorative /> : undefined,
+            };
+          }}
+        />
         <div role="status" className="px-3 text-xs text-muted-foreground not-empty:py-2">
           {isLoading && "Searching…"}
           {!isLoading && failedGroups.length > 0 && `Could not search ${failedGroups.join(", ")}.`}

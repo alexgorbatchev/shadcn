@@ -4,12 +4,12 @@ import { disclosureTrigger } from "../elements/disclosureTrigger.js";
 import type { ReactElement } from "react";
 import { toolGroupVariants } from "./constants.js";
 import { type ComponentProps } from "react";
-import { memo, useCallback, useRef, useState, type PropsWithChildren } from "react";
+import { memo, type PropsWithChildren } from "react";
 import { type VariantProps } from "class-variance-authority";
-import { useScrollLock } from "@assistant-ui/react";
 import { cn } from "../../../utils/cn.js";
 import { TriggerChevron } from "../elements/TriggerChevron.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible.js";
+import { ToolDisclosureContent, ToolDisclosureRoot } from "./ToolDisclosure.js";
 
 type ToolGroupTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
   count: number;
@@ -21,54 +21,21 @@ type ToolGroupContract = {
   endIndex: number;
 };
 
-const ANIMATION_DURATION = 200;
-
 export type ToolGroupRootProps = Omit<ComponentProps<typeof Collapsible>, "open" | "onOpenChange"> &
   VariantProps<typeof toolGroupVariants> & {
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
     defaultOpen?: boolean;
   };
-export function ToolGroupRoot({
-  variant,
-  open: controlledOpen,
-  onOpenChange: controlledOnOpenChange,
-  defaultOpen = false,
-  children,
-  ...props
-}: ToolGroupRootProps): ReactElement {
-  const collapsibleRef = useRef<HTMLDivElement>(null);
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-  const lockScroll = useScrollLock(collapsibleRef, ANIMATION_DURATION);
-  const isControlled = controlledOpen !== undefined;
-  const isOpen = isControlled ? controlledOpen : uncontrolledOpen;
-  const handleOpenChange = useCallback(
-    (open: boolean) => {
-      lockScroll();
-      if (!isControlled) {
-        setUncontrolledOpen(open);
-      }
-      controlledOnOpenChange?.(open);
-    },
-    [lockScroll, isControlled, controlledOnOpenChange],
-  );
+export function ToolGroupRoot({ variant, ...props }: ToolGroupRootProps): ReactElement {
   return (
-    <Collapsible
+    <ToolDisclosureRoot
       data-testid="ToolGroupRoot"
-      ref={collapsibleRef}
       data-slot="tool-group-root"
       data-variant={variant ?? "outline"}
-      open={isOpen}
-      onOpenChange={handleOpenChange}
       {...props}
-      render={
-        <div
-          className={cn(cn(toolGroupVariants({ variant }), "group/tool-group-root"), "[--animation-duration:200ms]")}
-        />
-      }
-    >
-      {children}
-    </Collapsible>
+      frameClassName={cn(toolGroupVariants({ variant }), "group/tool-group-root")}
+    />
   );
 }
 export function ToolGroupTrigger({ count, active = false, ...props }: ToolGroupTriggerProps): ReactElement {
@@ -109,23 +76,11 @@ export function ToolGroupTrigger({ count, active = false, ...props }: ToolGroupT
 }
 export function ToolGroupContent({ children, ...props }: ComponentProps<typeof CollapsibleContent>): ReactElement {
   return (
-    <CollapsibleContent
+    <ToolDisclosureContent
       data-testid="ToolGroupContent"
       data-slot="tool-group-content"
       {...props}
-      render={
-        <div
-          className={cn(
-            "aui-tool-group-content relative overflow-hidden text-sm outline-none",
-            "group/collapsible-content ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none",
-            "data-closed:animate-collapsible-up",
-            "data-open:animate-collapsible-down",
-            "data-closed:fill-mode-forwards",
-            "data-closed:pointer-events-none",
-            "[--tw-duration:var(--animation-duration)]",
-          )}
-        />
-      }
+      frameClassName="aui-tool-group-content"
     >
       <div
         className={cn(
@@ -138,7 +93,7 @@ export function ToolGroupContent({ children, ...props }: ComponentProps<typeof C
       >
         {children}
       </div>
-    </CollapsibleContent>
+    </ToolDisclosureContent>
   );
 }
 

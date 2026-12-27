@@ -38,6 +38,8 @@ export const Navigation: Story = {
     await userEvent.click(dialog.getByRole("button", { name: "Next image" }));
     dialog = within(await page.findByRole("dialog", { name: "Image 2 of 3" }));
     await expect(dialog.queryByRole("link")).not.toBeInTheDocument();
+    const stage = dialog.getByRole("region", { name: /Second preview/ });
+    await userEvent.click(stage);
     await userEvent.keyboard("{ArrowRight}");
     dialog = within(await page.findByRole("dialog", { name: "Image 3 of 3" }));
     await expect(dialog.getByRole("button", { name: "Next image" })).toBeDisabled();

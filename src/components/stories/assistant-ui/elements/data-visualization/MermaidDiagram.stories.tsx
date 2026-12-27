@@ -32,12 +32,19 @@ export const ExpandAndZoom: Story = {
       name: "Diagram",
     });
     const controls = within(dialog);
+    const zoom = controls.getByRole("status", { name: "Zoom level" });
+    const fit = controls.getByRole("button", { name: "Fit" });
+    await waitFor(() => expect(zoom.textContent).toMatch(/%/));
+    const openingZoom = zoom.textContent;
+    await expect(fit).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(controls.getByRole("button", { name: "Zoom in" }));
-    await expect(controls.getByRole("status", { name: "Zoom level" })).toHaveTextContent("125%");
-    await userEvent.click(controls.getByRole("button", { name: "Reset zoom" }));
-    await expect(controls.getByRole("status", { name: "Zoom level" })).toHaveTextContent("100%");
-    await userEvent.click(controls.getByRole("button", { name: "Zoom out" }));
-    await expect(controls.getByRole("status", { name: "Zoom level" })).toHaveTextContent("80%");
+    await expect(zoom).not.toHaveTextContent(openingZoom ?? "");
+    const zoomed = zoom.textContent;
+    await userEvent.click(controls.getByRole("region", { name: /Diagram.*%/ }));
+    await userEvent.keyboard("=");
+    await expect(zoom).not.toHaveTextContent(zoomed ?? "");
+    await userEvent.click(fit);
+    await expect(zoom).toHaveTextContent(openingZoom ?? "");
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
     await waitFor(() => expect(trigger).toHaveFocus());

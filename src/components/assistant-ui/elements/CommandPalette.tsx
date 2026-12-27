@@ -1,14 +1,7 @@
 import type { LucideIcon } from "lucide-react";
 import type { JSX, ComponentProps } from "react";
-import {
-  Command,
-  CommandInput,
-  CommandList,
-  CommandEmpty,
-  CommandGroup,
-  CommandItem,
-  CommandShortcut,
-} from "../../command/Command.js";
+import { Command, CommandInput } from "../../command/Command.js";
+import { CommandPaletteList } from "../../command/CommandPaletteList.js";
 import { Kbd, KbdGroup } from "../../Kbd.js";
 
 export interface IPaletteCommand {
@@ -29,7 +22,12 @@ export function CommandPalette({
   ...props
 }: ICommandPaletteProps): JSX.Element {
   const matches = commands.filter((command) => command.label.toLowerCase().includes(query.toLowerCase()));
-  const groups = [...new Set(matches.map((command) => command.group))];
+
+  const groups = [...new Set(matches.map((command) => command.group))].map((heading) => ({
+    key: heading,
+    heading,
+    items: matches.filter((command) => command.group === heading),
+  }));
   return (
     <div
       data-testid="CommandPalette"
@@ -44,35 +42,26 @@ export function CommandPalette({
           placeholder="Type a command"
           aria-label="Type a command"
         />
-        <CommandList label="Commands">
-          <CommandEmpty>No command matches “{query}”</CommandEmpty>
-          {groups.map((group) => (
-            <CommandGroup key={group} heading={group}>
-              {matches
-                .filter((command) => command.group === group)
-                .map((command) => (
-                  <CommandItem
-                    key={command.id}
-                    value={command.id}
-                    disabled={!onRun}
-                    onSelect={() => onRun?.(command.id)}
-                  >
-                    {command.icon && <command.icon aria-hidden="true" />}
-                    {command.label}
-                    {command.keys.length > 0 && (
-                      <CommandShortcut>
-                        <KbdGroup>
-                          {command.keys.map((key) => (
-                            <Kbd key={key}>{key}</Kbd>
-                          ))}
-                        </KbdGroup>
-                      </CommandShortcut>
-                    )}
-                  </CommandItem>
-                ))}
-            </CommandGroup>
-          ))}
-        </CommandList>
+        <CommandPaletteList
+          label="Commands"
+          empty={<>No command matches “{query}”</>}
+          groups={groups}
+          getRow={(command) => ({
+            value: command.id,
+            disabled: !onRun,
+            onSelect: () => onRun?.(command.id),
+            icon: command.icon && <command.icon aria-hidden="true" />,
+            children: command.label,
+            shortcut:
+              command.keys.length > 0 ? (
+                <KbdGroup>
+                  {command.keys.map((key) => (
+                    <Kbd key={key}>{key}</Kbd>
+                  ))}
+                </KbdGroup>
+              ) : undefined,
+          })}
+        />
       </Command>
     </div>
   );

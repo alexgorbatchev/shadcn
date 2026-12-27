@@ -7,7 +7,6 @@ import { ArrowLeftIcon, ArrowUpIcon, CheckIcon, XIcon } from "lucide-react";
 import {
   toolApprovalAcceptsText,
   useAuiState,
-  useScrollLock,
   useToolCallElapsed,
   type ToolApprovalAnswer,
   type ToolApprovalOption,
@@ -19,6 +18,7 @@ import {
 } from "@assistant-ui/react";
 import { cn } from "../../../utils/cn.js";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Collapsible.js";
+import { ToolDisclosureContent, ToolDisclosureRoot } from "./ToolDisclosure.js";
 import { Button } from "../../Button.js";
 import { DescriptionDetails, DescriptionList, DescriptionListItem, DescriptionTerm } from "../../DescriptionList.js";
 import { disclosureTrigger } from "../elements/disclosureTrigger.js";
@@ -51,45 +51,18 @@ type ToolFallbackApprovalReceiptProps = ComponentPropsWithoutRef<"div"> & {
   receiptRef: MutableRefObject<HTMLDivElement | null>;
 };
 
-const ANIMATION_DURATION = 200;
 export type ToolFallbackRootProps = Omit<ComponentProps<typeof Collapsible>, "open" | "onOpenChange"> & {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   defaultOpen?: boolean;
 };
-export function ToolFallbackRoot({
-  open: controlledOpen,
-  onOpenChange: controlledOnOpenChange,
-  defaultOpen = false,
-  children,
-  ...props
-}: ToolFallbackRootProps) {
-  const collapsibleRef = useRef<HTMLDivElement>(null);
-  const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
-  const lockScroll = useScrollLock(collapsibleRef, ANIMATION_DURATION);
-  const isControlled = controlledOpen !== undefined;
-  const isOpen = isControlled ? controlledOpen : uncontrolledOpen;
-  const handleOpenChange = useCallback(
-    (open: boolean) => {
-      lockScroll();
-      if (!isControlled) {
-        setUncontrolledOpen(open);
-      }
-      controlledOnOpenChange?.(open);
-    },
-    [lockScroll, isControlled, controlledOnOpenChange],
-  );
+export function ToolFallbackRoot(props: ToolFallbackRootProps): ReactElement {
   return (
-    <Collapsible
-      ref={collapsibleRef}
+    <ToolDisclosureRoot
       data-slot="tool-fallback-root"
-      open={isOpen}
-      onOpenChange={handleOpenChange}
       {...props}
-      render={<div className="aui-tool-fallback-root group/tool-fallback-root w-full [--animation-duration:200ms]" />}
-    >
-      {children}
-    </Collapsible>
+      frameClassName="aui-tool-fallback-root group/tool-fallback-root w-full"
+    />
   );
 }
 const toolState = (
@@ -178,23 +151,7 @@ export function ToolFallbackTrigger({ toolName, status, responseDeliveryStatus, 
 }
 export function ToolFallbackContent({ children, ...props }: ComponentProps<typeof CollapsibleContent>) {
   return (
-    <CollapsibleContent
-      data-slot="tool-fallback-content"
-      {...props}
-      render={
-        <div
-          className={cn(
-            "aui-tool-fallback-content relative overflow-hidden text-sm outline-none",
-            "group/collapsible-content ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none",
-            "data-closed:animate-collapsible-up",
-            "data-open:animate-collapsible-down",
-            "data-closed:fill-mode-forwards",
-            "data-closed:pointer-events-none",
-            "[--tw-duration:var(--animation-duration)]",
-          )}
-        />
-      }
-    >
+    <ToolDisclosureContent data-slot="tool-fallback-content" {...props} frameClassName="aui-tool-fallback-content">
       <div
         className={cn(
           "flex flex-col gap-2 ps-7 pe-1 pt-2 pb-2 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:animate-none",
@@ -205,7 +162,7 @@ export function ToolFallbackContent({ children, ...props }: ComponentProps<typeo
       >
         {children}
       </div>
-    </CollapsibleContent>
+    </ToolDisclosureContent>
   );
 }
 export function ToolFallbackArgs({ argsText, className, ...props }: ToolFallbackArgsProps) {

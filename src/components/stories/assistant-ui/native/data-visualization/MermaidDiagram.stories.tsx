@@ -36,8 +36,11 @@ export const NativeMarkdownDiagram: Story = {
     await expect(trigger).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     const dialog = await canvas.findByRole("dialog", { name: "Diagram" });
+    const zoom = within(dialog).getByRole("status", { name: "Zoom level" });
+    await waitFor(() => expect(zoom.textContent).toMatch(/%/));
+    const openingZoom = zoom.textContent;
     await userEvent.click(within(dialog).getByRole("button", { name: "Zoom in" }));
-    await expect(within(dialog).getByRole("status", { name: "Zoom level" })).toHaveTextContent("125%");
+    await expect(zoom).not.toHaveTextContent(openingZoom ?? "");
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
     await waitFor(() => expect(trigger).toHaveFocus());

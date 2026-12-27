@@ -1,16 +1,8 @@
 import type { ReactElement } from "react";
 import type { IPresetProps } from "../elements/ContextDisplayRoot.js";
+import { ContextDisplayPreset } from "../elements/ContextDisplayPreset.js";
 import { ContextDisplayRoot } from "./ContextDisplayRoot.js";
-import { ContextDisplayTrigger } from "../elements/ContextDisplayTrigger.js";
-import { ContextDisplayContent } from "../elements/ContextDisplayContent.js";
-import { ContextDisplayValue } from "../elements/ContextDisplayValue.js";
-export function ContextDisplayBar({ side, ...props }: Omit<IPresetProps, "resetKey">): ReactElement {
-  return (
-    <ContextDisplayRoot {...props}>
-      <ContextDisplayTrigger aria-label="Context usage">
-        <ContextDisplayValue variant="bar" />
-      </ContextDisplayTrigger>
-      <ContextDisplayContent side={side} />
-    </ContextDisplayRoot>
-  );
+
+export function ContextDisplayBar(props: Omit<IPresetProps, "resetKey">): ReactElement {
+  return <ContextDisplayPreset variant="bar" root={ContextDisplayRoot} {...props} />;
 }

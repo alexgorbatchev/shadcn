@@ -31,11 +31,14 @@ export const Diagram: Story = {
     await userEvent.click(expand);
     const dialog = within(await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Diagram" }));
     const zoomIn = dialog.getByRole("button", { name: "Zoom in" });
-    await expect(getComputedStyle(zoomIn).backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
+    await waitFor(() => expect(zoomIn).toBeVisible());
+    const zoom = dialog.getByRole("status", { name: "Zoom level" });
+    await waitFor(() => expect(zoom.textContent).toMatch(/%/));
+    const openingZoom = zoom.textContent;
     await userEvent.click(zoomIn);
-    await expect(dialog.getByRole("status", { name: "Zoom level" })).toHaveTextContent("125%");
-    await userEvent.click(dialog.getByRole("button", { name: "Reset zoom" }));
-    await expect(dialog.getByRole("status", { name: "Zoom level" })).toHaveTextContent("100%");
+    await expect(zoom).not.toHaveTextContent(openingZoom ?? "");
+    await userEvent.click(dialog.getByRole("button", { name: "Fit" }));
+    await expect(zoom).toHaveTextContent(openingZoom ?? "");
     await userEvent.keyboard("{Escape}");
   },
 };

@@ -184,9 +184,11 @@ export const CompareAll: Story = {
     await findShown(dialog, "Quiet");
     await findShown(dialog, "Bold");
     await findShown(dialog, "Playful");
-    await expect(dialog.getByRole("button", { name: "Choose Quiet" })).toBeVisible();
-    await expect(dialog.getByRole("button", { name: "Choose Bold" })).toBeVisible();
-    await expect(dialog.getByRole("button", { name: "Choose Playful" })).toBeVisible();
+    await waitFor(async () => {
+      await expect(dialog.getByRole("button", { name: "Choose Quiet" })).toBeVisible();
+      await expect(dialog.getByRole("button", { name: "Choose Bold" })).toBeVisible();
+      await expect(dialog.getByRole("button", { name: "Choose Playful" })).toBeVisible();
+    });
     await userEvent.click(dialog.getByRole("button", { name: "Choose Bold" }));
     await expect(chooseSpy).toHaveBeenLastCalledWith("bold");
     await expect(dialog.getByRole("button", { name: "Bold chosen" })).toHaveAttribute("aria-disabled", "true");

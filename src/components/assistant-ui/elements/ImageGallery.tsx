@@ -5,6 +5,7 @@ import type { JSX } from "react";
 import { ChevronLeftIcon, ChevronRightIcon, ExternalLinkIcon, ImageOffIcon } from "lucide-react";
 import { useCallback, useRef, useState, type ComponentProps } from "react";
 import { Dialog, DialogContent, DialogTitle } from "../../Dialog.js";
+import { ImageViewer } from "../../image-viewer/ImageViewer.js";
 import { cn } from "../../../utils/cn.js";
 import { safeHref } from "../utils/href.js";
 import { clamp } from "../utils/range.js";
@@ -124,9 +125,11 @@ export function ImageGallery({ images, maxVisible = 6, onOpen, ...props }: IImag
         >
           <DialogContent
             size="wide"
+            className="[&_[data-slot=image-viewer-toolbar]]:pe-10"
             aria-describedby={undefined}
             finalFocus={triggerRef}
             onKeyDown={(event) => {
+              if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
               if (event.key === "ArrowLeft" && index > 0) {
                 event.preventDefault();
                 show(index - 1);
@@ -139,17 +142,18 @@ export function ImageGallery({ images, maxVisible = 6, onOpen, ...props }: IImag
             <DialogTitle className="sr-only">
               Image {index + 1} of {images.length}
             </DialogTitle>
-            <div ref={focusDialog} className="flex min-h-0 items-center justify-center px-10">
+            <div ref={focusDialog} className="flex h-[min(63dvh,24rem)] min-h-0 items-center justify-center">
               {failedImages.has(keyForImage(activeImage)) ? (
-                <div className="text-muted-foreground flex h-[min(75vh,512px)] w-full items-center justify-center">
+                <div className="text-muted-foreground flex size-full items-center justify-center">
                   <ImageOffIcon aria-hidden="true" className={cn("size-4")} />
                   <span className="sr-only">Image unavailable</span>
                 </div>
               ) : (
-                <img
+                <ImageViewer
                   src={activeImage.src}
                   alt={activeImage.alt}
-                  className="max-h-[75vh] max-w-full object-contain"
+                  defaultZoom="fit"
+                  showZoomControl
                   onError={() => markFailed(activeImage)}
                 />
               )}

@@ -61,10 +61,23 @@ export interface IDiagramViewerProps extends IDensityProps {
  * keyboard shortcuts (`+`, `-`, `0`, `1`, arrows), drag/pinch/Mod+wheel gestures, and `openingWidth` floor as
  * `ImageViewer`. Keeps diagram labels as live vector text rather than rasterizing into an `<img>`.
  */
-export function DiagramViewer({
+export function DiagramViewer({ svg, description, ...props }: IDiagramViewerProps): ReactElement {
+  return (
+    <DiagramViewerFrame
+      svg={svg}
+      {...props}
+      surface={<DiagramSurface svg={svg} label={props.label} description={description} fit="fill" />}
+    />
+  );
+}
+
+type DiagramViewerFrameProps = Omit<IDiagramViewerProps, "description"> & { surface: ReactNode };
+
+/** Shared expanded viewer for diagrams that need their own SVG renderer. */
+export function DiagramViewerFrame({
   svg,
+  surface,
   label,
-  description,
   naturalSize: naturalSizeProp,
   zoom: zoomProp,
   defaultZoom,
@@ -76,7 +89,7 @@ export function DiagramViewer({
   onStageKeyDown,
   stageKeyShortcuts,
   density,
-}: IDiagramViewerProps): ReactElement {
+}: DiagramViewerFrameProps): ReactElement {
   const [zoom, setZoomState] = useControlled<ImageZoom | undefined>({
     controlled: zoomProp,
     default: defaultZoom,
@@ -221,7 +234,7 @@ export function DiagramViewer({
         stageKeyShortcuts={stageKeyShortcuts}
       >
         <div data-slot="diagram-viewer-frame" className="size-full bg-card">
-          <DiagramSurface svg={svg} label={label} description={description} fit="fill" />
+          {surface}
         </div>
       </ImageViewport>
     </div>

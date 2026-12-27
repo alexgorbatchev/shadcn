@@ -16,7 +16,9 @@ export function MermaidSvg({ svg, isExpanded = false }: IMermaidSvgProps): JSX.E
     if (!root) return;
     const layout = new CSSStyleSheet();
     layout.replaceSync(
-      `svg { display: block; max-width: 100%; height: auto; margin-inline: auto; ${isExpanded ? "max-height: 80dvh;" : ""} }`,
+      isExpanded
+        ? "svg { display: block; width: 100%; height: 100%; max-width: none !important; }"
+        : "svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }",
     );
     root.adoptedStyleSheets = [layout];
     // This is a native SVG renderer integration. Shadow DOM scopes the complete
@@ -28,10 +30,6 @@ export function MermaidSvg({ svg, isExpanded = false }: IMermaidSvgProps): JSX.E
     };
   }, [root, svg, isExpanded]);
   return (
-    <div
-      data-testid="MermaidSvg"
-      ref={attach}
-      className={cn(isExpanded ? "flex h-full w-full items-center justify-center" : "overflow-x-auto p-panel")}
-    />
+    <div data-testid="MermaidSvg" ref={attach} className={cn(isExpanded ? "size-full" : "overflow-x-auto p-panel")} />
   );
 }

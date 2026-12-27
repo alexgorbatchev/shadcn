@@ -17,7 +17,7 @@ Several guide compositions reuse another family's stories: checkbox tables use T
 ## Composition boundaries and adaptations
 
 - Form has no component source in the current registry. [Field.FormComposition](../../src/components/stories/forms/Field.stories.tsx) and the [consolidated archive consumer](./catalog-audit.md#consolidated-public-package-audit) exercise React Hook Form/Zod validation, submission and controlled reset. This is not a claim that every advanced recipe of every form library is implemented.
-- Sonner remains a separate public notification API. Its advertised Base documentation URL redirects to Toast; the [Sonner stories](../../src/components/stories/feedback/Sonner.stories.tsx) and the native archive-consumer action checks provide its evidence.
+- Toast provides notifications through its component API and the imperative `toast` function. The upstream Base documentation redirects Sonner to Toast. The [Toast stories](../../src/components/stories/feedback/Toast.stories.tsx) cover the package API.
 - Button navigation uses a native anchor styled by buttonVariants. Pagination likewise preserves native links. The upstream Button-as-link composition is adapted to the native primitive contract described in the audit.
 - The Calendar guide's calendar-hijri preview explicitly imports the Persian calendar. PersianCalendar uses native Solar Hijri arithmetic and Gregorian Date callback values; no Islamic lunar calendar support is inferred from that preview name.
 - Spinner's custom example replaces its implementation with another icon. The package's CustomLabel story exercises supported SVG props/ref/accessibility; it does not introduce an alternate-icon API.
