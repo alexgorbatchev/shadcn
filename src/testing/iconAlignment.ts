@@ -8,7 +8,10 @@ export interface IMisalignedIcon {
 }
 
 export interface IIconAlignmentOptions {
-  /** The largest accepted distance in pixels. Defaults to 1. */
+  /**
+   * The largest accepted distance in pixels. Defaults to 1.25: browsers round the height of each font to whole pixels, so
+   * two text sizes on one baseline can put a well-placed icon slightly more than a pixel from the smaller one.
+   */
   tolerance?: number;
   /** Icons to leave out, such as those of a layout that centres a picture on purpose. */
   ignore?: string;
@@ -126,7 +129,7 @@ function isTilted(icon: Element, text: Text): boolean {
 /** Finds the icons in an element that do not stand on the first line of the text beside them. */
 export function findMisalignedIcons(
   root: Element,
-  { tolerance = 1, ignore }: IIconAlignmentOptions = {},
+  { tolerance = 1.25, ignore }: IIconAlignmentOptions = {},
 ): IMisalignedIcon[] {
   return [...root.querySelectorAll("svg")].flatMap((icon) => {
     const { width, height, top } = icon.getBoundingClientRect();

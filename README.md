@@ -397,7 +397,7 @@ The rule recognises `lucide-react` icons, components whose name ends in `Icon`, 
 - To centre an icon on a whole block of text, write `<IconText align="center">`.
 - To leave out a picture whose name ends in `Icon`, such as a coin logo, list it: `["error", { "media": ["CoinIcon"] }]`.
 
-`assertIconAlignment` measures the rendered page, in any browser test with your real styles. It throws when an icon is more than 1px off the first line of its text:
+`assertIconAlignment` measures the rendered page, in any browser test with your real styles. It throws when an icon is more than 1.25px off the first line of its text:
 
 ```ts
 import { assertIconAlignment } from "@alexgorbatchev/shadcn/testing";
