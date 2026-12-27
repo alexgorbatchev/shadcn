@@ -161,11 +161,18 @@ test("content previews trim margins while full frame preserves original dimensio
     expect(trimmedWidth).toBeLessThan(originalWidth);
     const preview = page.getByRole("combobox", { name: "Preview", exact: true });
     await preview.click();
-    await page.getByRole("option", { name: "Full frame", exact: true }).click();
+    const fullFrameOption = page.getByRole("option", { name: "Full frame", exact: true });
+    await fullFrameOption.click();
+    await fullFrameOption.waitFor({ state: "detached" });
     await page.waitForFunction((width) => document.querySelector("canvas")?.width === width, originalWidth);
     expect(await canvas.evaluate((element) => (element as HTMLCanvasElement).width)).toBe(originalWidth);
     await preview.press("Enter");
-    await page.getByRole("option", { name: "Full frame", exact: true }).waitFor();
+    await fullFrameOption.waitFor();
+    await page.waitForFunction(
+      () =>
+        document.activeElement?.getAttribute("role") === "option" &&
+        document.activeElement?.textContent === "Full frame",
+    );
     await page.keyboard.press("ArrowUp");
     await page.keyboard.press("Enter");
     await page.waitForFunction((width) => document.querySelector("canvas")?.width === width, trimmedWidth);

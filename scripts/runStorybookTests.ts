@@ -11,8 +11,9 @@ export async function runStorybookTests(
   args: string[],
   runStage: TestStage,
   schedule?: IContrastSchedule,
+  platform: string = process.platform,
 ): Promise<void> {
-  requireVisualPlatform(suite);
+  requireVisualPlatform(suite, platform);
   const plan = planStorybookTests(args);
   const ordinary = suite === "ordinary";
   const initialSuite = ordinary ? "stories" : suite;

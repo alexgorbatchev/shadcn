@@ -16,7 +16,7 @@ async function setup() {
   const messages: string[] = [];
   let now = START;
   const schedule = { marker, now: () => now, log: (message: string) => messages.push(message) };
-  const run = async (suite: string, args: string[] = [], elapsed = 0) => {
+  const run = async (suite: string, args: string[] = [], elapsed = 0, platform = "linux") => {
     stages.length = 0;
     urls.length = 0;
     await runStorybookTests(
@@ -28,6 +28,7 @@ async function setup() {
         now += elapsed;
       },
       schedule,
+      platform,
     );
     return stages;
   };

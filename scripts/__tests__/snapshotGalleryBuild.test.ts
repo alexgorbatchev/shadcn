@@ -157,10 +157,17 @@ test("production previews preserve full-frame dimensions and original PNG access
     expect(trimmedWidth).toBeLessThan(originalWidth);
     const previewControl = page.getByRole("combobox", { name: "Preview", exact: true });
     await previewControl.click();
-    await page.getByRole("option", { name: "Full frame", exact: true }).click();
+    const fullFrameOption = page.getByRole("option", { name: "Full frame", exact: true });
+    await fullFrameOption.click();
+    await fullFrameOption.waitFor({ state: "detached" });
     await page.waitForFunction((width) => document.querySelector("canvas")?.width === width, originalWidth);
     await previewControl.press("Enter");
-    await page.getByRole("option", { name: "Full frame", exact: true }).waitFor();
+    await fullFrameOption.waitFor();
+    await page.waitForFunction(
+      () =>
+        document.activeElement?.getAttribute("role") === "option" &&
+        document.activeElement?.textContent === "Full frame",
+    );
     await page.keyboard.press("ArrowUp");
     await page.keyboard.press("Enter");
     await page.waitForFunction((width) => document.querySelector("canvas")?.width === width, trimmedWidth);
