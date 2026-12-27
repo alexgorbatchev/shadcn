@@ -6,7 +6,7 @@ import { DocsCodeBlock } from "./components/DocsCodeBlock";
 import { DocsControls } from "./components/DocsControls";
 import { DocsTitle } from "./components/DocsTitle";
 import { ThemedDocsContainer } from "./components/ThemedDocsContainer";
-import { expect } from "storybook/test";
+import { configure, expect } from "storybook/test";
 import { MINIMAL_VIEWPORTS } from "storybook/viewport";
 import { DEFAULT_THEME_PRESET, THEME_PRESETS } from "../src/theme/constants";
 import { PortalProvider } from "../src/components/PortalProvider";
@@ -26,6 +26,10 @@ if (typeof window !== "undefined" && window.frameElement?.closest("#storybook-do
   url.searchParams.set("embed", "true");
   window.history.replaceState(window.history.state, "", url);
 }
+
+// `waitFor` and `findBy` stop as soon as they succeed. The default limit of one second is shorter than a fade or a focus
+// change can take while the machine is busy with other suites.
+configure({ asyncUtilTimeout: 10_000 });
 
 const preview: Preview = {
   mount: (context) => async (ui) => {

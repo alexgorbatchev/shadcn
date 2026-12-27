@@ -109,7 +109,7 @@ export const FittedColumns: Story = {
       const move = within(menu).getByRole("button", { name: "Move Size earlier" });
       await userEvent.click(move);
       await expect(size).toBeChecked();
-      await expect(menu).toBeVisible();
+      await waitFor(() => expect(menu).toBeVisible());
     } finally {
       container.style.width = originalWidth;
     }

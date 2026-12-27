@@ -20,7 +20,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = await within(canvasElement);
     await waitFor(() => expect(canvas.getByText("Read source")).toBeVisible());
-    await expect(canvas.getByText("100ms")).toBeVisible();
+    await waitFor(() => expect(canvas.getByText("100ms")).toBeVisible());
     await waitFor(() => expectSameEnd(canvas.getByText("200ms"), canvas.getByText("100ms")));
   },
 };

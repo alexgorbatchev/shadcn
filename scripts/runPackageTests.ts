@@ -18,7 +18,15 @@ await withTestController(async (controller) => {
   });
   const archivePath = `${packDirectory.path}/alexgorbatchev-shadcn-${manifest.version}.tgz`;
   await runTestCommand(
-    ["bun", "test", `--parallel=${fileWorkers}`, `--max-concurrency=${testConcurrency}`, ...targets],
+    [
+      "bun",
+      "test",
+      `--parallel=${fileWorkers}`,
+      `--max-concurrency=${testConcurrency}`,
+      // These tests unpack archives and run bundlers, which can pass Bun's limit of 5 seconds on a busy machine.
+      "--timeout=60000",
+      ...targets,
+    ],
     {
       stdio: "inherit",
       cancelSignal: controller.signal,

@@ -88,6 +88,8 @@ export default defineConfig({
   test: {
     name: "native-browser",
     attachmentsDir: ".tmp/native-browser-attachments",
+    // Polling stops as soon as it succeeds. The default of one second is too short while the machine is busy.
+    expect: { poll: { timeout: 10_000 } },
     include: [
       "src/components/__tests__/!(Carousel).test.tsx",
       "src/components/carousel/__tests__/Carousel.test.tsx",
