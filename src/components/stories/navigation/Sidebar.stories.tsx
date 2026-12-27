@@ -620,6 +620,56 @@ export const IconTooltip: Story = {
   },
 };
 
+const railGroups = ["Overview", "Documents", "Administration"];
+
+export const IconRailOverflow: Story = {
+  render: () => (
+    <SidebarProvider defaultOpen={false} className="relative h-80 min-h-0" data-scroll="none">
+      <Sidebar aria-label="Long navigation" collapsible="icon" position="container">
+        <SidebarContent>
+          {railGroups.map((group) => (
+            <SidebarGroup key={group}>
+              <SidebarGroupLabel>{group}</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {[1, 2, 3, 4, 5].map((index) => (
+                    <SidebarMenuItem key={index}>
+                      <SidebarMenuButton tooltip={`${group} ${index}`}>
+                        <FileIcon aria-hidden />
+                        <span>{`${group} ${index}`}</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          ))}
+        </SidebarContent>
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="Settings">
+                <SettingsIcon aria-hidden />
+                <span>Settings</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+          <SidebarTrigger />
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset className="p-panel">
+        <p>The collapsed rail scrolls when its menu is taller than the sidebar.</p>
+      </SidebarInset>
+    </SidebarProvider>
+  ),
+  play: async ({ canvasElement }) => {
+    const content = canvasElement.querySelector<HTMLElement>('[data-slot="sidebar-content"]');
+    await expect(content).not.toBeNull();
+    await expect(content!.scrollHeight).toBeGreaterThan(content!.clientHeight);
+    await assertLayoutContained(canvasElement);
+  },
+};
+
 export const Floating: Story = {
   ...IconCollapse,
   args: { variant: "floating", collapsible: "icon" },
