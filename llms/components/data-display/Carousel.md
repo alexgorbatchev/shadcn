@@ -8,7 +8,7 @@ Source: src/components/stories/data-display/Carousel.stories.tsx
 ## Public imports
 
 ```tsx
-import { useDirection, Card, CardContent, DirectionProvider, IconText, Input, Button } from "@alexgorbatchev/shadcn";
+import { useDirection, Card, CardContent, DirectionProvider, IconText, Input, Button, cn } from "@alexgorbatchev/shadcn";
 import { type CarouselApi, Carousel, CarouselContent, CarouselControls, CarouselItem, CarouselNext, CarouselPrevious } from "@alexgorbatchev/shadcn/carousel";
 ```
 
@@ -81,7 +81,7 @@ function Render(args) {
             api.off("select", update);
         };
     }, [api]);
-    return (<div className="flex flex-col gap-panel p-12">
+    return (<div className={cn("flex flex-col p-12", args.orientation === "vertical" ? "gap-12" : "gap-panel")}>
         <Carousel {...args} setApi={setApi} className="w-64 max-w-full">
           <CarouselContent className={args.orientation === "vertical" ? "h-48" : undefined}>
             {Array.from({ length: 3 }, (_, index) => (<CarouselItem key={index} aria-label={`${index + 1} of 3`}>

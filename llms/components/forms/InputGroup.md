@@ -110,7 +110,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<>
+    render: (args) => (<div className="flex flex-col gap-4">
       <InputGroup {...args} aria-label="Project search">
         <InputGroupInput aria-label="Search"/>
         <InputGroupAddon align="inline-end">
@@ -122,7 +122,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <InputGroup {...args} aria-label="Project notes">
         <InputGroupTextarea aria-label="Notes"/>
       </InputGroup>
-    </>)
+    </div>)
 }
 ```
 
@@ -130,7 +130,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: (args) => (<>
+    render: (args) => (<div className="flex flex-col gap-4">
       <InputGroup {...args} aria-label="Project search">
         <InputGroupInput aria-label="Search"/>
         <InputGroupAddon align="inline-end">
@@ -142,7 +142,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <InputGroup {...args} aria-label="Project notes">
         <InputGroupTextarea aria-label="Notes"/>
       </InputGroup>
-    </>),
+    </div>),
     globals: { theme: "dark" }
 }
 ```

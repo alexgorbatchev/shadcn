@@ -49,7 +49,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
   // This is the uncontrolled counterpart of `value`.
   defaultValue?: readonly string[] | [string];
   density?: Density;
-  // Fill the parent width and distribute horizontal items equally.
+  // Fill the parent width and distribute horizontal items equally. An item with a longer label takes the width it needs.
   layout?: "content" | "fill";
   // When `false` only one item in the group can be pressed. If any item in
   // the group becomes pressed, the others will become unpressed.
@@ -199,6 +199,21 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => (<div className="w-fit">
       <ToggleGroup {...args}>
         <ToggleGroupItem value="all">All</ToggleGroupItem>
+        <ToggleGroupItem value="disabled">Disabled accounts</ToggleGroupItem>
+      </ToggleGroup>
+    </div>)
+}
+```
+
+### FillLongLabel
+
+```tsx
+{
+    args: { layout: "fill", variant: "outline", defaultValue: ["all"] },
+    render: (args) => (<div className="w-72">
+      <ToggleGroup {...args}>
+        <ToggleGroupItem value="all">All</ToggleGroupItem>
+        <ToggleGroupItem value="active">Active</ToggleGroupItem>
         <ToggleGroupItem value="disabled">Disabled accounts</ToggleGroupItem>
       </ToggleGroup>
     </div>)

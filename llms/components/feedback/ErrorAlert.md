@@ -33,7 +33,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
 {
   // What failed, such as "Could not load jobs".
   title: ReactNode;
-  appearance?: "outline" | "tint" | null;
+  appearance?: "outline" | "tint" | "solid" | null;
   // Why, or what to do about it, in the reader's terms.
   children?: ReactNode;
   density?: Density;

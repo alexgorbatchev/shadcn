@@ -28,7 +28,7 @@ export function Example() {
       aria-label="Short release history"
       className="h-48 w-64 border border-border"
     >
-      <p>Release 1</p>
+      <p className="p-panel">Release 1</p>
     </ScrollArea>
   );
 }
@@ -169,7 +169,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<ScrollArea aria-label="Short release history" className="h-48 w-64 border border-border">
-      <p>Release 1</p>
+      <p className="p-panel">Release 1</p>
     </ScrollArea>)
 }
 ```
@@ -179,7 +179,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<ScrollArea aria-label="Persistent track" className="h-48 w-64 border border-border" scrollbars={<ScrollBar keepMounted/>}>
-      <p>Release 1</p>
+      <p className="p-panel">Release 1</p>
     </ScrollArea>)
 }
 ```

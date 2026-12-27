@@ -104,9 +104,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </ContextMenuSub>
           </ContextMenuContent>
         </ContextMenu>
-        <output aria-label="Project action">{action}</output>
-        <output aria-label="Details enabled">{String(checked)}</output>
-        <output aria-label="Sort order">{sort}</output>
+        <output aria-label="Project action">Last action: {action}</output>
+        <output aria-label="Details enabled">Details: {checked ? "shown" : "hidden"}</output>
+        <output aria-label="Sort order">Sorted by {sort}</output>
       </div>);
     }
 }
@@ -168,9 +168,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </ContextMenuSub>
           </ContextMenuContent>
         </ContextMenu>
-        <output aria-label="Project action">{action}</output>
-        <output aria-label="Details enabled">{String(checked)}</output>
-        <output aria-label="Sort order">{sort}</output>
+        <output aria-label="Project action">Last action: {action}</output>
+        <output aria-label="Details enabled">Details: {checked ? "shown" : "hidden"}</output>
+        <output aria-label="Sort order">Sorted by {sort}</output>
       </div>);
     },
     globals: { density: "compact" }
@@ -233,9 +233,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </ContextMenuSub>
           </ContextMenuContent>
         </ContextMenu>
-        <output aria-label="Project action">{action}</output>
-        <output aria-label="Details enabled">{String(checked)}</output>
-        <output aria-label="Sort order">{sort}</output>
+        <output aria-label="Project action">Last action: {action}</output>
+        <output aria-label="Details enabled">Details: {checked ? "shown" : "hidden"}</output>
+        <output aria-label="Sort order">Sorted by {sort}</output>
       </div>);
     },
     args: { disabled: true }
@@ -369,9 +369,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </ContextMenuSub>
           </ContextMenuContent>
         </ContextMenu>
-        <output aria-label="Project action">{action}</output>
-        <output aria-label="Details enabled">{String(checked)}</output>
-        <output aria-label="Sort order">{sort}</output>
+        <output aria-label="Project action">Last action: {action}</output>
+        <output aria-label="Details enabled">Details: {checked ? "shown" : "hidden"}</output>
+        <output aria-label="Sort order">Sorted by {sort}</output>
       </div>);
     },
     globals: { density: "compact" },
@@ -441,9 +441,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </ContextMenuSub>
           </ContextMenuContent>
         </ContextMenu>
-        <output aria-label="Project action">{action}</output>
-        <output aria-label="Details enabled">{String(checked)}</output>
-        <output aria-label="Sort order">{sort}</output>
+        <output aria-label="Project action">Last action: {action}</output>
+        <output aria-label="Details enabled">Details: {checked ? "shown" : "hidden"}</output>
+        <output aria-label="Sort order">Sorted by {sort}</output>
       </div>);
     }
 }

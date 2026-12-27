@@ -341,7 +341,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<BubbleGroup className="gap-8">
+    render: () => (<BubbleGroup>
       <Bubble>
         <BubbleContent>The review is ready.</BubbleContent>
         <BubbleReactions>

@@ -20,19 +20,12 @@ import { FolderIcon, MessageSquareIcon, PlusIcon, SearchIcon, UploadIcon, UserPl
 ## React example
 
 ```tsx
-import {
-  Empty,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-  EmptyDescription,
-} from "@alexgorbatchev/shadcn";
+import { Empty, EmptyHeader, EmptyTitle, EmptyDescription } from "@alexgorbatchev/shadcn";
 
 export function Example() {
   return (
     <Empty>
       <EmptyHeader>
-        <EmptyMedia>0</EmptyMedia>
         <EmptyTitle>No matches</EmptyTitle>
         <EmptyDescription>Try a different search.</EmptyDescription>
       </EmptyHeader>
@@ -101,7 +94,6 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => (<Empty {...args}>
       <EmptyHeader>
-        <EmptyMedia>0</EmptyMedia>
         <EmptyTitle>No matches</EmptyTitle>
         <EmptyDescription>Try a different search.</EmptyDescription>
       </EmptyHeader>

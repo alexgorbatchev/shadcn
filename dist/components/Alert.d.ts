@@ -3,7 +3,7 @@ import type { ComponentProps, ReactElement } from "react";
 import { type VariantProps } from "class-variance-authority";
 declare const alertVariants: (props?: ({
     variant?: "default" | "destructive" | "success" | "warning" | "info" | null | undefined;
-    appearance?: "outline" | "tint" | null | undefined;
+    appearance?: "outline" | "tint" | "solid" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type AlertProps = ComponentProps<"div"> & VariantProps<typeof alertVariants> & IDensityProps;
 declare function Alert({ density, className, variant, appearance, ...props }: AlertProps): ReactElement;

@@ -114,7 +114,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [isWide, setWide] = useState(false);
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <Button onClick={() => setWide(!isWide)}>
           <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start"/>
           Resize chart
@@ -126,7 +126,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </BarChart>
           </ChartContainer>
         </div>
-      </>);
+      </div>);
     }
 }
 ```
@@ -138,7 +138,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { className: undefined, height: 192 },
     render: function Render(args) {
         const [isWide, setWide] = useState(false);
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <Button onClick={() => setWide(!isWide)}>
           <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start"/>
           Resize chart
@@ -150,7 +150,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </BarChart>
           </ChartContainer>
         </div>
-      </>);
+      </div>);
     }
 }
 ```
@@ -195,8 +195,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     },
     render: function Render(args) {
         const { resolvedTheme, setTheme } = useTheme();
-        return (<>
-        <Button variant={resolvedTheme === "dark" ? "success" : "default"} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+        return (<div className="flex flex-col gap-4">
+        <Button className="self-start" variant={resolvedTheme === "dark" ? "success" : "default"} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
           <PaletteIcon aria-hidden="true" data-icon="inline-start"/>
           Switch chart palette
         </Button>
@@ -205,7 +205,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <Bar dataKey="desktop" fill={`var(${CSS.escape(`--color-${Object.keys(args.config)[0]}`)})`} isAnimationActive={false}/>
           </BarChart>
         </ChartContainer>
-      </>);
+      </div>);
     }
 }
 ```
@@ -224,8 +224,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     },
     render: function Render(args) {
         const { resolvedTheme, setTheme } = useTheme();
-        return (<>
-        <Button variant={resolvedTheme === "dark" ? "success" : "default"} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
+        return (<div className="flex flex-col gap-4">
+        <Button className="self-start" variant={resolvedTheme === "dark" ? "success" : "default"} onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
           <PaletteIcon aria-hidden="true" data-icon="inline-start"/>
           Switch chart palette
         </Button>
@@ -234,7 +234,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             <Bar dataKey="desktop" fill={`var(${CSS.escape(`--color-${Object.keys(args.config)[0]}`)})`} isAnimationActive={false}/>
           </BarChart>
         </ChartContainer>
-      </>);
+      </div>);
     }
 }
 ```
@@ -507,15 +507,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { dir: "rtl", density: "compact" },
     render: function Render(args) {
         const [selected, setSelected] = useState("No series selected");
-        return (<>
+        const [legendSlot, setLegendSlot] = useState<HTMLDivElement | null>(null);
+        return (<div className="flex flex-col gap-4">
         <ChartContainer {...args}>
           <BarChart accessibilityLayer data={data}>
             <Bar dataKey="desktop" fill="var(--color-desktop)" isAnimationActive={false}/>
-            <ChartLegend portal={document.body} content={<ChartLegendContent htmlProps={{ "aria-label": "Portal legend" }}/>} onClick={(item) => setSelected(String(item.dataKey))}/>
+            {legendSlot && (<ChartLegend portal={legendSlot} content={<ChartLegendContent htmlProps={{ "aria-label": "Portal legend" }}/>} onClick={(item) => setSelected(String(item.dataKey))}/>)}
           </BarChart>
         </ChartContainer>
+        <div ref={setLegendSlot}/>
         <output aria-label="Selected series">{selected}</output>
-      </>);
+      </div>);
     }
 }
 ```

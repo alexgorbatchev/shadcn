@@ -7,7 +7,10 @@ export interface IMisalignedIcon {
     offset: number;
 }
 export interface IIconAlignmentOptions {
-    /** The largest accepted distance in pixels. Defaults to 1. */
+    /**
+     * The largest accepted distance in pixels. Defaults to 1.25: browsers round the height of each font to whole pixels, so
+     * two text sizes on one baseline can put a well-placed icon slightly more than a pixel from the smaller one.
+     */
     tolerance?: number;
     /** Icons to leave out, such as those of a layout that centres a picture on purpose. */
     ignore?: string;

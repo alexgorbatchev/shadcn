@@ -154,8 +154,8 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         Callback popup
       </PopoverTrigger>
       <PopoverContent className={(state) => (state.open ? "min-w-[min(20rem,calc(100vw-2rem))]" : "min-w-0")}>
-        <PopoverTitle className={() => "h-12"}>Callback title</PopoverTitle>
-        <PopoverDescription className={() => "min-h-10"}>Callback description</PopoverDescription>
+        <PopoverTitle className={() => "text-lg"}>Callback title</PopoverTitle>
+        <PopoverDescription className={() => "italic"}>Callback description</PopoverDescription>
       </PopoverContent>
     </Popover>)
 }

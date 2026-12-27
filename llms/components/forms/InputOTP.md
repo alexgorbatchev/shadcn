@@ -8,7 +8,7 @@ Source: src/components/stories/forms/InputOTP.stories.tsx
 ## Public imports
 
 ```tsx
-import { DirectionProvider, Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Button } from "@alexgorbatchev/shadcn";
+import { DirectionProvider, Field, FieldDescription, FieldError, FieldGroup, FieldLabel, Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle, Button, cn } from "@alexgorbatchev/shadcn";
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "@alexgorbatchev/shadcn/input-otp";
 ```
 
@@ -185,8 +185,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => (<InputOTP maxLength={4} aria-label="PIN" render={({ slots }) => (<div className="flex gap-control-gap">
-          {slots.map((slot, index) => (<span key={index} aria-hidden="true">
-              {slot.char}
+          {slots.map((slot, index) => (<span key={index} aria-hidden="true" className={cn("flex size-control items-center justify-center rounded-sm border border-input", slot.isActive && "border-focus")}>
+              {slot.char ?? slot.placeholderChar}
+              {slot.hasFakeCaret && <span className="h-4 w-px bg-foreground"/>}
             </span>))}
         </div>)}/>)
 }
@@ -272,7 +273,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const id = useId(), errorId = useId(), descriptionId = useId();
         const [value, setValue] = useState(""), [isInvalid, setInvalid] = useState(false), [result, setResult] = useState("Not verified");
         const inputRef = useRef<HTMLInputElement>(null);
-        return (<form aria-label="Verify login" onSubmit={(event) => {
+        return (<form className="flex flex-col items-start gap-4" aria-label="Verify login" onSubmit={(event) => {
                 event.preventDefault();
                 const code = otpFormSchema.safeParse(new FormData(event.currentTarget).get("code"));
                 setInvalid(!code.success);
@@ -363,7 +364,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const id = useId(), errorId = useId(), descriptionId = useId();
         const [value, setValue] = useState(""), [isInvalid, setInvalid] = useState(false), [result, setResult] = useState("Not verified");
         const inputRef = useRef<HTMLInputElement>(null);
-        return (<form aria-label="Verify login" onSubmit={(event) => {
+        return (<form className="flex flex-col items-start gap-4" aria-label="Verify login" onSubmit={(event) => {
                 event.preventDefault();
                 const code = otpFormSchema.safeParse(new FormData(event.currentTarget).get("code"));
                 setInvalid(!code.success);

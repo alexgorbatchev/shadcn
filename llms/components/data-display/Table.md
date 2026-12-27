@@ -282,7 +282,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function ResponsiveColumns() {
         const [isWide, setWide] = useState(false);
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <Button onClick={() => setWide(!isWide)}>
           <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start"/>
           Resize table
@@ -305,7 +305,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </TableBody>
           </Table>
         </div>
-      </>);
+      </div>);
     }
 }
 ```
@@ -316,7 +316,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function ResponsiveColumnWidths() {
         const [isWide, setWide] = useState(false);
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <Button onClick={() => setWide(!isWide)}>
           <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start"/>
           Resize table
@@ -342,7 +342,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             </TableBody>
           </Table>
         </div>
-      </>);
+      </div>);
     }
 }
 ```

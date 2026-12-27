@@ -93,7 +93,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [range, setRange] = useState<DateRange | undefined>();
-        return (<div>
+        return (<div className="flex flex-col items-start gap-4">
         <Calendar mode="range" defaultMonth={new Date(2026, 9)} today={new Date(2026, 9, 8)} selected={range} onSelect={setRange} numberOfMonths={2}/>
         <output aria-label="Selected range">
           {range?.from?.getDate()} – {range?.to?.getDate()}
@@ -130,7 +130,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [dates, setDates] = useState<Date[] | undefined>([]);
-        return (<div>
+        return (<div className="flex flex-col items-start gap-4">
         <Calendar mode="multiple" defaultMonth={new Date(2026, 9)} today={new Date(2026, 9, 8)} selected={dates} onSelect={setDates}/>
         <output aria-label="Selected dates">{dates?.map((date) => date.getDate()).join(", ")}</output>
       </div>);

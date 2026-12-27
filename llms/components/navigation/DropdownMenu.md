@@ -749,7 +749,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [action, setAction] = useState("None");
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="outline"/>}>
             <MenuIcon data-icon="inline-start"/>
@@ -773,7 +773,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </DropdownMenuContent>
         </DropdownMenu>
         <output aria-label="Menu action">{action}</output>
-      </>);
+      </div>);
     }
 }
 ```

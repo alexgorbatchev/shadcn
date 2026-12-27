@@ -146,7 +146,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [value, setValue] = useState<number | null>(null);
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <NavigationMenu<number> value={value} onValueChange={(nextValue) => setValue(nextValue)} delay={0} closeDelay={0} aria-label="Controlled navigation">
           <NavigationMenuList>
             <NavigationMenuItem value={1}>
@@ -158,7 +158,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </NavigationMenuList>
         </NavigationMenu>
         <output aria-label="Open navigation item">{value?.toFixed(0) ?? "Closed"}</output>
-      </>);
+      </div>);
     }
 }
 ```
@@ -239,7 +239,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [destination, setDestination] = useState("No destination");
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <NavigationMenu {...args} aria-label="Workspace navigation">
           <NavigationMenuList>
             <NavigationMenuItem value="workspace">
@@ -258,7 +258,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </NavigationMenuList>
         </NavigationMenu>
         <output aria-label="Navigation destination">{destination}</output>
-      </>);
+      </div>);
     }
 }
 ```
@@ -269,7 +269,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [destination, setDestination] = useState("No destination");
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <NavigationMenu {...args} aria-label="Workspace navigation">
           <NavigationMenuList>
             <NavigationMenuItem value="workspace">
@@ -288,7 +288,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </NavigationMenuList>
         </NavigationMenu>
         <output aria-label="Navigation destination">{destination}</output>
-      </>);
+      </div>);
     },
     decorators: RightToLeft.decorators
 }

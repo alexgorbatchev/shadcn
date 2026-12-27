@@ -1,5 +1,5 @@
 import type { IDensityProps } from "../density/types.js";
-import type { ComponentProps, ReactElement } from "react";
+import { type ComponentProps, type ReactElement } from "react";
 import type { ButtonSize } from "./buttonSize.js";
 import { useRender } from "@base-ui/react/use-render";
 import { type VariantProps } from "class-variance-authority";

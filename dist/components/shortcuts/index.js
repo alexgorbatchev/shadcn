@@ -2,7 +2,7 @@ import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import"../../chunk-sz57pn6b.js";
 import"../../chunk-311evavt.js";
-import"../../chunk-e6hk39ev.js";
+import"../../chunk-rjjwytbx.js";
 import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
@@ -10,7 +10,7 @@ import {
   TooltipTrigger2,
   TooltipContent2,
   Button2
-} from "../../chunk-4qx0c2jr.js";
+} from "../../chunk-n55bgxnb.js";
 import {
   formatShortcut2,
   foldText,
@@ -42,7 +42,7 @@ import {
   MenuEmpty2,
   MenuSeparator2,
   MenuShortcut2
-} from "../../chunk-a91a2xpk.js";
+} from "../../chunk-hcd2zs2d.js";
 import"../../chunk-fsemjvmp.js";
 import"../../chunk-gtnw2a5n.js";
 import {
@@ -50,8 +50,8 @@ import {
 } from "../../chunk-2khqssnw.js";
 import {
   ConfirmationDialog2
-} from "../../chunk-79t4dn8v.js";
-import"../../chunk-yjtb6yvb.js";
+} from "../../chunk-4exxd904.js";
+import"../../chunk-ytpzqt7t.js";
 import {
   ScrollArea2
 } from "../../chunk-1cfsr3k6.js";
@@ -64,7 +64,7 @@ import {
   DialogFooter2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-rd4en0tx.js";
+} from "../../chunk-19yk085g.js";
 import"../../chunk-p5gzdj91.js";
 import"../../chunk-ee38q7yp.js";
 import {
@@ -72,19 +72,19 @@ import {
   FieldContent2,
   FieldLabel2,
   FieldDescription2
-} from "../../chunk-f2wj7h83.js";
+} from "../../chunk-10dtredj.js";
 import"../../chunk-gthhk560.js";
 import {
   Input2
 } from "../../chunk-egzwdh32.js";
 import"../../chunk-6sf3hmc9.js";
-import"../../chunk-embjdrp1.js";
+import"../../chunk-gvm4k787.js";
 import {
   SearchField2
-} from "../../chunk-nxpfs1kd.js";
+} from "../../chunk-3wfpjnga.js";
 import {
   OptionSelect2
-} from "../../chunk-jsk72dne.js";
+} from "../../chunk-sb2wzpjj.js";
 import {
   isCharacterShortcut2,
   isReservedShortcut2,
@@ -98,7 +98,7 @@ import {
 } from "../../chunk-kbnp0a1p.js";
 import {
   Switch2
-} from "../../chunk-r5g909cr.js";
+} from "../../chunk-21q5ay5k.js";
 import"../../chunk-7rgee5rs.js";
 
 // src/components/shortcuts/CommandButton.tsx

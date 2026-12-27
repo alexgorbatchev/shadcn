@@ -8,14 +8,14 @@ Source: src/components/stories/overlays/ConfirmationDialog.stories.tsx
 ## Public imports
 
 ```tsx
-import { ConfirmationDialog, Button } from "@alexgorbatchev/shadcn";
+import { ConfirmationDialog, Button, Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
 import { useState, type ReactElement } from "react";
-import { Trash2Icon } from "lucide-react";
+import { ImageIcon, Trash2Icon } from "lucide-react";
 ```
 
 ## Component props
@@ -79,6 +79,31 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {}
+```
+
+### OverFullscreenDialog
+
+```tsx
+{
+    render: function Example(args): ReactElement {
+        const [open, setOpen] = useState(false);
+        return (<Dialog>
+        <DialogTrigger render={<Button />}>
+          <ImageIcon aria-hidden="true" data-icon="inline-start"/>
+          Edit image
+        </DialogTrigger>
+        <DialogContent size="fullscreen">
+          <DialogTitle>Edit image</DialogTitle>
+          <DialogDescription>Replace or remove the image of this project.</DialogDescription>
+          <Button className="self-start" onClick={() => setOpen(true)}>
+            <Trash2Icon aria-hidden="true" data-icon="inline-start"/>
+            Remove
+          </Button>
+          <ConfirmationDialog {...args} open={open} onOpenChange={setOpen}/>
+        </DialogContent>
+      </Dialog>);
+    }
+}
 ```
 
 ### Cancel

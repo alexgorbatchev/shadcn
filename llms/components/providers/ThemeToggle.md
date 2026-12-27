@@ -30,7 +30,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
   density?: Density;
   // Show each choice as an icon named for assistive technology (the default), or as its visible label.
   display?: "icon" | "label";
-  // Fill the parent width and distribute horizontal items equally.
+  // Fill the parent width and distribute horizontal items equally. An item with a longer label takes the width it needs.
   layout?: "content" | "fill";
   size?: "default" | "sm" | "lg" | "icon" | "icon-sm" | null;
   spacing?: number;

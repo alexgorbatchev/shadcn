@@ -357,7 +357,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [action, setAction] = useState("No action");
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <Menubar {...args} aria-label="File commands">
           <MenubarMenu>
             <MenubarTrigger>File</MenubarTrigger>
@@ -389,7 +389,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </MenubarMenu>
         </Menubar>
         <output aria-label="File command">{action}</output>
-      </>);
+      </div>);
     }
 }
 ```
@@ -400,7 +400,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [action, setAction] = useState("No action");
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <Menubar {...args} aria-label="File commands">
           <MenubarMenu>
             <MenubarTrigger>File</MenubarTrigger>
@@ -432,7 +432,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </MenubarMenu>
         </Menubar>
         <output aria-label="File command">{action}</output>
-      </>);
+      </div>);
     },
     decorators: RightToLeft.decorators
 }

@@ -179,7 +179,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: {
         triggerClassName: (state) => (state.open ? "w-64" : "w-48"),
-        valueClassName: (state) => (state.placeholder ? "flex-none w-20" : "flex-none w-32"),
+        valueClassName: (state) => (state.placeholder ? "flex-none w-36" : "flex-none w-32"),
         contentClassName: () => "p-4",
         groupClassName: () => "p-3",
         labelClassName: () => "h-8",

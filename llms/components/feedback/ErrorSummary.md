@@ -19,7 +19,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
 {
   // Names what is missing, such as "3 answers needed".
   title: ReactNode;
-  appearance?: "outline" | "tint" | null;
+  appearance?: "outline" | "tint" | "solid" | null;
   density?: Density;
   // The heading level of the title within the page.
   headingLevel?: 2 | 3 | 4;

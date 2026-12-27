@@ -97,10 +97,10 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         const [value, setValue] = useState([
             { id: "dst", title: "DST task", start: new Date("2026-03-07T17:00:00Z"), end: new Date("2026-03-08T16:00:00Z") },
         ]);
-        return (<>
+        return (<div className="flex flex-col gap-4">
         <Gantt label="DST plan" tasks={value} startDate={new Date("2026-03-06T08:00:00Z")} days={7} timeZone="America/Los_Angeles" onTaskSelect={select} onTaskChange={(task) => setValue([task])}/>
         <output aria-label="Start instant">{value[0]?.start.toISOString()}</output>
-      </>);
+      </div>);
     }
 }
 ```

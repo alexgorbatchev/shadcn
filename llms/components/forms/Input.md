@@ -231,7 +231,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: function Render(args) {
         const id = useId();
         const [query, setQuery] = useState("");
-        return (<form aria-label="Project search" onSubmit={(event) => {
+        return (<form className="flex flex-col gap-4" aria-label="Project search" onSubmit={(event) => {
                 event.preventDefault();
                 setQuery(String(new FormData(event.currentTarget).get("query")));
             }}>

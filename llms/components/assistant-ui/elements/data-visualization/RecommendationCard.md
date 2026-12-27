@@ -102,9 +102,9 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: CustomActions.args,
     decorators: [
         (Story) => (
-        // The width at which the two buttons no longer share a line depends on the text size.
+        // Narrow enough that the two buttons do not share a line in the font of any preset.
         <DensityProvider density="comfortable">
-        <div className="w-76 max-w-full">
+        <div className="w-44 max-w-full">
           <Story />
         </div>
       </DensityProvider>),

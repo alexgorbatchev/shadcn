@@ -6,7 +6,7 @@ import {
 } from "../../chunk-y53j97k1.js";
 import {
   useDensity
-} from "../../chunk-e6hk39ev.js";
+} from "../../chunk-rjjwytbx.js";
 import {
   cn2
 } from "../../chunk-sz57pn6b.js";
@@ -15,7 +15,7 @@ import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   buttonVariants2
-} from "../../chunk-4qx0c2jr.js";
+} from "../../chunk-n55bgxnb.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -1231,7 +1231,7 @@ function Sonner({
       dir: dir ?? inheritedDirection,
       expand,
       containerLive: live,
-      style: { fontFamily: "inherit", ...style },
+      style: { fontFamily: "inherit", ["--width"]: "var(--container-sm)", ...style },
       className: cn2("[@media(max-width:600px)]:[&[data-sonner-toaster]]:w-auto!", "[@media(max-width:600px)]:[&[data-sonner-toaster]]:left-[var(--mobile-offset-left)]!", "[@media(max-width:600px)]:[&[data-sonner-toaster]]:right-[var(--mobile-offset-right)]!", "[@media(max-width:600px)]:[&[data-sonner-toaster]_[data-sonner-toast]]:w-full!", className),
       icons: {
         success: /* @__PURE__ */ jsx("span", {
@@ -1251,7 +1251,8 @@ function Sonner({
         }),
         error: /* @__PURE__ */ jsx("span", {
           children: /* @__PURE__ */ jsx(OctagonXIcon, {
-            "aria-hidden": "true"
+            "aria-hidden": "true",
+            className: "text-destructive"
           })
         }),
         loading: /* @__PURE__ */ jsx(LoaderCircleIcon, {
@@ -1277,7 +1278,7 @@ function Sonner({
           loader: cn2("[&.sonner-loader[data-visible=false]]:[transform:translate(-50%,-50%)]", toastOptions?.classNames?.loader),
           actionButton: cn2(buttonVariants2({ variant: "outline", size: "sm" }), "ms-auto", toastOptions?.classNames?.actionButton),
           cancelButton: cn2(buttonVariants2({ variant: "ghost", size: "sm" }), "max-[360px]:[[data-sonner-toast]:not(:has(>[data-action]))>&]:ms-auto", toastOptions?.classNames?.cancelButton),
-          closeButton: cn2(buttonVariants2({ variant: "outline", size: "icon-sm", hitArea: "large" }), "relative order-last shrink-0 [&_svg]:size-4", "[[data-sonner-toast]:has(>[data-button])>&]:ms-[max(0px,calc((46px-var(--ag-control-h))/2-var(--ag-control-gap)))]", "border-input! bg-background! text-foreground! hover:bg-muted! focus-visible:border-focus!", "data-[disabled=false]:border-solid!", toastOptions?.classNames?.closeButton)
+          closeButton: cn2(buttonVariants2({ variant: "outline", size: "icon-sm", hitArea: "large" }), "relative order-last shrink-0", "[[data-sonner-toast]:has(>[data-button])>&]:ms-[max(0px,calc((46px-var(--ag-control-h))/2-var(--ag-control-gap)))]", "border-input! bg-background! text-foreground! hover:bg-muted! focus-visible:border-focus!", "data-[disabled=false]:border-solid!", toastOptions?.classNames?.closeButton)
         }
       },
       ...props

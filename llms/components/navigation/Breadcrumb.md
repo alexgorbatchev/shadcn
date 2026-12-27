@@ -119,7 +119,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <BreadcrumbItem>
           <BreadcrumbLink render={<a href="#home"/>}>Home</BreadcrumbLink>
         </BreadcrumbItem>
-        <BreadcrumbSeparator>/</BreadcrumbSeparator>
+        <BreadcrumbSeparator />
         <BreadcrumbItem>
           <BreadcrumbEllipsis />
         </BreadcrumbItem>

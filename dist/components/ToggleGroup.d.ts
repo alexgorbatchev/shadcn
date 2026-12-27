@@ -21,7 +21,7 @@ type RequiredToggleGroupSelection = {
 });
 interface IToggleGroupLayout {
     spacing?: number;
-    /** Fill the parent width and distribute horizontal items equally. */
+    /** Fill the parent width and distribute horizontal items equally. An item with a longer label takes the width it needs. */
     layout?: "content" | "fill";
 }
 export declare function ToggleGroup({ analytics, density, className, variant, size, spacing, layout, orientation, children, style, required, ...props }: ToggleGroupProps): ReactElement;

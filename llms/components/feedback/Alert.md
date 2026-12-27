@@ -52,7 +52,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
 
 ```tsx
 {
-  appearance?: "outline" | "tint" | null;
+  appearance?: "outline" | "tint" | "solid" | null;
   density?: Density;
   variant?: "default" | "destructive" | "success" | "warning" | "info" | null;
 }
@@ -69,7 +69,7 @@ Alert
 ```tsx
 {
     variant: { control: "select", options: ["default", "destructive", "success", "warning", "info"] },
-    appearance: { control: "select", options: ["tint", "outline"] },
+    appearance: { control: "select", options: ["tint", "outline", "solid"] },
 }
 ```
 
@@ -97,7 +97,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { variant: "destructive" }
+    args: { variant: "destructive" },
+    render: (args) => (<Alert {...args}>
+      <CircleAlertIcon />
+      <AlertTitle>Changes not saved</AlertTitle>
+      <AlertDescription>The connection dropped. Try again.</AlertDescription>
+    </Alert>)
 }
 ```
 
@@ -188,6 +193,41 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { appearance: "outline", variant: "success" }
+}
+```
+
+### Solid
+
+```tsx
+{
+    render: () => (<div className="flex w-80 flex-col gap-2">
+      <Alert variant="destructive" appearance="solid">
+        <CircleAlertIcon />
+        <AlertTitle>The database is down</AlertTitle>
+        <AlertDescription>
+          No writes since 09:14. <a href="#incident">Open the incident</a>
+        </AlertDescription>
+      </Alert>
+      <Alert variant="warning">
+        <TriangleAlertIcon />
+        <AlertTitle>Disk space is low</AlertTitle>
+        <AlertDescription>12% is left on the backup volume.</AlertDescription>
+      </Alert>
+    </div>)
+}
+```
+
+### SolidVariants
+
+```tsx
+{
+    render: () => (<div className="flex w-80 flex-col gap-2">
+      {variants.map((variant) => (<Alert key={variant} variant={variant} appearance="solid">
+          <CircleAlertIcon />
+          <AlertTitle>Changes saved</AlertTitle>
+          <AlertDescription>Your project is up to date.</AlertDescription>
+        </Alert>))}
+    </div>)
 }
 ```
 
@@ -457,6 +497,35 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### NestedAlertKeepsLayout
+
+```tsx
+{
+    render: () => (<div className="flex w-96 max-w-full flex-col gap-2">
+      <Alert data-case="reference">
+        <CircleAlertIcon aria-hidden="true" className="size-8"/>
+        <AlertDescription>The import stopped.</AlertDescription>
+      </Alert>
+      <Alert data-case="outer">
+        <CircleAlertIcon aria-hidden="true" className="size-8"/>
+        <AlertDescription>
+          <p>The import stopped.</p>
+          <Alert variant="warning" appearance="outline" data-case="inner">
+            <AlertTitle>Two files are missing</AlertTitle>
+            <AlertDescription>They moved after the import started.</AlertDescription>
+            <AlertAction>
+              <Button size="xs">
+                <EyeIcon data-icon="inline-start"/>
+                Show
+              </Button>
+            </AlertAction>
+          </Alert>
+        </AlertDescription>
+      </Alert>
+    </div>)
+}
+```
+
 ### ParagraphsShareTextWidthOnPhone
 
 ```tsx
@@ -467,7 +536,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <AlertTitle>Recognition is not set up</AlertTitle>
       <AlertDescription>
         <p>{wrappingDescription}</p>
-        <p>Set the provider and its credentials on the server.</p>
+        <p>Set the provider and its credentials on the server, then restart it.</p>
       </AlertDescription>
     </Alert>)
 }

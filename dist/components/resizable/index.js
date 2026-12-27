@@ -15,20 +15,20 @@ import {
   useMediaQuery2
 } from "../../chunk-6a7mjjx1.js";
 import"../../chunk-311evavt.js";
-import"../../chunk-e6hk39ev.js";
+import"../../chunk-rjjwytbx.js";
 import"../../chunk-y27kesza.js";
 import {
   useDirection2
 } from "../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-4qx0c2jr.js";
+} from "../../chunk-n55bgxnb.js";
 import {
   Drawer2,
   DrawerClose2,
   DrawerContent2,
   DrawerTitle2
-} from "../../chunk-dp02mmkq.js";
+} from "../../chunk-084rxqfn.js";
 import"../../chunk-7rgee5rs.js";
 // src/components/resizable/SplitView.tsx
 import {
@@ -81,6 +81,17 @@ function writeSidebarWidth(storage, storageKey, width) {
     storage.setItem(getSidebarWidthKey(storageKey), JSON.stringify(width));
   } catch {}
 }
+function getSharedWidth(group) {
+  const dividers = Array.from(group.querySelectorAll(":scope > [role='separator']"));
+  return dividers.reduce((total, divider) => {
+    const style = getComputedStyle(divider);
+    return total - (divider.getBoundingClientRect().width + parseFloat(style.marginLeft) + parseFloat(style.marginRight));
+  }, group.getBoundingClientRect().width);
+}
+function toShare(width, group) {
+  const sharedWidth = group ? getSharedWidth(group) : 0;
+  return sharedWidth > 0 ? `${width / sharedWidth * 100}%` : width;
+}
 function createSlot() {
   const slot = document.createElement("div");
   slot.className = "contents";
@@ -92,29 +103,43 @@ function createSlots() {
 function subscribeToHydration() {
   return () => {};
 }
-var focusBeforeMove = new WeakMap;
+var snapshotBeforeMove = new WeakMap;
+function takeSnapshot(slot) {
+  const active = slot.ownerDocument.activeElement;
+  return {
+    focused: active instanceof HTMLElement && slot.contains(active) ? active : null,
+    scrolled: Array.from(slot.querySelectorAll("*"), (element) => ({
+      element,
+      left: element.scrollLeft,
+      top: element.scrollTop
+    })).filter(({ left, top }) => left !== 0 || top !== 0)
+  };
+}
+function restoreSnapshot(slot, { focused, scrolled }) {
+  for (const { element, left, top } of scrolled)
+    element.scrollTo({ left, top, behavior: "instant" });
+  const active = slot.ownerDocument.activeElement;
+  if (focused?.isConnected && slot.contains(focused) && (active === null || active === slot.ownerDocument.body))
+    focused.focus({ preventScroll: true });
+}
 function SlotHost({ slot }) {
   const attach = useCallback((host) => {
     if (!host)
       return;
     host.append(slot);
-    const focused = focusBeforeMove.get(slot);
-    focusBeforeMove.delete(slot);
-    if (focused) {
-      const restore = () => {
-        const active = slot.ownerDocument.activeElement;
-        if (focused.isConnected && slot.contains(focused) && (active === null || active === slot.ownerDocument.body))
-          focused.focus({ preventScroll: true });
-      };
-      if (focused.isConnected)
-        restore();
+    const snapshot = snapshotBeforeMove.get(slot);
+    snapshotBeforeMove.delete(slot);
+    if (snapshot) {
+      const elements = snapshot.scrolled.map(({ element }) => element);
+      if (snapshot.focused)
+        elements.push(snapshot.focused);
+      if (elements.every((element) => element.isConnected))
+        restoreSnapshot(slot, snapshot);
       else
-        queueMicrotask(restore);
+        queueMicrotask(() => restoreSnapshot(slot, snapshot));
     }
     return () => {
-      const current = slot.ownerDocument.activeElement;
-      if (current instanceof HTMLElement && slot.contains(current))
-        focusBeforeMove.set(slot, current);
+      snapshotBeforeMove.set(slot, takeSnapshot(slot));
     };
   }, [slot]);
   return /* @__PURE__ */ jsx("div", {
@@ -167,7 +192,7 @@ function SplitView({
     if (!isWide || !panel)
       return;
     if (sidebarOpen) {
-      panel.resize(openSize.current);
+      panel.resize(toShare(openSize.current, groupRef.current));
       return;
     }
     let cancelled = false;
@@ -227,7 +252,7 @@ function SplitView({
     collapsible: !sidebarOpen,
     collapsedSize: 0,
     onResize: (size) => {
-      if (sidebarOpen && size.inPixels > 0)
+      if (sidebarOpen && size.inPixels > 0 && Math.abs(size.inPixels - openSize.current) >= 1)
         openSize.current = size.inPixels;
     },
     defaultSize: openSize.current,
@@ -249,12 +274,7 @@ function SplitView({
       const group = groupRef.current;
       if (!meta.isUserInteraction || !sidebarOpen || share === undefined || share <= 0 || !group)
         return;
-      const dividers = Array.from(group.querySelectorAll(":scope > [role='separator']"));
-      const width = dividers.reduce((total, divider) => {
-        const style = getComputedStyle(divider);
-        return total - (divider.getBoundingClientRect().width + parseFloat(style.marginLeft) + parseFloat(style.marginRight));
-      }, group.getBoundingClientRect().width);
-      openSize.current = width * share / 100;
+      openSize.current = getSharedWidth(group) * share / 100;
       writeSidebarWidth(storage, storageKey, openSize.current);
     },
     children: [

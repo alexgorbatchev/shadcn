@@ -134,7 +134,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [selection, setSelection] = useState("calendar");
-        return (<div className="w-80">
+        return (<div className="w-80 flex flex-col gap-4">
         <Command label="Choose a destination">
           <CommandInput aria-label="Find destination"/>
           <CommandList label="Destinations">
@@ -160,7 +160,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [selection, setSelection] = useState("calendar");
-        return (<div className="w-80">
+        return (<div className="w-80 flex flex-col gap-4">
         <Command label="Choose a destination">
           <CommandInput aria-label="Find destination"/>
           <CommandList label="Destinations">
@@ -280,7 +280,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [isOpen, setOpen] = useState(false), [action, setAction] = useState("None");
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <Button onClick={() => setOpen(true)}>
           <ExternalLinkIcon data-icon="inline-start"/>
           Open grouped commands
@@ -307,7 +307,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </Command>
         </CommandDialog>
         <output aria-label="Grouped command">{action}</output>
-      </>);
+      </div>);
     }
 }
 ```
@@ -318,7 +318,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [isOpen, setOpen] = useState(false), [action, setAction] = useState("None");
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <Button onClick={() => setOpen(true)}>
           <ExternalLinkIcon data-icon="inline-start"/>
           Open grouped commands
@@ -345,7 +345,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </Command>
         </CommandDialog>
         <output aria-label="Grouped command">{action}</output>
-      </>);
+      </div>);
     },
     decorators: RightToLeft.decorators
 }
@@ -357,7 +357,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [isOpen, setOpen] = useState(false), [action, setAction] = useState("None");
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <Button onClick={() => setOpen(true)}>
           <ExternalLinkIcon data-icon="inline-start"/>
           Open project commands
@@ -376,7 +376,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </Command>
         </CommandDialog>
         <output aria-label="Project command">{action}</output>
-      </>);
+      </div>);
     }
 }
 ```
@@ -387,7 +387,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render() {
         const [isOpen, setOpen] = useState(false), [action, setAction] = useState("None");
-        return (<>
+        return (<div className="flex flex-col items-start gap-4">
         <Button onClick={() => setOpen(true)}>
           <ExternalLinkIcon data-icon="inline-start"/>
           Open project commands
@@ -406,7 +406,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
           </Command>
         </CommandDialog>
         <output aria-label="Project command">{action}</output>
-      </>);
+      </div>);
     },
     decorators: RightToLeft.decorators
 }

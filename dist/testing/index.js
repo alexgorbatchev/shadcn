@@ -85,7 +85,7 @@ function isTilted(icon, text) {
   }
   return false;
 }
-function findMisalignedIcons(root, { tolerance = 1, ignore } = {}) {
+function findMisalignedIcons(root, { tolerance = 1.25, ignore } = {}) {
   return [...root.querySelectorAll("svg")].flatMap((icon) => {
     const { width, height, top } = icon.getBoundingClientRect();
     if (width === 0 || width > MAX_ICON_SIZE || height > MAX_ICON_SIZE || !isShown(icon))

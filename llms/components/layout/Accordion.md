@@ -199,13 +199,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: function Render(args) {
         const [value, setValue] = useState<string[]>([]);
-        return (<Accordion {...args} value={value} onValueChange={setValue}>
-        <AccordionItem value="details">
-          <AccordionTrigger>Details</AccordionTrigger>
-          <AccordionContent>More details.</AccordionContent>
-        </AccordionItem>
-        <output aria-label="Expanded sections">{JSON.stringify(value)}</output>
-      </Accordion>);
+        return (<div className="flex flex-col gap-4">
+        <Accordion {...args} value={value} onValueChange={setValue}>
+          <AccordionItem value="details">
+            <AccordionTrigger>Details</AccordionTrigger>
+            <AccordionContent>More details.</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+        <output aria-label="Expanded sections">Expanded: {value.join(", ") || "none"}</output>
+      </div>);
     }
 }
 ```
@@ -247,16 +249,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: (args) => (<DirectionProvider direction="rtl">
-      <Accordion {...args} dir="rtl" className="w-80">
+      <Accordion {...args} dir="rtl" lang="ar" className="w-80">
         <AccordionItem value="details">
           <AccordionTrigger>
-            <span>How do I install the package and configure its theme?</span>
+            <span>كيف أثبّت الحزمة وأضبط سمة الألوان والكثافة فيها؟</span>
           </AccordionTrigger>
-          <AccordionContent>Import the theme and scan the package output.</AccordionContent>
+          <AccordionContent>استورد ملف السمة وافحص مخرجات الحزمة.</AccordionContent>
         </AccordionItem>
         <AccordionItem value="density">
-          <AccordionTrigger>Which densities are available?</AccordionTrigger>
-          <AccordionContent>Compact and comfortable.</AccordionContent>
+          <AccordionTrigger>ما الكثافات المتاحة؟</AccordionTrigger>
+          <AccordionContent>المضغوطة والمريحة.</AccordionContent>
         </AccordionItem>
       </Accordion>
     </DirectionProvider>)
