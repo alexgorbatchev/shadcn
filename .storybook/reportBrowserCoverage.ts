@@ -1,6 +1,43 @@
-import { createCoverageMap, type CoverageMapData } from "@vitest/istanbul-lib-coverage";
+import { createCoverageMap, type CoverageMap, type CoverageMapData } from "@vitest/istanbul-lib-coverage";
 import { createSourceMapStore } from "@vitest/istanbul-lib-source-maps";
 import { CoverageReport } from "monocart-coverage-reports";
+
+/** Align SWC (Rsbuild) and Oxc (Vitest) remapped locations so Istanbul merge does not double-count identical items. */
+export function alignBrowserCoverage(coverage: CoverageMap, browserCoverage: CoverageMap): void {
+  for (const file of browserCoverage.files()) {
+    if (!coverage.files().includes(file)) continue;
+    const nativeData = coverage.fileCoverageFor(file).data;
+    if (Object.values(nativeData.s).every((hits) => hits === 0)) {
+      // Vitest's unexecuted-file inventory has a different transform from live
+      // browser modules. Replace that zero map while retaining the source file.
+      coverage.filter((candidate) => candidate !== file);
+      continue;
+    }
+    const browserData = browserCoverage.fileCoverageFor(file).data;
+    const nativeFunctionsByDecl = new Map(
+      Object.values(nativeData.fnMap).map((fn) => [JSON.stringify(fn.decl), fn.loc]),
+    );
+    for (const fn of Object.values(browserData.fnMap)) {
+      const nativeLoc = nativeFunctionsByDecl.get(JSON.stringify(fn.decl));
+      if (nativeLoc) fn.loc = nativeLoc;
+    }
+    const nativeBranchesByKey = new Map<string, (typeof nativeData.branchMap)[string][]>();
+    for (const branch of Object.values(nativeData.branchMap)) {
+      const key = `${branch.type}:${branch.line}:${branch.locations.length}`;
+      const list = nativeBranchesByKey.get(key) ?? [];
+      list.push(branch);
+      nativeBranchesByKey.set(key, list);
+    }
+    for (const branch of Object.values(browserData.branchMap)) {
+      const key = `${branch.type}:${branch.line}:${branch.locations.length}`;
+      const matches = nativeBranchesByKey.get(key);
+      if (matches?.length === 1) {
+        branch.loc = matches[0].loc;
+        branch.locations = matches[0].locations;
+      }
+    }
+  }
+}
 
 export async function reportBrowserCoverage(plays: CoverageMapData): Promise<void> {
   const coverage = createCoverageMap(await Bun.file(".tmp/coverage/native/coverage-final.json").json());
@@ -11,16 +48,7 @@ export async function reportBrowserCoverage(plays: CoverageMapData): Promise<voi
   // Native JSON serializes source-map Infinity columns as null. Use that same
   // representation before Istanbul matches statement and branch locations.
   const browserCoverage = createCoverageMap(JSON.parse(JSON.stringify(remapped.toJSON())));
-  for (const file of browserCoverage.files()) {
-    if (
-      coverage.files().includes(file) &&
-      Object.values(coverage.fileCoverageFor(file).data.s).every((hits) => hits === 0)
-    ) {
-      // Vitest's unexecuted-file inventory has a different transform from live
-      // browser modules. Replace that zero map while retaining the source file.
-      coverage.filter((candidate) => candidate !== file);
-    }
-  }
+  alignBrowserCoverage(coverage, browserCoverage);
   coverage.merge(browserCoverage);
   const report = new CoverageReport({
     outputDir: ".tmp/coverage/combined",

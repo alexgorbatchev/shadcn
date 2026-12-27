@@ -1,9 +1,11 @@
 import { createTestDirectory } from "../../scripts/createTestDirectory";
 import { expect, test } from "bun:test";
 import { createRsbuild } from "@rsbuild/core";
+import { createCoverageMap } from "@vitest/istanbul-lib-coverage";
 import { mkdir, rm } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { createStorybookRsbuildConfig } from "../createStorybookRsbuildConfig.ts";
+import { alignBrowserCoverage } from "../reportBrowserCoverage.ts";
 import { runConsumerCommand } from "../../scripts/__tests__/helpers.js";
 
 test.each(["node", process.execPath])(
@@ -106,4 +108,72 @@ test("development, test, and coverage suites configure isolation, watch ignores,
       rules: [expect.objectContaining({ enforce: "post", include: ["/repo/src"] })],
     },
   });
+});
+
+test("alignBrowserCoverage merges matching SWC and Oxc function and branch entries without double-counting", () => {
+  const file = "/repo/src/components/Example.tsx";
+  const decl = { start: { line: 10, column: 9 }, end: { line: 10, column: 16 } };
+  const coverage = createCoverageMap({
+    [file]: {
+      path: file,
+      statementMap: { "0": { start: { line: 1, column: 0 }, end: { line: 1, column: 10 } } },
+      s: { "0": 1 },
+      fnMap: {
+        "0": {
+          name: "Example",
+          decl,
+          loc: { start: { line: 10, column: 34 }, end: { line: 20, column: 1 } },
+          line: 10,
+        },
+      },
+      f: { "0": 0 },
+      branchMap: {
+        "0": {
+          type: "if",
+          line: 12,
+          loc: { start: { line: 12, column: 2 }, end: { line: 14, column: 3 } },
+          locations: [
+            { start: { line: 12, column: 2 }, end: { line: 14, column: 3 } },
+            { start: { line: 12, column: 2 }, end: { line: 14, column: 3 } },
+          ],
+        },
+      },
+      b: { "0": [1, 0] },
+    },
+  });
+  const browser = createCoverageMap({
+    [file]: {
+      path: file,
+      statementMap: { "0": { start: { line: 1, column: 0 }, end: { line: 1, column: 10 } } },
+      s: { "0": 2 },
+      fnMap: {
+        "0": {
+          name: "Example",
+          decl,
+          loc: { start: { line: 10, column: 18 }, end: { line: 20, column: 1 } },
+          line: 10,
+        },
+      },
+      f: { "0": 4 },
+      branchMap: {
+        "0": {
+          type: "if",
+          line: 12,
+          loc: { start: { line: 12, column: 2 }, end: { line: 14, column: 1 } },
+          locations: [
+            { start: { line: 12, column: 2 }, end: { line: 14, column: 1 } },
+            { start: { line: 12, column: 2 }, end: { line: 14, column: 1 } },
+          ],
+        },
+      },
+      b: { "0": [0, 3] },
+    },
+  });
+  alignBrowserCoverage(coverage, browser);
+  coverage.merge(browser);
+  const summary = coverage.getCoverageSummary().data;
+  expect(summary.functions.total).toBe(1);
+  expect(summary.functions.pct).toBe(100);
+  expect(summary.branches.total).toBe(2);
+  expect(summary.branches.pct).toBe(100);
 });
