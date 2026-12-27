@@ -27,7 +27,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
 
 ```tsx
 {
-  size?: "sm" | "md";
+  size?: "sm" | "text" | "md";
 }
 ```
 

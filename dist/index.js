@@ -51,6 +51,9 @@ import {
   ThemeProvider2,
   useReducedMotion2,
   ThemeToggle2,
+  Heading2,
+  Stack2,
+  UsageLimitPanel2,
   AspectRatio2,
   annotationMarkerVariants2,
   AnnotationMarker2,
@@ -166,11 +169,11 @@ import {
   AppShellDock2,
   AppShellStickyColumn2,
   AppShell2,
-  Stack2,
   Grid2,
   GridItem2,
   Container2,
-  Heading2,
+  HarnessIcon2,
+  HarnessName2,
   HighlightedText2,
   quoteVariants2,
   Quote2,
@@ -185,6 +188,7 @@ import {
   WeatherForecast2,
   pageBarVariants2,
   PageBar2,
+  PaceMeter2,
   PageHeader2,
   PanelHeader3,
   PageIntro2,
@@ -206,7 +210,7 @@ import {
   formatDuration2,
   formatBytes2,
   SelectionAction2
-} from "./chunk-bfmwb0cx.js";
+} from "./chunk-3fs85jmf.js";
 import {
   useCopy2,
   CopyButton2
@@ -439,6 +443,12 @@ import {
   ToggleGroupItem2
 } from "./chunk-temk6nfq.js";
 import {
+  DescriptionList2,
+  DescriptionListItem2,
+  DescriptionTerm2,
+  DescriptionDetails2
+} from "./chunk-kbnp0a1p.js";
+import {
   ErrorAlert2
 } from "./chunk-5jwakpj0.js";
 import {
@@ -473,12 +483,6 @@ import {
   Kbd2,
   KbdGroup2
 } from "./chunk-0be540y0.js";
-import {
-  DescriptionList2,
-  DescriptionListItem2,
-  DescriptionTerm2,
-  DescriptionDetails2
-} from "./chunk-kbnp0a1p.js";
 import"./chunk-fx9a02f4.js";
 import {
   HoverCard2,
@@ -571,6 +575,8 @@ import {
 import {
   Text2
 } from "./chunk-2khqssnw.js";
+import"./chunk-mdjap3sb.js";
+import"./chunk-pgssw44a.js";
 import"./chunk-paeyt5gz.js";
 import {
   claimAudioPlayback2,
@@ -778,6 +784,8 @@ export {
   FormDialog2 as FormDialog,
   Grid2 as Grid,
   GridItem2 as GridItem,
+  HarnessIcon2 as HarnessIcon,
+  HarnessName2 as HarnessName,
   Heading2 as Heading,
   HighlightedText2 as HighlightedText,
   HoverCard2 as HoverCard,
@@ -888,6 +896,7 @@ export {
   Outline2 as Outline,
   OutlineItem2 as OutlineItem,
   OutlineSection2 as OutlineSection,
+  PaceMeter2 as PaceMeter,
   PageBar2 as PageBar,
   PageHeader2 as PageHeader,
   PageIntro2 as PageIntro,
@@ -1028,6 +1037,7 @@ export {
   TooltipProvider2 as TooltipProvider,
   TooltipTrigger2 as TooltipTrigger,
   TreeDiagram2 as TreeDiagram,
+  UsageLimitPanel2 as UsageLimitPanel,
   WeatherForecast2 as WeatherForecast,
   WeatherSummary2 as WeatherSummary,
   WorkspaceSwitcher2 as WorkspaceSwitcher,

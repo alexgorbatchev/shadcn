@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactElement } from "react";
 import { type VariantProps } from "class-variance-authority";
 declare const statusDotVariants: (props?: ({
-    tone?: "primary" | "muted" | null | undefined;
+    tone?: "muted" | "primary" | null | undefined;
     placement?: "inline" | "corner" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type StatusDotProps = Omit<ComponentProps<"span">, "children"> & VariantProps<typeof statusDotVariants> & {

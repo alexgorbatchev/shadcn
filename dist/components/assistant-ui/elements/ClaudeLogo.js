@@ -1,6 +1,6 @@
 import {
   ClaudeLogo2
-} from "../../../chunk-kjx7n6a7.js";
+} from "../../../chunk-mdjap3sb.js";
 export {
   ClaudeLogo2 as ClaudeLogo
 };

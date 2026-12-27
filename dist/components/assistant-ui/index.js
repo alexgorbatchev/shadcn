@@ -90,7 +90,7 @@ import {
 } from "../../chunk-3qvef0y1.js";
 import {
   ClaudeLogo2
-} from "../../chunk-kjx7n6a7.js";
+} from "../../chunk-mdjap3sb.js";
 import"../../chunk-yxfmbjk1.js";
 import"../../chunk-k6j3wn2e.js";
 import {
@@ -471,7 +471,7 @@ import {
 } from "../../chunk-tg6y1h1r.js";
 import {
   OpenAILogo2
-} from "../../chunk-pa07b92f.js";
+} from "../../chunk-pgssw44a.js";
 import"../../chunk-harvg1sj.js";
 import {
   OptionText2

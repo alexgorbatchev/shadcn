@@ -1,11 +1,12 @@
 // src/components/assistant-ui/elements/ClaudeLogo.tsx
 import { jsx } from "react/jsx-runtime";
 function ClaudeLogo2({ size = "md", ...props }) {
+  const dimension = size === "text" ? "1em" : size === "sm" ? 12 : 14;
   return /* @__PURE__ */ jsx("svg", {
     "data-testid": "ClaudeLogo",
     "data-slot": "icon",
-    width: size === "sm" ? 12 : 14,
-    height: size === "sm" ? 12 : 14,
+    width: dimension,
+    height: dimension,
     viewBox: "0 0 256 257",
     xmlns: "http://www.w3.org/2000/svg",
     "aria-hidden": "true",
