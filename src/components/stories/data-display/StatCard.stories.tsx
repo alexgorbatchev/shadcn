@@ -50,3 +50,18 @@ export const Loading: Story = {
     await expect(canvas.queryByText("$24,580")).not.toBeInTheDocument();
   },
 };
+/** Cards in a row line their values up, whatever the length of their descriptions. */
+export const Row: Story = {
+  render: () => (
+    <div className="grid grid-cols-3 gap-3">
+      <StatCard label="Short" value="1" />
+      <StatCard label="Medium" value="2" description="One line." />
+      <StatCard label="Long" value="3" description="A description that needs several lines in a card this narrow." />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const tops = ["1", "2", "3"].map((value) => canvas.getByText(value).getBoundingClientRect().top);
+    await expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(1);
+  },
+};

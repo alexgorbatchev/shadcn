@@ -8,9 +8,9 @@ const MARK_CLASSES: Record<CalendarMark, string> = {
   outlined: "rounded-md outline-1 -outline-offset-1 outline-primary outline-dashed",
   tinted: "rounded-md bg-primary/15",
   ringed: "rounded-md ring-2 ring-[var(--calendar-mark-ring,var(--primary))] ring-inset",
-  // In the space above the number, clear of today's bar below it, and in the number's color on whatever lies under it.
+  // In the corner, clear of today's bar below the number and never over it like an accent, in the number's color.
   dotted:
-    "after:pointer-events-none after:absolute after:top-[3px] after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current has-[>button:hover]:after:bg-foreground has-[>button[data-selected-single=true]]:after:bg-primary-foreground",
+    "after:pointer-events-none after:absolute after:top-[3px] after:end-[3px] after:size-1 after:rounded-full after:bg-current has-[>button:hover]:after:bg-foreground has-[>button[data-selected-single=true]]:after:bg-primary-foreground",
 };
 const MARKS: readonly CalendarMark[] = ["filled", "outlined", "tinted", "ringed", "dotted"];
 

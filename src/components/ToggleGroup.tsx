@@ -69,7 +69,11 @@ export function ToggleGroup({
       })}
       className={(state) =>
         cn(
-          "[--ag-target-inline:0px] group/toggle-group flex w-fit flex-row items-center rounded-sm data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+          "[--ag-target-inline:0px] group/toggle-group w-fit flex-row items-center rounded-sm data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+          layout === "fill" && orientation === "horizontal"
+            ? // Equal columns, so a parent that fits the group makes room for the widest label in each of them.
+              "grid w-full auto-cols-[minmax(0,1fr)] grid-flow-col"
+            : "flex",
           layout === "fill" ? "w-full" : spacing > 0 && orientation === "horizontal" && "max-w-full flex-wrap",
           typeof className === "function" ? className(state) : className,
         )
@@ -108,7 +112,7 @@ export function ToggleGroupItem({
         cn(
           "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none focus:relative focus:z-10 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:first:rounded-s-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:first:rounded-t-sm group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:last:rounded-e-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:last:rounded-b-sm aria-pressed:z-1 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-ms-px group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-mt-px",
           toggleVariants({ variant: context.variant ?? variant, size: context.size ?? size }),
-          context.layout === "fill" && "min-w-0 group-data-[orientation=horizontal]/toggle-group:flex-1",
+          context.layout === "fill" && "min-w-0",
           typeof className === "function" ? className(state) : className,
         )
       }

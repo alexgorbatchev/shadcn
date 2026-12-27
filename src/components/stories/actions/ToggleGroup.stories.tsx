@@ -231,6 +231,27 @@ export const Fill: Story = {
     await expect(first).toHaveFocus();
   },
 };
+/** A parent that fits the group makes it wide enough for the longest label in each of the equal columns. */
+export const FillFittedParent: Story = {
+  args: { layout: "fill", variant: "outline", defaultValue: ["all"] },
+  render: (args) => (
+    <div className="w-fit">
+      <ToggleGroup {...args}>
+        <ToggleGroupItem value="all">All</ToggleGroupItem>
+        <ToggleGroupItem value="disabled">Disabled accounts</ToggleGroupItem>
+      </ToggleGroup>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const long = canvas.getByRole("button", { name: "Disabled accounts" });
+    const label = long.firstElementChild!.getBoundingClientRect();
+    const padding = Number.parseFloat(getComputedStyle(long).paddingInlineStart);
+    await expect(label.left - long.getBoundingClientRect().left).toBeGreaterThanOrEqual(padding - 0.5);
+    const short = canvas.getByRole("button", { name: "All" });
+    await expect(short.getBoundingClientRect().width).toBeCloseTo(long.getBoundingClientRect().width, 0);
+  },
+};
 export const FillVertical: Story = {
   ...Fill,
   args: { ...Fill.args, orientation: "vertical" },

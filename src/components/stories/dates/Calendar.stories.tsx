@@ -261,10 +261,11 @@ export const MarkedDays: Story = {
     for (const name of [/October 5th/, /October 8th/, /October 12th/]) {
       const dot = getComputedStyle(button(name).parentElement!, "::after");
       await expect(dot.backgroundColor).toBe(getComputedStyle(button(name)).color);
-      // It ends above the number, which is centred in the cell.
+      // It ends above the number, which is centred in the cell, and sits in the corner instead of over a digit.
       const text = Number.parseFloat(getComputedStyle(button(name)).fontSize);
       const gap = button(name).getBoundingClientRect().height / 2 - text / 2;
       await expect(Number.parseFloat(dot.top) + Number.parseFloat(dot.height)).toBeLessThanOrEqual(gap);
+      await expect(dot.insetInlineEnd).toBe("3px");
     }
     await expect(getComputedStyle(button(/October 3rd/).parentElement!, "::after").content).toBe("none");
   },

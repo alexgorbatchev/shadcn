@@ -28,7 +28,8 @@ function StatCard({
         <CardTitle>{label}</CardTitle>
         {description && <CardDescription>{description}</CardDescription>}
       </CardHeader>
-      <CardContent>
+      {/* Cards stretched to one height in a row keep their values on one line, however long the descriptions are. */}
+      <CardContent className="mt-auto">
         <div className="flex flex-wrap items-center justify-between gap-control-gap">
           {loading ? (
             <Skeleton className="h-8 w-24" aria-label={`Loading ${label}`} />

@@ -36,6 +36,15 @@ export const ReadOnly: Story = {
     await expect(c.queryByRole("button")).not.toBeInTheDocument();
   },
 };
+/** With `max` set to the total, a bar fills by its share instead of by its size next to the largest. */
+export const Shares: Story = {
+  args: { max: 200, valueFormatter: (value) => `${value / 2}%` },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await expect(c.getByRole("meter", { name: "Direct" })).toHaveAttribute("aria-valuemax", "200");
+    await expect(c.getByText("60%")).toBeVisible();
+  },
+};
 // Each label row sits just above its bar, with the value at the bar's end.
 export const Layout: Story = {
   args: { onItemSelect: undefined },

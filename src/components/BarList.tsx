@@ -12,15 +12,18 @@ type BarListProps = IDensityProps & {
   items: readonly BarListItem[];
   onItemSelect?: (item: BarListItem) => void;
   valueFormatter?: (value: number) => string;
+  /** What a full bar stands for, such as the total when the values read as shares. The largest value by default. */
+  max?: number;
 };
 function BarList({
   label,
   items,
   onItemSelect,
   valueFormatter = (value) => value.toLocaleString(),
+  max: fullValue,
   density,
 }: BarListProps): ReactElement {
-  const max = Math.max(1, ...items.map((item) => item.value));
+  const max = fullValue ?? Math.max(1, ...items.map((item) => item.value));
   return (
     <section aria-label={label} data-density={density}>
       <ul className="grid gap-3">
