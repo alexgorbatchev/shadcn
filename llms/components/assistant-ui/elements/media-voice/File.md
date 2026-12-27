@@ -59,7 +59,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { data: new URL(audio, import.meta.url).href, mimeType: "audio/wav", filename: "voice.wav", sourceType: "url" }
+    args: {
+        data: new URL(audio, globalThis.location?.href ?? "http://localhost/").href,
+        mimeType: "audio/wav",
+        filename: "voice.wav",
+        sourceType: "url",
+    }
 }
 ```
 
@@ -67,7 +72,12 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    args: { data: new URL(video, import.meta.url).href, mimeType: "video/webm", filename: undefined, sourceType: "url" }
+    args: {
+        data: new URL(video, globalThis.location?.href ?? "http://localhost/").href,
+        mimeType: "video/webm",
+        filename: undefined,
+        sourceType: "url",
+    }
 }
 ```
 

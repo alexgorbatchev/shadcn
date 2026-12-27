@@ -4950,17 +4950,26 @@ var NAMES = {
   claude: "Claude",
   antigravity: "Antigravity"
 };
+var X_HEIGHT_LABEL = /^[acegmnopqrsuvwxyz]+(?:[ '-]+[acegmnopqrsuvwxyz]+)*$/;
 function HarnessName2({ kind, size, weight, children, density }) {
+  const label = children ?? NAMES[kind];
+  const useXHeight = typeof label === "string" && X_HEIGHT_LABEL.test(label.trim());
   return /* @__PURE__ */ jsx40(Text2, {
     render: /* @__PURE__ */ jsx40("span", {}),
     size,
     weight,
     density,
     iconLine: "text",
-    startEnhancer: /* @__PURE__ */ jsx40(HarnessIcon2, {
-      kind
+    startEnhancer: /* @__PURE__ */ jsx40("span", {
+      className: "w-[1em]",
+      children: /* @__PURE__ */ jsx40("span", {
+        className: cn2("relative inline-block size-0 align-baseline [&>*]:absolute [&>*]:start-0 [&>*]:translate-y-1/2", useXHeight ? "[&>*]:bottom-[0.5ex]" : "[&>*]:bottom-[0.5cap]"),
+        children: /* @__PURE__ */ jsx40(HarnessIcon2, {
+          kind
+        })
+      })
     }),
-    children: children ?? NAMES[kind]
+    children: label
   });
 }
 // src/components/HighlightedText.tsx
