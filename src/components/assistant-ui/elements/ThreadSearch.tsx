@@ -143,7 +143,10 @@ export function ThreadSearch({
         align="start"
         size="content"
         fullWidth
-        className={cn("min-w-0 shrink", active && "border-primary bg-secondary forced-colors:border-[Highlight]")}
+        className={cn(
+          "min-w-0 shrink py-control-gap",
+          active && "border-primary bg-secondary forced-colors:border-[Highlight]",
+        )}
       >
         {content}
       </Button>
@@ -154,7 +157,7 @@ export function ThreadSearch({
         role={roles.item}
         aria-selected={active}
         className={cn(
-          "min-w-0 flex-1 rounded-sm border border-transparent px-control-x py-2",
+          "min-w-0 flex-1 rounded-sm border border-transparent px-control-x py-control-gap",
           active && "border-primary bg-secondary forced-colors:border-[Highlight]",
         )}
       >
@@ -165,7 +168,7 @@ export function ThreadSearch({
     return (
       <div key={thread.id} role="row" className="flex items-start gap-1">
         {option}
-        <div role="gridcell" className="flex shrink-0 border border-transparent py-2">
+        <div role="gridcell" className="flex shrink-0 border border-transparent py-control-gap">
           <IconSlot text="base" className="w-auto">
             <Button
               type="button"
