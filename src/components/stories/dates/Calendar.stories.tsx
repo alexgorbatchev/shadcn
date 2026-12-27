@@ -236,6 +236,41 @@ export const BookedDates: Story = {
 };
 export const RightToLeftBookedDates: Story = { ...BookedDates, args: { ...BookedDates.args, dir: "rtl" } };
 
+/** Days with a meaning of their own. The looks combine: the 5th is filled with a dot, and the 18th tinted with a ring. */
+export const MarkedDays: Story = {
+  args: {
+    marks: {
+      filled: { from: new Date(2026, 9, 3), to: new Date(2026, 9, 8) },
+      tinted: { from: new Date(2026, 9, 14), to: new Date(2026, 9, 19) },
+      ringed: new Date(2026, 9, 18),
+      outlined: { from: new Date(2026, 9, 28), to: new Date(2026, 9, 31) },
+      dotted: [new Date(2026, 9, 5), new Date(2026, 9, 8), new Date(2026, 9, 12), new Date(2026, 9, 18)],
+    },
+  },
+  render: (args) => <Calendar {...args} mode="single" />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const button = (name: RegExp): HTMLElement => canvas.getByRole("button", { name });
+    const cell = (name: RegExp): CSSStyleDeclaration => getComputedStyle(button(name).parentElement!);
+    const plain = cell(/October 13th/).backgroundColor;
+    await expect(cell(/October 3rd/).backgroundColor).not.toBe(plain);
+    await expect(cell(/October 14th/).backgroundColor).not.toBe(cell(/October 3rd/).backgroundColor);
+    await expect(cell(/October 28th/).outlineStyle).toBe("dashed");
+    await expect(cell(/October 18th/).boxShadow).toContain("inset");
+    // The dot takes the number's color, so it also shows on a filled day.
+    for (const name of [/October 5th/, /October 8th/, /October 12th/]) {
+      const dot = getComputedStyle(button(name).parentElement!, "::after");
+      await expect(dot.backgroundColor).toBe(getComputedStyle(button(name)).color);
+      // It ends above the number, which is centred in the cell.
+      const text = Number.parseFloat(getComputedStyle(button(name)).fontSize);
+      const gap = button(name).getBoundingClientRect().height / 2 - text / 2;
+      await expect(Number.parseFloat(dot.top) + Number.parseFloat(dot.height)).toBeLessThanOrEqual(gap);
+    }
+    await expect(getComputedStyle(button(/October 3rd/).parentElement!, "::after").content).toBe("none");
+  },
+};
+export const TouchMarkedDays: Story = { ...MarkedDays, args: { ...MarkedDays.args, density: "touch" } };
+
 export const WeekNumbers: Story = {
   args: { showWeekNumber: true },
   play: async (context) => {

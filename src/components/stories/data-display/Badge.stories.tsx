@@ -19,6 +19,7 @@ const meta: Meta<typeof Badge> = {
     },
     wrap: { control: "boolean" },
     tone: { control: "select", options: ["default", "warning"] },
+    color: { control: "color" },
   },
 };
 export default meta;
@@ -291,5 +292,33 @@ export const Wrap: Story = {
     await expect(Number.parseFloat(getComputedStyle(outlineWrap).paddingBottom)).toBeGreaterThanOrEqual(4);
     await expect(Number.parseFloat(getComputedStyle(outlineWrap).paddingLeft)).toBeGreaterThanOrEqual(8);
     await expect(container.scrollWidth).toBeLessThanOrEqual(container.clientWidth);
+  },
+};
+
+/** A category that owns its color, such as a transit line. The text turns black or white, whichever reads better. */
+export const OwnColor: Story = {
+  render: () => (
+    <div className="flex flex-wrap gap-2">
+      <Badge color="#ffe600">Yellow line</Badge>
+      <Badge color="#0099cc">Blue line</Badge>
+      <Badge color="#4db848">Green line</Badge>
+      <Badge color="#8a1538">Wine line</Badge>
+      <Badge color="navy">Night line</Badge>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const isDark = (name: string): boolean => {
+      const [lightness] =
+        getComputedStyle(canvas.getByText(name))
+          .color.match(/[\d.]+(?= )/g)
+          ?.slice(-2) ?? [];
+      return Number(lightness) < 0.5;
+    };
+    await expect(getComputedStyle(canvas.getByText("Yellow line").closest("[data-slot=badge]")!).backgroundColor).toBe(
+      "rgb(255, 230, 0)",
+    );
+    await expect(["Yellow line", "Blue line", "Green line"].map(isDark)).toEqual([true, true, true]);
+    await expect(["Wine line", "Night line"].map(isDark)).toEqual([false, false]);
   },
 };

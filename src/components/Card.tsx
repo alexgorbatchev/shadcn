@@ -101,6 +101,7 @@ function CardTitle({ density, size = "default", className, ...props }: CardTitle
       data-slot="card-title"
       data-size={size}
       className={cn(
+        "font-heading",
         size === "lg"
           ? "text-lg leading-snug font-semibold"
           : "text-base leading-snug font-medium group-data-[size=sm]/card:text-sm",

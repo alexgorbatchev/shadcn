@@ -5,7 +5,7 @@ import type { Density, IDensityProps } from "../density/types.js";
 import { cn } from "../utils/cn.js";
 
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
-type HeadingSize = "sm" | "base" | "lg" | "xl" | "2xl" | "3xl";
+type HeadingSize = "sm" | "base" | "lg" | "xl" | "2xl" | "3xl" | "display";
 type HeadingTone = "default" | "destructive";
 
 const HEADING_TAGS = { 1: "h1", 2: "h2", 3: "h3", 4: "h4", 5: "h5", 6: "h6" } as const;
@@ -18,6 +18,9 @@ const HEADING_SIZE_CLASSES: Record<HeadingSize, string> = {
   /** Display sizes for a page's own title. */
   "2xl": "text-2xl tracking-tight",
   "3xl": "text-3xl tracking-tight",
+  /** The one large line of a landing page. It grows with the window, and `<em>` takes the primary color. */
+  display:
+    "text-[clamp(3.5rem,8.6vw,8.375rem)] leading-[0.9] tracking-tighter text-balance [&_em]:font-normal [&_em]:text-primary",
 };
 const TONE_CLASSES: Record<HeadingTone, string> = {
   default: "text-foreground",
@@ -55,7 +58,7 @@ function Heading({
     props: mergeProps<"h2">(
       {
         className: cn(
-          "min-w-0 rounded-sm font-semibold",
+          "min-w-0 rounded-sm font-heading font-semibold",
           // Focus from code only tells assistive technology where the person is. A ring would make the text look operable.
           "[&[tabindex='-1']]:outline-none",
           TONE_CLASSES[tone],

@@ -1,5 +1,5 @@
 import type { Density, IDensityProps } from "../density/types.js";
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -73,7 +73,16 @@ type BadgeProps = useRender.ComponentProps<"span", BadgeState> &
     wrap?: boolean;
     /** Semantic accent tone for subtle status tags such as `variant="outline"`. */
     tone?: "default" | "warning";
+    /**
+     * Any CSS color as the fill, for a category that owns its color, such as a transit line; it replaces the look of
+     * `variant`. The text turns black or white, whichever reads better on it. A status takes a `variant` instead.
+     */
+    color?: string;
   };
+
+function fillStyle(color: string): CSSProperties {
+  return { "--fill-color": color } as CSSProperties;
+}
 
 function Badge({
   density,
@@ -81,6 +90,7 @@ function Badge({
   variant = "default",
   wrap = false,
   tone = "default",
+  color,
   render,
   children,
   ...props
@@ -89,7 +99,12 @@ function Badge({
     defaultTagName: "span",
     props: mergeProps<"span">(
       {
-        className: cn(badgeVariants({ variant, wrap, tone }), className),
+        className: cn(
+          badgeVariants({ variant: color === undefined ? variant : null, wrap, tone }),
+          color !== undefined && "color-fill",
+          className,
+        ),
+        style: color === undefined ? undefined : fillStyle(color),
         children: wrapControlText(children),
       },
       props,

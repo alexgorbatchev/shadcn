@@ -26,6 +26,11 @@ const bubbleVariants = cva(
         default: "max-w-[80%]",
         full: "max-w-full",
       },
+      tail: {
+        false: "",
+        // A corner of the bubble's own color outside its lower edge. The bubble's corner there is square, so they join.
+        true: "after:pointer-events-none after:absolute after:bottom-0 after:size-2 data-[align=start]:after:-start-2 data-[align=start]:after:[clip-path:polygon(100%_0,100%_100%,0_100%)] rtl:data-[align=start]:after:[clip-path:polygon(0_0,100%_100%,0_100%)] data-[align=end]:after:-end-2 data-[align=end]:after:[clip-path:polygon(0_0,100%_100%,0_100%)] rtl:data-[align=end]:after:[clip-path:polygon(100%_0,100%_100%,0_100%)] data-[align=start]:*:data-[slot=bubble-content]:rounded-es-none data-[align=end]:*:data-[slot=bubble-content]:rounded-ee-none",
+      },
       fullWidth: {
         false: "w-fit",
         true: "w-full max-w-full *:data-[slot=bubble-content]:w-full",
@@ -47,19 +52,34 @@ const bubbleVariants = cva(
           "*:data-[slot=bubble-content]:bg-destructive/10 *:data-[slot=bubble-content]:text-destructive [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20",
       },
     },
-    defaultVariants: { variant: "default", maxWidth: "default", fullWidth: false },
+    compoundVariants: [
+      { tail: true, variant: "default", className: "after:bg-primary" },
+      { tail: true, variant: "secondary", className: "after:bg-secondary" },
+      { tail: true, variant: "muted", className: "after:bg-muted" },
+      { tail: true, variant: "tinted", className: "after:bg-primary/10" },
+      { tail: true, variant: "destructive", className: "after:bg-destructive/10" },
+    ],
+    defaultVariants: { variant: "default", maxWidth: "default", fullWidth: false, tail: false },
   },
 );
 
 type BubbleProps = ComponentProps<"div"> &
-  VariantProps<typeof bubbleVariants> &
-  IDensityProps & { align?: "start" | "end" };
+  Omit<VariantProps<typeof bubbleVariants>, "tail"> &
+  IDensityProps & {
+    align?: "start" | "end";
+    /**
+     * Point the bubble at its sender with a tail on its lower corner, on the side it is aligned to. Give it to the last
+     * bubble of a run. An `outline` or `ghost` bubble has no fill to draw it with, so it gets none.
+     */
+    tail?: boolean;
+  };
 
 function Bubble({
   density,
   variant = "default",
   maxWidth = "default",
   fullWidth = false,
+  tail = false,
   align = "start",
   className,
   ...props
@@ -70,7 +90,10 @@ function Bubble({
       data-slot="bubble"
       data-variant={variant}
       data-align={align}
-      className={cn(bubbleVariants({ variant, maxWidth, fullWidth }), className)}
+      className={cn(
+        bubbleVariants({ variant, maxWidth, fullWidth, tail: tail && variant !== "outline" && variant !== "ghost" }),
+        className,
+      )}
       {...props}
     />
   );

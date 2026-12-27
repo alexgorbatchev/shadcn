@@ -28,6 +28,8 @@ const VISUAL_PROPERTY =
 /** The same properties in a `style` object. */
 const VISUAL_STYLE =
   /^(?:color|background|border|boxShadow|outline|opacity|filter|font|letterSpacing|lineHeight|text(?:Decoration|Transform|Shadow)|cursor|fill|stroke|transition|animation)(?:[A-Z]\w*)?$/;
+/** `className`, and the props that reach a part inside a component, such as `contentClassName` and `classNames`. */
+const CLASS_ATTRIBUTE = /^(?:className|\w*ClassNames?|classNames)$/;
 /** Table settings that start like an edge. */
 const LAYOUT_STYLE = /^border(?:Collapse|Spacing)$/;
 
@@ -203,8 +205,9 @@ export const noHandStylingRule: Rule = {
       JSXOpeningElement(node) {
         for (const attribute of node.attributes) {
           if (attribute.type !== "JSXAttribute") continue;
-          const token = attribute.name.name === "className" ? readClasses(attribute.value).find(isVisual) : undefined;
-          const style = token?.utility ?? (attribute.name.name === "style" ? findStyle(attribute.value) : undefined);
+          const attributeName = String(attribute.name.name);
+          const token = CLASS_ATTRIBUTE.test(attributeName) ? readClasses(attribute.value).find(isVisual) : undefined;
+          const style = token?.utility ?? (attributeName === "style" ? findStyle(attribute.value) : undefined);
           if (style === undefined || isDrawing(node.parent)) continue;
           const name = getName(node.name);
           context.report({

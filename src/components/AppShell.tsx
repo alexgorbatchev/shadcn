@@ -32,28 +32,16 @@ import { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle }
 import { ScrollArea } from "./ScrollArea.js";
 import { Button } from "./Button.js";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./Sheet.js";
+import { BAR_CLASS_NAME, hasBadge, TAB_CLASS_NAME, TabBadge, TabLink, type TabBarItem } from "./TabBar.js";
 import { useScrollRestoration } from "../hooks/useScrollRestoration.js";
 import { useScrollViewport } from "../hooks/useScrollViewport.js";
 import { useSidebar } from "../hooks/useSidebar.js";
 import { ScrollViewportContext } from "../scroll-area/ScrollViewportContext.js";
 import { cn } from "../utils/cn.js";
-type AppShellNavigationItem = {
-  id: string;
-  label: string;
-  icon?: ReactNode;
-  active?: boolean;
-  /** A count shown beside the label, such as items that need attention; nothing is shown for 0. */
-  badge?: number;
+type AppShellNavigationItem = TabBarItem & {
   /** A second line for the destination in the phone's More sheet, such as what it holds. */
   description?: string;
-} & (
-  | { href: string; render?: never }
-  | {
-      href?: never;
-      /** A router link element, such as `<Link to="/settings" />`; it owns the destination and navigation. */
-      render: ReactElement;
-    }
-);
+};
 /** Destinations shown together in the sidebar under a heading. */
 type AppShellNavigationGroup = {
   id: string;
@@ -132,24 +120,9 @@ function linkPropsOf(item: AppShellNavigationItem): {
   };
 }
 
-function hasBadge(count: number | undefined): count is number {
-  return count !== undefined && count > 0;
-}
-
 // A modified click opens the destination in another tab or window and leaves this page, and any open sheet, in place.
 function isPlainClick(event: MouseEvent): boolean {
   return !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
-}
-
-const TAB_CLASS_NAME =
-  "relative flex min-h-14 min-w-0 flex-col items-center justify-center gap-1 px-0.5 py-1.5 text-xs text-muted-foreground outline-hidden transition-colors ring-inset ring-focus hover:text-foreground focus-visible:ring-(length:--focus-line) data-active:font-medium data-active:text-primary [&_svg]:size-5 [&_svg]:shrink-0";
-
-function TabBadge({ count }: { count: number }): ReactElement {
-  return (
-    <Badge data-slot="app-shell-tab-badge" className="absolute top-1 start-[calc(50%+0.75rem)] min-w-5 px-1">
-      {count}
-    </Badge>
-  );
 }
 
 type PhoneTabsProps = {
@@ -176,22 +149,10 @@ function PhoneTabs({ items, tabs, moreLabel, moreContent }: PhoneTabsProps): Rea
       aria-label="Primary navigation"
       data-slot="app-shell-tabs"
       data-scroll="none"
-      className="grid shrink-0 auto-cols-[minmax(0,1fr)] grid-flow-col border-t border-border bg-background pb-[env(safe-area-inset-bottom)] md:hidden"
+      className={cn(BAR_CLASS_NAME, "md:hidden")}
     >
       {tabItems.map((item) => (
-        <AnalyticsLink
-          key={item.id}
-          component="AppShell"
-          {...linkPropsOf(item)}
-          data-active={item.active ? "" : undefined}
-          className={TAB_CLASS_NAME}
-        >
-          <span className="flex h-5 shrink-0 items-center" aria-hidden="true">
-            {item.icon}
-          </span>
-          <span className="max-w-full truncate">{item.label}</span>
-          {hasBadge(item.badge) && <TabBadge count={item.badge} />}
-        </AnalyticsLink>
+        <TabLink key={item.id} component="AppShell" item={item} />
       ))}
       <Sheet open={isMoreOpen} onOpenChange={setMoreOpen}>
         <SheetTrigger

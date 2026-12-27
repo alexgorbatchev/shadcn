@@ -6,6 +6,7 @@ import { Toolbar as ToolbarPrimitive } from "@base-ui/react/toolbar";
 import { CheckIcon, MinusIcon } from "lucide-react";
 import { cn } from "../utils/cn.js";
 import { buttonVariants } from "./Button.js";
+import { ColorSwatch } from "./ColorSwatch.js";
 import { Kbd } from "./Kbd.js";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./Tooltip.js";
 
@@ -97,11 +98,7 @@ export function ToolbarToggleChip({
         !hideLabel && "me-control-gap align-[calc(0.5cap-0.375rem)]",
       )}
     >
-      <span
-        data-slot="toolbar-toggle-chip-swatch"
-        className="relative block size-full rounded-sm border border-media-edge"
-        style={{ backgroundColor: swatch }}
-      >
+      <ColorSwatch data-slot="toolbar-toggle-chip-swatch" color={swatch} className="block size-full">
         {/* Pressed and mixed differ from unpressed by more than colour (WCAG 1.4.1). The mark is drawn twice, a wide
             stroke in the page colour under a narrow one in the text colour, so it reads on any swatch. It covers the
             swatch's border box, so it centres on the whole swatch. */}
@@ -117,7 +114,7 @@ export function ToolbarToggleChip({
             <MinusIcon strokeWidth={3} className="col-start-1 row-start-1 size-3 text-foreground" />
           </span>
         )}
-      </span>
+      </ColorSwatch>
     </span>
   );
   const button = (

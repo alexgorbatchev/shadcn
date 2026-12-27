@@ -2,6 +2,7 @@ import { useAnalyticsCallback } from "../../hooks/useAnalyticsCallback.js";
 import type { ChangeEvent, ComponentProps, ReactElement } from "react";
 import type { CalendarProps } from "./types.js";
 import { getCalendarClassNames } from "./getCalendarClassNames.js";
+import { getCalendarMarkProps } from "./getCalendarMarkProps.js";
 import { DayButton, DayPicker, type DropdownProps } from "@daypicker/react";
 import { cn } from "../../utils/cn.js";
 import { buttonVariants } from "../Button.js";
@@ -18,6 +19,9 @@ function Calendar({
   locale,
   formatters,
   components,
+  marks,
+  modifiers,
+  modifiersClassNames,
   ...props
 }: CalendarProps): ReactElement {
   const onDayClick = useAnalyticsCallback("Calendar", analytics, { name: "ui.change-request" }, props.onDayClick);
@@ -43,6 +47,7 @@ function Calendar({
         Dropdown: CalendarDropdown,
         ...components,
       }}
+      {...getCalendarMarkProps({ marks, modifiers, modifiersClassNames })}
       {...props}
       onDayClick={onDayClick}
       onMonthChange={onMonthChange}

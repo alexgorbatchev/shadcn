@@ -11,13 +11,13 @@ const meta: Meta<typeof Text> = {
     docs: {
       description: {
         component:
-          "Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg), `tone` (default, muted, faint, primary, success, warning, destructive), `weight`, and `align`. `truncate` keeps one line with an ellipsis, and `lines` (2 to 6) keeps at most that many lines with one; otherwise long words wrap. Either marks the text with `data-clamp`, which a Kanban card checks before offering its whole text in a tooltip. `tabular` aligns digits. Use `render={<span />}` for inline text, or another element such as `<li />` or `<time />`.",
+          "Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg, and xl, 2xl and 3xl for a figure read at a glance), `tone` (default, muted, faint, primary, success, warning, destructive), `weight`, and `align`. `truncate` keeps one line with an ellipsis, and `lines` (2 to 6) keeps at most that many lines with one; otherwise long words wrap. Either marks the text with `data-clamp`, which a Kanban card checks before offering its whole text in a tooltip. `tabular` aligns digits. `preserveBreaks` keeps the line breaks of text a person typed. Use `render={<span />}` for inline text, or another element such as `<li />` or `<time />`.",
       },
     },
   },
   args: { children: "Members can continue any shared plan." },
   argTypes: {
-    size: { control: "select", options: ["xs", "sm", "base", "lg"] },
+    size: { control: "select", options: ["xs", "sm", "base", "lg", "xl", "2xl", "3xl"] },
     tone: { control: "select", options: ["default", "muted", "faint", "primary", "success", "warning", "destructive"] },
     weight: { control: "select", options: ["normal", "medium", "semibold"] },
     align: { control: "select", options: ["start", "center", "end"] },
@@ -170,5 +170,33 @@ export const WithLeadingAndTrailingIcons: Story = {
       const rect = icon.getBoundingClientRect();
       await expect(Math.abs((rect.top + rect.bottom) / 2 - contentCenter)).toBeLessThanOrEqual(1);
     }
+  },
+};
+
+export const Figure: Story = {
+  render: () => (
+    <p className="flex items-baseline gap-2">
+      <Text render={<span />} size="3xl" weight="semibold" tabular>
+        4m
+      </Text>
+      <Text render={<span />} size="sm" tone="muted">
+        10:42
+      </Text>
+    </p>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const figure = getComputedStyle(canvas.getByText("4m"));
+    await expect(Number.parseFloat(figure.fontSize)).toBeGreaterThanOrEqual(28);
+    await expect(figure.fontVariantNumeric).toBe("tabular-nums");
+  },
+};
+
+export const TypedLineBreaks: Story = {
+  args: { preserveBreaks: true, children: "Bring a coat.\nDoors open at 7." },
+  play: async ({ canvasElement }) => {
+    const text = within(canvasElement).getByText(/Bring a coat/);
+    const lineHeight = Number.parseFloat(getComputedStyle(text).lineHeight);
+    await expect(text.getBoundingClientRect().height).toBeGreaterThan(lineHeight * 1.5);
   },
 };

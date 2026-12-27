@@ -56,6 +56,8 @@
   --color-sidebar-ring: var(--sidebar-ring, var(--ring));
   --font-sans: var(--ag-font);
   --font-mono: var(--ag-font-mono);
+  /* Titles read like the text around them unless an app sets --ag-font-heading. */
+  --font-heading: var(--ag-font-heading, inherit);
   --text-xs: var(--ag-text-xs);
   --text-sm: var(--ag-control-text);
   --text-base: var(--ag-text);
@@ -1552,6 +1554,19 @@
    (g, j, p, q, y) and tall ascenders are not sliced off at the trimmed box edges.
    When paired with multi-line clamping (which requires overflow: hidden), keep the bottom edge at text so the final
    clamped line's descenders stay inside the box while line 1 still aligns to cap-height. */
+/*
+ * A fill in `--fill-color`, a color that comes from data, with black or white text, whichever reads better on it. Both
+ * contrast alike on a fill of 17.9% luminance (`y`): a lighter fill gets black text and a darker one white, so the text
+ * always keeps at least 4.5:1.
+ */
+@utility color-fill {
+  background-color: var(--fill-color);
+  color: color(
+    from var(--fill-color) xyz-d65 calc(0.9505 * clamp(0, (0.179 - y) * 1000, 1)) clamp(0, (0.179 - y) * 1000, 1)
+      calc(1.089 * clamp(0, (0.179 - y) * 1000, 1))
+  );
+}
+
 @utility text-trim-cap {
   text-box: trim-both cap alphabetic;
 

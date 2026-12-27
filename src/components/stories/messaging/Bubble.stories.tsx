@@ -25,6 +25,7 @@ const meta: Meta<typeof Bubble> = {
     },
     align: { control: "select", options: ["start", "end"] },
     fullWidth: { control: "boolean" },
+    tail: { control: "boolean" },
   },
   render: (args) => (
     <div className="flex w-80 flex-col">
@@ -732,5 +733,32 @@ export const TypesetStreaming: Story = {
     await expect(second.getBoundingClientRect().toJSON()).toEqual(before.second);
     await expect(getComputedStyle(second).marginBlockEnd).toBe(before.margin);
     await expect(getComputedStyle(cell).borderTopWidth).toBe(before.border);
+  },
+};
+
+/** The last bubble of a run points at its sender. The tail is on the outer lower corner, in the bubble's own color. */
+export const Tail: Story = {
+  render: () => (
+    <BubbleGroup className="w-80 px-3">
+      <Bubble variant="muted" tail data-testid="theirs">
+        <BubbleContent>Are you coming tonight?</BubbleContent>
+      </Bubble>
+      <Bubble align="end" data-testid="first">
+        <BubbleContent>Yes!</BubbleContent>
+      </Bubble>
+      <Bubble align="end" tail data-testid="mine">
+        <BubbleContent>Leaving in ten minutes.</BubbleContent>
+      </Bubble>
+    </BubbleGroup>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const tailOf = (id: string): CSSStyleDeclaration => getComputedStyle(canvas.getByTestId(id), "::after");
+    const fillOf = (id: string): string =>
+      getComputedStyle(canvas.getByTestId(id).querySelector("[data-slot=bubble-content]")!).backgroundColor;
+    await expect(tailOf("first").content).toBe("none");
+    for (const id of ["mine", "theirs"]) await expect(tailOf(id).backgroundColor).toBe(fillOf(id));
+    await expect(tailOf("mine").right).toBe("-8px");
+    await expect(tailOf("theirs").left).toBe("-8px");
   },
 };

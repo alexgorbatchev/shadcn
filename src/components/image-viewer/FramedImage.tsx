@@ -18,6 +18,11 @@ const framedImageVariants = cva(
         intrinsic: "h-auto max-h-[70vh] w-auto max-w-full self-start",
         /** Fills its container's width, as in a grid of thumbnails. */
         fill: "block h-auto w-full",
+        /**
+         * As large as fits the width and height of its container, which needs a height of its own. The edge stays on the
+         * image, not on the space beside it. An image smaller than the container keeps its own size.
+         */
+        contain: "block h-auto max-h-full w-auto max-w-full",
       },
     },
     defaultVariants: { size: "intrinsic" },

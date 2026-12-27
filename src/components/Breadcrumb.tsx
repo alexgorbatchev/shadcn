@@ -17,7 +17,10 @@ function Breadcrumb({ density, className, ...props }: BreadcrumbProps): ReactEle
   );
 }
 
-const LIST_SIZE_CLASSES: Record<HeadingSize, string> = {
+/** A trail has no landing page title to match. */
+type BreadcrumbListSize = Exclude<HeadingSize, "display">;
+
+const LIST_SIZE_CLASSES: Record<BreadcrumbListSize, string> = {
   sm: "text-sm leading-6",
   base: "text-base leading-6",
   lg: "text-lg leading-7",
@@ -29,7 +32,7 @@ const LIST_SIZE_CLASSES: Record<HeadingSize, string> = {
 type BreadcrumbListProps = ComponentProps<"ol"> &
   IDensityProps & {
     /** Text size of the trail. Defaults to `sm`; set to match `Heading` when the final step is an inline page title. */
-    size?: HeadingSize;
+    size?: BreadcrumbListSize;
     /**
      * `wrap` (the default) lets a long path break onto more lines. `truncate` keeps the path on one line: the longest
      * steps give up width first and end in an ellipsis, and the last step, the current page, is cut only when nothing else

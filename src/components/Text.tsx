@@ -7,7 +7,7 @@ import { cn } from "../utils/cn.js";
 import type { IconSlotLine } from "./IconSlot.js";
 import { GAP_CLASSES, hasEnhancer, IconTextParts, type IconTextAlign, type IconTextGap } from "./IconText.js";
 
-type TextSize = "xs" | "sm" | "base" | "lg";
+type TextSize = "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl";
 type TextTone = "default" | "muted" | "faint" | "primary" | "success" | "warning" | "destructive";
 type TextWeight = "normal" | "medium" | "semibold";
 type TextLines = 2 | 3 | 4 | 5 | 6;
@@ -17,6 +17,10 @@ const SIZE_CLASSES: Record<TextSize, string> = {
   sm: "text-sm",
   base: "text-base",
   lg: "text-lg",
+  /** Display sizes for a figure read at a glance, such as a countdown. */
+  xl: "text-xl",
+  "2xl": "text-2xl tracking-tight",
+  "3xl": "text-3xl tracking-tight",
 };
 const TONE_CLASSES: Record<TextTone, string> = {
   default: "text-foreground",
@@ -60,6 +64,8 @@ type TextProps = useRender.ComponentProps<"p", TextState> &
      * assistive technology and copying. Ignored with `truncate`.
      */
     lines?: TextLines;
+    /** Keep the line breaks and spaces of text a person typed, such as a note or a description. */
+    preserveBreaks?: boolean;
     /** Use equal-width digits for aligned numbers. */
     tabular?: boolean;
     /** Leading icon or visual optically aligned with the text. */
@@ -88,6 +94,7 @@ function Text({
   align = "start",
   truncate = false,
   lines,
+  preserveBreaks = false,
   tabular = false,
   startEnhancer,
   endEnhancer,
@@ -112,6 +119,7 @@ function Text({
           TONE_CLASSES[tone],
           WEIGHT_CLASSES[weight],
           ALIGN_CLASSES[align],
+          preserveBreaks && !truncate && "whitespace-pre-wrap",
           tabular && "tabular-nums",
           withEnhancers
             ? [

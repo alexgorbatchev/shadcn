@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, userEvent, within } from "storybook/test";
+import { CardTitle } from "../../Card";
 import { Heading } from "../../Heading";
 
 const meta: Meta<typeof Heading> = {
@@ -10,14 +12,14 @@ const meta: Meta<typeof Heading> = {
     docs: {
       description: {
         component:
-          'Heading renders `h1`–`h6` from the required `level` so the document outline stays correct, while `size` (sm, base, lg, xl, and the display sizes 2xl and 3xl for a page\'s own title) sets the visual size independently. Sizes default by level: 1 xl, 2 lg, 3 base, 4–6 sm. `truncate` keeps one line. `tone="destructive"` colours a heading whose section needs attention, such as an unanswered required question after a failed submit; give it an accessible description too, because colour alone carries no meaning.',
+          'Heading renders `h1`–`h6` from the required `level` so the document outline stays correct, while `size` (sm, base, lg, xl, the sizes 2xl and 3xl for a page\'s own title, and `display` for the one large line of a landing page, which grows with the window) sets the visual size independently. Sizes default by level: 1 xl, 2 lg, 3 base, 4–6 sm. `truncate` keeps one line. An app gives every title its own typeface by setting `--ag-font-heading`. `tone="destructive"` colours a heading whose section needs attention, such as an unanswered required question after a failed submit; give it an accessible description too, because colour alone carries no meaning.',
       },
     },
   },
   args: { level: 2, children: "Upcoming" },
   argTypes: {
     level: { control: "select", options: [1, 2, 3, 4, 5, 6] },
-    size: { control: "select", options: ["sm", "base", "lg", "xl", "2xl", "3xl"] },
+    size: { control: "select", options: ["sm", "base", "lg", "xl", "2xl", "3xl", "display"] },
     tone: { control: "inline-radio", options: ["default", "destructive"] },
   },
 };
@@ -155,5 +157,41 @@ export const ProgrammaticFocus: Story = {
     const style = getComputedStyle(heading);
     await expect(style.outlineStyle).toBe("none");
     await expect(style.boxShadow).toBe("none");
+  },
+};
+
+export const Display: Story = {
+  render: () => (
+    <Heading level={1} size="display">
+      Make a night <em>of it.</em>
+    </Heading>
+  ),
+  play: async ({ canvasElement }) => {
+    const title = within(canvasElement).getByRole("heading", { name: "Make a night of it.", level: 1 });
+    await expect(Number.parseFloat(getComputedStyle(title).fontSize)).toBeGreaterThanOrEqual(56);
+    await expect(getComputedStyle(title.querySelector("em")!).color).not.toBe(getComputedStyle(title).color);
+  },
+};
+
+export const OwnTypeface: Story = {
+  render: () => (
+    <>
+      <div style={{ "--ag-font-heading": "Georgia, serif" } as CSSProperties}>
+        <Heading level={2}>In the heading typeface</Heading>
+        <CardTitle>A card title follows</CardTitle>
+      </div>
+      <div className="font-mono">
+        <Heading level={2}>Like the text around it</Heading>
+      </div>
+    </>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const inherited = canvas.getByRole("heading", { name: "Like the text around it" });
+    await expect(getComputedStyle(canvas.getByRole("heading", { name: "In the heading typeface" })).fontFamily).toBe(
+      "Georgia, serif",
+    );
+    await expect(getComputedStyle(canvas.getByText("A card title follows")).fontFamily).toBe("Georgia, serif");
+    await expect(getComputedStyle(inherited).fontFamily).toBe(getComputedStyle(inherited.parentElement!).fontFamily);
   },
 };

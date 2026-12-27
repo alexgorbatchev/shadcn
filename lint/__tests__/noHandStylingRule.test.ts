@@ -20,6 +20,10 @@ tester.run("no-hand-styling", noHandStylingRule, {
     ["a class handed in from outside", `<div className={cn("flex", className)} />`],
     ["a place worked out at run time", `<div style={{ left: x, top: y, "--gutter": gutter }} />`],
     ["a drawing", `<svg className="text-primary"><path className="fill-current stroke-2" /></svg>`],
+    [
+      "a layout class for a part inside a component",
+      `<Dialog contentClassName="max-w-lg" classNames={{ body: "p-4" }} />`,
+    ],
     ["an attribute that only names a style", `<Card tone="border" title="shadow-lg" />`],
   ]
     .map(([name, code]) => ({ name, code: `const view = ${code};` }))
@@ -71,6 +75,24 @@ tester.run("no-hand-styling", noHandStylingRule, {
     .concat(
       [
         ["a component", `const view = <Button className="bg-primary" />;`, "bg-primary", "Button"],
+        [
+          "a class for a part inside a component",
+          `const view = <Field labelClassName="uppercase" />;`,
+          "uppercase",
+          "Field",
+        ],
+        [
+          "classes by part",
+          `const view = <Dialog classNames={{ header: "p-2", title: "text-lg" }} />;`,
+          "text-lg",
+          "Dialog",
+        ],
+        [
+          "classes by state",
+          `const view = <Calendar modifiersClassNames={{ booked: "[&>button]:line-through" }} />;`,
+          "line-through",
+          "Calendar",
+        ],
         ["a part of a component", `const view = <Menu.Item className="text-xs" />;`, "text-xs", "Menu.Item"],
       ].map(([name, code, style, component]) => ({
         name,
