@@ -22,15 +22,15 @@ import {
   CollapsibleContent2
 } from "./chunk-1fssn8bp.js";
 import {
-  disclosureTrigger
-} from "./chunk-0xcz6fc4.js";
-import {
   take
 } from "./chunk-v8ks0cfq.js";
 import {
   collapsePanel,
   mono
 } from "./chunk-fw9zexth.js";
+import {
+  disclosureTrigger
+} from "./chunk-0xcz6fc4.js";
 
 // src/components/assistant-ui/elements/ReasoningPanel.tsx
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";

@@ -117,6 +117,7 @@ import {
   NavigationMenuPositioner2,
   NavigationMenuLink2,
   NavigationMenuIndicator2,
+  toast2,
   ToastProvider2,
   ToastPortal2,
   ToastViewport2,
@@ -126,6 +127,7 @@ import {
   ToastDescription2,
   ToastAction2,
   ToastClose2,
+  ToastFooter2,
   ToastToaster2,
   createToastManager2,
   useToastManager2,
@@ -210,7 +212,7 @@ import {
   formatDuration2,
   formatBytes2,
   SelectionAction2
-} from "./chunk-e03a5e3m.js";
+} from "./chunk-erwavd92.js";
 import {
   useCopy2,
   CopyButton2
@@ -1017,6 +1019,7 @@ export {
   ToastClose2 as ToastClose,
   ToastContent2 as ToastContent,
   ToastDescription2 as ToastDescription,
+  ToastFooter2 as ToastFooter,
   ToastPortal2 as ToastPortal,
   ToastProvider2 as ToastProvider,
   ToastTitle2 as ToastTitle,
@@ -1060,6 +1063,7 @@ export {
   quoteVariants2 as quoteVariants,
   statusDotVariants2 as statusDotVariants,
   tabsListVariants2 as tabsListVariants,
+  toast2 as toast,
   toggleVariants2 as toggleVariants,
   useComboboxAnchor2 as useComboboxAnchor,
   useCopy2 as useCopy,

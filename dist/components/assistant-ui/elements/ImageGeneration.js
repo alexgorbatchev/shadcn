@@ -11,7 +11,7 @@ import"../../../chunk-ae7p6eka.js";
 import"../../../chunk-97pmbnj9.js";
 import {
   ImageGeneration2
-} from "../../../chunk-2hnnedcw.js";
+} from "../../../chunk-pp5gdexz.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   ImageGeneration2 as ImageGeneration

@@ -18,7 +18,7 @@ import {
 } from "./chunk-6a7mjjx1.js";
 import {
   Thread2
-} from "./chunk-sevdw1je.js";
+} from "./chunk-y25w2x2z.js";
 
 // src/components/assistant-ui/native/AssistantSidebar.tsx
 import { ArrowLeftIcon, MessageSquareIcon } from "lucide-react";

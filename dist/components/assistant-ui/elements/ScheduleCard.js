@@ -8,7 +8,7 @@ import"../../../chunk-ae7p6eka.js";
 import"../../../chunk-jtapdk6e.js";
 import {
   ScheduleCard2
-} from "../../../chunk-kc3bbqk6.js";
+} from "../../../chunk-s2qr6wcz.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   ScheduleCard2 as ScheduleCard

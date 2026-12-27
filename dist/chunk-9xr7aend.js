@@ -12,7 +12,7 @@ import {
 } from "./chunk-2qb0k319.js";
 import {
   VideoPlayer2
-} from "./chunk-s2wnghce.js";
+} from "./chunk-ajs7m4pp.js";
 import {
   IconSlot2
 } from "./chunk-fsemjvmp.js";

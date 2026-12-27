@@ -12,7 +12,7 @@ import"../../../chunk-fsemjvmp.js";
 import"../../../chunk-tk50g5wd.js";
 import {
   ComposerAttachmentChip2
-} from "../../../chunk-crez93wh.js";
+} from "../../../chunk-bqbx4jqm.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   ComposerAttachmentChip2 as ComposerAttachmentChip

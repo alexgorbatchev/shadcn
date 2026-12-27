@@ -422,7 +422,6 @@ Generated from the public package exports and Storybook sources.
 - [PageMessage](./llms/components/feedback/PageMessage.md): A full-page message for unavailable, empty, or disconnected application screens.
 - [Progress](./llms/components/feedback/Progress.md)
 - [Skeleton](./llms/components/feedback/Skeleton.md)
-- [Sonner](./llms/components/feedback/Sonner.md)
 - [Spinner](./llms/components/feedback/Spinner.md)
 - [Toast](./llms/components/feedback/Toast.md)
 

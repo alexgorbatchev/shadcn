@@ -113,7 +113,8 @@ export { Drawer, DrawerPortal, DrawerOverlay, DrawerSwipeHandle, DrawerTrigger, 
 export { ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuGroup, ContextMenuPortal, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuRadioGroup, } from "./components/ContextMenu.js";
 export { Menubar, MenubarPortal, MenubarMenu, MenubarTrigger, MenubarContent, MenubarGroup, MenubarSeparator, MenubarLabel, MenubarItem, MenubarShortcut, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarSub, MenubarSubTrigger, MenubarSubContent, } from "./components/Menubar.js";
 export { NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle, NavigationMenuPositioner, } from "./components/NavigationMenu.js";
-export { Toast, ToastToaster, ToastProvider, ToastPortal, ToastViewport, ToastContent, ToastTitle, ToastDescription, ToastAction, ToastClose, createToastManager, } from "./components/Toast.js";
+export { Toast, ToastToaster, ToastProvider, ToastPortal, ToastViewport, ToastContent, ToastFooter, ToastTitle, ToastDescription, ToastAction, ToastClose, createToastManager, toast, } from "./components/Toast.js";
+export type { IToastActionConfig, IToastOffset, IToastOptions, IToastPromiseOptions, IToastToasterProps, IToastUpdateOptions, ToastOffset, ToastPosition, ToastType, } from "./components/Toast.js";
 export { useToastManager } from "./hooks/useToastManager.js";
 export { Marker, MarkerIcon, MarkerContent, markerVariants } from "./components/Marker.js";
 export { Bubble, BubbleGroup, BubbleContent, BubbleReactions } from "./components/Bubble.js";

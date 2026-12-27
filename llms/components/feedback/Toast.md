@@ -8,7 +8,7 @@ Source: src/components/stories/feedback/Toast.stories.tsx
 ## Public imports
 
 ```tsx
-import { Button, DirectionProvider, Toast, ToastContent, ToastTitle, ToastDescription, ToastAction, ToastClose, ToastPortal, ToastProvider, ToastToaster, ToastViewport, createToastManager, useToastManager } from "@alexgorbatchev/shadcn";
+import { Button, DirectionProvider, Toast, ToastContent, ToastFooter, ToastTitle, ToastDescription, ToastAction, ToastClose, ToastPortal, ToastProvider, ToastToaster, ToastViewport, createToastManager, toast, useToastManager } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -57,11 +57,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<DirectionProvider direction="rtl">
-      <ToastToaster timeout={0}>
-        <ToastButton />
-      </ToastToaster>
-    </DirectionProvider>)
+    render: function Render() {
+        const [manager] = useState(() => createToastManager());
+        return (<DirectionProvider direction="rtl">
+        <ToastToaster toastManager={manager} timeout={0}>
+          <ToastButton />
+        </ToastToaster>
+      </DirectionProvider>);
+    }
 }
 ```
 
@@ -298,5 +301,108 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => <UploadToast />
+}
+```
+
+### Imperative
+
+```tsx
+{
+    render: function Render() {
+        const [status, setStatus] = useState("");
+        return (<ToastToaster timeout={0}>
+        <div className="flex flex-wrap gap-control-gap">
+          <Button onClick={() => {
+                const id = toast.loading("Syncing", { description: "Checking remote changes." });
+                setStatus(id);
+            }}>
+            <LoaderIcon data-icon="inline-start"/>
+            Start sync
+          </Button>
+          <Button variant="outline" onClick={() => {
+                if (status) {
+                    toast.update(status, { title: "Synced", description: "All items are up to date.", type: "success" });
+                }
+            }}>
+            <CheckIcon data-icon="inline-start"/>
+            Finish sync
+          </Button>
+          <Button variant="outline" onClick={() => {
+                toast.info("Notice", { description: "Background job queued." });
+                toast.warning("Disk space low");
+                toast.error("Sync failed", { description: "Check network connection." });
+            }}>
+            <InfoIcon data-icon="inline-start"/>
+            Show statuses
+          </Button>
+          <Button variant="outline" onClick={() => toast.dismiss()}>
+            <XIcon data-icon="inline-start"/>
+            Dismiss all
+          </Button>
+        </div>
+      </ToastToaster>);
+    }
+}
+```
+
+### FooterActions
+
+```tsx
+{
+    render: function Render() {
+        const [outcome, setOutcome] = useState("");
+        return (<ToastToaster position="bottom-left" closeButton={false} limit={3} timeout={0}>
+        <div className="flex flex-wrap gap-control-gap">
+          <Button onClick={() => {
+                toast("Archived Cross-box project selection · deleted permanently on Jan 26, 2027", {
+                    action: {
+                        label: (<>
+                      <Undo2Icon data-icon="inline-start" aria-hidden="true"/>
+                      Undo
+                    </>),
+                        onClick: () => setOutcome("Undone"),
+                    },
+                });
+                toast.success("Project archived", {
+                    description: "It will be permanently deleted in 30 days unless you restore it.",
+                    closeButton: true,
+                    cancel: {
+                        label: "View archive",
+                        onClick: () => setOutcome("Viewed"),
+                    },
+                    action: {
+                        label: (<>
+                      <Undo2Icon data-icon="inline-start" aria-hidden="true"/>
+                      Restore
+                    </>),
+                        onClick: () => setOutcome("Restored"),
+                    },
+                });
+            }}>
+            <Trash2Icon data-icon="inline-start"/>
+            Archive pages
+          </Button>
+          <output aria-label="Action outcome" className="text-sm text-muted-foreground empty:hidden">
+            {outcome}
+          </output>
+        </div>
+      </ToastToaster>);
+    }
+}
+```
+
+### SilentRegion
+
+```tsx
+{
+    render: function Render() {
+        const [manager] = useState(() => createToastManager());
+        return (<ToastToaster toastManager={manager} live={false} label="Notifications" position="top-left" offset={{ left: 24, top: 24 }} mobileOffset={16} timeout={0}>
+        <Button onClick={() => manager.add({ title: "Silent update" })}>
+          <BellIcon data-icon="inline-start"/>
+          Show silent toast
+        </Button>
+      </ToastToaster>);
+    }
 }
 ```

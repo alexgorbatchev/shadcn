@@ -14,7 +14,7 @@ import"../../../chunk-ae7p6eka.js";
 import"../../../chunk-jtapdk6e.js";
 import {
   ApprovalCard2
-} from "../../../chunk-mpmypjv0.js";
+} from "../../../chunk-17hthty3.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   ApprovalCard2 as ApprovalCard

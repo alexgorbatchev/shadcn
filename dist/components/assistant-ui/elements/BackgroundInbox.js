@@ -12,7 +12,7 @@ import"../../../chunk-ae7p6eka.js";
 import"../../../chunk-jtapdk6e.js";
 import {
   BackgroundInbox2
-} from "../../../chunk-85xn6ndp.js";
+} from "../../../chunk-2brk2dgv.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   BackgroundInbox2 as BackgroundInbox

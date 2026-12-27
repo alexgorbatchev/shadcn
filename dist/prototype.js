@@ -2133,10 +2133,6 @@ var package_default = {
       types: "./dist/components/text-diff/index.d.ts",
       import: "./dist/components/text-diff/index.js"
     },
-    "./sonner": {
-      types: "./dist/components/sonner/index.d.ts",
-      import: "./dist/components/sonner/index.js"
-    },
     "./input-otp": {
       types: "./dist/components/input-otp/index.d.ts",
       import: "./dist/components/input-otp/index.js"
@@ -3232,7 +3228,6 @@ var package_default = {
     recharts: "3.11.3",
     "remark-gfm": "^4.0.1",
     shiki: "^4.8.2",
-    sonner: "2.0.8",
     storybook: "^11.1.0",
     "storybook-react-rsbuild": "4.1.0",
     "strip-ansi": "8.0.0",
@@ -3303,7 +3298,6 @@ var package_default = {
     recharts: "3.11.3",
     "remark-gfm": "^4.0.1",
     shiki: "^4.8.2",
-    sonner: "2.0.8",
     "strip-ansi": "8.0.0",
     "tailwind-merge": "^3.7.3",
     "tw-animate-css": "^1.5.0",
@@ -3473,9 +3467,6 @@ var package_default = {
     "lucide-react": {
       optional: true
     },
-    sonner: {
-      optional: true
-    },
     "tailwind-merge": {
       optional: true
     },
@@ -3489,7 +3480,6 @@ var package_default = {
   packageManager: "bun@1.5.0",
   patchedDependencies: {
     "@shadcn/react@0.3.1": "patches/@shadcn%2Freact@0.3.1.patch",
-    "sonner@2.0.8": "patches/sonner@2.0.8.patch",
     "input-otp@1.5.0": "patches/input-otp@1.5.0.patch",
     "uncontrollable@7.2.1": "patches/uncontrollable@7.2.1.patch",
     "storybook@11.1.0": "patches/storybook@11.1.0.patch",

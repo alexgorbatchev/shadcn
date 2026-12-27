@@ -13,7 +13,7 @@ import"../../../chunk-f91rz16t.js";
 import"../../../chunk-bjkh6cbz.js";
 import {
   VoiceControl2
-} from "../../../chunk-hp7spktt.js";
+} from "../../../chunk-jmg3z68r.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   VoiceControl2 as VoiceControl

@@ -13,7 +13,7 @@ import"../../../chunk-ae7p6eka.js";
 import"../../../chunk-jtapdk6e.js";
 import {
   TodoList2
-} from "../../../chunk-0qe2pkcp.js";
+} from "../../../chunk-4qdvfk9j.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   TodoList2 as TodoList

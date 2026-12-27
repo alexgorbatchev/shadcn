@@ -22,13 +22,13 @@ import {
   SwapLabel2
 } from "./chunk-3ygzenyw.js";
 import {
-  disclosureTrigger
-} from "./chunk-0xcz6fc4.js";
-import {
   field,
   collapsePanel,
   mono
 } from "./chunk-fw9zexth.js";
+import {
+  disclosureTrigger
+} from "./chunk-0xcz6fc4.js";
 
 // src/components/assistant-ui/elements/ToolCall.tsx
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
