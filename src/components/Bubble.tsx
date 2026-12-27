@@ -47,7 +47,7 @@ const bubbleVariants = cva(
         outline:
           "*:data-[slot=bubble-content]:border-border *:data-[slot=bubble-content]:bg-background [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground",
         ghost:
-          "border-none *:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground",
+          "*:data-[slot=bubble-content]:rounded-none *:data-[slot=bubble-content]:bg-transparent *:data-[slot=bubble-content]:p-0 [&>[data-slot=bubble-content]:is(button,a):hover]:bg-muted [&>[data-slot=bubble-content]:is(button,a):hover]:text-foreground",
         destructive:
           "*:data-[slot=bubble-content]:bg-destructive/10 *:data-[slot=bubble-content]:text-destructive [&>[data-slot=bubble-content]:is(button,a):hover]:bg-destructive/20",
       },
@@ -120,11 +120,16 @@ function BubbleContent({ density, className, render, ...props }: BubbleContentPr
 }
 
 const bubbleReactionsVariants = cva(
-  "absolute z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-sm border border-border bg-muted px-1.5 py-0.5 text-sm ring-2 ring-card has-[button]:p-0",
+  // Part of the layout, so whatever follows the bubble stays clear of it. The margin takes back the bubble's own gap
+  // and laps the reactions over the content's edge.
+  "relative z-10 flex w-fit shrink-0 items-center justify-center gap-1 rounded-sm border border-border bg-muted px-1.5 py-0.5 text-sm ring-2 ring-card has-[button]:p-0",
   {
     variants: {
-      side: { top: "top-0 -translate-y-3/4", bottom: "bottom-0 translate-y-3/4" },
-      align: { start: "start-3", end: "end-3" },
+      side: {
+        top: "order-first -mb-[calc(--spacing(1)+var(--ag-control-gap))]",
+        bottom: "order-last -mt-[calc(--spacing(1)+var(--ag-control-gap))]",
+      },
+      align: { start: "ms-3 self-start", end: "me-3 self-end" },
     },
     defaultVariants: { side: "bottom", align: "end" },
   },
