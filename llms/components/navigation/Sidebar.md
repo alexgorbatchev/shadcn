@@ -240,6 +240,46 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### IconRailOverflow
+
+```tsx
+{
+    render: () => (<SidebarProvider defaultOpen={false} className="relative h-80 min-h-0" data-scroll="none">
+      <Sidebar aria-label="Long navigation" collapsible="icon" position="container">
+        <SidebarContent>
+          {railGroups.map((group) => (<SidebarGroup key={group}>
+              <SidebarGroupLabel>{group}</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {[1, 2, 3, 4, 5].map((index) => (<SidebarMenuItem key={index}>
+                      <SidebarMenuButton tooltip={`${group} ${index}`}>
+                        <FileIcon aria-hidden/>
+                        <span>{`${group} ${index}`}</span>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>))}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>))}
+        </SidebarContent>
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton tooltip="Settings">
+                <SettingsIcon aria-hidden/>
+                <span>Settings</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+          <SidebarTrigger />
+        </SidebarFooter>
+      </Sidebar>
+      <SidebarInset className="p-panel">
+        <p>The collapsed rail scrolls when its menu is taller than the sidebar.</p>
+      </SidebarInset>
+    </SidebarProvider>)
+}
+```
+
 ### Floating
 
 ```tsx

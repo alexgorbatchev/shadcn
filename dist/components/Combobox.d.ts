@@ -1,6 +1,6 @@
 import type { IAnalyticsProps } from "../analytics/types.js";
 import type { IDensityProps } from "../density/types.js";
-import type { ComponentPropsWithRef, ReactElement } from "react";
+import { type ComponentPropsWithRef, type ReactElement } from "react";
 import { Combobox as ComboboxPrimitive } from "@base-ui/react/combobox";
 declare function Combobox<Value, Multiple extends boolean | undefined = false, Item = Value>({ analytics, ...props }: ComboboxPrimitive.Root.Props<Value, Multiple, Item> & IAnalyticsProps): ReactElement;
 declare function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props): ReactElement;

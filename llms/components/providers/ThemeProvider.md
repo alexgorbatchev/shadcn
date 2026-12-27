@@ -28,6 +28,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   children: ReactNode;
   controlledTheme?: Pick<IThemeContextValue, "theme" | "setTheme">;
   defaultTheme?: TernaryDarkMode;
+  // How controls show keyboard focus: a thin neutral edge, or with `bold` the preset's coloured ring.
+  focusRing?: FocusRing;
   forcedTheme?: ResolvedTheme;
   preset?: "default" | "monokai" | "nord" | "tokyo-night" | "shadcn" | "blueprint" | "bottle" | "aubergine" | "walnut" | "signal";
   storageKey?: string;

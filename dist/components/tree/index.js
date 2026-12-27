@@ -16,14 +16,14 @@ import {
   Tooltip2,
   TooltipContent2,
   Button2
-} from "../../chunk-yscdz662.js";
+} from "../../chunk-4qx0c2jr.js";
 import"../../chunk-gthhk560.js";
-import"../../chunk-matp54pw.js";
-import"../../chunk-15kgb7k8.js";
-import"../../chunk-pwpq40nx.js";
+import"../../chunk-egzwdh32.js";
+import"../../chunk-6sf3hmc9.js";
+import"../../chunk-embjdrp1.js";
 import {
   SearchField2
-} from "../../chunk-pcs2zrxg.js";
+} from "../../chunk-nxpfs1kd.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -227,7 +227,7 @@ function TreeItem({
     props: mergeProps({
       ...nativeProps,
       ref: undefined,
-      className: cn2("-mx-1 -my-1 flex min-w-0 flex-1 items-center gap-2 self-stretch rounded-sm px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"),
+      className: cn2("-mx-1 -my-1 flex min-w-0 flex-1 items-center gap-2 self-stretch rounded-sm px-1 py-1 outline-none focus-visible:ring-(length:--focus-line) focus-visible:ring-focus focus-visible:ring-inset"),
       children: label,
       onFocus: () => item.setFocused(),
       onClick: (event) => {
@@ -283,7 +283,7 @@ function TreeItem({
       style: {
         paddingInlineStart: `${item.getItemMeta().level * (item.getTree().getConfig().indent ?? DEFAULT_INDENT) + 8}px`
       },
-      className: cn2("relative flex min-h-control min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11", isAriaDisabled ? "cursor-not-allowed focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:outline-solid" : "hover:bg-accent focus-visible:border-ring focus-visible:ring-1 focus-visible:ring-ring focus-visible:ring-inset", (isSelected || isDropTarget || isInsideTarget) && (selectionStyle === "accent" && isSelected ? "border-primary bg-muted/60 font-medium text-foreground" : "bg-accent text-accent-foreground"), isSelected && "forced-colors:bg-[Highlight] forced-colors:hover:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none forced-colors:[&_*]:text-[HighlightText]", tone === "warning" && "before:pointer-events-none before:absolute before:inset-y-1 before:start-0 before:w-0.5 before:rounded-full before:bg-warning", isDimmed && cn2("group/tree-item text-muted-foreground", !isAriaDisabled && "hover:text-foreground focus-within:text-foreground")),
+      className: cn2("relative flex min-h-control min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11", isAriaDisabled ? "cursor-not-allowed focus-visible:outline-(length:--focus-line) focus-visible:-outline-offset-2 focus-visible:outline-focus focus-visible:outline-solid" : "hover:bg-accent focus-visible:border-focus focus-visible:ring-(length:--focus-extra) focus-visible:ring-focus focus-visible:ring-inset", (isSelected || isDropTarget || isInsideTarget) && (selectionStyle === "accent" && isSelected ? "border-primary bg-muted/60 font-medium text-foreground" : "bg-accent text-accent-foreground"), isSelected && "forced-colors:bg-[Highlight] forced-colors:hover:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none forced-colors:[&_*]:text-[HighlightText]", tone === "warning" && "before:pointer-events-none before:absolute before:inset-y-1 before:start-0 before:w-0.5 before:rounded-full before:bg-warning", isDimmed && cn2("group/tree-item text-muted-foreground", !isAriaDisabled && "hover:text-foreground focus-within:text-foreground")),
       children: /* @__PURE__ */ jsxs(Fragment, {
         children: [
           item.isFolder() && expandOn === "disclosure" ? /* @__PURE__ */ jsx(Button2, {

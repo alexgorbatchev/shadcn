@@ -10,7 +10,7 @@ import {
   TooltipTrigger2,
   TooltipContent2,
   Button2
-} from "../../chunk-yscdz662.js";
+} from "../../chunk-4qx0c2jr.js";
 import {
   formatShortcut2,
   foldText,
@@ -30,7 +30,7 @@ import {
   ShortcutHint2
 } from "../../chunk-ct1srwqv.js";
 import"../../chunk-0be540y0.js";
-import"../../chunk-np94mjw0.js";
+import"../../chunk-39ym64ta.js";
 import {
   MenuItem2,
   MenuSub2,
@@ -42,7 +42,7 @@ import {
   MenuEmpty2,
   MenuSeparator2,
   MenuShortcut2
-} from "../../chunk-edv4f3zg.js";
+} from "../../chunk-a91a2xpk.js";
 import"../../chunk-fsemjvmp.js";
 import"../../chunk-gtnw2a5n.js";
 import {
@@ -50,11 +50,11 @@ import {
 } from "../../chunk-p9p2zqfh.js";
 import {
   ConfirmationDialog2
-} from "../../chunk-71j83e37.js";
+} from "../../chunk-79t4dn8v.js";
 import"../../chunk-yjtb6yvb.js";
 import {
   ScrollArea2
-} from "../../chunk-fefyfnqp.js";
+} from "../../chunk-1cfsr3k6.js";
 import"../../chunk-57kv1tft.js";
 import {
   Dialog2,
@@ -64,7 +64,7 @@ import {
   DialogFooter2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-jdc2mrsd.js";
+} from "../../chunk-rd4en0tx.js";
 import"../../chunk-p5gzdj91.js";
 import"../../chunk-ee38q7yp.js";
 import {
@@ -72,19 +72,19 @@ import {
   FieldContent2,
   FieldLabel2,
   FieldDescription2
-} from "../../chunk-9m125kxy.js";
+} from "../../chunk-f2wj7h83.js";
 import"../../chunk-gthhk560.js";
 import {
   Input2
-} from "../../chunk-matp54pw.js";
-import"../../chunk-15kgb7k8.js";
-import"../../chunk-pwpq40nx.js";
+} from "../../chunk-egzwdh32.js";
+import"../../chunk-6sf3hmc9.js";
+import"../../chunk-embjdrp1.js";
 import {
   SearchField2
-} from "../../chunk-pcs2zrxg.js";
+} from "../../chunk-nxpfs1kd.js";
 import {
   OptionSelect2
-} from "../../chunk-7jrpkwbk.js";
+} from "../../chunk-jsk72dne.js";
 import {
   isCharacterShortcut2,
   isReservedShortcut2,
@@ -98,7 +98,7 @@ import {
 } from "../../chunk-kbnp0a1p.js";
 import {
   Switch2
-} from "../../chunk-1tjqar6p.js";
+} from "../../chunk-r5g909cr.js";
 import"../../chunk-7rgee5rs.js";
 
 // src/components/shortcuts/CommandButton.tsx

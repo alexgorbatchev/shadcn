@@ -90,7 +90,7 @@ function findMisalignedIcons(root, { tolerance = 1, ignore } = {}) {
     const { width, height, top } = icon.getBoundingClientRect();
     if (width === 0 || width > MAX_ICON_SIZE || height > MAX_ICON_SIZE || !isShown(icon))
       return [];
-    if (icon.closest(CENTRED) || ignore && icon.closest(ignore))
+    if (icon.closest(".sr-only") || icon.closest(CENTRED) || ignore && icon.closest(ignore))
       return [];
     const lines = findTextBeside(icon, root);
     const first = lines.reduce((highest, line) => !highest || line.rect.top < highest.rect.top ? line : highest, undefined);

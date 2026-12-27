@@ -14,7 +14,7 @@ import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-yscdz662.js";
+} from "../../chunk-4qx0c2jr.js";
 import {
   Card2,
   CardHeader2,
@@ -30,11 +30,11 @@ import {
   Field2,
   FieldLabel2,
   FieldDescription2
-} from "../../chunk-9m125kxy.js";
+} from "../../chunk-f2wj7h83.js";
 import"../../chunk-gthhk560.js";
 import {
   Input2
-} from "../../chunk-matp54pw.js";
+} from "../../chunk-egzwdh32.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -325,7 +325,7 @@ function InputOTPSlot({ index, className, ...props }) {
     "data-slot": "input-otp-slot",
     "data-active": isActive,
     "aria-hidden": "true",
-    className: cn2("[--slot-ring:var(--ring)] relative flex h-[calc(var(--ag-control-h)+12px)] w-[calc(var(--ag-control-h)+12px)] min-w-0 items-center justify-center border-y border-e border-input bg-field text-[length:calc((var(--ag-control-h)+12px)*0.45)] leading-none first:rounded-s-sm first:border-s last:rounded-e-sm data-[active=true]:z-10 data-[active=true]:border-(--slot-ring) data-[active=true]:ring-1 data-[active=true]:ring-(--slot-ring)", "data-[active=true]:not-first:shadow-[-1px_0_0_1px_var(--slot-ring)] rtl:data-[active=true]:not-first:shadow-[1px_0_0_1px_var(--slot-ring)]", className),
+    className: cn2("[--slot-ring:var(--focus-color)] relative flex h-[calc(var(--ag-control-h)+12px)] w-[calc(var(--ag-control-h)+12px)] min-w-0 items-center justify-center border-y border-e border-input bg-field text-[length:calc((var(--ag-control-h)+12px)*0.45)] leading-none first:rounded-s-sm first:border-s last:rounded-e-sm data-[active=true]:z-10 data-[active=true]:border-(--slot-ring) data-[active=true]:ring-(length:--focus-extra) data-[active=true]:ring-(--slot-ring)", "data-[active=true]:not-first:shadow-[-1px_0_0_var(--focus-extra)_var(--slot-ring)] rtl:data-[active=true]:not-first:shadow-[1px_0_0_var(--focus-extra)_var(--slot-ring)]", className),
     ...props,
     children: [
       char ?? (hasFakeCaret ? null : /* @__PURE__ */ jsx("span", {

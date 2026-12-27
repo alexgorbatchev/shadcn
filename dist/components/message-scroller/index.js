@@ -14,7 +14,7 @@ import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-yscdz662.js";
+} from "../../chunk-4qx0c2jr.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -526,7 +526,7 @@ function MessageScroller({ density, className, ...props }) {
   return /* @__PURE__ */ jsx2(er.Root, {
     "data-slot": "message-scroller",
     "data-density": density,
-    className: cn2("group/message-scroller relative grid size-full min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden has-[>[data-slot=message-scroller-button]]:grid-cols-[minmax(0,1fr)_minmax(3.5rem,max-content)]", className),
+    className: cn2("group/message-scroller relative grid size-full min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden has-[>[data-slot=message-scroller-button]]:grid-cols-[minmax(0,1fr)_minmax(3.5rem,max-content)]", "after:pointer-events-none after:z-1 after:col-start-1 after:row-start-1 has-[>[data-slot=message-scroller-viewport]:focus-visible]:after:content-[''] has-[>[data-slot=message-scroller-viewport]:focus-visible]:after:outline-1 has-[>[data-slot=message-scroller-viewport]:focus-visible]:after:-outline-offset-1 has-[>[data-slot=message-scroller-viewport]:focus-visible]:after:outline-muted-foreground", className),
     ...props
   });
 }
@@ -534,7 +534,7 @@ function MessageScrollerViewport({ density, className, ...props }) {
   return /* @__PURE__ */ jsx2(er.Viewport, {
     "data-slot": "message-scroller-viewport",
     "data-density": density,
-    className: cn2("col-start-1 row-start-1 size-full min-h-0 min-w-0 scroll-fade-y [--scroll-fade-size:2px] [--scroll-fade-reveal:1rem] [scrollbar-width:thin] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain contain-content focus-visible:-outline-offset-2 data-autoscrolling:[scrollbar-color:transparent_transparent] data-pending-scroll:invisible", className),
+    className: cn2("col-start-1 row-start-1 size-full min-h-0 min-w-0 scroll-fade-y [--scroll-fade-size:2px] [--scroll-fade-reveal:1rem] [scrollbar-width:thin] [scrollbar-gutter:stable] overflow-y-auto overscroll-contain contain-content outline-none data-autoscrolling:[scrollbar-color:transparent_transparent] data-pending-scroll:invisible", className),
     ...props
   });
 }

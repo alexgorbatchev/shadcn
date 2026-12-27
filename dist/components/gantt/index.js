@@ -1,6 +1,6 @@
 import {
   ScrollBar2
-} from "../../chunk-fefyfnqp.js";
+} from "../../chunk-1cfsr3k6.js";
 import {
   cn2
 } from "../../chunk-sz57pn6b.js";
@@ -13,9 +13,9 @@ import {
   DragSource2,
   DropTarget2,
   Kanban2
-} from "../../chunk-09qeame6.js";
+} from "../../chunk-44914yc6.js";
 import"../../chunk-311evavt.js";
-import"../../chunk-zx239exx.js";
+import"../../chunk-sc4mc50b.js";
 import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import"../../chunk-e6hk39ev.js";
@@ -23,10 +23,10 @@ import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-yscdz662.js";
+} from "../../chunk-4qx0c2jr.js";
 import {
   OptionSelect2
-} from "../../chunk-7jrpkwbk.js";
+} from "../../chunk-jsk72dne.js";
 import {
   Table2,
   TableHeader2,
@@ -36,7 +36,7 @@ import {
   TableCell2,
   TableColumnGroup2,
   TableColumn2
-} from "../../chunk-73ywqgs0.js";
+} from "../../chunk-10z90g0w.js";
 import"../../chunk-7rgee5rs.js";
 
 // src/components/gantt/Gantt.tsx
@@ -143,7 +143,7 @@ function Gantt({
               "aria-label": `${label} timeline`,
               "data-gantt-timeline": "",
               tabIndex: 0,
-              className: "@container isolate max-h-[65vh] w-full overflow-auto rounded-sm border border-border group-data-has-overflow-x/timeline:pb-3 group-data-has-overflow-y/timeline:pe-3 focus-visible:-outline-offset-2",
+              className: "@container isolate max-h-[65vh] w-full overflow-auto rounded-sm border border-border group-data-has-overflow-x/timeline:pb-3 group-data-has-overflow-y/timeline:pe-3",
               children: /* @__PURE__ */ jsxs(Table2, {
                 "aria-label": label,
                 layout: "fixed",
@@ -301,7 +301,7 @@ function Gantt({
                                       }),
                                       /* @__PURE__ */ jsx("span", {
                                         "data-slot": "gantt-bar-focus",
-                                        className: "@container/gantt-bar sticky start-(--gantt-task-width) flex h-full w-full max-w-[calc(100cqw-var(--gantt-task-width)-4px)] items-center rounded-xs px-1.5 group-focus-visible/gantt-bar:outline-2 group-focus-visible/gantt-bar:-outline-offset-2 group-focus-visible/gantt-bar:outline-ring forced-colors:group-focus-visible/gantt-bar:outline-[Highlight]",
+                                        className: "@container/gantt-bar sticky start-(--gantt-task-width) flex h-full w-full max-w-[calc(100cqw-var(--gantt-task-width)-4px)] items-center rounded-xs px-1.5 group-focus-visible/gantt-bar:outline-(length:--focus-line) group-focus-visible/gantt-bar:-outline-offset-2 group-focus-visible/gantt-bar:outline-focus forced-colors:group-focus-visible/gantt-bar:outline-[Highlight]",
                                         children: /* @__PURE__ */ jsx("span", {
                                           className: cn2("hidden min-w-0 truncate @min-[3rem]/gantt-bar:block", task.progress !== undefined && "pb-1"),
                                           children: task.title

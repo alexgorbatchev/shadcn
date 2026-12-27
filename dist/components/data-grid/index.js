@@ -7,7 +7,7 @@ import {
   DataGridColumnHeader2,
   DataGridFilter2,
   DataGridPagination2
-} from "../../chunk-n1038nap.js";
+} from "../../chunk-7r7wxqbw.js";
 import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import"../../chunk-sz57pn6b.js";
@@ -17,19 +17,19 @@ import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-yscdz662.js";
+} from "../../chunk-4qx0c2jr.js";
 import"../../chunk-ymm9xgtr.js";
-import"../../chunk-g55p4vdp.js";
-import"../../chunk-73ywqgs0.js";
-import"../../chunk-7jrpkwbk.js";
+import"../../chunk-4tsw8040.js";
+import"../../chunk-10z90g0w.js";
+import"../../chunk-jsk72dne.js";
 import"../../chunk-gthhk560.js";
-import"../../chunk-matp54pw.js";
+import"../../chunk-egzwdh32.js";
 import {
   Badge2
-} from "../../chunk-zx239exx.js";
+} from "../../chunk-sc4mc50b.js";
 import {
   Checkbox2
-} from "../../chunk-jj6k7qe8.js";
+} from "../../chunk-5h0hax4f.js";
 import {
   Label2
 } from "../../chunk-p5gzdj91.js";
@@ -48,7 +48,7 @@ import {
   SheetHeader2,
   SheetTitle2,
   SheetDescription2
-} from "../../chunk-nw7w58j4.js";
+} from "../../chunk-yfmbqbg6.js";
 import {
   Combobox2,
   ComboboxValue2,
@@ -62,17 +62,17 @@ import {
   ComboboxChip2,
   ComboboxChipsInput2,
   useComboboxAnchor2
-} from "../../chunk-7vxycq34.js";
-import"../../chunk-15kgb7k8.js";
-import"../../chunk-pwpq40nx.js";
+} from "../../chunk-t4nhp6n9.js";
+import"../../chunk-6sf3hmc9.js";
+import"../../chunk-embjdrp1.js";
 import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-9zqa9pak.js";
+} from "../../chunk-zzadd6wt.js";
 import {
   ScrollArea2
-} from "../../chunk-fefyfnqp.js";
+} from "../../chunk-1cfsr3k6.js";
 import"../../chunk-7rgee5rs.js";
 // src/components/data-grid/DataGridColumnOptions.tsx
 import { Subscribe } from "@tanstack/react-table";
@@ -524,7 +524,7 @@ function DataGridOptionsFilterControl({
                   /* @__PURE__ */ jsx2(ComboboxTrigger2, {
                     "aria-label": `Show ${label} choices`,
                     "aria-describedby": describedBy,
-                    className: "ms-auto shrink-0 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    className: "ms-auto shrink-0 rounded-sm outline-none focus-visible:ring-(length:--focus-line) focus-visible:ring-focus",
                     onKeyDown: handleEscape
                   })
                 ]

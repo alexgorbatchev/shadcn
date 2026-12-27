@@ -67,7 +67,7 @@ export { useReducedMotion } from "./hooks/useReducedMotion.js";
 export { ThemeToggle } from "./components/ThemeToggle.js";
 export type { ThemeToggleProps } from "./components/ThemeToggle.js";
 export { THEME_PRESETS } from "./theme/constants.js";
-export type { ThemeMode, ResolvedTheme, ThemePreset, IThemeContextValue } from "./theme/types.js";
+export type { FocusRing, ThemeMode, ResolvedTheme, ThemePreset, IThemeContextValue } from "./theme/types.js";
 export { useComboboxAnchor } from "./hooks/useComboboxAnchor.js";
 export { cn } from "./utils/cn.js";
 export { Toggle, toggleVariants } from "./components/Toggle.js";

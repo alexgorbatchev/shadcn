@@ -40,6 +40,7 @@
   --color-track-destructive: var(--track-destructive);
   --color-track-muted: var(--track-muted);
   --color-ring: var(--ring);
+  --color-focus: var(--focus-color);
   --color-frame-edge: var(--frame-edge);
   --color-frame-halo: var(--frame-halo);
   --color-media-edge: var(--media-edge);
@@ -1128,11 +1129,43 @@
   * {
     @apply border-border;
   }
-  /* Every focusable element shows the theme's ring, never the browser's own black or white outline. A component that
+  /* How a control shows keyboard focus: a thin neutral edge, or the preset's 2px ring where an app asks for it with
+     `focusRing="bold"` on ThemeProvider. A borderless control draws `--focus-line`; a bordered one colours its border and
+     adds `--focus-extra`. */
+  :root,
+  [data-focus-ring] {
+    --focus-color: var(--foreground);
+    --focus-line: 1px;
+    --focus-extra: 0px;
+  }
+  [data-focus-ring="bold"] {
+    --focus-color: var(--ring);
+    --focus-line: 2px;
+    --focus-extra: 1px;
+  }
+  /* Every focusable element shows the theme's focus, never the browser's own black or white outline. A component that
      draws its focus another way sets outline-none. */
   :where(:focus-visible) {
-    outline: 2px solid var(--ring);
+    outline: var(--focus-line) solid var(--focus-color);
     outline-offset: 2px;
+  }
+  /* An area that takes focus only to scroll or to be read with the arrow keys, a grid cell and a video show a quiet edge
+     instead of the ring. The edge lies inside, where a clipping parent cannot cut it. An element without a role is a
+     scroller the browser made focusable. */
+  :where(
+    :is(div, section, article, main, aside, pre, ul, ol, video):not([role]):focus-visible,
+    :is(
+      [role="region"],
+      [role="log"],
+      [role="tabpanel"],
+      [role="grid"],
+      [role="gridcell"],
+      [role="application"],
+      [role="presentation"]
+    ):focus-visible
+  ) {
+    outline: 1px solid var(--muted-foreground);
+    outline-offset: -1px;
   }
   body {
     position: relative;
@@ -1534,7 +1567,7 @@
 
 /* Keep the error border visible while showing which invalid field has keyboard focus. */
 @utility field-error-focus {
-  outline: 2px solid var(--foreground);
+  outline: var(--focus-line) solid var(--foreground);
   outline-offset: 2px;
   transition-property: background-color, border-color, color, box-shadow;
 }

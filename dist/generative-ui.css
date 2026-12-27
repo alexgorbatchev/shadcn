@@ -178,7 +178,7 @@
 [data-aui="button"]:focus-visible,
 [data-aui="card-confirm"]:focus-visible,
 [data-aui="card-cancel"]:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -289,7 +289,7 @@
 [data-aui="select"]:focus-visible,
 [data-aui="input"]:focus-visible,
 [data-aui="datepicker"]:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -344,7 +344,7 @@
 }
 
 [data-aui="slider"]:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -427,7 +427,7 @@
 [data-aui="checkbox"] input:focus-visible,
 [data-aui="radiogroup-option"] input:focus-visible,
 [data-aui="checkboxgroup-option"] input:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -762,7 +762,7 @@ fieldset[data-aui="answered"] [data-aui="checkboxgroup-option"] {
 }
 
 [data-aui="table-sort"]:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -975,7 +975,7 @@ fieldset[data-aui="answered"] [data-aui="checkboxgroup-option"] {
 }
 
 [data-aui="carousel"]:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -1015,7 +1015,7 @@ fieldset[data-aui="answered"] [data-aui="checkboxgroup-option"] {
 
 [data-aui="carousel-prev"]:focus-visible,
 [data-aui="carousel-next"]:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: 2px;
 }
 
@@ -1064,7 +1064,7 @@ fieldset[data-aui="answered"] [data-aui="checkboxgroup-option"] {
 }
 
 [data-aui="listview-item-trigger"] > button:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: 2px;
   border-radius: inherit;
 }
@@ -1109,7 +1109,7 @@ fieldset[data-aui="answered"] [data-aui="checkboxgroup-option"] {
 
 [data-aui="tabs-tab"]:focus-visible,
 [data-aui="tabs-panel"]:focus-visible {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: 2px;
   border-radius: var(--radius-sm);
 }
@@ -1250,7 +1250,7 @@ a[data-aui="citation-title"]:focus-visible {
 }
 
 a[data-aui="citation-title"]:focus-visible::after {
-  outline: 2px solid var(--ring);
+  outline: var(--focus-line) solid var(--focus-color);
   outline-offset: 2px;
 }
 

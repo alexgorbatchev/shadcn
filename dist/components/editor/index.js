@@ -14,15 +14,15 @@ import {
   ToolbarButton2,
   ToolbarGroup2,
   ToolbarSeparator2
-} from "../../chunk-ep969213.js";
+} from "../../chunk-x6sr2jw4.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
 import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
-import"../../chunk-yscdz662.js";
-import"../../chunk-matp54pw.js";
-import"../../chunk-np94mjw0.js";
-import"../../chunk-edv4f3zg.js";
+import"../../chunk-4qx0c2jr.js";
+import"../../chunk-egzwdh32.js";
+import"../../chunk-39ym64ta.js";
+import"../../chunk-a91a2xpk.js";
 import"../../chunk-v52w9cpw.js";
 import"../../chunk-7rgee5rs.js";
 
@@ -123,7 +123,7 @@ function RichTextEditor({ editor, label, density, analytics }) {
     "data-density": density,
     "data-scroll": "none",
     "aria-busy": editor ? undefined : true,
-    className: "min-w-0 rounded-sm border border-input bg-field",
+    className: "min-w-0 rounded-sm border border-input bg-field has-[.tiptap:focus-visible]:border-focus has-[.tiptap:focus-visible]:ring-(length:--focus-extra) has-[.tiptap:focus-visible]:ring-focus",
     children: [
       /* @__PURE__ */ jsx(Toolbar2, {
         density,

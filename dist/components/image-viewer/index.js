@@ -12,12 +12,12 @@ import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-yscdz662.js";
+} from "../../chunk-4qx0c2jr.js";
 import {
   Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "../../chunk-sc3ys0w4.js";
+} from "../../chunk-z75yahsk.js";
 import {
   ThemeContext
 } from "../../chunk-4hak4t09.js";
@@ -30,28 +30,28 @@ import {
 import {
   Field2,
   FieldLabel2
-} from "../../chunk-9m125kxy.js";
+} from "../../chunk-f2wj7h83.js";
 import {
   NumberField2,
   NumberFieldGroup2,
   NumberFieldInput2
-} from "../../chunk-9zqa9pak.js";
+} from "../../chunk-zzadd6wt.js";
 import {
   FramedImage2
 } from "../../chunk-pbrnzbzh.js";
 import {
   Badge2
-} from "../../chunk-zx239exx.js";
+} from "../../chunk-sc4mc50b.js";
 import {
   Dialog2,
   DialogContent2,
   DialogHeader2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-jdc2mrsd.js";
+} from "../../chunk-rd4en0tx.js";
 import {
   Switch2
-} from "../../chunk-1tjqar6p.js";
+} from "../../chunk-r5g909cr.js";
 import"../../chunk-7rgee5rs.js";
 
 // src/components/image-viewer/ImageViewer.tsx
@@ -423,7 +423,7 @@ function ImageViewport({
       }, edge)),
       /* @__PURE__ */ jsx("div", {
         "aria-hidden": "true",
-        className: "pointer-events-none absolute inset-0 z-10 hidden peer-focus-visible:block outline-2 -outline-offset-2 outline-ring forced-colors:outline-[Highlight]"
+        className: "pointer-events-none absolute inset-0 z-10 hidden peer-focus-visible:block shadow-[inset_0_0_0_2px_var(--background)] outline-1 -outline-offset-1 outline-muted-foreground forced-colors:outline-[Highlight]"
       })
     ]
   });
@@ -1227,7 +1227,7 @@ function useMermaidTheme(element) {
 // src/components/image-viewer/ImageZoomToggle.tsx
 import { ImageIcon, ScanIcon as ScanIcon2 } from "lucide-react";
 import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
-var zoomOptionFocus = "min-h-6.5 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-ring forced-colors:focus-visible:-outline-offset-2!";
+var zoomOptionFocus = "min-h-6.5 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-(length:--focus-line) focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus forced-colors:focus-visible:-outline-offset-2!";
 function ImageZoomToggle({
   zoom,
   onZoomChange,
@@ -2396,7 +2396,7 @@ function ImageSwipeDivider({
             }),
             /* @__PURE__ */ jsx14("span", {
               "aria-hidden": "true",
-              className: "relative flex h-8 w-5 items-center justify-center rounded-sm border border-border bg-background text-foreground shadow-frame group-has-[:focus-visible]/divider:border-ring group-has-[:focus-visible]/divider:ring-1 group-has-[:focus-visible]/divider:ring-ring group-data-dragging/divider:border-ring",
+              className: "relative flex h-8 w-5 items-center justify-center rounded-sm border border-border bg-background text-foreground shadow-frame group-has-[:focus-visible]/divider:border-focus group-has-[:focus-visible]/divider:ring-(length:--focus-extra) group-has-[:focus-visible]/divider:ring-focus group-data-dragging/divider:border-ring",
               children: /* @__PURE__ */ jsx14(ChevronsLeftRightIcon, {
                 className: "size-3.5"
               })

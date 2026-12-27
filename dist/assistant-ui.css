@@ -67,7 +67,9 @@
   height: var(--heat-cell-size);
 }
 [data-slot="assistant-heat-cell"]:focus-visible {
-  outline: 2px solid var(--ring);
+  /* Every cell has a neutral border, so the edge stands apart from it. */
+  outline: 1px solid var(--foreground);
+  outline-offset: 1px;
 }
 [data-slot="assistant-heat-cell"],
 [data-slot="assistant-heat-legend-level"] {

@@ -17,17 +17,17 @@ import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   buttonVariants2
-} from "../../chunk-yscdz662.js";
+} from "../../chunk-4qx0c2jr.js";
 import {
   ChoiceMark
-} from "../../chunk-613ka4j2.js";
+} from "../../chunk-5kmk8nhf.js";
 import {
   Input2
-} from "../../chunk-matp54pw.js";
+} from "../../chunk-egzwdh32.js";
 import {
   markBaselineClasses,
   choiceCardClasses
-} from "../../chunk-5kxcn1va.js";
+} from "../../chunk-hhjc3r0p.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -595,7 +595,7 @@ function QuestionnaireChoice({
   return /* @__PURE__ */ jsxs(zt.Choice, {
     "data-density": density,
     "data-slot": "questionnaire-choice",
-    className: cn2("group/questionnaire-choice relative flex min-h-control cursor-pointer items-baseline gap-control-gap px-control-x py-[calc((max(var(--ag-control-h),24px)-1lh)/2-1px)] has-data-[slot=questionnaire-choice-description]:py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug select-none has-[>input:focus-visible]:outline-2 has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-ring data-disabled:pointer-events-none motion-reduce:transition-none", choiceCardClasses, "data-invalid:not-data-checked:border-destructive", className),
+    className: cn2("group/questionnaire-choice relative flex min-h-control cursor-pointer items-baseline gap-control-gap px-control-x py-[calc((max(var(--ag-control-h),24px)-1lh)/2-1px)] has-data-[slot=questionnaire-choice-description]:py-[max(4px,calc((var(--ag-control-h)-1lh)/2-1px))] text-start text-sm leading-snug select-none has-[>input:focus-visible]:outline-(length:--focus-line) has-[>input:focus-visible]:outline-offset-2 has-[>input:focus-visible]:outline-focus data-disabled:pointer-events-none motion-reduce:transition-none", choiceCardClasses, "data-invalid:not-data-checked:border-destructive", className),
     ...props,
     onChange: trackedOnChange,
     children: [

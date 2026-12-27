@@ -155,6 +155,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### HoverPreview
+
+```tsx
+{
+    args: { value: 3 }
+}
+```
+
+### HoverPreviewInRow
+
+```tsx
+{
+    args: { value: 3, commit: "confirm", focusable: false }
+}
+```
+
 ### ReadOnly
 
 ```tsx

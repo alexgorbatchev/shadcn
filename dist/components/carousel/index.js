@@ -7,14 +7,14 @@ import {
   CarouselControls2,
   CarouselPrevious2,
   CarouselNext2
-} from "../../chunk-ff5ca6nn.js";
+} from "../../chunk-jazg2fy9.js";
 import"../../chunk-sz57pn6b.js";
 import"../../chunk-sngtcwn2.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-e6hk39ev.js";
 import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
-import"../../chunk-yscdz662.js";
+import"../../chunk-4qx0c2jr.js";
 import"../../chunk-7rgee5rs.js";
 export {
   Carousel2 as Carousel,

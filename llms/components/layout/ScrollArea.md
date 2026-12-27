@@ -61,7 +61,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {
-    render: () => (<div role="region" aria-label="Native release history" tabIndex={0} className="h-48 w-64 overflow-auto border border-border bg-background focus-visible:outline-1 focus-visible:outline-ring">
+    render: () => (<div role="region" aria-label="Native release history" tabIndex={0} className="h-48 w-64 overflow-auto border border-border bg-background">
       <ol className="flex w-192 flex-col gap-4 p-panel">
         {Array.from({ length: 30 }, (_, index) => (<li key={index}>Release {index + 1} — native browser scrolling in both directions</li>))}
       </ol>

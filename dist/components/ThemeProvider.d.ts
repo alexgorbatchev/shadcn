@@ -1,8 +1,10 @@
 import { type ReactElement, type ReactNode } from "react";
-import type { IThemeContextValue, ResolvedTheme, ThemeMode, ThemePreset } from "../theme/types.js";
+import type { FocusRing, IThemeContextValue, ResolvedTheme, ThemeMode, ThemePreset } from "../theme/types.js";
 export interface IThemeProviderProps {
     children: ReactNode;
     preset?: ThemePreset;
+    /** How controls show keyboard focus: a thin neutral edge, or with `bold` the preset's coloured ring. */
+    focusRing?: FocusRing;
     defaultTheme?: ThemeMode;
     storageKey?: string;
     forcedTheme?: ResolvedTheme;
