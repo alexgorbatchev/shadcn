@@ -26,7 +26,7 @@ const meta: Meta<typeof AnnotationMarker> = {
   decorators: [
     (Story) => (
       <div className="p-4">
-        <div className="relative w-72">
+        <div className="relative w-full max-w-72">
           <Text size="base">The cache answers first, then the server.</Text>
           <Story />
         </div>
