@@ -1,5 +1,5 @@
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "@browser-test/runtime";
 import Color from "colorjs.io";
 import { ThemeProvider } from "../ThemeProvider.js";
 import { TerminalBlock } from "../assistant-ui/elements/TerminalBlock.js";

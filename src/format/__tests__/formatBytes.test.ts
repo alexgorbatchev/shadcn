@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { formatBytes } from "../formatBytes.js";
 
 test.each([

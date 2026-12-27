@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "vitest/node";
+import type { BrowserCommand } from "./browser-test/commands.ts";
 
 type Contrast = "more" | "no-preference" | null;
 
@@ -6,9 +6,3 @@ type Contrast = "more" | "no-preference" | null;
 export const emulateContrast: BrowserCommand<[contrast: Contrast]> = async (context, contrast): Promise<void> => {
   await context.page.emulateMedia({ contrast });
 };
-
-declare module "vitest/browser" {
-  interface BrowserCommands {
-    emulateContrast: (contrast: Contrast) => Promise<void>;
-  }
-}

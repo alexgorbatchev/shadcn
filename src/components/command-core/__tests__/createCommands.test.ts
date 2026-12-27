@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "@browser-test/runtime";
 import type { ICommand, ICommandRefusal, ICommandRunEvent, IShortcutSettings } from "../types.js";
 import { factory_command, factory_commands } from "./fixtures.js";
 import { getElement, mount, press, type IFixtureContext } from "./helpers.js";

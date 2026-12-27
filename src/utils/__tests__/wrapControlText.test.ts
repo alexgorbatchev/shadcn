@@ -1,5 +1,5 @@
 import { createElement, isValidElement } from "react";
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { wrapControlText } from "../wrapControlText.js";
 
 test("leaves null, undefined, whitespace-only, single-element, and element-only children unchanged", () => {

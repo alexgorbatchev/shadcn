@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
-import { render } from "vitest-browser-react";
-import { page, userEvent } from "vitest/browser";
+import { expect, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
+import { page, userEvent } from "@browser-test/browser";
 import { useEffect, useState, type ReactElement, type ReactNode } from "react";
 import { AppShell, AppShellDock, AppShellStickyColumn } from "../AppShell";
 import { ThemeProvider } from "../ThemeProvider";

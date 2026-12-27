@@ -1,10 +1,10 @@
 import type { ComponentProps, ReactElement } from "react";
-import type { Locator } from "vitest/browser";
+import type { Locator } from "@browser-test/browser";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server.browser";
-import { expect, test, vi } from "vitest";
-import { render } from "vitest-browser-react";
-import { commands, page, userEvent } from "vitest/browser";
+import { expect, test, vi } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
+import { commands, page, userEvent } from "@browser-test/browser";
 import { DensityProvider } from "../DensityProvider";
 import { StreamingTranscript } from "../stories/fixtures";
 import {

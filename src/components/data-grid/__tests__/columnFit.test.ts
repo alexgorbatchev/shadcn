@@ -1,6 +1,6 @@
 import { constructTable, createColumnHelper } from "@tanstack/react-table";
 import { storeReactivityBindings } from "@tanstack/table-core/store-reactivity-bindings";
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { dataGridFeatures, type DataGridFeatures } from "../DataGrid.js";
 import { constrainDataGridColumnSizing } from "../constrainDataGridColumnSizing.js";
 import { getDataGridColumnFit } from "../getDataGridColumnFit.js";

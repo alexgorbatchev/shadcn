@@ -10,22 +10,18 @@ await withTestController(async (controller) => {
   const llmDocs = runStage("llm-docs", ["bun", "scripts/buildLlmDocs.ts"]);
   const prototypeCli = runStage("prototype-cli", ["bun", "test", "--config=./cli/bunfig.toml", "--coverage", "cli"]);
   const lintRules = runStage("test-lint-rules", ["bun", "test", "./lint"]);
-  const prototypeVitest = runStage("prototype-vitest", [
+  const prototypeBrowser = runStage("prototype-browser", [
     "bun",
-    "run",
-    "vitest",
-    "run",
-    "--config",
-    ".storybook/vitest.prototype.config.ts",
+    ".storybook/browser-test/run.ts",
+    "--suite",
+    "prototype",
     "--coverage",
   ]);
   const nativeTests = runStage("test-native", [
     "bun",
-    "run",
-    "vitest",
-    "run",
-    "--config",
-    ".storybook/vitest.native.config.ts",
+    ".storybook/browser-test/run.ts",
+    "--suite",
+    "native",
     "--exclude",
     ".storybook/__tests__/PrototypeWorkbench.test.tsx",
   ]);
@@ -35,7 +31,7 @@ await withTestController(async (controller) => {
     runStage("test-preview", ["bun", "test", "scripts/storybookPreview.test.ts"]),
   );
 
-  const buildPackage = parallel([llmDocs, prototypeCli, prototypeVitest]).then(() =>
+  const buildPackage = parallel([llmDocs, prototypeCli, prototypeBrowser]).then(() =>
     runStage("build", ["bun", "scripts/build.ts"], { SHADCN_SKIP_LLM_DOCS: "1" }),
   );
   const sitePipeline = parallel([buildPackage, buildStorybook])

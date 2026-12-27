@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { formatShortcut } from "../formatShortcut.js";
 import { isCharacterShortcut } from "../isCharacterShortcut.js";
 import { isReservedShortcut } from "../isReservedShortcut.js";

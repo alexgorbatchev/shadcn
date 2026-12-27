@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { computeImageDiff, createImageDiffAccumulator } from "../computeImageDiff";
 import { createPixels, getChangedCells, sliceRows, type Rgba } from "./helpers";
 

@@ -28,33 +28,6 @@ function ready() {
 }
 requestAnimationFrame(ready);
 `;
-export const fixture_coverageConfigSource: string = `
-import { defineConfig } from "vitest/config";
-export default defineConfig({
-  root: import.meta.dirname,
-  logLevel: "silent",
-  test: {
-    include: ["test/*.test.ts"],
-    coverage: { provider: "istanbul", include: ["src/**/*.ts"], reporter: ["json"], reportsDirectory: "coverage" },
-  },
-  plugins: [{
-    name: "test:concurrent-uncovered-transform",
-    transform: {
-      order: "post",
-      async handler(code, id) {
-        if (id.includes("/src/uncovered.ts") && id.includes("vitest-uncovered-coverage=true")) {
-          await this.environment.transformRequest(import.meta.dirname + "/src/other.ts?concurrent-transform");
-        }
-      },
-    },
-  }],
-});
-`;
-export const fixture_coverageTestSource: string = `
-import { expect, test } from "vitest";
-import { covered } from "../src/covered.js";
-test("executes the covered module", () => expect(covered(2)).toBe(3));
-`;
 export const fixture_packageTypeConsumerSource: string = `
 import { Button, ContextMenuCheckboxItem, DropdownMenuCheckboxItem, MenubarCheckboxItem,
   PaginationPrevious, PaginationNext, FieldSeparator } from "@alexgorbatchev/shadcn";

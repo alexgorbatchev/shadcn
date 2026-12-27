@@ -1,7 +1,7 @@
 import { DensityProvider } from "../DensityProvider";
-import { beforeEach, expect, test, vi } from "vitest";
-import { commands, page } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { beforeEach, expect, test, vi } from "@browser-test/runtime";
+import { commands, page } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { useState, type ReactElement } from "react";
 import { Kanban, type KanbanItem } from "../Kanban";
 import { Gantt, type GanttTask } from "../gantt";

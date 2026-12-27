@@ -1,4 +1,5 @@
 import { useState, type ReactElement } from "react";
+import sampleWav from "../../stories/assistant-ui/elements/fixtures/sample.wav?url";
 import {
   useTree,
   syncDataLoaderFeature,
@@ -52,16 +53,8 @@ export function NativeTree({
         </div>
         <button type="button">Inspect</button>
         <a href="#help">Help</a>
-        <audio
-          controls
-          aria-label="Audio preview"
-          src={new URL("../../stories/assistant-ui/elements/fixtures/sample.wav", import.meta.url).href}
-        />
-        <video
-          controls
-          aria-label="Video preview"
-          src={new URL("../../stories/assistant-ui/elements/fixtures/sample.wav", import.meta.url).href}
-        />
+        <audio controls aria-label="Audio preview" src={sampleWav} />
+        <video controls aria-label="Video preview" src={sampleWav} />
         {hasNestedTree && <NativeTree isNested />}
       </div>
       <output aria-label={`${prefix}Focused item`}>{tree.getState().focusedItem}</output>

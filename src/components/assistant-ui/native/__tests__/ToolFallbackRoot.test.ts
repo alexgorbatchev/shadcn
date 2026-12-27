@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { formatUnknownValue, offersInterruptAction } from "../ToolFallbackRoot.js";
 
 test("formats string, error, bigint, undefined and symbolic tool results", () => {

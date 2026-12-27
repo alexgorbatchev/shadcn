@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "@browser-test/runtime";
 import { formatJobElapsed } from "../formatJobElapsed.js";
 describe("job elapsed duration", () => {
   test("formats seconds and mixed minute duration as native time values", () => {

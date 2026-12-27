@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
-import { afterEach, beforeEach, expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { afterEach, beforeEach, expect, test } from "@browser-test/runtime";
+import { page, userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import type { Density } from "../../density/types";
 import type { ThemePreset } from "../../theme/types";
 import { DataTable } from "../assistant-ui/elements/DataTable";

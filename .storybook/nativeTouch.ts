@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "vitest/node";
+import type { BrowserCommand } from "./browser-test/commands.ts";
 
 /**
  * Plays real touch input through the Chrome DevTools Protocol: every finger starts at the first offset of its path,
@@ -33,9 +33,3 @@ export const nativeTouch: BrowserCommand<[selector: string, paths: { x: number; 
     await session.detach();
   }
 };
-
-declare module "vitest/browser" {
-  interface BrowserCommands {
-    nativeTouch: (selector: string, paths: { x: number; y: number }[][]) => Promise<void>;
-  }
-}

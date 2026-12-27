@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "@browser-test/runtime";
 import { isCoordinate } from "../geoMap.js";
 describe("map coordinate validation", () => {
   test("accepts real points and inclusive geographic bounds", () => {

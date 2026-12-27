@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "@browser-test/runtime";
 import { formatMediaDuration } from "../formatMediaDuration.js";
 describe("formatMediaDuration", () => {
   test("formats whole minutes and remaining seconds", () => {

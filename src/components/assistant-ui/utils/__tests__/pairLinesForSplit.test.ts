@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { pairLinesForSplit } from "../diffViewer/pairLinesForSplit.js";
 import { parsePatch } from "../diffViewer/parsePatch.js";
 import { createTwoFilesPatch } from "diff";

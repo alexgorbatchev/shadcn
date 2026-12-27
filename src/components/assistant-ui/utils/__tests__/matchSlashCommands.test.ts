@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "@browser-test/runtime";
 import { SearchIcon } from "lucide-react";
 import { matchSlashCommands } from "../matchSlashCommands.js";
 import type { IComposerCommand } from "../../elements/composer/types.js";

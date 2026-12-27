@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
-import { render } from "vitest-browser-react";
-import { commands, page } from "vitest/browser";
+import { expect, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
+import { commands, page } from "@browser-test/browser";
 import { FileIcon, LogOutIcon, SettingsIcon } from "lucide-react";
 import {
   Sidebar,

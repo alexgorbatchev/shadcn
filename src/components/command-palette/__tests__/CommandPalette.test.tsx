@@ -1,6 +1,6 @@
-import { expect, test, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test, vi } from "@browser-test/runtime";
+import { page, userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { createCommands } from "../../command-core/createCommands";
 import type { ICommands } from "../../command-core/types";
 import { CommandProvider } from "../../shortcuts/CommandProvider";

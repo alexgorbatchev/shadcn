@@ -3,15 +3,15 @@ import { createInstrumenter } from "istanbul-lib-instrument";
 const instrumenter = createInstrumenter({
   compact: false,
   esModules: true,
-  produceSourceMap: true,
   autoWrap: true,
+  parserPlugins: ["typescript", "jsx", "decorators-legacy"],
 });
 
-export default function istanbulLoader(source, sourceMap) {
+export default function istanbulLoader(source) {
   const callback = this.async();
   try {
-    const code = instrumenter.instrumentSync(source, this.resourcePath, sourceMap ?? undefined);
-    callback(null, code, instrumenter.lastSourceMap());
+    const code = instrumenter.instrumentSync(source, this.resourcePath);
+    callback(null, code);
   } catch (error) {
     callback(error);
   }

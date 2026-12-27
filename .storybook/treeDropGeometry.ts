@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "vitest/node";
+import type { BrowserCommand } from "./browser-test/commands.ts";
 
 interface ITreeDropGeometry {
   lineCenter: number;
@@ -52,9 +52,3 @@ export const treeDropGeometry: BrowserCommand<
     await context.page.mouse.up();
   }
 };
-
-declare module "vitest/browser" {
-  interface BrowserCommands {
-    treeDropGeometry: (sourceName: string, targetName: string, expectedName: string) => Promise<ITreeDropGeometry>;
-  }
-}

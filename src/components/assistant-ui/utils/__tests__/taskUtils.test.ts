@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { firstString, formatElapsed, taskLabel, taskMeta, taskStateOf } from "../taskUtils.js";
 
 test.each([null, undefined, "description", 3, false])("ignores non-object task arguments: %s", (args) => {

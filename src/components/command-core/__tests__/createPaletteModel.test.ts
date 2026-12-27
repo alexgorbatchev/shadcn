@@ -1,4 +1,4 @@
-import { afterEach, assert, beforeEach, describe, expect, test, vi } from "vitest";
+import { afterEach, assert, beforeEach, describe, expect, test, vi } from "@browser-test/runtime";
 import { createPaletteModel } from "../createPaletteModel.js";
 import type { ICommand, ICommandPaletteModel, IPaletteItem } from "../types.js";
 import { factory_command, factory_commands } from "./fixtures.js";

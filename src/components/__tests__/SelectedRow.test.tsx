@@ -1,8 +1,8 @@
 import { createColumnHelper, useTable } from "@tanstack/react-table";
 import type { ReactElement } from "react";
-import { expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test } from "@browser-test/runtime";
+import { userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { THEME_PRESETS } from "../../theme/constants";
 import { contrast, minimumBoundaryContrast, paint, surfaceBehind } from "../../../.storybook/controlBoundary";
 import { ChoiceTable } from "../ChoiceTable";

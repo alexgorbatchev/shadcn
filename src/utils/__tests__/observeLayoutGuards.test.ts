@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, onTestFinished, test, vi } from "vitest";
+import { afterEach, beforeEach, expect, onTestFinished, test, vi } from "@browser-test/runtime";
 import { observeLayoutGuards } from "../observeLayoutGuards";
 
 let boundary: HTMLDivElement;

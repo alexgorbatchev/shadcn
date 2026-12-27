@@ -1,6 +1,6 @@
-import { expect, onTestFinished, test, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, onTestFinished, test, vi } from "@browser-test/runtime";
+import { page, userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { PlusIcon } from "lucide-react";
 import { DensityProvider } from "../DensityProvider";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuTrigger } from "../DropdownMenu";

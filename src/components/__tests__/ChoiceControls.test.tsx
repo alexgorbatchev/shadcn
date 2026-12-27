@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import { expect, test, vi } from "vitest";
-import { userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test, vi } from "@browser-test/runtime";
+import { userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { THEME_PRESETS } from "../../theme/constants";
 import type { Density } from "../../density/types";
 import { Checkbox } from "../Checkbox";

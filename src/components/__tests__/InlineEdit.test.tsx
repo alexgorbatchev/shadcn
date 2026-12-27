@@ -1,7 +1,7 @@
 import { useState, type ReactElement } from "react";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "@browser-test/runtime";
 import { cleanup, render, within, waitFor } from "@testing-library/react";
-import { userEvent } from "vitest/browser";
+import { userEvent } from "@browser-test/browser";
 import "../../../.storybook/preview.css";
 import { InlineEdit } from "../InlineEdit.js";
 

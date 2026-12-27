@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "@browser-test/runtime";
 import { getDiagramSvgSize, prepareDiagramSvg } from "../prepareDiagramSvg";
 
 const sampleSvg = [

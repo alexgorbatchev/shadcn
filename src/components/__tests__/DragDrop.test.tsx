@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
-import { commands, page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test } from "@browser-test/runtime";
+import { commands, page, userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { useState, type ReactElement } from "react";
 import { DragDropProvider } from "../DragDropProvider";
 import { DragSource } from "../DragSource";

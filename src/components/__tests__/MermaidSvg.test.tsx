@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
-import { commands } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test } from "@browser-test/runtime";
+import { commands } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { renderMermaidSVG } from "beautiful-mermaid";
 import { MermaidSvg } from "../assistant-ui/elements/MermaidSvg.js";
 

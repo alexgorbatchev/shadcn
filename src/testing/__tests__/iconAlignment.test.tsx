@@ -2,7 +2,7 @@ import "../../../.storybook/preview.css";
 import type { ReactElement } from "react";
 import { CheckIcon, ChevronRightIcon } from "lucide-react";
 import { cleanup, render } from "@testing-library/react";
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test } from "@browser-test/runtime";
 import { Alert, AlertDescription, AlertTitle } from "../../components/Alert.js";
 import { Badge } from "../../components/Badge.js";
 import { Button } from "../../components/Button.js";

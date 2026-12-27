@@ -1,6 +1,6 @@
 import { act, cleanup } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
+import { afterEach, beforeEach, expect, test } from "@browser-test/runtime";
+import { page, userEvent } from "@browser-test/browser";
 import { factory_modalSizeHarness } from "./fixtures/fixtures.js";
 
 beforeEach(async () => {

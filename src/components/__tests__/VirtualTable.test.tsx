@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test } from "@browser-test/runtime";
+import { userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { TableCell, TableHead, TableRow } from "../Table";
 import { VirtualTable } from "../virtual-table/VirtualTable";
 import "../../../.storybook/preview.css";

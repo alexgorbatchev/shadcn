@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import { expect, test, vi } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test, vi } from "@browser-test/runtime";
+import { page, userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../DropdownMenu";
 import { Toolbar, ToolbarButton, ToolbarGroup, ToolbarInput, ToolbarLink, ToolbarSeparator } from "../Toolbar";
 import "../../../.storybook/preview.css";

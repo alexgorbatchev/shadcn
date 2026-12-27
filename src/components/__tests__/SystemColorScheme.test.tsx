@@ -1,5 +1,5 @@
-import { expect, onTestFinished, test } from "vitest";
-import { commands } from "vitest/browser";
+import { expect, onTestFinished, test } from "@browser-test/runtime";
+import { commands } from "@browser-test/browser";
 import "../../../.storybook/preview.css";
 
 /** The page before any script has set `data-theme`, as a visitor sees it while the bundle loads. */

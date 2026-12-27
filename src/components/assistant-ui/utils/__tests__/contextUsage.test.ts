@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "@browser-test/runtime";
 import { getContextSegments, getUsagePercent } from "../contextUsage.js";
 
 describe("context usage", () => {

@@ -1,6 +1,6 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
-import { page } from "vitest/browser";
+import { afterEach, beforeEach, expect, test, vi } from "@browser-test/runtime";
+import { page } from "@browser-test/browser";
 import { useIsMobile } from "../useIsMobile.js";
 
 beforeEach(async () => {

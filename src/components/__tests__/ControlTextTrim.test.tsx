@@ -1,5 +1,5 @@
-import { render } from "vitest-browser-react";
-import { expect, test } from "vitest";
+import { render } from "@browser-test/react";
+import { expect, test } from "@browser-test/runtime";
 import {
   CalendarIcon,
   ChevronRightIcon,

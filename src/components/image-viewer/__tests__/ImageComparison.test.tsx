@@ -1,6 +1,6 @@
-import { assert, beforeEach, expect, onTestFinished, test, vi } from "vitest";
-import { commands, page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { assert, beforeEach, expect, onTestFinished, test, vi } from "@browser-test/runtime";
+import { commands, page, userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { observeScrollGuards } from "../../../utils/observeScrollGuards";
 import { DensityProvider } from "../../DensityProvider";
 import { SplitView } from "../../resizable/SplitView";

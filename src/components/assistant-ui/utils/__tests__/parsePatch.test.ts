@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { parsePatch } from "../diffViewer/parsePatch.js";
 import { formatUnifiedDiff } from "../diffViewer/formatUnifiedDiff.js";
 import { createTwoFilesPatch, applyPatch } from "diff";

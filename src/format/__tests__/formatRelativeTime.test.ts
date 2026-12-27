@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "@browser-test/runtime";
 import { describeRelativeTime } from "../describeRelativeTime.js";
 import { formatRelativeTime } from "../formatRelativeTime.js";
 import type { RelativeTimeUnit } from "../types.js";

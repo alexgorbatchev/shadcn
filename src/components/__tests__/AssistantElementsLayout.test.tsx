@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
-import { expect, test } from "vitest";
-import { render } from "vitest-browser-react";
-import { page, userEvent } from "vitest/browser";
+import { expect, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
+import { page, userEvent } from "@browser-test/browser";
 import { ApprovalCard } from "../assistant-ui/elements/ApprovalCard";
 import { CanvasSplit, CanvasSplitHeader } from "../assistant-ui/elements/CanvasSplit";
 import { Diagram } from "../assistant-ui/elements/Diagram";

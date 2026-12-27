@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "vitest/node";
+import type { BrowserCommand } from "./browser-test/commands.ts";
 
 export const nativeSwipe: BrowserCommand<[selector: string, deltaX: number, deltaY: number]> = async (
   context,
@@ -21,9 +21,3 @@ export const nativeSwipe: BrowserCommand<[selector: string, deltaX: number, delt
     await context.page.mouse.up();
   }
 };
-
-declare module "vitest/browser" {
-  interface BrowserCommands {
-    nativeSwipe: (selector: string, deltaX: number, deltaY: number) => Promise<void>;
-  }
-}

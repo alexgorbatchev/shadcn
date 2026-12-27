@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { getDataGridCursorTarget } from "../getDataGridCursorTarget.js";
 import { getDataGridRowRange } from "../getDataGridRowRange.js";
 

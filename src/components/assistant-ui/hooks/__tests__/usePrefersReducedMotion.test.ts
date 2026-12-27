@@ -1,6 +1,6 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { afterEach, expect, test, vi } from "vitest";
-import { cdp } from "vitest/browser";
+import { afterEach, expect, test, vi } from "@browser-test/runtime";
+import { cdp } from "@browser-test/browser";
 import { usePrefersReducedMotion } from "../usePrefersReducedMotion.js";
 
 type MotionPreference = "reduce" | "no-preference";

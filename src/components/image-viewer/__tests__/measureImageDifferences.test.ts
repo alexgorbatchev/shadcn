@@ -1,4 +1,4 @@
-import { expect, onTestFinished, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "@browser-test/runtime";
 import { describeImageReadError, getImageReadFailure, measureImageDifferences } from "../measureImageDifferences";
 import { createSvgImageUrl, loadCrossOriginImage, loadImage, recordLongTasks, type Rgba } from "./helpers";
 

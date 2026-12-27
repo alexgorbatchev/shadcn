@@ -1,6 +1,6 @@
-import { expect, test, vi } from "vitest";
-import { commands } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test, vi } from "@browser-test/runtime";
+import { commands } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { ImagePicker } from "../ImagePicker";
 import "../../../.storybook/preview.css";
 

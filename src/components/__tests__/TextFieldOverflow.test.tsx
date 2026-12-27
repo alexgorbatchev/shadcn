@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import { afterEach, expect, test } from "vitest";
-import { render } from "vitest-browser-react";
-import { page } from "vitest/browser";
+import { afterEach, expect, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
+import { page } from "@browser-test/browser";
 import { Combobox, ComboboxChips, ComboboxChipsInput } from "../Combobox";
 import { Input } from "../Input";
 import { InputGroup, InputGroupInput } from "../InputGroup";

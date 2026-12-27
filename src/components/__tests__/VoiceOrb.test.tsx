@@ -1,6 +1,6 @@
 import { cleanup, render, waitFor } from "@testing-library/react";
-import { afterEach, expect, test } from "vitest";
-import { cdp } from "vitest/browser";
+import { afterEach, expect, test } from "@browser-test/runtime";
+import { cdp } from "@browser-test/browser";
 import { ThemeProvider } from "../ThemeProvider.js";
 import { VoiceOrb } from "../assistant-ui/elements/VoiceOrb.js";
 import "../../../.storybook/preview.css";

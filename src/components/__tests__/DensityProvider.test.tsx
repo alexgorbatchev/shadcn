@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
-import { page } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test } from "@browser-test/runtime";
+import { page } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { Button } from "../Button";
 import { ButtonGroup } from "../ButtonGroup";
 import { DensityProvider } from "../DensityProvider";

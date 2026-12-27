@@ -1,6 +1,6 @@
 import { act, cleanup } from "@testing-library/react";
-import { afterEach, describe, expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
+import { afterEach, describe, expect, test } from "@browser-test/runtime";
+import { userEvent } from "@browser-test/browser";
 
 import { renderReceiptFocusHarness } from "./parentHelpers.js";
 

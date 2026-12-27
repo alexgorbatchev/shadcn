@@ -1,5 +1,5 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test } from "@browser-test/runtime";
 import { useVoiceTranscript } from "../useVoiceTranscript.js";
 import { createVoiceTranscriptFixture } from "./fixtures/VoiceTranscriptProvider.js";
 

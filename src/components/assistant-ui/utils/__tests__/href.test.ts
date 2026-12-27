@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { safeHref, hostOf } from "../href.js";
 
 test("rejects blank and malformed navigation targets", () => {

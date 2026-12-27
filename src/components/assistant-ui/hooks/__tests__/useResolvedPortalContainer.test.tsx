@@ -1,7 +1,7 @@
 import type { PropsWithChildren, ReactElement } from "react";
 import type { PortalContainer } from "../../../../portal/types.js";
 import { createRef } from "react";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test } from "@browser-test/runtime";
 import { cleanup, renderHook } from "@testing-library/react";
 import { PortalProvider } from "../../../PortalProvider.js";
 import { useResolvedPortalContainer } from "../useResolvedPortalContainer.js";

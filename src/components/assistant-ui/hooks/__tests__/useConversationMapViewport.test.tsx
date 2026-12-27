@@ -1,6 +1,6 @@
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
-import { afterEach, expect, test } from "vitest";
-import { cdp } from "vitest/browser";
+import { afterEach, expect, test } from "@browser-test/runtime";
+import { cdp } from "@browser-test/browser";
 import { useAuiState } from "@assistant-ui/react";
 import { ConversationMapViewportFixture } from "../../../stories/assistant-ui/native/fixtures/conversationMap.js";
 import { useConversationProjection } from "../useConversationProjection.js";

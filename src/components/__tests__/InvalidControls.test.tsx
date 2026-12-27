@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import { expect, test } from "vitest";
-import { render } from "vitest-browser-react";
-import { userEvent } from "vitest/browser";
+import { expect, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
+import { userEvent } from "@browser-test/browser";
 import { Badge } from "../Badge";
 import { Button } from "../Button";
 import { Checkbox } from "../Checkbox";

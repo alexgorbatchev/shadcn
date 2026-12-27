@@ -1,8 +1,8 @@
 import Color from "colorjs.io";
 import { useState, type ReactElement } from "react";
-import { beforeEach, expect, test, vi } from "vitest";
-import { commands, page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { beforeEach, expect, test, vi } from "@browser-test/runtime";
+import { commands, page, userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { ThemeProvider } from "../../ThemeProvider";
 import { FramedImage } from "../FramedImage";
 import { ImageRegionSelect } from "../ImageRegionSelect";

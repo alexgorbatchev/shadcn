@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import { render } from "vitest-browser-react";
+import { expect, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
 import type { Density } from "../../density/types";
 import { Bubble, BubbleContent, BubbleGroup, BubbleReactions } from "../Bubble";
 import { Button } from "../Button";

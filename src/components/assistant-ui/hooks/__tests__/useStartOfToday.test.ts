@@ -1,5 +1,5 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "@browser-test/runtime";
 import { useStartOfToday } from "../useStartOfToday.js";
 
 afterEach(() => {

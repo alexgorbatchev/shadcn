@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "vitest/node";
+import type { BrowserCommand } from "./browser-test/commands.ts";
 import type { Page, Request, Route } from "playwright";
 
 interface IRequestRecording {
@@ -36,10 +36,3 @@ export const endResourceRequests: BrowserCommand<[]> = async (context): Promise<
   recordings.delete(context.page);
   return recording.urls;
 };
-
-declare module "vitest/browser" {
-  interface BrowserCommands {
-    beginResourceRequests: (uncachedUrl?: string) => Promise<void>;
-    endResourceRequests: () => Promise<string[]>;
-  }
-}

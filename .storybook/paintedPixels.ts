@@ -1,4 +1,4 @@
-import { page } from "vitest/browser";
+import { page } from "@browser-test/browser";
 import { paint } from "./controlBoundary";
 
 type Rgb = readonly [number, number, number];

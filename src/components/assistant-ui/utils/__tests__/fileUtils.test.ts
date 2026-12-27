@@ -1,4 +1,4 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "@browser-test/runtime";
 import { BracesIcon, FileIcon, ImageIcon, MusicIcon, VideoIcon } from "lucide-react";
 import {
   formatFileSize,

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, describe, expect, test, vi } from "@browser-test/runtime";
 import { recordShortcut } from "../recordShortcut.js";
 import type { ShortcutPlatform } from "../types.js";
 import { press } from "./helpers.js";

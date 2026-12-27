@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { getImageStageSize } from "../getImageStageSize";
 
 test("fit scales a large image proportionally to the tighter viewport dimension", () => {

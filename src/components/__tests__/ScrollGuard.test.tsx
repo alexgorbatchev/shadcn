@@ -1,5 +1,5 @@
-import { expect, onTestFinished, test, vi } from "vitest";
-import { render } from "vitest-browser-react";
+import { expect, onTestFinished, test, vi } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
 import { Card, CardContent } from "../Card";
 import { ScrollArea } from "../ScrollArea";
 import { observeScrollGuards } from "../../utils/observeScrollGuards";

@@ -1,7 +1,7 @@
 import { composeStory } from "storybook-react-rsbuild";
 import { afterEach as auditAccessibility } from "@storybook/addon-a11y/preview";
 import { createPortal } from "react-dom";
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { Button } from "../../src/components/Button";
 import preview from "../preview";
 

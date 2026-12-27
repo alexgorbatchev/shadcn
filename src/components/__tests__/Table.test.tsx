@@ -1,8 +1,8 @@
 import { createColumnHelper, useTable } from "@tanstack/react-table";
 import type { ReactElement } from "react";
-import { expect, onTestFinished, test } from "vitest";
-import { render } from "vitest-browser-react";
-import { commands, userEvent } from "vitest/browser";
+import { expect, onTestFinished, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
+import { commands, userEvent } from "@browser-test/browser";
 import { THEME_PRESETS } from "../../theme/constants";
 import { contrast, minimumBoundaryContrast, paint, surfaceBehind } from "../../../.storybook/controlBoundary";
 import type { Density } from "../../density/types";

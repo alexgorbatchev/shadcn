@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "vitest/node";
+import type { BrowserCommand } from "./browser-test/commands.ts";
 
 export const nativeWheel: BrowserCommand<[selector: string, deltaY: number]> = async (
   context,
@@ -9,9 +9,3 @@ export const nativeWheel: BrowserCommand<[selector: string, deltaY: number]> = a
   await element.hover();
   await context.page.mouse.wheel(0, deltaY);
 };
-
-declare module "vitest/browser" {
-  interface BrowserCommands {
-    nativeWheel: (selector: string, deltaY: number) => Promise<void>;
-  }
-}

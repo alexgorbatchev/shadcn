@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
-import { userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test } from "@browser-test/runtime";
+import { userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { Calendar } from "../calendar/Calendar";
 import { DateInputPickerExample } from "../stories/helpers";
 import { DirectionProvider } from "../DirectionProvider";

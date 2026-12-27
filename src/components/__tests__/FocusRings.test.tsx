@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import { expect, onTestFinished, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, onTestFinished, test } from "@browser-test/runtime";
+import { page, userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { ChoiceTable } from "../ChoiceTable";
 import { Combobox, ComboboxContent, ComboboxInput, ComboboxItem, ComboboxList } from "../Combobox";
 import { Command, CommandInput, CommandItem, CommandList } from "../command/Command";

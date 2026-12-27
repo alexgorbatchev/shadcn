@@ -1,6 +1,6 @@
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
 import type { RefObject } from "react";
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test } from "@browser-test/runtime";
 import { useFitInComposer } from "../useFitInComposer.js";
 
 interface IAlignmentProps {

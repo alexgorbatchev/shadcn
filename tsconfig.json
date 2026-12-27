@@ -12,7 +12,8 @@
     "types": ["bun", "vite/client"],
     "paths": {
       "@/*": ["./src/*"],
-      "@alexgorbatchev/shadcn": ["./src/index.ts"]
+      "@alexgorbatchev/shadcn": ["./src/index.ts"],
+      "@browser-test/*": ["./.storybook/browser-test/*"]
     }
   },
   "include": ["src", ".storybook/**/*.ts", ".storybook/**/*.tsx", "scripts", "cli", "lint"]

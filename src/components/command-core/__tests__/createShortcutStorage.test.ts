@@ -1,4 +1,4 @@
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "@browser-test/runtime";
 import { createShortcutStorage } from "../createShortcutStorage.js";
 
 const KEY = "command-core-test";

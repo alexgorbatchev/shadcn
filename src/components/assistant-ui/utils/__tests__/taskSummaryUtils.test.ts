@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { summarizeTasks, summaryLabel, summaryState } from "../taskSummaryUtils.js";
 import { factory_taskState } from "./fixtures.js";
 

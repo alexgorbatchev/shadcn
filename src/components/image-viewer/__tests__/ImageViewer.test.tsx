@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
-import { page, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test } from "@browser-test/runtime";
+import { page, userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { ImageViewer } from "../ImageViewer";
 import { createSvgImageUrl } from "./helpers";
 import "../../../../.storybook/preview.css";

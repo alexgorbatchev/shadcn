@@ -1,8 +1,8 @@
 import "../../../.storybook/preview.css";
 import { StrictMode, type ReactElement } from "react";
-import { afterEach, expect, test, vi } from "vitest";
+import { afterEach, expect, test, vi } from "@browser-test/runtime";
 import { cleanup, render, waitFor, within } from "@testing-library/react";
-import { userEvent } from "vitest/browser";
+import { userEvent } from "@browser-test/browser";
 import { AnalyticsProvider, AnalyticsScope, AnalyticsImpression, useAnalytics } from "../analytics/index.js";
 import { Button } from "../Button.js";
 import { Switch } from "../Switch.js";

@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test } from "@browser-test/runtime";
 import { readTerminalBackground } from "../readTerminalBackground.js";
 
 const mounted: HTMLElement[] = [];

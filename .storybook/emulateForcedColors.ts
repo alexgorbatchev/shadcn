@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "vitest/node";
+import type { BrowserCommand } from "./browser-test/commands.ts";
 
 type ForcedColors = "active" | "none" | null;
 
@@ -9,9 +9,3 @@ export const emulateForcedColors: BrowserCommand<[forcedColors: ForcedColors]> =
 ): Promise<void> => {
   await context.page.emulateMedia({ forcedColors });
 };
-
-declare module "vitest/browser" {
-  interface BrowserCommands {
-    emulateForcedColors: (forcedColors: ForcedColors) => Promise<void>;
-  }
-}

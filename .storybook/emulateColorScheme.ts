@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "vitest/node";
+import type { BrowserCommand } from "./browser-test/commands.ts";
 
 type ColorScheme = "light" | "dark" | "no-preference" | null;
 
@@ -9,9 +9,3 @@ export const emulateColorScheme: BrowserCommand<[colorScheme: ColorScheme]> = as
 ): Promise<void> => {
   await context.page.emulateMedia({ colorScheme });
 };
-
-declare module "vitest/browser" {
-  interface BrowserCommands {
-    emulateColorScheme: (colorScheme: ColorScheme) => Promise<void>;
-  }
-}

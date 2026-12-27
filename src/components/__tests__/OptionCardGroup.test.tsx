@@ -1,6 +1,6 @@
-import { expect, onTestFinished, test } from "vitest";
-import { render } from "vitest-browser-react";
-import { commands, page } from "vitest/browser";
+import { expect, onTestFinished, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
+import { commands, page } from "@browser-test/browser";
 import { DensityProvider } from "../DensityProvider";
 import { OptionCard, OptionCardGroup } from "../OptionCardGroup";
 import { ThemeProvider } from "../ThemeProvider";

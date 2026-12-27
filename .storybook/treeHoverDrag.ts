@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "vitest/node";
+import type { BrowserCommand } from "./browser-test/commands.ts";
 
 interface ITreeHoverDragState {
   /** The hovered row's `aria-expanded` after the hold. */
@@ -58,14 +58,3 @@ export const treeHoverDrag: BrowserCommand<
   }
   return state;
 };
-
-declare module "vitest/browser" {
-  interface BrowserCommands {
-    treeHoverDrag: (
-      sourceName: string,
-      hoverName: string,
-      holdMs: number,
-      endName: string | null,
-    ) => Promise<ITreeHoverDragState>;
-  }
-}

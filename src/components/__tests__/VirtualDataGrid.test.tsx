@@ -1,6 +1,6 @@
-import { expect, test } from "vitest";
-import { commands, userEvent } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { expect, test } from "@browser-test/runtime";
+import { commands, userEvent } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { VirtualDataGridExample, fixture_gridFiles } from "../stories/fixtures";
 import "../../../.storybook/preview.css";
 

@@ -1,8 +1,8 @@
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server.browser";
-import { expect, onTestFinished, test } from "vitest";
-import { render } from "vitest-browser-react";
-import { page } from "vitest/browser";
+import { expect, onTestFinished, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
+import { page } from "@browser-test/browser";
 import type { Density } from "../../density/types";
 import { DensityProvider } from "../DensityProvider";
 import {

@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "vitest/node";
+import type { BrowserCommand } from "./browser-test/commands.ts";
 
 /** Move a mouse scrub one rendered frame at a time; callers select the pointer-lock environment. */
 export const nativeScrub: BrowserCommand<[selector: string, deltaX: number]> = async (
@@ -25,9 +25,3 @@ export const nativeScrub: BrowserCommand<[selector: string, deltaX: number]> = a
     await context.page.mouse.up();
   }
 };
-
-declare module "vitest/browser" {
-  interface BrowserCommands {
-    nativeScrub: (selector: string, deltaX: number) => Promise<void>;
-  }
-}

@@ -1,5 +1,5 @@
-import { render } from "vitest-browser-react";
-import { expect, test } from "vitest";
+import { render } from "@browser-test/react";
+import { expect, test } from "@browser-test/runtime";
 import "../../../.storybook/preview.css";
 import { THEME_PRESETS } from "../../theme/constants.js";
 import { Input } from "../Input.js";

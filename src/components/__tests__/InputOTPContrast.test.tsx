@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import { render } from "vitest-browser-react";
+import { expect, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
 import { contrast, paint, surfaceBehind } from "../../../.storybook/controlBoundary";
 import { THEME_PRESETS } from "../../theme/constants";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "../input-otp";

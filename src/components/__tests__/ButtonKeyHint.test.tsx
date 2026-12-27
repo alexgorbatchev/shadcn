@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
-import { render } from "vitest-browser-react";
+import { expect, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
 import { Button } from "../Button";
 import { Kbd, KbdGroup } from "../Kbd";
 import { ThemeProvider } from "../ThemeProvider";

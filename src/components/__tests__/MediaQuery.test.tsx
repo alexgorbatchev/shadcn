@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import { afterEach, expect, test, vi } from "vitest";
-import { page } from "vitest/browser";
-import { render } from "vitest-browser-react";
+import { afterEach, expect, test, vi } from "@browser-test/runtime";
+import { page } from "@browser-test/browser";
+import { render } from "@browser-test/react";
 import { useMediaQuery } from "../../hooks/useMediaQuery";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 

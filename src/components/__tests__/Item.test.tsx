@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import { expect, test } from "vitest";
-import { render } from "vitest-browser-react";
-import { page } from "vitest/browser";
+import { expect, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
+import { page } from "@browser-test/browser";
 import { Button } from "../Button";
 import { Checkbox } from "../Checkbox";
 import { DensityProvider } from "../DensityProvider";

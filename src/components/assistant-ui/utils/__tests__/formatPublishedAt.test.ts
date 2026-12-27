@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test } from "@browser-test/runtime";
 import { formatPublishedAt } from "../formatPublishedAt";
 
 test("preserves the month and year of calendar publication dates", () => {

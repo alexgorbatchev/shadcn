@@ -7,14 +7,13 @@ await withTestController(async (controller) => {
   const { runStage, parallel } = createTestStages(controller);
   const startedAll = performance.now();
   await parallel([
-    runStage("vitest-coverage", [
+    runStage("native-coverage", [
       "bun",
-      "run",
-      "vitest",
-      "run",
-      "--config",
-      ".storybook/vitest.coverage.config.ts",
-      "--coverage",
+      ".storybook/browser-test/run.ts",
+      "--suite",
+      "coverage",
+      "--exclude",
+      ".storybook/__tests__/PrototypeWorkbench.test.tsx",
     ]),
     runStage("storybook-coverage", ["bun", "scripts/runStorybookTests.ts", "coverage", ...storyArgs], {
       STORYBOOK_SKIP_REPORT: "1",

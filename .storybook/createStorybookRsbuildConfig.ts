@@ -68,7 +68,7 @@ export function createStorybookRsbuildConfig(
                 rules: [
                   {
                     test: /\.[tj]sx?$/,
-                    enforce: "post" as const,
+                    enforce: "pre" as const,
                     include: [resolve(rootDirectory, "src")],
                     exclude: [/\/stories\//, /\/__tests__\//, /\/types\.ts$/],
                     use: [{ loader: ISTANBUL_LOADER }],

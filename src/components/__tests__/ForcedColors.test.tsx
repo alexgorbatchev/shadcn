@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
-import { expect, onTestFinished, test } from "vitest";
-import { render } from "vitest-browser-react";
-import { commands, page, userEvent } from "vitest/browser";
+import { expect, onTestFinished, test } from "@browser-test/runtime";
+import { render } from "@browser-test/react";
+import { commands, page, userEvent } from "@browser-test/browser";
 import { Button } from "../Button";
 import { Card, CardContent } from "../Card";
 import { Checkbox } from "../Checkbox";
