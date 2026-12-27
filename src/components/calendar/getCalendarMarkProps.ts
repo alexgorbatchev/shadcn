@@ -10,7 +10,7 @@ const MARK_CLASSES: Record<CalendarMark, string> = {
   ringed: "rounded-md ring-2 ring-[var(--calendar-mark-ring,var(--primary))] ring-inset",
   // In the corner, clear of today's bar below the number and never over it like an accent, in the number's color.
   dotted:
-    "after:pointer-events-none after:absolute after:top-[3px] after:end-[3px] after:size-1 after:rounded-full after:bg-current has-[>button:hover]:after:bg-foreground has-[>button[data-selected-single=true]]:after:bg-primary-foreground",
+    "after:pointer-events-none after:absolute after:top-[2px] after:end-[2px] after:size-[3px] after:rounded-full after:bg-current has-[>button:hover]:after:bg-foreground has-[>button[data-selected-single=true]]:after:bg-primary-foreground",
 };
 const MARKS: readonly CalendarMark[] = ["filled", "outlined", "tinted", "ringed", "dotted"];
 
