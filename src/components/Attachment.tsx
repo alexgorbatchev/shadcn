@@ -15,8 +15,8 @@ const attachmentVariants = cva(
       size: {
         default:
           "gap-control-gap text-sm has-data-[slot=attachment-content]:px-control-x has-data-[slot=attachment-content]:py-control-gap has-data-[slot=attachment-media]:p-control-gap",
-        sm: "gap-control-gap text-xs has-data-[slot=attachment-content]:px-2 has-data-[slot=attachment-content]:py-1.5 has-data-[slot=attachment-media]:p-1.5",
-        xs: "gap-1.5 text-xs has-data-[slot=attachment-content]:px-1.5 has-data-[slot=attachment-content]:py-1 has-data-[slot=attachment-media]:p-1",
+        sm: "gap-control-gap text-xs has-data-[slot=attachment-content]:px-[calc(var(--ag-control-x)-2px)] has-data-[slot=attachment-content]:py-[calc(var(--ag-control-gap)-1px)] has-data-[slot=attachment-media]:p-[calc(var(--ag-control-gap)-1px)]",
+        xs: "gap-control-gap text-xs has-data-[slot=attachment-content]:px-[calc(var(--ag-control-x)-4px)] has-data-[slot=attachment-content]:py-[calc(var(--ag-control-gap)-2px)] has-data-[slot=attachment-media]:p-[calc(var(--ag-control-gap)-2px)]",
       },
       orientation: {
         horizontal: "min-w-40 items-center",
@@ -81,10 +81,7 @@ function AttachmentContent({ density, className, ...props }: AttachmentContentPr
     <div
       data-slot="attachment-content"
       data-density={density}
-      className={cn(
-        "max-w-full min-w-0 flex-1 leading-tight group-data-[orientation=vertical]/attachment:px-1",
-        className,
-      )}
+      className={cn("max-w-full min-w-0 flex-1 leading-tight", className)}
       {...props}
     />
   );
