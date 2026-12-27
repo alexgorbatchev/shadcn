@@ -86,7 +86,7 @@ function ToggleGroup2({
       gap: `calc(var(--spacing) * ${spacing})`,
       ...typeof style === "function" ? style(state) : style
     }),
-    className: (state) => cn2("[--ag-target-inline:0px] group/toggle-group flex w-fit flex-row items-center rounded-sm data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch", layout === "fill" ? "w-full" : spacing > 0 && orientation === "horizontal" && "max-w-full flex-wrap", typeof className === "function" ? className(state) : className),
+    className: (state) => cn2("[--ag-target-inline:0px] group/toggle-group w-fit flex-row items-center rounded-sm data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch", layout === "fill" && orientation === "horizontal" ? "grid w-full auto-cols-[minmax(0,1fr)] grid-flow-col" : "flex", layout === "fill" ? "w-full" : spacing > 0 && orientation === "horizontal" && "max-w-full flex-wrap", typeof className === "function" ? className(state) : className),
     ...props,
     onValueChange: (value, details) => {
       if (required && value.length === 0) {
@@ -116,7 +116,7 @@ function ToggleGroupItem2({
     "data-variant": context.variant ?? variant,
     "data-size": context.size ?? size,
     "data-spacing": context.spacing,
-    className: (state) => cn2("shrink-0 group-data-[spacing=0]/toggle-group:rounded-none focus:relative focus:z-10 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:first:rounded-s-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:first:rounded-t-sm group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:last:rounded-e-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:last:rounded-b-sm aria-pressed:z-1 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-ms-px group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-mt-px", toggleVariants2({ variant: context.variant ?? variant, size: context.size ?? size }), context.layout === "fill" && "min-w-0 group-data-[orientation=horizontal]/toggle-group:flex-1", typeof className === "function" ? className(state) : className),
+    className: (state) => cn2("shrink-0 group-data-[spacing=0]/toggle-group:rounded-none focus:relative focus:z-10 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:first:rounded-s-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:first:rounded-t-sm group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:last:rounded-e-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:last:rounded-b-sm aria-pressed:z-1 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-ms-px group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-mt-px", toggleVariants2({ variant: context.variant ?? variant, size: context.size ?? size }), context.layout === "fill" && "min-w-0", typeof className === "function" ? className(state) : className),
     ...props,
     children: wrapControlText(children)
   });

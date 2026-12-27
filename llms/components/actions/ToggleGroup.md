@@ -191,6 +191,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### FillFittedParent
+
+```tsx
+{
+    args: { layout: "fill", variant: "outline", defaultValue: ["all"] },
+    render: (args) => (<div className="w-fit">
+      <ToggleGroup {...args}>
+        <ToggleGroupItem value="all">All</ToggleGroupItem>
+        <ToggleGroupItem value="disabled">Disabled accounts</ToggleGroupItem>
+      </ToggleGroup>
+    </div>)
+}
+```
+
 ### FillVertical
 
 ```tsx

@@ -159,7 +159,7 @@ import {
 import {
   ToggleGroup2,
   ToggleGroupItem2
-} from "./chunk-z75yahsk.js";
+} from "./chunk-bts2pdrn.js";
 import {
   ErrorAlert2
 } from "./chunk-pb99xcae.js";
@@ -5861,6 +5861,7 @@ function StatCard2({
         ]
       }),
       /* @__PURE__ */ jsx52(CardContent2, {
+        className: "mt-auto",
         children: /* @__PURE__ */ jsxs33("div", {
           className: "flex flex-wrap items-center justify-between gap-control-gap",
           children: [
@@ -6476,9 +6477,10 @@ function BarList2({
   items,
   onItemSelect,
   valueFormatter = (value) => value.toLocaleString(),
+  max: fullValue,
   density
 }) {
-  const max = Math.max(1, ...items.map((item) => item.value));
+  const max = fullValue ?? Math.max(1, ...items.map((item) => item.value));
   return /* @__PURE__ */ jsxs40("section", {
     "aria-label": label,
     "data-density": density,

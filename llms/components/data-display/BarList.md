@@ -20,6 +20,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   items: readonly BarListItem[];
   label: string;
   density?: Density;
+  // What a full bar stands for, such as the total when the values read as shares. The largest value by default.
+  max?: number;
   onItemSelect?: ((item: BarListItem) => void);
   valueFormatter?: ((value: number) => string);
 }
@@ -52,6 +54,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { onItemSelect: undefined, valueFormatter: (value) => `${value} visits` }
+}
+```
+
+### Shares
+
+```tsx
+{
+    args: { max: 200, valueFormatter: (value) => `${value / 2}%` }
 }
 ```
 

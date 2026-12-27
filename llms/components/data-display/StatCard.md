@@ -104,3 +104,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: { loading: true, change: undefined }
 }
 ```
+
+### Row
+
+```tsx
+{
+    render: () => (<div className="grid grid-cols-3 gap-3">
+      <StatCard label="Short" value="1"/>
+      <StatCard label="Medium" value="2" description="One line."/>
+      <StatCard label="Long" value="3" description="A description that needs several lines in a card this narrow."/>
+    </div>)
+}
+```

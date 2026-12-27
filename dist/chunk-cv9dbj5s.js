@@ -22,7 +22,7 @@ import {
 } from "./chunk-ngwznjte.js";
 import {
   ModelSelectorEffort2
-} from "./chunk-f51d0ph2.js";
+} from "./chunk-6ar33yns.js";
 
 // src/components/assistant-ui/elements/ModelSelectorContent.tsx
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";

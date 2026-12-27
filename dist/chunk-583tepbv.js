@@ -55,7 +55,7 @@ var MARK_CLASSES = {
   outlined: "rounded-md outline-1 -outline-offset-1 outline-primary outline-dashed",
   tinted: "rounded-md bg-primary/15",
   ringed: "rounded-md ring-2 ring-[var(--calendar-mark-ring,var(--primary))] ring-inset",
-  dotted: "after:pointer-events-none after:absolute after:top-[3px] after:left-1/2 after:size-1 after:-translate-x-1/2 after:rounded-full after:bg-current has-[>button:hover]:after:bg-foreground has-[>button[data-selected-single=true]]:after:bg-primary-foreground"
+  dotted: "after:pointer-events-none after:absolute after:top-[3px] after:end-[3px] after:size-1 after:rounded-full after:bg-current has-[>button:hover]:after:bg-foreground has-[>button[data-selected-single=true]]:after:bg-primary-foreground"
 };
 var MARKS = ["filled", "outlined", "tinted", "ringed", "dotted"];
 function getCalendarMarkProps({

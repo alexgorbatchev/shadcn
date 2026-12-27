@@ -4,7 +4,7 @@ import {
 import {
   ToggleGroup2,
   ToggleGroupItem2
-} from "./chunk-z75yahsk.js";
+} from "./chunk-bts2pdrn.js";
 
 // src/components/assistant-ui/elements/MessageActions.tsx
 import { CheckIcon, CopyIcon, EllipsisIcon, RefreshCwIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react";
