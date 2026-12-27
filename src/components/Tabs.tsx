@@ -84,6 +84,8 @@ function TabsTrigger({ density, className, children, ...props }: TabsTriggerProp
           "group-data-[variant=default]/tabs-list:data-active:after:opacity-100 group-data-[variant=default]/tabs-list:group-data-[orientation=horizontal]/tabs:after:inset-x-2 group-data-[variant=default]/tabs-list:group-data-[orientation=horizontal]/tabs:after:bottom-0 group-data-[variant=default]/tabs-list:group-data-[orientation=vertical]/tabs:after:inset-y-1 group-data-[variant=default]/tabs-list:group-data-[orientation=vertical]/tabs:after:end-0",
           // The line tab's mark covers the tab's stretch of the list's rule, up to that rule's outer edge.
           "after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-[orientation=horizontal]/tabs:after:inset-x-0 group-data-[orientation=horizontal]/tabs:after:-bottom-px group-data-[orientation=horizontal]/tabs:after:h-0.5 group-data-[orientation=vertical]/tabs:after:inset-y-0 group-data-[orientation=vertical]/tabs:after:-end-px group-data-[orientation=vertical]/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-active:after:opacity-100",
+          // Forced colours give every tab the same border and fill, so the selected one takes the system's selection colours.
+          "forced-colors:not-group-data-[variant=line]/tabs-list:data-active:bg-[Highlight] forced-colors:not-group-data-[variant=line]/tabs-list:data-active:text-[HighlightText] forced-colors:not-group-data-[variant=line]/tabs-list:data-active:forced-color-adjust-none forced-colors:after:bg-[Highlight]",
           typeof className === "function" ? className(state) : className,
         )
       }

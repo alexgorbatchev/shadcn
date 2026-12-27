@@ -8,6 +8,7 @@ import { Checkbox } from "../Checkbox";
 import { Field, FieldContent, FieldLabel, FieldTitle } from "../Field";
 import { RadioGroup, RadioGroupItem } from "../RadioGroup";
 import { Switch } from "../Switch";
+import { Tabs, TabsList, TabsTrigger } from "../Tabs";
 import { ThemeProvider } from "../ThemeProvider";
 import { Tree, TreeItem, hotkeysCoreFeature, selectionFeature, syncDataLoaderFeature, useTree } from "../tree";
 import "../../../.storybook/preview.css";
@@ -80,6 +81,30 @@ test("forced colors keep a checked radio, checkbox and switch distinguishable fr
     expect({ role, same: (await shot(checked)) === (await shot(unchecked)) }).toEqual({ role, same: false });
   }
 });
+
+test.each(["default", "line", "outlined"] as const)(
+  "forced colors mark the selected tab of %s tabs",
+  async (variant) => {
+    await forceColors();
+    const screen = await render(
+      <Light>
+        <Tabs defaultValue="one">
+          <TabsList variant={variant}>
+            {["one", "two"].map((value) => (
+              <TabsTrigger key={value} value={value} aria-label={value}>
+                Same
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
+      </Light>,
+    );
+    const selected = screen.getByRole("tab", { name: "one" }).element();
+    const other = screen.getByRole("tab", { name: "two" }).element();
+    if (!(selected instanceof HTMLElement && other instanceof HTMLElement)) throw new Error("missing tab");
+    expect((await shot(selected)) === (await shot(other))).toBe(false);
+  },
+);
 
 test("forced colors mark the chosen card of a selectable field group", async () => {
   await forceColors();
