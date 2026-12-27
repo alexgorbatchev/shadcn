@@ -4963,7 +4963,7 @@ function HarnessName2({ kind, size, weight, children, density }) {
     startEnhancer: /* @__PURE__ */ jsx40("span", {
       className: "w-[1em]",
       children: /* @__PURE__ */ jsx40("span", {
-        className: cn2("relative inline-block size-0 align-baseline [&>*]:absolute [&>*]:start-0 [&>*]:translate-y-1/2", useXHeight ? "[&>*]:bottom-[0.5ex]" : "[&>*]:bottom-[0.5cap]"),
+        className: cn2("relative inline-block h-0 w-full align-baseline [&>*]:absolute [&>*]:start-0 [&>*]:translate-y-1/2", useXHeight ? "[&>*]:bottom-[0.5ex]" : "[&>*]:bottom-[0.5cap]"),
         children: /* @__PURE__ */ jsx40(HarnessIcon2, {
           kind
         })
