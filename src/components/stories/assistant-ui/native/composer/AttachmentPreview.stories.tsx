@@ -34,7 +34,7 @@ export const Document: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     await userEvent.click(await canvas.findByRole("button", { name: "Document attachment guide.txt" }));
-    await expect(canvas.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(canvas.queryByRole("dialog")).not.toBeInTheDocument());
     await expect(canvas.queryByRole("button", { name: "Remove guide.txt" })).not.toBeInTheDocument();
   },
 };

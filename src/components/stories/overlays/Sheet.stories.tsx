@@ -403,7 +403,7 @@ export const CancelledOpening: Story = {
     const trigger = within(canvasElement).getByRole("button", { name: "Restricted preferences" });
     await userEvent.click(trigger);
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
-    await expect(within(canvasElement.ownerDocument.body).queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(within(canvasElement.ownerDocument.body).queryByRole("dialog")).not.toBeInTheDocument());
   },
 };
 

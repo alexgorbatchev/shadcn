@@ -278,8 +278,11 @@ export const Fill: Story = {
     await expect(canvas.getByText("Hidden to fit: Size.").getBoundingClientRect().bottom).toBeLessThanOrEqual(
       viewport.getBoundingClientRect().top,
     );
-    viewport.scrollTo({ top: viewport.scrollHeight });
-    await waitFor(() => expect(canvas.getByText("File 999")).toBeVisible());
+    await waitFor(() => {
+      // The scroll height grows until the grid has measured its rows.
+      viewport.scrollTo({ top: viewport.scrollHeight });
+      expect(canvas.getByText("File 999")).toBeVisible();
+    });
     await expect(canvas.getByRole("columnheader", { name: "Name" }).getBoundingClientRect().top).toBeCloseTo(
       viewport.getBoundingClientRect().top,
       0,

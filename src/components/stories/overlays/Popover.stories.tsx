@@ -433,7 +433,7 @@ export const CancelledOpening: Story = {
   play: async ({ canvasElement, args }) => {
     await userEvent.click(within(canvasElement).getByRole("button", { name: "Project details" }));
     await expect(args.onOpenChange).toHaveBeenCalledWith(true, expect.anything());
-    await expect(within(canvasElement.ownerDocument.body).queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(within(canvasElement.ownerDocument.body).queryByRole("dialog")).not.toBeInTheDocument());
   },
 };
 export const CancelledClosing: Story = {

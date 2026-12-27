@@ -48,6 +48,7 @@ export const EmptyStringIsAnOption: Story = {
     await userEvent.click(trigger);
     await userEvent.click(await body.findByRole("option", { name: "Bun" }));
     await waitFor(() => expect(trigger).toHaveTextContent("Bun"));
+    await waitFor(() => expect(body.queryByRole("listbox")).not.toBeInTheDocument());
     await userEvent.click(trigger);
     await userEvent.click(await body.findByRole("option", { name: "Not set" }));
     await waitFor(() => expect(trigger).toHaveTextContent("Not set"));

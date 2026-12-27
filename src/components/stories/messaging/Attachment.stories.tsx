@@ -206,7 +206,7 @@ export const Preview: Story = {
     const body = within(document.body);
     await userEvent.click(canvas.getByRole("button", { name: "Remove review.pdf" }));
     await expect(canvas.getByLabelText("Removal count")).toHaveTextContent("1");
-    await expect(body.queryByRole("dialog")).not.toBeInTheDocument();
+    await waitFor(() => expect(body.queryByRole("dialog")).not.toBeInTheDocument());
     const trigger = canvas.getByRole("button", { name: "Preview review.pdf" });
     trigger.focus();
     await userEvent.keyboard("{Enter}");

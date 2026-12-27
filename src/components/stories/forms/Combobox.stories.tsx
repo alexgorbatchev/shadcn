@@ -256,7 +256,9 @@ export const CancelledOpening: Story = {
     await userEvent.click(input);
     await waitFor(() => expect(args.onOpenChange).toHaveBeenCalled());
     await expect(input).toHaveAttribute("aria-expanded", "false");
-    await expect(within(canvasElement.ownerDocument.body).queryByRole("listbox")).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(within(canvasElement.ownerDocument.body).queryByRole("listbox")).not.toBeInTheDocument(),
+    );
   },
 };
 export const InputStateCallback: Story = {

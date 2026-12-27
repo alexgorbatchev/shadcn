@@ -197,7 +197,7 @@ export const Disabled: Story = {
       target: within(canvasElement).getByText("Right click the project"),
       keys: "[MouseRight]",
     });
-    await expect(within(canvasElement.ownerDocument.body).queryByRole("menu")).not.toBeInTheDocument();
+    await waitFor(() => expect(within(canvasElement.ownerDocument.body).queryByRole("menu")).not.toBeInTheDocument());
   },
 };
 

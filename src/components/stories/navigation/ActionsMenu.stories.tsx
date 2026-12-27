@@ -176,7 +176,7 @@ export const Disabled: Story = {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole("button", { name: "Track actions" })).toBeDisabled();
     await userEvent.pointer({ target: canvas.getByRole("region", { name: "Protected track" }), keys: "[MouseRight]" });
-    await expect(within(canvasElement.ownerDocument.body).queryByRole("menu")).not.toBeInTheDocument();
+    await waitFor(() => expect(within(canvasElement.ownerDocument.body).queryByRole("menu")).not.toBeInTheDocument());
     await expect(fixture_menuAction).not.toHaveBeenCalled();
   },
 };

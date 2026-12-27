@@ -118,7 +118,9 @@ export const Disabled: Story = {
     const trigger = within(canvasElement).getByRole("combobox", { name: "Runtime" });
     await expect(trigger).toBeDisabled();
     await userEvent.click(trigger);
-    await expect(within(canvasElement.ownerDocument.body).queryByRole("listbox")).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(within(canvasElement.ownerDocument.body).queryByRole("listbox")).not.toBeInTheDocument(),
+    );
     await expect(args.onOpenChange).not.toHaveBeenCalled();
     await userEvent.tab();
     await expect(trigger).not.toHaveFocus();
@@ -734,7 +736,9 @@ export const CancelledOpening: Story = {
       expect(args.onOpenChange).toHaveBeenLastCalledWith(true, expect.objectContaining({ reason: "trigger-press" })),
     );
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
-    await expect(within(canvasElement.ownerDocument.body).queryByRole("listbox")).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(within(canvasElement.ownerDocument.body).queryByRole("listbox")).not.toBeInTheDocument(),
+    );
   },
 };
 export const ControlledOpening: Story = {
