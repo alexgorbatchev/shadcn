@@ -252,6 +252,28 @@ export const FillFittedParent: Story = {
     await expect(short.getBoundingClientRect().width).toBeCloseTo(long.getBoundingClientRect().width, 0);
   },
 };
+/** In a parent too narrow for equal columns, a long label keeps its padding and the shorter items give way. */
+export const FillLongLabel: Story = {
+  args: { layout: "fill", variant: "outline", defaultValue: ["all"] },
+  render: (args) => (
+    <div className="w-72">
+      <ToggleGroup {...args}>
+        <ToggleGroupItem value="all">All</ToggleGroupItem>
+        <ToggleGroupItem value="active">Active</ToggleGroupItem>
+        <ToggleGroupItem value="disabled">Disabled accounts</ToggleGroupItem>
+      </ToggleGroup>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const long = canvas.getByRole("button", { name: "Disabled accounts" });
+    const label = long.firstElementChild!.getBoundingClientRect();
+    const padding = Number.parseFloat(getComputedStyle(long).paddingInlineStart);
+    await expect(label.left - long.getBoundingClientRect().left).toBeGreaterThanOrEqual(padding - 0.5);
+    const group = long.closest<HTMLElement>('[data-slot="toggle-group"]')!;
+    await expect(long.getBoundingClientRect().right).toBeCloseTo(group.getBoundingClientRect().right, 0);
+  },
+};
 export const FillVertical: Story = {
   ...Fill,
   args: { ...Fill.args, orientation: "vertical" },

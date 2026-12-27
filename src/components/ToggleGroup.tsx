@@ -29,7 +29,7 @@ type RequiredToggleGroupSelection = {
 
 interface IToggleGroupLayout {
   spacing?: number;
-  /** Fill the parent width and distribute horizontal items equally. */
+  /** Fill the parent width and distribute horizontal items equally. An item with a longer label takes the width it needs. */
   layout?: "content" | "fill";
 }
 
@@ -71,8 +71,9 @@ export function ToggleGroup({
         cn(
           "[--ag-target-inline:0px] group/toggle-group w-fit flex-row items-center rounded-sm data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
           layout === "fill" && orientation === "horizontal"
-            ? // Equal columns, so a parent that fits the group makes room for the widest label in each of them.
-              "grid w-full auto-cols-[minmax(0,1fr)] grid-flow-col"
+            ? // Equal columns, so a parent that fits the group makes room for the widest label in each of them. In a parent
+              // too narrow for that, a column keeps the width of its label and padding and the others give way.
+              "grid w-full auto-cols-[minmax(max-content,1fr)] grid-flow-col"
             : "flex",
           layout === "fill" ? "w-full" : spacing > 0 && orientation === "horizontal" && "max-w-full flex-wrap",
           typeof className === "function" ? className(state) : className,
