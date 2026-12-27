@@ -1,8 +1,8 @@
 import { useRef, type ReactElement } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
-import { expect, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
-import { page, userEvent } from "@browser-test/browser";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
+import { page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { Tree, hotkeysCoreFeature, selectionFeature, syncDataLoaderFeature, useTree } from "../tree";
 import "../../../.storybook/preview.css";
 

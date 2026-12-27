@@ -1,4 +1,4 @@
-import { describe, expect, test } from "@browser-test/runtime";
+import { describe, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { matchMentionPeople } from "../matchMentionPeople.js";
 import type { IComposerPerson } from "../../elements/composer/types.js";
 const people: readonly IComposerPerson[] = [

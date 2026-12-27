@@ -1,4 +1,4 @@
-import { expect, test } from "@browser-test/runtime";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { fromThreadMessageLike, type ThreadMessage, type ThreadMessageLike } from "@assistant-ui/react";
 import { projectConversation } from "../projectConversation.js";
 

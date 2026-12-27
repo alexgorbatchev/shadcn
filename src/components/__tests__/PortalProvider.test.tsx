@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import { afterEach, expect, test } from "@browser-test/runtime";
+import { afterEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { cleanup, render, within, waitFor } from "@testing-library/react";
-import { userEvent } from "@browser-test/browser";
+import { userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { PortalProvider } from "../PortalProvider.js";
 import { Popover, PopoverContent, PopoverTitle, PopoverTrigger } from "../Popover.js";
 

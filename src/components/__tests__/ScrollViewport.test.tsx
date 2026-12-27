@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
-import { expect, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { ScrollArea, ScrollAreaContent, ScrollBar } from "../ScrollArea";
 import { useScrollViewport } from "../../hooks/useScrollViewport";
 import "../../../.storybook/preview.css";

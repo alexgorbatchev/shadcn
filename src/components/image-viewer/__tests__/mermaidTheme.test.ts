@@ -1,4 +1,4 @@
-import { describe, expect, test } from "@browser-test/runtime";
+import { describe, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { getMermaidThemeConfig, resolveCssColorToHex } from "../mermaidTheme";
 import "../../../../.storybook/preview.css";
 

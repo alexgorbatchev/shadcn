@@ -1,4 +1,4 @@
-import { expect, test } from "@browser-test/runtime";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { getDataGridCursorTarget } from "../getDataGridCursorTarget.js";
 import { getDataGridRowRange } from "../getDataGridRowRange.js";
 

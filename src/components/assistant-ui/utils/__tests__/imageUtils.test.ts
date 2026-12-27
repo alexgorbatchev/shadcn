@@ -1,4 +1,4 @@
-import { afterEach, assert, describe, expect, test, vi } from "@browser-test/runtime";
+import { afterEach, assert, describe, expect, test, vi } from "@alexgorbatchev/bun-browser-test/runtime";
 import { copyImagePart, dataUriToBlob, downloadImagePart } from "../imageUtils.js";
 
 afterEach(() => {

@@ -1,9 +1,9 @@
 import { useState, type ReactElement } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server.browser";
-import { expect, onTestFinished, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
-import { commands, page, userEvent, type Locator } from "@browser-test/browser";
+import { expect, onTestFinished, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
+import { commands, page, userEvent, type Locator } from "@alexgorbatchev/bun-browser-test/browser";
 import { SplitView } from "../resizable/SplitView";
 import { ThemeProvider } from "../ThemeProvider";
 import { DensityProvider } from "../DensityProvider";

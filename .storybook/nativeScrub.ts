@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "./browser-test/commands.ts";
+import type { BrowserCommand } from "@alexgorbatchev/bun-browser-test/commands";
 
 /** Move a mouse scrub one rendered frame at a time; callers select the pointer-lock environment. */
 export const nativeScrub: BrowserCommand<[selector: string, deltaX: number]> = async (

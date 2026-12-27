@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, expect, test } from "@browser-test/runtime";
+import { afterEach, beforeEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { collectLayoutViolations } from "../collectLayoutViolations";
 
 let boundary: HTMLDivElement;

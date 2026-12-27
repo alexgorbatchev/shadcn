@@ -1,7 +1,7 @@
 import { cleanup, render, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
-import { afterEach, expect, test, vi } from "@browser-test/runtime";
-import { userEvent } from "@browser-test/browser";
+import { afterEach, expect, test, vi } from "@alexgorbatchev/bun-browser-test/runtime";
+import { userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { AudioClipButton } from "../AudioClipButton.js";
 import { AudioPlayer } from "../AudioPlayer.js";
 import audio from "../stories/assistant-ui/elements/fixtures/sample.wav?url";

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, test, vi } from "@browser-test/runtime";
+import { afterEach, beforeEach, describe, expect, test, vi } from "@alexgorbatchev/bun-browser-test/runtime";
 import { openReconnectingStream } from "../openReconnectingStream.js";
 import type { IReconnectingStream, IStreamOpening, StreamState } from "../types.js";
 import { factory_eventSourceServer, factory_webSocketServer, type FakeWebSocket } from "./fixtures.js";

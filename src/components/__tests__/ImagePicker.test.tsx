@@ -1,6 +1,6 @@
-import { expect, test, vi } from "@browser-test/runtime";
-import { commands } from "@browser-test/browser";
-import { render } from "@browser-test/react";
+import { expect, test, vi } from "@alexgorbatchev/bun-browser-test/runtime";
+import { commands } from "@alexgorbatchev/bun-browser-test/browser";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { ImagePicker } from "../ImagePicker";
 import "../../../.storybook/preview.css";
 

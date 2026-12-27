@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "./browser-test/commands.ts";
+import type { BrowserCommand } from "@alexgorbatchev/bun-browser-test/commands";
 
 /**
  * Plays real touch input through the Chrome DevTools Protocol: every finger starts at the first offset of its path,

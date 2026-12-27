@@ -1,6 +1,6 @@
-import { expect, test } from "@browser-test/runtime";
-import { commands, userEvent } from "@browser-test/browser";
-import { render } from "@browser-test/react";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { commands, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { Resizable, ResizableHandle, ResizablePanel } from "../resizable/Resizable";
 import { ScrollArea } from "../ScrollArea";
 import "../../../.storybook/preview.css";

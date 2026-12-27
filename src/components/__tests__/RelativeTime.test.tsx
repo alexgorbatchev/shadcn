@@ -1,5 +1,5 @@
 import { act, cleanup, render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, expect, test, vi } from "@browser-test/runtime";
+import { afterEach, beforeEach, expect, test, vi } from "@alexgorbatchev/bun-browser-test/runtime";
 import { RelativeTime } from "../RelativeTime.js";
 
 const SECOND = 1000;

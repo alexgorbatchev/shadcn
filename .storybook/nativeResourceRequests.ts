@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "./browser-test/commands.ts";
+import type { BrowserCommand } from "@alexgorbatchev/bun-browser-test/commands";
 import type { Page, Request, Route } from "playwright";
 
 interface IRequestRecording {

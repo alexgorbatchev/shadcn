@@ -1,6 +1,6 @@
-import { afterEach, expect, test } from "@browser-test/runtime";
-import { userEvent } from "@browser-test/browser";
-import { cleanup, render } from "@browser-test/react";
+import { afterEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { userEvent } from "@alexgorbatchev/bun-browser-test/browser";
+import { cleanup, render } from "@alexgorbatchev/bun-browser-test/react";
 import { Input } from "../Input";
 import { LoadState } from "../LoadState";
 

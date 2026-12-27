@@ -1,8 +1,8 @@
 import type { ReactElement, ReactNode } from "react";
 import { FileIcon } from "lucide-react";
-import { afterEach, beforeEach, expect, test } from "@browser-test/runtime";
-import { page } from "@browser-test/browser";
-import { render } from "@browser-test/react";
+import { afterEach, beforeEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { page } from "@alexgorbatchev/bun-browser-test/browser";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import type { Density } from "../../density/types";
 import {
   AlertDialog,

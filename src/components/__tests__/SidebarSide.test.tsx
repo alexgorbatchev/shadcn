@@ -1,6 +1,6 @@
-import { expect, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
-import { page } from "@browser-test/browser";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
+import { page } from "@alexgorbatchev/bun-browser-test/browser";
 import { DensityProvider } from "../DensityProvider";
 import { DirectionProvider } from "../DirectionProvider";
 import { Sidebar, SidebarContent, SidebarInset, SidebarProvider } from "../Sidebar";

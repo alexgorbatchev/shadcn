@@ -1,6 +1,6 @@
-import { afterEach, expect, test } from "@browser-test/runtime";
-import { page } from "@browser-test/browser";
-import { cleanup, render } from "@browser-test/react";
+import { afterEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { page } from "@alexgorbatchev/bun-browser-test/browser";
+import { cleanup, render } from "@alexgorbatchev/bun-browser-test/react";
 import type { ReactElement } from "react";
 import { DensityProvider } from "../DensityProvider";
 import { Button } from "../Button";

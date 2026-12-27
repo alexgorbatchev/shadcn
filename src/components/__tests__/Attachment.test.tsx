@@ -1,6 +1,6 @@
 import { FileIcon } from "lucide-react";
-import { expect, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import type { Density } from "../../density/types";
 import { Attachment, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from "../Attachment";
 import { DensityProvider } from "../DensityProvider";

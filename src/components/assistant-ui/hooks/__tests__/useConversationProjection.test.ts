@@ -1,5 +1,5 @@
 import { cleanup, renderHook } from "@testing-library/react";
-import { afterEach, expect, test } from "@browser-test/runtime";
+import { afterEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { fromThreadMessageLike, type ThreadMessage } from "@assistant-ui/react";
 import { useConversationProjection } from "../useConversationProjection.js";
 

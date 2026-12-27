@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "./browser-test/commands.ts";
+import type { BrowserCommand } from "@alexgorbatchev/bun-browser-test/commands";
 
 type ColorScheme = "light" | "dark" | "no-preference" | null;
 

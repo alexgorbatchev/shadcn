@@ -1,4 +1,4 @@
-import { afterEach, expect, test } from "@browser-test/runtime";
+import { afterEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { readTerminalBackground } from "../readTerminalBackground.js";
 
 const mounted: HTMLElement[] = [];

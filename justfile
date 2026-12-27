@@ -81,13 +81,13 @@ test:
 
 test-prototype:
     just prototype test
-    bun scripts/runValidation.ts bun .storybook/browser-test/run.ts --suite prototype --coverage
+    bun scripts/runValidation.ts bun run bun-browser-test --suite prototype --coverage
 
 test-stories *args:
     bun scripts/runValidation.ts bun scripts/runStorybookTests.ts stories "$@"
 
 test-native *args:
-    bun scripts/runValidation.ts bun .storybook/browser-test/run.ts --suite native "$@"
+    bun scripts/runValidation.ts bun run bun-browser-test --suite native "$@"
 
 test-package *args: build
     bun scripts/runPackageTests.ts "$@"

@@ -12,9 +12,8 @@
     "types": ["bun"],
     "paths": {
       "@/*": ["./src/*"],
-      "@alexgorbatchev/shadcn": ["./src/index.ts"],
-      "@browser-test/*": ["./.storybook/browser-test/*"]
+      "@alexgorbatchev/shadcn": ["./src/index.ts"]
     }
   },
-  "include": ["src", ".storybook/**/*.ts", ".storybook/**/*.tsx", "scripts", "cli", "lint"]
+  "include": ["src", ".storybook/**/*.ts", ".storybook/**/*.tsx", "scripts", "cli", "lint", "browser-test.config.ts"]
 }

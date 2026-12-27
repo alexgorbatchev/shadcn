@@ -1,4 +1,4 @@
-import { expect, test } from "@browser-test/runtime";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { pairLinesForSplit } from "../diffViewer/pairLinesForSplit.js";
 import { parsePatch } from "../diffViewer/parsePatch.js";
 import { createTwoFilesPatch } from "diff";

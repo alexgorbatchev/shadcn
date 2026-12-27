@@ -1,4 +1,4 @@
-import { page } from "@browser-test/browser";
+import { page } from "@alexgorbatchev/bun-browser-test/browser";
 import { paint } from "./controlBoundary";
 
 type Rgb = readonly [number, number, number];

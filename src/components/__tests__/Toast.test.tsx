@@ -1,8 +1,8 @@
 import { Undo2Icon } from "lucide-react";
 import { useState } from "react";
-import { expect, test } from "@browser-test/runtime";
-import { commands, page, userEvent } from "@browser-test/browser";
-import { render } from "@browser-test/react";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { commands, page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { Button } from "../Button";
 import { ToastToaster, createToastManager, toast } from "../Toast";
 import { DensityProvider } from "../DensityProvider";

@@ -1,6 +1,6 @@
-import { expect, test } from "@browser-test/runtime";
-import { page } from "@browser-test/browser";
-import { render } from "@browser-test/react";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { page } from "@alexgorbatchev/bun-browser-test/browser";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { Button } from "../Button";
 import { ButtonGroup } from "../ButtonGroup";
 import { DensityProvider } from "../DensityProvider";

@@ -1,5 +1,5 @@
 import { act, cleanup, renderHook, waitFor } from "@testing-library/react";
-import { afterEach, expect, test } from "@browser-test/runtime";
+import { afterEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { useAui } from "@assistant-ui/react";
 import { NativeRuntimeFixture } from "../../../stories/assistant-ui/native/helpers.js";
 import { useThreadListGroups } from "../useThreadListGroups.js";

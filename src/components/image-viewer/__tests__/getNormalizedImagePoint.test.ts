@@ -1,4 +1,4 @@
-import { expect, test } from "@browser-test/runtime";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { getNormalizedImagePoint } from "../getNormalizedImagePoint";
 
 const box = { left: 100, top: 50, width: 400, height: 200 };

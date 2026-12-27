@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
 import { useEffect, useState } from "react";
-import { assert, expect, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
-import { page, userEvent } from "@browser-test/browser";
+import { assert, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
+import { page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { DirectionProvider } from "../../DirectionProvider";
 import { Input } from "../../Input";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext } from "../Carousel";

@@ -1,4 +1,12 @@
-import { assert, afterEach, beforeEach, expect, onTestFinished, test, vi } from "@browser-test/runtime";
+import {
+  assert,
+  afterEach,
+  beforeEach,
+  expect,
+  onTestFinished,
+  test,
+  vi,
+} from "@alexgorbatchev/bun-browser-test/runtime";
 import { observeScrollGuards } from "../observeScrollGuards";
 
 let surface: HTMLDivElement;

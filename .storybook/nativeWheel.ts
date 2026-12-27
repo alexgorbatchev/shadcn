@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "./browser-test/commands.ts";
+import type { BrowserCommand } from "@alexgorbatchev/bun-browser-test/commands";
 
 export const nativeWheel: BrowserCommand<[selector: string, deltaY: number]> = async (
   context,

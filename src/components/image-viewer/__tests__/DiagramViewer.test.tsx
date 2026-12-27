@@ -1,7 +1,7 @@
 import { useState, type ReactElement } from "react";
-import { assert, expect, test } from "@browser-test/runtime";
-import { page, userEvent } from "@browser-test/browser";
-import { render } from "@browser-test/react";
+import { assert, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { ThemeProvider } from "../../ThemeProvider";
 import { DiagramSurface } from "../DiagramSurface";
 import { DiagramViewer } from "../DiagramViewer";

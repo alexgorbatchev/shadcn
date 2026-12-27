@@ -1,9 +1,9 @@
 import type { ReactElement } from "react";
 import type { CarouselApi } from "../carousel/types";
 import { useEffect, useState } from "react";
-import { expect, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
-import { page } from "@browser-test/browser";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
+import { page } from "@alexgorbatchev/bun-browser-test/browser";
 import { CarouselGalleryExample } from "../stories/helpers";
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "../carousel/Carousel";
 import { DirectionProvider } from "../DirectionProvider";

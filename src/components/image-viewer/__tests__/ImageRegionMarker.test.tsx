@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
 import Color from "colorjs.io";
-import { expect, onTestFinished, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
-import { commands, page } from "@browser-test/browser";
+import { expect, onTestFinished, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
+import { commands, page } from "@alexgorbatchev/bun-browser-test/browser";
 import { ThemeProvider } from "../../ThemeProvider";
 import { ImageRegionMarker, ImageRegionMarkerBadge, type ImageRegionMarkerVariant } from "../ImageRegionMarker";
 import "../../../../.storybook/preview.css";

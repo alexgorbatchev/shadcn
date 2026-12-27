@@ -1,4 +1,4 @@
-import { describe, expect, test } from "@browser-test/runtime";
+import { describe, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { readOutcome } from "../askQuestion.js";
 describe("ask question result decoding", () => {
   test("distinguishes unanswered, answered and skipped results", () => {

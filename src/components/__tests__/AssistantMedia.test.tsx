@@ -1,6 +1,6 @@
 import { cleanup, render, waitFor } from "@testing-library/react";
-import { afterEach, expect, test } from "@browser-test/runtime";
-import { userEvent } from "@browser-test/browser";
+import { afterEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { AudioPlayer } from "../AudioPlayer.js";
 import { VideoPlayer } from "../assistant-ui/elements/VideoPlayer.js";
 import { File as AssistantFile } from "../assistant-ui/elements/File.js";

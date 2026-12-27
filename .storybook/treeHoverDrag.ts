@@ -1,4 +1,4 @@
-import type { BrowserCommand } from "./browser-test/commands.ts";
+import type { BrowserCommand } from "@alexgorbatchev/bun-browser-test/commands";
 
 interface ITreeHoverDragState {
   /** The hovered row's `aria-expanded` after the hold. */

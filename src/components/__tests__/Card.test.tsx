@@ -1,8 +1,8 @@
 import type { ComponentProps, ReactElement } from "react";
 import { useState } from "react";
-import { expect, onTestFinished, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
-import { commands, page, userEvent } from "@browser-test/browser";
+import { expect, onTestFinished, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
+import { commands, page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { Button } from "../Button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "../Card";
 import { DensityProvider } from "../DensityProvider";

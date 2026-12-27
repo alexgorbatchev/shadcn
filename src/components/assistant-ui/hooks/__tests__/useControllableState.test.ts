@@ -1,5 +1,5 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
-import { afterEach, expect, test, vi } from "@browser-test/runtime";
+import { afterEach, expect, test, vi } from "@alexgorbatchev/bun-browser-test/runtime";
 import { useControllableState } from "../useControllableState.js";
 
 afterEach(cleanup);

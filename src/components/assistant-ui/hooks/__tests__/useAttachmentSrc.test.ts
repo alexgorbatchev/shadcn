@@ -1,5 +1,5 @@
 import { act, cleanup } from "@testing-library/react";
-import { afterEach, expect, test, vi } from "@browser-test/runtime";
+import { afterEach, expect, test, vi } from "@alexgorbatchev/bun-browser-test/runtime";
 import { factory_attachmentHook } from "./fixtures/fixtures.js";
 
 afterEach(() => {

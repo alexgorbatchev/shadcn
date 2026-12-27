@@ -1,6 +1,6 @@
-import { expect, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
-import { commands, page } from "@browser-test/browser";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
+import { commands, page } from "@alexgorbatchev/bun-browser-test/browser";
 import { FileIcon, LogOutIcon, SettingsIcon } from "lucide-react";
 import {
   Sidebar,

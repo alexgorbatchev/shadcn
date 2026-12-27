@@ -9,9 +9,11 @@ await withTestController(async (controller) => {
   await parallel([
     runStage("native-coverage", [
       "bun",
-      ".storybook/browser-test/run.ts",
+      "run",
+      "bun-browser-test",
       "--suite",
-      "coverage",
+      "native",
+      "--coverage",
       "--exclude",
       ".storybook/__tests__/PrototypeWorkbench.test.tsx",
     ]),

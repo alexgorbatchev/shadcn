@@ -1,4 +1,4 @@
-import { expect, test } from "@browser-test/runtime";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { getContainedRect } from "../getContainedRect";
 
 test("a wider source is letterboxed above and below", () => {

@@ -12,14 +12,16 @@ await withTestController(async (controller) => {
   const lintRules = runStage("test-lint-rules", ["bun", "test", "./lint"]);
   const prototypeBrowser = runStage("prototype-browser", [
     "bun",
-    ".storybook/browser-test/run.ts",
+    "run",
+    "bun-browser-test",
     "--suite",
     "prototype",
     "--coverage",
   ]);
   const nativeTests = runStage("test-native", [
     "bun",
-    ".storybook/browser-test/run.ts",
+    "run",
+    "bun-browser-test",
     "--suite",
     "native",
     "--exclude",

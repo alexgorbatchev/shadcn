@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import { beforeEach, expect, onTestFinished, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
-import { commands } from "@browser-test/browser";
+import { beforeEach, expect, onTestFinished, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
+import { commands } from "@alexgorbatchev/bun-browser-test/browser";
 import { fitViewport, isSameColor, readPaintedPixels, tokenColor } from "../../../.storybook/paintedPixels";
 import type { FocusRing } from "../../theme/types";
 import { Marker, MarkerContent } from "../Marker";

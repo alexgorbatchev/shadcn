@@ -1,5 +1,5 @@
 import { act, cleanup } from "@testing-library/react";
-import { afterEach, expect, test } from "@browser-test/runtime";
+import { afterEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { renderModelSelectorHook } from "./parentHelpers.js";
 
 afterEach(cleanup);

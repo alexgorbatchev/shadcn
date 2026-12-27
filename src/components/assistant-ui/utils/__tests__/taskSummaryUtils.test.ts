@@ -1,4 +1,4 @@
-import { expect, test } from "@browser-test/runtime";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { summarizeTasks, summaryLabel, summaryState } from "../taskSummaryUtils.js";
 import { factory_taskState } from "./fixtures.js";
 

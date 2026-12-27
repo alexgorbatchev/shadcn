@@ -1,7 +1,7 @@
 import { SearchIcon, XIcon } from "lucide-react";
-import { page, userEvent } from "@browser-test/browser";
-import { expect, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
+import { page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import type { Density } from "../../density/types";
 import { ColorPicker } from "../color-picker/ColorPicker";
 import { DensityProvider } from "../DensityProvider";

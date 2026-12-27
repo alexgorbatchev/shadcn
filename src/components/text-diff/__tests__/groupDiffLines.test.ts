@@ -1,4 +1,4 @@
-import { expect, test } from "@browser-test/runtime";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import type { IParsedDiffLine } from "../../assistant-ui/utils/diffViewer/types";
 import { groupDiffLines } from "../groupDiffLines";
 

@@ -1,8 +1,8 @@
 import axe from "axe-core";
 import type { ReactElement } from "react";
-import { assert, expect, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
-import { page, userEvent } from "@browser-test/browser";
+import { assert, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
+import { page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { Button } from "../Button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "../DropdownMenu";
 import { ThemeProvider } from "../ThemeProvider";

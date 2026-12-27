@@ -1,4 +1,4 @@
-import { expect, test } from "@browser-test/runtime";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { parseTerminalLine } from "../parseTerminalLine.js";
 test("does not expose the parameters of a truncated control sequence", () => {
   expect(parseTerminalLine("before\u001b[31").text).toBe("before");

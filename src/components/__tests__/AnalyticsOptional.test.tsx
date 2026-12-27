@@ -1,9 +1,9 @@
 import { useState, type ReactElement } from "react";
 import "react-image-crop/dist/ReactCrop.css";
 import "../../../.storybook/preview.css";
-import { afterEach, expect, test, vi } from "@browser-test/runtime";
+import { afterEach, expect, test, vi } from "@alexgorbatchev/bun-browser-test/runtime";
 import { cleanup, render, waitFor } from "@testing-library/react";
-import { userEvent } from "@browser-test/browser";
+import { userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { AnalyticsProvider } from "../analytics/index.js";
 import { Command, CommandInput, CommandList, CommandItem } from "../command/Command.js";
 import { ImageCrop, type Crop } from "../image-crop/ImageCrop.js";

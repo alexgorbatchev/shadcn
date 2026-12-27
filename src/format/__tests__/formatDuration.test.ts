@@ -1,4 +1,4 @@
-import { expect, test } from "@browser-test/runtime";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { formatDuration } from "../formatDuration.js";
 
 const SECOND = 1000;

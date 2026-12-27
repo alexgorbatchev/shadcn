@@ -1,8 +1,8 @@
 import { createColumnHelper, useTable } from "@tanstack/react-table";
 import { useEffect, useState, type ReactElement } from "react";
-import { expect, test } from "@browser-test/runtime";
-import { commands, userEvent } from "@browser-test/browser";
-import { render } from "@browser-test/react";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { commands, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { TableRow } from "../Table";
 import { dataGridFeatures } from "../data-grid";
 import { VirtualDataGrid, useDataGridRowCursor } from "../virtual-data-grid";

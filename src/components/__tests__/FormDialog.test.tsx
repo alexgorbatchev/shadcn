@@ -1,7 +1,7 @@
 import { AnimationFrame } from "@base-ui/utils/useAnimationFrame";
-import { afterEach, expect, test, vi } from "@browser-test/runtime";
-import { page, userEvent } from "@browser-test/browser";
-import { cleanup, render } from "@browser-test/react";
+import { afterEach, expect, test, vi } from "@alexgorbatchev/bun-browser-test/runtime";
+import { page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
+import { cleanup, render } from "@alexgorbatchev/bun-browser-test/react";
 import { Button } from "../Button";
 import { Input } from "../Input";
 import { FormDialogFocusFixture } from "./fixtures";

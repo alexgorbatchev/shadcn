@@ -1,4 +1,4 @@
-import { expect, test } from "@browser-test/runtime";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { getImageStageSize } from "../getImageStageSize";
 
 test("fit scales a large image proportionally to the tighter viewport dimension", () => {

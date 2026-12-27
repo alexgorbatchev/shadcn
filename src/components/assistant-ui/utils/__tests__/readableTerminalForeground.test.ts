@@ -1,4 +1,4 @@
-import { expect, test } from "@browser-test/runtime";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import Color from "colorjs.io";
 import { readableTerminalForeground } from "../readableTerminalForeground.js";
 

@@ -1,4 +1,4 @@
-import { describe, expect, test } from "@browser-test/runtime";
+import { describe, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { applyMention } from "../applyMention.js";
 describe("applyMention", () => {
   test("replaces only the trailing mention", () => {

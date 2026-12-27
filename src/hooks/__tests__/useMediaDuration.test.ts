@@ -1,5 +1,5 @@
 import { cleanup, renderHook, waitFor } from "@testing-library/react";
-import { afterEach, describe, expect, test } from "@browser-test/runtime";
+import { afterEach, describe, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import type { RefObject } from "react";
 import video from "../../components/stories/assistant-ui/elements/fixtures/sample.webm?url";
 import { useMediaDuration } from "../useMediaDuration.js";

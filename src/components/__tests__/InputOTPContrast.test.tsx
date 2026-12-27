@@ -1,5 +1,5 @@
-import { expect, test } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
+import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { contrast, paint, surfaceBehind } from "../../../.storybook/controlBoundary";
 import { THEME_PRESETS } from "../../theme/constants";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "../input-otp";

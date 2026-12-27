@@ -1,5 +1,5 @@
-import { expect, onTestFinished, test, vi } from "@browser-test/runtime";
-import { render } from "@browser-test/react";
+import { expect, onTestFinished, test, vi } from "@alexgorbatchev/bun-browser-test/runtime";
+import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { LayoutGuard } from "../LayoutGuard";
 
 async function settle(): Promise<void> {
