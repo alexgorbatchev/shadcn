@@ -1163,7 +1163,6 @@
     "lucide-react": "^1.96.0",
     "monocart-coverage-reports": "3.3.3",
     "motion": "15.0.3",
-    "oxfmt": "^0.84.0",
     "oxlint": "^1.99.0",
     "parse-diff": "0.14.0",
     "playwright": "1.66.1",

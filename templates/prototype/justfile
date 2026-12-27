@@ -14,5 +14,5 @@ build:
     bun node_modules/.bin/shadcn-prototype workspace build .
 
 check:
-    bun node_modules/.bin/tsc --noEmit
+    bun check --no-script
     just build

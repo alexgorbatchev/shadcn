@@ -58,7 +58,7 @@ llm-docs:
 check: typecheck lint test-lint-rules test-prototype test-package build-site test-preview test-site build-gallery
 
 typecheck:
-    bun run tsc --noEmit
+    bun check --no-script
 
 lint: lint-source fmt-check unused
 
@@ -69,7 +69,7 @@ test-lint-rules:
     bun test ./lint
 
 fmt-check:
-    bun run oxfmt --check .
+    bun fmt --no-script --check .
 
 unused:
     bun run ts-unused check tsconfig.json
@@ -129,7 +129,7 @@ build-gallery:
     bun run vite build --config scripts/snapshot-gallery/vite.config.ts
 
 fix:
-    bun run oxfmt --write .
+    bun fmt --no-script .
 
 # Install the locked development dependencies
 install-dependencies:

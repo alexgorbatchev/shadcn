@@ -1,4 +1,3 @@
-import { format } from "oxfmt";
 import ts from "typescript";
 import type { ComponentProp, PublicImport } from "./types";
 
@@ -172,7 +171,13 @@ export async function componentExample(
     markup = children === undefined ? `<${start} />` : `<${start}>${children}</${component.name}>`;
   }
   const source = `${imports(used)}\n\nexport function Example() {\n  return (${markup});\n}`;
-  const result = await format("Example.tsx", source, { printWidth: 90 });
-  if (result.errors.length) throw new Error(`Invalid React example for ${component.name}: ${result.errors[0].message}`);
-  return result.code.trimEnd();
+  const result = formatExample(source);
+  if (!result.success) throw new Error(`Invalid React example for ${component.name}: ${result.stderr.toString()}`);
+  return result.stdout.toString().trimEnd();
+}
+
+// The repository's own formatter settings must not reach the examples, which are narrower than its source.
+function formatExample(source: string) {
+  const options = ["--no-script", "--no-config", "--flavor=oxfmt", "--print-width=90", "--stdin-filepath=Example.tsx"];
+  return Bun.spawnSync([process.execPath, "fmt", ...options], { stdin: Buffer.from(source) });
 }

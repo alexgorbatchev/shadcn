@@ -51,7 +51,6 @@ export async function createWorkspace(directory: string, templateDirectory: stri
             "@types/react": development["@types/react"],
             "@types/react-dom": development["@types/react-dom"],
             "@types/bun": development["@types/bun"],
-            "@typescript/native": development["@typescript/native"],
           },
         },
         null,

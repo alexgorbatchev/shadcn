@@ -16,6 +16,7 @@ Standing architecture rules for `@alexgorbatchev/shadcn` exports, dependency iso
 - Define standalone Tailwind v4 tokens in `src/theme.css`. Keep consumers independent of absolute devhost imports, symlinks, and workspace dependencies. Consumers generate utilities from the source lists the build writes to `dist/sources/<entry>.css`, or by scanning `dist`, so package class strings must remain discoverable by Tailwind in the built modules.
 - Build the lint plugin (`lint/`, exported as `./oxlint`) on its own for Node, with declarations that name no oxlint package, so a consumer installs nothing for it. Import its modules with `.ts` extensions: oxlint loads the source through Node.
 - Lint this repository with `bun lint`, configured under `[lint]` in `bunfig.toml`. Keep `oxlint` as a development dependency for its rule tester and types, and to prove that the packed plugin runs in both linters.
+- Format with `bun fmt`, configured in `.oxfmtrc.json`, and type check with `bun check`. Keep `@typescript/native` for the tests that compile consumer projects with `tsc`.
 - Keep `/testing` free of React and test-runner imports, so an application can use it from Vitest, Playwright, or Storybook.
 - Keep optional font imports in `src/fonts.css`.
 

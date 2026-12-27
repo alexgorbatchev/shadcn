@@ -1341,7 +1341,7 @@
 @utility shimmer {
   --_spread: var(--shimmer-spread, calc(3ch + 40px));
   --_base: currentColor;
-  --_highlight: var(--shimmer-color, oklch(from currentColor l c h / calc(alpha * 0.2)));
+  --_highlight: var(--shimmer-color, oklch(from currentColor l c h / calc(0.2 * alpha)));
 
   background-image: var(
     --shimmer-image,

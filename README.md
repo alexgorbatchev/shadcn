@@ -427,7 +427,7 @@ The package includes `shadcn-prototype`, a local runner for editable React mocku
 
 3. Edit a recipe under `src/prototypes/`, or copy a recipe folder and update its `prototype.ts`. The preview discovers each folder automatically. Use the workbench controls for scenarios, themes, density, viewport sizes, and reset. Open screen gives a direct URL to the canvas.
 
-4. Run `just check` in the generated workspace to typecheck and build. `dist/` contains the static site. Preview requires Bun; the `just` recipes require [just](https://just.systems).
+4. Run `just check` in the generated workspace to typecheck and build. `dist/` contains the static site. Preview requires Bun 1.5.0 or newer; the `just` recipes require [just](https://just.systems).
 
 The runner creates a new directory and rejects existing destinations. It does not install dependencies automatically. The generated manifest pins this package to the runner's version and declares the libraries used by the recipes and preview. The component package's dependency-installation contract is unchanged. State is in memory and resets when the canvas reloads; the recipes do not contact real services.
 

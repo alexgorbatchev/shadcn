@@ -32,7 +32,7 @@ beforeAll(async () => {
   generated.dependencies[manifest.name] = archivePath;
   await Bun.write(`${workspace}/package.json`, JSON.stringify(generated));
   await runConsumerCommand([process.execPath, "install", "--ignore-scripts", "--prefer-offline"], workspace);
-  await runConsumerCommand([process.execPath, "node_modules/.bin/tsc", "--noEmit"], workspace);
+  await runConsumerCommand([process.execPath, "check", "--no-script"], workspace);
   await runConsumerCommand([process.execPath, "node_modules/.bin/shadcn-prototype", "workspace", "build"], workspace);
   server = Bun.spawn(
     [process.execPath, "node_modules/.bin/shadcn-prototype", "workspace", "start", ".", "--port", "0"],
