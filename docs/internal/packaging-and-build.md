@@ -31,7 +31,7 @@ Standing architecture rules for `@alexgorbatchev/shadcn` exports, dependency iso
 ## Patched and bundled dependencies
 
 - Bundle patched or otherwise private implementations into `dist`. When declarations reference a patched package's types, also declare it as an optional peer of its entry point and keep it bundled through the build's patched-peer list.
-- When upgrading `sonner`, `input-otp`, or `@shadcn/react`, check whether upstream resolves the patched issues. For each resolved package, remove its obsolete patch and bundled-build exception and move it to optional `peerDependencies` with `peerDependenciesMeta`, retaining a development dependency. Verify declarations, shared contexts/stores, and regression tests before removing its bundled implementation.
+- When upgrading `input-otp` or `@shadcn/react`, check whether upstream resolves the patched issues. For each resolved package, remove its obsolete patch and bundled-build exception and move it to optional `peerDependencies` with `peerDependenciesMeta`, retaining a development dependency. Verify declarations, shared contexts/stores, and regression tests before removing its bundled implementation.
 - Base UI 1.10.0 includes the [deferred-focus guard](https://github.com/mui/base-ui/pull/6015) in ESM and CommonJS. Preserve native focus regressions on upgrades and keep the downloadable patch for existing consumers on 1.9.0.
 
 ## Toolchain runtimes

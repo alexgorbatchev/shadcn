@@ -22,6 +22,7 @@ import { DirectionProvider } from "../../DirectionProvider";
 import {
   Toast,
   ToastContent,
+  ToastFooter,
   ToastTitle,
   ToastDescription,
   ToastAction,
@@ -31,6 +32,7 @@ import {
   ToastToaster,
   ToastViewport,
   createToastManager,
+  toast,
 } from "../../Toast";
 import { useToastManager } from "../../../hooks/useToastManager";
 
@@ -43,13 +45,16 @@ export default meta;
 type Story = StoryObj<typeof Toast>;
 
 export const InheritedDirection: Story = {
-  render: () => (
-    <DirectionProvider direction="rtl">
-      <ToastToaster timeout={0}>
-        <ToastButton />
-      </ToastToaster>
-    </DirectionProvider>
-  ),
+  render: function Render() {
+    const [manager] = useState(() => createToastManager());
+    return (
+      <DirectionProvider direction="rtl">
+        <ToastToaster toastManager={manager} timeout={0}>
+          <ToastButton />
+        </ToastToaster>
+      </DirectionProvider>
+    );
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const body = within(canvasElement.ownerDocument.body);
@@ -421,7 +426,7 @@ export const CompactStack: Story = {
     await waitFor(() =>
       expect(first?.getBoundingClientRect().bottom).toBeLessThanOrEqual(second?.getBoundingClientRect().top ?? 0),
     );
-    await expect(second?.querySelector('[data-slot="toast-close"]')?.getBoundingClientRect().height).toBe(18);
+    await expect(second?.querySelector('[data-slot="toast-close"]')?.getBoundingClientRect().height).toBe(16);
     await userEvent.hover(second ?? canvasElement);
     await userEvent.click(within(second ?? canvasElement).getByRole("button", { name: "Close toast" }));
     await userEvent.hover(first ?? canvasElement);
@@ -465,14 +470,18 @@ function CallbackList({ className }: Pick<ComponentProps<typeof Toast>, "classNa
       {toasts.map((item) => (
         <Toast key={item.id} toast={item} className={className}>
           <ToastContent className={() => "font-normal"}>
-            <ToastTitle className={() => "font-normal"} />
-            <ToastDescription className={() => "font-normal"}>Read this notification.</ToastDescription>
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <ToastTitle className={() => "font-normal"} />
+              <ToastDescription className={() => "font-normal"}>Read this notification.</ToastDescription>
+            </div>
+            <ToastClose className={() => "font-normal"} />
+          </ToastContent>
+          <ToastFooter>
             <ToastAction className={() => "font-normal"}>
               <CheckIcon data-icon="inline-start" />
               Acknowledge
             </ToastAction>
-            <ToastClose className={() => "font-normal"} />
-          </ToastContent>
+          </ToastFooter>
         </Toast>
       ))}
     </>
@@ -538,5 +547,167 @@ export const PromiseError: Story = {
     await userEvent.keyboard("{F6}");
     await userEvent.click(body.getByRole("button", { name: "Close toast" }));
     await waitFor(() => expect(body.queryByRole("heading", { name: "Upload failed" })).toBeNull());
+  },
+};
+
+export const Imperative: Story = {
+  render: function Render() {
+    const [status, setStatus] = useState("");
+    return (
+      <ToastToaster timeout={0}>
+        <div className="flex flex-wrap gap-control-gap">
+          <Button
+            onClick={() => {
+              const id = toast.loading("Syncing", { description: "Checking remote changes." });
+              setStatus(id);
+            }}
+          >
+            <LoaderIcon data-icon="inline-start" />
+            Start sync
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => {
+              if (status) {
+                toast.update(status, { title: "Synced", description: "All items are up to date.", type: "success" });
+              }
+            }}
+          >
+            <CheckIcon data-icon="inline-start" />
+            Finish sync
+          </Button>
+          <Button
+            variant="outline"
+            onClick={() => {
+              toast.info("Notice", { description: "Background job queued." });
+              toast.warning("Disk space low");
+              toast.error("Sync failed", { description: "Check network connection." });
+            }}
+          >
+            <InfoIcon data-icon="inline-start" />
+            Show statuses
+          </Button>
+          <Button variant="outline" onClick={() => toast.dismiss()}>
+            <XIcon data-icon="inline-start" />
+            Dismiss all
+          </Button>
+        </div>
+      </ToastToaster>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole("button", { name: "Start sync" }));
+    await waitFor(() => expect(body.getByRole("heading", { name: "Syncing" })).toBeVisible());
+    await userEvent.click(canvas.getByRole("button", { name: "Finish sync" }));
+    await waitFor(() => expect(body.getByRole("heading", { name: "Synced" })).toBeVisible());
+    await userEvent.click(canvas.getByRole("button", { name: "Show statuses" }));
+    await waitFor(() => expect(body.getByRole("heading", { name: "Sync failed" })).toBeVisible());
+    await userEvent.click(canvas.getByRole("button", { name: "Dismiss all" }));
+    await waitFor(() => expect(body.queryByRole("heading", { name: "Sync failed" })).toBeNull());
+  },
+};
+
+export const FooterActions: Story = {
+  render: function Render() {
+    const [outcome, setOutcome] = useState("");
+    return (
+      <ToastToaster position="bottom-left" closeButton={false} limit={3} timeout={0}>
+        <div className="flex flex-wrap gap-control-gap">
+          <Button
+            onClick={() => {
+              toast("Archived Cross-box project selection · deleted permanently on Jan 26, 2027", {
+                action: {
+                  label: (
+                    <>
+                      <Undo2Icon data-icon="inline-start" aria-hidden="true" />
+                      Undo
+                    </>
+                  ),
+                  onClick: () => setOutcome("Undone"),
+                },
+              });
+              toast.success("Project archived", {
+                description: "It will be permanently deleted in 30 days unless you restore it.",
+                closeButton: true,
+                cancel: {
+                  label: "View archive",
+                  onClick: () => setOutcome("Viewed"),
+                },
+                action: {
+                  label: (
+                    <>
+                      <Undo2Icon data-icon="inline-start" aria-hidden="true" />
+                      Restore
+                    </>
+                  ),
+                  onClick: () => setOutcome("Restored"),
+                },
+              });
+            }}
+          >
+            <Trash2Icon data-icon="inline-start" />
+            Archive pages
+          </Button>
+          <output aria-label="Action outcome" className="text-sm text-muted-foreground empty:hidden">
+            {outcome}
+          </output>
+        </div>
+      </ToastToaster>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole("button", { name: "Archive pages" }));
+    await waitFor(() => expect(body.getByRole("heading", { name: "Project archived" })).toBeVisible());
+    await userEvent.keyboard("{F6}");
+    await expect(body.getByRole("button", { name: "Close toast" })).toBeVisible();
+    await userEvent.click(body.getByRole("button", { name: "View archive" }));
+    await expect(canvas.getByLabelText("Action outcome")).toHaveTextContent("Viewed");
+    await waitFor(() => expect(body.queryByRole("heading", { name: "Project archived" })).toBeNull());
+    await expect(body.queryByRole("button", { name: "Close toast" })).toBeNull();
+    await userEvent.click(body.getByRole("button", { name: "Undo" }));
+    await expect(canvas.getByLabelText("Action outcome")).toHaveTextContent("Undone");
+    await waitFor(() =>
+      expect(body.queryByRole("heading", { name: /Archived Cross-box project selection/ })).toBeNull(),
+    );
+  },
+};
+
+export const SilentRegion: Story = {
+  render: function Render() {
+    const [manager] = useState(() => createToastManager());
+    return (
+      <ToastToaster
+        toastManager={manager}
+        live={false}
+        label="Notifications"
+        position="top-left"
+        offset={{ left: 24, top: 24 }}
+        mobileOffset={16}
+        timeout={0}
+      >
+        <Button onClick={() => manager.add({ title: "Silent update" })}>
+          <BellIcon data-icon="inline-start" />
+          Show silent toast
+        </Button>
+      </ToastToaster>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(canvasElement.ownerDocument.body);
+    await userEvent.click(canvas.getByRole("button", { name: "Show silent toast" }));
+    await waitFor(() => expect(body.getByRole("heading", { name: "Silent update" })).toBeVisible());
+    const region = body.getByRole("region", { name: "Notifications" });
+    await expect(region).toHaveAttribute("data-position", "top-left");
+    await expect(region).not.toHaveAttribute("aria-live");
+    await expect(region).not.toHaveAttribute("aria-atomic");
+    await expect(region).not.toHaveAttribute("aria-relevant");
+    await userEvent.keyboard("{F6}");
+    await userEvent.click(body.getByRole("button", { name: "Close toast" }));
+    await waitFor(() => expect(body.queryByRole("heading", { name: "Silent update" })).toBeNull());
   },
 };

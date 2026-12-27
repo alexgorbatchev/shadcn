@@ -6,7 +6,7 @@ import config from "../tsconfig.json";
 import { buildLlmDocs } from "./buildLlmDocs";
 import { writeTailwindSources } from "./writeTailwindSources";
 
-const PATCHED_PEERS = ["@shadcn/react", "sonner", "input-otp", "@headless-tree/core", "@headless-tree/react"];
+const PATCHED_PEERS = ["@shadcn/react", "input-otp", "@headless-tree/core", "@headless-tree/react"];
 
 // The lint plugin runs in a linter, not in an application, so it is built on its own.
 const { "./oxlint": lintPlugin, ...applicationExports } = manifest.exports;

@@ -401,11 +401,24 @@ export {
   ToastPortal,
   ToastViewport,
   ToastContent,
+  ToastFooter,
   ToastTitle,
   ToastDescription,
   ToastAction,
   ToastClose,
   createToastManager,
+  toast,
+} from "./components/Toast.js";
+export type {
+  IToastActionConfig,
+  IToastOffset,
+  IToastOptions,
+  IToastPromiseOptions,
+  IToastToasterProps,
+  IToastUpdateOptions,
+  ToastOffset,
+  ToastPosition,
+  ToastType,
 } from "./components/Toast.js";
 export { useToastManager } from "./hooks/useToastManager.js";
 

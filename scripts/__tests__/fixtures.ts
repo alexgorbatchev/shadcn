@@ -259,7 +259,6 @@ export const fixture_featureTypeExports: Record<string, string> = {
   shortcuts: "CommandProvider, CommandButton, ShortcutEditor, ShortcutList, useCommands",
   "command-palette": "CommandPalette",
   resizable: "Resizable, SplitView",
-  sonner: "Sonner, toast, useSonner",
   "input-otp": "InputOTP, InputOTPSlot",
   "message-scroller": "MessageScroller, useMessageScroller, type MessageScrollerScrollOptions",
   "virtual-table": "VirtualTable, type IVirtualTableRowProps",
@@ -526,25 +525,6 @@ export const fixture_featureConsumers: ReadonlyArray<readonly [string, readonly 
       split.includes("Server navigation") && split.includes("Server content")));
   `,
     "true",
-  ],
-  [
-    "sonner",
-    ["sonner"],
-    `
-    import { renderToString } from "react-dom/server";
-    import { jsx } from "react/jsx-runtime";
-    import { ThemeProvider, DensityProvider } from "@alexgorbatchev/shadcn";
-    import { Sonner, toast, useSonner } from "@alexgorbatchev/shadcn/sonner";
-    const markup = renderToString(jsx(ThemeProvider, { forcedTheme: "dark", children: jsx(DensityProvider, {
-      density: "compact", children: jsx(Sonner, {}),
-    }) }));
-    const densities = [];
-    await new HTMLRewriter().on('[data-slot="sonner"]', { element(element) {
-      densities.push(element.getAttribute("data-density"));
-    } }).transform(new Response(markup)).text();
-    console.log(JSON.stringify(densities));
-  `,
-    '["compact"]',
   ],
   [
     "input-otp",

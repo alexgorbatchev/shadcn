@@ -38,7 +38,7 @@ Callbacks without upstream event metadata represent the upstream callback's sema
 
 ## Catalog coverage
 
-Core interactive primitives own their semantic events. Command items emit activation; automatically highlighted command values remain silent. Compound parts such as triggers, indicators, content panels, table cells, and layout elements rely on their owning root or composed controls. Data grids, virtual tables, Gantt/roadmap, JSON-render compositions, and assistant-ui families inherit instrumentation from package controls and their authored native buttons, links, and text inputs. Tree owns row activation and keyboard navigation. Sonner observes button/link activation within its rendered toast surface without collecting DOM contents.
+Core interactive primitives own their semantic events. Command items emit activation; automatically highlighted command values remain silent. Compound parts such as triggers, indicators, content panels, table cells, and layout elements rely on their owning root or composed controls. Data grids, virtual tables, Gantt/roadmap, JSON-render compositions, and assistant-ui families inherit instrumentation from package controls and their authored native buttons, links, and text inputs. Tree owns row activation and keyboard navigation.
 
 External runtimes retain ownership of operations such as assistant generation, media playback, map navigation, and domain-specific chart selection. Use `useAnalytics(component, options)` in their application callbacks when those operations need a semantic event; package UI activation is not a domain success event. Consumer-supplied render functions and arbitrary native elements are not automatically intercepted.
 
