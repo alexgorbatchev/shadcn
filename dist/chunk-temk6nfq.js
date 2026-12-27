@@ -67,6 +67,7 @@ function ToggleGroup2({
   size,
   spacing = 2,
   layout = "content",
+  itemPadding = "default",
   orientation = "horizontal",
   children,
   style,
@@ -96,7 +97,7 @@ function ToggleGroup2({
       trackedOnValueChange(value, details);
     },
     children: /* @__PURE__ */ jsx2(ToggleGroupContext.Provider, {
-      value: { variant, size, spacing, layout },
+      value: { variant, size, spacing, layout, itemPadding },
       children
     })
   });
@@ -116,7 +117,7 @@ function ToggleGroupItem2({
     "data-variant": context.variant ?? variant,
     "data-size": context.size ?? size,
     "data-spacing": context.spacing,
-    className: (state) => cn2("shrink-0 group-data-[spacing=0]/toggle-group:rounded-none focus:relative focus:z-10 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:first:rounded-s-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:first:rounded-t-sm group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:last:rounded-e-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:last:rounded-b-sm aria-pressed:z-1 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-ms-px group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-mt-px", toggleVariants2({ variant: context.variant ?? variant, size: context.size ?? size }), context.layout === "fill" && "min-w-0", typeof className === "function" ? className(state) : className),
+    className: (state) => cn2("shrink-0 group-data-[spacing=0]/toggle-group:rounded-none focus:relative focus:z-10 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:first:rounded-s-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:first:rounded-t-sm group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:last:rounded-e-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:last:rounded-b-sm aria-pressed:z-1 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-ms-px group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-mt-px", toggleVariants2({ variant: context.variant ?? variant, size: context.size ?? size }), context.layout === "fill" && "min-w-0", context.itemPadding === "tight" && "px-1 has-data-[icon=inline-end]:pe-1 has-data-[icon=inline-start]:ps-1", typeof className === "function" ? className(state) : className),
     ...props,
     children: wrapControlText(children)
   });

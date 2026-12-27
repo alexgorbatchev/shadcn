@@ -6,7 +6,7 @@ import {
 } from "./chunk-p7ggbtsd.js";
 import {
   ModelSelectorContent2
-} from "./chunk-pa05j66q.js";
+} from "./chunk-gsmr2tc0.js";
 
 // src/components/assistant-ui/elements/ModelSelector.tsx
 import { jsx, jsxs } from "react/jsx-runtime";

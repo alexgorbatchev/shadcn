@@ -49,6 +49,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   // This is the uncontrolled counterpart of `value`.
   defaultValue?: readonly string[] | [string];
   density?: Density;
+  // The inline padding of each item. Use `tight` for short labels in a narrow parent that the usual padding overflows.
+  itemPadding?: "default" | "tight";
   // Fill the parent width and distribute horizontal items equally. An item with a longer label takes the width it needs.
   layout?: "content" | "fill";
   // When `false` only one item in the group can be pressed. If any item in
@@ -81,6 +83,7 @@ ToggleGroup
     orientation: { control: "select", options: ["horizontal", "vertical"] },
     spacing: { control: "number" },
     layout: { control: "select", options: ["content", "fill"] },
+    itemPadding: { control: "select", options: ["default", "tight"] },
 }
 ```
 
@@ -215,6 +218,21 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <ToggleGroupItem value="all">All</ToggleGroupItem>
         <ToggleGroupItem value="active">Active</ToggleGroupItem>
         <ToggleGroupItem value="disabled">Disabled accounts</ToggleGroupItem>
+      </ToggleGroup>
+    </div>)
+}
+```
+
+### FillTightPadding
+
+```tsx
+{
+    args: { layout: "fill", itemPadding: "tight", spacing: 0, variant: "outline", size: "sm", defaultValue: ["4"] },
+    render: (args) => (<div style={{ width: 125 }}>
+      <ToggleGroup {...args}>
+        {["1", "4", "8", "16", "32"].map((step) => (<ToggleGroupItem key={step} value={step}>
+            {step}
+          </ToggleGroupItem>))}
       </ToggleGroup>
     </div>)
 }

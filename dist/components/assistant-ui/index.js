@@ -303,10 +303,10 @@ import"../../chunk-sdcvq9xh.js";
 import {
   EveAskQuestion2
 } from "../../chunk-b59hc24b.js";
-import"../../chunk-23mjd7zh.js";
+import"../../chunk-temk6nfq.js";
 import {
   FeedbackDialog2
-} from "../../chunk-yevs70fg.js";
+} from "../../chunk-74h4mpr5.js";
 import {
   FileRoot2,
   FileIconDisplay2,
@@ -395,7 +395,7 @@ import {
 } from "../../chunk-7xh6byqx.js";
 import {
   MessageActions2
-} from "../../chunk-g6cyszvs.js";
+} from "../../chunk-yqrpjk3e.js";
 import {
   MessageAttachments2
 } from "../../chunk-brvs08g3.js";
@@ -447,13 +447,13 @@ import {
 } from "../../chunk-c9tg7n59.js";
 import {
   ModelSelectorEffort2
-} from "../../chunk-y0szy17f.js";
+} from "../../chunk-1tkm90f0.js";
 import {
   ModelSelectorContent2
-} from "../../chunk-pa05j66q.js";
+} from "../../chunk-gsmr2tc0.js";
 import {
   ModelSelector2
-} from "../../chunk-gfb69bv5.js";
+} from "../../chunk-v74dr6d4.js";
 import {
   ModelSelectorGroup2
 } from "../../chunk-v31avmv5.js";
@@ -503,7 +503,7 @@ import {
 import"../../chunk-rz294f29.js";
 import {
   ReasoningEffort2
-} from "../../chunk-3qeat3k4.js";
+} from "../../chunk-vj4zg8p8.js";
 import {
   ReasoningFade2
 } from "../../chunk-zbh07dwf.js";
@@ -553,7 +553,7 @@ import {
 } from "../../chunk-4yr005vc.js";
 import {
   SettingsPanel2
-} from "../../chunk-e0gy28xp.js";
+} from "../../chunk-a50w1wc9.js";
 import {
   SharedConversation2
 } from "../../chunk-bttx5wgn.js";

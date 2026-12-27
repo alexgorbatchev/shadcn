@@ -23,7 +23,9 @@ interface IToggleGroupLayout {
     spacing?: number;
     /** Fill the parent width and distribute horizontal items equally. An item with a longer label takes the width it needs. */
     layout?: "content" | "fill";
+    /** The inline padding of each item. Use `tight` for short labels in a narrow parent that the usual padding overflows. */
+    itemPadding?: "default" | "tight";
 }
-export declare function ToggleGroup({ analytics, density, className, variant, size, spacing, layout, orientation, children, style, required, ...props }: ToggleGroupProps): ReactElement;
+export declare function ToggleGroup({ analytics, density, className, variant, size, spacing, layout, itemPadding, orientation, children, style, required, ...props }: ToggleGroupProps): ReactElement;
 export declare function ToggleGroupItem({ density, className, variant, size, children, ...props }: ToggleProps): ReactElement;
 export {};
