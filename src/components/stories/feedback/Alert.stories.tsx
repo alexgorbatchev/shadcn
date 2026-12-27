@@ -23,7 +23,7 @@ const meta: Meta<typeof Alert> = {
   tags: ["autodocs", "test"],
   argTypes: {
     variant: { control: "select", options: ["default", "destructive", "success", "warning", "info"] },
-    appearance: { control: "select", options: ["tint", "outline"] },
+    appearance: { control: "select", options: ["tint", "outline", "solid"] },
   },
   render: (args) => (
     <Alert {...args}>
@@ -158,6 +158,67 @@ export const Outline: Story = {
     await expect(alert).toHaveAttribute("data-appearance", "outline");
     await expect(getRgba(style.backgroundColor)[3]).toBe(0);
     await expect(getRgba(style.borderTopColor)).toEqual(getRgba(style.color));
+  },
+};
+
+/**
+ * An alert in the solid appearance is filled with its tone, so a critical failure outranks the warnings listed with it.
+ * Its title, description, icon and links all take the colour that reads on that fill.
+ */
+export const Solid: Story = {
+  render: () => (
+    <div className="flex w-80 flex-col gap-2">
+      <Alert variant="destructive" appearance="solid">
+        <CircleAlertIcon />
+        <AlertTitle>The database is down</AlertTitle>
+        <AlertDescription>
+          No writes since 09:14. <a href="#incident">Open the incident</a>
+        </AlertDescription>
+      </Alert>
+      <Alert variant="warning">
+        <TriangleAlertIcon />
+        <AlertTitle>Disk space is low</AlertTitle>
+        <AlertDescription>12% is left on the backup volume.</AlertDescription>
+      </Alert>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const [critical, warning] = within(canvasElement).getAllByRole("alert");
+    const style = getComputedStyle(critical);
+    const { style: probe } = canvasElement.appendChild(document.createElement("i"));
+    probe.color = "var(--destructive)";
+    probe.backgroundColor = "var(--destructive-foreground)";
+    const tokens = getComputedStyle(canvasElement.lastElementChild as HTMLElement);
+    await expect(getRgba(style.backgroundColor)).toEqual(getRgba(tokens.color));
+    await expect(getRgba(style.color)).toEqual(getRgba(tokens.backgroundColor));
+    canvasElement.lastElementChild?.remove();
+    await expect(getRgba(style.backgroundColor)).not.toEqual(getRgba(getComputedStyle(warning).backgroundColor));
+    for (const part of critical.querySelectorAll("svg, a, [data-slot=alert-title], [data-slot=alert-description]"))
+      await expect(getComputedStyle(part).color).toBe(style.color);
+  },
+};
+
+/** Every variant also has a solid fill, each with the text colour made for that fill. */
+export const SolidVariants: Story = {
+  render: () => (
+    <div className="flex w-80 flex-col gap-2">
+      {variants.map((variant) => (
+        <Alert key={variant} variant={variant} appearance="solid">
+          <CircleAlertIcon />
+          <AlertTitle>Changes saved</AlertTitle>
+          <AlertDescription>Your project is up to date.</AlertDescription>
+        </Alert>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const alerts = within(canvasElement).getAllByRole("alert");
+    const fills = alerts.map((alert) => getComputedStyle(alert).backgroundColor);
+    await expect(new Set(fills).size).toBe(variants.length);
+    for (const alert of alerts) {
+      await expect(getRgba(getComputedStyle(alert).backgroundColor)[3]).toBe(1);
+      await expect(getComputedStyle(getSlot(alert, "alert-description")).color).toBe(getComputedStyle(alert).color);
+    }
   },
 };
 
@@ -770,6 +831,66 @@ export const ActionsInNestedAlerts: Story = {
     // The outer alert without actions keeps its icon on the first line of its own text.
     const outer = getCase("outer text");
     await expect(getIconOffset(outer)).toBeLessThanOrEqual(1);
+  },
+};
+
+/**
+ * An alert nested in another's description keeps its own layout: without an icon its text starts at its own padding,
+ * and its action stays inside it. The outer alert keeps the icon, title and columns it has without the nested one.
+ */
+export const NestedAlertKeepsLayout: Story = {
+  render: () => (
+    <div className="flex w-96 max-w-full flex-col gap-2">
+      <Alert data-case="reference">
+        <CircleAlertIcon aria-hidden="true" className="size-8" />
+        <AlertDescription>The import stopped.</AlertDescription>
+      </Alert>
+      <Alert data-case="outer">
+        <CircleAlertIcon aria-hidden="true" className="size-8" />
+        <AlertDescription>
+          <p>The import stopped.</p>
+          <Alert variant="warning" appearance="outline" data-case="inner">
+            <AlertTitle>Two files are missing</AlertTitle>
+            <AlertDescription>They moved after the import started.</AlertDescription>
+            <AlertAction>
+              <Button size="xs">
+                <EyeIcon data-icon="inline-start" />
+                Show
+              </Button>
+            </AlertAction>
+          </Alert>
+        </AlertDescription>
+      </Alert>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const getCase = (name: string): HTMLElement => {
+      const alert = canvasElement.querySelector<HTMLElement>(`[data-case="${name}"]`);
+      if (!alert) throw new Error(`No alert: ${name}`);
+      return alert;
+    };
+    const measureOuter = (alert: HTMLElement): number[] => {
+      const bounds = alert.getBoundingClientRect();
+      const icon = alert.querySelector(":scope > svg")?.getBoundingClientRect();
+      const description = getChild(alert, "alert-description")?.getBoundingClientRect();
+      if (!icon || !description) throw new Error("The alert has no icon or no description");
+      return [
+        icon.left - bounds.left,
+        icon.top - bounds.top,
+        description.left - bounds.left,
+        description.top - bounds.top,
+        bounds.right - description.right,
+      ].map((value) => Math.round(value * 10) / 10);
+    };
+    await expect(measureOuter(getCase("outer"))).toEqual(measureOuter(getCase("reference")));
+
+    const inner = getCase("inner");
+    const { paddingLeft, borderLeftWidth } = getComputedStyle(inner);
+    const inset = Number.parseFloat(paddingLeft) + Number.parseFloat(borderLeftWidth);
+    for (const slot of ["alert-title", "alert-description"]) {
+      const offset = getSlot(inner, slot).getBoundingClientRect().left - inner.getBoundingClientRect().left;
+      await expect(offset).toBeCloseTo(inset, 0);
+    }
   },
 };
 

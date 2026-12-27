@@ -6,19 +6,17 @@ import { cn } from "../utils/cn.js";
 const alertVariants = cva(
   [
     "group/alert relative grid w-full grid-cols-[1fr] gap-x-2 gap-y-0.5 rounded-sm border p-panel text-start text-sm",
+    // Every selector below looks only at this alert's own parts, so an alert nested in the description keeps its own
+    // layout and does not change this one.
     // Columns: the icon, the text, the action. An action sits in the grid on the title's line, not over the padding.
-    "has-[>svg]:grid-cols-[auto_1fr] has-data-[slot=alert-action]:grid-cols-[1fr_auto] has-[>svg]:has-data-[slot=alert-action]:grid-cols-[auto_1fr_auto]",
+    "has-[>svg]:grid-cols-[auto_1fr] has-[>[data-slot=alert-action]]:grid-cols-[1fr_auto] has-[>svg]:has-[>[data-slot=alert-action]]:grid-cols-[auto_1fr_auto]",
+    "has-[>svg]:*:data-[slot=alert-title]:col-start-2 has-[>svg]:*:data-[slot=alert-description]:col-start-2",
     // The icon is centred on the first line of the text: the title, or the description without one. It may be taller
     // than that line, so it also spans the description's row and never pushes the description down.
-    "icon-first-line *:[svg]:col-start-1 *:[svg]:row-start-1 not-has-[>[data-slot=alert-actions]]:has-data-[slot=alert-title]:has-data-[slot=alert-description]:*:[svg]:row-span-2",
+    "icon-first-line *:[svg]:col-start-1 *:[svg]:row-start-1 has-[>[data-slot=alert-title]]:has-[>[data-slot=alert-description]]:*:[svg]:row-[1/3]",
     // The description stops where the action's column starts: a button is taller than the title's line, so it would
     // cover the end of a description that ran under it.
     "has-[>[data-slot=alert-action]]:*:data-[slot=alert-description]:col-end-[-2]",
-    // With an AlertActions row the icon spans only the rows of this alert's own title and description, so neither the
-    // row below nor an alert nested in the description moves it.
-    "has-[>[data-slot=alert-actions]]:has-[>[data-slot=alert-title]]:has-[>[data-slot=alert-description]]:*:[svg]:row-[1/3]",
-    // An alert without an icon keeps its text in the first column even inside an alert that has one.
-    "has-[>[data-slot=alert-actions]]:not-has-[>svg]:*:data-[slot=alert-title]:col-start-1 has-[>[data-slot=alert-actions]]:not-has-[>svg]:*:data-[slot=alert-description]:col-start-1",
     "*:data-[slot=alert-actions]:col-span-full has-[>svg]:*:data-[slot=alert-actions]:col-start-2",
     "*:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
   ].join(" "),
@@ -26,19 +24,25 @@ const alertVariants = cva(
     variants: {
       // The variant names the tone. Every variant but `default` colours the title, the description and the icon.
       variant: {
-        default: "text-card-foreground [--alert-tone:var(--color-foreground)]",
-        success: "text-success [--alert-tone:var(--color-success)] *:data-[slot=alert-description]:text-current",
-        warning: "text-warning [--alert-tone:var(--color-warning)] *:data-[slot=alert-description]:text-current",
-        info: "text-primary [--alert-tone:var(--color-primary)] *:data-[slot=alert-description]:text-current",
+        default:
+          "text-card-foreground [--alert-tone:var(--color-foreground)] [--alert-on-tone:var(--color-background)]",
+        success:
+          "text-success [--alert-tone:var(--color-success)] [--alert-on-tone:var(--color-success-foreground)] *:data-[slot=alert-description]:text-current",
+        warning:
+          "text-warning [--alert-tone:var(--color-warning)] [--alert-on-tone:var(--color-warning-foreground)] *:data-[slot=alert-description]:text-current",
+        info: "text-primary [--alert-tone:var(--color-primary)] [--alert-on-tone:var(--color-primary-foreground)] *:data-[slot=alert-description]:text-current",
         destructive:
-          "text-destructive [--alert-tone:var(--color-destructive)] *:data-[slot=alert-description]:text-current",
+          "text-destructive [--alert-tone:var(--color-destructive)] [--alert-on-tone:var(--color-destructive-foreground)] *:data-[slot=alert-description]:text-current",
       },
       // The appearance paints the tone. `tint` lays a pale wash of the tone behind the text, for a message that stands
       // on its own. The wash is mixed into the card colour, not see-through, so the text keeps one contrast on any surface. `outline` has no fill, only a border in the tone, for a message inside a surface that already has a
-      // background, such as a card.
+      // background, such as a card. `solid` fills the alert with the tone, for the one message that must outrank every
+      // other alert on the page, such as a critical failure listed with warnings.
       appearance: {
         tint: "border-(--alert-tone)/40 bg-[color-mix(in_srgb,var(--alert-tone)_8%,var(--card))]",
         outline: "border-(--alert-tone) bg-transparent",
+        solid:
+          "border-(--alert-tone) bg-(--alert-tone) text-(color:--alert-on-tone) *:data-[slot=alert-description]:text-current [&>[data-slot]_a:hover]:text-current",
       },
     },
     compoundVariants: [
@@ -79,10 +83,7 @@ function AlertTitle({ density, className, ...props }: AlertTitleProps): ReactEle
     <div
       data-density={density}
       data-slot="alert-title"
-      className={cn(
-        "font-medium group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground",
-        className,
-      )}
+      className={cn("font-medium [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground", className)}
       {...props}
     />
   );
@@ -96,7 +97,7 @@ function AlertDescription({ density, className, ...props }: AlertDescriptionProp
       data-density={density}
       data-slot="alert-description"
       className={cn(
-        "col-span-full text-sm text-pretty text-muted-foreground group-has-[>svg]/alert:col-start-2 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+        "col-span-full text-sm text-pretty text-muted-foreground [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
         className,
       )}
       {...props}
