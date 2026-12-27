@@ -73,8 +73,8 @@ type TextProps = useRender.ComponentProps<"p", TextState> &
     /** Trailing icon or visual optically aligned with the text. */
     endEnhancer?: ReactNode;
     /**
-     * Vertical alignment for `startEnhancer` and `endEnhancer`: `"first-line"` (default) centers icons on line 1's
-     * cap-height whether the text is single-line or wrapped; `"center"` centers icons on the full trimmed text box.
+     * Vertical alignment for enhancers, as on `IconText`. The default `"first-line"` follows the first line's ink;
+     * `"center"` follows the full text block.
      */
     iconAlign?: IconTextAlign;
     /**

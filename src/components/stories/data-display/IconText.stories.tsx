@@ -11,7 +11,7 @@ const meta: Meta<typeof IconText> = {
     docs: {
       description: {
         component:
-          "IconText optically aligns leading (`startEnhancer`) and trailing (`endEnhancer`) icons against the text's cap-to-alphabetic ink box. In the default `first-line` alignment, icons stay centered on line 1's exact cap-height whether the text is a single line or wraps onto multiple lines. Use `align=\"center\"` to center icons against a single-line count/label or a multi-line block.",
+          'IconText centers leading and trailing icons on the first line\'s capitals, even when the text wraps. With `line="text"`, ordinary line spacing is preserved and plain lowercase English labels without ascenders or dotted letters use x-height. Use `align="center"` to center icons on the whole text block.',
       },
     },
   },
@@ -110,6 +110,16 @@ export const LeadingAndTrailingIcons: Story = {
   },
 };
 
+/** A zero-width inline block measures the first line's ink from the baseline. */
+function firstLineInkCenter(content: HTMLElement, unit: "cap" | "ex"): number {
+  const reference = content.ownerDocument.createElement("span");
+  reference.style.cssText = `display:inline-block;width:0;height:1${unit};vertical-align:baseline`;
+  content.prepend(reference);
+  const { top, height } = reference.getBoundingClientRect();
+  reference.remove();
+  return top + height / 2;
+}
+
 /** `line="text"` keeps the height of ordinary lines, for an icon inside running copy or a list. */
 export const FullLineHeight: Story = {
   args: {
@@ -127,11 +137,61 @@ export const FullLineHeight: Story = {
   play: async ({ canvasElement }) => {
     const content = canvasElement.querySelector<HTMLElement>("[data-slot=icon-text-content]")!;
     const icon = canvasElement.querySelector<HTMLElement>("[data-slot=icon-text-icon]")!;
+    await canvasElement.ownerDocument.fonts.ready;
     await expect(getComputedStyle(content).textBoxTrim).toBe("none");
     await expect(icon.getBoundingClientRect().height).toBeCloseTo(
       Number.parseFloat(getComputedStyle(content).lineHeight),
       0,
     );
+    const { top, height } = icon.querySelector("svg")!.getBoundingClientRect();
+    await expect(Math.abs(top + height / 2 - firstLineInkCenter(content, "cap"))).toBeLessThan(0.5);
+  },
+};
+
+const ALIGNMENT_EXAMPLES = [
+  { label: "Codex", unit: "cap" },
+  { label: "codex", unit: "cap" },
+  { label: "mini", unit: "cap" },
+  { label: "run 2", unit: "cap" },
+  { label: "run", unit: "ex" },
+  { label: "gym", unit: "ex" },
+  { label: "café", unit: "cap" },
+] as const;
+
+export const AutomaticAlignment: Story = {
+  render: () => (
+    <div className="flex w-44 flex-col gap-2">
+      {ALIGNMENT_EXAMPLES.map(({ label }) => (
+        <IconText
+          key={label}
+          line="text"
+          startEnhancer={<InfoIcon size={20} aria-hidden="true" />}
+          endEnhancer={<ChevronRightIcon aria-hidden="true" />}
+        >
+          {label}
+        </IconText>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await canvasElement.ownerDocument.fonts.ready;
+
+    for (const { label, unit } of ALIGNMENT_EXAMPLES) {
+      const content = canvas.getByText(label);
+      const row = content.closest<HTMLElement>("[data-slot=icon-text]")!;
+      const inkCenter = firstLineInkCenter(content, unit);
+      const icons = [...row.querySelectorAll("svg")].map((icon) => icon.getBoundingClientRect());
+      const textSize = Number.parseFloat(getComputedStyle(content).fontSize);
+      await expect(icons.map(({ width }) => width)).toEqual([20, textSize]);
+      for (const { top, height } of icons) {
+        await expect(Math.abs(top + height / 2 - inkCenter)).toBeLessThan(0.5);
+      }
+      await expect(row.getBoundingClientRect().height).toBeCloseTo(
+        Number.parseFloat(getComputedStyle(content).lineHeight),
+        1,
+      );
+    }
   },
 };
 

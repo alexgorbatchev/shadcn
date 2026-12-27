@@ -16,6 +16,9 @@ const GAP_CLASSES: Record<IconTextGap, string> = {
   lg: "gap-3",
 };
 
+// Descenders are fine. Capitals, digits, ascenders and dotted letters use cap height.
+const X_HEIGHT_LABEL = /^[acegmnopqrsuvwxyz]+(?:[ '-]+[acegmnopqrsuvwxyz]+)*$/;
+
 type IconTextState = {
   slot: "icon-text";
   align: IconTextAlign;
@@ -30,9 +33,9 @@ type IconTextProps = useRender.ComponentProps<"span", IconTextState> &
     endEnhancer?: ReactNode;
     /**
      * Vertical alignment for enhancers:
-     * - `"first-line"` (default): optically centers icons on line 1's cap-to-alphabetic ink box whether the text is a
-     *   single line or wraps onto multiple lines.
-     * - `"center"`: centers icons vertically on the trimmed text box, suited for single-line labels and counts.
+     * - `"first-line"` (default): centers icons on the first line's capitals. With `line="text"`, plain English labels
+     *   made of lowercase letters without ascenders or dots use x-height instead.
+     * - `"center"`: centers icons vertically on the text block, suited for single-line labels and counts.
      */
     align?: IconTextAlign;
     /**
@@ -70,6 +73,9 @@ function IconTextParts({
   contentClassName,
   children,
 }: IIconTextPartsProps): ReactElement {
+  const alignToInk = align === "first-line" && line === "text";
+  const useXHeight = typeof children === "string" && X_HEIGHT_LABEL.test(children.trim());
+
   const renderIcon = (icon: ReactNode): ReactNode =>
     hasEnhancer(icon) && (
       <IconSlot
@@ -80,9 +86,23 @@ function IconTextParts({
           // This is stronger than a plain `[&_svg]:size-*` around it, and weaker than the rule of a control for unsized icons.
           "w-auto [&_svg]:pointer-events-none [&:is(span)_svg:where(:not([class*='size-'],[width]:not([width='24'])))]:size-[1em]",
           align === "center" && "h-auto",
+          // Trim the slot's preserved space at the baseline to size the first grid row.
+          alignToInk &&
+            "inline-grid grid-rows-[auto_1fr] items-end before:col-start-1 before:row-start-1 before:[text-box:trim-end_cap_alphabetic]",
         )}
       >
-        {icon}
+        {alignToInk ? (
+          <span
+            className={cn(
+              "col-start-1 row-start-1 flex h-0 items-center",
+              useXHeight ? "-translate-y-[0.5ex]" : "-translate-y-[0.5cap]",
+            )}
+          >
+            {icon}
+          </span>
+        ) : (
+          icon
+        )}
       </IconSlot>
     );
   return (
@@ -100,9 +120,8 @@ function IconTextParts({
 }
 
 /**
- * Aligns leading and trailing icons optically with text's cap-to-alphabetic ink box for both single-line labels and
- * multi-line wrapped paragraphs. Renders a `<span>` by default; pass `render={<div />}` or `render={<p />}` to change
- * the element.
+ * Optically aligns leading and trailing icons with the first line of text, including when it wraps. Renders a
+ * `<span>` by default; pass `render={<div />}` or `render={<p />}` to change the element.
  */
 function IconText({
   startEnhancer,
