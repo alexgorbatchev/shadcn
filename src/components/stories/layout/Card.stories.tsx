@@ -1,8 +1,17 @@
-import { CheckIcon, ExternalLinkIcon, EyeIcon, PlusIcon, XIcon } from "lucide-react";
+import {
+  CheckCircle2Icon,
+  CheckIcon,
+  ExternalLinkIcon,
+  EyeIcon,
+  PlusIcon,
+  TriangleAlertIcon,
+  XIcon,
+} from "lucide-react";
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import type { CSSProperties } from "react";
 import { useId, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import { Alert, AlertDescription, AlertTitle } from "../../Alert";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction } from "../../Card";
 import { Button } from "../../Button";
 import { Badge } from "../../Badge";
@@ -569,4 +578,74 @@ export const RightToLeftEdgeToEdge: Story = {
       </div>
     ),
   ],
+};
+
+export const FlushAlertStrip: Story = {
+  render: () => (
+    <div className="flex max-w-md flex-col gap-4">
+      <Card role="region" aria-label="Picked up decision">
+        <CardHeader>
+          <CardTitle>Which option should we use?</CardTitle>
+          <CardDescription>Q1 · asked Nov 15</CardDescription>
+        </CardHeader>
+        <CardContent>Keep the current workflow</CardContent>
+        <Alert variant="success" density="compact">
+          <CheckCircle2Icon aria-hidden="true" />
+          <AlertTitle>Answered</AlertTitle>
+          <AlertDescription>Sent 6:29 AM · picked up 6:29 AM</AlertDescription>
+        </Alert>
+      </Card>
+      <Card role="region" aria-label="Pending pickup decision">
+        <Alert variant="warning" density="compact">
+          <TriangleAlertIcon aria-hidden="true" />
+          <AlertTitle>Pending pickup</AlertTitle>
+          <AlertDescription>Sent 6:27 AM · not picked up yet</AlertDescription>
+        </Alert>
+        <CardHeader>
+          <CardTitle>Which fallback should we use?</CardTitle>
+          <CardDescription>Q2 · asked Nov 15</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Alert variant="default" appearance="outline" density="compact">
+            <AlertTitle>Nested alert</AlertTitle>
+            <AlertDescription>Stays framed inside CardContent.</AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const footerCard = canvas.getByRole("region", { name: "Picked up decision" });
+    const footerAlert = within(footerCard).getByRole("alert");
+    const footerTitle = within(footerCard).getByText("Which option should we use?");
+    const footerIcon = footerAlert.querySelector("svg");
+    if (!footerIcon) throw new Error("Expected footer alert icon");
+    const footerCardRect = footerCard.getBoundingClientRect();
+    const footerAlertRect = footerAlert.getBoundingClientRect();
+    const borderBottom = Number.parseFloat(getComputedStyle(footerCard).borderBottomWidth);
+    const borderLeft = Number.parseFloat(getComputedStyle(footerCard).borderLeftWidth);
+    const borderRight = Number.parseFloat(getComputedStyle(footerCard).borderRightWidth);
+    await expect(Math.abs(footerAlertRect.bottom - (footerCardRect.bottom - borderBottom))).toBeLessThanOrEqual(1);
+    await expect(
+      Math.abs(footerAlertRect.width - (footerCardRect.width - borderLeft - borderRight)),
+    ).toBeLessThanOrEqual(1);
+    await expect(
+      Math.abs(footerIcon.getBoundingClientRect().left - footerTitle.getBoundingClientRect().left),
+    ).toBeLessThanOrEqual(1);
+    await expect(getComputedStyle(footerAlert).borderBottomWidth).toBe("0px");
+    await expect(getComputedStyle(footerAlert).borderLeftWidth).toBe("0px");
+    await expect(getComputedStyle(footerAlert).borderTopWidth).toBe("1px");
+
+    const topCard = canvas.getByRole("region", { name: "Pending pickup decision" });
+    const [topAlert, nestedAlert] = within(topCard).getAllByRole("alert");
+    const topCardRect = topCard.getBoundingClientRect();
+    const topAlertRect = topAlert.getBoundingClientRect();
+    const borderTop = Number.parseFloat(getComputedStyle(topCard).borderTopWidth);
+    await expect(Math.abs(topAlertRect.top - (topCardRect.top + borderTop))).toBeLessThanOrEqual(1);
+    await expect(getComputedStyle(topAlert).borderTopWidth).toBe("0px");
+    await expect(getComputedStyle(topAlert).borderBottomWidth).toBe("1px");
+    await expect(getComputedStyle(nestedAlert).borderLeftWidth).toBe("1px");
+    await expect(getComputedStyle(nestedAlert).borderBottomWidth).toBe("1px");
+  },
 };
