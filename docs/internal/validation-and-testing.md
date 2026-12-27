@@ -12,10 +12,10 @@ Standing test-runner, browser environment, coverage, regression, package-verific
 
 - Use `@alexgorbatchev/storybook-test-runner-bun` with Playwright Chromium for Storybook interactions; keep Vitest for native browser tests.
 - Enable tested stories with the `test` tag; stories carrying `!test` are excluded.
-- A few native suites, Drawer among them, run in two browser engines on Linux. Neither exercises the iOS-only touch-callout CSS feature.
-- Package verification and `just check` require npm and Playwright Chromium; the full native suite also requires the other browser that `just setup` installs.
-- `just setup` and `just install-browsers` install both browser binaries. On a fresh Linux host, install system dependencies with `bun run playwright install-deps`, then run `just install-browsers`.
-- CI jobs use the matching `mcr.microsoft.com/playwright:v1.66.1-noble` image with preinstalled browsers and system dependencies.
+- Every suite runs in Chromium only. The iOS-only touch-callout CSS feature stays untested.
+- Package verification and `just check` require npm and Playwright Chromium.
+- `just setup` and `just install-browsers` install Chromium. On a fresh Linux host, install system dependencies with `bun run playwright install-deps chromium`, then run `just install-browsers`.
+- CI jobs use the matching `mcr.microsoft.com/playwright:v1.66.1-noble` image with preinstalled Chromium and system dependencies.
 - For release qualification and archive inspection, use the exact npm version through the commands in [npm releases](./npm-releases.md); ambient npm versions can produce different archive contents.
 
 ## Suite selection, filtering, and reduced motion

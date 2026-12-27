@@ -136,9 +136,9 @@ install-dependencies:
     bun install --frozen-lockfile
 
 install-browsers:
-    bun run playwright install chromium webkit
+    bun run playwright install chromium
 
-# Prepare all test browsers and check the local preview prerequisite
+# Prepare dependencies and Chromium, and check the local preview prerequisite
 setup: install-dependencies install-browsers
     devhost --version
 

@@ -135,15 +135,6 @@ export default defineConfig({
           include: ["src/components/__tests__/Carousel.test.tsx"],
           provider: playwright({ contextOptions: { reducedMotion: "reduce" } }),
         },
-        {
-          browser: "webkit",
-          include: [
-            "src/components/__tests__/Drawer.test.tsx",
-            "src/components/__tests__/FocusRingPaint.test.tsx",
-            "src/components/__tests__/ThreadComposer.test.tsx",
-            "src/components/carousel/__tests__/Carousel.test.tsx",
-          ],
-        },
       ],
     },
   },

@@ -61,7 +61,7 @@ The result must be `12.2.3`. Update the workflow pin and these local commands to
 
 ## Release procedure
 
-1. Set the intended version in `package.json`. Run `just setup` to install locked dependencies and the test browsers. On a fresh Linux host, install their system dependencies with `bun run playwright install-deps`. Verify the npm version as above.
+1. Set the intended version in `package.json`. Run `just setup` to install locked dependencies and Chromium. On a fresh Linux host, install its system dependencies with `bun run playwright install-deps chromium`. Verify the npm version as above.
 2. Run the required local checks and dry run. Stop on any failure. On macOS or Windows, run `just test-visual` in the [Linux container](./visual-regression.md#run-and-review), or rely on the release workflow, which requires the same suite to pass before it publishes:
 
    ```sh
