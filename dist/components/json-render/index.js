@@ -30,7 +30,7 @@ import {
   PaginationPrevious2,
   PaginationNext2,
   PaginationEllipsis2
-} from "../../chunk-nqz4p5bq.js";
+} from "../../chunk-g7qnbkyf.js";
 import"../../chunk-6c9gcx12.js";
 import"../../chunk-39ym64ta.js";
 import {
@@ -107,7 +107,7 @@ import {
   CardTitle2,
   CardDescription2,
   CardContent2
-} from "../../chunk-581k3rs2.js";
+} from "../../chunk-vq4etqzc.js";
 import"../../chunk-gvm4k787.js";
 import"../../chunk-wxh6g72k.js";
 import {

@@ -61,7 +61,14 @@ function useCardSpotlight() {
 
 // src/components/Card.tsx
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";
-var cardVariants = cva("group/card flex flex-col gap-(--card-spacing) overflow-clip rounded-md bg-card py-(--card-spacing) text-sm text-card-foreground border [--card-spacing:var(--ag-panel-padding)] has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 data-[size=sm]:[--card-spacing:var(--ag-panel-padding-sm)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-md *:[img:last-child]:rounded-b-md", {
+var cardVariants = cva([
+  "group/card flex flex-col gap-(--card-spacing) overflow-clip rounded-md bg-card py-(--card-spacing) text-sm text-card-foreground border [--card-spacing:var(--ag-panel-padding)]",
+  "has-data-[slot=card-footer]:pb-0 has-[>img:first-child]:pt-0 has-[>[data-slot=alert]:first-child]:pt-0 has-[>[data-slot=alert]:last-child]:pb-0",
+  "data-[size=sm]:[--card-spacing:var(--ag-panel-padding-sm)] data-[size=sm]:has-data-[slot=card-footer]:pb-0",
+  "*:[img:first-child]:rounded-t-md *:[img:last-child]:rounded-b-md",
+  "[&>[data-slot=alert]]:rounded-none [&>[data-slot=alert]]:border-x-0 [&>[data-slot=alert]]:px-(--card-spacing)",
+  "[&>[data-slot=alert]:first-child]:border-t-0 [&>[data-slot=alert]:last-child]:mt-auto [&>[data-slot=alert]:last-child]:border-b-0"
+].join(" "), {
   variants: {
     variant: {
       default: "border-border",

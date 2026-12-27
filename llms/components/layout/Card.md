@@ -8,13 +8,21 @@ Source: src/components/stories/layout/Card.stories.tsx
 ## Public imports
 
 ```tsx
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction, Button, Badge, Input, Field, FieldGroup, FieldLabel } from "@alexgorbatchev/shadcn";
+import { Alert, AlertDescription, AlertTitle, Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter, CardAction, Button, Badge, Input, Field, FieldGroup, FieldLabel } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
-import { CheckIcon, ExternalLinkIcon, EyeIcon, PlusIcon, XIcon } from "lucide-react";
+import {
+  CheckCircle2Icon,
+  CheckIcon,
+  ExternalLinkIcon,
+  EyeIcon,
+  PlusIcon,
+  TriangleAlertIcon,
+  XIcon,
+} from "lucide-react";
 import type { CSSProperties } from "react";
 import { useId, useState } from "react";
 ```
@@ -469,5 +477,43 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <Story />
       </div>),
     ]
+}
+```
+
+### FlushAlertStrip
+
+```tsx
+{
+    render: () => (<div className="flex max-w-md flex-col gap-4">
+      <Card role="region" aria-label="Picked up decision">
+        <CardHeader>
+          <CardTitle>Which option should we use?</CardTitle>
+          <CardDescription>Q1 · asked Nov 15</CardDescription>
+        </CardHeader>
+        <CardContent>Keep the current workflow</CardContent>
+        <Alert variant="success" density="compact">
+          <CheckCircle2Icon aria-hidden="true"/>
+          <AlertTitle>Answered</AlertTitle>
+          <AlertDescription>Sent 6:29 AM · picked up 6:29 AM</AlertDescription>
+        </Alert>
+      </Card>
+      <Card role="region" aria-label="Pending pickup decision">
+        <Alert variant="warning" density="compact">
+          <TriangleAlertIcon aria-hidden="true"/>
+          <AlertTitle>Pending pickup</AlertTitle>
+          <AlertDescription>Sent 6:27 AM · not picked up yet</AlertDescription>
+        </Alert>
+        <CardHeader>
+          <CardTitle>Which fallback should we use?</CardTitle>
+          <CardDescription>Q2 · asked Nov 15</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Alert variant="default" appearance="outline" density="compact">
+            <AlertTitle>Nested alert</AlertTitle>
+            <AlertDescription>Stays framed inside CardContent.</AlertDescription>
+          </Alert>
+        </CardContent>
+      </Card>
+    </div>)
 }
 ```

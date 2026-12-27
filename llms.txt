@@ -470,7 +470,7 @@ Generated from the public package exports and Storybook sources.
 - [AppShell](./llms/components/layout/AppShell.md)
 - [AspectRatio](./llms/components/layout/AspectRatio.md)
 - [BillingUsage](./llms/components/layout/BillingUsage.md)
-- [Card](./llms/components/layout/Card.md)
+- [Card](./llms/components/layout/Card.md): Framed container for grouped content (`CardHeader`, `CardContent`, `CardFooter`).
 - [Collapsible](./llms/components/layout/Collapsible.md)
 - [Container](./llms/components/layout/Container.md): Container centers a column with a maximum width: xs 20rem, sm 24rem, md 42rem, lg 64rem (default), xl 80rem, or full. `padding` uses the density-aware spacing tokens. For a centered single-column page such as sign-in, wrap it in a `Stack` with `height="min-viewport"`, `align="center"`, and `justify="center"`, and render the page landmark with `render={<main />}`.
 - [DashboardLayout](./llms/components/layout/DashboardLayout.md)

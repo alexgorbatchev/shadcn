@@ -7,6 +7,10 @@ declare const cardVariants: (props?: ({
 type CardProps = ComponentProps<"div"> & VariantProps<typeof cardVariants> & {
     size?: "default" | "sm";
 } & IDensityProps;
+/**
+ * Framed container for grouped content (`CardHeader`, `CardContent`, `CardFooter`). Placing an `Alert` directly as the
+ * first or last child renders it as a flush tinted header or footer strip aligned with the card's horizontal padding.
+ */
 declare function Card({ density, className, size, variant, ...props }: CardProps): ReactElement;
 type CardHeaderProps = ComponentProps<"div"> & IDensityProps & {
     /**
