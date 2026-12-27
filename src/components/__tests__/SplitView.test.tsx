@@ -571,6 +571,53 @@ test("the sidebar keeps its width in pixels when the window resizes and after a 
     .toBe(chosen);
 });
 
+test.each([1100.4, 1250.5, 1279.3])(
+  "a %s px wide split view keeps the exact sidebar share after a reload and after closing the sidebar",
+  async (width) => {
+    const storageKey = "native-exact-share";
+    onTestFinished(() => localStorage.removeItem(`split-view:${storageKey}:sidebar-px`));
+    await page.viewport(1400, 844);
+    function ClosableView(): ReactElement {
+      const [isOpen, setOpen] = useState(true);
+      return (
+        <div style={{ width }}>
+          <SplitView
+            storageKey={storageKey}
+            sidebarLabel="Navigation"
+            contentLabel="Content"
+            resizeLabel="Resize navigation"
+            defaultSidebarSize={288}
+            sidebarOpen={isOpen}
+            sidebar="Navigation"
+          >
+            <button type="button" onClick={() => setOpen(!isOpen)}>
+              Toggle navigation
+            </button>
+          </SplitView>
+        </div>
+      );
+    }
+    const handle = page.getByRole("separator", { name: "Resize navigation" });
+    const toggle = page.getByRole("button", { name: "Toggle navigation" });
+    for (let step = 0; step < 4; step += 1) {
+      const screen = await render(<ClosableView />);
+      const initial = handle.element().getAttribute("aria-valuenow");
+      handle.element().focus();
+      await userEvent.keyboard("{ArrowRight}");
+      await expect.element(handle).not.toHaveAttribute("aria-valuenow", initial);
+      const chosen = handle.element().getAttribute("aria-valuenow");
+      await toggle.click();
+      await expect.element(page.getByRole("complementary", { name: "Navigation" })).not.toBeInTheDocument();
+      await toggle.click();
+      await expect.element(handle).toHaveAttribute("aria-valuenow", chosen);
+      await screen.unmount();
+      const reloaded = await render(<ClosableView />);
+      await expect.element(handle).toHaveAttribute("aria-valuenow", chosen);
+      await reloaded.unmount();
+    }
+  },
+);
+
 test("closing the dock returns its full width to the workspace and preserves the open size", async () => {
   await page.viewport(1280, 720);
   function Workspace(): ReactElement {

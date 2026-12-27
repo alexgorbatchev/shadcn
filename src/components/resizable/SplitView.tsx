@@ -144,6 +144,26 @@ function writeSidebarWidth(storage: LayoutStorage, storageKey: string, width: nu
   }
 }
 
+/** The width a group's layout shares divide: its own width without its dividers. */
+function getSharedWidth(group: HTMLElement): number {
+  const dividers = Array.from(group.querySelectorAll(":scope > [role='separator']"));
+  return dividers.reduce((total, divider) => {
+    const style = getComputedStyle(divider);
+    return (
+      total - (divider.getBoundingClientRect().width + parseFloat(style.marginLeft) + parseFloat(style.marginRight))
+    );
+  }, group.getBoundingClientRect().width);
+}
+
+/**
+ * A pixel width as the share of the group it was measured from. The panel library turns pixels into a share through
+ * panel widths rounded to whole pixels, so a width given to it in pixels comes back slightly off.
+ */
+function toShare(width: number, group: HTMLElement | null): number | string {
+  const sharedWidth = group ? getSharedWidth(group) : 0;
+  return sharedWidth > 0 ? `${(width / sharedWidth) * 100}%` : width;
+}
+
 function createSlot(): HTMLDivElement {
   const slot = document.createElement("div");
   slot.className = "contents";
@@ -266,13 +286,13 @@ export function SplitView({
   // default. Only an open sidebar records its width, so one closed from the start keeps the default, and expanding a
   // panel that collapsed while its group was still narrow restores this width rather than a clamped one.
   const [storedWidth] = useState(() => readSidebarWidth(storage, storageKey));
-  const openSize = useRef<number | string>(storedWidth ?? defaultSidebarSize);
+  const openSize = useRef(storedWidth ?? defaultSidebarSize);
   const groupRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const panel = sidebarRef.current;
     if (!isWide || !panel) return;
     if (sidebarOpen) {
-      panel.resize(openSize.current);
+      panel.resize(toShare(openSize.current, groupRef.current));
       return;
     }
     // The group registers the new collapsible constraint in a follow-up render.
@@ -353,7 +373,9 @@ export function SplitView({
       collapsible={!sidebarOpen}
       collapsedSize={0}
       onResize={(size) => {
-        if (sidebarOpen && size.inPixels > 0) openSize.current = size.inPixels;
+        // The panel reports whole pixels, which must not replace the exact width they were rounded from.
+        if (sidebarOpen && size.inPixels > 0 && Math.abs(size.inPixels - openSize.current) >= 1)
+          openSize.current = size.inPixels;
       }}
       defaultSize={openSize.current}
       // Its width stays in pixels while the window resizes and the content takes the difference, except that an expanded
@@ -378,17 +400,8 @@ export function SplitView({
         const share = layout.sidebar;
         const group = groupRef.current;
         if (!meta.isUserInteraction || !sidebarOpen || share === undefined || share <= 0 || !group) return;
-        // The panel reports its new width only after this change, so the width comes from the group's layout, whose
-        // shares divide the group's width without its divider.
-        const dividers = Array.from(group.querySelectorAll(":scope > [role='separator']"));
-        const width = dividers.reduce((total, divider) => {
-          const style = getComputedStyle(divider);
-          return (
-            total -
-            (divider.getBoundingClientRect().width + parseFloat(style.marginLeft) + parseFloat(style.marginRight))
-          );
-        }, group.getBoundingClientRect().width);
-        openSize.current = (width * share) / 100;
+        // The panel reports its new width only after this change, so the width comes from the group's layout.
+        openSize.current = (getSharedWidth(group) * share) / 100;
         writeSidebarWidth(storage, storageKey, openSize.current);
       }}
     >
