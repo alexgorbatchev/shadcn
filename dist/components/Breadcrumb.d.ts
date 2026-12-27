@@ -5,9 +5,11 @@ import { useRender } from "@base-ui/react/use-render";
 import type { HeadingSize } from "./Heading.js";
 type BreadcrumbProps = ComponentProps<"nav"> & IDensityProps;
 declare function Breadcrumb({ density, className, ...props }: BreadcrumbProps): ReactElement;
+/** A trail has no landing page title to match. */
+type BreadcrumbListSize = Exclude<HeadingSize, "display">;
 type BreadcrumbListProps = ComponentProps<"ol"> & IDensityProps & {
     /** Text size of the trail. Defaults to `sm`; set to match `Heading` when the final step is an inline page title. */
-    size?: HeadingSize;
+    size?: BreadcrumbListSize;
     /**
      * `wrap` (the default) lets a long path break onto more lines. `truncate` keeps the path on one line: the longest
      * steps give up width first and end in an ellipsis, and the last step, the current page, is cut only when nothing else

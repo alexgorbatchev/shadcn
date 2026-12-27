@@ -3214,7 +3214,6 @@ var package_default = {
     "lucide-react": "^1.96.0",
     "monocart-coverage-reports": "3.3.3",
     motion: "15.0.3",
-    oxfmt: "^0.84.0",
     oxlint: "^1.99.0",
     "parse-diff": "0.14.0",
     playwright: "1.66.1",
@@ -3537,8 +3536,7 @@ async function createWorkspace(directory, templateDirectory) {
         tailwindcss: development.tailwindcss,
         "@types/react": development["@types/react"],
         "@types/react-dom": development["@types/react-dom"],
-        "@types/bun": development["@types/bun"],
-        "@typescript/native": development["@typescript/native"]
+        "@types/bun": development["@types/bun"]
       }
     }, null, 2) + `
 `);

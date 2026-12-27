@@ -1,6 +1,6 @@
 # FramedImage
 
-Import from `@alexgorbatchev/shadcn/image-viewer`. FramedImage shows a screenshot or other supplied image as evidence: a 1px edge in the `media-edge` token, which keeps at least 3:1 against the page in both themes, so a white image in the light theme and a black one in the dark theme still show where they end. `size="intrinsic"` (the default) keeps the image's own size within its column and at most 70% of the viewport height, scaled and never cropped; `size="fill"` fills its container's width, as in a row of thumbnails. It takes every `<img>` attribute.
+Import from `@alexgorbatchev/shadcn/image-viewer`. FramedImage shows a screenshot or other supplied image as evidence: a 1px edge in the `media-edge` token, which keeps at least 3:1 against the page in both themes, so a white image in the light theme and a black one in the dark theme still show where they end. `size="intrinsic"` (the default) keeps the image's own size within its column and at most 70% of the viewport height, scaled and never cropped; `size="fill"` fills its container's width, as in a row of thumbnails; `size="contain"` fits both the width and the height of its container, as in a pane that must not scroll. It takes every `<img>` attribute.
 
 Story: @alexgorbatchev/shadcn/components/data-display/FramedImage
 Source: src/components/stories/data-display/FramedImage.stories.tsx
@@ -33,7 +33,7 @@ FramedImage
 ## Story controls
 
 ```tsx
-{ size: { control: "inline-radio", options: ["intrinsic", "fill"] } }
+{ size: { control: "inline-radio", options: ["intrinsic", "fill", "contain"] } }
 ```
 
 ## Default args
@@ -85,5 +85,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { size: "fill" }
+}
+```
+
+### Contain
+
+```tsx
+{
+    args: { size: "contain", src: fixture_tallScreenshot, alt: "Tall page" },
+    render: (args) => (<div className="flex h-64 w-96 justify-center">
+      <FramedImage {...args}/>
+    </div>)
 }
 ```

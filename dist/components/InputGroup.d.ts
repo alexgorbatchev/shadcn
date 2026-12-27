@@ -7,7 +7,7 @@ import { Textarea } from "./Textarea.js";
 type InputGroupProps = ComponentProps<"div"> & IDensityProps;
 declare function InputGroup({ density, className, ...props }: InputGroupProps): ReactElement;
 declare const inputGroupAddonVariants: (props?: ({
-    align?: "inline-end" | "inline-start" | "block-start" | "block-end" | null | undefined;
+    align?: "inline-end" | "inline-start" | "block-end" | "block-start" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type InputGroupAddonProps = ComponentProps<"div"> & VariantProps<typeof inputGroupAddonVariants> & IDensityProps;
 declare function InputGroupAddon({ density, className, align, children, ...props }: InputGroupAddonProps): ReactElement;

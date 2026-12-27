@@ -31,6 +31,9 @@ Selected props defined by the package. Consult the public TypeScript declaration
   analytics?: false | IAnalyticsOptions;
   buttonVariant?: "plain" | "pad" | "default" | "outline" | "secondary" | "ghost" | "destructive" | "success" | "warning" | "link" | null;
   density?: Density;
+  // Days with a meaning of their own, independent of the selection. Color alone does not tell people or assistive
+  // technology what a mark means: explain the marks beside the calendar, and name them in `labels.labelDayButton`.
+  marks?: Partial<Record<CalendarMark, Matcher | Matcher[]>>;
 }
 ```
 
@@ -176,6 +179,32 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { ...BookedDates.args, dir: "rtl" }
+}
+```
+
+### MarkedDays
+
+```tsx
+{
+    args: {
+        marks: {
+            filled: { from: new Date(2026, 9, 3), to: new Date(2026, 9, 8) },
+            tinted: { from: new Date(2026, 9, 14), to: new Date(2026, 9, 19) },
+            ringed: new Date(2026, 9, 18),
+            outlined: { from: new Date(2026, 9, 28), to: new Date(2026, 9, 31) },
+            dotted: [new Date(2026, 9, 5), new Date(2026, 9, 8), new Date(2026, 9, 12), new Date(2026, 9, 18)],
+        },
+    },
+    render: (args) => <Calendar {...args} mode="single"/>
+}
+```
+
+### TouchMarkedDays
+
+```tsx
+{
+    args: { ...MarkedDays.args, density: "touch" },
+    render: (args) => <Calendar {...args} mode="single"/>
 }
 ```
 

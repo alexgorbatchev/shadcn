@@ -59,6 +59,9 @@ Selected props defined by the package. Consult the public TypeScript declaration
   density?: Density;
   fullWidth?: boolean | null;
   maxWidth?: "default" | "full" | null;
+  // Point the bubble at its sender with a tail on its lower corner, on the side it is aligned to. Give it to the last
+  // bubble of a run. An `outline` or `ghost` bubble has no fill to draw it with, so it gets none.
+  tail?: boolean;
   variant?: "default" | "outline" | "secondary" | "ghost" | "destructive" | "muted" | "tinted" | null;
 }
 ```
@@ -79,6 +82,7 @@ Bubble
     },
     align: { control: "select", options: ["start", "end"] },
     fullWidth: { control: "boolean" },
+    tail: { control: "boolean" },
 }
 ```
 
@@ -559,5 +563,23 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     render: () => <TypesetStreamingExample />
+}
+```
+
+### Tail
+
+```tsx
+{
+    render: () => (<BubbleGroup className="w-80 px-3">
+      <Bubble variant="muted" tail data-testid="theirs">
+        <BubbleContent>Are you coming tonight?</BubbleContent>
+      </Bubble>
+      <Bubble align="end" data-testid="first">
+        <BubbleContent>Yes!</BubbleContent>
+      </Bubble>
+      <Bubble align="end" tail data-testid="mine">
+        <BubbleContent>Leaving in ten minutes.</BubbleContent>
+      </Bubble>
+    </BubbleGroup>)
 }
 ```

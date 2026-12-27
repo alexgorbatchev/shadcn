@@ -4,7 +4,7 @@ import type { Density, IDensityProps } from "../density/types.js";
 import type { TextAlign } from "../typography/types.js";
 import type { IconSlotLine } from "./IconSlot.js";
 import { type IconTextAlign, type IconTextGap } from "./IconText.js";
-type TextSize = "xs" | "sm" | "base" | "lg";
+type TextSize = "xs" | "sm" | "base" | "lg" | "xl" | "2xl" | "3xl";
 type TextTone = "default" | "muted" | "faint" | "primary" | "success" | "warning" | "destructive";
 type TextWeight = "normal" | "medium" | "semibold";
 type TextLines = 2 | 3 | 4 | 5 | 6;
@@ -26,6 +26,8 @@ type TextProps = useRender.ComponentProps<"p", TextState> & IDensityProps & {
      * assistive technology and copying. Ignored with `truncate`.
      */
     lines?: TextLines;
+    /** Keep the line breaks and spaces of text a person typed, such as a note or a description. */
+    preserveBreaks?: boolean;
     /** Use equal-width digits for aligned numbers. */
     tabular?: boolean;
     /** Leading icon or visual optically aligned with the text. */
@@ -46,6 +48,6 @@ type TextProps = useRender.ComponentProps<"p", TextState> & IDensityProps & {
     iconGap?: IconTextGap;
 };
 /** Body text with semantic size, tone, and weight. Renders a paragraph; use `render={<span />}` for inline text. */
-declare function Text({ size, tone, weight, align, truncate, lines, tabular, startEnhancer, endEnhancer, iconAlign, iconLine, iconGap, density, className, render, children, ...props }: TextProps): ReactElement;
+declare function Text({ size, tone, weight, align, truncate, lines, preserveBreaks, tabular, startEnhancer, endEnhancer, iconAlign, iconLine, iconGap, density, className, render, children, ...props }: TextProps): ReactElement;
 export { Text };
 export type { TextLines, TextProps, TextSize, TextTone, TextWeight };

@@ -38,10 +38,10 @@ import {
 } from "../../chunk-zzadd6wt.js";
 import {
   FramedImage2
-} from "../../chunk-pbrnzbzh.js";
+} from "../../chunk-4hmzc25a.js";
 import {
   Badge2
-} from "../../chunk-sc4mc50b.js";
+} from "../../chunk-s5jswxf8.js";
 import {
   Dialog2,
   DialogContent2,
@@ -3130,6 +3130,7 @@ export {
   ImageRegionMarker,
   ImageRegionMarkerBadge,
   ImageRegionSelect,
+  ImageSwipeDivider,
   ImageViewer,
   ImageZoomControl,
   ImageZoomToggle,

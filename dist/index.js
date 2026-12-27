@@ -153,12 +153,14 @@ import {
   ReviewList2,
   ChoiceTable2,
   ImagePicker2,
+  ColorSwatch2,
   ToolbarToggleChip2,
   Stepper2,
   StepperList2,
   StepperTrigger2,
   StepperIndicator2,
   StepperContent2,
+  TabBar2,
   useScrollRestoration2,
   useScrollViewport2,
   AppShellDock2,
@@ -176,6 +178,9 @@ import {
   SkipLink2,
   ConnectionStatus2,
   AudioClipButton2,
+  Fade2,
+  List2,
+  MediaFrame2,
   WeatherSummary2,
   WeatherForecast2,
   pageBarVariants2,
@@ -201,7 +206,7 @@ import {
   formatDuration2,
   formatBytes2,
   SelectionAction2
-} from "./chunk-11e823vn.js";
+} from "./chunk-21fymf9f.js";
 import {
   useCopy2,
   CopyButton2
@@ -320,7 +325,7 @@ import {
 import {
   badgeVariants2,
   Badge2
-} from "./chunk-sc4mc50b.js";
+} from "./chunk-s5jswxf8.js";
 import {
   Card2,
   CardHeader2,
@@ -329,7 +334,7 @@ import {
   CardAction2,
   CardContent2,
   CardFooter2
-} from "./chunk-a4cm7qay.js";
+} from "./chunk-581k3rs2.js";
 import {
   InputGroup2,
   InputGroupAddon2,
@@ -370,7 +375,7 @@ import {
   useDropTarget2,
   DropTarget2,
   Kanban2
-} from "./chunk-44914yc6.js";
+} from "./chunk-prs61jw9.js";
 import {
   Empty2,
   EmptyHeader2,
@@ -508,7 +513,7 @@ import {
   Bubble2,
   BubbleContent2,
   BubbleReactions2
-} from "./chunk-6mtyxjf7.js";
+} from "./chunk-6rp89a40.js";
 import {
   IconText2
 } from "./chunk-gtnw2a5n.js";
@@ -565,7 +570,7 @@ import {
 } from "./chunk-x6sr2jw4.js";
 import {
   Text2
-} from "./chunk-p9p2zqfh.js";
+} from "./chunk-2khqssnw.js";
 import"./chunk-paeyt5gz.js";
 import {
   claimAudioPlayback2,
@@ -663,6 +668,7 @@ export {
   Collapsible2 as Collapsible,
   CollapsibleContent2 as CollapsibleContent,
   CollapsibleTrigger2 as CollapsibleTrigger,
+  ColorSwatch2 as ColorSwatch,
   Combobox2 as Combobox,
   ComboboxChip2 as ComboboxChip,
   ComboboxChips2 as ComboboxChips,
@@ -755,6 +761,7 @@ export {
   ErrorAlert2 as ErrorAlert,
   ErrorSummary2 as ErrorSummary,
   ErrorSummaryItem2 as ErrorSummaryItem,
+  Fade2 as Fade,
   Field2 as Field,
   FieldContent2 as FieldContent,
   FieldDescription2 as FieldDescription,
@@ -805,10 +812,12 @@ export {
   Label2 as Label,
   LayoutGuard2 as LayoutGuard,
   LinkDialog2 as LinkDialog,
+  List2 as List,
   LoadState2 as LoadState,
   Marker2 as Marker,
   MarkerContent2 as MarkerContent,
   MarkerIcon2 as MarkerIcon,
+  MediaFrame2 as MediaFrame,
   MenuCheckboxItem2 as MenuCheckboxItem,
   MenuEmpty2 as MenuEmpty,
   MenuFilterProvider2 as MenuFilterProvider,
@@ -974,6 +983,7 @@ export {
   StepperTrigger2 as StepperTrigger,
   Switch2 as Switch,
   THEME_PRESETS2 as THEME_PRESETS,
+  TabBar2 as TabBar,
   Table2 as Table,
   TableBody2 as TableBody,
   TableCaption2 as TableCaption,

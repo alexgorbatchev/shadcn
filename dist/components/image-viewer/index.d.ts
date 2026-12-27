@@ -27,6 +27,8 @@ export { MediaShell } from "./MediaShell.js";
 export type { IMediaShellProps } from "./MediaShell.js";
 export { ImageComparison } from "./ImageComparison.js";
 export type { IImageComparisonProps } from "./ImageComparison.js";
+export { ImageSwipeDivider } from "./ImageSwipeDivider.js";
+export type { IImageSwipeDividerProps } from "./ImageSwipeDivider.js";
 export { computeImageDiff } from "./computeImageDiff.js";
 export { getNormalizedImagePoint } from "./getNormalizedImagePoint.js";
 export { IMAGE_ZOOM_STEPS, MAX_IMAGE_ZOOM, formatImageZoom, getImageZoomScales, getNextImageZoom, getOpeningImageZoom, getPreviousImageZoom, resolveImageZoomScale, } from "./imageZoom.js";

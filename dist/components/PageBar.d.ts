@@ -3,7 +3,7 @@ import { useRender } from "@base-ui/react/use-render";
 import { type VariantProps } from "class-variance-authority";
 import type { Density, IDensityProps } from "../density/types.js";
 declare const pageBarVariants: (props?: ({
-    layout?: "row" | "stack" | "block" | null | undefined;
+    layout?: "row" | "block" | "stack" | null | undefined;
     padding?: "default" | "none" | "sm" | null | undefined;
     divider?: "bottom" | "top" | "none" | null | undefined;
     surface?: "card" | "background" | null | undefined;

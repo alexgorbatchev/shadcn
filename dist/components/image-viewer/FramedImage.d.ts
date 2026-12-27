@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactElement } from "react";
 import { type VariantProps } from "class-variance-authority";
 declare const framedImageVariants: (props?: ({
-    size?: "fill" | "intrinsic" | null | undefined;
+    size?: "contain" | "fill" | "intrinsic" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 export type FramedImageSize = NonNullable<VariantProps<typeof framedImageVariants>["size"]>;
 export interface IFramedImageProps extends ComponentProps<"img"> {

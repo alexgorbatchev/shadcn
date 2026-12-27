@@ -1,6 +1,6 @@
 # Heading
 
-Heading renders `h1`–`h6` from the required `level` so the document outline stays correct, while `size` (sm, base, lg, xl, and the display sizes 2xl and 3xl for a page's own title) sets the visual size independently. Sizes default by level: 1 xl, 2 lg, 3 base, 4–6 sm. `truncate` keeps one line. `tone="destructive"` colours a heading whose section needs attention, such as an unanswered required question after a failed submit; give it an accessible description too, because colour alone carries no meaning.
+Heading renders `h1`–`h6` from the required `level` so the document outline stays correct, while `size` (sm, base, lg, xl, the sizes 2xl and 3xl for a page's own title, and `display` for the one large line of a landing page, which grows with the window) sets the visual size independently. Sizes default by level: 1 xl, 2 lg, 3 base, 4–6 sm. `truncate` keeps one line. An app gives every title its own typeface by setting `--ag-font-heading`. `tone="destructive"` colours a heading whose section needs attention, such as an unanswered required question after a failed submit; give it an accessible description too, because colour alone carries no meaning.
 
 Story: @alexgorbatchev/shadcn/components/data-display/Heading
 Source: src/components/stories/data-display/Heading.stories.tsx
@@ -10,7 +10,13 @@ Source: src/components/stories/data-display/Heading.stories.tsx
 ## Public imports
 
 ```tsx
-import { Heading } from "@alexgorbatchev/shadcn";
+import { CardTitle, Heading } from "@alexgorbatchev/shadcn";
+```
+
+## Supporting imports
+
+```tsx
+import type { CSSProperties } from "react";
 ```
 
 ## Component props
@@ -42,7 +48,7 @@ Heading
 ```tsx
 {
     level: { control: "select", options: [1, 2, 3, 4, 5, 6] },
-    size: { control: "select", options: ["sm", "base", "lg", "xl", "2xl", "3xl"] },
+    size: { control: "select", options: ["sm", "base", "lg", "xl", "2xl", "3xl", "display"] },
     tone: { control: "inline-radio", options: ["default", "destructive"] },
 }
 ```
@@ -140,5 +146,31 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         Compare both directions
       </Heading>
     </div>)
+}
+```
+
+### Display
+
+```tsx
+{
+    render: () => (<Heading level={1} size="display">
+      Make a night <em>of it.</em>
+    </Heading>)
+}
+```
+
+### OwnTypeface
+
+```tsx
+{
+    render: () => (<>
+      <div style={{ "--ag-font-heading": "Georgia, serif" } as CSSProperties}>
+        <Heading level={2}>In the heading typeface</Heading>
+        <CardTitle>A card title follows</CardTitle>
+      </div>
+      <div className="font-mono">
+        <Heading level={2}>Like the text around it</Heading>
+      </div>
+    </>)
 }
 ```

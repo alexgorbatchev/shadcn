@@ -26,7 +26,7 @@ import"../../chunk-gthhk560.js";
 import"../../chunk-egzwdh32.js";
 import {
   Badge2
-} from "../../chunk-sc4mc50b.js";
+} from "../../chunk-s5jswxf8.js";
 import {
   Checkbox2
 } from "../../chunk-5h0hax4f.js";

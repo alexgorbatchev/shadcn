@@ -1,6 +1,6 @@
 # Text
 
-Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg), `tone` (default, muted, faint, primary, success, warning, destructive), `weight`, and `align`. `truncate` keeps one line with an ellipsis, and `lines` (2 to 6) keeps at most that many lines with one; otherwise long words wrap. Either marks the text with `data-clamp`, which a Kanban card checks before offering its whole text in a tooltip. `tabular` aligns digits. Use `render={<span />}` for inline text, or another element such as `<li />` or `<time />`.
+Text renders body copy as a paragraph with semantic `size` (xs, sm, base, lg, and xl, 2xl and 3xl for a figure read at a glance), `tone` (default, muted, faint, primary, success, warning, destructive), `weight`, and `align`. `truncate` keeps one line with an ellipsis, and `lines` (2 to 6) keeps at most that many lines with one; otherwise long words wrap. Either marks the text with `data-clamp`, which a Kanban card checks before offering its whole text in a tooltip. `tabular` aligns digits. `preserveBreaks` keeps the line breaks of text a person typed. Use `render={<span />}` for inline text, or another element such as `<li />` or `<time />`.
 
 Story: @alexgorbatchev/shadcn/components/data-display/Text
 Source: src/components/stories/data-display/Text.stories.tsx
@@ -50,6 +50,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   // Show at most this many lines and end overflowing text with an ellipsis; the whole text stays in the document for
   // assistive technology and copying. Ignored with `truncate`.
   lines?: TextLines;
+  // Keep the line breaks and spaces of text a person typed, such as a note or a description.
+  preserveBreaks?: boolean;
   size?: TextSize;
   // Leading icon or visual optically aligned with the text.
   startEnhancer?: ReactNode;
@@ -72,7 +74,7 @@ Text
 
 ```tsx
 {
-    size: { control: "select", options: ["xs", "sm", "base", "lg"] },
+    size: { control: "select", options: ["xs", "sm", "base", "lg", "xl", "2xl", "3xl"] },
     tone: { control: "select", options: ["default", "muted", "faint", "primary", "success", "warning", "destructive"] },
     weight: { control: "select", options: ["normal", "medium", "semibold"] },
     align: { control: "select", options: ["start", "center", "end"] },
@@ -197,5 +199,28 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         endEnhancer: <ChevronRightIcon aria-hidden="true"/>,
         children: "18 events",
     }
+}
+```
+
+### Figure
+
+```tsx
+{
+    render: () => (<p className="flex items-baseline gap-2">
+      <Text render={<span />} size="3xl" weight="semibold" tabular>
+        4m
+      </Text>
+      <Text render={<span />} size="sm" tone="muted">
+        10:42
+      </Text>
+    </p>)
+}
+```
+
+### TypedLineBreaks
+
+```tsx
+{
+    args: { preserveBreaks: true, children: "Bring a coat.\nDoors open at 7." }
 }
 ```

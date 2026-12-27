@@ -293,6 +293,7 @@ var VISUAL_UTILITY = new RegExp(`^-?(?:${[
 ].join("|")})$`);
 var VISUAL_PROPERTY = /^\[(?:color|background|border|box-shadow|outline|opacity|filter|font|letter-spacing|line-height|text-(?:decoration|transform|shadow)|cursor|fill|stroke|transition|animation)[\w-]*:/;
 var VISUAL_STYLE = /^(?:color|background|border|boxShadow|outline|opacity|filter|font|letterSpacing|lineHeight|text(?:Decoration|Transform|Shadow)|cursor|fill|stroke|transition|animation)(?:[A-Z]\w*)?$/;
+var CLASS_ATTRIBUTE = /^(?:className|\w*ClassNames?|classNames)$/;
 var LAYOUT_STYLE = /^border(?:Collapse|Spacing)$/;
 function isVisual({ utility }) {
   if (utility.startsWith("["))
@@ -439,8 +440,9 @@ var noHandStylingRule = {
         for (const attribute of node.attributes) {
           if (attribute.type !== "JSXAttribute")
             continue;
-          const token = attribute.name.name === "className" ? readClasses(attribute.value).find(isVisual) : undefined;
-          const style = token?.utility ?? (attribute.name.name === "style" ? findStyle(attribute.value) : undefined);
+          const attributeName = String(attribute.name.name);
+          const token = CLASS_ATTRIBUTE.test(attributeName) ? readClasses(attribute.value).find(isVisual) : undefined;
+          const style = token?.utility ?? (attributeName === "style" ? findStyle(attribute.value) : undefined);
           if (style === undefined || isDrawing(node.parent))
             continue;
           const name = getName2(node.name);

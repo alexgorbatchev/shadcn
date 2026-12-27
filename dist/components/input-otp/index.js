@@ -22,7 +22,7 @@ import {
   CardDescription2,
   CardContent2,
   CardFooter2
-} from "../../chunk-a4cm7qay.js";
+} from "../../chunk-581k3rs2.js";
 import"../../chunk-p5gzdj91.js";
 import"../../chunk-ee38q7yp.js";
 import {

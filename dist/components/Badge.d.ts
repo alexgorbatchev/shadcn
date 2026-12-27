@@ -19,6 +19,11 @@ type BadgeProps = useRender.ComponentProps<"span", BadgeState> & Omit<VariantPro
     wrap?: boolean;
     /** Semantic accent tone for subtle status tags such as `variant="outline"`. */
     tone?: "default" | "warning";
+    /**
+     * Any CSS color as the fill, for a category that owns its color, such as a transit line; it replaces the look of
+     * `variant`. The text turns black or white, whichever reads better on it. A status takes a `variant` instead.
+     */
+    color?: string;
 };
-declare function Badge({ density, className, variant, wrap, tone, render, children, ...props }: BadgeProps): ReactElement;
+declare function Badge({ density, className, variant, wrap, tone, color, render, children, ...props }: BadgeProps): ReactElement;
 export { Badge, badgeVariants };

@@ -1,22 +1,10 @@
 import { type ComponentProps, type CSSProperties, type ReactElement, type ReactNode } from "react";
 import type { IDensityProps } from "../density/types.js";
-type AppShellNavigationItem = {
-    id: string;
-    label: string;
-    icon?: ReactNode;
-    active?: boolean;
-    /** A count shown beside the label, such as items that need attention; nothing is shown for 0. */
-    badge?: number;
+import { type TabBarItem } from "./TabBar.js";
+type AppShellNavigationItem = TabBarItem & {
     /** A second line for the destination in the phone's More sheet, such as what it holds. */
     description?: string;
-} & ({
-    href: string;
-    render?: never;
-} | {
-    href?: never;
-    /** A router link element, such as `<Link to="/settings" />`; it owns the destination and navigation. */
-    render: ReactElement;
-});
+};
 /** Destinations shown together in the sidebar under a heading. */
 type AppShellNavigationGroup = {
     id: string;

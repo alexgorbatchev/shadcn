@@ -2,7 +2,7 @@ import type { ReactElement } from "react";
 import { useRender } from "@base-ui/react/use-render";
 import type { Density, IDensityProps } from "../density/types.js";
 type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
-type HeadingSize = "sm" | "base" | "lg" | "xl" | "2xl" | "3xl";
+type HeadingSize = "sm" | "base" | "lg" | "xl" | "2xl" | "3xl" | "display";
 type HeadingTone = "default" | "destructive";
 declare const HEADING_SIZE_CLASSES: Record<HeadingSize, string>;
 type HeadingState = {

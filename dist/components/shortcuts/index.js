@@ -47,7 +47,7 @@ import"../../chunk-fsemjvmp.js";
 import"../../chunk-gtnw2a5n.js";
 import {
   Text2
-} from "../../chunk-p9p2zqfh.js";
+} from "../../chunk-2khqssnw.js";
 import {
   ConfirmationDialog2
 } from "../../chunk-79t4dn8v.js";

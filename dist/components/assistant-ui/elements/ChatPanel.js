@@ -10,8 +10,8 @@ import"../../../chunk-gthhk560.js";
 import"../../../chunk-egzwdh32.js";
 import"../../../chunk-6sf3hmc9.js";
 import"../../../chunk-embjdrp1.js";
-import"../../../chunk-6mtyxjf7.js";
-import"../../../chunk-6c45aexb.js";
+import"../../../chunk-6rp89a40.js";
+import"../../../chunk-z9kvwjmy.js";
 import {
   ChatPanel2,
   ChatPanelMessages2,
@@ -19,7 +19,7 @@ import {
   ChatPanelAssistantMessage2,
   ChatPanelTyping2,
   ChatPanelComposer2
-} from "../../../chunk-by0q88dd.js";
+} from "../../../chunk-5c37fm28.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   ChatPanel2 as ChatPanel,

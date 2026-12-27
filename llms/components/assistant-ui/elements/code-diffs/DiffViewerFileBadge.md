@@ -27,6 +27,9 @@ Selected props defined by the package. Consult the public TypeScript declaration
 
 ```tsx
 {
+  // Any CSS color as the fill, for a category that owns its color, such as a transit line; it replaces the look of
+  // `variant`. The text turns black or white, whichever reads better on it. A status takes a `variant` instead.
+  color?: string;
   density?: Density;
   filename?: string;
   // Semantic accent tone for subtle status tags such as `variant="outline"`.

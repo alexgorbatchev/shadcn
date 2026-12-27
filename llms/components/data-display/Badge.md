@@ -34,6 +34,9 @@ Selected props defined by the package. Consult the public TypeScript declaration
 
 ```tsx
 {
+  // Any CSS color as the fill, for a category that owns its color, such as a transit line; it replaces the look of
+  // `variant`. The text turns black or white, whichever reads better on it. A status takes a `variant` instead.
+  color?: string;
   density?: Density;
   // Semantic accent tone for subtle status tags such as `variant="outline"`.
   tone?: "default" | "warning";
@@ -59,6 +62,7 @@ Badge
     },
     wrap: { control: "boolean" },
     tone: { control: "select", options: ["default", "warning"] },
+    color: { control: "color" },
 }
 ```
 
@@ -274,6 +278,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <Badge variant="outline" tone="warning" wrap>
         Reviewed · sent to your agent 10:06 · not picked up yet · 35 min
       </Badge>
+    </div>)
+}
+```
+
+### OwnColor
+
+```tsx
+{
+    render: () => (<div className="flex flex-wrap gap-2">
+      <Badge color="#ffe600">Yellow line</Badge>
+      <Badge color="#0099cc">Blue line</Badge>
+      <Badge color="#4db848">Green line</Badge>
+      <Badge color="#8a1538">Wine line</Badge>
+      <Badge color="navy">Night line</Badge>
     </div>)
 }
 ```

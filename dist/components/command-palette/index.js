@@ -33,7 +33,7 @@ import {
 import"../../chunk-gtnw2a5n.js";
 import {
   Text2
-} from "../../chunk-p9p2zqfh.js";
+} from "../../chunk-2khqssnw.js";
 import {
   UNGROUPED_HEADING,
   getAriaShortcuts,
