@@ -1,4 +1,5 @@
 "use client";
+import { DensityContext } from "../density/DensityContext.js";
 import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
 import { XIcon } from "lucide-react";
@@ -77,23 +78,25 @@ function AlertDialogContent({ density, className, size = "default", ...props }: 
   const direction = useDirection();
 
   return (
-    <AlertDialogPortal>
-      <AlertDialogOverlay />
-      <AlertDialogPrimitive.Popup
-        dir={direction}
-        data-density={resolvedDensity}
-        data-slot="alert-dialog-content"
-        data-scroll="none"
-        data-size={size}
-        className={(state) =>
-          cn(
-            "group/alert-dialog-content fixed inset-0 m-auto flex h-fit min-h-0 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col gap-panel rounded-md bg-popover p-panel text-popover-foreground border border-frame-edge shadow-frame duration-120 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
-            typeof className === "function" ? className(state) : className,
-          )
-        }
-        {...props}
-      />
-    </AlertDialogPortal>
+    <DensityContext.Provider value={resolvedDensity}>
+      <AlertDialogPortal>
+        <AlertDialogOverlay />
+        <AlertDialogPrimitive.Popup
+          dir={direction}
+          data-density={resolvedDensity}
+          data-slot="alert-dialog-content"
+          data-scroll="none"
+          data-size={size}
+          className={(state) =>
+            cn(
+              "group/alert-dialog-content fixed inset-0 m-auto flex h-fit min-h-0 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col gap-panel rounded-md bg-popover p-panel text-sm text-popover-foreground border border-frame-edge shadow-frame duration-120 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
+              typeof className === "function" ? className(state) : className,
+            )
+          }
+          {...props}
+        />
+      </AlertDialogPortal>
+    </DensityContext.Provider>
   );
 }
 
@@ -105,7 +108,7 @@ function AlertDialogHeader({ density, className, ...props }: AlertDialogHeaderPr
       data-density={density}
       data-slot="alert-dialog-header"
       className={cn(
-        "grid shrink-0 grid-rows-[auto_1fr] place-items-start gap-control-gap text-start has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
+        "grid shrink-0 grid-rows-[auto_1fr] place-items-start gap-control-gap text-start has-data-[slot=alert-dialog-media]:grid-rows-[auto_auto_1fr] has-data-[slot=alert-dialog-media]:gap-x-4 sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-cols-[auto_1fr] sm:group-data-[size=default]/alert-dialog-content:has-data-[slot=alert-dialog-media]:grid-rows-[auto_1fr]",
         className,
       )}
       {...props}
@@ -137,7 +140,7 @@ function AlertDialogMedia({ density, className, ...props }: AlertDialogMediaProp
       data-density={density}
       data-slot="alert-dialog-media"
       className={cn(
-        "mb-2 inline-flex size-10 items-center justify-center rounded-md bg-muted sm:group-data-[size=default]/alert-dialog-content:row-span-2 *:[svg:not([class*='size-'])]:size-control-xs",
+        "mb-2 inline-flex size-10 items-center justify-center rounded-md bg-muted sm:group-data-[size=default]/alert-dialog-content:row-span-2 sm:group-data-[size=default]/alert-dialog-content:mb-0 *:[svg:not([class*='size-'])]:size-control-xs",
         className,
       )}
       {...props}
@@ -154,7 +157,7 @@ function AlertDialogTitle({ density, className, ...props }: AlertDialogTitleProp
       data-slot="alert-dialog-title"
       className={(state) =>
         cn(
-          "text-base font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
+          "text-base leading-snug font-medium sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2",
           typeof className === "function" ? className(state) : className,
         )
       }

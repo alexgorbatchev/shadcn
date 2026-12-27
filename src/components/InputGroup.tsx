@@ -27,18 +27,18 @@ function InputGroup({ density, className, ...props }: InputGroupProps): ReactEle
 }
 
 const inputGroupAddonVariants = cva(
-  "flex h-auto cursor-text items-center justify-center gap-2 py-1.5 text-sm font-medium text-muted-foreground select-none [&>kbd]:rounded-sm [&>svg:not([class*='size-'])]:size-[min(1rem,16px)] control-text-trim [&>a[href]]:[text-box:normal]",
+  "flex cursor-text items-center justify-center gap-2 text-sm font-medium text-muted-foreground select-none [&>kbd]:rounded-sm [&>svg:not([class*='size-'])]:size-[min(1rem,16px)] control-text-trim [&>a[href]]:[text-box:normal]",
   {
     variants: {
       align: {
         "inline-start":
-          "[--button-h:var(--inner)] [--button-radius:var(--ag-radius-xs)] [--button-x:8px] order-first ps-control-x has-[>svg:first-child]:ps-control-icon-x has-[>button]:ps-(--inset) has-[>kbd]:ms-[-0.15rem]",
+          "[--button-h:var(--inner)] [--button-radius:var(--ag-radius-xs)] [--button-x:8px] order-first self-stretch ps-control-x has-[>svg:first-child]:ps-control-icon-x has-[>button]:ps-(--inset) has-[>kbd]:ms-[-0.15rem]",
         "inline-end":
-          "[--button-h:var(--inner)] [--button-radius:var(--ag-radius-xs)] [--button-x:8px] order-last pe-control-x has-[>svg:last-child]:pe-control-icon-x has-[>button]:pe-(--inset) has-[>kbd]:me-[-0.15rem]",
+          "[--button-h:var(--inner)] [--button-radius:var(--ag-radius-xs)] [--button-x:8px] order-last self-stretch pe-control-x has-[>svg:last-child]:pe-control-icon-x has-[>button]:pe-(--inset) has-[>kbd]:me-[-0.15rem]",
         "block-start":
-          "order-first w-full justify-start px-control-x pt-2 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2",
+          "order-first w-full justify-start px-control-x pt-2 pb-1.5 group-has-[>input]/input-group:pt-2 [.border-b]:pb-2",
         "block-end":
-          "order-last w-full justify-start px-control-x pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2",
+          "order-last w-full justify-start px-control-x pt-1.5 pb-2 group-has-[>input]/input-group:pb-2 [.border-t]:pt-2",
       },
     },
     defaultVariants: {

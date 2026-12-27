@@ -5,7 +5,7 @@ import { cn } from "../utils/cn.js";
 
 const alertVariants = cva(
   [
-    "group/alert relative grid w-full grid-cols-[1fr] gap-x-2 gap-y-0.5 rounded-sm border p-panel text-start text-sm",
+    "group/alert relative grid w-full grid-cols-[1fr] gap-x-2 gap-y-0.5 rounded-md border p-panel text-start text-sm",
     // Every selector below looks only at this alert's own parts, so an alert nested in the description keeps its own
     // layout and does not change this one.
     // Columns: the icon, the text, the action. An action sits in the grid on the title's line, not over the padding.

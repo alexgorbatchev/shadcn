@@ -266,8 +266,8 @@ test.each(["ltr", "rtl"] as const)("native mobile offsets and desktop resizing w
   await expect.poll(() => notification.getBoundingClientRect().left).toBe(24);
   await expect.poll(() => notification.getBoundingClientRect().right).toBe(560);
   await page.viewport(601, 760);
-  await expect.poll(() => notification.getBoundingClientRect().width).toBe(356);
-  await expect.poll(() => notification.getBoundingClientRect().left).toBeCloseTo((601 - 356) / 2);
+  await expect.poll(() => notification.getBoundingClientRect().width).toBe(384);
+  await expect.poll(() => notification.getBoundingClientRect().left).toBeCloseTo((601 - 384) / 2);
   const close = screen.getByRole("button", { name: "Close toast" });
   await expect
     .poll(() => {

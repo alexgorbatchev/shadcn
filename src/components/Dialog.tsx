@@ -1,3 +1,4 @@
+import { DensityContext } from "../density/DensityContext.js";
 import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
 import { useDensity } from "../hooks/useDensity.js";
@@ -79,48 +80,50 @@ function DialogContent({
   const direction = useDirection();
 
   return (
-    <DialogPortal>
-      <DialogOverlay />
-      <DialogPrimitive.Popup
-        dir={direction}
-        data-density={resolvedDensity}
-        data-slot="dialog-content"
-        data-scroll="none"
-        data-close-button={showCloseButton ? "" : undefined}
-        className={(state) =>
-          cn(
-            "fixed flex min-h-0 w-full flex-col gap-panel overscroll-contain bg-popover p-panel text-sm text-popover-foreground border border-frame-edge shadow-frame duration-120 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
-            "data-close-button:[&>[data-slot=dialog-title]:first-child]:min-h-control-sm data-close-button:[&>[data-slot=dialog-title]:first-child]:pt-[max(0px,calc((var(--ag-control-h)-2px-1lh)/2))] data-close-button:[&>[data-slot=dialog-title]:first-child]:pe-[calc(var(--ag-control-h)+0.75rem)]",
-            size === "fullscreen"
-              ? "inset-0 h-dvh max-h-dvh max-w-none rounded-none"
-              : cn(
-                  "inset-0 m-auto h-fit max-h-[calc(100dvh-2rem)] max-w-[calc(100%-2rem)] rounded-md",
-                  size === "wide" ? "sm:max-w-xl" : size === "narrow" ? "sm:max-w-48" : "sm:max-w-sm",
-                ),
-            typeof className === "function" ? className(state) : className,
-          )
-        }
-        {...props}
-      >
-        {children}
-        {showCloseButton && (
-          <DialogPrimitive.Close
-            data-slot="dialog-close"
-            render={
-              <Button
-                variant="outline"
-                className="absolute top-panel end-panel [--target-large:min(44px,calc(2*var(--ag-panel-padding)+var(--ag-control-h)-2px))]"
-                size="icon-sm"
-                hitArea="large"
-              />
-            }
-          >
-            <XIcon />
-            <span className="sr-only">Close</span>
-          </DialogPrimitive.Close>
-        )}
-      </DialogPrimitive.Popup>
-    </DialogPortal>
+    <DensityContext.Provider value={resolvedDensity}>
+      <DialogPortal>
+        <DialogOverlay />
+        <DialogPrimitive.Popup
+          dir={direction}
+          data-density={resolvedDensity}
+          data-slot="dialog-content"
+          data-scroll="none"
+          data-close-button={showCloseButton ? "" : undefined}
+          className={(state) =>
+            cn(
+              "fixed flex min-h-0 w-full flex-col gap-panel overscroll-contain bg-popover p-panel text-sm text-popover-foreground border border-frame-edge shadow-frame duration-120 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
+              "data-close-button:[&>[data-slot=dialog-title]:first-child]:min-h-control-sm data-close-button:[&>[data-slot=dialog-title]:first-child]:pt-[max(0px,calc((var(--ag-control-h)-2px-1lh)/2))] data-close-button:[&>[data-slot=dialog-title]:first-child]:pe-[calc(var(--ag-control-h)+0.75rem)]",
+              size === "fullscreen"
+                ? "inset-0 h-dvh max-h-dvh max-w-none rounded-none"
+                : cn(
+                    "inset-0 m-auto h-fit max-h-[calc(100dvh-2rem)] max-w-[calc(100%-2rem)] rounded-md",
+                    size === "wide" ? "sm:max-w-xl" : size === "narrow" ? "sm:max-w-48" : "sm:max-w-sm",
+                  ),
+              typeof className === "function" ? className(state) : className,
+            )
+          }
+          {...props}
+        >
+          {children}
+          {showCloseButton && (
+            <DialogPrimitive.Close
+              data-slot="dialog-close"
+              render={
+                <Button
+                  variant="outline"
+                  className="absolute top-panel end-panel [--target-large:min(44px,calc(2*var(--ag-panel-padding)+var(--ag-control-h)-2px))]"
+                  size="icon-sm"
+                  hitArea="large"
+                />
+              }
+            >
+              <XIcon />
+              <span className="sr-only">Close</span>
+            </DialogPrimitive.Close>
+          )}
+        </DialogPrimitive.Popup>
+      </DialogPortal>
+    </DensityContext.Provider>
   );
 }
 

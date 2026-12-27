@@ -1,3 +1,4 @@
+import { DensityContext } from "../density/DensityContext.js";
 import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
 import type { ReactElement } from "react";
@@ -31,18 +32,20 @@ function ToastViewport({ density, dir, className, ...props }: ToastViewportProps
   const resolvedDensity = useDensity(density);
   const inheritedDirection = useDirection();
   return (
-    <ToastPrimitive.Viewport
-      dir={dir ?? inheritedDirection}
-      data-density={resolvedDensity}
-      data-slot="toast-viewport"
-      className={(state) =>
-        cn(
-          "pointer-events-none fixed inset-x-4 bottom-4 isolate mx-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
-      {...props}
-    />
+    <DensityContext.Provider value={resolvedDensity}>
+      <ToastPrimitive.Viewport
+        dir={dir ?? inheritedDirection}
+        data-density={resolvedDensity}
+        data-slot="toast-viewport"
+        className={(state) =>
+          cn(
+            "pointer-events-none fixed inset-x-4 bottom-4 isolate mx-auto max-w-sm outline-none sm:right-4 sm:left-auto sm:mx-0 sm:w-full",
+            typeof className === "function" ? className(state) : className,
+          )
+        }
+        {...props}
+      />
+    </DensityContext.Provider>
   );
 }
 
@@ -143,7 +146,7 @@ function ToastClose({
       render={render}
       className={(state) =>
         cn(
-          "relative shrink-0 text-muted-foreground hover:text-foreground",
+          "relative shrink-0",
           "[[data-slot=toast-action]+&]:ms-[max(0px,calc((46px-var(--ag-control-h))/2-var(--ag-control-gap)))]",
           typeof className === "function" ? className(state) : className,
         )

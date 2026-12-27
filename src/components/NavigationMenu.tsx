@@ -1,3 +1,4 @@
+import { DensityContext } from "../density/DensityContext.js";
 import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
 import type { IDensityProps } from "../density/types.js";
@@ -34,21 +35,23 @@ function NavigationMenu<Value>({
 
   const resolvedDensity = useDensity(density);
   return (
-    <NavigationMenuPrimitive.Root
-      data-density={resolvedDensity}
-      data-slot="navigation-menu"
-      className={(state) =>
-        cn(
-          "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
-      {...props}
-      onValueChange={trackedOnValueChange}
-    >
-      {children}
-      <NavigationMenuPositioner density={resolvedDensity} align={align} />
-    </NavigationMenuPrimitive.Root>
+    <DensityContext.Provider value={resolvedDensity}>
+      <NavigationMenuPrimitive.Root
+        data-density={resolvedDensity}
+        data-slot="navigation-menu"
+        className={(state) =>
+          cn(
+            "group/navigation-menu relative flex max-w-max flex-1 items-center justify-center",
+            typeof className === "function" ? className(state) : className,
+          )
+        }
+        {...props}
+        onValueChange={trackedOnValueChange}
+      >
+        {children}
+        <NavigationMenuPositioner density={resolvedDensity} align={align} />
+      </NavigationMenuPrimitive.Root>
+    </DensityContext.Provider>
   );
 }
 
@@ -107,18 +110,21 @@ function NavigationMenuTrigger({ density, className, children, ...props }: Navig
 type NavigationMenuContentProps = NavigationMenuPrimitive.Content.Props & IDensityProps;
 
 function NavigationMenuContent({ density, className, ...props }: NavigationMenuContentProps): ReactElement {
+  const resolvedDensity = useDensity(density);
   return (
-    <NavigationMenuPrimitive.Content
-      data-density={density}
-      data-slot="navigation-menu-content"
-      className={(state) =>
-        cn(
-          "data-ending-style:data-activation-direction=left:translate-x-[50%] data-ending-style:data-activation-direction=right:translate-x-[-50%] data-starting-style:data-activation-direction=left:translate-x-[-50%] data-starting-style:data-activation-direction=right:translate-x-[50%] h-full w-auto p-1 transition-[opacity,transform,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)]        data-ending-style:opacity-0 data-starting-style:opacity-0                ",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
-      {...props}
-    />
+    <DensityContext.Provider value={resolvedDensity}>
+      <NavigationMenuPrimitive.Content
+        data-density={density}
+        data-slot="navigation-menu-content"
+        className={(state) =>
+          cn(
+            "h-full w-auto p-1 transition-[opacity,transform,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] data-ending-style:opacity-0 data-ending-style:data-[activation-direction=left]:translate-x-[50%] data-ending-style:data-[activation-direction=right]:translate-x-[-50%] data-starting-style:opacity-0 data-starting-style:data-[activation-direction=left]:translate-x-[-50%] data-starting-style:data-[activation-direction=right]:translate-x-[50%]",
+            typeof className === "function" ? className(state) : className,
+          )
+        }
+        {...props}
+      />
+    </DensityContext.Provider>
   );
 }
 
@@ -157,7 +163,7 @@ function NavigationMenuPositioner({
           <NavigationMenuPrimitive.Popup
             data-density={resolvedDensity}
             data-slot="navigation-menu-popup"
-            className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-sm bg-popover text-popover-foreground border border-frame-edge shadow-frame transition-[opacity,transform,width,height,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] outline-none  data-ending-style:opacity-0 data-ending-style:duration-150  data-starting-style:opacity-0"
+            className="data-[ending-style]:easing-[ease] xs:w-(--popup-width) relative h-(--popup-height) w-(--popup-width) origin-(--transform-origin) rounded-md bg-popover text-popover-foreground border border-frame-edge shadow-frame transition-[opacity,transform,width,height,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)] outline-none  data-ending-style:opacity-0 data-ending-style:duration-150  data-starting-style:opacity-0"
           >
             <NavigationMenuPrimitive.Viewport className="relative size-full overflow-hidden" />
           </NavigationMenuPrimitive.Popup>

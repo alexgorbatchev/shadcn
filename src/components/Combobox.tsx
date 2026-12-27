@@ -1,3 +1,4 @@
+import { DensityContext } from "../density/DensityContext.js";
 import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
 import { useDensity } from "../hooks/useDensity.js";
@@ -164,34 +165,36 @@ function ComboboxContent({
   const portal = usePortalNode();
 
   return (
-    <ComboboxPrimitive.Portal container={container} ref={portal.ref}>
-      <PortalProvider container={portal.node}>
-        <ComboboxPrimitive.Positioner
-          // A body portal must not expand the document while the anchor moves on resize.
-          positionMethod={container ? "absolute" : "fixed"}
-          side={side}
-          sideOffset={sideOffset}
-          align={align}
-          alignOffset={alignOffset}
-          anchor={anchor}
-          className="isolate "
-        >
-          <ComboboxPrimitive.Popup
-            dir={direction}
-            data-density={resolvedDensity}
-            data-slot="combobox-content"
-            data-chips={!!anchor}
-            className={(state) =>
-              cn(
-                "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-md bg-popover text-popover-foreground border border-frame-edge shadow-frame duration-120 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-control-frame *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
-                typeof className === "function" ? className(state) : className,
-              )
-            }
-            {...props}
-          />
-        </ComboboxPrimitive.Positioner>
-      </PortalProvider>
-    </ComboboxPrimitive.Portal>
+    <DensityContext.Provider value={resolvedDensity}>
+      <ComboboxPrimitive.Portal container={container} ref={portal.ref}>
+        <PortalProvider container={portal.node}>
+          <ComboboxPrimitive.Positioner
+            // A body portal must not expand the document while the anchor moves on resize.
+            positionMethod={container ? "absolute" : "fixed"}
+            side={side}
+            sideOffset={sideOffset}
+            align={align}
+            alignOffset={alignOffset}
+            anchor={anchor}
+            className="isolate "
+          >
+            <ComboboxPrimitive.Popup
+              dir={direction}
+              data-density={resolvedDensity}
+              data-slot="combobox-content"
+              data-chips={!!anchor}
+              className={(state) =>
+                cn(
+                  "group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden rounded-md bg-popover text-popover-foreground border border-frame-edge shadow-frame duration-120 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-control-frame *:data-[slot=input-group]:border-input/30 *:data-[slot=input-group]:bg-input/30 *:data-[slot=input-group]:shadow-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
+                  typeof className === "function" ? className(state) : className,
+                )
+              }
+              {...props}
+            />
+          </ComboboxPrimitive.Positioner>
+        </PortalProvider>
+      </ComboboxPrimitive.Portal>
+    </DensityContext.Provider>
   );
 }
 
@@ -266,7 +269,7 @@ function ComboboxLabel({ density, className, ...props }: ComboboxLabelProps): Re
       data-slot="combobox-label"
       className={(state) =>
         cn(
-          "pe-2 ps-[calc(var(--ag-control-x)-4px)] py-1.5 text-xs text-muted-foreground",
+          "pe-2 ps-[calc(var(--ag-control-x)-4px)] py-1.5 text-xs font-medium text-muted-foreground",
           typeof className === "function" ? className(state) : className,
         )
       }

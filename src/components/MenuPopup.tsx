@@ -1,4 +1,5 @@
 "use client";
+import { DensityContext } from "../density/DensityContext.js";
 import { useDensity } from "../hooks/useDensity.js";
 import { useHighlightSource } from "../hooks/useHighlightSource.js";
 import { usePortalContainer } from "../hooks/usePortalContainer.js";
@@ -64,27 +65,29 @@ function MenuPopup({
     : { align, alignOffset, side, sideOffset, sticky: true };
 
   return (
-    <MenuPortal>
-      <MenuPrimitive.Positioner dir={direction} className="isolate outline-none" {...placement}>
-        <MenuPrimitive.Popup
-          dir={direction}
-          data-density={resolvedDensity}
-          data-slot="dropdown-menu-content"
-          {...highlightSource}
-          // Menus never scroll: the development ScrollGuard reports one whose content outgrows the viewport.
-          data-scroll="none"
-          className={(state) =>
-            cn(
-              menuPopupClassName,
-              "max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto duration-120 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0",
-              width === "anchor" ? "w-(--anchor-width)" : "w-max",
-              typeof className === "function" ? className(state) : className,
-            )
-          }
-          {...props}
-        />
-      </MenuPrimitive.Positioner>
-    </MenuPortal>
+    <DensityContext.Provider value={resolvedDensity}>
+      <MenuPortal>
+        <MenuPrimitive.Positioner dir={direction} className="isolate outline-none" {...placement}>
+          <MenuPrimitive.Popup
+            dir={direction}
+            data-density={resolvedDensity}
+            data-slot="dropdown-menu-content"
+            {...highlightSource}
+            // Menus never scroll: the development ScrollGuard reports one whose content outgrows the viewport.
+            data-scroll="none"
+            className={(state) =>
+              cn(
+                menuPopupClassName,
+                "max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto duration-120 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:overflow-hidden data-closed:fade-out-0",
+                width === "anchor" ? "w-(--anchor-width)" : "w-max",
+                typeof className === "function" ? className(state) : className,
+              )
+            }
+            {...props}
+          />
+        </MenuPrimitive.Positioner>
+      </MenuPortal>
+    </DensityContext.Provider>
   );
 }
 

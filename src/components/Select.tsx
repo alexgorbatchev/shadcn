@@ -1,4 +1,5 @@
 "use client";
+import { DensityContext } from "../density/DensityContext.js";
 import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
 
@@ -115,40 +116,42 @@ function SelectContent({
   const portal = usePortalNode();
 
   return (
-    <SelectPrimitive.Portal container={container} ref={portal.ref}>
-      <PortalProvider container={portal.node}>
-        <SelectPrimitive.Positioner
-          side={side}
-          sideOffset={sideOffset}
-          align={align}
-          alignOffset={alignOffset}
-          alignItemWithTrigger={alignItemWithTrigger}
-          className="isolate "
-        >
-          <SelectPrimitive.Popup
-            dir={direction}
-            data-density={resolvedDensity}
-            data-slot="select-content"
-            data-size={size}
-            data-align-trigger={alignItemWithTrigger}
-            className={(state) =>
-              cn(
-                "group/select-content relative isolate max-h-(--available-height) w-max min-w-[min(var(--available-width),max(--spacing(36),var(--anchor-width)))] max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover text-popover-foreground border border-frame-edge shadow-frame duration-120 data-[align-trigger=true]:animate-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:animate-none",
-                typeof className === "function" ? className(state) : className,
-              )
-            }
-            {...props}
+    <DensityContext.Provider value={resolvedDensity}>
+      <SelectPrimitive.Portal container={container} ref={portal.ref}>
+        <PortalProvider container={portal.node}>
+          <SelectPrimitive.Positioner
+            side={side}
+            sideOffset={sideOffset}
+            align={align}
+            alignOffset={alignOffset}
+            alignItemWithTrigger={alignItemWithTrigger}
+            className="isolate "
           >
-            <SelectScrollUpButton />
-            {/* As much scroll padding as a scroll arrow is tall, so an option reached by keyboard stops clear of the arrow. */}
-            <SelectPrimitive.List className="scroll-py-6 has-[>[data-slot=select-item]]:not-has-[>[data-slot=select-group]]:p-1">
-              {children}
-            </SelectPrimitive.List>
-            <SelectScrollDownButton />
-          </SelectPrimitive.Popup>
-        </SelectPrimitive.Positioner>
-      </PortalProvider>
-    </SelectPrimitive.Portal>
+            <SelectPrimitive.Popup
+              dir={direction}
+              data-density={resolvedDensity}
+              data-slot="select-content"
+              data-size={size}
+              data-align-trigger={alignItemWithTrigger}
+              className={(state) =>
+                cn(
+                  "group/select-content relative isolate max-h-(--available-height) w-max min-w-[min(var(--available-width),max(--spacing(36),var(--anchor-width)))] max-w-(--available-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover text-popover-foreground border border-frame-edge shadow-frame duration-120 data-[align-trigger=true]:animate-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:animate-none",
+                  typeof className === "function" ? className(state) : className,
+                )
+              }
+              {...props}
+            >
+              <SelectScrollUpButton />
+              {/* As much scroll padding as a scroll arrow is tall, so an option reached by keyboard stops clear of the arrow. */}
+              <SelectPrimitive.List className="scroll-py-6 has-[>[data-slot=select-item]]:not-has-[>[data-slot=select-group]]:p-1">
+                {children}
+              </SelectPrimitive.List>
+              <SelectScrollDownButton />
+            </SelectPrimitive.Popup>
+          </SelectPrimitive.Positioner>
+        </PortalProvider>
+      </SelectPrimitive.Portal>
+    </DensityContext.Provider>
   );
 }
 
@@ -161,7 +164,7 @@ function SelectLabel({ density, className, ...props }: SelectLabelProps): ReactE
       data-slot="select-label"
       className={(state) =>
         cn(
-          "pe-1.5 ps-[calc(var(--ag-control-x)-4px)] py-1 text-xs text-muted-foreground",
+          "pe-1.5 ps-[calc(var(--ag-control-x)-4px)] py-1 text-xs font-medium text-muted-foreground",
           typeof className === "function" ? className(state) : className,
         )
       }

@@ -169,7 +169,7 @@ function BreadcrumbEllipsis({ density, className, ...props }: BreadcrumbEllipsis
       data-slot="breadcrumb-ellipsis"
       role="presentation"
       aria-hidden="true"
-      className={cn("flex size-5 items-center justify-center [&>svg]:size-4", className)}
+      className={cn("flex size-5 max-h-full max-w-full items-center justify-center [&>svg]:size-4", className)}
       {...props}
     >
       <MoreHorizontalIcon />

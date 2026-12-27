@@ -1,4 +1,5 @@
 "use client";
+import { DensityContext } from "../density/DensityContext.js";
 import type { IAnalyticsProps } from "../analytics/types.js";
 import { useAnalyticsCallback } from "../hooks/useAnalyticsCallback.js";
 
@@ -56,34 +57,36 @@ function PopoverContent({
   const portal = usePortalNode();
 
   return (
-    <PopoverPrimitive.Portal container={container} ref={portal.ref}>
-      <PortalProvider container={portal.node}>
-        <PopoverPrimitive.Positioner
-          dir={direction}
-          align={align}
-          alignOffset={alignOffset}
-          side={side}
-          sideOffset={sideOffset}
-          className="isolate "
-        >
-          <PopoverPrimitive.Popup
+    <DensityContext.Provider value={resolvedDensity}>
+      <PopoverPrimitive.Portal container={container} ref={portal.ref}>
+        <PortalProvider container={portal.node}>
+          <PopoverPrimitive.Positioner
             dir={direction}
-            data-density={resolvedDensity}
-            data-slot="popover-content"
-            data-scroll="none"
-            className={(state) =>
-              cn(
-                // Clipped, so content with its own background, such as a calendar, never covers the frame's round corners.
-                "flex origin-(--transform-origin) flex-col overflow-clip gap-2.5 rounded-md bg-popover text-sm text-popover-foreground border border-frame-edge shadow-frame outline-hidden duration-120 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
-                fit === "panel" ? "w-72 p-2.5" : "w-max max-w-(--available-width)",
-                typeof className === "function" ? className(state) : className,
-              )
-            }
-            {...props}
-          />
-        </PopoverPrimitive.Positioner>
-      </PortalProvider>
-    </PopoverPrimitive.Portal>
+            align={align}
+            alignOffset={alignOffset}
+            side={side}
+            sideOffset={sideOffset}
+            className="isolate "
+          >
+            <PopoverPrimitive.Popup
+              dir={direction}
+              data-density={resolvedDensity}
+              data-slot="popover-content"
+              data-scroll="none"
+              className={(state) =>
+                cn(
+                  // Clipped, so content with its own background, such as a calendar, never covers the frame's round corners.
+                  "flex origin-(--transform-origin) flex-col overflow-clip gap-panel-sm rounded-md bg-popover text-sm text-popover-foreground border border-frame-edge shadow-frame outline-hidden duration-120 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
+                  fit === "panel" ? "w-72 p-panel-sm" : "w-max max-w-(--available-width)",
+                  typeof className === "function" ? className(state) : className,
+                )
+              }
+              {...props}
+            />
+          </PopoverPrimitive.Positioner>
+        </PortalProvider>
+      </PopoverPrimitive.Portal>
+    </DensityContext.Provider>
   );
 }
 

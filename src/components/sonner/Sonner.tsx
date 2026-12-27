@@ -58,7 +58,7 @@ function Sonner({
         containerLive={live}
         // Sonner's own stylesheet gives the toaster a system sans font. The toaster inherits the surrounding typeface
         // instead, set inline so it applies whether or not the consumer's CSS build generated any library class.
-        style={{ fontFamily: "inherit", ...style }}
+        style={{ fontFamily: "inherit", ["--width" as string]: "var(--container-sm)", ...style }}
         className={cn(
           "[@media(max-width:600px)]:[&[data-sonner-toaster]]:w-auto!",
           "[@media(max-width:600px)]:[&[data-sonner-toaster]]:left-[var(--mobile-offset-left)]!",
@@ -84,7 +84,7 @@ function Sonner({
           ),
           error: (
             <span>
-              <OctagonXIcon aria-hidden="true" />
+              <OctagonXIcon aria-hidden="true" className="text-destructive" />
             </span>
           ),
           loading: <LoaderCircleIcon aria-hidden="true" className="animate-spin motion-reduce:animate-none" />,
@@ -133,7 +133,7 @@ function Sonner({
             ),
             closeButton: cn(
               buttonVariants({ variant: "outline", size: "icon-sm", hitArea: "large" }),
-              "relative order-last shrink-0 [&_svg]:size-4",
+              "relative order-last shrink-0",
               "[[data-sonner-toast]:has(>[data-button])>&]:ms-[max(0px,calc((46px-var(--ag-control-h))/2-var(--ag-control-gap)))]",
               "border-input! bg-background! text-foreground! hover:bg-muted! focus-visible:border-focus!",
               // Sonner writes data-disabled="false" on its enabled close button.

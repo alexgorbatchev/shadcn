@@ -113,12 +113,7 @@ function MenubarContent({
       align={align}
       alignOffset={alignOffset}
       sideOffset={sideOffset}
-      className={(state) =>
-        cn(
-          "  min-w-36 rounded-sm bg-popover p-1 text-popover-foreground  border border-frame-edge shadow-frame duration-100       data-open:animate-in data-open:fade-in-0 ",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      className={(state) => cn("min-w-36 duration-100", typeof className === "function" ? className(state) : className)}
       {...props}
     />
   );
@@ -234,10 +229,7 @@ function MenubarLabel({ density, className, inset, ...props }: MenuLabelProps): 
       data-slot="menubar-label"
       inset={inset}
       className={(state) =>
-        cn(
-          "px-1.5 py-1 text-sm font-medium data-inset:ps-7",
-          typeof className === "function" ? className(state) : className,
-        )
+        cn("px-1.5 py-1 data-inset:ps-7", typeof className === "function" ? className(state) : className)
       }
       {...props}
     />
@@ -289,12 +281,7 @@ function MenubarSubContent({ density, className, ...props }: MenuPopupProps): Re
     <DropdownMenuSubContent
       density={density}
       data-slot="menubar-sub-content"
-      className={(state) =>
-        cn(
-          "  min-w-32 rounded-sm bg-popover p-1 text-popover-foreground shadow-frame border border-frame-edge border border-frame-edge shadow-frame duration-100     data-open:animate-in data-open:fade-in-0  data-closed:animate-out data-closed:fade-out-0 ",
-          typeof className === "function" ? className(state) : className,
-        )
-      }
+      className={(state) => cn("min-w-32 duration-100", typeof className === "function" ? className(state) : className)}
       {...props}
     />
   );

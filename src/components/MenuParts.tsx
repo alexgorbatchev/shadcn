@@ -198,11 +198,11 @@ function MenuSubContent({
 
   return (
     <MenuContent
-      data-density={resolvedDensity}
+      density={resolvedDensity}
       data-slot="menu-sub-content"
       className={(state) =>
         cn(
-          "w-auto min-w-[96px] rounded-md bg-popover p-1 text-popover-foreground shadow-frame border border-frame-edge shadow-frame duration-120 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
+          "w-auto min-w-[96px] rounded-md bg-popover p-1 text-popover-foreground border border-frame-edge shadow-frame duration-120 data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0",
           typeof className === "function" ? className(state) : className,
         )
       }
