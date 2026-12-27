@@ -137,6 +137,7 @@ export default defineConfig({
           browser: "webkit",
           include: [
             "src/components/__tests__/Drawer.test.tsx",
+            "src/components/__tests__/FocusRingPaint.test.tsx",
             "src/components/__tests__/ThreadComposer.test.tsx",
             "src/components/carousel/__tests__/Carousel.test.tsx",
           ],

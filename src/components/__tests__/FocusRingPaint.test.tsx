@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
-import { beforeEach, expect, test } from "vitest";
+import { beforeEach, expect, onTestFinished, test } from "vitest";
 import { render } from "vitest-browser-react";
+import { commands } from "vitest/browser";
 import { fitViewport, isSameColor, readPaintedPixels, tokenColor } from "../../../.storybook/paintedPixels";
 import type { FocusRing } from "../../theme/types";
 import { Marker, MarkerContent } from "../Marker";
@@ -144,4 +145,111 @@ test("a stretched link still covers the whole row when the row has focus", async
   const bounds = row.getBoundingClientRect();
   for (const fraction of [0.25, 0.75])
     expect(document.elementFromPoint(bounds.left + bounds.width * fraction, bounds.top + bounds.height / 2)).toBe(link);
+});
+
+test("focus and selection leave a pinned cell's own decoration, size and clicks alone", async () => {
+  const deployments = (isSelected: boolean): ReactElement => (
+    <ThemeProvider forcedTheme="light">
+      <Table aria-label="Deployments" layout="fixed">
+        <TableBody>
+          <TableRow tabIndex={0} aria-label="Marked" aria-selected={isSelected}>
+            <TableCell className="sticky start-0 w-40 bg-background after:absolute after:inset-y-0 after:end-0 after:w-1 after:bg-success">
+              Gateway
+            </TableCell>
+            <TableCell style={{ animationName: "sticky-note" }}>Live</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </ThemeProvider>
+  );
+  const screen = await render(deployments(false));
+  const row = screen.getByRole("row", { name: "Marked" }).element() as HTMLTableRowElement;
+  const measure = (): object =>
+    [...row.cells].map((cell) => {
+      const after = getComputedStyle(cell, "::after");
+      const { x, width, height, top } = cell.getBoundingClientRect();
+      return {
+        bounds: [x, top, width, height],
+        position: getComputedStyle(cell).position,
+        after: [
+          after.content,
+          after.width,
+          after.top,
+          after.backgroundColor,
+          after.borderTopWidth,
+          after.pointerEvents,
+        ],
+        hit: [2, width - 2].map((offset) => document.elementFromPoint(x + offset, top + height / 2) === cell),
+      };
+    });
+  const resting = measure();
+  await screen.rerender(deployments(true));
+  focusVisibly(row);
+  expect(measure()).toEqual(resting);
+});
+
+test.each(directions)("a selected row's tint and leading edge show on an opaque pinned cell in %s", async (dir) => {
+  const screen = await render(
+    <ThemeProvider forcedTheme="light">
+      <div className="w-96 bg-background p-4">
+        <Table aria-label="Deployments" dir={dir} layout="fixed" className="[&_tr]:transition-none">
+          <TableBody>
+            {["Resting", "Chosen", "Last"].map((name) => (
+              <TableRow key={name} aria-label={name} aria-selected={name === "Chosen"}>
+                <TableCell className="sticky start-0 bg-background">{name}</TableCell>
+                <TableCell>Live</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+    </ThemeProvider>,
+  );
+  const row = screen.getByRole("row", { name: "Chosen" }).element() as HTMLTableRowElement;
+  const container = row.closest<HTMLElement>("[data-slot=table-container]")!;
+  const { width, top } = container.getBoundingClientRect();
+  const y = row.getBoundingClientRect().top - top + 4.5;
+  const pixelAt = await readPaintedPixels(container);
+  const at = (offset: number) => pixelAt(dir === "rtl" ? width - offset : offset, y);
+  const primary = tokenColor(container, "var(--primary)");
+  expect([0.5, 1.5, 2.5].map((offset) => isSameColor(at(offset), primary))).toEqual([true, true, true]);
+  expect(isSameColor(at(4.5), primary)).toBe(false);
+  // The pinned cell and the cell beside it carry the same tint, which differs from the page.
+  expect(isSameColor(at(20.5), at(width - 20.5))).toBe(true);
+  expect(isSameColor(at(20.5), tokenColor(container, "var(--background)"))).toBe(false);
+});
+
+test("forced colours tell selected and striped rows apart without moving a column", async () => {
+  await commands.emulateForcedColors("active");
+  onTestFinished(() => commands.emulateForcedColors(null));
+  const rows = [
+    { name: "Plain", props: {} },
+    { name: "Selected", props: { "aria-selected": true } },
+    { name: "Striped", props: { stripe: "rgb(0, 144, 255)" } },
+    { name: "Both", props: { "aria-selected": true, stripe: "rgb(0, 144, 255)" } },
+  ];
+  const screen = await render(
+    <Table aria-label="Deployments">
+      <TableBody>
+        {rows.map(({ name, props }) => (
+          <TableRow key={name} {...props}>
+            <TableCell>{name}</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>,
+  );
+  const marks = rows.map(({ name }) => {
+    const { borderInlineStartColor, borderInlineStartStyle } = getComputedStyle(
+      screen.getByRole("cell", { name }).element(),
+    );
+    return `${borderInlineStartColor} ${borderInlineStartStyle}`;
+  });
+  expect(new Set(marks).size).toBe(rows.length);
+  const starts = rows.map(({ name }) => {
+    const range = document.createRange();
+    range.selectNodeContents(screen.getByRole("cell", { name }).element());
+    return range.getBoundingClientRect().left;
+  });
+  expect(new Set(starts).size).toBe(1);
 });

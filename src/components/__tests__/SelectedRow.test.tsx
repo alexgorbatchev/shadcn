@@ -74,7 +74,9 @@ function EveryTable(): ReactElement {
 
 function look(row: Element): { background: string; edge: string } {
   const { backgroundColor, boxShadow } = getComputedStyle(row);
-  return { background: backgroundColor, edge: boxShadow };
+  // A native table row draws its edge on its first cell; every other row draws its own.
+  const edge = row.localName === "tr" && row.firstElementChild ? getComputedStyle(row.firstElementChild) : null;
+  return { background: backgroundColor, edge: boxShadow === "none" && edge ? edge.boxShadow : boxShadow };
 }
 
 const appearances = THEME_PRESETS.flatMap(({ value: preset }) =>

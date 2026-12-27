@@ -205,9 +205,8 @@ test.each([
     document.documentElement.lang = "en";
     onTestFinished(() => document.documentElement.removeAttribute("lang"));
     const screen = await render(<MarkedRows dir={dir} />);
-    expect(edgeReach(screen.getByRole("row", { name: "Selected Ready" }).element())).toBe(3 * side);
+    expect(edgeReach(screen.getByRole("cell", { name: "Selected" }).element())).toBe(3 * side);
     expect(edgeReach(screen.getByRole("cell", { name: "Striped" }).element())).toBe(4 * side);
-    expect(edgeReach(screen.getByRole("row", { name: "Both Ready" }).element())).toBe(3 * side);
     expect(edgeReach(screen.getByRole("cell", { name: "Both" }).element())).toBe(7 * side);
   },
 );

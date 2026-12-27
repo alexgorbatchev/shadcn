@@ -1681,6 +1681,79 @@
   }
 }
 
+/* What a table row draws over an opaque pinned cell, which hides the row's own tint and focus edge. The cell repeats them
+   as background layers: those move nothing, take no clicks and leave the cell's ::before and ::after to the app. Only a
+   cell pinned by the `sticky` class or an inline style is matched. */
+@utility table-row-marks {
+  &:is(:focus-visible, [aria-selected="true"], [data-state="selected"]) > :is(.sticky, [style*="sticky"]) {
+    --mark-line: 0px;
+    --mark-top: var(--mark-line);
+    --mark-bottom: var(--mark-line);
+    --mark-start: 0px;
+    --mark-end: 0px;
+    --mark-left: var(--mark-start);
+    --mark-right: var(--mark-end);
+    --mark-focus: linear-gradient(var(--focus-color), var(--focus-color));
+    background-image:
+      var(--mark-focus), var(--mark-focus), var(--mark-focus), var(--mark-focus),
+      linear-gradient(var(--mark-tint, transparent), var(--mark-tint, transparent));
+    background-position: top, bottom, left, right, center;
+    background-repeat: no-repeat;
+    background-size:
+      100% var(--mark-top),
+      100% var(--mark-bottom),
+      var(--mark-left) 100%,
+      var(--mark-right) 100%,
+      100% 100%;
+  }
+  &:is([aria-selected="true"], [data-state="selected"]) > * {
+    --mark-tint: color-mix(in oklab, var(--primary) 10%, transparent);
+  }
+  &:focus-visible > :is(.sticky, [style*="sticky"]) {
+    --mark-line: var(--focus-line);
+  }
+  /* The border between two rows lies outside the cells, and the row's own edge already covers it. Browsers
+     disagree on which row owns it, so each group shortens the edge on its own side. */
+  @supports not (hanging-punctuation: first) {
+    &:focus-visible:not(:last-child) > :is(.sticky, [style*="sticky"]) {
+      --mark-bottom: calc(var(--mark-line) - 1px);
+    }
+  }
+  @supports (hanging-punctuation: first) {
+    &:focus-visible:not(:first-child) > :is(.sticky, [style*="sticky"]) {
+      --mark-top: calc(var(--mark-line) - 1px);
+    }
+  }
+  &:focus-visible > :is(.sticky, [style*="sticky"]):first-child {
+    --mark-start: var(--focus-line);
+  }
+  &:focus-visible > :is(.sticky, [style*="sticky"]):last-child {
+    --mark-end: var(--focus-line);
+  }
+  &:dir(rtl) > :is(.sticky, [style*="sticky"]) {
+    --mark-left: var(--mark-end);
+    --mark-right: var(--mark-start);
+  }
+
+  /* Forced colours drop shadows, tints and gradients. The first cell carries the marks as a border instead: its colour
+     tells a selected row, its double line a striped one. Every row reserves it, so no column moves. */
+  @media (forced-colors: active) {
+    & > :first-child {
+      border-inline-start: 4px solid Canvas;
+    }
+    &[data-stripe] > :first-child {
+      border-inline-start: 4px double CanvasText;
+    }
+    &:is([aria-selected="true"], [data-state="selected"]) > :first-child {
+      border-inline-start-color: Highlight;
+    }
+    &:focus-visible > :is(.sticky, [style*="sticky"]) {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}
+
 /* Marks the target a jump went to: a 3px gap, a light 2px line, then a dark 2px line outside it. Against any
    colour one of the two keeps at least 3:1. Forced colours drop the shadow, so both lines become one Highlight
    outline. */

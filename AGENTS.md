@@ -25,7 +25,7 @@ Load the owning guide before modifying or operating the affected subsystem:
 
 ## Commands
 
-- Setup: `just setup` (locked dependencies, Chromium and WebKit, devhost check)
+- Setup: `just setup` (locked dependencies, test browsers, devhost check)
 - Preview: `just storybook` (loopback port 6006, no automatic browser launch)
 - Snapshot gallery: `just snapshots` (saved baselines, grouped by component, with virtual scrolling)
 - Devhost preview: `just run [devhost start flags...]` (requires devhost v0.0.33 or newer; loads `.env.local`, then runs `devhost start` with the given flags, such as `--local`)
@@ -36,7 +36,7 @@ Load the owning guide before modifying or operating the affected subsystem:
 - Browser interactions: `just test-stories` (Storybook stories tagged `test` in headless Chromium; accepts file filters and `--testNamePattern`)
 - Text contrast: `just test-contrast` always runs on demand. A full pass across themes, densities, and presets restarts the seven-day interval for all linked worktrees. Filtered runs leave it unchanged. Violations fail the command.
 - Visual regression: `just test-visual` (selected stories across themes, densities, desktop and mobile widths); review intentional baseline updates with `just test-visual-update` on Ubuntu 24.04
-- Native browser checks: `just test-native` (Chromium checks including Carousel with reduced motion; Drawer also runs in Linux WebKit)
+- Native browser checks: `just test-native` (Chromium checks including Carousel with reduced motion; a few suites also run in a second browser engine)
 - Reduced-motion interactions: `just test-reduced-motion` (full Storybook catalog with native reduced-motion preference)
 - Coverage gate: `just test-coverage` (Storybook and native browser, hook, and utility tests; 90% statements, branches, functions, and lines across runtime source)
 - Build package: `just build`
@@ -48,7 +48,7 @@ Load the owning guide before modifying or operating the affected subsystem:
 
 - Run commands from this standalone repository, not from the sibling devhost checkout. Use Bun 1.5.0 as declared in `package.json`; `just` is required for validation and packaging recipes.
 - TypeScript 7 (`@typescript/native`) owns `tsc`; `typescript` aliases `@typescript/typescript6` (CLI `node_modules/typescript/bin/tsc6`; `node_modules/typescript/bin/tsc` does not exist). `ts-unused` runs on native Node 24/26, never through Bun. See [packaging and build contracts](./docs/internal/packaging-and-build.md) for toolchain and dependency rules.
-- Keep the single `bun.lock` in sync with manifest changes. `just check` and package verification require npm and Playwright Chromium; the full native suite also requires WebKit. See [validation and testing contracts](./docs/internal/validation-and-testing.md) for Linux browser dependencies, CI image, and exact npm release-qualification requirements.
+- Keep the single `bun.lock` in sync with manifest changes. `just check` and package verification require npm and Playwright Chromium; the full native suite also requires the other browser that `just setup` installs. See [validation and testing contracts](./docs/internal/validation-and-testing.md) for Linux browser dependencies, CI image, and exact npm release-qualification requirements.
 - For routed preview prerequisites and hostname configuration, see [README.md](./README.md#devhost-preview). Direct Storybook preview needs no devhost service. Share previews as devhost HTTPS URLs started with `just run`; never share IP addresses or loopback ports, and keep private hostnames out of the repository.
 - `llms.txt`, `dist/`, `llms/`, `storybook-static/`, `.cache/`, and `.tmp/` are generated or transient outputs. Edit their source files and regenerate them; keep those outputs untracked.
 - `just check` is the local validation entrypoint, including a browser smoke check of the built standalone preview. `.github/workflows/storybook-pages.yml` validates and deploys static Storybook only when a GitHub Release is published or a published release tag is manually dispatched for retry (never on branch pushes or pull requests). Read [Pages setup](./docs/internal/storybook-pages.md) before dispatching or retrying it; retries require a tag dispatch ref for environment protection, using the documented separate CI tag when a workflow repair is newer than the release tag.
