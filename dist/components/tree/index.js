@@ -353,7 +353,7 @@ function TreeItem({
               actions && /* @__PURE__ */ jsx("div", {
                 "aria-hidden": "true",
                 "data-slot": "tree-item-actions",
-                className: cn2("flex items-center gap-1", faded),
+                className: cn2("flex items-center gap-1 [--target-large:min(44px,calc(var(--ag-control-h)+14px))]", faded),
                 onClick: (event) => event.stopPropagation(),
                 onDoubleClick: (event) => event.stopPropagation(),
                 onKeyDown: (event) => event.stopPropagation(),
