@@ -1,15 +1,16 @@
 import type { JSX } from "react";
 import type { ComponentProps } from "react";
 export interface ILogoProps extends Omit<ComponentProps<"svg">, "className" | "style" | "width" | "height"> {
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "text";
 }
 export function ClaudeLogo({ size = "md", ...props }: ILogoProps): JSX.Element {
+  const dimension = size === "text" ? "1em" : size === "sm" ? 12 : 14;
   return (
     <svg
       data-testid="ClaudeLogo"
       data-slot="icon"
-      width={size === "sm" ? 12 : 14}
-      height={size === "sm" ? 12 : 14}
+      width={dimension}
+      height={dimension}
       viewBox="0 0 256 257"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"

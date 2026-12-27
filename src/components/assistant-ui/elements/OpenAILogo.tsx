@@ -1,12 +1,13 @@
 import type { JSX } from "react";
 import type { ILogoProps } from "./ClaudeLogo.js";
 export function OpenAILogo({ size = "md", ...props }: ILogoProps): JSX.Element {
+  const dimension = size === "text" ? "1em" : size === "sm" ? 12 : 14;
   return (
     <svg
       data-testid="OpenAILogo"
       data-slot="icon"
-      width={size === "sm" ? 12 : 14}
-      height={size === "sm" ? 12 : 14}
+      width={dimension}
+      height={dimension}
       viewBox="0 0 256 260"
       xmlns="http://www.w3.org/2000/svg"
       fill="currentColor"
