@@ -119,7 +119,7 @@ export const AlignedHeaders: Story = {
     const label = document.createRange();
     label.selectNodeContents(name);
     const value = document.createRange();
-    value.selectNodeContents(canvas.getByText("File 0"));
+    value.selectNodeContents(await canvas.findByText("File 0"));
     // Sort buttons add no padding of their own, so header labels line up with the values below them.
     await expect(label.getBoundingClientRect().left).toBeCloseTo(value.getBoundingClientRect().left, 0);
     const size = canvas.getByRole("columnheader", { name: "Size" });

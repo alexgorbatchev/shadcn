@@ -182,8 +182,11 @@ export const Fill: Story = {
     const canvas = within(canvasElement);
     const viewport = canvas.getByRole("region", { name: "Items" });
     await expect(viewport.clientHeight).toBe(400);
-    viewport.scrollTo({ top: viewport.scrollHeight });
-    await waitFor(() => expect(canvas.getByRole("button", { name: "Item 999" })).toBeVisible());
+    await waitFor(() => {
+      // The scroll height grows until the table has measured its rows.
+      viewport.scrollTo({ top: viewport.scrollHeight });
+      expect(canvas.getByRole("button", { name: "Item 999" })).toBeVisible();
+    });
     await expect(canvas.getByRole("columnheader", { name: "Name" }).getBoundingClientRect().top).toBeCloseTo(
       viewport.getBoundingClientRect().top,
       0,
