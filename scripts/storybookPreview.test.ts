@@ -2,10 +2,11 @@ import { afterAll, beforeAll, expect, test } from "bun:test";
 import { strict as assert } from "node:assert";
 import { basename } from "node:path";
 import { chromium, type Browser, type Frame, type Page } from "playwright";
-import { normalizePath } from "vite";
 import type { Renderer } from "storybook/internal/types";
 import type { PreviewWeb } from "storybook/preview-api";
 import { contrast, minimumBoundaryContrast } from "../.storybook/controlBoundary.js";
+
+const normalizePath = (value: string) => value.replaceAll("\\", "/");
 
 let server: ReturnType<typeof Bun.serve> | undefined;
 let browser: Browser | undefined;

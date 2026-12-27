@@ -63,7 +63,7 @@ typecheck:
 lint: lint-source fmt-check unused
 
 lint-source:
-    bun lint --no-script src lint .storybook scripts cli templates/prototype/src templates/prototype/vite.config.ts
+    bun lint --no-script src lint .storybook scripts cli templates/prototype/src templates/prototype/rsbuild.config.ts
 
 test-lint-rules:
     bun test ./lint
@@ -101,7 +101,7 @@ build-site: build build-storybook
 
 # Serve the complete release site locally
 preview-site *args: build-site
-    bun run vite preview --outDir .tmp/site --host 127.0.0.1 "$@"
+    bun run rsbuild preview --root .tmp/site --host 127.0.0.1 "$@"
 
 # Check the built site under a GitHub Pages project path
 test-site:
@@ -126,7 +126,7 @@ test-visual-update:
     just test-visual --update
 
 build-gallery:
-    bun run vite build --config scripts/snapshot-gallery/vite.config.ts
+    bun run rsbuild build --root scripts/snapshot-gallery --config rsbuild.config.ts
 
 fix:
     bun fmt --no-script .

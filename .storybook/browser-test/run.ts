@@ -239,9 +239,22 @@ const build = await Bun.build({
             return { contents: src + footer, loader: args.path.endsWith(".tsx") ? "tsx" : "ts" };
           }
           if (shouldInstrument(args.path)) {
-            const raw = await Bun.file(args.path).text();
+            let raw = await Bun.file(args.path).text();
+            if (args.path.endsWith("/templates/prototype/src/components/Workbench.tsx")) {
+              raw = raw.replace(
+                /const prototypeContext = import\.meta\.webpackContext\([\s\S]*?\}\);/,
+                `const __globs = import.meta.glob("../prototypes/*/prototype.ts", { eager: true });\nconst prototypeContext = Object.assign((k: string) => __globs[k], { keys: () => Object.keys(__globs) });`,
+              );
+            }
             const instrumented = instrumenter!.instrumentSync(raw, args.path);
             return { contents: instrumented, loader: args.path.endsWith(".tsx") ? "tsx" : "ts" };
+          }
+          if (args.path.endsWith("/templates/prototype/src/components/Workbench.tsx")) {
+            const raw = (await Bun.file(args.path).text()).replace(
+              /const prototypeContext = import\.meta\.webpackContext\([\s\S]*?\}\);/,
+              `const __globs = import.meta.glob("../prototypes/*/prototype.ts", { eager: true });\nconst prototypeContext = Object.assign((k: string) => __globs[k], { keys: () => Object.keys(__globs) });`,
+            );
+            return { contents: raw, loader: "tsx" };
           }
           return undefined;
         });

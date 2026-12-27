@@ -44,9 +44,9 @@ export async function createWorkspace(directory: string, templateDirectory: stri
             "usehooks-ts": peers["usehooks-ts"],
           },
           devDependencies: {
-            vite: development.vite,
-            "@vitejs/plugin-react": development["@vitejs/plugin-react"],
-            "@tailwindcss/vite": development["@tailwindcss/vite"],
+            "@rsbuild/core": development["@rsbuild/core"],
+            "@rsbuild/plugin-react": development["@rsbuild/plugin-react"],
+            "@tailwindcss/postcss": development["@tailwindcss/postcss"],
             tailwindcss: development.tailwindcss,
             "@types/react": development["@types/react"],
             "@types/react-dom": development["@types/react-dom"],

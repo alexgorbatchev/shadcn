@@ -1,22 +1,31 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { createServer, type ViteDevServer } from "vite";
+import { resolve } from "node:path";
+import { createRsbuild, loadConfig } from "@rsbuild/core";
 import { chromium, type Browser } from "playwright";
 
-let server: ViteDevServer;
+let closeServer: (() => Promise<void>) | undefined;
 let browser: Browser;
 let origin: string;
 
 beforeAll(async () => {
-  server = await createServer({
-    configFile: "scripts/snapshot-gallery/vite.config.ts",
-    cacheDir: "../../.cache/snapshot-gallery/tests",
-    server: { port: 0, open: false },
+  const galleryRoot = resolve("scripts/snapshot-gallery");
+  const { content } = await loadConfig({
+    cwd: galleryRoot,
+    path: "rsbuild.config.ts",
   });
-  await server.listen();
-  origin = server.resolvedUrls?.local[0] ?? "";
+  const rsbuild = await createRsbuild({
+    cwd: galleryRoot,
+    rsbuildConfig: {
+      ...content,
+      mode: "development",
+      logLevel: "silent",
+      server: { ...content.server, port: 0, strictPort: false, open: false },
+    },
+  });
+  const started = await rsbuild.startDevServer();
+  closeServer = () => started.server.close();
+  origin = started.urls[0] ?? `http://127.0.0.1:${started.port}`;
   browser = await chromium.launch({ headless: true });
-  // A cold cache makes Vite bundle the gallery's dependencies on the first request, which can take most of a test's
-  // budget on a loaded machine. Load the gallery once here so each test measures only its own work.
   const page = await browser.newPage();
   try {
     await page.goto(origin);
@@ -28,7 +37,7 @@ beforeAll(async () => {
 
 afterAll(async () => {
   await browser?.close();
-  await server?.close();
+  await closeServer?.();
 });
 
 test("gallery virtualizes every baseline and serves complete images", async () => {
@@ -41,22 +50,34 @@ test("gallery virtualizes every baseline and serves complete images", async () =
     const baselinePaths = await Array.fromAsync(
       new Bun.Glob("src/components/stories/**/__screenshots__/**/*.png").scan("."),
     );
-    const seen = new Set<string>();
+    const seenUrls = new Set<string>();
+    const seenSnapshots = new Set<string>();
     const viewport = page.getByRole("region", { name: "Snapshot gallery", exact: true });
     const height = await viewport.evaluate((element) => element.scrollHeight);
     for (let top = 0; top < height + 800; top += 400) {
       await viewport.evaluate((element, offset) => element.scrollTo(0, offset), top);
       await page.waitForTimeout(50);
-      const links = await page
-        .locator("figure a")
-        .evaluateAll((elements) => elements.map((element) => element.getAttribute("href") ?? ""));
-      for (const link of links) seen.add(decodeURIComponent(link).split("?")[0]);
+      const entries = await page.locator("figure").evaluateAll((elements) =>
+        elements.map((element) => ({
+          href: element.querySelector("a")?.getAttribute("href") ?? "",
+          title: element.querySelector("figcaption")?.getAttribute("title") ?? "",
+        })),
+      );
+      for (const entry of entries) {
+        seenUrls.add(decodeURIComponent(entry.href).split("?")[0]);
+        seenSnapshots.add(entry.title);
+      }
     }
-    expect([...seen].map((path) => path.slice(path.indexOf("/src/components/stories/"))).sort()).toEqual(
-      baselinePaths.map((path) => `/${path}`).sort(),
-    );
+    const expectedSnapshots = baselinePaths
+      .map((path) => {
+        const [storyDirectory, snapshotPath = ""] = path.split("/__screenshots__/");
+        const [storyFile = "", name = ""] = snapshotPath.split("/");
+        return `${storyDirectory}/${storyFile}\n${name}`;
+      })
+      .sort();
+    expect([...seenSnapshots].sort()).toEqual(expectedSnapshots);
     expect(await page.locator("figure").count()).toBeLessThan(baselinePaths.length);
-    for (const imagePath of seen) {
+    for (const imagePath of seenUrls) {
       const response = await fetch(new URL(imagePath, origin));
       expect(response.status).toBe(200);
       expect(response.headers.get("content-type")).toBe("image/png");

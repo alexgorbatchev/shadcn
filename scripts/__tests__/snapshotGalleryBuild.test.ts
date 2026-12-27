@@ -1,46 +1,47 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
 import assert from "node:assert/strict";
 import { rm } from "node:fs/promises";
-import { preview, type PreviewServer } from "vite";
 import { chromium, type Browser } from "playwright";
 import { createTestDirectory } from "../createTestDirectory";
 import { runTestCommand } from "../runTestCommand";
 
+const CHUNK_BUDGET_BYTES = 500_000;
 const root = await createTestDirectory("gallery-build");
 const output = `${root}/dist`;
 const controller = new AbortController();
 let command: ReturnType<typeof runTestCommand> | undefined;
-let server: PreviewServer;
+let server: ReturnType<typeof Bun.serve> | undefined;
 let browser: Browser;
 let origin: string;
 let scripts: string[];
 
 beforeAll(async () => {
-  // Vite's build and development server share NODE_ENV when run in one process.
   command = runTestCommand(
     [
       process.execPath,
       "run",
-      "vite",
+      "rsbuild",
       "build",
+      "--root",
+      "scripts/snapshot-gallery",
       "--config",
-      "scripts/snapshot-gallery/vite.config.ts",
-      "--outDir",
-      output,
+      "rsbuild.config.ts",
     ],
-    { env: { NODE_ENV: "production" }, cancelSignal: controller.signal, timeout: 60_000 },
+    {
+      env: { NODE_ENV: "production", SNAPSHOT_GALLERY_OUT_DIR: output },
+      cancelSignal: controller.signal,
+      timeout: 60_000,
+    },
   );
   await command;
   scripts = await Array.fromAsync(new Bun.Glob("assets/*.js").scan(output));
-  server = await preview({
-    configFile: "scripts/snapshot-gallery/vite.config.ts",
-    cacheDir: `${root}/cache`,
-    build: { outDir: output },
-    preview: { host: "127.0.0.1", port: 0, open: false },
+  server = Bun.serve({
+    hostname: "127.0.0.1",
+    port: 0,
+    development: false,
+    routes: { "/*": { dir: output } },
   });
-  const url = server.resolvedUrls?.local[0];
-  assert(url);
-  origin = url;
+  origin = server.url.origin;
   browser = await chromium.launch({ headless: true });
 }, 60_000);
 
@@ -51,7 +52,7 @@ afterAll(async () => {
     await browser?.close();
   } finally {
     try {
-      await server?.close();
+      await server?.stop(true);
     } finally {
       await rm(root, { recursive: true, force: true });
     }
@@ -61,9 +62,7 @@ afterAll(async () => {
 test("production JavaScript stays below the build's chunk warning limit", async () => {
   expect(scripts.length).toBeGreaterThan(0);
   for (const script of scripts) {
-    expect(Bun.file(`${output}/${script}`).size, script).toBeLessThanOrEqual(
-      server.config.build.chunkSizeWarningLimit * 1000,
-    );
+    expect(Bun.file(`${output}/${script}`).size, script).toBeLessThanOrEqual(CHUNK_BUDGET_BYTES);
   }
 });
 

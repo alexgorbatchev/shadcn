@@ -13,9 +13,9 @@ afterAll(async () => {
 
 async function fixtureRunner() {
   await mkdir(root, { recursive: true });
-  await Bun.write(`${root}/vite.config.ts`, "export default {};");
+  await Bun.write(`${root}/rsbuild.config.ts`, "export default {};");
   await Bun.write(
-    `${root}/node_modules/vite/bin/vite.js`,
+    `${root}/node_modules/@rsbuild/core/bin/rsbuild.js`,
     'await Bun.write("arguments.json", JSON.stringify(process.argv.slice(2))); process.stdout.write("ready\\n"); process.stderr.write("diagnostic");',
   );
 }
@@ -38,20 +38,14 @@ test("commands create a workspace and forward validated preview/build arguments"
     `Created ${root}/created\nRun bun install in that directory, then shadcn-prototype workspace start .\n`,
   );
   await createProgram(options).parseAsync(["workspace", "start", root, "--port", "0"], { from: "user" });
-  expect(await Bun.file(`${root}/arguments.json`).json()).toEqual([
-    "--host",
-    "127.0.0.1",
-    "--port",
-    "0",
-    "--strictPort",
-  ]);
+  expect(await Bun.file(`${root}/arguments.json`).json()).toEqual(["dev", "--host", "127.0.0.1", "--port", "0"]);
   await createProgram(options).parseAsync(["workspace", "build", root], { from: "user" });
   expect(await Bun.file(`${root}/arguments.json`).json()).toEqual(["build"]);
 });
 
 test("runner propagates unsuccessful child exit status", async () => {
   await fixtureRunner();
-  await Bun.write(`${root}/node_modules/vite/bin/vite.js`, "process.exitCode = 7;");
+  await Bun.write(`${root}/node_modules/@rsbuild/core/bin/rsbuild.js`, "process.exitCode = 7;");
   expect(await runWorkspace(root, "build", 0)).toBe(7);
 });
 
@@ -59,7 +53,7 @@ test.each(["SIGINT", "SIGTERM"] as const)("%s stops the preview child and remove
   await fixtureRunner();
   await rm(`${root}/ready`, { force: true });
   await Bun.write(
-    `${root}/node_modules/vite/bin/vite.js`,
+    `${root}/node_modules/@rsbuild/core/bin/rsbuild.js`,
     'await Bun.write("ready", String(process.pid)); setInterval(() => {}, 1000);',
   );
   const before = [process.listenerCount("SIGINT"), process.listenerCount("SIGTERM")];

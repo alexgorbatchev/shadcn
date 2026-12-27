@@ -25,15 +25,15 @@ Run `bunx --bun --package @alexgorbatchev/shadcn shadcn-prototype <args>` with B
 ## Commands
 
 - `workspace` `create` `<directory>`: the destination (relative to the current directory) must not exist, even as an empty directory or symlink; missing parents are created. A failed copy removes only what it created.
-- `workspace` `start` `[directory]` (default `.`): the workspace's Vite preview on IPv4 loopback with live updates and strict port selection. `-p, --port <number>` 0–65535, default 5173; 0 picks a free port. If the port is taken, stop your own server or pick another.
-- `workspace` `build` `[directory]` (default `.`): Vite production build to `dist/`, without typechecking.
+- `workspace` `start` `[directory]` (default `.`): the workspace's Rsbuild preview on IPv4 loopback with live updates and strict port selection. `-p, --port <number>` 0–65535, default 5173; 0 picks a free port. If the port is taken, stop your own server or pick another.
+- `workspace` `build` `[directory]` (default `.`): Rsbuild production build to `dist/`, without typechecking.
 - `skill`: prints the Skills CLI install command and this skill's URL. `help [command]`, `-h, --help`, `-V, --version` as usual.
 
 `AGENT=1` (`true`, `yes`) selects compact output and help. Errors go to stderr. Argument errors and local failures exit 1; `start` and `build` propagate their child's exit status.
 
 ## Preview URL parameters
 
-`prototype` (default `dashboard`; unknown shows an error), `scenario` (`populated`, `empty`, `loading`, `error`), `theme` (`light`, `dark`), `density` (`comfortable`, `compact`), and `canvas=1` for the screen without workbench controls. Unknown scenario, theme or density values fall back to populated, dark, comfortable. Vite honors `__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS` for a trusted reverse proxy.
+`prototype` (default `dashboard`; unknown shows an error), `scenario` (`populated`, `empty`, `loading`, `error`), `theme` (`light`, `dark`), `density` (`comfortable`, `compact`), and `canvas=1` for the screen without workbench controls. Unknown scenario, theme or density values fall back to populated, dark, comfortable.
 
 The workspace uses sample data only; real APIs and persistence need explicit implementation.
 

@@ -1112,7 +1112,6 @@
     "@storybook/addon-a11y": "^11.1.0",
     "@storybook/addon-docs": "^11.1.0",
     "@tailwindcss/postcss": "4.3.5",
-    "@tailwindcss/vite": "^4.3.5",
     "@tanstack/hotkeys": "1.1.0",
     "@tanstack/react-store": "0.11.4",
     "@tanstack/react-table": "9.3.8",
@@ -1134,7 +1133,6 @@
     "@types/react-syntax-highlighter": "^15.5.13",
     "@types/sinonjs__fake-timers": "^15.0.1",
     "@typescript/native": "npm:typescript@^7.1.2",
-    "@vitejs/plugin-react": "^6.4.0",
     "anser": "2.4.0",
     "axe-core": "4.14.1",
     "beautiful-mermaid": "^1.1.3",
@@ -1186,7 +1184,6 @@
     "tw-animate-css": "^1.5.0",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "usehooks-ts": "^3.1.1",
-    "vite": "^8.4.6",
     "zod": "4.6.7",
     "zustand": "5.1.1"
   },

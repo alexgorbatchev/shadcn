@@ -2,9 +2,9 @@ import { cp, rm } from "node:fs/promises";
 import { resolve } from "node:path";
 import { LayersIcon } from "lucide-react";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
-import { build, type Manifest } from "vite";
-import react from "@vitejs/plugin-react";
-import tailwindcss from "@tailwindcss/vite";
+import { createRsbuild } from "@rsbuild/core";
+import { pluginReact } from "@rsbuild/plugin-react";
+import tailwindcss from "@tailwindcss/postcss";
 import manifest from "../../package.json";
 import { THEME_PRESETS } from "../../src/theme/constants";
 import { PRESET_STORAGE_KEY, THEME_STORAGE_KEY } from "./constants";
@@ -41,28 +41,47 @@ const site: ISite = {
 };
 
 // The client needs only names and routes for search. Story code stays on the page that uses it.
-await build({
-  root: import.meta.dirname,
-  base: "./",
-  configFile: false,
-  cacheDir: resolve(project, ".cache/site"),
-  plugins: [react(), tailwindcss()],
-  define: { __SITE__: JSON.stringify(site) },
-  build: {
-    outDir: output,
-    emptyOutDir: true,
-    manifest: true,
-    rolldownOptions: {
-      input: resolve(import.meta.dirname, "main.tsx"),
-      output: {
-        codeSplitting: { groups: [{ name: "charts", test: /node_modules[\\/]recharts[\\/]/ }] },
+const rsbuild = await createRsbuild({
+  cwd: import.meta.dirname,
+  rsbuildConfig: {
+    plugins: [pluginReact()],
+    source: {
+      entry: { main: resolve(import.meta.dirname, "main.tsx") },
+      define: { __SITE__: JSON.stringify(site) },
+    },
+    output: {
+      assetPrefix: "auto",
+      distPath: { root: output },
+      cleanDistPath: true,
+      manifest: true,
+    },
+    html: { mountId: "root" },
+    splitChunks: {
+      cacheGroups: {
+        charts: { name: "charts", test: /node_modules[\\/]recharts[\\/]/, chunks: "all" },
+      },
+    },
+    tools: {
+      htmlPlugin: false,
+      postcss: { postcssOptions: { plugins: [tailwindcss()] } },
+      rspack: {
+        resolve: {
+          extensionAlias: {
+            ".js": [".ts", ".tsx", ".js"],
+          },
+        },
       },
     },
   },
 });
-const vite: Manifest = await Bun.file(resolve(output, ".vite/manifest.json")).json();
-const client = vite["main.tsx"];
-if (!client?.css?.length) throw new Error("Documentation assets missing");
+await rsbuild.build();
+interface IRsbuildManifest {
+  entries?: { main?: { initial?: { js?: string[]; css?: string[] } } };
+}
+const rsbuildManifest: IRsbuildManifest = await Bun.file(resolve(output, "manifest.json")).json();
+const clientJs = (rsbuildManifest.entries?.main?.initial?.js ?? []).map((file) => file.replace(/^\.\//, ""));
+const clientCss = (rsbuildManifest.entries?.main?.initial?.css ?? []).map((file) => file.replace(/^\.\//, ""));
+if (!clientJs.length || !clientCss.length) throw new Error("Documentation assets missing");
 // Apply the saved palette before styles load. ThemeProvider takes over at hydration.
 const initialPalette = `<script>
 try {
@@ -73,7 +92,7 @@ try {
   if (${JSON.stringify(THEME_PRESETS.map(({ value }) => value))}.includes(preset)) root.dataset.themePreset = preset;
 } catch { /* With storage blocked, the stylesheet follows the system. */ }
 </script>`;
-await rm(resolve(output, ".vite"), { recursive: true });
+await rm(resolve(output, "manifest.json"), { force: true });
 await Promise.all([
   cp(storybook, resolve(output, "storybook"), { recursive: true }),
   cp(resolve(storybook, "llms"), resolve(output, "llms"), { recursive: true }),
@@ -146,8 +165,8 @@ if (story?.startsWith("/docs/") || story?.startsWith("/story/")) location.replac
 <link rel="alternate" type="text/markdown" href="${root}${alternate}">
 <link rel="alternate" type="application/json" href="${root}${json}">
 ${initialPalette}
-${client.css?.map((file) => `<link rel="stylesheet" href="${root}${file}">`).join("\n")}
-<script type="module" src="${root}${client.file}"></script>
+${clientCss.map((file) => `<link rel="stylesheet" href="${root}${file}">`).join("\n")}
+${clientJs.map((file) => `<script type="module" src="${root}${file}"></script>`).join("\n")}
 </head>
 <body>
 <div id="root">${body}</div>

@@ -7,14 +7,19 @@ import { SnapshotComponentFilter } from "./SnapshotComponentFilter";
 import { SnapshotThumbnail } from "./SnapshotThumbnail";
 import "../gallery.css";
 
-const images = import.meta.glob<string>("../../../src/components/stories/**/__screenshots__/**/*.png", {
-  eager: true,
-  query: "?url&no-inline",
-  import: "default",
+declare const __SNAPSHOT_SOURCES__: string[];
+
+const imageContext = import.meta.webpackContext("../../../src/components/stories", {
+  recursive: true,
+  regExp: /__screenshots__\/.+\.png$/,
 });
-const sources = Object.keys(import.meta.glob("../../../src/components/**/*.tsx")).filter(
-  (path) => !path.includes("/stories/"),
+const images: Record<string, string> = Object.fromEntries(
+  imageContext.keys().map((key) => {
+    const mod = imageContext(key) as string | { default: string };
+    return [`../../../src/components/stories/${key.replace(/^\.\//, "")}`, typeof mod === "string" ? mod : mod.default];
+  }),
 );
+const sources = __SNAPSHOT_SOURCES__;
 
 interface Snapshot {
   name: string;

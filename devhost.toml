@@ -15,7 +15,7 @@ __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS = "{{ services.storybook.host }}"
 command = [
   "sh",
   "-c",
-  "exec bun ./node_modules/.bin/vite --config scripts/snapshot-gallery/vite.config.ts --port \"$PORT\"",
+  "exec bun ./node_modules/.bin/rsbuild dev --root scripts/snapshot-gallery --config rsbuild.config.ts --port \"$PORT\"",
 ]
 port = "auto"
 bindHost = "127.0.0.1"
