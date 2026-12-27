@@ -297,8 +297,9 @@ function RegionToolExample(props: IImageViewerProps): ReactElement {
 export const NarrowToolbar: Story = {
   args: { defaultZoom: "fit", showZoomControl: true },
   render: (args) => (
-    // A 320 px phone with 16 px gutters leaves 288 px for the toolbar.
-    <div className="flex h-96 w-72 flex-col border border-border">
+    // A 320 px column in a wide window, where the zoom bar keeps its full padding. macOS lays out fractional glyph
+    // widths, which need a few pixels more than Linux.
+    <div className="flex h-96 w-80 flex-col border border-border">
       <ImageViewer
         {...args}
         toolbar={
