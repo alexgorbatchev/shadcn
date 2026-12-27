@@ -506,7 +506,11 @@ export function TreeItem<T>({
                   <div
                     aria-hidden="true"
                     data-slot="tree-item-actions"
-                    className={cn("flex items-center gap-1", faded)}
+                    className={cn(
+                      // A hit area reaches past its icon-xs button by the row's 8px padding and 1px border at most.
+                      "flex items-center gap-1 [--target-large:min(44px,calc(var(--ag-control-h)+14px))]",
+                      faded,
+                    )}
                     onClick={(event) => event.stopPropagation()}
                     onDoubleClick={(event) => event.stopPropagation()}
                     onKeyDown={(event) => event.stopPropagation()}

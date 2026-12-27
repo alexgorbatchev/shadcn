@@ -315,6 +315,8 @@ export const ConstrainedRows: Story = {
     const canvas = within(canvasElement);
     const tree = canvas.getByRole("tree", { name: "Project files" });
     const row = await canvas.findByRole("treeitem", { name: "Source with a very long descriptive name" });
+    // An action's hit area ends at the row's edge, so the tree never scrolls sideways inside a sidebar.
+    await expect(tree.scrollWidth).toBe(tree.clientWidth);
     const count = within(row).getByText("1234", { exact: true });
     // The count describes the row instead of joining its name, and the row action is a pointer target, not a Tab stop.
     await expect(row).toHaveAccessibleDescription("1234 files");
