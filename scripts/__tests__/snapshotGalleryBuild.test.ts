@@ -155,9 +155,14 @@ test("production previews preserve full-frame dimensions and original PNG access
       return width;
     });
     expect(trimmedWidth).toBeLessThan(originalWidth);
-    await page.getByRole("combobox", { name: "Preview", exact: true }).selectOption("frame");
+    const previewControl = page.getByRole("combobox", { name: "Preview", exact: true });
+    await previewControl.click();
+    await page.getByRole("option", { name: "Full frame", exact: true }).click();
     await page.waitForFunction((width) => document.querySelector("canvas")?.width === width, originalWidth);
-    await page.getByRole("combobox", { name: "Preview", exact: true }).selectOption("content");
+    await previewControl.press("Enter");
+    await page.getByRole("option", { name: "Full frame", exact: true }).waitFor();
+    await page.keyboard.press("ArrowUp");
+    await page.keyboard.press("Enter");
     await page.waitForFunction((width) => document.querySelector("canvas")?.width === width, trimmedWidth);
     expect(errors).toEqual([]);
   } finally {

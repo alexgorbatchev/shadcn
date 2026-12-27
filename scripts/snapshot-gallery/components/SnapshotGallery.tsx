@@ -1,6 +1,8 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ReactElement } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
+import { Field, FieldLabel } from "../../../src/components/Field";
+import { OptionSelect } from "../../../src/components/OptionSelect";
 import { SnapshotComponentFilter } from "./SnapshotComponentFilter";
 import { SnapshotThumbnail } from "./SnapshotThumbnail";
 import "../gallery.css";
@@ -39,9 +41,15 @@ const snapshots: Snapshot[] = Object.entries(images)
   })
   .sort((left, right) => left.componentPath.localeCompare(right.componentPath) || left.name.localeCompare(right.name));
 
+const previewOptions = [
+  { value: "content", label: "Trim empty margins" },
+  { value: "frame", label: "Full frame" },
+];
+
 const componentPaths = [...new Set(snapshots.map((snapshot) => snapshot.componentPath))];
 
 export function SnapshotGallery(): ReactElement {
+  const previewId = useId();
   const viewport = useRef<HTMLDivElement>(null);
   const [columns, setColumns] = useState(4);
   const [query, setQuery] = useState("");
@@ -90,16 +98,15 @@ export function SnapshotGallery(): ReactElement {
             {visible.length} / {snapshots.length} snapshots · {groups.size} components · click an image for full size
           </p>
         </div>
-        <label>
-          Preview
-          <select
+        <Field className="w-fit">
+          <FieldLabel htmlFor={previewId}>Preview</FieldLabel>
+          <OptionSelect
+            id={previewId}
+            options={previewOptions}
             value={isTrimmed ? "content" : "frame"}
-            onChange={(event) => setIsTrimmed(event.target.value === "content")}
-          >
-            <option value="content">Trim empty margins</option>
-            <option value="frame">Full frame</option>
-          </select>
-        </label>
+            onValueChange={(value) => setIsTrimmed(value === "content")}
+          />
+        </Field>
         <SnapshotComponentFilter
           paths={componentPaths}
           value={componentPath}

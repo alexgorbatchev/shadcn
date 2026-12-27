@@ -42,8 +42,7 @@ p {
   gap: 4px;
   font-size: 12px;
 }
-.gallery-toolbar > label > input,
-.gallery-toolbar > label > select {
+.gallery-toolbar > label > input {
   width: min(280px, 85vw);
   padding: 8px;
   border: 1px solid var(--border);
