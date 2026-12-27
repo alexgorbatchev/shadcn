@@ -158,35 +158,55 @@ function subscribeToHydration(): () => void {
   return () => {};
 }
 
-/** The element that had focus inside a slot when its old host detached, until the next host attaches the slot. */
-const focusBeforeMove = new WeakMap<HTMLDivElement, HTMLElement>();
+interface ISlotSnapshot {
+  focused: HTMLElement | null;
+  scrolled: { element: Element; left: number; top: number }[];
+}
+
+/** What a slot's panel loses when its old host detaches, until the next host attaches the slot. */
+const snapshotBeforeMove = new WeakMap<HTMLDivElement, ISlotSnapshot>();
+
+function takeSnapshot(slot: HTMLDivElement): ISlotSnapshot {
+  const active = slot.ownerDocument.activeElement;
+  return {
+    focused: active instanceof HTMLElement && slot.contains(active) ? active : null,
+    scrolled: Array.from(slot.querySelectorAll("*"), (element) => ({
+      element,
+      left: element.scrollLeft,
+      top: element.scrollTop,
+    })).filter(({ left, top }) => left !== 0 || top !== 0),
+  };
+}
+
+function restoreSnapshot(slot: HTMLDivElement, { focused, scrolled }: ISlotSnapshot): void {
+  for (const { element, left, top } of scrolled) element.scrollTo({ left, top, behavior: "instant" });
+  const active = slot.ownerDocument.activeElement;
+  if (focused?.isConnected && slot.contains(focused) && (active === null || active === slot.ownerDocument.body))
+    focused.focus({ preventScroll: true });
+}
 
 /**
  * Moves a panel's slot into the current layout without remounting the panel. React removes the old layout, and the
- * slot with it, before the new host attaches, which takes focus from anything inside the slot; the new host returns
- * focus to it unless something else took focus meanwhile.
+ * slot with it, before the new host attaches, which takes focus from anything inside the slot and scrolls it back to
+ * its start. The new host returns the scroll positions, and the focus unless something else took it meanwhile.
  */
 function SlotHost({ slot }: ISlotHostProps): ReactElement {
   const attach = useCallback(
     (host: HTMLDivElement | null) => {
       if (!host) return;
       host.append(slot);
-      const focused = focusBeforeMove.get(slot);
-      focusBeforeMove.delete(slot);
-      if (focused) {
-        const restore = (): void => {
-          const active = slot.ownerDocument.activeElement;
-          if (focused.isConnected && slot.contains(focused) && (active === null || active === slot.ownerDocument.body))
-            focused.focus({ preventScroll: true });
-        };
+      const snapshot = snapshotBeforeMove.get(slot);
+      snapshotBeforeMove.delete(slot);
+      if (snapshot) {
+        const elements = snapshot.scrolled.map(({ element }) => element);
+        if (snapshot.focused) elements.push(snapshot.focused);
         // A split nested in this slot can attach in the same commit while this slot's host is still detached; the
-        // focus returns once the commit has connected it.
-        if (focused.isConnected) restore();
-        else queueMicrotask(restore);
+        // panel's state returns once the commit has connected it.
+        if (elements.every((element) => element.isConnected)) restoreSnapshot(slot, snapshot);
+        else queueMicrotask(() => restoreSnapshot(slot, snapshot));
       }
       return () => {
-        const current = slot.ownerDocument.activeElement;
-        if (current instanceof HTMLElement && slot.contains(current)) focusBeforeMove.set(slot, current);
+        snapshotBeforeMove.set(slot, takeSnapshot(slot));
       };
     },
     [slot],

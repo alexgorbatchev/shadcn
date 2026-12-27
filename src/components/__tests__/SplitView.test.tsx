@@ -140,6 +140,55 @@ test.each([
   await expect.element(focused).toHaveFocus();
 });
 
+test("focus and scroll positions in both panels stay when the viewport crosses the wide breakpoint and back", async () => {
+  onTestFinished(() => localStorage.removeItem("react-resizable-panels:native-breakpoint-scroll"));
+  await page.viewport(1280, 600);
+  await render(
+    <ThemeProvider forcedTheme="dark">
+      <DensityProvider density="comfortable">
+        <div className="h-dvh">
+          <SplitView
+            layout="fill"
+            storageKey="native-breakpoint-scroll"
+            sidebarLabel="Navigation"
+            contentLabel="Content"
+            resizeLabel="Resize navigation"
+            sidebar={<div className="h-[2000px]">Long navigation</div>}
+          >
+            <div data-testid="reader" className="min-h-0 flex-1 overflow-auto scroll-smooth">
+              <div className="h-[3000px] w-[3000px] pt-[450px]">
+                <Input aria-label="Reply" className="ms-60 w-40" />
+              </div>
+            </div>
+          </SplitView>
+        </div>
+      </DensityProvider>
+    </ThemeProvider>,
+  );
+  const handle = page.getByRole("separator", { name: "Resize navigation" });
+  const sidebar = page.getByRole("complementary", { name: "Navigation" }).element();
+  const reader = page.getByTestId("reader").element();
+  const reply = page.getByRole("textbox", { name: "Reply" });
+  reply.element().focus({ preventScroll: true });
+  sidebar.scrollTo({ top: 300, behavior: "instant" });
+  reader.scrollTo({ top: 400, left: 200, behavior: "instant" });
+  const getState = (): object => ({
+    sidebar: sidebar.scrollTop,
+    reader: [reader.scrollLeft, reader.scrollTop],
+    isFocused: document.activeElement === reply.element(),
+  });
+  const before = { sidebar: 300, reader: [200, 400], isFocused: true };
+  expect(getState()).toEqual(before);
+
+  await page.viewport(390, 600);
+  await expect.element(handle).not.toBeInTheDocument();
+  expect(getState()).toEqual(before);
+
+  await page.viewport(1280, 600);
+  await expect.element(handle).toBeInTheDocument();
+  expect(getState()).toEqual(before);
+});
+
 test("focus inside a nested split view stays when both cross the wide breakpoint", async () => {
   const storageKey = "native-nested-breakpoint-focus";
   onTestFinished(() => {
