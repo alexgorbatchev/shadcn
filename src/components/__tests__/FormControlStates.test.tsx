@@ -576,6 +576,8 @@ test("an ordered list's padding holds its widest expected marker", async () => {
     item.append(marker);
     const width = marker.getBoundingClientRect().width;
     marker.remove();
-    expect(item.getBoundingClientRect().left - list.getBoundingClientRect().left).toBeGreaterThanOrEqual(width);
+    // Layout rounds each length to 1/64px, so equal widths can differ by one step.
+    const padding = item.getBoundingClientRect().left - list.getBoundingClientRect().left;
+    expect(padding).toBeGreaterThanOrEqual(width - 1 / 64);
   }
 });

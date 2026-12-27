@@ -88,7 +88,8 @@ test("high-priority Toast supports native keyboard entry and dismissal", async (
 });
 
 test("a short toast description fits beside its close button on a phone", async () => {
-  await page.viewport(316, 568);
+  // The narrowest common phone. macOS lays out fractional glyph widths, which need 3px more than Linux.
+  await page.viewport(320, 568);
   const manager = createToastManager();
   const screen = await render(
     <DensityProvider density="touch">
