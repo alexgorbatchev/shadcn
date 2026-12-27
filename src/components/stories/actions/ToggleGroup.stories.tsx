@@ -22,6 +22,7 @@ const meta: Meta<typeof ToggleGroup> = {
     orientation: { control: "select", options: ["horizontal", "vertical"] },
     spacing: { control: "number" },
     layout: { control: "select", options: ["content", "fill"] },
+    itemPadding: { control: "select", options: ["default", "tight"] },
   },
   render: (args) => (
     <ToggleGroup {...args}>
@@ -272,6 +273,31 @@ export const FillLongLabel: Story = {
     await expect(label.left - long.getBoundingClientRect().left).toBeGreaterThanOrEqual(padding - 0.5);
     const group = long.closest<HTMLElement>('[data-slot="toggle-group"]')!;
     await expect(long.getBoundingClientRect().right).toBeCloseTo(group.getBoundingClientRect().right, 0);
+  },
+};
+/** Tight item padding keeps short labels inside a parent that the usual padding overflows. */
+export const FillTightPadding: Story = {
+  args: { layout: "fill", itemPadding: "tight", spacing: 0, variant: "outline", size: "sm", defaultValue: ["4"] },
+  render: (args) => (
+    <div style={{ width: 125 }}>
+      <ToggleGroup {...args}>
+        {["1", "4", "8", "16", "32"].map((step) => (
+          <ToggleGroupItem key={step} value={step}>
+            {step}
+          </ToggleGroupItem>
+        ))}
+      </ToggleGroup>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const items = within(canvasElement).getAllByRole("button");
+    const group = items[0]!.closest<HTMLElement>('[data-slot="toggle-group"]')!.getBoundingClientRect();
+    await expect(items.at(-1)!.getBoundingClientRect().right).toBeLessThanOrEqual(group.right + 0.5);
+    for (const item of items) {
+      const label = item.firstElementChild!.getBoundingClientRect();
+      await expect(label.left).toBeGreaterThanOrEqual(item.getBoundingClientRect().left);
+      await expect(label.right).toBeLessThanOrEqual(item.getBoundingClientRect().right);
+    }
   },
 };
 export const FillVertical: Story = {

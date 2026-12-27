@@ -31,6 +31,8 @@ interface IToggleGroupLayout {
   spacing?: number;
   /** Fill the parent width and distribute horizontal items equally. An item with a longer label takes the width it needs. */
   layout?: "content" | "fill";
+  /** The inline padding of each item. Use `tight` for short labels in a narrow parent that the usual padding overflows. */
+  itemPadding?: "default" | "tight";
 }
 
 export function ToggleGroup({
@@ -41,6 +43,7 @@ export function ToggleGroup({
   size,
   spacing = 2,
   layout = "content",
+  itemPadding = "default",
   orientation = "horizontal",
   children,
   style,
@@ -88,7 +91,9 @@ export function ToggleGroup({
         trackedOnValueChange(value, details);
       }}
     >
-      <ToggleGroupContext.Provider value={{ variant, size, spacing, layout }}>{children}</ToggleGroupContext.Provider>
+      <ToggleGroupContext.Provider value={{ variant, size, spacing, layout, itemPadding }}>
+        {children}
+      </ToggleGroupContext.Provider>
     </ToggleGroupPrimitive>
   );
 }
@@ -114,6 +119,7 @@ export function ToggleGroupItem({
           "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none focus:relative focus:z-10 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:first:rounded-s-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:first:rounded-t-sm group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:last:rounded-e-sm group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:last:rounded-b-sm aria-pressed:z-1 group-data-[orientation=horizontal]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-ms-px group-data-[orientation=vertical]/toggle-group:data-[spacing=0]:data-[variant=outline]:not-first:-mt-px",
           toggleVariants({ variant: context.variant ?? variant, size: context.size ?? size }),
           context.layout === "fill" && "min-w-0",
+          context.itemPadding === "tight" && "px-1 has-data-[icon=inline-end]:pe-1 has-data-[icon=inline-start]:ps-1",
           typeof className === "function" ? className(state) : className,
         )
       }
