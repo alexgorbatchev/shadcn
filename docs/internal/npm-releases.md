@@ -61,7 +61,7 @@ The result must be `12.2.3`. Update the workflow pin and these local commands to
 
 ## Release procedure
 
-1. Set the intended version in `package.json`. Run `just setup` to install locked dependencies and the Chromium and WebKit binaries. On a fresh Linux host, install their system dependencies with `bun run playwright install-deps chromium webkit`. Verify the npm version as above.
+1. Set the intended version in `package.json`. Run `just setup` to install locked dependencies and the test browsers. On a fresh Linux host, install their system dependencies with `bun run playwright install-deps`. Verify the npm version as above.
 2. Run the required local checks and dry run. Stop on any failure:
 
    ```sh
