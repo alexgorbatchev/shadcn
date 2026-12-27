@@ -1,5 +1,6 @@
 import type { IDensityProps } from "../density/types.js";
-import type { ComponentProps, ReactElement } from "react";
+import { use, type ComponentProps, type ReactElement } from "react";
+import { ButtonGroupOrientationContext } from "./ButtonGroupOrientationContext.js";
 import { ButtonSizeContext } from "./ButtonSizeContext.js";
 import type { ButtonSize } from "./buttonSize.js";
 import { mergeProps } from "@base-ui/react/merge-props";
@@ -53,14 +54,16 @@ function ButtonGroup({
   ...props
 }: ButtonGroupProps): ReactElement {
   const group = (
-    <div
-      role="group"
-      data-density={density}
-      data-slot="button-group"
-      data-orientation={orientation}
-      className={cn(buttonGroupVariants({ orientation, layout }), className)}
-      {...props}
-    />
+    <ButtonGroupOrientationContext value={orientation ?? "horizontal"}>
+      <div
+        role="group"
+        data-density={density}
+        data-slot="button-group"
+        data-orientation={orientation}
+        className={cn(buttonGroupVariants({ orientation, layout }), className)}
+        {...props}
+      />
+    </ButtonGroupOrientationContext>
   );
   return size ? <ButtonSizeContext value={size}>{group}</ButtonSizeContext> : group;
 }
@@ -91,14 +94,15 @@ function ButtonGroupText({ density, className, render, children, ...props }: But
 function ButtonGroupSeparator({
   density,
   className,
-  orientation = "vertical",
+  orientation,
   ...props
 }: ComponentProps<typeof Separator>): ReactElement {
+  const groupOrientation = use(ButtonGroupOrientationContext);
   return (
     <Separator
       data-density={density}
       data-slot="button-group-separator"
-      orientation={orientation}
+      orientation={orientation ?? (groupOrientation === "vertical" ? "horizontal" : "vertical")}
       className={(state) =>
         cn(
           "relative self-stretch bg-input data-[orientation=horizontal]:mx-px data-[orientation=horizontal]:w-auto data-[orientation=vertical]:my-px data-[orientation=vertical]:h-auto",
