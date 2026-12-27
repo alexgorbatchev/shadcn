@@ -919,7 +919,7 @@ export const ParagraphsShareTextWidthOnPhone: Story = {
       <AlertTitle>Recognition is not set up</AlertTitle>
       <AlertDescription>
         <p>{wrappingDescription}</p>
-        <p>Set the provider and its credentials on the server.</p>
+        <p>Set the provider and its credentials on the server, then restart it.</p>
       </AlertDescription>
     </Alert>
   ),

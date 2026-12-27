@@ -283,7 +283,10 @@ export const WeekNumbers: Story = {
     await expect(weekday.getBoundingClientRect().width).toBeCloseTo(date.getBoundingClientRect().width, 0);
     const weekText = getTextBounds(canvas.getByRole("rowheader", { name: "Week 41" }));
     const dayText = getTextBounds(date);
-    await expect(weekText.top + weekText.height / 2).toBeCloseTo(dayText.top + dayText.height / 2, 0);
+    // The two text sizes round to whole pixels on their own, by up to half a pixel each.
+    await expect(Math.abs(weekText.top + weekText.height / 2 - (dayText.top + dayText.height / 2))).toBeLessThanOrEqual(
+      1,
+    );
     await Default.play?.(context);
   },
 };
@@ -301,7 +304,10 @@ export const RightToLeftWeekNumbers: Story = {
     await expect(canvas.getByRole("rowheader", { name: "Week 40" })).toBeVisible();
     const weekText = getTextBounds(canvas.getByRole("rowheader", { name: "Week 41" }));
     const dayText = getTextBounds(canvas.getByRole("button", { name: "Sunday, October 4th, 2026" }));
-    await expect(weekText.top + weekText.height / 2).toBeCloseTo(dayText.top + dayText.height / 2, 0);
+    // The two text sizes round to whole pixels on their own, by up to half a pixel each.
+    await expect(Math.abs(weekText.top + weekText.height / 2 - (dayText.top + dayText.height / 2))).toBeLessThanOrEqual(
+      1,
+    );
     await RightToLeft.play?.(context);
   },
 };
