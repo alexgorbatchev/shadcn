@@ -41,7 +41,6 @@ Load the owning guide before modifying or operating the affected subsystem:
 - Coverage gate: `just test-coverage` (Storybook and native browser, hook, and utility tests; 90% statements, branches, functions, and lines across runtime source)
 - Build package: `just build`
 - Generate LLM documentation: `just llm-docs` (writes root `llms.txt`, setup instructions, and Storybook reference pages under `llms/`)
-- Inspect a local archive: `just pack` (builds, then npm writes to `.tmp/packs/`)
 - Package commit: `just package-commit` (from a clean revision already on `origin/main`; builds, pushes the files npm would publish to the `package` branch, and prints the SHA that the owner's projects install)
 - Publish: `just publish` (builds, then invokes `npm publish` directly; accepts npm options, including `--dry-run`; use the release workflow for publication)
 

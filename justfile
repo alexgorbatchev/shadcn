@@ -14,10 +14,6 @@ storybook *args: llm-docs
 build:
     bun scripts/runValidation.ts bun scripts/build.ts
 
-pack *args: build
-    mkdir -p .tmp/packs
-    bun scripts/runValidation.ts npm pack --pack-destination .tmp/packs "$@"
-
 # Build before npm creates the archive, including publish --dry-run
 publish *args: build
     bun scripts/runValidation.ts npm publish "$@"

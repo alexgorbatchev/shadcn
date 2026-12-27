@@ -51,7 +51,7 @@ Review the dry-run file listing before publishing. This first publication is a s
 
 Use npm 12.2.3 for local archive qualification and publication, matching the explicit version installed by `.github/workflows/npm-release.yml`. The workflow runs Node 24; npm 12.2.3 supports Node `^22.22.2 || ^24.15.0 || >=26.0.0`. Bun remains pinned by `package.json` for dependency installation, builds, and tests.
 
-The commands below use [npm exec](https://docs.npmjs.com/cli/v11/commands/npm-exec/) to select the exact npm package without replacing the global client. It caches the requested package and puts its executable on the child process's `PATH`, including nested `npm pack` calls in `just check` and `just pack`, and `npm publish` in `just publish`. Verify the selected version before qualifying a release:
+The commands below use [npm exec](https://docs.npmjs.com/cli/v11/commands/npm-exec/) to select the exact npm package without replacing the global client. It caches the requested package and puts its executable on the child process's `PATH`, including nested `npm pack` calls in `just check`, and `npm publish` in `just publish`. Verify the selected version before qualifying a release:
 
 ```sh
 npm exec --yes --package=npm@12.2.3 -- npm --version
@@ -71,7 +71,7 @@ The result must be `12.2.3`. Update the workflow pin and these local commands to
    npm exec --yes --package=npm@12.2.3 -- just publish --dry-run
    ```
 
-3. Inspect the dry-run file listing before publishing. Confirm the public export targets, executable prototype CLI, generated documentation, licenses, and templates are present, and project patch files and transient artifacts are absent. npm also checks the registry during the dry run and rejects an already-published version; qualify the intended unpublished version. When an archive is needed for inspection, including inspection of an already-published source version, use `npm exec --yes --package=npm@12.2.3 -- just pack`; it writes to `.tmp/packs/` and does not certify publication eligibility.
+3. Inspect the dry-run file listing before publishing. Confirm the public export targets, executable prototype CLI, generated documentation, licenses, and templates are present, and project patch files and transient artifacts are absent. npm also checks the registry during the dry run and rejects an already-published version; qualify the intended unpublished version.
 4. Commit and push the package and workflow. Inspect outgoing content for private internal domains as required by project policy.
 5. Create a tag exactly matching `v` plus the package version, such as `v0.0.2`. Publish a GitHub Release for that tag. The tagged commit must contain the workflow and version change.
 6. Mark versions containing a prerelease suffix, such as `0.0.3-beta.1`, as GitHub prereleases. Prereleases publish to npm's `next` tag; stable releases publish to `latest`.
