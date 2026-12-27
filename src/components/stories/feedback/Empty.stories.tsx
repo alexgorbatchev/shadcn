@@ -45,7 +45,6 @@ export const WithoutIcon: Story = {
   render: (args) => (
     <Empty {...args}>
       <EmptyHeader>
-        <EmptyMedia>0</EmptyMedia>
         <EmptyTitle>No matches</EmptyTitle>
         <EmptyDescription>Try a different search.</EmptyDescription>
       </EmptyHeader>

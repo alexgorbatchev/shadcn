@@ -11,6 +11,7 @@ import { Button } from "../../Button";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
 import { InputOTP, InputOTPGroup, InputOTPSeparator, InputOTPSlot } from "../../input-otp/InputOTP";
+import { cn } from "../../../utils/cn";
 
 type InputOTPStoryProps = Omit<ComponentProps<typeof InputOTP>, "render"> & { render?: undefined };
 const meta: Meta<InputOTPStoryProps> = {
@@ -212,8 +213,16 @@ export const RenderCallback: Story = {
       render={({ slots }) => (
         <div className="flex gap-control-gap">
           {slots.map((slot, index) => (
-            <span key={index} aria-hidden="true">
-              {slot.char}
+            <span
+              key={index}
+              aria-hidden="true"
+              className={cn(
+                "flex size-control items-center justify-center rounded-sm border border-input",
+                slot.isActive && "border-focus",
+              )}
+            >
+              {slot.char ?? slot.placeholderChar}
+              {slot.hasFakeCaret && <span className="h-4 w-px bg-foreground" />}
             </span>
           ))}
         </div>
@@ -323,6 +332,7 @@ export const Form: Story = {
     const inputRef = useRef<HTMLInputElement>(null);
     return (
       <form
+        className="flex flex-col items-start gap-4"
         aria-label="Verify login"
         onSubmit={(event) => {
           event.preventDefault();

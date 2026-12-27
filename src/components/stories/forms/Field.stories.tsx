@@ -679,6 +679,7 @@ function ReportForm(): ReactElement {
   });
   return (
     <form
+      className="flex flex-col gap-4"
       aria-label="Bug report"
       noValidate
       onSubmit={form.handleSubmit((values) => setResult(JSON.stringify(values)))}

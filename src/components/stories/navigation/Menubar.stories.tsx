@@ -286,7 +286,7 @@ export const WithIcons: Story = {
   render: function Render(args) {
     const [action, setAction] = useState("No action");
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <Menubar {...args} aria-label="File commands">
           <MenubarMenu>
             <MenubarTrigger>File</MenubarTrigger>
@@ -318,7 +318,7 @@ export const WithIcons: Story = {
           </MenubarMenu>
         </Menubar>
         <output aria-label="File command">{action}</output>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {

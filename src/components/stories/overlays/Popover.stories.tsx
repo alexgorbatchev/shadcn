@@ -110,8 +110,8 @@ export const NativeCallbacks: Story = {
         Callback popup
       </PopoverTrigger>
       <PopoverContent className={(state) => (state.open ? "min-w-[min(20rem,calc(100vw-2rem))]" : "min-w-0")}>
-        <PopoverTitle className={() => "h-12"}>Callback title</PopoverTitle>
-        <PopoverDescription className={() => "min-h-10"}>Callback description</PopoverDescription>
+        <PopoverTitle className={() => "text-lg"}>Callback title</PopoverTitle>
+        <PopoverDescription className={() => "italic"}>Callback description</PopoverDescription>
       </PopoverContent>
     </Popover>
   ),
@@ -121,10 +121,10 @@ export const NativeCallbacks: Story = {
     await expect
       .soft(dialog.getBoundingClientRect().width)
       .toBeGreaterThanOrEqual(Math.min(320, window.innerWidth - 32));
-    await expect
-      .soft(within(dialog).getByRole("heading", { name: "Callback title" }).getBoundingClientRect().height)
-      .toBe(48);
-    await expect.soft(within(dialog).getByText("Callback description").getBoundingClientRect().height).toBe(40);
+    const title = getComputedStyle(within(dialog).getByRole("heading", { name: "Callback title" }));
+    const description = getComputedStyle(within(dialog).getByText("Callback description"));
+    await expect.soft(Number.parseFloat(title.fontSize)).toBeGreaterThan(Number.parseFloat(description.fontSize));
+    await expect.soft(description.fontStyle).toBe("italic");
   },
 };
 
@@ -367,7 +367,7 @@ function DimensionsFormExample({ direction = "ltr", onOpenChange, ...args }: Dim
               onSubmit={(event) => {
                 event.preventDefault();
                 const data = new FormData(event.currentTarget);
-                setSaved(JSON.stringify(Object.fromEntries(data)));
+                setSaved(`Saved: ${String(data.get("width"))} × ${String(data.get("height"))} px`);
                 setIsOpen(false);
               }}
             >
@@ -419,9 +419,7 @@ export const NativeForm: Story = {
     await userEvent.type(width, "240");
     await userEvent.keyboard("{Enter}");
     await waitFor(() => expect(popup).not.toBeInTheDocument());
-    await expect(canvas.getByRole("status", { name: "Saved dimensions" })).toHaveTextContent(
-      '{"width":"240","height":"25"}',
-    );
+    await expect(canvas.getByRole("status", { name: "Saved dimensions" })).toHaveTextContent("Saved: 240 × 25 px");
     await waitFor(() => expect(trigger).toHaveFocus());
   },
 };

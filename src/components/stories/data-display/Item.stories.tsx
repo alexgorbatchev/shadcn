@@ -100,7 +100,7 @@ function DocumentItems({ args, isRtl = false }: { args: ComponentProps<typeof It
       </Item>
       <ItemSeparator />
       <div role="listitem">
-        <Item render={<a href="#archive" />}>
+        <Item {...args} render={<a href="#archive" />}>
           <ItemContent>
             <ItemTitle>{copy.archive}</ItemTitle>
             <ItemDescription>{copy.archiveDescription}</ItemDescription>

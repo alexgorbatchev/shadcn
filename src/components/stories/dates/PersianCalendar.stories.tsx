@@ -20,7 +20,7 @@ const meta: Meta<PersianCalendarStoryProps> = {
   render: function Render(args) {
     const [date, setDate] = useState<Date | undefined>(new Date(2026, 9, 8));
     return (
-      <div>
+      <div className="flex flex-col items-start gap-4">
         <PersianCalendar {...args} mode="single" selected={date} onSelect={setDate} />
         <output aria-label="Gregorian selection">{date?.toLocaleDateString("en-CA")}</output>
       </div>
@@ -91,7 +91,7 @@ export const Range: Story = {
   render: function Render(args) {
     const [range, setRange] = useState<DateRange | undefined>();
     return (
-      <div>
+      <div className="flex flex-col items-start gap-4">
         <PersianCalendar {...args} mode="range" selected={range} onSelect={setRange} />
         <output aria-label="Gregorian range">
           {range?.from?.toLocaleDateString("en-CA")} – {range?.to?.toLocaleDateString("en-CA")}

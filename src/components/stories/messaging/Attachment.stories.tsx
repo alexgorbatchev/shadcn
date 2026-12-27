@@ -171,7 +171,7 @@ export const Vertical: Story = {
 function PreviewAttachment(): ReactElement {
   const [removeCount, setRemoveCount] = useState(0);
   return (
-    <form onSubmit={(event) => event.preventDefault()}>
+    <form onSubmit={(event) => event.preventDefault()} className="flex flex-col items-start gap-4">
       <Dialog>
         <Attachment>
           <AttachmentTrigger render={<DialogTrigger />} aria-label="Preview review.pdf" />

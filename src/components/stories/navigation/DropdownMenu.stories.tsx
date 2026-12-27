@@ -123,11 +123,13 @@ function NotificationMenu({ hasIcons = false }: IconMenuProps): ReactElement {
         </DropdownMenuContent>
       </DropdownMenu>
       <output className="block max-w-full min-w-0 wrap-anywhere" aria-label="Notification preferences" dir="ltr">
-        {JSON.stringify({ email, sms, push })}
+        Email {email ? "on" : "off"}, SMS {sms ? "on" : "off"}, push {push ? "on" : "off"}
       </output>
     </div>
   );
 }
+
+const paymentLabels: Record<string, string> = { card: "credit card", wallet: "wallet", bank: "bank transfer" };
 
 function PaymentMenu({ hasIcons = false }: IconMenuProps): ReactElement {
   const [payment, setPayment] = useState("card");
@@ -155,7 +157,7 @@ function PaymentMenu({ hasIcons = false }: IconMenuProps): ReactElement {
           </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
-      <output aria-label="Payment method">{payment}</output>
+      <output aria-label="Payment method">Pay by {paymentLabels[payment]}</output>
     </div>
   );
 }
@@ -176,7 +178,7 @@ async function exerciseNotifications(canvasElement: HTMLElement): Promise<void> 
   await userEvent.keyboard("{Escape}");
   await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
   await expect(canvas.getByRole("status", { name: "Notification preferences" })).toHaveTextContent(
-    '{"email":false,"sms":true,"push":true}',
+    "Email off, SMS on, push on",
   );
   await userEvent.click(trigger);
   await expect(await body.findByRole("menuitemcheckbox", { name: "SMS notifications" })).toHaveAttribute(
@@ -199,7 +201,7 @@ async function exercisePayment(canvasElement: HTMLElement): Promise<void> {
   await expect(body.getByRole("menuitemradio", { name: "Credit card" })).toHaveAttribute("aria-checked", "false");
   await userEvent.keyboard("{Escape}");
   await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
-  await expect(canvas.getByRole("status", { name: "Payment method" })).toHaveTextContent("bank");
+  await expect(canvas.getByRole("status", { name: "Payment method" })).toHaveTextContent("Pay by bank transfer");
   await expect(trigger).toHaveFocus();
 }
 
@@ -859,7 +861,7 @@ export const Descriptions: Story = {
   render: function Render() {
     const [action, setAction] = useState("None");
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <DropdownMenu>
           <DropdownMenuTrigger render={<Button variant="outline" />}>
             <MenuIcon data-icon="inline-start" />
@@ -883,7 +885,7 @@ export const Descriptions: Story = {
           </DropdownMenuContent>
         </DropdownMenu>
         <output aria-label="Menu action">{action}</output>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {

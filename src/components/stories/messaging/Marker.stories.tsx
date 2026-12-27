@@ -195,9 +195,7 @@ function StatusExample() {
   return (
     <div className="flex flex-col gap-4">
       <Marker role="status">
-        <MarkerIcon>
-          <Spinner />
-        </MarkerIcon>
+        <MarkerIcon>{isRunning ? <Spinner /> : <CheckIcon />}</MarkerIcon>
         <MarkerContent>{isRunning ? "Checking the logs…" : "Logs checked"}</MarkerContent>
       </Marker>
       <Button onClick={() => setIsRunning(false)}>
@@ -214,6 +212,7 @@ export const Status: Story = {
     await expect(canvas.getByRole("status")).toHaveTextContent("Checking the logs…");
     await userEvent.click(canvas.getByRole("button", { name: "Finish check" }));
     await expect(canvas.getByRole("status")).toHaveTextContent("Logs checked");
+    await expect(canvasElement.querySelector("[data-slot=spinner]")).toBeNull();
   },
 };
 export const Link: Story = {

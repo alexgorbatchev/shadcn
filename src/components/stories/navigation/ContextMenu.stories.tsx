@@ -154,9 +154,9 @@ export const Default: Story = {
             </ContextMenuSub>
           </ContextMenuContent>
         </ContextMenu>
-        <output aria-label="Project action">{action}</output>
-        <output aria-label="Details enabled">{String(checked)}</output>
-        <output aria-label="Sort order">{sort}</output>
+        <output aria-label="Project action">Last action: {action}</output>
+        <output aria-label="Details enabled">Details: {checked ? "shown" : "hidden"}</output>
+        <output aria-label="Sort order">Sorted by {sort}</output>
       </div>
     );
   },
@@ -174,7 +174,7 @@ export const Default: Story = {
     );
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(body.queryByRole("menu")).not.toBeInTheDocument());
-    await expect(canvas.getByRole("status", { name: "Details enabled" })).toHaveTextContent("true");
+    await expect(canvas.getByRole("status", { name: "Details enabled" })).toHaveTextContent("shown");
     await userEvent.pointer({ target: trigger, keys: "[MouseRight]" });
     await userEvent.click(await body.findByRole("menuitemradio", { name: "Sort by date" }));
     await userEvent.keyboard("{Escape}");

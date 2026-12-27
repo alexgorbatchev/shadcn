@@ -235,7 +235,7 @@ export const BothDirections: Story = {
 export const NoOverflow: Story = {
   render: () => (
     <ScrollArea aria-label="Short release history" className="h-48 w-64 border border-border">
-      <p>Release 1</p>
+      <p className="p-panel">Release 1</p>
     </ScrollArea>
   ),
   play: async ({ canvasElement }) => {
@@ -254,7 +254,7 @@ export const KeepMounted: Story = {
       className="h-48 w-64 border border-border"
       scrollbars={<ScrollBar keepMounted />}
     >
-      <p>Release 1</p>
+      <p className="p-panel">Release 1</p>
     </ScrollArea>
   ),
   play: async ({ canvasElement }) => {

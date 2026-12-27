@@ -292,6 +292,7 @@ export const InlineSearch: Story = {
     const [query, setQuery] = useState("");
     return (
       <form
+        className="flex flex-col gap-4"
         aria-label="Project search"
         onSubmit={(event) => {
           event.preventDefault();

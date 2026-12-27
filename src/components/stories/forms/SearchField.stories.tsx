@@ -11,10 +11,10 @@ const meta: Meta<typeof SearchField> = {
   render: function Render({ value: initialValue, ...args }) {
     const [value, setValue] = useState(initialValue);
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <SearchField {...args} value={value} onValueChange={setValue} />
         <output aria-label="Query">{value}</output>
-      </>
+      </div>
     );
   },
 };

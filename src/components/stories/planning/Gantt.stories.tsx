@@ -174,7 +174,7 @@ export const DaylightSaving: Story = {
       { id: "dst", title: "DST task", start: new Date("2026-03-07T17:00:00Z"), end: new Date("2026-03-08T16:00:00Z") },
     ]);
     return (
-      <>
+      <div className="flex flex-col gap-4">
         <Gantt
           label="DST plan"
           tasks={value}
@@ -185,7 +185,7 @@ export const DaylightSaving: Story = {
           onTaskChange={(task) => setValue([task])}
         />
         <output aria-label="Start instant">{value[0]?.start.toISOString()}</output>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement, userEvent }) => {

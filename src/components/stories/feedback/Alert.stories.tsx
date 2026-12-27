@@ -44,9 +44,16 @@ export const Default: Story = {
 };
 export const Destructive: Story = {
   args: { variant: "destructive" },
+  render: (args) => (
+    <Alert {...args}>
+      <CircleAlertIcon />
+      <AlertTitle>Changes not saved</AlertTitle>
+      <AlertDescription>The connection dropped. Try again.</AlertDescription>
+    </Alert>
+  ),
   play: async ({ canvasElement }) => {
     const alert = within(canvasElement).getByRole("alert");
-    await expect(alert).toHaveTextContent("Changes savedYour project is up to date.");
+    await expect(alert).toHaveTextContent("Changes not savedThe connection dropped. Try again.");
     const style = getComputedStyle(alert);
     await expect(style.backgroundColor).not.toBe("rgba(0, 0, 0, 0)");
     await expect(style.borderTopColor).not.toBe("rgba(0, 0, 0, 0)");

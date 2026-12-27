@@ -559,7 +559,7 @@ export const MultipleChoice: Story = {
     function Example(): ReactElement {
       const [value, setValue] = useState<string[]>([]);
       return (
-        <div className="w-96">
+        <div className="w-96 flex flex-col gap-4">
           <OptionCheckboxGroup aria-label="Projects" value={value} onValueChange={setValue}>
             <OptionCheckboxCard value="web" label="Web" description="The customer site." />
             <OptionCheckboxCard value="api" label="API" description="Public endpoints." recommended />

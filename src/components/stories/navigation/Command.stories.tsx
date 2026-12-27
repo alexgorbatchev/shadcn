@@ -236,7 +236,7 @@ export const CheckedItem: Story = {
   render: function Render() {
     const [selection, setSelection] = useState("calendar");
     return (
-      <div className="w-80">
+      <div className="w-80 flex flex-col gap-4">
         <Command label="Choose a destination">
           <CommandInput aria-label="Find destination" />
           <CommandList label="Destinations">
@@ -367,7 +367,7 @@ export const Groups: Story = {
     const [isOpen, setOpen] = useState(false),
       [action, setAction] = useState("None");
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <Button onClick={() => setOpen(true)}>
           <ExternalLinkIcon data-icon="inline-start" />
           Open grouped commands
@@ -394,7 +394,7 @@ export const Groups: Story = {
           </Command>
         </CommandDialog>
         <output aria-label="Grouped command">{action}</output>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -423,7 +423,7 @@ export const Scrollable: Story = {
     const [isOpen, setOpen] = useState(false),
       [action, setAction] = useState("None");
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <Button onClick={() => setOpen(true)}>
           <ExternalLinkIcon data-icon="inline-start" />
           Open project commands
@@ -444,7 +444,7 @@ export const Scrollable: Story = {
           </Command>
         </CommandDialog>
         <output aria-label="Project command">{action}</output>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {

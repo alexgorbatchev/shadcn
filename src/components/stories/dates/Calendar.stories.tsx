@@ -66,7 +66,7 @@ export const Range: Story = {
   render: function Render() {
     const [range, setRange] = useState<DateRange | undefined>();
     return (
-      <div>
+      <div className="flex flex-col items-start gap-4">
         <Calendar
           mode="range"
           defaultMonth={new Date(2026, 9)}
@@ -124,7 +124,7 @@ export const Multiple: Story = {
   render: function Render() {
     const [dates, setDates] = useState<Date[] | undefined>([]);
     return (
-      <div>
+      <div className="flex flex-col items-start gap-4">
         <Calendar
           mode="multiple"
           defaultMonth={new Date(2026, 9)}

@@ -31,6 +31,7 @@ import { Input } from "../../Input";
 import { Button } from "../../Button";
 import { getOffsetFromFirstLine } from "../geometry";
 import { CarouselGalleryExample } from "../helpers";
+import { cn } from "../../../utils/cn";
 
 const meta: Meta<typeof Carousel> = {
   title: "@alexgorbatchev/shadcn/components/data-display/Carousel",
@@ -51,7 +52,7 @@ const meta: Meta<typeof Carousel> = {
       };
     }, [api]);
     return (
-      <div className="flex flex-col gap-panel p-12">
+      <div className={cn("flex flex-col p-12", args.orientation === "vertical" ? "gap-12" : "gap-panel")}>
         <Carousel {...args} setApi={setApi} className="w-64 max-w-full">
           <CarouselContent className={args.orientation === "vertical" ? "h-48" : undefined}>
             {Array.from({ length: 3 }, (_, index) => (

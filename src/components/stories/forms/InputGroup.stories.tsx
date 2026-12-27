@@ -71,7 +71,7 @@ export const Search: Story = {
 /** The group draws the field: its control paints no fill of its own over the group's border, in either theme. */
 export const ControlFill: Story = {
   render: (args) => (
-    <>
+    <div className="flex flex-col gap-4">
       <InputGroup {...args} aria-label="Project search">
         <InputGroupInput aria-label="Search" />
         <InputGroupAddon align="inline-end">
@@ -83,7 +83,7 @@ export const ControlFill: Story = {
       <InputGroup {...args} aria-label="Project notes">
         <InputGroupTextarea aria-label="Notes" />
       </InputGroup>
-    </>
+    </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

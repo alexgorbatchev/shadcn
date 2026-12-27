@@ -51,6 +51,9 @@ export const Pressed: Story = {
     await expect(button).toHaveAttribute("aria-pressed", "true");
     await userEvent.click(button);
     await expect(button).toHaveAttribute("aria-pressed", "false");
+    // Ends in the state the story shows.
+    await userEvent.click(button);
+    await expect(button).toHaveAttribute("aria-pressed", "true");
   },
 };
 export const Disabled: Story = {

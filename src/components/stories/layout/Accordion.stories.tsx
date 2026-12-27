@@ -205,21 +205,23 @@ export const Controlled: Story = {
   render: function Render(args) {
     const [value, setValue] = useState<string[]>([]);
     return (
-      <Accordion {...args} value={value} onValueChange={setValue}>
-        <AccordionItem value="details">
-          <AccordionTrigger>Details</AccordionTrigger>
-          <AccordionContent>More details.</AccordionContent>
-        </AccordionItem>
-        <output aria-label="Expanded sections">{JSON.stringify(value)}</output>
-      </Accordion>
+      <div className="flex flex-col gap-4">
+        <Accordion {...args} value={value} onValueChange={setValue}>
+          <AccordionItem value="details">
+            <AccordionTrigger>Details</AccordionTrigger>
+            <AccordionContent>More details.</AccordionContent>
+          </AccordionItem>
+        </Accordion>
+        <output aria-label="Expanded sections">Expanded: {value.join(", ") || "none"}</output>
+      </div>
     );
   },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("button", { name: "Details" }));
-    await expect(canvas.getByRole("status", { name: "Expanded sections" })).toHaveTextContent('["details"]');
+    await expect(canvas.getByRole("status", { name: "Expanded sections" })).toHaveTextContent("Expanded: details");
     await userEvent.click(canvas.getByRole("button", { name: "Details" }));
-    await expect(canvas.getByRole("status", { name: "Expanded sections" })).toHaveTextContent("[]");
+    await expect(canvas.getByRole("status", { name: "Expanded sections" })).toHaveTextContent("Expanded: none");
   },
 };
 export const DynamicContent: Story = {
@@ -275,23 +277,23 @@ export const DynamicContent: Story = {
 export const RightToLeft: Story = {
   render: (args) => (
     <DirectionProvider direction="rtl">
-      <Accordion {...args} dir="rtl" className="w-80">
+      <Accordion {...args} dir="rtl" lang="ar" className="w-80">
         <AccordionItem value="details">
           <AccordionTrigger>
-            <span>How do I install the package and configure its theme?</span>
+            <span>كيف أثبّت الحزمة وأضبط سمة الألوان والكثافة فيها؟</span>
           </AccordionTrigger>
-          <AccordionContent>Import the theme and scan the package output.</AccordionContent>
+          <AccordionContent>استورد ملف السمة وافحص مخرجات الحزمة.</AccordionContent>
         </AccordionItem>
         <AccordionItem value="density">
-          <AccordionTrigger>Which densities are available?</AccordionTrigger>
-          <AccordionContent>Compact and comfortable.</AccordionContent>
+          <AccordionTrigger>ما الكثافات المتاحة؟</AccordionTrigger>
+          <AccordionContent>المضغوطة والمريحة.</AccordionContent>
         </AccordionItem>
       </Accordion>
     </DirectionProvider>
   ),
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const trigger = canvas.getByRole("button", { name: "How do I install the package and configure its theme?" });
+    const trigger = canvas.getByRole("button", { name: "كيف أثبّت الحزمة وأضبط سمة الألوان والكثافة فيها؟" });
     const text = trigger.querySelector("span") as HTMLElement;
     const range = document.createRange();
     range.selectNodeContents(text);
@@ -306,7 +308,7 @@ export const RightToLeft: Story = {
     await userEvent.click(trigger);
     await expect(await canvas.findByRole("region", { name: trigger.textContent ?? "" })).toBeVisible();
     await userEvent.tab();
-    const density = canvas.getByRole("button", { name: "Which densities are available?" });
+    const density = canvas.getByRole("button", { name: "ما الكثافات المتاحة؟" });
     const densityIcon = density.querySelector('[data-slot="accordion-trigger-icon"]') as SVGElement;
     const { paddingLeft, borderLeftWidth } = getComputedStyle(density);
     await expect(densityIcon.getBoundingClientRect().left - density.getBoundingClientRect().left).toBeCloseTo(
@@ -316,7 +318,7 @@ export const RightToLeft: Story = {
     await expect(density).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
-    await expect(canvas.getByRole("region", { name: "Which densities are available?" })).toBeVisible();
+    await expect(canvas.getByRole("region", { name: "ما الكثافات المتاحة؟" })).toBeVisible();
   },
 };
 

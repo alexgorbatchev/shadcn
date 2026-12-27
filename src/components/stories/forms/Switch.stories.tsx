@@ -52,6 +52,9 @@ export const Checked: Story = {
     await expect(checkbox).toBeChecked();
     await userEvent.click(checkbox);
     await expect(checkbox).not.toBeChecked();
+    // Ends in the state the story shows.
+    await userEvent.click(checkbox);
+    await expect(checkbox).toBeChecked();
   },
 };
 export const Disabled: Story = {

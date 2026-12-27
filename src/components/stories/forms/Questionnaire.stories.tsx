@@ -627,7 +627,7 @@ function ConditionalSurvey(args: SurveyProps): ReactElement {
     [runtime],
   );
   return (
-    <>
+    <div className="flex flex-col gap-4">
       <Questionnaire
         {...args}
         items={items}
@@ -671,7 +671,7 @@ function ConditionalSurvey(args: SurveyProps): ReactElement {
         </QuestionnaireActions>
       </Questionnaire>
       <output aria-label="Execution plan">{result}</output>
-    </>
+    </div>
   );
 }
 export const ConditionalItems: Story = {
@@ -895,7 +895,7 @@ function SchemaSurvey(args: SurveyProps): ReactElement {
   const [error, setError] = useState("");
   const [result, setResult] = useState("");
   return (
-    <>
+    <div className="flex flex-col gap-4">
       <Questionnaire
         {...args}
         item={item}
@@ -943,7 +943,7 @@ function SchemaSurvey(args: SurveyProps): ReactElement {
       <output className="block max-w-full min-w-0 wrap-anywhere" aria-label="Validated response">
         {result}
       </output>
-    </>
+    </div>
   );
 }
 export const SchemaValidation: Story = {

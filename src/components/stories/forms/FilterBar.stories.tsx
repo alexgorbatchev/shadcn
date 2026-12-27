@@ -8,7 +8,7 @@ function Example({ searchPlaceholder }: { searchPlaceholder?: string }) {
   const [search, setSearch] = useState("");
   const [value, setValue] = useState<Record<string, string>>({});
   return (
-    <>
+    <div className="flex flex-col gap-4">
       <FilterBar
         label="Projects"
         search={search}
@@ -36,7 +36,7 @@ function Example({ searchPlaceholder }: { searchPlaceholder?: string }) {
       <output aria-label="Filters">
         {search} {value.status}
       </output>
-    </>
+    </div>
   );
 }
 type StoryArgs = Record<string, never>;

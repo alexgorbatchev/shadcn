@@ -133,7 +133,7 @@ export const Responsive: Story = {
   render: function Render(args) {
     const [isWide, setWide] = useState(false);
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <Button onClick={() => setWide(!isWide)}>
           <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start" />
           Resize chart
@@ -145,7 +145,7 @@ export const Responsive: Story = {
             </BarChart>
           </ChartContainer>
         </div>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -161,7 +161,7 @@ export const FixedHeight: Story = {
   render: function Render(args) {
     const [isWide, setWide] = useState(false);
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <Button onClick={() => setWide(!isWide)}>
           <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start" />
           Resize chart
@@ -173,7 +173,7 @@ export const FixedHeight: Story = {
             </BarChart>
           </ChartContainer>
         </div>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -216,8 +216,9 @@ export const ThemeColors: Story = {
   render: function Render(args) {
     const { resolvedTheme, setTheme } = useTheme();
     return (
-      <>
+      <div className="flex flex-col gap-4">
         <Button
+          className="self-start"
           variant={resolvedTheme === "dark" ? "success" : "default"}
           onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
         >
@@ -233,7 +234,7 @@ export const ThemeColors: Story = {
             />
           </BarChart>
         </ChartContainer>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
@@ -598,28 +599,31 @@ export const PortalLegendDirection: Story = {
   parameters: { docs: { story: { inline: false } } },
   render: function Render(args) {
     const [selected, setSelected] = useState("No series selected");
+    const [legendSlot, setLegendSlot] = useState<HTMLDivElement | null>(null);
     return (
-      <>
+      <div className="flex flex-col gap-4">
         <ChartContainer {...args}>
           <BarChart accessibilityLayer data={data}>
             <Bar dataKey="desktop" fill="var(--color-desktop)" isAnimationActive={false} />
-            <ChartLegend
-              portal={document.body}
-              content={<ChartLegendContent htmlProps={{ "aria-label": "Portal legend" }} />}
-              onClick={(item) => setSelected(String(item.dataKey))}
-            />
+            {legendSlot && (
+              <ChartLegend
+                portal={legendSlot}
+                content={<ChartLegendContent htmlProps={{ "aria-label": "Portal legend" }} />}
+                onClick={(item) => setSelected(String(item.dataKey))}
+              />
+            )}
           </BarChart>
         </ChartContainer>
+        <div ref={setLegendSlot} />
         <output aria-label="Selected series">{selected}</output>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const body = within(canvasElement.ownerDocument.body);
-    const desktop = await body.findByRole("button", { name: "Desktop" });
+    const desktop = await canvas.findByRole("button", { name: "Desktop" });
     await expect(getComputedStyle(desktop).direction).toBe("rtl");
-    await expect(canvasElement.contains(desktop)).toBe(false);
+    await expect(canvasElement.querySelector("[data-slot=chart]")?.contains(desktop)).toBe(false);
     const bar = canvasElement.querySelector<SVGElement>(".recharts-bar-rectangle path");
     const indicator = desktop.querySelector<HTMLElement>("[data-slot='chart-series-mark'] > span");
     await expect(getComputedStyle(indicator!).backgroundColor).toBe(getComputedStyle(bar!).fill);

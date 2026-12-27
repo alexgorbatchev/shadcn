@@ -89,7 +89,7 @@ export const Collapsed: Story = {
         <BreadcrumbItem>
           <BreadcrumbLink render={<a href="#home" />}>Home</BreadcrumbLink>
         </BreadcrumbItem>
-        <BreadcrumbSeparator>/</BreadcrumbSeparator>
+        <BreadcrumbSeparator />
         <BreadcrumbItem>
           <BreadcrumbEllipsis />
         </BreadcrumbItem>

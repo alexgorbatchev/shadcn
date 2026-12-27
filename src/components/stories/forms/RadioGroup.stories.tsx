@@ -70,6 +70,9 @@ export const Weekly: Story = {
     await expect(canvas.getByRole("radio", { name: "Weekly" })).toBeChecked();
     await userEvent.click(canvas.getByRole("radio", { name: "Daily" }));
     await expect(canvas.getByRole("radio", { name: "Daily" })).toBeChecked();
+    // Ends in the state the story shows.
+    await userEvent.click(canvas.getByRole("radio", { name: "Weekly" }));
+    await expect(canvas.getByRole("radio", { name: "Weekly" })).toBeChecked();
   },
 };
 export const Unselected: Story = {
@@ -83,6 +86,13 @@ export const Unselected: Story = {
     await expect(daily).toHaveFocus();
     await userEvent.keyboard("{Enter}");
     await expect(daily).not.toBeChecked();
+  },
+};
+export const SelectedWithSpace: Story = {
+  args: { defaultValue: undefined },
+  play: async ({ canvasElement, userEvent }) => {
+    const daily = within(canvasElement).getByRole("radio", { name: "Daily" });
+    await userEvent.tab();
     await userEvent.keyboard(" ");
     await expect(daily).toBeChecked();
   },

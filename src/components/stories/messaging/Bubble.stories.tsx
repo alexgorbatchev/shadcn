@@ -362,7 +362,7 @@ export const CollapsibleReply: Story = {
 };
 export const SpacedReactions: Story = {
   render: () => (
-    <BubbleGroup className="gap-8">
+    <BubbleGroup>
       <Bubble>
         <BubbleContent>The review is ready.</BubbleContent>
         <BubbleReactions>

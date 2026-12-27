@@ -113,7 +113,7 @@ export const ControlledValue: Story = {
   render: function Render() {
     const [value, setValue] = useState<number | null>(null);
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <NavigationMenu<number>
           value={value}
           onValueChange={(nextValue) => setValue(nextValue)}
@@ -131,7 +131,7 @@ export const ControlledValue: Story = {
           </NavigationMenuList>
         </NavigationMenu>
         <output aria-label="Open navigation item">{value?.toFixed(0) ?? "Closed"}</output>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement, userEvent }) => {
@@ -189,7 +189,7 @@ export const WithIcons: Story = {
   render: function Render(args) {
     const [destination, setDestination] = useState("No destination");
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <NavigationMenu {...args} aria-label="Workspace navigation">
           <NavigationMenuList>
             <NavigationMenuItem value="workspace">
@@ -218,7 +218,7 @@ export const WithIcons: Story = {
           </NavigationMenuList>
         </NavigationMenu>
         <output aria-label="Navigation destination">{destination}</output>
-      </>
+      </div>
     );
   },
   play: async ({ canvasElement, userEvent }) => {

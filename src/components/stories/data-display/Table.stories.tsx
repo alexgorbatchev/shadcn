@@ -632,7 +632,7 @@ export const ResponsiveColumns: Story = {
   render: function ResponsiveColumns() {
     const [isWide, setWide] = useState(false);
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <Button onClick={() => setWide(!isWide)}>
           <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start" />
           Resize table
@@ -655,7 +655,7 @@ export const ResponsiveColumns: Story = {
             </TableBody>
           </Table>
         </div>
-      </>
+      </div>
     );
   },
   async play({ canvasElement }) {
@@ -676,7 +676,7 @@ export const ResponsiveColumnWidths: Story = {
   render: function ResponsiveColumnWidths() {
     const [isWide, setWide] = useState(false);
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <Button onClick={() => setWide(!isWide)}>
           <MoveHorizontalIcon aria-hidden="true" data-icon="inline-start" />
           Resize table
@@ -702,7 +702,7 @@ export const ResponsiveColumnWidths: Story = {
             </TableBody>
           </Table>
         </div>
-      </>
+      </div>
     );
   },
   async play({ canvasElement }) {
