@@ -63,9 +63,10 @@ export const ConsumerControls: Story = {
     await userEvent.type(canvas.getByRole("textbox", { name: "Message input" }), "Inspect this context");
     await userEvent.click(canvas.getByRole("button", { name: "Send Message" }));
     await userEvent.click(await canvas.findByText("Expand user text"));
-    await expect(canvas.getByText("Inspect this context")).toBeVisible();
-    await expect(await canvas.findByText("Collapse user text")).toBeVisible();
-    await expect(await canvas.findByText("Ready to help.")).toBeVisible();
+    // Messages fade in, so each one is in the document before it is visible.
+    await waitFor(() => expect(canvas.getByText("Inspect this context")).toBeVisible());
+    await waitFor(() => expect(canvas.getByText("Collapse user text")).toBeVisible());
+    await waitFor(() => expect(canvas.getByText("Ready to help.")).toBeVisible());
     const shell = canvas.getByRole("textbox", { name: "Message input" }).closest('[data-slot="aui_composer-shell"]')!;
     const fixture = canvas.getByTestId("NativeRuntimeFixture");
     const expectReplyClear = async () => {

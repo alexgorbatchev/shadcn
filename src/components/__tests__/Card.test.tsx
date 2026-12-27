@@ -124,17 +124,24 @@ test("hero spotlight stays under a stationary pointer while the card scrolls, mo
   expect(readSpotlight(card.element())).toEqual(["", ""]);
 });
 
+/** Ends running transitions, such as a button changing to its forced colors, so a screenshot shows the settled card. */
+function finishAnimations(element: Element): void {
+  for (const animation of element.getAnimations({ subtree: true })) animation.finish();
+}
+
 test("forced colors render a hovered hero card exactly like a default card", async () => {
   await commands.emulateForcedColors("active");
   onTestFinished(() => commands.emulateForcedColors(null));
   const screen = await render(<ReleaseCard />);
   const card = screen.getByRole("region", { name: "Release notes" });
   await card.hover({ position: { x: 40, y: 0 } });
+  finishAnimations(card.element());
   const defaultImage = await page.screenshot({ element: card, save: false });
 
   await screen.rerender(<ReleaseCard variant="hero" />);
   await card.hover({ position: { x: 4, y: 0 } });
   await expect.poll(() => readSpotlight(card.element())).toEqual(borderBoxOffset(card.element(), 4, 0));
+  finishAnimations(card.element());
   expect(await page.screenshot({ element: card, save: false })).toBe(defaultImage);
 });
 

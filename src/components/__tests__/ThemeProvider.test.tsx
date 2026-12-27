@@ -42,6 +42,12 @@ function ThemeExample({ density = "comfortable", ...props }: ThemeExampleProps):
   );
 }
 
+/** The background a button settles on, without waiting for its colour transition. */
+function settledBackground(button: Element): string {
+  for (const animation of button.getAnimations()) animation.finish();
+  return getComputedStyle(button).backgroundColor;
+}
+
 test.each(["light", "dark"] as const)(
   "switches design in %s mode, including an open portal, and restores the default",
   async (theme) => {
@@ -49,8 +55,7 @@ test.each(["light", "dark"] as const)(
     const button = screen.getByRole("button", { name: "Sample action", includeHidden: true });
     // The pointer can be over the sample after another test. Compare both buttons at rest.
     await screen.getByText("Sample code").hover();
-    await expect.poll(() => button.element().getAnimations().length).toBe(0);
-    const originalBackground = getComputedStyle(button.element()).backgroundColor;
+    const originalBackground = settledBackground(button.element());
     const originalRadius = getComputedStyle(button.element()).borderRadius;
     const originalFont = getComputedStyle(button.element()).fontFamily;
     const originalCodeFont = getComputedStyle(screen.getByText("Sample code").element()).fontFamily;
@@ -62,7 +67,7 @@ test.each(["light", "dark"] as const)(
 
     await screen.rerender(<ThemeExample forcedTheme={theme} preset="shadcn" />);
     await expect.element(screen.getByRole("status", { includeHidden: true })).toHaveTextContent(`shadcn / ${theme}`);
-    await expect.poll(() => getComputedStyle(button.element()).backgroundColor).not.toBe(originalBackground);
+    await expect.poll(() => settledBackground(button.element())).not.toBe(originalBackground);
     expect(Number.parseFloat(getComputedStyle(button.element()).borderRadius)).toBeGreaterThan(
       Number.parseFloat(originalRadius),
     );
@@ -70,21 +75,17 @@ test.each(["light", "dark"] as const)(
     expect(getComputedStyle(screen.getByText("Sample code").element()).fontFamily).toBe(originalCodeFont);
     expect(button.element().getBoundingClientRect().height).toBe(originalHeight);
     await expect
-      .poll(
-        () =>
-          getComputedStyle(portalButton.element()).backgroundColor ===
-          getComputedStyle(button.element()).backgroundColor,
-      )
+      .poll(() => settledBackground(portalButton.element()) === settledBackground(button.element()))
       .toBe(true);
     expect(getComputedStyle(portalButton.element()).fontFamily).toBe(getComputedStyle(button.element()).fontFamily);
     expect(getComputedStyle(portalButton.element()).borderRadius).toBe(getComputedStyle(button.element()).borderRadius);
 
     await screen.rerender(<ThemeExample forcedTheme={theme} />);
     await expect.element(screen.getByRole("status", { includeHidden: true })).toHaveTextContent(`default / ${theme}`);
-    await expect.poll(() => getComputedStyle(button.element()).backgroundColor).toBe(originalBackground);
+    await expect.poll(() => settledBackground(button.element())).toBe(originalBackground);
     expect(getComputedStyle(button.element()).borderRadius).toBe(originalRadius);
     expect(getComputedStyle(button.element()).fontFamily).toBe(originalFont);
-    await expect.poll(() => getComputedStyle(portalButton.element()).backgroundColor).toBe(originalBackground);
+    await expect.poll(() => settledBackground(portalButton.element())).toBe(originalBackground);
   },
 );
 

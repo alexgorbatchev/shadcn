@@ -74,7 +74,8 @@ export const Matches: Story = {
     await userEvent.type(input, "focus");
     await expect(input).toHaveValue("focus");
     await expect(args.onQueryChange).toHaveBeenLastCalledWith("focus");
-    await expect(canvas.getByText("focus", { selector: "mark" })).toBeVisible();
+    // The result fades in again when the text for it changes.
+    await waitFor(() => expect(canvas.getByText("focus", { selector: "mark" })).toBeVisible());
     await expect(canvas.getByText("1/1")).toBeVisible();
   },
 };

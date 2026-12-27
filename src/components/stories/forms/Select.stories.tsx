@@ -72,6 +72,13 @@ const meta: Meta<SelectStoryProps> = {
 export default meta;
 type Story = StoryObj<SelectStoryProps>;
 
+/** Finds the open list once it has focus, which moves there a moment after the list appears. */
+async function findFocusedList(canvasElement: HTMLElement): Promise<HTMLElement> {
+  const list = await within(canvasElement.ownerDocument.body).findByRole("listbox");
+  await waitFor(() => expect(list).toContainElement(canvasElement.ownerDocument.activeElement as HTMLElement));
+  return list;
+}
+
 export const Default: Story = {
   play: async ({ canvasElement, userEvent, args }) => {
     const canvas = within(canvasElement),
@@ -172,7 +179,7 @@ export const Keyboard: Story = {
     await userEvent.tab();
     await expect(trigger).toHaveFocus();
     await userEvent.keyboard("{ArrowDown}");
-    await within(canvasElement.ownerDocument.body).findByRole("listbox");
+    await findFocusedList(canvasElement);
     await userEvent.keyboard("{Home}{ArrowDown}{Enter}");
     await expect(trigger).toHaveTextContent("Bun");
     await expect(args.onValueChange).toHaveBeenCalled();
@@ -310,7 +317,7 @@ export const DisabledItem: Story = {
     const trigger = within(canvasElement).getByRole("combobox", { name: "Runtime" });
     await userEvent.tab();
     await userEvent.keyboard("{ArrowDown}");
-    const list = await within(canvasElement.ownerDocument.body).findByRole("listbox");
+    const list = await findFocusedList(canvasElement);
     await userEvent.keyboard("{End}");
     await waitFor(() => expect(within(list).getByRole("option", { name: "Deno" })).toHaveFocus());
     await userEvent.keyboard("{ArrowUp}");
