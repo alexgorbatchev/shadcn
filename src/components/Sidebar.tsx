@@ -11,7 +11,7 @@ import type {
   SidebarMenuButtonState,
   SidebarMenuSubButtonState,
 } from "../sidebar/types.js";
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useId, useMemo, useState } from "react";
 import { useMediaQuery } from "usehooks-ts";
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
@@ -146,7 +146,10 @@ function Sidebar({
         data-layout-boundary=""
         dir={direction}
         style={style}
-        className={cn("flex h-full w-(--sidebar-width) flex-col bg-sidebar text-sidebar-foreground", className)}
+        className={cn(
+          "flex h-full w-(--sidebar-width) shrink-0 flex-col bg-sidebar text-sidebar-foreground",
+          className,
+        )}
         {...props}
       >
         {children}
@@ -185,7 +188,8 @@ function Sidebar({
     const isOffcanvas = state === "collapsed" && collapsible === "offcanvas";
     content = (
       <div
-        className="group peer hidden text-sidebar-foreground md:block"
+        // The panel's side is physical, so its spacer goes to that edge of the row in either text direction.
+        className="group peer hidden text-sidebar-foreground md:block ltr:data-[side=right]:order-last rtl:data-[side=left]:order-last"
         data-density={resolvedDensity}
         data-state={state}
         data-collapsible={state === "collapsed" ? collapsible : ""}
@@ -313,7 +317,7 @@ function SidebarInset({ density, className, ...props }: ComponentProps<"main"> &
       data-density={density}
       data-slot="sidebar-inset"
       className={cn(
-        "relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:ml-0 md:peer-data-[variant=inset]:rounded-sm md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=collapsed]:ml-2",
+        "relative flex w-full flex-1 flex-col bg-background md:peer-data-[variant=inset]:m-2 md:peer-data-[variant=inset]:rounded-sm md:peer-data-[variant=inset]:shadow-sm md:peer-data-[variant=inset]:peer-data-[state=expanded]:peer-data-[side=left]:ml-0 md:peer-data-[variant=inset]:peer-data-[state=expanded]:peer-data-[side=right]:mr-0",
         className,
       )}
       {...props}
@@ -431,7 +435,7 @@ function SidebarGroupLabel({
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex h-control shrink-0 items-center gap-control-gap rounded-sm px-2 text-xs font-medium text-sidebar-foreground/80 ring-focus outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-control group-data-[collapsible=icon]:opacity-0 focus-visible:ring-(length:--focus-line) [&>svg]:size-4 [&>svg]:shrink-0 control-text-trim",
+          "flex h-control shrink-0 items-center gap-control-gap rounded-sm px-control-x text-xs font-medium text-sidebar-foreground/80 ring-focus outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-control group-data-[collapsible=icon]:opacity-0 focus-visible:ring-(length:--focus-line) [&>svg]:size-4 [&>svg]:shrink-0 control-text-trim",
           className,
         ),
         children: wrapControlText(children),
@@ -684,10 +688,10 @@ function SidebarMenuSkeleton({
 }: ComponentProps<"div"> & {
   showIcon?: boolean;
 } & IDensityProps): ReactElement {
-  // Random width between 50 to 90%.
-  const [width] = useState(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`;
-  });
+  // Between 50% and 89%, taken from the id so that the server and the browser render the same width.
+  const id = useId();
+  const hash = Array.from(id).reduce((sum, character) => (sum * 31 + character.charCodeAt(0)) % 9973, 0);
+  const width = `${50 + (hash % 40)}%`;
 
   const skeletonStyle: SidebarSkeletonStyle = { "--skeleton-width": width };
   return (
