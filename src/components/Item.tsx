@@ -31,7 +31,7 @@ function ItemSeparator({ density, className, ...props }: ComponentProps<typeof S
       data-density={density}
       data-slot="item-separator"
       orientation="horizontal"
-      className={(state) => cn("my-2", typeof className === "function" ? className(state) : className)}
+      className={className}
       {...props}
     />
   );
@@ -50,7 +50,7 @@ const itemVariants = cva(
       },
       size: {
         default: "gap-panel p-panel",
-        sm: "gap-panel p-panel",
+        sm: "gap-panel-sm p-panel-sm",
         xs: "gap-2 px-control-x py-2 in-data-[slot=dropdown-menu-content]:p-0",
       },
     },
