@@ -17,9 +17,17 @@ bun run playwright install --with-deps chromium
 just test-visual
 ```
 
-Baselines live in `__screenshots__/` beside each story subgroup, for example `src/components/stories/actions/__screenshots__/`. Names include the theme, density, story, viewport width, browser, and operating system. Playwright writes actual/reference/diff images under `.tmp/storybook-results/` on failure.
+Baselines live in `__screenshots__/` beside each story subgroup, for example `src/components/stories/actions/__screenshots__/`. Names include the theme, density, story, viewport width, browser, and `linux`. Playwright writes actual/reference/diff images under `.tmp/storybook-results/` on failure.
 
-Use Ubuntu 24.04, the frozen lockfile, and headless Chromium when reviewing or updating the Linux baselines. Browser and font rendering can vary across operating systems; baselines generated on macOS do not replace Linux baselines. CI uses `mcr.microsoft.com/playwright:v1.66.1-noble`, an Ubuntu 24.04 image containing the browsers and system dependencies for the locked Playwright version. Match that container environment when updating CI baselines. The browser installation command above prepares a local host; CI uses the preinstalled browsers.
+The repository tracks baselines for Linux only, because browsers and fonts draw differently on each operating system. On macOS and Windows, `just test-visual` stops with an error before it writes any images. Run it in the CI container instead, with a separate checkout so that the container's `node_modules` do not replace yours:
+
+```sh
+docker run --rm -it --platform linux/amd64 --ipc=host -v "$PWD:/work" -w /work mcr.microsoft.com/playwright:v1.66.1-noble bash
+```
+
+Install the declared Bun and Just versions in the container, then run `bun install --frozen-lockfile` and `just test-visual`. Keep `--platform linux/amd64` on Arm hosts: the baselines come from x86 machines.
+
+Use Ubuntu 24.04, the frozen lockfile, and headless Chromium when reviewing or updating the baselines. CI uses `mcr.microsoft.com/playwright:v1.66.1-noble`, an Ubuntu 24.04 image containing the browsers and system dependencies for the locked Playwright version. Match that container environment when updating CI baselines. The browser installation command above prepares a local host; CI uses the preinstalled browsers.
 
 For an intentional design change:
 

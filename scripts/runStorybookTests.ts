@@ -2,6 +2,7 @@ import { mkdir, mkdtempDisposable } from "node:fs/promises";
 import { resolve } from "node:path";
 import { runTestCommand, withTestController } from "./runTestCommand";
 import { planStorybookTests } from "./planStorybookTests";
+import { requireVisualPlatform } from "./requireVisualPlatform";
 import { runContrast, type IContrastSchedule } from "./runContrast";
 import type { TestStage } from "./createTestStages";
 
@@ -11,6 +12,7 @@ export async function runStorybookTests(
   runStage: TestStage,
   schedule?: IContrastSchedule,
 ): Promise<void> {
+  requireVisualPlatform(suite);
   const plan = planStorybookTests(args);
   const ordinary = suite === "ordinary";
   const initialSuite = ordinary ? "stories" : suite;
