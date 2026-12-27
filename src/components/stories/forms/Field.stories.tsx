@@ -1,7 +1,7 @@
 import { FlipHorizontalIcon, ListChecksIcon, RotateCcwIcon, ScalingIcon, SendIcon } from "lucide-react";
 import type { ReactElement } from "react";
 import { useId, useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, waitFor, within } from "storybook/test";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";

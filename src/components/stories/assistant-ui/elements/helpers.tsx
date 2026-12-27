@@ -144,7 +144,7 @@ interface IImageActionSourceFixtureProps {
 
 export function ImageActionSourceFixture({ onRegenerate }: IImageActionSourceFixtureProps): JSX.Element {
   const [isReplacement, setIsReplacement] = useState(false);
-  const imageURL = new URL(actionImage, import.meta.url).href;
+  const imageURL = new URL(actionImage, globalThis.location?.href ?? "http://localhost/").href;
   const replacementImage = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180"><text x="20" y="90">Replacement image</text></svg>')}`;
   return (
     <div className="flex flex-col items-start gap-3">

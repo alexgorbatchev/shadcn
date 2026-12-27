@@ -1,5 +1,5 @@
 import { useState, type ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { ImageIcon, Trash2Icon } from "lucide-react";
 import { expect, fn, mocked, within, waitFor } from "storybook/test";
 import { ConfirmationDialog } from "../../ConfirmationDialog";

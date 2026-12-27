@@ -1,7 +1,7 @@
 import type { ComponentProps, ReactElement } from "react";
 import type { DateRange } from "@daypicker/react";
 import { TZDate } from "@daypicker/react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { useId, useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Calendar, CalendarDayButton } from "../../calendar/Calendar";

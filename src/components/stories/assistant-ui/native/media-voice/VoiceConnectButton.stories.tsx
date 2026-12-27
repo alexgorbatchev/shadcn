@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { AuiIf } from "@assistant-ui/react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { VoiceConnectButton } from "../../../../assistant-ui/native/VoiceConnectButton.js";

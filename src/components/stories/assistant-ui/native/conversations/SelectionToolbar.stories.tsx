@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { ComposerPrimitive, MessagePrimitive, ThreadPrimitive } from "@assistant-ui/react";
 import { expect, waitFor, within } from "storybook/test";
 import { SelectionToolbar } from "../../../../assistant-ui/native/SelectionToolbar.js";

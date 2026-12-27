@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ScrollAnchor } from "../../../../assistant-ui/elements/ScrollAnchor.js";
 import { ScrollAnchorFixture } from "../fixtures/nz/ScrollAnchorFixture.js";

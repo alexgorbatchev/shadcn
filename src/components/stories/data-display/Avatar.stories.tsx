@@ -1,5 +1,5 @@
 import type { ComponentProps } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { PlusIcon } from "lucide-react";
 import { Button } from "../../Button";

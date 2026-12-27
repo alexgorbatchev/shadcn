@@ -1,6 +1,6 @@
 import { XIcon } from "lucide-react";
 import { fr } from "@daypicker/react/locale/fr";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { useState, type ReactElement } from "react";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { DatePicker, DateRangePicker } from "../../calendar/DatePicker";

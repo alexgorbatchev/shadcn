@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { useState } from "react";
 import { expect, fn, userEvent, within, waitFor } from "storybook/test";
 import { ConversationSearch } from "../../../../assistant-ui/elements/ConversationSearch.js";

@@ -2,7 +2,7 @@ import { SaveIcon, RotateCcwIcon } from "lucide-react";
 import { SubmissionResult } from "./helpers";
 import { useId, useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { RadioGroup, RadioGroupItem } from "../../RadioGroup";
 import { Field, FieldContent, FieldLabel, FieldSet, FieldLegend, FieldDescription, FieldError } from "../../Field";
 import { Button } from "../../Button";

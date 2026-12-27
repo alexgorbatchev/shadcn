@@ -1,4 +1,4 @@
-import type { Meta, ReactRenderer } from "@storybook/react-vite";
+import type { Meta, ReactRenderer } from "storybook-react-rsbuild";
 import type { StoryAnnotations } from "storybook/internal/types";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { useState } from "react";

@@ -1,4 +1,4 @@
-import { INTERNAL_DEFAULT_PROJECT_ANNOTATIONS, type Preview } from "@storybook/react-vite";
+import { INTERNAL_DEFAULT_PROJECT_ANNOTATIONS, type Preview } from "storybook-react-rsbuild";
 import { isValidElement } from "react";
 import { ThemeRootContext } from "../src/theme/ThemeContext";
 import { PreviewFrame } from "./PreviewFrame";

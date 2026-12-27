@@ -1,5 +1,5 @@
 import { useState, type ComponentProps, type ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, within, waitFor } from "storybook/test";
 import { ArrowRightIcon, CheckIcon, CircleAlertIcon, EyeIcon, PencilIcon, PlusIcon, RefreshCwIcon } from "lucide-react";
 import { Alert, AlertDescription } from "../../Alert";

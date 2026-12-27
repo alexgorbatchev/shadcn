@@ -1,6 +1,6 @@
 import { ArrowRightIcon } from "lucide-react";
 import { useId } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Label } from "../../Label";
 import { Input } from "../../Input";

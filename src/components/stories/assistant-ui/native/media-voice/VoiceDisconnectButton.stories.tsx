@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { VoiceDisconnectButton } from "../../../../assistant-ui/native/VoiceDisconnectButton.js";
 import { NativeVoiceFixture } from "../fixtures/nz/NativeVoiceFixture.js";

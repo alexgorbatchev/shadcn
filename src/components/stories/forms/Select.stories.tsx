@@ -2,7 +2,7 @@ import { SubmissionResult } from "./helpers";
 import { ChevronsUpDownIcon, FocusIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import type { ComponentProps } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { Select as SelectPrimitive } from "@base-ui/react/select";
 import type { SelectRootChangeEventDetails } from "@base-ui/react/select";
 import {

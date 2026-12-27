@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, waitFor, fn, userEvent } from "storybook/test";
 import { QuotaBanner } from "../../../../assistant-ui/elements/QuotaBanner.js";
 const meta: Meta<typeof QuotaBanner> = {

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { CheckIcon, ExternalLinkIcon, EyeIcon, Maximize2Icon, Minimize2Icon, PlusIcon, XIcon } from "lucide-react";
 import type { ComponentProps } from "react";
 import { useState } from "react";

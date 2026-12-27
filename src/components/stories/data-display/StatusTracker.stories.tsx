@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, within, waitFor } from "storybook/test";
 import { StatusTracker } from "../../StatusTracker";
 const meta: Meta<typeof StatusTracker> = {

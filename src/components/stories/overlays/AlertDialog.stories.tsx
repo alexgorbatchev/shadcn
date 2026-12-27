@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 import type { AlertDialogRootChangeEventDetails } from "@base-ui/react/alert-dialog";
 import { expect, fn, waitFor, within } from "storybook/test";

@@ -1,6 +1,6 @@
 import { UserPlusIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, spyOn, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "../../Button";
 import { LinkDialog } from "../../LinkDialog";

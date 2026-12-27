@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect } from "storybook/test";
 import { InlineCitation } from "../../../../assistant-ui/elements/InlineCitation.js";
 const meta: Meta<typeof InlineCitation> = {

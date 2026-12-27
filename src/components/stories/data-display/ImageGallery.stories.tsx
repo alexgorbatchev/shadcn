@@ -1,5 +1,5 @@
 import { CheckIcon, Maximize2Icon } from "lucide-react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { useState, type ReactElement } from "react";
 import { ImageGallery, MediaShell, type IImageGalleryItem, type IImageGalleryProps } from "../../image-viewer";

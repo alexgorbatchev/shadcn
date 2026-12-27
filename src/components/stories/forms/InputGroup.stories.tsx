@@ -1,7 +1,7 @@
 import { useId, useRef, useState } from "react";
 import type { InputState } from "@base-ui/react/input";
 import type { ButtonState } from "@base-ui/react/button";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import {
   InputGroup,
   InputGroupInput,

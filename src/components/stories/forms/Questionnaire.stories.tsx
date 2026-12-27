@@ -1,7 +1,7 @@
 import { RotateCcwIcon, SettingsIcon, XIcon } from "lucide-react";
 import { SubmissionResult } from "./helpers";
 import type { ComponentProps, ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { useId, useMemo, useState } from "react";
 import { expect, fn, waitFor, within } from "storybook/test";
 import {

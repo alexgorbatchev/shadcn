@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, userEvent, waitFor } from "storybook/test";
 import { EmptyState } from "../../../../assistant-ui/elements/EmptyState.js";
 import { EmptyStateGreeting } from "../../../../assistant-ui/elements/EmptyStateGreeting.js";

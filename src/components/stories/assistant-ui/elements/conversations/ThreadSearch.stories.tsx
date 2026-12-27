@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ThreadSearch } from "../../../../assistant-ui/elements/ThreadSearch.js";
 import { ShadowThreadSearchFixture } from "../fixtures/nz/ShadowThreadSearchFixture.js";

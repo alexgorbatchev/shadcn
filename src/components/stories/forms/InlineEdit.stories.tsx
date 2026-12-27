@@ -1,6 +1,6 @@
 import { useState, type ComponentProps, type ReactElement } from "react";
 import { PencilIcon } from "lucide-react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, mocked, within, waitFor } from "storybook/test";
 import { InlineEdit } from "../../InlineEdit";
 import { Button } from "../../Button";

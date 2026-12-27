@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, userEvent, within } from "storybook/test";
 import { CardTitle } from "../../Card";
 import { Heading } from "../../Heading";

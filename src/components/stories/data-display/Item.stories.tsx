@@ -1,5 +1,5 @@
 import type { Separator } from "@base-ui/react/separator";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { useState, type ComponentProps, type MouseEvent } from "react";
 import {

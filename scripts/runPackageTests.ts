@@ -5,7 +5,9 @@ import manifest from "../package.json";
 import { runTestCommand, withTestController } from "./runTestCommand";
 
 const args = process.argv.slice(2);
-const targets = args.length ? args : ["scripts/__tests__", "./.storybook/__tests__/createStorybookViteConfig.test.ts"];
+const targets = args.length
+  ? args
+  : ["scripts/__tests__", "./.storybook/__tests__/createStorybookRsbuildConfig.test.ts"];
 const fileWorkers = Math.max(2, Math.min(6, Math.floor(availableParallelism() / 5)));
 const testConcurrency = Math.max(2, Math.min(4, Math.floor(availableParallelism() / 8)));
 

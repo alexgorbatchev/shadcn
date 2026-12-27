@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, userEvent, within } from "storybook/test";
 import { ContextDisplayText } from "../../../../assistant-ui/elements/ContextDisplayText.js";
 const meta: Meta<typeof ContextDisplayText> = {

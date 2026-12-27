@@ -40,13 +40,13 @@ Verify the actual config with deprecations treated as errors:
 node --throw-deprecation --input-type=module -e 'import { importModule } from "storybook/internal/common"; import { pathToFileURL } from "node:url"; await importModule(pathToFileURL(".storybook/main.ts").href);'
 ```
 
-The command should complete without `DEP0205`. Run `bun test ./.storybook/__tests__/createStorybookViteConfig.test.ts` to check concurrent imports under Node and Bun.
+The command should complete without `DEP0205`. Run `bun test ./.storybook/__tests__/createStorybookRsbuildConfig.test.ts` to check concurrent imports under Node and Bun.
 
 Storybook resolves its project root through `import.meta.dirname`, which Node and Bun both support. Node does not expose Bun's `import.meta.dir` alias. The regression builds a source import through the real `@` alias and executes the generated module.
 
-## React directives
+## React and Tailwind pipeline
 
-`createStorybookViteConfig` registers the installed official `@vitejs/plugin-react` alongside Tailwind. The React plugin owns the browser build's handling of `use client` and `use server` directives. The regression verifies that an unrelated module directive still reaches the configured warning handler. The package's source directives and public build are unchanged.
+`createStorybookRsbuildConfig` registers `@rsbuild/plugin-react` alongside `@tailwindcss/postcss` via Rsbuild's PostCSS tool config, and sets `splitChunks: { maxSize: 1_000_000 }` for production builds so large vendor chunks stay within the preview transfer budgets. The package's source directives and public build are unchanged.
 
 ## Production bundle budgets
 
@@ -66,7 +66,7 @@ The preview intentionally includes substantial upstream tools and lazily importe
 | Each entry chunk, gzip              | 384 KiB         |
 | Each shared or lazy chunk, gzip     | 512 KiB         |
 
-Vite's raw chunk warning uses the same 1.6 MB limit. `createStorybookBundleBudgetPlugin` measures the generated JavaScript and fails the build when either its raw or gzip budget is exceeded. The gzip limits are per chunk, not a combined page-load or network budget. Each successful build reports its largest measured values. This changes the preview's explicit budget; it does not claim a reduction in bundle size.
+`createStorybookRsbuildBundleBudgetPlugin` measures the generated JavaScript and fails the build when either its raw or gzip budget is exceeded. The gzip limits are per chunk, not a combined page-load or network budget. Each successful build reports its largest measured values. This changes the preview's explicit budget; it does not claim a reduction in bundle size.
 
 The regression builds an incompressible exported payload below the raw ceiling and confirms that the transfer budget rejects it. Removing the budget plugin makes that test fail because the oversized build succeeds.
 
@@ -79,7 +79,7 @@ Rolldown's [plugin timing diagnostic](https://rolldown.rs/reference/InputOptions
 ## Validation
 
 ```sh
-bun test ./.storybook/__tests__/createStorybookViteConfig.test.ts
+bun test ./.storybook/__tests__/createStorybookRsbuildConfig.test.ts
 just fix
 just check
 just test-coverage

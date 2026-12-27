@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { GripVerticalIcon, MoveIcon, SquareDashedMousePointerIcon } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { useState, type ReactElement } from "react";

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, waitFor, within } from "storybook/test";
 import { FramedImage } from "../../image-viewer";
 import { fixture_largeScreenshot, fixture_tallScreenshot } from "../fixtures";

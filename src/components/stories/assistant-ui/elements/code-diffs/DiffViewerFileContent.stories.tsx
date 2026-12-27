@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, userEvent, within } from "storybook/test";
 import { DiffViewerFileContent } from "../../../../assistant-ui/elements/DiffViewerFileContent.js";
 import { computeDiff } from "../../../../assistant-ui/utils/diffViewer/computeDiff.js";

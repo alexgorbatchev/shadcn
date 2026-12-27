@@ -1,7 +1,7 @@
 import type { ComponentProps } from "react";
 import { CheckIcon, ExternalLinkIcon, PencilIcon, SettingsIcon, XIcon } from "lucide-react";
 import { useId, useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "../../Button";
 import { DirectionProvider } from "../../DirectionProvider";

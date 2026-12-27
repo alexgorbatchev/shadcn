@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { BackgroundInbox } from "../../../../assistant-ui/elements/BackgroundInbox.js";
 import { expectCentredOn, expectSameStart } from "../geometry.js";

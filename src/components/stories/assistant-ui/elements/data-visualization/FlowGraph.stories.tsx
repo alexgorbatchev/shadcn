@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, waitFor, within } from "storybook/test";
 import { FlowGraph } from "../../../../assistant-ui/elements/FlowGraph.js";
 const meta: Meta<typeof FlowGraph> = {

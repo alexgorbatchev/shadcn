@@ -1,6 +1,6 @@
 import { useState, type ReactElement } from "react";
 import { Undo2Icon } from "lucide-react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, within } from "storybook/test";
 import { ChoiceTable, type IChoiceTableColumn, type IChoiceTableRow } from "../../ChoiceTable";
 import { Badge } from "../../Badge";

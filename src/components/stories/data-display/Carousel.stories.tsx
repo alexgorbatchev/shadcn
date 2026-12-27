@@ -10,7 +10,7 @@ import {
   SquareIcon,
 } from "lucide-react";
 import { useDirection } from "@base-ui/react/direction-provider";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import type { CarouselApi } from "../../carousel/types";
 import type { KeyboardEvent } from "react";
 import Autoplay from "embla-carousel-autoplay";

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { FolderIcon, MessageSquareIcon, PlusIcon, SearchIcon, UploadIcon, UserPlusIcon } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "../../Empty";

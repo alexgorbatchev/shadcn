@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { HouseIcon, SettingsIcon, ShieldIcon, UsersIcon } from "lucide-react";
 import { expect, within } from "storybook/test";
 import { TabBar } from "../../TabBar";

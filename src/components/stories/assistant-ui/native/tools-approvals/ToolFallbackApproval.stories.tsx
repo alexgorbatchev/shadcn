@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ToolFallbackApproval } from "../../../../assistant-ui/native/ToolFallbackRoot.js";
 import {

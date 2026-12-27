@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { BanIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { Slider } from "../../Slider";
 import { DensityProvider } from "../../DensityProvider";
 import { DirectionProvider } from "../../DirectionProvider";

@@ -1,5 +1,5 @@
 import { useState, type ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, within } from "storybook/test";
 import { StarRating } from "../../StarRating";
 

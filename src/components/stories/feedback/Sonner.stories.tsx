@@ -10,7 +10,7 @@ import {
   UploadIcon,
   XIcon,
 } from "lucide-react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { useRef, useState } from "react";
 import { Button } from "../../Button";

@@ -1,5 +1,5 @@
 import { ArrowRightIcon, CheckIcon } from "lucide-react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, within } from "storybook/test";
 import { ActionBar, ActionBarRow } from "../../ActionBar";
 import { Button } from "../../Button";

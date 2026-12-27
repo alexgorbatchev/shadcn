@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, within } from "storybook/test";
 import { DiffViewerContent } from "../../../../assistant-ui/elements/DiffViewerContent.js";
 const meta: Meta<typeof DiffViewerContent> = {

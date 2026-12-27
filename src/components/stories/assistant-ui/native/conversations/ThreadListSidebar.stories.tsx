@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, within } from "storybook/test";
 import { SidebarProvider } from "../../../../Sidebar.js";
 import { ThreadListSidebar } from "../../../../assistant-ui/native/ThreadListSidebar.js";

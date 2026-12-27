@@ -1,6 +1,6 @@
 import { DownloadIcon, MessageSquarePlusIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { CommandPalette } from "../../../../assistant-ui/elements/CommandPalette.js";
 

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, within, waitFor } from "storybook/test";
 import { DaySeparator } from "../../../../assistant-ui/elements/DaySeparator.js";
 const meta: Meta<typeof DaySeparator> = {

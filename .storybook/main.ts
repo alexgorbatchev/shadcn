@@ -1,7 +1,5 @@
-import type { StorybookConfig } from "@storybook/react-vite";
-import { createStorybookViteConfig } from "./createStorybookViteConfig.ts";
-import { browserDependencies } from "./browserDependencies.ts";
-import istanbul from "vite-plugin-istanbul";
+import type { StorybookConfig } from "storybook-react-rsbuild";
+import { createStorybookRsbuildConfig } from "./createStorybookRsbuildConfig.ts";
 
 const storybookAllowedHosts = (process.env.__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS ?? "")
   .split(",")
@@ -27,33 +25,17 @@ const config: StorybookConfig = {
         { from: "../llms", to: "/llms" },
       ],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
-  framework: "@storybook/react-vite",
+  framework: "storybook-react-rsbuild",
   core: { disableTelemetry: true, allowedHosts: storybookAllowedHosts },
   features: process.env.STORYBOOK_SUITE ? { docgenServer: false } : undefined,
   typescript: process.env.STORYBOOK_SUITE ? { reactDocgen: false } : undefined,
-  async viteFinal(viteConfig, options) {
-    const config = createStorybookViteConfig(viteConfig, {
-      configType: options.configType,
+  async rsbuildFinal(rsbuildConfig, options) {
+    return createStorybookRsbuildConfig(rsbuildConfig, {
+      configType: options.configType as "DEVELOPMENT" | "PRODUCTION" | undefined,
       port: options.port,
       rootDirectory: `${import.meta.dirname}/..`,
-      allowedHosts: storybookAllowedHosts,
       testSuite: process.env.STORYBOOK_SUITE,
     });
-    config.optimizeDeps = {
-      ...config.optimizeDeps,
-      include: [...(config.optimizeDeps?.include ?? []), ...browserDependencies],
-    };
-    if (process.env.STORYBOOK_SUITE === "coverage") {
-      config.plugins = [
-        ...(config.plugins ?? []),
-        istanbul({
-          include: ["src/**/*.{ts,tsx}"],
-          exclude: ["src/**/stories/**", "src/**/__tests__/**", "src/**/types.ts"],
-          forceBuildInstrument: true,
-        }),
-      ];
-    }
-    return config;
   },
 };
 

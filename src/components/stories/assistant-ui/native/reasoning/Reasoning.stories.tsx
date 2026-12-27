@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { ThreadPrimitive } from "@assistant-ui/react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Reasoning } from "../../../../assistant-ui/native/Reasoning.js";

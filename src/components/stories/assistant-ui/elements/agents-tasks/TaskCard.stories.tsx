@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, waitFor, userEvent } from "storybook/test";
 import { TaskCard } from "../../../../assistant-ui/elements/TaskCard.js";
 const meta: Meta<typeof TaskCard> = {

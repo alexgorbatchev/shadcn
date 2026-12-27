@@ -1,5 +1,5 @@
 import { CheckIcon, ExternalLinkIcon, EyeIcon, PlusIcon, XIcon } from "lucide-react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import type { CSSProperties } from "react";
 import { useId, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";

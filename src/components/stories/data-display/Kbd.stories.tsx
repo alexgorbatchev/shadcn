@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { CheckIcon, CornerDownLeftIcon, ListMusicIcon, PencilIcon, PlayIcon, SaveIcon } from "lucide-react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Kbd, KbdGroup } from "../../Kbd";

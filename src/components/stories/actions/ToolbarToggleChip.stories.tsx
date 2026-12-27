@@ -1,5 +1,5 @@
 import { useState, type ComponentProps, type ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { Toolbar } from "../../Toolbar";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../../Select";

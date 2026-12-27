@@ -2,7 +2,7 @@ import { SaveIcon, RotateCcwIcon } from "lucide-react";
 import { SubmissionResult } from "./helpers";
 import { useId, useState } from "react";
 import type { ComponentProps, ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { OptionCard, OptionCardGroup, OptionCheckboxCard, OptionCheckboxGroup } from "../../OptionCardGroup";
 import { fixture_attachmentImage } from "../fixtures";
 import { FieldError, FieldLegend, FieldSet } from "../../Field";

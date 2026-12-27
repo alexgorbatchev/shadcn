@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { expectInOrder } from "../geometry.js";
 import { McpServerPanel } from "../../../../assistant-ui/elements/McpServerPanel.js";

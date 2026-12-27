@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { defaultDirectiveFormatter } from "@assistant-ui/react";
 
 import { expect, fn, waitFor, within } from "storybook/test";

@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, waitFor } from "storybook/test";
 import { SubagentList } from "../../../../assistant-ui/elements/SubagentList.js";
 const meta: Meta<typeof SubagentList> = {

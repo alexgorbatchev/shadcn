@@ -1,5 +1,5 @@
 import { useState, type ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, within, waitFor } from "storybook/test";
 import { ImagePicker } from "../../ImagePicker";
 import { fixture_avatarImage } from "../fixtures";

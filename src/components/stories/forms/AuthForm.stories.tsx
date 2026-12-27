@@ -1,6 +1,6 @@
 import { LogInIcon } from "lucide-react";
 import { ButtonLink } from "../../ButtonLink";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, within, waitFor } from "storybook/test";
 import { AuthForm } from "../../AuthForm";
 const meta: Meta<typeof AuthForm> = {

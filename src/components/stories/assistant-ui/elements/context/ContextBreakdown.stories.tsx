@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, within, waitFor } from "storybook/test";
 import { ContextBreakdown } from "../../../../assistant-ui/elements/ContextBreakdown.js";
 const meta: Meta<typeof ContextBreakdown> = {

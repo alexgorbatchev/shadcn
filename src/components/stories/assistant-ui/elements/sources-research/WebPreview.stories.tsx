@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, waitFor, fn, userEvent } from "storybook/test";
 import { WebPreview } from "../../../../assistant-ui/elements/WebPreview.js";
 const meta: Meta<typeof WebPreview> = {

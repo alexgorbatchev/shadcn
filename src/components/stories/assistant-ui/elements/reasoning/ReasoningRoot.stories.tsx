@@ -1,6 +1,6 @@
 import { within } from "storybook/test";
 import { boundaryContrast, minimumBoundaryContrast } from "../../../../../../.storybook/controlBoundary.js";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, waitFor, userEvent, fn } from "storybook/test";
 import { ReasoningPreviewFixture } from "../fixtures/reasoning.js";
 import { ReasoningRoot } from "../../../../assistant-ui/elements/ReasoningRoot.js";

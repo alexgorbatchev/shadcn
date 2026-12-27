@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { ComposerCommandItem } from "../../../../assistant-ui/elements/ComposerCommandItem.js";
 import { fixture_composerCommand } from "../fixtures.js";

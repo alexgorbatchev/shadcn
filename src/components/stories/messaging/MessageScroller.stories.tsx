@@ -8,7 +8,7 @@ import {
   SearchIcon,
 } from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import type { Density } from "../../../density/types";
 import { useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";

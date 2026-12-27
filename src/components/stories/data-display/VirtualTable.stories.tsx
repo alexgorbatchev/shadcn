@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { VirtualTable } from "../../virtual-table/VirtualTable.js";
 import { TableCell, TableColumn, TableColumnGroup, TableHead, TableRow } from "../../Table.js";

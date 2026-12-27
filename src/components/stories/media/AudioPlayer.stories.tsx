@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, spyOn, waitFor, within } from "storybook/test";
 
 import audio from "../assistant-ui/elements/fixtures/sample.wav?url";

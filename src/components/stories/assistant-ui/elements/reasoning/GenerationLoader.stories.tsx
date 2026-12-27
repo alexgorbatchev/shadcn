@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, userEvent, waitFor } from "storybook/test";
 import { GenerationLoader } from "../../../../assistant-ui/elements/GenerationLoader.js";
 import { GenerationLoaderFixture } from "../fixtures/nz/GenerationLoaderFixture.js";

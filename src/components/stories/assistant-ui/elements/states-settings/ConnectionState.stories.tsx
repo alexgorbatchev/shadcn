@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { ConnectionState } from "../../../../assistant-ui/elements/ConnectionState.js";
 const meta: Meta<typeof ConnectionState> = {

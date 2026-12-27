@@ -34,9 +34,6 @@ export async function runStorybookTests(
       },
     );
 
-  // Filtered files use the development server with its warm per-suite cache.
-  if (plan.files.length) return run(initialSuite);
-
   // Reuse the uninstrumented interaction build when the weekly sweep is due. Coverage needs its own instrumented build.
   const root = process.env.SHADCN_TEST_ROOT ?? resolve(".tmp");
   await mkdir(root, { recursive: true });
@@ -61,12 +58,13 @@ export async function runStorybookTests(
     },
   });
   const url = server.url.origin;
-  if (suite === "contrast" && plan.namePattern === undefined) {
+  const isUnfiltered = plan.files.length === 0 && plan.namePattern === undefined;
+  if (suite === "contrast" && isUnfiltered) {
     await runContrast("manual", () => run("contrast", url), schedule);
     return;
   }
   await run(initialSuite, url);
-  if (ordinary && plan.namePattern === undefined) {
+  if (ordinary && isUnfiltered) {
     await runContrast("weekly", () => run("contrast", url), schedule);
   }
 }

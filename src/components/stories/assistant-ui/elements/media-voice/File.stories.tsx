@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { DownloadIcon } from "lucide-react";
 import { expect, waitFor, within } from "storybook/test";
 import { expectCentredOn } from "../geometry.js";
@@ -21,14 +21,19 @@ const meta: Meta<typeof File> = {
   args: { type: "file", data: "SGVsbG8=", mimeType: "text/plain", filename: "hello.txt", status: { type: "complete" } },
 };
 export const AudioAttachment: Story = {
-  args: { data: new URL(audio, import.meta.url).href, mimeType: "audio/wav", filename: "voice.wav", sourceType: "url" },
+  args: {
+    data: new URL(audio, globalThis.location?.href ?? "http://localhost/").href,
+    mimeType: "audio/wav",
+    filename: "voice.wav",
+    sourceType: "url",
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText("voice.wav")).toBeVisible();
     await expect(canvas.getByRole("button", { name: "Play voice.wav" })).toBeEnabled();
     await expect(canvas.getByRole("link", { name: "Download voice.wav" })).toHaveAttribute(
       "href",
-      new URL(audio, import.meta.url).href,
+      new URL(audio, globalThis.location?.href ?? "http://localhost/").href,
     );
     const player = canvas.getByTestId("FilePlayer").getBoundingClientRect();
     const download = canvas.getByRole("link", { name: "Download voice.wav" }).getBoundingClientRect();
@@ -36,7 +41,12 @@ export const AudioAttachment: Story = {
   },
 };
 export const VideoAttachment: Story = {
-  args: { data: new URL(video, import.meta.url).href, mimeType: "video/webm", filename: undefined, sourceType: "url" },
+  args: {
+    data: new URL(video, globalThis.location?.href ?? "http://localhost/").href,
+    mimeType: "video/webm",
+    filename: undefined,
+    sourceType: "url",
+  },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const media = canvas.getByLabelText<HTMLVideoElement>("Video");

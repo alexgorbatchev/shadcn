@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { AccountMenu } from "../../AccountMenu";
 const meta: Meta<typeof AccountMenu> = {

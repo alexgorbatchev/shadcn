@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { useState } from "react";
 import { expect, within } from "storybook/test";
 import { SearchField } from "../../SearchField";

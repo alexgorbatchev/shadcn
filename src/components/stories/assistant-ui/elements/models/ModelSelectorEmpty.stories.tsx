@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, userEvent, within, waitFor } from "storybook/test";
 import { ModelSelectorEmpty } from "../../../../assistant-ui/elements/ModelSelectorEmpty.js";
 import { ModelSelectorFixture } from "../fixtures/modelSelector.js";

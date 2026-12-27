@@ -73,7 +73,7 @@ test.each(["", "invalid", new Date(START + WEEK).toISOString()])(
 
 test("explicit full checks always run, while file and name filters leave the weekly clock alone", async () => {
   await using suite = await setup();
-  expect(await suite.run("contrast", ["Button.stories.tsx"])).toEqual(["test-contrast"]);
+  expect(await suite.run("contrast", ["Button.stories.tsx"])).toEqual(["build-test-preview", "test-contrast"]);
   expect(await suite.run("contrast", ["-t", "Default"])).toEqual(["build-test-preview", "test-contrast"]);
   expect(await Bun.file(suite.marker).exists()).toBe(false);
   expect(await suite.run("contrast")).toEqual(["build-test-preview", "test-contrast"]);

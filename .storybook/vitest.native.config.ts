@@ -70,7 +70,7 @@ export default defineConfig({
       "@base-ui/react/toast",
       "@tanstack/hotkeys",
       "sonner",
-      "@storybook/react-vite",
+      "storybook-react-rsbuild",
       "react-dom/client",
       "react-dom/server",
       "@base-ui/react/button",

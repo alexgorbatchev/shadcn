@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, within } from "storybook/test";
 import { TagInput } from "../../TagInput";
 const meta: Meta<typeof TagInput> = {

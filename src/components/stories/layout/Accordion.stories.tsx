@@ -1,5 +1,5 @@
 import { EyeIcon } from "lucide-react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { useState } from "react";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { Button } from "../../Button";

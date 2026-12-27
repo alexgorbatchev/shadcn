@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, within, waitFor } from "storybook/test";
 import { TaskCard } from "../../../../assistant-ui/native/TaskCard.js";
 import { NativeTaskFixture } from "../fixtures/nz/NativeTaskFixture.js";

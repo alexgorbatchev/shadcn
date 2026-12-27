@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { ComposerActions } from "../../../../assistant-ui/elements/ComposerActions.js";
 import { ComposerAttachButton } from "../../../../assistant-ui/elements/ComposerAttachButton.js";

@@ -1,7 +1,7 @@
 import { SubmissionResult } from "./helpers";
 import { RotateCcwIcon, SaveIcon, SendIcon } from "lucide-react";
 import { useId, useState } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { Textarea } from "../../Textarea";
 import { Field, FieldGroup, FieldLabel, FieldDescription, FieldError } from "../../Field";
 import { Button } from "../../Button";

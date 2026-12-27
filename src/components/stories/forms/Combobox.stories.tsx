@@ -2,7 +2,7 @@ import { CheckIcon, RotateCcwIcon, SaveIcon } from "lucide-react";
 import { contrast, paint, surfaceBehind } from "../../../../.storybook/controlBoundary";
 import { SubmissionResult } from "./helpers";
 import type { ComponentProps, ReactElement } from "react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import type { ComboboxRootChangeEventDetails } from "@base-ui/react/combobox";
 import { useId, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";

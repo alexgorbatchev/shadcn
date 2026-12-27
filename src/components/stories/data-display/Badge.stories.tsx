@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import type { MouseEvent } from "react";
 import { BookmarkIcon, CheckIcon, ClipboardCheckIcon, ClockIcon } from "lucide-react";
 import { expect, fn, userEvent, within } from "storybook/test";

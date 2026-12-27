@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 
 import { expect, waitFor, within } from "storybook/test";
 import { ThreadFollowupSuggestions } from "../../../../assistant-ui/native/FollowupSuggestionsRow.js";

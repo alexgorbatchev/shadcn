@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, waitFor, within } from "storybook/test";
 import { FileTree } from "../../../../assistant-ui/elements/FileTree.js";
 import { expectSameEnd } from "../geometry.js";

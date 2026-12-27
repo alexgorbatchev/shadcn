@@ -1,5 +1,5 @@
 import { boundaryContrast, minimumBoundaryContrast } from "../../../../../../.storybook/controlBoundary";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { useState } from "react";
 import { expect, fn, userEvent, within, waitFor } from "storybook/test";
 import { MessageBranches } from "../../../../assistant-ui/elements/MessageBranches.js";
