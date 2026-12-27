@@ -50,6 +50,8 @@ function DialogOverlay({ density, className, ...props }: DialogOverlayProps): Re
 
   return (
     <DialogPrimitive.Backdrop
+      // Base UI leaves out the backdrop of a nested dialog, which would leave the dialog under it looking active.
+      forceRender
       data-density={resolvedDensity}
       data-slot="dialog-overlay"
       className={(state) =>

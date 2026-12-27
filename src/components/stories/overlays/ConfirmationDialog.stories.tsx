@@ -1,9 +1,10 @@
 import { useState, type ReactElement } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Trash2Icon } from "lucide-react";
+import { ImageIcon, Trash2Icon } from "lucide-react";
 import { expect, fn, mocked, within, waitFor } from "storybook/test";
 import { ConfirmationDialog } from "../../ConfirmationDialog";
 import { Button } from "../../Button";
+import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "../../Dialog";
 import { fixture_confirmation } from "./fixtures";
 
 const meta: Meta<typeof ConfirmationDialog> = {
@@ -42,6 +43,41 @@ export const Confirm: Story = {
     await userEvent.click(within(dialog).getByRole("button", { name: "Remove image" }));
     await expect(args.onConfirm).toHaveBeenCalledOnce();
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
+  },
+};
+/** The confirmation dims the dialog it opens over, so only the confirmation looks active. */
+export const OverFullscreenDialog: Story = {
+  render: function Example(args): ReactElement {
+    const [open, setOpen] = useState(false);
+    return (
+      <Dialog>
+        <DialogTrigger render={<Button />}>
+          <ImageIcon aria-hidden="true" data-icon="inline-start" />
+          Edit image
+        </DialogTrigger>
+        <DialogContent size="fullscreen">
+          <DialogTitle>Edit image</DialogTitle>
+          <DialogDescription>Replace or remove the image of this project.</DialogDescription>
+          <Button className="self-start" onClick={() => setOpen(true)}>
+            <Trash2Icon aria-hidden="true" data-icon="inline-start" />
+            Remove
+          </Button>
+          <ConfirmationDialog {...args} open={open} onOpenChange={setOpen} />
+        </DialogContent>
+      </Dialog>
+    );
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    const document = canvasElement.ownerDocument;
+    const body = within(document.body);
+    await userEvent.click(within(canvasElement).getByRole("button", { name: "Edit image" }));
+    const editor = await body.findByRole("dialog", { name: "Edit image" });
+    await userEvent.click(within(editor).getByRole("button", { name: "Remove" }));
+    const confirmation = await body.findByRole("alertdialog", { name: "Remove image?" });
+    await waitFor(() => expect(confirmation).toBeVisible());
+    const cover = document.elementFromPoint(8, 8);
+    await expect(cover).toHaveAttribute("data-slot", "alert-dialog-overlay");
+    await expect(cover!.getBoundingClientRect().height).toBe(editor.getBoundingClientRect().height);
   },
 };
 export const Cancel: Story = {

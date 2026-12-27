@@ -56,6 +56,8 @@ function AlertDialogOverlay({ density, className, ...props }: AlertDialogOverlay
 
   return (
     <AlertDialogPrimitive.Backdrop
+      // Base UI leaves out the backdrop of a nested dialog, which would leave the dialog under it looking active.
+      forceRender
       data-density={resolvedDensity}
       data-slot="alert-dialog-overlay"
       className={(state) =>
