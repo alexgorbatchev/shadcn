@@ -1,6 +1,6 @@
 # IconText
 
-IconText optically aligns leading (`startEnhancer`) and trailing (`endEnhancer`) icons against the text's cap-to-alphabetic ink box. In the default `first-line` alignment, icons stay centered on line 1's exact cap-height whether the text is a single line or wraps onto multiple lines. Use `align="center"` to center icons against a single-line count/label or a multi-line block.
+IconText centers leading and trailing icons on the first line's capitals, even when the text wraps. With `line="text"`, ordinary line spacing is preserved and plain lowercase English labels without ascenders or dotted letters use x-height. Use `align="center"` to center icons on the whole text block.
 
 Story: @alexgorbatchev/shadcn/components/data-display/IconText
 Source: src/components/stories/data-display/IconText.stories.tsx
@@ -26,9 +26,9 @@ Selected props defined by the package. Consult the public TypeScript declaration
 ```tsx
 {
   // Vertical alignment for enhancers:
-  // - `"first-line"` (default): optically centers icons on line 1's cap-to-alphabetic ink box whether the text is a
-  //   single line or wraps onto multiple lines.
-  // - `"center"`: centers icons vertically on the trimmed text box, suited for single-line labels and counts.
+  // - `"first-line"` (default): centers icons on the first line's capitals. With `line="text"`, plain English labels
+  //   made of lowercase letters without ascenders or dots use x-height instead.
+  // - `"center"`: centers icons vertically on the text block, suited for single-line labels and counts.
   align?: IconTextAlign;
   density?: Density;
   // Trailing icon or visual optically aligned with the text.
@@ -132,6 +132,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <Story />
       </div>),
     ]
+}
+```
+
+### AutomaticAlignment
+
+```tsx
+{
+    render: () => (<div className="flex w-44 flex-col gap-2">
+      {ALIGNMENT_EXAMPLES.map(({ label }) => (<IconText key={label} line="text" startEnhancer={<InfoIcon size={20} aria-hidden="true"/>} endEnhancer={<ChevronRightIcon aria-hidden="true"/>}>
+          {label}
+        </IconText>))}
+    </div>)
 }
 ```
 

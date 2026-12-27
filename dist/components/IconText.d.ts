@@ -17,9 +17,9 @@ type IconTextProps = useRender.ComponentProps<"span", IconTextState> & IDensityP
     endEnhancer?: ReactNode;
     /**
      * Vertical alignment for enhancers:
-     * - `"first-line"` (default): optically centers icons on line 1's cap-to-alphabetic ink box whether the text is a
-     *   single line or wraps onto multiple lines.
-     * - `"center"`: centers icons vertically on the trimmed text box, suited for single-line labels and counts.
+     * - `"first-line"` (default): centers icons on the first line's capitals. With `line="text"`, plain English labels
+     *   made of lowercase letters without ascenders or dots use x-height instead.
+     * - `"center"`: centers icons vertically on the text block, suited for single-line labels and counts.
      */
     align?: IconTextAlign;
     /**
@@ -46,9 +46,8 @@ interface IIconTextPartsProps {
 /** The icons and the text between them, for a flex parent whose items start (`first-line`) or centre (`center`). */
 declare function IconTextParts({ startEnhancer, endEnhancer, align, line, contentClassName, children, }: IIconTextPartsProps): ReactElement;
 /**
- * Aligns leading and trailing icons optically with text's cap-to-alphabetic ink box for both single-line labels and
- * multi-line wrapped paragraphs. Renders a `<span>` by default; pass `render={<div />}` or `render={<p />}` to change
- * the element.
+ * Optically aligns leading and trailing icons with the first line of text, including when it wraps. Renders a
+ * `<span>` by default; pass `render={<div />}` or `render={<p />}` to change the element.
  */
 declare function IconText({ startEnhancer, endEnhancer, align, line, gap, truncate, inline, density, className, render, children, ...props }: IconTextProps): ReactElement;
 export { GAP_CLASSES, hasEnhancer, IconText, IconTextParts };

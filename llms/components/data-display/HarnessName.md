@@ -36,7 +36,6 @@ Selected props defined by the package. Consult the public TypeScript declaration
 ```tsx
 {
   kind: HarnessKind;
-  // Plain English labels without tall glyphs center the mark on x-height. Other labels use cap height.
   children?: ReactNode;
   density?: Density;
   size?: TextSize;
@@ -70,18 +69,6 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
       <HarnessName kind="antigravity" size="2xl">
         Antigravity workspace
       </HarnessName>
-    </Stack>)
-}
-```
-
-### AutomaticAlignment
-
-```tsx
-{
-    render: () => (<Stack gap="control">
-      {ALIGNMENT_EXAMPLES.map(({ label }) => (<HarnessName key={label} kind="codex">
-          {label}
-        </HarnessName>))}
     </Stack>)
 }
 ```

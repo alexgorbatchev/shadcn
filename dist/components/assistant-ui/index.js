@@ -29,14 +29,14 @@ import {
 import {
   AgentPlan2
 } from "../../chunk-2qhahybs.js";
-import"../../chunk-gtnw2a5n.js";
+import"../../chunk-823emc7r.js";
 import {
   AgentStatus3
-} from "../../chunk-v3xen4cy.js";
+} from "../../chunk-1pks57p8.js";
 import"../../chunk-vxvaaptq.js";
 import {
   ApprovalCard2
-} from "../../chunk-rs83kn70.js";
+} from "../../chunk-mpmypjv0.js";
 import {
   ShimmerLabel2
 } from "../../chunk-3887reqr.js";
@@ -62,7 +62,7 @@ import {
   CanvasSplitHeader2,
   CanvasSplitBody2,
   CanvasSplitLine2
-} from "../../chunk-hxxxkyms.js";
+} from "../../chunk-vet3zvkm.js";
 import"../../chunk-5fcqm47c.js";
 import"../../chunk-wz2fc1fg.js";
 import {
@@ -129,7 +129,7 @@ import {
 } from "../../chunk-q96ksmx2.js";
 import {
   ComparisonCard2
-} from "../../chunk-zc7zjw7s.js";
+} from "../../chunk-6v1n5gyy.js";
 import {
   Composer2
 } from "../../chunk-7tktymdn.js";
@@ -200,7 +200,7 @@ import {
 } from "../../chunk-bqk0gd6x.js";
 import {
   ConnectionState2
-} from "../../chunk-32c2drga.js";
+} from "../../chunk-thht5www.js";
 import"../../chunk-d053cav2.js";
 import {
   ContextDisplayRoot3
@@ -215,19 +215,19 @@ import {
 } from "../../chunk-vqvcehqc.js";
 import {
   ContextDisplayValue2
-} from "../../chunk-vnbch4vd.js";
+} from "../../chunk-3qv43hdz.js";
 import {
   ContextDisplayRing2
-} from "../../chunk-sabxjrr6.js";
+} from "../../chunk-6qhgmwne.js";
 import {
   ContextDisplayBar2
-} from "../../chunk-dn56f9ye.js";
+} from "../../chunk-eg6th7jw.js";
 import {
   ContextDisplayText2
-} from "../../chunk-9dpt9jdf.js";
+} from "../../chunk-b7dewqjr.js";
 import {
   ContextDisplay2
-} from "../../chunk-2akjq314.js";
+} from "../../chunk-wybxcmma.js";
 import {
   ConversationMap2
 } from "../../chunk-d6t0rag3.js";
@@ -269,14 +269,14 @@ import"../../chunk-ee38q7yp.js";
 import"../../chunk-10dtredj.js";
 import {
   EditMessage2
-} from "../../chunk-ggvq89rs.js";
+} from "../../chunk-x5ms0xcw.js";
 import"../../chunk-znpktvzs.js";
 import"../../chunk-r8yfp25w.js";
 import"../../chunk-vq4etqzc.js";
 import"../../chunk-21q5ay5k.js";
 import {
   ElicitationForm2
-} from "../../chunk-yv08k2ya.js";
+} from "../../chunk-msn2cyg9.js";
 import"../../chunk-1n9ja3gc.js";
 import {
   EmptyState2
@@ -306,7 +306,7 @@ import {
 import"../../chunk-temk6nfq.js";
 import {
   FeedbackDialog2
-} from "../../chunk-x3zm21ka.js";
+} from "../../chunk-mk4gsfaw.js";
 import {
   FileRoot2,
   FileIconDisplay2,
@@ -370,7 +370,7 @@ import {
 } from "../../chunk-03r8yvnm.js";
 import {
   JobProgress2
-} from "../../chunk-v4tg3mm8.js";
+} from "../../chunk-xxzp2925.js";
 import {
   LauncherBubble2
 } from "../../chunk-nnqhkkha.js";
@@ -392,7 +392,7 @@ import {
 } from "../../chunk-z3n61sth.js";
 import {
   MemoryChips2
-} from "../../chunk-7xh6byqx.js";
+} from "../../chunk-q8c3kqqk.js";
 import {
   MessageActions2
 } from "../../chunk-yqrpjk3e.js";
@@ -408,7 +408,7 @@ import {
 import"../../chunk-1z72hr07.js";
 import {
   MessageQueue2
-} from "../../chunk-mrwk499r.js";
+} from "../../chunk-r8mz86q6.js";
 import {
   MessageTiming2
 } from "../../chunk-azhk9yjm.js";
@@ -500,10 +500,10 @@ import {
 import {
   ReasoningContent2
 } from "../../chunk-spf6cbjs.js";
-import"../../chunk-rz294f29.js";
+import"../../chunk-sbtrt4et.js";
 import {
   ReasoningEffort2
-} from "../../chunk-vj4zg8p8.js";
+} from "../../chunk-197q9mpt.js";
 import {
   ReasoningFade2
 } from "../../chunk-zbh07dwf.js";
@@ -538,7 +538,7 @@ import {
 } from "../../chunk-w1qc2s2r.js";
 import {
   ReviewableDiff2
-} from "../../chunk-2a5pvvhv.js";
+} from "../../chunk-zzw15e05.js";
 import {
   RunActivity2
 } from "../../chunk-z0d5g0vc.js";
@@ -553,7 +553,7 @@ import {
 } from "../../chunk-4yr005vc.js";
 import {
   SettingsPanel2
-} from "../../chunk-a50w1wc9.js";
+} from "../../chunk-m59ca6zf.js";
 import {
   SharedConversation2
 } from "../../chunk-bttx5wgn.js";
@@ -565,7 +565,7 @@ import {
 } from "../../chunk-cxd8fcvz.js";
 import {
   Sources2
-} from "../../chunk-de80qfyd.js";
+} from "../../chunk-dvmm72pf.js";
 import {
   SpeakerIdentity2
 } from "../../chunk-5dq5r8bf.js";
@@ -610,7 +610,7 @@ import {
 import"../../chunk-nr8pfx3z.js";
 import {
   TerminalBlock2
-} from "../../chunk-extrf8wd.js";
+} from "../../chunk-mwtscebm.js";
 import {
   ThinkingIndicator2
 } from "../../chunk-y2cq0jsc.js";
