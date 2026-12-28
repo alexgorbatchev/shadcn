@@ -55,7 +55,7 @@ const lintBuildPromise = Bun.build({
   format: "esm",
   packages: "bundle",
 });
-const parsed = ts.parseJsonConfigFileContent(config, ts.sys, process.cwd(), {
+const parsed = ts.parseJsonConfigFileContent({ ...config, include: ["src"] }, ts.sys, process.cwd(), {
   module: ts.ModuleKind.NodeNext,
   moduleResolution: ts.ModuleResolutionKind.NodeNext,
   noEmit: false,
