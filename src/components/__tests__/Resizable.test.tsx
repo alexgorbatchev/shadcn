@@ -5,6 +5,34 @@ import { Resizable, ResizableHandle, ResizablePanel } from "../resizable/Resizab
 import { ScrollArea } from "../ScrollArea";
 import "../../../.storybook/preview.css";
 
+test("resize handle matches regular borders at rest and highlights to muted foreground on hover", async () => {
+  const screen = await render(
+    <div data-testid="Resizable--frame" className="h-48 w-72 border border-border">
+      <span data-testid="Resizable--muted" className="text-muted-foreground" />
+      <Resizable orientation="horizontal">
+        <ResizablePanel>Primary</ResizablePanel>
+        <ResizableHandle withHandle aria-label="Resize panels" />
+        <ResizablePanel>Secondary</ResizablePanel>
+      </Resizable>
+    </div>,
+  );
+  const frame = screen.getByTestId("Resizable--frame").element();
+  const muted = screen.getByTestId("Resizable--muted").element();
+  const separator = screen.getByRole("separator", { name: "Resize panels" });
+  const rail = separator.element();
+  const grip = rail.querySelector("[data-slot=resizable-handle-grip]")!;
+  const borderColor = getComputedStyle(frame).borderTopColor;
+  const mutedColor = getComputedStyle(muted).color;
+  expect(borderColor).not.toBe(mutedColor);
+
+  expect(getComputedStyle(rail, "::before").backgroundColor).toBe(borderColor);
+  expect(getComputedStyle(grip).borderTopColor).toBe(borderColor);
+
+  await userEvent.hover(separator);
+  await expect.poll(() => getComputedStyle(rail, "::before").backgroundColor).toBe(mutedColor);
+  await expect.poll(() => getComputedStyle(grip).borderTopColor).toBe(mutedColor);
+});
+
 test("keyboard focus paints a continuous line through the resize grip", async () => {
   const screen = await render(
     <div className="h-48 w-72">
