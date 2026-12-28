@@ -58,7 +58,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
 {
   density?: Density;
   size?: "default" | "xs" | "sm" | null;
-  variant?: "default" | "outline" | "muted" | null;
+  variant?: "default" | "outline" | "muted" | "flush" | null;
 }
 ```
 
@@ -72,7 +72,7 @@ Item
 
 ```tsx
 {
-    variant: { control: "select", options: ["default", "outline", "muted"] },
+    variant: { control: "select", options: ["default", "outline", "muted", "flush"] },
     size: { control: "select", options: ["default", "sm", "xs"] },
     density: { control: "select", options: ["compact", "comfortable"] },
 }
@@ -105,6 +105,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     render: (args) => <DocumentItems args={args}/>,
     args: { variant: "muted", size: "sm" }
+}
+```
+
+### Flush
+
+```tsx
+{
+    render: (args) => <DocumentItems args={args}/>,
+    args: { variant: "flush", size: "xs" }
 }
 ```
 

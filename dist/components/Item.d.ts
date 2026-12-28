@@ -7,7 +7,7 @@ type ItemGroupProps = ComponentProps<"div"> & IDensityProps;
 declare function ItemGroup({ density, className, ...props }: ItemGroupProps): ReactElement;
 declare function ItemSeparator({ density, className, ...props }: ComponentProps<typeof Separator>): ReactElement;
 declare const itemVariants: (props?: ({
-    variant?: "default" | "outline" | "muted" | null | undefined;
+    variant?: "default" | "outline" | "muted" | "flush" | null | undefined;
     size?: "default" | "xs" | "sm" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 type ItemProps = useRender.ComponentProps<"div"> & VariantProps<typeof itemVariants> & IDensityProps;
