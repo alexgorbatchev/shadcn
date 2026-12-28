@@ -7,7 +7,7 @@ import {
   Resizable2,
   ResizablePanel2,
   ResizableHandle2
-} from "../../chunk-f7a66e8m.js";
+} from "../../chunk-j4ma1z6j.js";
 import {
   Separator2
 } from "../../chunk-ee38q7yp.js";

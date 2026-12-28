@@ -5,7 +5,7 @@ import {
   Resizable2,
   ResizablePanel2,
   ResizableHandle2
-} from "./chunk-f7a66e8m.js";
+} from "./chunk-j4ma1z6j.js";
 import {
   Sheet2,
   SheetTrigger2,
