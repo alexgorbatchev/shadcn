@@ -397,10 +397,11 @@ export function TreeItem<T>({
           paddingInlineStart: `${item.getItemMeta().level * (item.getTree().getConfig().indent ?? DEFAULT_INDENT) + 8}px`,
         },
         className: cn(
-          "relative flex min-h-control min-w-0 cursor-default items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11",
+          "relative flex min-h-control min-w-0 items-center gap-2 rounded-sm border border-transparent py-1 pr-2 text-sm outline-none pointer-coarse:min-h-11",
           isAriaDisabled
             ? "cursor-not-allowed focus-visible:outline-(length:--focus-line) focus-visible:-outline-offset-2 focus-visible:outline-focus focus-visible:outline-solid"
             : "hover:bg-accent focus-visible:border-focus focus-visible:ring-(length:--focus-extra) focus-visible:ring-focus focus-visible:ring-inset",
+          !isAriaDisabled && !isEditing && !linkProps && "cursor-pointer",
           (isSelected || isDropTarget || isInsideTarget) &&
             (selectionStyle === "accent" && isSelected
               ? "border-primary bg-muted/60 font-medium text-foreground"

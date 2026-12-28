@@ -19,6 +19,7 @@ Applies to components, hooks, theme stylesheets, utilities, public entry points,
 ## Component authoring
 
 - Follow `src/components/Button.tsx` for primitive props, semantic utility classes, variants, and density overrides; follow `src/components/stories/actions/Button.stories.tsx` for typed metadata and interactive controls. Add public exports to the appropriate core or feature entry point and include each component family in the Storybook catalog.
+- Give enabled click actions a hand cursor. Use the shared theme's defaults for semantic controls and set the cursor on custom click targets. Preserve the text cursor for editing and dedicated cursors for dragging and resizing.
 - Add missing reusable consumer capabilities to public components instead of applying consumer-side overrides or styling hacks.
 - Never ship a native `<select>`. Every dropdown uses `Select` or `OptionSelect`, including slots of third-party primitives. `NativeSelect` is intentionally absent: do not re-add it from upstream shadcn.
 - Preserve Base UI function-valued `className` and `style` props by evaluating them with native primitive state. Passing those functions to `cn` silently discards the callback.

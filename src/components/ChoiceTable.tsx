@@ -136,7 +136,7 @@ export function ChoiceTable({
             aria-label={row.label}
             data-chosen={isChosen || undefined}
             style={template}
-            className={cn("grid cursor-default items-start gap-x-3 gap-y-2 border-b px-3 py-2", selectedRowClasses)}
+            className={cn("grid cursor-pointer items-start gap-x-3 gap-y-2 border-b px-3 py-2", selectedRowClasses)}
             onClick={(event) => onRowClick(event, row)}
           >
             {row.cells.map((cell, cellIndex) => (
@@ -150,7 +150,7 @@ export function ChoiceTable({
               </div>
             ))}
             {row.detail !== undefined && (
-              <div data-slot="choice-table-detail" role="gridcell" className="col-span-full min-w-0">
+              <div data-slot="choice-table-detail" role="gridcell" className="col-span-full min-w-0 cursor-default">
                 {row.detail}
               </div>
             )}

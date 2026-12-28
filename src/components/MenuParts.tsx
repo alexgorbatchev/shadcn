@@ -26,7 +26,7 @@ const menuFocus =
   "[&:focus-visible:not([data-highlight-source=pointer]_*)]:outline-solid [&:focus-visible:not([data-highlight-source=pointer]_*)]:outline-(length:--focus-line) [&:focus-visible:not([data-highlight-source=pointer]_*)]:-outline-offset-2 [&:focus-visible:not([data-highlight-source=pointer]_*)]:outline-focus";
 
 /** The look of one menu row. A menu on another primitive, such as an assistant-ui one, takes it to match. */
-export const menuItemClassName = `group/menu-item relative flex min-h-(--ag-item-min-h) cursor-default items-center data-has-description:flex-wrap data-has-reason:flex-wrap data-has-reason:data-disabled:pointer-events-auto data-has-reason:data-disabled:opacity-100 data-has-reason:data-disabled:text-muted-foreground gap-control-gap rounded-md px-1.5 py-1 text-sm outline-hidden select-none ${menuFocus} focus:bg-accent not-data-disabled:focus:text-accent-foreground not-data-disabled:not-data-[variant=destructive]:focus:[&_:not([data-slot=menu-item-description],[data-slot=menu-item-reason])]:text-accent-foreground data-inset:ps-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive control-text-trim`;
+export const menuItemClassName = `group/menu-item relative flex min-h-(--ag-item-min-h) items-center data-has-description:flex-wrap data-has-reason:flex-wrap data-has-reason:data-disabled:pointer-events-auto data-has-reason:data-disabled:opacity-100 data-has-reason:data-disabled:text-muted-foreground gap-control-gap rounded-md px-1.5 py-1 text-sm outline-hidden select-none ${menuFocus} focus:bg-accent not-data-disabled:focus:text-accent-foreground not-data-disabled:not-data-[variant=destructive]:focus:[&_:not([data-slot=menu-item-description],[data-slot=menu-item-reason])]:text-accent-foreground data-inset:ps-7 data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 data-[variant=destructive]:focus:text-destructive data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[variant=destructive]:*:[svg]:text-destructive control-text-trim`;
 
 function MenuGroup({ ...props }: MenuPrimitive.Group.Props): ReactElement {
   return <MenuPrimitive.Group data-slot="menu-group" {...props} />;
@@ -173,7 +173,7 @@ function MenuSubTrigger({ density, className, inset, children, ...props }: MenuS
       data-inset={inset}
       className={(state) =>
         cn(
-          `flex min-h-(--ag-item-min-h) cursor-default items-center gap-control-gap rounded-md px-1.5 py-1 text-sm outline-hidden select-none ${menuFocus} focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:ps-7 data-popup-open:bg-accent data-popup-open:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim`,
+          `flex min-h-(--ag-item-min-h) items-center gap-control-gap rounded-md px-1.5 py-1 text-sm outline-hidden select-none ${menuFocus} focus:bg-accent focus:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground data-inset:ps-7 data-popup-open:bg-accent data-popup-open:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim`,
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -290,7 +290,7 @@ function MenuCheckboxItem({
       data-inset={inset}
       className={(state) =>
         cn(
-          `relative flex min-h-(--ag-item-min-h) cursor-default items-center gap-control-gap rounded-md py-1 pe-8 ps-1.5 text-sm outline-hidden select-none ${menuFocus} focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim`,
+          `relative flex min-h-(--ag-item-min-h) items-center gap-control-gap rounded-md py-1 pe-8 ps-1.5 text-sm outline-hidden select-none ${menuFocus} focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim`,
           typeof className === "function" ? className(state) : className,
         )
       }
@@ -330,7 +330,7 @@ function MenuRadioItem({ density, className, children, inset, ...props }: MenuRa
       data-inset={inset}
       className={(state) =>
         cn(
-          `relative flex min-h-(--ag-item-min-h) cursor-default items-center gap-control-gap rounded-md py-1 pe-8 ps-1.5 text-sm outline-hidden select-none ${menuFocus} focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim`,
+          `relative flex min-h-(--ag-item-min-h) items-center gap-control-gap rounded-md py-1 pe-8 ps-1.5 text-sm outline-hidden select-none ${menuFocus} focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground data-inset:ps-7 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim`,
           typeof className === "function" ? className(state) : className,
         )
       }

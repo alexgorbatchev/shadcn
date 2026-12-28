@@ -98,6 +98,7 @@ export const Default: Story = {
   tags: ["visual"],
   play: async ({ canvasElement, args, userEvent }) => {
     const button = within(canvasElement).getByRole("button");
+    await expect(getComputedStyle(button).cursor).toBe("pointer");
     await userEvent.click(button);
     await expect(args.onClick).toHaveBeenCalledTimes(1);
     await userEvent.keyboard(" {Enter}");
@@ -201,6 +202,7 @@ export const Disabled: Story = {
   play: async ({ canvasElement, args, userEvent }) => {
     const button = within(canvasElement).getByRole("button");
     await expect(button).toBeDisabled();
+    await expect(getComputedStyle(button).cursor).not.toBe("pointer");
     await userEvent.tab();
     await expect(button).not.toHaveFocus();
     await expect(args.onClick).not.toHaveBeenCalled();
@@ -410,6 +412,7 @@ export const DisabledWithReason: Story = {
     const button = canvas.getByRole("button", { name: "Import tracks" });
     await expect(button).toHaveAttribute("aria-disabled", "true");
     await expect(button).not.toHaveAttribute("disabled");
+    await expect(getComputedStyle(button).cursor).not.toBe("pointer");
     await expect(button).toHaveAccessibleDescription(disabledReason);
     await userEvent.tab();
     await expect(button).toHaveFocus();

@@ -85,9 +85,12 @@ export const Default: Story = {
       body = within(canvasElement.ownerDocument.body);
     const trigger = canvas.getByRole("combobox", { name: "Runtime" });
     await expect(trigger).toHaveTextContent("Select a runtime");
+    await expect(getComputedStyle(trigger).cursor).toBe("pointer");
     await userEvent.click(trigger);
     const list = await body.findByRole("listbox");
-    await userEvent.click(within(list).getByRole("option", { name: "Bun" }));
+    const option = within(list).getByRole("option", { name: "Bun" });
+    await expect(getComputedStyle(option).cursor).toBe("pointer");
+    await userEvent.click(option);
     await expect(trigger).toHaveTextContent("Bun");
     await expect(args.onValueChange).toHaveBeenLastCalledWith("bun", expect.objectContaining({ reason: "item-press" }));
     await waitFor(() => expect(body.queryByRole("listbox")).not.toBeInTheDocument());
