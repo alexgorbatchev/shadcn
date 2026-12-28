@@ -47,6 +47,8 @@ const itemVariants = cva(
         default: "border-transparent",
         outline: "border-border has-data-[slot=item-link]:border-input [&:is(a,button)]:border-input",
         muted: "border-transparent bg-muted/50",
+        flush:
+          "rounded-none border-y-0 border-e-0 border-s-2 border-s-transparent aria-[current=true]:border-y-0 aria-[current=true]:border-e-0 aria-[current=true]:border-s-primary aria-[current=true]:bg-muted/60",
       },
       size: {
         default: "gap-panel p-panel",
@@ -54,6 +56,13 @@ const itemVariants = cva(
         xs: "gap-2 px-control-x py-2 in-data-[slot=dropdown-menu-content]:p-0",
       },
     },
+    compoundVariants: [
+      {
+        variant: "flush",
+        size: "xs",
+        className: "ps-2.5 pe-3 py-2",
+      },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",

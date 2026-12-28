@@ -166,3 +166,31 @@ test("the icon of a wrapped title is centred on the title's first line", async (
   if (!first) throw new Error("Expected a wrapped title");
   expect(Math.abs((icon.top + icon.bottom) / 2 - (first.top + first.bottom) / 2)).toBeLessThanOrEqual(1);
 });
+
+test("a flush row drops its outer box and uses a left accent bar when current", async () => {
+  const screen = await render(
+    <div>
+      <Item variant="flush" size="xs" render={<a href="#idle" />}>
+        <ItemContent>
+          <ItemTitle>Idle flush row</ItemTitle>
+        </ItemContent>
+      </Item>
+      <Item variant="flush" size="xs" aria-current="true" render={<a href="#active" />}>
+        <ItemContent>
+          <ItemTitle>Active flush row</ItemTitle>
+        </ItemContent>
+      </Item>
+    </div>,
+  );
+  const idle = getComputedStyle(screen.getByRole("link", { name: "Idle flush row" }).element());
+  const active = getComputedStyle(screen.getByRole("link", { name: "Active flush row" }).element());
+  expect(idle.borderTopWidth).toBe("0px");
+  expect(idle.borderRightWidth).toBe("0px");
+  expect(idle.borderBottomWidth).toBe("0px");
+  expect(idle.borderLeftWidth).toBe("2px");
+  expect(active.borderTopWidth).toBe("0px");
+  expect(active.borderRightWidth).toBe("0px");
+  expect(active.borderBottomWidth).toBe("0px");
+  expect(active.borderLeftWidth).toBe("2px");
+  expect(active.borderLeftColor).toBe(tokenColour("--primary"));
+});

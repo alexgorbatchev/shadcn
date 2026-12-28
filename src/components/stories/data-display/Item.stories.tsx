@@ -43,7 +43,7 @@ const meta: Meta<typeof Item> = {
   component: Item,
   tags: ["autodocs", "test"],
   argTypes: {
-    variant: { control: "select", options: ["default", "outline", "muted"] },
+    variant: { control: "select", options: ["default", "outline", "muted", "flush"] },
     size: { control: "select", options: ["default", "sm", "xs"] },
     density: { control: "select", options: ["compact", "comfortable"] },
   },
@@ -131,6 +131,7 @@ export const Default: Story = {
 };
 export const Outline: Story = { ...Default, args: { variant: "outline" } };
 export const Muted: Story = { ...Default, args: { variant: "muted", size: "sm" } };
+export const Flush: Story = { ...Default, args: { variant: "flush", size: "xs" } };
 export const Compact: Story = { ...Default, args: { density: "compact", size: "xs" } };
 
 export const TitleMedia: Story = {
