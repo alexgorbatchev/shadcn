@@ -101,12 +101,12 @@ import"../../../chunk-3wfpjnga.js";
 import {
   AssistantModal2
 } from "../../../chunk-9n1024mc.js";
-import"../../../chunk-pev2e6ye.js";
+import"../../../chunk-f7a66e8m.js";
 import"../../../chunk-tn996cmh.js";
 import"../../../chunk-6a7mjjx1.js";
 import {
   AssistantSidebar2
-} from "../../../chunk-376w7myj.js";
+} from "../../../chunk-f23vc9cg.js";
 import {
   ComposerQuotePreviewRoot2,
   ComposerQuotePreviewIcon2,
