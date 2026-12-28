@@ -585,6 +585,7 @@ test("Docs opens at the heading with the first example in reach and embedded dem
     expect(await page.evaluate(() => window.scrollY)).toBe(0);
     const first = page.locator(".sbdocs-preview").first();
     expect(await first.evaluate((element) => element.getBoundingClientRect().top)).toBeLessThan(420);
+    await page.locator(`#iframe--${id}--fullscreen-dialog`).scrollIntoViewIfNeeded();
     await trigger.click();
     await preview.getByRole("dialog", { name: "Checkout evidence" }).waitFor();
     await page.keyboard.press("Escape");
