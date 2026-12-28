@@ -25,12 +25,16 @@ test("resize handle matches regular borders at rest and highlights to muted fore
   const mutedColor = getComputedStyle(muted).color;
   expect(borderColor).not.toBe(mutedColor);
 
+  const restGripBg = getComputedStyle(grip).backgroundColor;
   expect(getComputedStyle(rail, "::before").backgroundColor).toBe(borderColor);
   expect(getComputedStyle(grip).borderTopColor).toBe(borderColor);
 
   await userEvent.hover(separator);
   await expect.poll(() => getComputedStyle(rail, "::before").backgroundColor).toBe(mutedColor);
   await expect.poll(() => getComputedStyle(grip).borderTopColor).toBe(mutedColor);
+  // The grip stays opaque on hover so the rail line behind it never bleeds through.
+  await expect.poll(() => getComputedStyle(grip).backgroundColor).not.toBe(restGripBg);
+  expect(getComputedStyle(grip).backgroundColor).not.toMatch(/rgba\(|\/\s*0?\.\d+\)/);
 });
 
 test("keyboard focus paints a continuous line through the resize grip", async () => {

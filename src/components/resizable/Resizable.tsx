@@ -69,7 +69,7 @@ function ResizableHandle({
         <div
           aria-hidden="true"
           data-slot="resizable-handle-grip"
-          className="relative z-10 h-8 w-1.5 shrink-0 rounded-full border border-border bg-background transition-colors group-data-[separator=hover]/handle:border-muted-foreground group-data-[separator=hover]/handle:bg-muted-foreground/15 group-data-[separator=active]/handle:border-primary group-data-[separator=active]/handle:bg-primary/20 group-focus-visible/handle:border-background group-focus-visible/handle:bg-focus group-focus-visible/handle:ring-1 group-focus-visible/handle:ring-foreground forced-colors:group-focus-visible/handle:border-[Highlight] forced-colors:group-focus-visible/handle:bg-[Highlight]"
+          className="relative z-10 h-8 w-1.5 shrink-0 rounded-full border border-border bg-background transition-colors group-data-[separator=hover]/handle:border-muted-foreground group-data-[separator=hover]/handle:bg-[color-mix(in_oklab,var(--muted-foreground)_15%,var(--background))] group-data-[separator=active]/handle:border-primary group-data-[separator=active]/handle:bg-[color-mix(in_oklab,var(--primary)_20%,var(--background))] group-focus-visible/handle:border-background group-focus-visible/handle:bg-focus group-focus-visible/handle:ring-1 group-focus-visible/handle:ring-foreground forced-colors:group-focus-visible/handle:border-[Highlight] forced-colors:group-focus-visible/handle:bg-[Highlight]"
         />
       )}
       {children}
