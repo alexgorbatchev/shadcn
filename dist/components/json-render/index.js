@@ -30,7 +30,7 @@ import {
   PaginationPrevious2,
   PaginationNext2,
   PaginationEllipsis2
-} from "../../chunk-erwavd92.js";
+} from "../../chunk-74ys7ny7.js";
 import"../../chunk-6c9gcx12.js";
 import"../../chunk-39ym64ta.js";
 import {
@@ -38,12 +38,12 @@ import {
   MenuItem2,
   MenuRadioGroup2,
   MenuRadioItem2
-} from "../../chunk-hcd2zs2d.js";
+} from "../../chunk-htfsy15q.js";
 import {
   DropdownMenu2,
   DropdownMenuTrigger2
 } from "../../chunk-v52w9cpw.js";
-import"../../chunk-f87wx7av.js";
+import"../../chunk-39bnm5cs.js";
 import {
   Alert2,
   AlertTitle2,
@@ -66,7 +66,7 @@ import {
 import {
   Field2,
   FieldLabel2
-} from "../../chunk-10dtredj.js";
+} from "../../chunk-98vx5kr6.js";
 import"../../chunk-gthhk560.js";
 import {
   Textarea2
@@ -92,12 +92,12 @@ import {
 } from "../../chunk-1vcw8a0z.js";
 import {
   Switch2
-} from "../../chunk-21q5ay5k.js";
-import"../../chunk-znpktvzs.js";
+} from "../../chunk-dzxfzpmc.js";
+import"../../chunk-y4gz21a5.js";
 import {
   RadioGroup2,
   RadioGroupItem2
-} from "../../chunk-r8yfp25w.js";
+} from "../../chunk-ae57hezr.js";
 import {
   Badge2
 } from "../../chunk-w325a1hj.js";
@@ -109,13 +109,13 @@ import {
   CardContent2
 } from "../../chunk-vq4etqzc.js";
 import"../../chunk-gvm4k787.js";
-import"../../chunk-wxh6g72k.js";
+import"../../chunk-432vyjy5.js";
 import {
   Tabs2,
   TabsList2,
   TabsTrigger2,
   TabsContent2
-} from "../../chunk-nsd3fmt2.js";
+} from "../../chunk-01jjzrk4.js";
 import"../../chunk-1n9ja3gc.js";
 import"../../chunk-7rb1cjs0.js";
 import"../../chunk-fsemjvmp.js";
@@ -123,22 +123,24 @@ import"../../chunk-ymm9xgtr.js";
 import"../../chunk-4exxd904.js";
 import {
   Checkbox2
-} from "../../chunk-harvg1sj.js";
+} from "../../chunk-g0yky4v5.js";
 import {
   Select2,
   SelectValue2,
   SelectTrigger2,
   SelectContent2,
   SelectItem2
-} from "../../chunk-sb2wzpjj.js";
+} from "../../chunk-hn328epw.js";
 import"../../chunk-6a7mjjx1.js";
 import"../../chunk-4hak4t09.js";
 import"../../chunk-y53j97k1.js";
 import {
-  Toggle2,
   ToggleGroup2,
   ToggleGroupItem2
-} from "../../chunk-temk6nfq.js";
+} from "../../chunk-kr8kt5ve.js";
+import {
+  Toggle2
+} from "../../chunk-3p9kppay.js";
 import"../../chunk-kbnp0a1p.js";
 import"../../chunk-5jwakpj0.js";
 import {
@@ -171,10 +173,10 @@ import {
 import"../../chunk-s6e5be4e.js";
 import"../../chunk-823emc7r.js";
 import"../../chunk-5fcqm47c.js";
-import"../../chunk-5w7wpfkt.js";
+import"../../chunk-jvsaa5fm.js";
 import"../../chunk-7az8f74p.js";
 import"../../chunk-9d5qce15.js";
-import"../../chunk-0fhrp6d1.js";
+import"../../chunk-dqs0w8yc.js";
 import"../../chunk-ymjxet4d.js";
 import"../../chunk-mdjap3sb.js";
 import"../../chunk-pgssw44a.js";
@@ -892,22 +894,36 @@ var JsonPopover = ({ props }) => {
 };
 
 // src/components/json-render/JsonInput.tsx
-import { useId as useId2, useState as useState3 } from "react";
-import { useBoundProp as useBoundProp2 } from "@json-render/react";
-import { useFieldValidation } from "@json-render/react";
+import { useId as useId2 } from "react";
+
+// src/components/json-render/useJsonStringField.ts
+import { useBoundProp as useBoundProp2, useFieldValidation } from "@json-render/react";
+import { useState as useState3 } from "react";
+function useJsonStringField(props, path, defaultEvent, fallback = "") {
+  const form = useJsonForm();
+  const [boundValue, setBoundValue] = useBoundProp2(props.value ?? undefined, path);
+  const [localValue, setLocalValue] = useState3(props.value ?? fallback);
+  const validateOn = props.validateOn ?? defaultEvent;
+  const validation = path && props.checks?.length && !form ? { checks: props.checks, validateOn } : undefined;
+  const { errors, validate } = useFieldValidation(path ?? "", validation);
+  const field = useJsonField({ path, label: props.label, checks: props.checks, ownErrors: errors });
+  function validateAt(event) {
+    if (validation && validateOn === event)
+      validate();
+  }
+  return {
+    field,
+    value: path ? boundValue ?? "" : localValue,
+    setValue: path ? setBoundValue : setLocalValue,
+    validateAt
+  };
+}
+
+// src/components/json-render/JsonInput.tsx
 import { jsx as jsx24, jsxs as jsxs15 } from "react/jsx-runtime";
 var JsonInput = ({ props, bindings, emit }) => {
   const id = useId2();
-  const form = useJsonForm();
-  const [boundValue, setBoundValue] = useBoundProp2(props.value ?? undefined, bindings?.value);
-  const [localValue, setLocalValue] = useState3(props.value ?? "");
-  const isBound = !!bindings?.value;
-  const value = isBound ? boundValue ?? "" : localValue;
-  const setValue = isBound ? setBoundValue : setLocalValue;
-  const validateOn = props.validateOn ?? "blur";
-  const hasValidation = !!(bindings?.value && props.checks?.length) && !form;
-  const { errors, validate } = useFieldValidation(bindings?.value ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
-  const field = useJsonField({ path: bindings?.value, label: props.label, checks: props.checks, ownErrors: errors });
+  const { field, value, setValue, validateAt } = useJsonStringField(props, bindings?.value, "blur");
   if (field.mode === "values")
     return /* @__PURE__ */ jsx24(JsonFieldValue, {
       field,
@@ -930,8 +946,7 @@ var JsonInput = ({ props, bindings, emit }) => {
         ...field.controlProps,
         onChange: (e) => {
           setValue(e.target.value);
-          if (hasValidation && validateOn === "change")
-            validate();
+          validateAt("change");
         },
         onKeyDown: (e) => {
           if (e.key === "Enter")
@@ -939,8 +954,7 @@ var JsonInput = ({ props, bindings, emit }) => {
         },
         onFocus: () => emit("focus"),
         onBlur: () => {
-          if (hasValidation && validateOn === "blur")
-            validate();
+          validateAt("blur");
           emit("blur");
         }
       }),
@@ -952,22 +966,11 @@ var JsonInput = ({ props, bindings, emit }) => {
 };
 
 // src/components/json-render/JsonTextarea.tsx
-import { useId as useId3, useState as useState4 } from "react";
-import { useBoundProp as useBoundProp3 } from "@json-render/react";
-import { useFieldValidation as useFieldValidation2 } from "@json-render/react";
+import { useId as useId3 } from "react";
 import { jsx as jsx25, jsxs as jsxs16 } from "react/jsx-runtime";
 var JsonTextarea = ({ props, bindings }) => {
   const id = useId3();
-  const form = useJsonForm();
-  const [boundValue, setBoundValue] = useBoundProp3(props.value ?? undefined, bindings?.value);
-  const [localValue, setLocalValue] = useState4(props.value ?? "");
-  const isBound = !!bindings?.value;
-  const value = isBound ? boundValue ?? "" : localValue;
-  const setValue = isBound ? setBoundValue : setLocalValue;
-  const validateOn = props.validateOn ?? "blur";
-  const hasValidation = !!(bindings?.value && props.checks?.length) && !form;
-  const { errors, validate } = useFieldValidation2(bindings?.value ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
-  const field = useJsonField({ path: bindings?.value, label: props.label, checks: props.checks, ownErrors: errors });
+  const { field, value, setValue, validateAt } = useJsonStringField(props, bindings?.value, "blur");
   if (field.mode === "values")
     return /* @__PURE__ */ jsx25(JsonFieldValue, {
       field,
@@ -990,12 +993,10 @@ var JsonTextarea = ({ props, bindings }) => {
         ...field.controlProps,
         onChange: (e) => {
           setValue(e.target.value);
-          if (hasValidation && validateOn === "change")
-            validate();
+          validateAt("change");
         },
         onBlur: () => {
-          if (hasValidation && validateOn === "blur")
-            validate();
+          validateAt("blur");
         }
       }),
       /* @__PURE__ */ jsx25(JsonFieldMessage, {
@@ -1006,24 +1007,13 @@ var JsonTextarea = ({ props, bindings }) => {
 };
 
 // src/components/json-render/JsonSelect.tsx
-import { useId as useId4, useState as useState5 } from "react";
-import { useBoundProp as useBoundProp4 } from "@json-render/react";
-import { useFieldValidation as useFieldValidation3 } from "@json-render/react";
+import { useId as useId4 } from "react";
 import { jsx as jsx26, jsxs as jsxs17 } from "react/jsx-runtime";
 var JsonSelect = ({ props, bindings, emit }) => {
   const id = useId4();
-  const form = useJsonForm();
-  const [boundValue, setBoundValue] = useBoundProp4(props.value ?? undefined, bindings?.value);
-  const [localValue, setLocalValue] = useState5(props.value ?? "");
-  const isBound = !!bindings?.value;
-  const value = isBound ? boundValue ?? "" : localValue;
-  const setValue = isBound ? setBoundValue : setLocalValue;
   const rawOptions = props.options ?? [];
   const options = rawOptions.map((opt) => typeof opt === "string" ? opt : String(opt ?? ""));
-  const validateOn = props.validateOn ?? "change";
-  const hasValidation = !!(bindings?.value && props.checks?.length) && !form;
-  const { errors, validate } = useFieldValidation3(bindings?.value ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
-  const field = useJsonField({ path: bindings?.value, label: props.label, checks: props.checks, ownErrors: errors });
+  const { field, value, setValue, validateAt } = useJsonStringField(props, bindings?.value, "change");
   if (field.mode === "values")
     return /* @__PURE__ */ jsx26(JsonFieldValue, {
       field,
@@ -1041,8 +1031,7 @@ var JsonSelect = ({ props, bindings, emit }) => {
         disabled: field.mode === "locked",
         onValueChange: (v) => {
           setValue(v ?? "");
-          if (hasValidation && validateOn === "change")
-            validate();
+          validateAt("change");
           emit("change");
         },
         children: [
@@ -1070,21 +1059,21 @@ var JsonSelect = ({ props, bindings, emit }) => {
 };
 
 // src/components/json-render/JsonCheckbox.tsx
-import { useId as useId5, useState as useState6 } from "react";
-import { useBoundProp as useBoundProp5 } from "@json-render/react";
-import { useFieldValidation as useFieldValidation4 } from "@json-render/react";
+import { useId as useId5, useState as useState4 } from "react";
+import { useBoundProp as useBoundProp3 } from "@json-render/react";
+import { useFieldValidation as useFieldValidation2 } from "@json-render/react";
 import { jsx as jsx27, jsxs as jsxs18 } from "react/jsx-runtime";
 var JsonCheckbox = ({ props, bindings, emit }) => {
   const id = useId5();
   const form = useJsonForm();
-  const [boundChecked, setBoundChecked] = useBoundProp5(props.checked ?? undefined, bindings?.checked);
-  const [localChecked, setLocalChecked] = useState6(!!props.checked);
+  const [boundChecked, setBoundChecked] = useBoundProp3(props.checked ?? undefined, bindings?.checked);
+  const [localChecked, setLocalChecked] = useState4(!!props.checked);
   const isBound = !!bindings?.checked;
   const checked = isBound ? boundChecked ?? false : localChecked;
   const setChecked = isBound ? setBoundChecked : setLocalChecked;
   const validateOn = props.validateOn ?? "change";
   const hasValidation = !!(bindings?.checked && props.checks?.length) && !form;
-  const { errors, validate } = useFieldValidation4(bindings?.checked ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
+  const { errors, validate } = useFieldValidation2(bindings?.checked ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
   const field = useJsonField({ path: bindings?.checked, label: props.label, checks: props.checks, ownErrors: errors });
   if (field.mode === "values")
     return /* @__PURE__ */ jsx27(JsonFieldValue, {
@@ -1132,24 +1121,13 @@ var JsonCheckbox = ({ props, bindings, emit }) => {
 };
 
 // src/components/json-render/JsonRadio.tsx
-import { useId as useId6, useState as useState7 } from "react";
-import { useBoundProp as useBoundProp6 } from "@json-render/react";
-import { useFieldValidation as useFieldValidation5 } from "@json-render/react";
+import { useId as useId6 } from "react";
 import { jsx as jsx28, jsxs as jsxs19 } from "react/jsx-runtime";
 var JsonRadio = ({ props, bindings, emit }) => {
   const id = useId6();
-  const form = useJsonForm();
   const rawOptions = props.options ?? [];
   const options = rawOptions.map((opt) => typeof opt === "string" ? opt : String(opt ?? ""));
-  const [boundValue, setBoundValue] = useBoundProp6(props.value ?? undefined, bindings?.value);
-  const [localValue, setLocalValue] = useState7(props.value ?? options[0] ?? "");
-  const isBound = !!bindings?.value;
-  const value = isBound ? boundValue ?? "" : localValue;
-  const setValue = isBound ? setBoundValue : setLocalValue;
-  const validateOn = props.validateOn ?? "change";
-  const hasValidation = !!(bindings?.value && props.checks?.length) && !form;
-  const { errors, validate } = useFieldValidation5(bindings?.value ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
-  const field = useJsonField({ path: bindings?.value, label: props.label, checks: props.checks, ownErrors: errors });
+  const { field, value, setValue, validateAt } = useJsonStringField(props, bindings?.value, "change", options[0]);
   if (field.mode === "values")
     return /* @__PURE__ */ jsx28(JsonFieldValue, {
       field,
@@ -1170,8 +1148,7 @@ var JsonRadio = ({ props, bindings, emit }) => {
         ...field.controlProps,
         onValueChange: (v) => {
           setValue(v);
-          if (hasValidation && validateOn === "change")
-            validate();
+          validateAt("change");
           emit("change");
         },
         children: options.map((opt, idx) => /* @__PURE__ */ jsxs19(Field2, {
@@ -1197,23 +1174,23 @@ var JsonRadio = ({ props, bindings, emit }) => {
 };
 
 // src/components/json-render/JsonSwitch.tsx
-import { useId as useId7, useState as useState8 } from "react";
-import { useBoundProp as useBoundProp7 } from "@json-render/react";
-import { useFieldValidation as useFieldValidation6 } from "@json-render/react";
+import { useId as useId7, useState as useState5 } from "react";
+import { useBoundProp as useBoundProp4 } from "@json-render/react";
+import { useFieldValidation as useFieldValidation3 } from "@json-render/react";
 import { jsx as jsx29, jsxs as jsxs20 } from "react/jsx-runtime";
 var JsonSwitch = ({ props, bindings, emit }) => {
   const id = useId7();
   const notSetId = useId7();
   const form = useJsonForm();
-  const [boundChecked, setBoundChecked] = useBoundProp7(props.checked ?? undefined, bindings?.checked);
-  const [localChecked, setLocalChecked] = useState8(!!props.checked);
+  const [boundChecked, setBoundChecked] = useBoundProp4(props.checked ?? undefined, bindings?.checked);
+  const [localChecked, setLocalChecked] = useState5(!!props.checked);
   const isBound = !!bindings?.checked;
   const checked = isBound ? boundChecked ?? false : localChecked;
   const isNotSet = isBound && (boundChecked === null || boundChecked === undefined);
   const setChecked = isBound ? setBoundChecked : setLocalChecked;
   const validateOn = props.validateOn ?? "change";
   const hasValidation = !!(bindings?.checked && props.checks?.length) && !form;
-  const { errors, validate } = useFieldValidation6(bindings?.checked ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
+  const { errors, validate } = useFieldValidation3(bindings?.checked ?? "", hasValidation ? { checks: props.checks ?? [], validateOn } : undefined);
   const field = useJsonField({ path: bindings?.checked, label: props.label, checks: props.checks, ownErrors: errors });
   if (field.mode === "values")
     return /* @__PURE__ */ jsx29(JsonFieldValue, {
@@ -1270,13 +1247,13 @@ var JsonSwitch = ({ props, bindings, emit }) => {
 };
 
 // src/components/json-render/JsonSlider.tsx
-import { useId as useId8, useState as useState9 } from "react";
-import { useBoundProp as useBoundProp8 } from "@json-render/react";
+import { useId as useId8, useState as useState6 } from "react";
+import { useBoundProp as useBoundProp5 } from "@json-render/react";
 import { jsx as jsx30, jsxs as jsxs21 } from "react/jsx-runtime";
 var JsonSlider = ({ props, bindings, emit }) => {
   const id = useId8();
-  const [boundValue, setBoundValue] = useBoundProp8(props.value ?? undefined, bindings?.value);
-  const [localValue, setLocalValue] = useState9(props.value ?? props.min ?? 0);
+  const [boundValue, setBoundValue] = useBoundProp5(props.value ?? undefined, bindings?.value);
+  const [localValue, setLocalValue] = useState6(props.value ?? props.min ?? 0);
   const isBound = !!bindings?.value;
   const isNotSet = isBound && (boundValue === null || boundValue === undefined);
   const value = isBound ? boundValue ?? props.min ?? 0 : localValue;
@@ -1388,13 +1365,13 @@ var JsonLink = ({ props, on }) => {
 
 // src/components/json-render/JsonDropdownMenu.tsx
 import { useId as useId9 } from "react";
-import { useBoundProp as useBoundProp9 } from "@json-render/react";
+import { useBoundProp as useBoundProp6 } from "@json-render/react";
 import { ChevronDownIcon as ChevronDownIcon2, MenuIcon } from "lucide-react";
 import { jsx as jsx34, jsxs as jsxs23 } from "react/jsx-runtime";
 var JsonDropdownMenu = ({ props, bindings, emit }) => {
   const labelId = useId9();
   const items = props.items ?? [];
-  const [boundValue, setBoundValue] = useBoundProp9(props.value ?? undefined, bindings?.value);
+  const [boundValue, setBoundValue] = useBoundProp6(props.value ?? undefined, bindings?.value);
   const field = useJsonField({ path: bindings?.value, label: props.label });
   if (!bindings?.value)
     return /* @__PURE__ */ jsxs23(DropdownMenu2, {
@@ -1479,12 +1456,12 @@ var JsonDropdownMenu = ({ props, bindings, emit }) => {
 };
 
 // src/components/json-render/JsonToggle.tsx
-import { useState as useState10 } from "react";
-import { useBoundProp as useBoundProp10 } from "@json-render/react";
+import { useState as useState7 } from "react";
+import { useBoundProp as useBoundProp7 } from "@json-render/react";
 import { jsx as jsx35, jsxs as jsxs24 } from "react/jsx-runtime";
 var JsonToggle = ({ props, bindings, emit }) => {
-  const [boundPressed, setBoundPressed] = useBoundProp10(props.pressed ?? undefined, bindings?.pressed);
-  const [localPressed, setLocalPressed] = useState10(props.pressed ?? false);
+  const [boundPressed, setBoundPressed] = useBoundProp7(props.pressed ?? undefined, bindings?.pressed);
+  const [localPressed, setLocalPressed] = useState7(props.pressed ?? false);
   const isBound = !!bindings?.pressed;
   const pressed = isBound ? boundPressed ?? false : localPressed;
   const setPressed = isBound ? setBoundPressed : setLocalPressed;
@@ -1517,10 +1494,10 @@ var JsonToggle = ({ props, bindings, emit }) => {
 };
 
 // src/components/json-render/JsonToggleGroup.tsx
-import { useId as useId10, useState as useState11 } from "react";
+import { useId as useId10, useState as useState8 } from "react";
 import { CheckIcon } from "lucide-react";
-import { useBoundProp as useBoundProp11 } from "@json-render/react";
-import { useFieldValidation as useFieldValidation7 } from "@json-render/react";
+import { useBoundProp as useBoundProp8 } from "@json-render/react";
+import { useFieldValidation as useFieldValidation4 } from "@json-render/react";
 import { jsx as jsx36, jsxs as jsxs25 } from "react/jsx-runtime";
 var JsonToggleGroup = ({ props, bindings, emit }) => {
   const labelId = useId10();
@@ -1528,13 +1505,13 @@ var JsonToggleGroup = ({ props, bindings, emit }) => {
   const form = useJsonForm();
   const type = props.type ?? "single";
   const items = props.items ?? [];
-  const [boundValue, setBoundValue] = useBoundProp11(props.value ?? undefined, bindings?.value);
-  const [localValue, setLocalValue] = useState11(props.value ?? items[0]?.value ?? "");
+  const [boundValue, setBoundValue] = useBoundProp8(props.value ?? undefined, bindings?.value);
+  const [localValue, setLocalValue] = useState8(props.value ?? items[0]?.value ?? "");
   const isBound = !!bindings?.value;
   const value = isBound ? boundValue ?? "" : localValue;
   const setValue = isBound ? setBoundValue : setLocalValue;
   const hasValidation = isBound && !!props.checks?.length && !form;
-  const { errors, validate } = useFieldValidation7(bindings?.value ?? "", hasValidation ? { checks: props.checks ?? [], validateOn: "change" } : undefined);
+  const { errors, validate } = useFieldValidation4(bindings?.value ?? "", hasValidation ? { checks: props.checks ?? [], validateOn: "change" } : undefined);
   const field = useJsonField({ path: bindings?.value, label: props.label, checks: props.checks, ownErrors: errors });
   const mode = isBound ? field.mode : "edit";
   const selected = value ? value.split(",") : [];
@@ -1592,13 +1569,13 @@ var JsonToggleGroup = ({ props, bindings, emit }) => {
 };
 
 // src/components/json-render/JsonButtonGroup.tsx
-import { useState as useState12 } from "react";
-import { useBoundProp as useBoundProp12 } from "@json-render/react";
+import { useState as useState9 } from "react";
+import { useBoundProp as useBoundProp9 } from "@json-render/react";
 import { jsx as jsx37 } from "react/jsx-runtime";
 var JsonButtonGroup = ({ props, bindings, emit }) => {
   const buttons = props.buttons ?? [];
-  const [boundSelected, setBoundSelected] = useBoundProp12(props.selected ?? undefined, bindings?.selected);
-  const [localValue, setLocalValue] = useState12(props.selected ?? buttons[0]?.value ?? "");
+  const [boundSelected, setBoundSelected] = useBoundProp9(props.selected ?? undefined, bindings?.selected);
+  const [localValue, setLocalValue] = useState9(props.selected ?? buttons[0]?.value ?? "");
   const isBound = !!bindings?.selected;
   const value = isBound ? boundSelected ?? "" : localValue;
   const setValue = isBound ? setBoundSelected : setLocalValue;
@@ -1626,8 +1603,8 @@ var JsonButtonGroup = ({ props, bindings, emit }) => {
 };
 
 // src/components/json-render/JsonPagination.tsx
-import { useState as useState13 } from "react";
-import { useBoundProp as useBoundProp13 } from "@json-render/react";
+import { useState as useState10 } from "react";
+import { useBoundProp as useBoundProp10 } from "@json-render/react";
 
 // src/components/json-render/getPaginationRange.ts
 function getPaginationRange(current, total) {
@@ -1654,8 +1631,8 @@ function getPaginationRange(current, total) {
 // src/components/json-render/JsonPagination.tsx
 import { jsx as jsx38, jsxs as jsxs26 } from "react/jsx-runtime";
 var JsonPagination = ({ props, bindings, emit }) => {
-  const [boundPage, setBoundPage] = useBoundProp13(props.page ?? undefined, bindings?.page);
-  const [localPage, setLocalPage] = useState13(props.page ?? 1);
+  const [boundPage, setBoundPage] = useBoundProp10(props.page ?? undefined, bindings?.page);
+  const [localPage, setLocalPage] = useState10(props.page ?? 1);
   const currentPage = bindings?.page ? boundPage ?? 1 : localPage;
   const setPage = bindings?.page ? setBoundPage : setLocalPage;
   const totalPages = props.totalPages ?? 1;

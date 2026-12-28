@@ -21,7 +21,7 @@ export type ToolFallbackRootProps = Omit<ComponentProps<typeof Collapsible>, "op
     onOpenChange?: (open: boolean) => void;
     defaultOpen?: boolean;
 };
-export declare function ToolFallbackRoot({ open: controlledOpen, onOpenChange: controlledOnOpenChange, defaultOpen, children, ...props }: ToolFallbackRootProps): import("react").JSX.Element;
+export declare function ToolFallbackRoot(props: ToolFallbackRootProps): ReactElement;
 export declare function ToolFallbackTrigger({ toolName, status, responseDeliveryStatus, ...props }: ToolFallbackTriggerProps): import("react").JSX.Element;
 export declare function ToolFallbackContent({ children, ...props }: ComponentProps<typeof CollapsibleContent>): import("react").JSX.Element;
 export declare function ToolFallbackArgs({ argsText, className, ...props }: ToolFallbackArgsProps): import("react").JSX.Element | null;

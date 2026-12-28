@@ -42,7 +42,7 @@ import {
   MenuEmpty2,
   MenuSeparator2,
   MenuShortcut2
-} from "../../chunk-hcd2zs2d.js";
+} from "../../chunk-htfsy15q.js";
 import"../../chunk-fsemjvmp.js";
 import"../../chunk-823emc7r.js";
 import {
@@ -72,7 +72,7 @@ import {
   FieldContent2,
   FieldLabel2,
   FieldDescription2
-} from "../../chunk-10dtredj.js";
+} from "../../chunk-98vx5kr6.js";
 import"../../chunk-gthhk560.js";
 import {
   Input2
@@ -84,7 +84,7 @@ import {
 } from "../../chunk-3wfpjnga.js";
 import {
   OptionSelect2
-} from "../../chunk-sb2wzpjj.js";
+} from "../../chunk-hn328epw.js";
 import {
   isCharacterShortcut2,
   isReservedShortcut2,
@@ -98,7 +98,7 @@ import {
 } from "../../chunk-kbnp0a1p.js";
 import {
   Switch2
-} from "../../chunk-21q5ay5k.js";
+} from "../../chunk-dzxfzpmc.js";
 import"../../chunk-7rgee5rs.js";
 
 // src/components/shortcuts/CommandButton.tsx

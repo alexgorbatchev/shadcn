@@ -1,0 +1,51 @@
+import {
+  cn2
+} from "./chunk-sz57pn6b.js";
+import {
+  wrapControlText
+} from "./chunk-311evavt.js";
+import {
+  useAnalyticsCallback
+} from "./chunk-7rgee5rs.js";
+
+// src/components/Toggle.tsx
+import { Toggle as TogglePrimitive } from "@base-ui/react/toggle";
+import { cva } from "class-variance-authority";
+import { jsx } from "react/jsx-runtime";
+var toggleVariants2 = cva("group/toggle relative touch-target inline-flex shrink-0 items-center justify-center gap-control-gap rounded-sm border border-transparent text-sm font-medium whitespace-nowrap transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-(length:--focus-line) focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-background data-disabled:pointer-events-none data-disabled:border-dashed data-disabled:border-muted-foreground data-disabled:text-muted-foreground data-disabled:aria-pressed:bg-muted aria-invalid:border-destructive aria-invalid:ring-destructive aria-pressed:not-aria-invalid:border-primary aria-pressed:bg-primary/15 aria-pressed:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 control-text-trim", {
+  variants: {
+    variant: {
+      default: "bg-transparent",
+      outline: "border-input bg-transparent hover:bg-muted"
+    },
+    size: {
+      default: "h-control min-w-control px-control-x has-data-[icon=inline-end]:pe-control-icon-x has-data-[icon=inline-start]:ps-control-icon-x",
+      sm: "h-control-sm min-w-control-sm px-control-x has-data-[icon=inline-end]:pe-control-sm-icon-x has-data-[icon=inline-start]:ps-control-sm-icon-x [&_svg:not([class*='size-'])]:size-3.5",
+      icon: "size-control",
+      "icon-sm": "size-control-sm [&_svg:not([class*='size-'])]:size-3.5",
+      lg: "h-control-lg min-w-control-lg px-control-x has-data-[icon=inline-end]:pe-control-icon-x has-data-[icon=inline-start]:ps-control-icon-x"
+    }
+  },
+  defaultVariants: { variant: "default", size: "default" }
+});
+function Toggle2({
+  analytics,
+  density,
+  className,
+  variant = "default",
+  size = "default",
+  children,
+  ...props
+}) {
+  const trackedOnPressedChange = useAnalyticsCallback("Toggle", analytics, { name: "ui.change-request" }, props.onPressedChange);
+  return /* @__PURE__ */ jsx(TogglePrimitive, {
+    "data-density": density,
+    "data-slot": "toggle",
+    className: (state) => cn2(toggleVariants2({ variant, size }), typeof className === "function" ? className(state) : className),
+    ...props,
+    onPressedChange: trackedOnPressedChange,
+    children: wrapControlText(children)
+  });
+}
+
+export { toggleVariants2, Toggle2 };

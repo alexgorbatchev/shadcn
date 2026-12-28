@@ -4,6 +4,19 @@ import {
 import {
   useElementSize
 } from "../../chunk-fecmzpgx.js";
+import {
+  MAX_IMAGE_ZOOM2,
+  IMAGE_ZOOM_STEPS2,
+  getImageZoomScales2,
+  resolveImageZoomScale2,
+  getNextImageZoom2,
+  getPreviousImageZoom2,
+  getOpeningImageZoom2,
+  formatImageZoom2,
+  ImageViewport,
+  phoneControlClasses,
+  ImageZoomControl2
+} from "../../chunk-6fxc7xtt.js";
 import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import"../../chunk-311evavt.js";
@@ -14,13 +27,25 @@ import {
   Button2
 } from "../../chunk-n55bgxnb.js";
 import {
-  Toggle2,
-  ToggleGroup2,
-  ToggleGroupItem2
-} from "../../chunk-temk6nfq.js";
+  Toggle2
+} from "../../chunk-3p9kppay.js";
+import {
+  useImageLoad,
+  ImageViewer2
+} from "../../chunk-qynpevyr.js";
+import {
+  getDiagramSvgSize2,
+  prepareDiagramSvg2,
+  DiagramSurface2,
+  DiagramViewer2
+} from "../../chunk-tqnbqst4.js";
 import {
   ThemeContext
 } from "../../chunk-4hak4t09.js";
+import {
+  ToggleGroup2,
+  ToggleGroupItem2
+} from "../../chunk-kr8kt5ve.js";
 import {
   Label2
 } from "../../chunk-p5gzdj91.js";
@@ -30,7 +55,7 @@ import {
 import {
   Field2,
   FieldLabel2
-} from "../../chunk-10dtredj.js";
+} from "../../chunk-98vx5kr6.js";
 import {
   NumberField2,
   NumberFieldGroup2,
@@ -51,1001 +76,8 @@ import {
 } from "../../chunk-19yk085g.js";
 import {
   Switch2
-} from "../../chunk-21q5ay5k.js";
+} from "../../chunk-dzxfzpmc.js";
 import"../../chunk-7rgee5rs.js";
-
-// src/components/image-viewer/ImageViewer.tsx
-import { useControlled } from "@base-ui/utils/useControlled";
-import { useIsoLayoutEffect as useIsoLayoutEffect2 } from "@base-ui/utils/useIsoLayoutEffect";
-import { useMergedRefs as useMergedRefs2 } from "@base-ui/utils/useMergedRefs";
-import {
-  useRef as useRef2,
-  useState as useState3
-} from "react";
-
-// src/components/image-viewer/ImageViewport.tsx
-import { useIsoLayoutEffect } from "@base-ui/utils/useIsoLayoutEffect";
-import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
-import { useStableCallback } from "@base-ui/utils/useStableCallback";
-import {
-  useEffect,
-  useRef,
-  useState
-} from "react";
-
-// src/components/image-viewer/imageZoom.ts
-var MAX_IMAGE_ZOOM = 4;
-var IMAGE_ZOOM_STEPS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2, 3, 4];
-var EPSILON = 0.001;
-var TALL_RATIO = 1.25;
-function clamp(value, min, max) {
-  return Math.min(max, Math.max(min, value));
-}
-function getImageZoomScales(natural, viewport) {
-  if (natural.width <= 0 || natural.height <= 0)
-    return { fit: 1, fitWidth: 1 };
-  const fit = Math.max(0, Math.min(1, viewport.width / natural.width, viewport.height / natural.height));
-  const fitWidth = Math.max(0, Math.min(MAX_IMAGE_ZOOM, viewport.width / natural.width));
-  return { fit, fitWidth };
-}
-function getMinimumScale(scales) {
-  return Math.min(scales.fit, MAX_IMAGE_ZOOM);
-}
-function resolveImageZoomScale(zoom, scales) {
-  if (zoom === "fit")
-    return scales.fit;
-  if (zoom === "fit-width")
-    return scales.fitWidth;
-  return clamp(zoom, getMinimumScale(scales), MAX_IMAGE_ZOOM);
-}
-function clampImageZoomScale(scale, scales) {
-  return clamp(scale, getMinimumScale(scales), MAX_IMAGE_ZOOM);
-}
-function getNextImageZoom(scale) {
-  return IMAGE_ZOOM_STEPS.find((step) => step > scale + EPSILON) ?? MAX_IMAGE_ZOOM;
-}
-function getPreviousImageZoom(scale, scales) {
-  const previous = IMAGE_ZOOM_STEPS.findLast((step) => step < scale - EPSILON);
-  return previous === undefined || previous <= scales.fit + EPSILON ? "fit" : previous;
-}
-function getOpeningImageZoom(natural, viewport, minimumWidth = 0) {
-  const scales = getImageZoomScales(natural, viewport);
-  const isTall = natural.height > viewport.height && scales.fitWidth > scales.fit * TALL_RATIO;
-  const zoom = isTall ? "fit-width" : "fit";
-  const scale = resolveImageZoomScale(zoom, scales);
-  if (natural.width <= 0 || natural.width * scale >= minimumWidth - EPSILON)
-    return zoom;
-  return clamp(minimumWidth / natural.width, scale, MAX_IMAGE_ZOOM);
-}
-function formatImageZoom(scale) {
-  return `${Math.round(scale * 100)}%`;
-}
-
-// src/components/image-viewer/getImageStageSize.ts
-function getImageStageSize(natural, viewport, zoom) {
-  const width = Math.max(0, natural.width);
-  const height = Math.max(0, natural.height);
-  const scale = resolveImageZoomScale(zoom, getImageZoomScales({ width, height }, viewport));
-  return { width: width * scale, height: height * scale, scale };
-}
-
-// src/components/image-viewer/ImageViewport.tsx
-import { jsx, jsxs } from "react/jsx-runtime";
-var SCROLL_EDGES = ["left", "right", "top", "bottom"];
-var NO_SCROLL_HINTS = { left: false, right: false, top: false, bottom: false };
-var SCROLL_HINT_CLASSES = {
-  left: "inset-y-0 left-0 w-1 bg-linear-to-r",
-  right: "inset-y-0 right-0 w-1 bg-linear-to-l",
-  top: "inset-x-0 top-0 h-1 bg-linear-to-b",
-  bottom: "inset-x-0 bottom-0 h-1 bg-linear-to-t"
-};
-var PAN_THRESHOLD = 4;
-var KEY_PAN_FRACTION = 0.1;
-var KEY_PAN_MINIMUM = 40;
-var STAGE_KEYS = "+ = - 0 1 ArrowUp ArrowDown ArrowLeft ArrowRight";
-function clampUnit(value) {
-  return Math.min(1, Math.max(0, value));
-}
-function getDistance(points) {
-  const [first, second] = points;
-  if (!first || !second)
-    return 0;
-  return Math.hypot(second.clientX - first.clientX, second.clientY - first.clientY);
-}
-function getMidpoint(points) {
-  const [first, second] = points;
-  if (!first || !second)
-    return first ?? { clientX: 0, clientY: 0 };
-  return { clientX: (first.clientX + second.clientX) / 2, clientY: (first.clientY + second.clientY) / 2 };
-}
-function getWheelPixels(event) {
-  if (event.deltaMode === WheelEvent.DOM_DELTA_LINE)
-    return event.deltaY * 16;
-  if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE)
-    return event.deltaY * 400;
-  return event.deltaY;
-}
-function ImageViewport({
-  label,
-  zoom,
-  naturalSize,
-  center,
-  children,
-  fallback,
-  viewportRef,
-  onViewportScroll,
-  onZoomChange,
-  onStageKeyDown,
-  stageKeyShortcuts,
-  allowVerticalScroll = false
-}) {
-  const elementRef = useRef(null);
-  const stageRef = useRef(null);
-  const ref = useMergedRefs(elementRef, viewportRef);
-  const viewportSize = useElementSize(elementRef);
-  const [scrollHints, setScrollHints] = useState(NO_SCROLL_HINTS);
-  const pointers = useRef(new Map);
-  const gesture = useRef(null);
-  const suppressClick = useRef(false);
-  const scales = naturalSize && viewportSize ? getImageZoomScales(naturalSize, viewportSize) : undefined;
-  const stage = naturalSize && viewportSize ? getImageStageSize(naturalSize, viewportSize, zoom) : undefined;
-  const stageWidth = stage?.width ?? 0;
-  const stageHeight = stage?.height ?? 0;
-  const canPanX = viewportSize !== undefined && stageWidth > viewportSize.width + 0.5;
-  const canPanY = viewportSize !== undefined && stageHeight > viewportSize.height + 0.5;
-  const updateScrollHints = useStableCallback((viewport) => {
-    const next = zoom === "fit" ? NO_SCROLL_HINTS : {
-      left: viewport.scrollLeft > 1,
-      right: viewport.scrollLeft + viewport.clientWidth < viewport.scrollWidth - 1,
-      top: viewport.scrollTop > 1,
-      bottom: viewport.scrollTop + viewport.clientHeight < viewport.scrollHeight - 1
-    };
-    setScrollHints((current) => current.left === next.left && current.right === next.right && current.top === next.top && current.bottom === next.bottom ? current : next);
-  });
-  useIsoLayoutEffect(() => {
-    const viewport = elementRef.current;
-    if (!viewport || stageWidth === 0 || stageHeight === 0)
-      return;
-    if (zoom === "fit") {
-      center.current = { x: 0.5, y: 0.5 };
-      updateScrollHints(viewport);
-      return;
-    }
-    viewport.scrollLeft = center.current.x * stageWidth - viewport.clientWidth / 2;
-    viewport.scrollTop = center.current.y * stageHeight - viewport.clientHeight / 2;
-    updateScrollHints(viewport);
-  }, [center, stageHeight, stageWidth, updateScrollHints, zoom]);
-  const changeZoom = useStableCallback((next, anchor) => {
-    const viewport = elementRef.current;
-    const stageElement = stageRef.current;
-    if (!onZoomChange || !viewport || !stageElement || !naturalSize || !viewportSize)
-      return;
-    const nextStage = getImageStageSize(naturalSize, viewportSize, next);
-    if (nextStage.width > 0 && nextStage.height > 0) {
-      const frame = viewport.getBoundingClientRect();
-      const box = stageElement.getBoundingClientRect();
-      const middle = {
-        clientX: frame.left + viewport.clientLeft + viewport.clientWidth / 2,
-        clientY: frame.top + viewport.clientTop + viewport.clientHeight / 2
-      };
-      const point = anchor ?? middle;
-      const x = box.width > 0 ? (point.clientX - box.left) / box.width : 0.5;
-      const y = box.height > 0 ? (point.clientY - box.top) / box.height : 0.5;
-      center.current = {
-        x: clampUnit(x - (point.clientX - middle.clientX) / nextStage.width),
-        y: clampUnit(y - (point.clientY - middle.clientY) / nextStage.height)
-      };
-    }
-    onZoomChange(next);
-  });
-  const handleWheel = useStableCallback((event) => {
-    if (!(event.ctrlKey || event.metaKey) || !onZoomChange || !stage || !scales)
-      return;
-    event.preventDefault();
-    const next = clampImageZoomScale(stage.scale * Math.exp(-getWheelPixels(event) * 0.01), scales);
-    if (Math.abs(next - stage.scale) > 0.0005)
-      changeZoom(next, event);
-  });
-  useEffect(() => {
-    const viewport = elementRef.current;
-    if (!viewport)
-      return;
-    const listener = (event) => handleWheel(event);
-    viewport.addEventListener("wheel", listener, { passive: false });
-    return () => viewport.removeEventListener("wheel", listener);
-  }, [handleWheel]);
-  function handleScroll(event) {
-    const viewport = event.currentTarget;
-    if (zoom !== "fit" && stageWidth > 0 && stageHeight > 0) {
-      center.current = {
-        x: stageWidth > viewport.clientWidth ? (viewport.scrollLeft + viewport.clientWidth / 2) / stageWidth : 0.5,
-        y: stageHeight > viewport.clientHeight ? (viewport.scrollTop + viewport.clientHeight / 2) / stageHeight : 0.5
-      };
-    }
-    updateScrollHints(viewport);
-    onViewportScroll?.(viewport);
-  }
-  function handleKeyDown(event) {
-    if (event.target !== event.currentTarget)
-      return;
-    onStageKeyDown?.(event);
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || !stage || !scales)
-      return;
-    const viewport = event.currentTarget;
-    const panX = Math.max(KEY_PAN_MINIMUM, viewport.clientWidth * KEY_PAN_FRACTION);
-    const panY = Math.max(KEY_PAN_MINIMUM, viewport.clientHeight * KEY_PAN_FRACTION);
-    switch (event.key) {
-      case "+":
-      case "=":
-        if (!onZoomChange)
-          return;
-        changeZoom(getNextImageZoom(stage.scale));
-        break;
-      case "-":
-      case "_":
-        if (!onZoomChange)
-          return;
-        changeZoom(getPreviousImageZoom(stage.scale, scales));
-        break;
-      case "0":
-        if (!onZoomChange)
-          return;
-        changeZoom("fit");
-        break;
-      case "1":
-        if (!onZoomChange)
-          return;
-        changeZoom(1);
-        break;
-      case "ArrowLeft":
-      case "ArrowRight":
-        if (!canPanX)
-          return;
-        viewport.scrollBy({ left: event.key === "ArrowLeft" ? -panX : panX, behavior: "instant" });
-        break;
-      case "ArrowUp":
-      case "ArrowDown":
-        if (!canPanY)
-          return;
-        viewport.scrollBy({ top: event.key === "ArrowUp" ? -panY : panY, behavior: "instant" });
-        break;
-      default:
-        return;
-    }
-    event.preventDefault();
-  }
-  function handlePointerDown(event) {
-    if (event.pointerType === "mouse" && event.button !== 0)
-      return;
-    pointers.current.set(event.pointerId, { clientX: event.clientX, clientY: event.clientY });
-    const points = [...pointers.current.values()];
-    if (points.length === 2 && event.pointerType === "touch" && onZoomChange && stage) {
-      gesture.current = { kind: "pinch", distance: getDistance(points), scale: stage.scale };
-      return;
-    }
-    if (points.length !== 1 || event.defaultPrevented)
-      return;
-    const viewport = event.currentTarget;
-    gesture.current = {
-      kind: "pan",
-      pointerId: event.pointerId,
-      startX: event.clientX,
-      startY: event.clientY,
-      left: viewport.scrollLeft,
-      top: viewport.scrollTop,
-      moved: false
-    };
-  }
-  function handlePointerMove(event) {
-    if (!pointers.current.has(event.pointerId))
-      return;
-    pointers.current.set(event.pointerId, { clientX: event.clientX, clientY: event.clientY });
-    const current = gesture.current;
-    if (!current)
-      return;
-    if (current.kind === "pinch") {
-      const points = [...pointers.current.values()];
-      const distance = getDistance(points);
-      if (!scales || current.distance <= 0 || distance <= 0)
-        return;
-      const next = clampImageZoomScale(current.scale * distance / current.distance, scales);
-      changeZoom(next, getMidpoint(points));
-      return;
-    }
-    if (current.pointerId !== event.pointerId)
-      return;
-    const dx = event.clientX - current.startX;
-    const dy = event.clientY - current.startY;
-    const viewport = event.currentTarget;
-    if (!current.moved) {
-      if (Math.abs(dx) < PAN_THRESHOLD && Math.abs(dy) < PAN_THRESHOLD)
-        return;
-      current.moved = true;
-      suppressClick.current = true;
-      viewport.setPointerCapture(event.pointerId);
-      viewport.dataset.panning = "";
-    }
-    viewport.scrollLeft = current.left - dx;
-    viewport.scrollTop = current.top - dy;
-  }
-  function handlePointerEnd(event) {
-    pointers.current.delete(event.pointerId);
-    const current = gesture.current;
-    if (current?.kind === "pinch" && pointers.current.size < 2)
-      gesture.current = null;
-    if (current?.kind === "pan" && current.pointerId === event.pointerId)
-      gesture.current = null;
-    delete event.currentTarget.dataset.panning;
-  }
-  function handleClickCapture(event) {
-    if (!suppressClick.current)
-      return;
-    suppressClick.current = false;
-    event.preventDefault();
-    event.stopPropagation();
-  }
-  return /* @__PURE__ */ jsxs("div", {
-    "data-slot": "image-viewport-frame",
-    "data-scroll": "none",
-    className: "relative flex min-h-0 min-w-0 flex-1",
-    children: [
-      /* @__PURE__ */ jsx("div", {
-        ref,
-        role: "region",
-        "aria-label": stage ? `${label}, ${formatImageZoom(stage.scale)}` : label,
-        "aria-keyshortcuts": onZoomChange ? [STAGE_KEYS, stageKeyShortcuts].filter(Boolean).join(" ") : stageKeyShortcuts,
-        tabIndex: 0,
-        "data-slot": "image-viewport",
-        "data-zoom": zoom,
-        "data-scale": stage?.scale,
-        "data-pannable": canPanX || canPanY ? "" : undefined,
-        onScroll: handleScroll,
-        onKeyDown: handleKeyDown,
-        onPointerDown: handlePointerDown,
-        onPointerMove: handlePointerMove,
-        onPointerUp: handlePointerEnd,
-        onPointerCancel: handlePointerEnd,
-        onClickCapture: handleClickCapture,
-        className: cn2("peer relative z-0 flex min-h-0 min-w-0 flex-1 overscroll-contain outline-none select-none data-pannable:cursor-grab data-panning:cursor-grabbing forced-colors:-outline-offset-2!", allowVerticalScroll && zoom === "fit" ? "touch-pan-y" : "touch-none", zoom === "fit" ? "overflow-hidden" : "overflow-auto"),
-        children: fallback ?? /* @__PURE__ */ jsx("div", {
-          ref: stageRef,
-          "data-slot": "image-stage",
-          className: "relative m-auto shrink-0",
-          style: { width: stageWidth, height: stageHeight },
-          children
-        })
-      }),
-      SCROLL_EDGES.filter((edge) => scrollHints[edge]).map((edge) => /* @__PURE__ */ jsx("div", {
-        "data-slot": "image-viewport-scroll-hint",
-        "data-edge": edge,
-        "aria-hidden": "true",
-        className: cn2("pointer-events-none absolute from-input/80 to-transparent", SCROLL_HINT_CLASSES[edge])
-      }, edge)),
-      /* @__PURE__ */ jsx("div", {
-        "aria-hidden": "true",
-        className: "pointer-events-none absolute inset-0 z-10 hidden peer-focus-visible:block shadow-[inset_0_0_0_2px_var(--background)] outline-1 -outline-offset-1 outline-muted-foreground forced-colors:outline-[Highlight]"
-      })
-    ]
-  });
-}
-
-// src/components/image-viewer/ImageZoomControl.tsx
-import { MinusIcon, MoveHorizontalIcon, PlusIcon, ScanIcon } from "lucide-react";
-
-// src/components/image-viewer/phoneControlClasses.ts
-var phoneControlClasses = cn2("in-data-[density=touch]:max-sm:[--ag-control-gap:6px] in-data-[density=touch]:max-sm:[--ag-control-x:10px]", "in-data-[density=touch]:max-[22.5rem]:[--ag-control-gap:4px]", "max-[21rem]:[&_[data-icon]]:hidden in-data-[density=touch]:max-[23.25rem]:[&_[data-icon]]:hidden");
-
-// src/components/image-viewer/ImageZoomControl.tsx
-import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
-function ImageZoomControl({
-  zoom,
-  scale,
-  scales,
-  onZoomChange,
-  label = "Zoom",
-  density
-}) {
-  const isMeasured = scale !== undefined && scales !== undefined;
-  return /* @__PURE__ */ jsxs2("div", {
-    role: "group",
-    "aria-label": label,
-    "data-slot": "image-zoom-control",
-    "data-density": density,
-    className: cn2("flex max-w-full shrink-0 flex-wrap items-center gap-control-gap", phoneControlClasses),
-    children: [
-      /* @__PURE__ */ jsxs2("div", {
-        className: "flex shrink-0 items-center gap-control-gap",
-        children: [
-          /* @__PURE__ */ jsxs2(Toggle2, {
-            variant: "outline",
-            size: "sm",
-            density,
-            pressed: zoom === "fit",
-            onPressedChange: () => onZoomChange("fit"),
-            children: [
-              /* @__PURE__ */ jsx2(ScanIcon, {
-                "data-icon": "inline-start"
-              }),
-              "Fit"
-            ]
-          }),
-          /* @__PURE__ */ jsxs2(Toggle2, {
-            variant: "outline",
-            size: "sm",
-            density,
-            pressed: zoom === "fit-width",
-            onPressedChange: () => onZoomChange("fit-width"),
-            children: [
-              /* @__PURE__ */ jsx2(MoveHorizontalIcon, {
-                "data-icon": "inline-start"
-              }),
-              "Fit width"
-            ]
-          })
-        ]
-      }),
-      /* @__PURE__ */ jsxs2("div", {
-        className: "flex shrink-0 items-center gap-control-gap",
-        children: [
-          /* @__PURE__ */ jsx2(Button2, {
-            variant: "outline",
-            size: "icon-sm",
-            density,
-            focusableWhenDisabled: true,
-            "aria-label": "Zoom out",
-            disabled: !isMeasured || zoom === "fit" || scale <= scales.fit + 0.001,
-            onClick: () => {
-              if (isMeasured)
-                onZoomChange(getPreviousImageZoom(scale, scales));
-            },
-            children: /* @__PURE__ */ jsx2(MinusIcon, {})
-          }),
-          /* @__PURE__ */ jsx2("output", {
-            "aria-label": "Zoom level",
-            "data-slot": "image-zoom-level",
-            className: "min-w-12 text-center max-[22.5rem]:min-w-10 text-sm tabular-nums",
-            children: isMeasured ? formatImageZoom(scale) : "–"
-          }),
-          /* @__PURE__ */ jsx2(Button2, {
-            variant: "outline",
-            size: "icon-sm",
-            density,
-            focusableWhenDisabled: true,
-            "aria-label": "Zoom in",
-            disabled: !isMeasured || scale >= MAX_IMAGE_ZOOM - 0.001,
-            onClick: () => {
-              if (isMeasured)
-                onZoomChange(getNextImageZoom(scale));
-            },
-            children: /* @__PURE__ */ jsx2(PlusIcon, {})
-          })
-        ]
-      })
-    ]
-  });
-}
-
-// src/components/image-viewer/hooks/useImageLoad.ts
-import { useState as useState2 } from "react";
-function useImageLoad(src) {
-  const [state, setState] = useState2({ src, status: "loading" });
-  const handlers = {
-    onLoad: (event) => {
-      const image = event.currentTarget;
-      setState({ src, status: "loaded", size: { width: image.naturalWidth, height: image.naturalHeight } });
-    },
-    onError: () => setState({ src, status: "error" })
-  };
-  return [state.src === src ? state : { status: "loading" }, handlers];
-}
-
-// src/components/image-viewer/ImageViewer.tsx
-import { jsx as jsx3, jsxs as jsxs3 } from "react/jsx-runtime";
-function ImageViewer({
-  src,
-  alt,
-  crossOrigin,
-  zoom: zoomProp,
-  defaultZoom,
-  onZoomChange,
-  openingWidth,
-  showZoomControl = false,
-  toolbar,
-  overlay,
-  imageRef,
-  overlayRef,
-  stageRef,
-  label,
-  onStageKeyDown,
-  stageKeyShortcuts,
-  onLoad,
-  onError,
-  density
-}) {
-  const [zoom, setZoomState] = useControlled({
-    controlled: zoomProp,
-    default: defaultZoom,
-    name: "ImageViewer",
-    state: "zoom"
-  });
-  const center = useRef2({ x: 0.5, y: 0.5 });
-  const viewportRef = useRef2(null);
-  const mergedStageRef = useMergedRefs2(viewportRef, stageRef);
-  const viewportSize = useElementSize(viewportRef);
-  const [image, imageHandlers] = useImageLoad(src);
-  const [openingZoom, setOpeningZoom] = useState3();
-  const naturalSize = image.size;
-  const scales = naturalSize && viewportSize ? getImageZoomScales(naturalSize, viewportSize) : undefined;
-  useIsoLayoutEffect2(() => {
-    if (zoom !== undefined || openingZoom !== undefined || !naturalSize || !viewportSize)
-      return;
-    const opening = getOpeningImageZoom(naturalSize, viewportSize, openingWidth);
-    const stageHeight = naturalSize.height * resolveImageZoomScale(opening, getImageZoomScales(naturalSize, viewportSize));
-    if (stageHeight > viewportSize.height)
-      center.current = { x: 0.5, y: viewportSize.height / 2 / stageHeight };
-    setOpeningZoom(opening);
-  }, [naturalSize, openingWidth, openingZoom, viewportSize, zoom]);
-  const shownZoom = zoom ?? openingZoom ?? "fit";
-  const scale = scales ? resolveImageZoomScale(shownZoom, scales) : undefined;
-  function setZoom(next) {
-    setZoomState(next);
-    setOpeningZoom(next);
-    onZoomChange?.(next);
-  }
-  return /* @__PURE__ */ jsxs3("div", {
-    "data-slot": "image-viewer",
-    "data-scroll": "none",
-    "data-density": density,
-    "data-zoom": shownZoom,
-    "data-status": image.status,
-    className: "flex size-full min-h-0 min-w-0 flex-1 flex-col gap-2",
-    children: [
-      (showZoomControl || toolbar !== undefined) && /* @__PURE__ */ jsxs3("div", {
-        "data-slot": "image-viewer-toolbar",
-        className: "flex shrink-0 flex-wrap items-center gap-x-3 gap-y-2 *:shrink-0",
-        children: [
-          showZoomControl && /* @__PURE__ */ jsx3(ImageZoomControl, {
-            zoom: shownZoom,
-            scale,
-            scales,
-            onZoomChange: setZoom,
-            density
-          }),
-          toolbar
-        ]
-      }),
-      /* @__PURE__ */ jsxs3(ImageViewport, {
-        label: label ?? alt,
-        zoom: shownZoom,
-        naturalSize,
-        center,
-        viewportRef: mergedStageRef,
-        onZoomChange: setZoom,
-        onStageKeyDown,
-        stageKeyShortcuts,
-        fallback: image.status === "error" ? /* @__PURE__ */ jsx3("p", {
-          "data-slot": "image-viewer-error",
-          className: "m-auto p-panel text-center text-sm text-muted-foreground",
-          children: "Image could not be loaded."
-        }) : undefined,
-        children: [
-          /* @__PURE__ */ jsx3("img", {
-            ref: imageRef,
-            src,
-            alt,
-            crossOrigin,
-            draggable: false,
-            "data-slot": "image-viewer-image",
-            className: "block size-full outline-1 -outline-offset-1 outline-media-edge select-none",
-            onLoad: (event) => {
-              imageHandlers.onLoad(event);
-              onLoad?.(event);
-            },
-            onError: (event) => {
-              imageHandlers.onError();
-              onError?.(event);
-            }
-          }),
-          overlay !== undefined && /* @__PURE__ */ jsx3("div", {
-            ref: overlayRef,
-            "data-slot": "image-viewer-overlay",
-            className: "absolute inset-0",
-            children: overlay
-          })
-        ]
-      })
-    ]
-  });
-}
-// src/components/image-viewer/DiagramSurface.tsx
-import { useIsoLayoutEffect as useIsoLayoutEffect3 } from "@base-ui/utils/useIsoLayoutEffect";
-import { useId, useRef as useRef3 } from "react";
-
-// src/components/image-viewer/prepareDiagramSvg.ts
-function parseLength(value) {
-  if (!value)
-    return;
-  const trimmed = value.trim();
-  if (trimmed.endsWith("%"))
-    return;
-  const parsed = Number.parseFloat(trimmed);
-  return Number.isFinite(parsed) && parsed > 0 ? parsed : undefined;
-}
-function parseViewBox(value) {
-  if (!value)
-    return;
-  const parts = value.trim().split(/[\s,]+/).map(Number);
-  if (parts.length !== 4)
-    return;
-  const width = parts[2];
-  const height = parts[3];
-  if (width === undefined || height === undefined || !Number.isFinite(width) || !Number.isFinite(height)) {
-    return;
-  }
-  return width > 0 && height > 0 ? { width, height } : undefined;
-}
-function getDiagramSvgSize(svg) {
-  if (typeof DOMParser === "undefined")
-    return;
-  const parsed = new DOMParser().parseFromString(svg, "image/svg+xml");
-  const root = parsed.documentElement;
-  if (root.localName !== "svg")
-    return;
-  const fromViewBox = parseViewBox(root.getAttribute("viewBox"));
-  if (fromViewBox)
-    return fromViewBox;
-  const width = parseLength(root.getAttribute("width"));
-  const height = parseLength(root.getAttribute("height"));
-  return width && height ? { width, height } : undefined;
-}
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-function stripImportRules(root, ownerDocument) {
-  const detached = ownerDocument.implementation.createHTMLDocument();
-  for (const source of root.querySelectorAll("style")) {
-    const style = detached.createElement("style");
-    style.textContent = source.textContent;
-    detached.head.append(style);
-    const sheet = style.sheet;
-    if (sheet) {
-      for (let index = sheet.cssRules.length - 1;index >= 0; index--) {
-        const rule = sheet.cssRules[index];
-        if (rule && rule.cssText.trimStart().startsWith("@import"))
-          sheet.deleteRule(index);
-      }
-      source.textContent = Array.from(sheet.cssRules, (rule) => rule.cssText).join(`
-`);
-    } else {
-      source.textContent = (source.textContent ?? "").replace(/@import\s+[^;]+;/gi, "");
-    }
-    style.remove();
-  }
-}
-function prefixSvgIds(root, prefix) {
-  const idMap = new Map;
-  const elements = [root, ...Array.from(root.querySelectorAll("[id]"))];
-  for (const element of elements) {
-    const oldId = element.getAttribute("id");
-    if (!oldId || idMap.has(oldId))
-      continue;
-    const nextId = `${prefix}-${oldId}`;
-    idMap.set(oldId, nextId);
-    element.setAttribute("id", nextId);
-  }
-  if (idMap.size === 0)
-    return;
-  const sortedIds = [...idMap.keys()].sort((a, b) => b.length - a.length);
-  const selectorPattern = new RegExp(`#(${sortedIds.map(escapeRegExp).join("|")})(?![A-Za-z0-9_-])`, "g");
-  const urlPattern = new RegExp(`url\\(\\s*["']?#(${sortedIds.map(escapeRegExp).join("|")})["']?\\s*\\)`, "g");
-  for (const style of root.querySelectorAll("style")) {
-    if (!style.textContent)
-      continue;
-    style.textContent = style.textContent.replace(urlPattern, (_match, id) => `url(#${idMap.get(id) ?? id})`).replace(selectorPattern, (_match, id) => `#${idMap.get(id) ?? id}`);
-  }
-  for (const element of [root, ...Array.from(root.querySelectorAll("*"))]) {
-    for (const attr of Array.from(element.attributes)) {
-      if (attr.name === "id")
-        continue;
-      if (attr.name === "href" || attr.name === "xlink:href") {
-        if (attr.value.startsWith("#")) {
-          const target = attr.value.slice(1);
-          const mapped = idMap.get(target);
-          if (mapped)
-            element.setAttribute(attr.name, `#${mapped}`);
-        }
-        continue;
-      }
-      if (attr.name === "aria-labelledby" || attr.name === "aria-describedby") {
-        const replaced = attr.value.split(/\s+/).map((token) => idMap.get(token) ?? token).join(" ");
-        if (replaced !== attr.value)
-          element.setAttribute(attr.name, replaced);
-        continue;
-      }
-      if (attr.value.includes("url(")) {
-        const replaced = attr.value.replace(urlPattern, (_match, id) => `url(#${idMap.get(id) ?? id})`);
-        if (replaced !== attr.value)
-          element.setAttribute(attr.name, replaced);
-      }
-    }
-  }
-}
-function prepareDiagramSvg(svg, ownerDocument, options) {
-  const parsed = new DOMParser().parseFromString(svg, "image/svg+xml");
-  const root = parsed.documentElement;
-  if (root.localName !== "svg")
-    throw new Error("Diagram returned an invalid SVG document.");
-  stripImportRules(root, ownerDocument);
-  prefixSvgIds(root, options.idPrefix);
-  const imported = ownerDocument.importNode(root, true);
-  if (!(imported instanceof SVGSVGElement))
-    throw new Error("Diagram SVG could not be imported.");
-  imported.setAttribute("role", "img");
-  imported.removeAttribute("aria-roledescription");
-  if (options.labelledBy) {
-    imported.setAttribute("aria-labelledby", options.labelledBy);
-    imported.removeAttribute("aria-label");
-  } else if (options.label) {
-    imported.setAttribute("aria-label", options.label);
-    imported.removeAttribute("aria-labelledby");
-  }
-  if (options.describedBy)
-    imported.setAttribute("aria-describedby", options.describedBy);
-  else
-    imported.removeAttribute("aria-describedby");
-  const size = parseViewBox(imported.getAttribute("viewBox")) ?? {
-    width: parseLength(imported.getAttribute("width")) ?? 0,
-    height: parseLength(imported.getAttribute("height")) ?? 0
-  };
-  if (!imported.getAttribute("viewBox") && size.width > 0 && size.height > 0) {
-    imported.setAttribute("viewBox", `0 0 ${size.width} ${size.height}`);
-  }
-  imported.style.display = "block";
-  if (options.fit === "fill") {
-    imported.setAttribute("width", "100%");
-    imported.setAttribute("height", "100%");
-    imported.style.maxWidth = "none";
-    imported.style.width = "100%";
-    imported.style.height = "100%";
-  } else {
-    imported.removeAttribute("height");
-    if (size.width > 0) {
-      imported.setAttribute("width", String(size.width));
-      imported.style.width = "100%";
-      imported.style.maxWidth = `${size.width}px`;
-    } else {
-      imported.style.maxWidth = "100%";
-    }
-    imported.style.height = "auto";
-    imported.style.marginInline = "auto";
-  }
-  return imported;
-}
-
-// src/components/image-viewer/DiagramSurface.tsx
-import { jsx as jsx4, jsxs as jsxs4 } from "react/jsx-runtime";
-function assignRef(ref, value) {
-  if (!ref)
-    return;
-  if (typeof ref === "function")
-    ref(value);
-  else
-    ref.current = value;
-}
-function DiagramSurface({
-  svg,
-  label,
-  labelledBy,
-  describedBy,
-  description,
-  fit = "inline",
-  svgRef
-}) {
-  const hostRef = useRef3(null);
-  const rawId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const descriptionId = `diagram-desc-${rawId}`;
-  const effectiveDescribedBy = describedBy ?? (description?.trim() ? descriptionId : undefined);
-  useIsoLayoutEffect3(() => {
-    const host = hostRef.current;
-    if (!host)
-      return;
-    const element = prepareDiagramSvg(svg, host.ownerDocument, {
-      idPrefix: `diagram-${rawId}`,
-      label,
-      labelledBy,
-      describedBy: effectiveDescribedBy,
-      fit
-    });
-    host.replaceChildren(element);
-    assignRef(svgRef, element);
-    return () => {
-      assignRef(svgRef, null);
-      host.replaceChildren();
-    };
-  }, [svg, rawId, label, labelledBy, effectiveDescribedBy, fit, svgRef]);
-  return /* @__PURE__ */ jsxs4("div", {
-    "data-slot": "diagram-surface",
-    "data-fit": fit,
-    className: cn2("bg-card text-card-foreground", fit === "fill" ? "size-full" : "overflow-x-auto p-panel-sm"),
-    children: [
-      /* @__PURE__ */ jsx4("div", {
-        ref: hostRef,
-        className: fit === "fill" ? "size-full" : undefined
-      }),
-      !describedBy && description?.trim() ? /* @__PURE__ */ jsx4("span", {
-        id: descriptionId,
-        className: "sr-only",
-        children: description.trim()
-      }) : null
-    ]
-  });
-}
-// src/components/image-viewer/DiagramViewer.tsx
-import { useControlled as useControlled2 } from "@base-ui/utils/useControlled";
-import { useIsoLayoutEffect as useIsoLayoutEffect4 } from "@base-ui/utils/useIsoLayoutEffect";
-import { useMergedRefs as useMergedRefs3 } from "@base-ui/utils/useMergedRefs";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
-import {
-  useCallback,
-  useMemo,
-  useRef as useRef4,
-  useState as useState4
-} from "react";
-import { jsx as jsx5, jsxs as jsxs5 } from "react/jsx-runtime";
-function DiagramViewer({
-  svg,
-  label,
-  description,
-  naturalSize: naturalSizeProp,
-  zoom: zoomProp,
-  defaultZoom,
-  onZoomChange,
-  openingWidth,
-  showZoomControl = false,
-  toolbar,
-  stageRef,
-  onStageKeyDown,
-  stageKeyShortcuts,
-  density
-}) {
-  const [zoom, setZoomState] = useControlled2({
-    controlled: zoomProp,
-    default: defaultZoom,
-    name: "DiagramViewer",
-    state: "zoom"
-  });
-  const center = useRef4({ x: 0.5, y: 0.5 });
-  const viewportRef = useRef4(null);
-  const toolbarContainerRef = useRef4(null);
-  const toolbarRef = useRef4(null);
-  const mergedStageRef = useMergedRefs3(viewportRef, stageRef);
-  const viewportSize = useElementSize(viewportRef);
-  const parsedSize = useMemo(() => getDiagramSvgSize(svg), [svg]);
-  const naturalSize = naturalSizeProp ?? parsedSize;
-  const [openingZoom, setOpeningZoom] = useState4();
-  const [toolbarOverflow, setToolbarOverflow] = useState4({ left: false, right: false });
-  const scales = naturalSize && viewportSize ? getImageZoomScales(naturalSize, viewportSize) : undefined;
-  const hasToolbar = showZoomControl || toolbar !== undefined;
-  const updateToolbarOverflow = useCallback(() => {
-    const el = toolbarRef.current;
-    const outer = toolbarContainerRef.current;
-    if (!el) {
-      setToolbarOverflow((current) => current.left || current.right ? { left: false, right: false } : current);
-      return;
-    }
-    const availableWidth = outer?.clientWidth ?? el.clientWidth;
-    const hasOverflow = el.scrollWidth > availableWidth + 1;
-    const left = hasOverflow && el.scrollLeft > 1;
-    const right = hasOverflow && el.scrollLeft + el.clientWidth < el.scrollWidth - 1;
-    setToolbarOverflow((current) => current.left === left && current.right === right ? current : { left, right });
-  }, []);
-  useIsoLayoutEffect4(() => {
-    const el = toolbarRef.current;
-    const outer = toolbarContainerRef.current;
-    if (!el)
-      return;
-    updateToolbarOverflow();
-    const observer = new ResizeObserver(updateToolbarOverflow);
-    observer.observe(el);
-    if (outer)
-      observer.observe(outer);
-    return () => observer.disconnect();
-  }, [hasToolbar, updateToolbarOverflow]);
-  const scrollToolbar = (delta) => {
-    toolbarRef.current?.scrollBy({ left: delta, behavior: "smooth" });
-  };
-  const toolbarMaskImage = toolbarOverflow.left && toolbarOverflow.right ? "linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent)" : toolbarOverflow.left ? "linear-gradient(to right, transparent, black 24px)" : toolbarOverflow.right ? "linear-gradient(to right, black calc(100% - 24px), transparent)" : undefined;
-  useIsoLayoutEffect4(() => {
-    if (zoom !== undefined || openingZoom !== undefined || !naturalSize || !viewportSize)
-      return;
-    const opening = getOpeningImageZoom(naturalSize, viewportSize, openingWidth);
-    const stageHeight = naturalSize.height * resolveImageZoomScale(opening, getImageZoomScales(naturalSize, viewportSize));
-    if (stageHeight > viewportSize.height)
-      center.current = { x: 0.5, y: viewportSize.height / 2 / stageHeight };
-    setOpeningZoom(opening);
-  }, [naturalSize, openingWidth, openingZoom, viewportSize, zoom]);
-  const shownZoom = zoom ?? openingZoom ?? "fit";
-  const scale = scales ? resolveImageZoomScale(shownZoom, scales) : undefined;
-  function setZoom(next) {
-    setZoomState(next);
-    setOpeningZoom(next);
-    onZoomChange?.(next);
-  }
-  return /* @__PURE__ */ jsxs5("div", {
-    "data-slot": "diagram-viewer",
-    "data-scroll": "none",
-    "data-density": density,
-    "data-zoom": shownZoom,
-    className: "flex size-full min-h-0 min-w-0 flex-1 flex-col gap-2",
-    children: [
-      hasToolbar && /* @__PURE__ */ jsxs5("div", {
-        ref: toolbarContainerRef,
-        className: "flex min-w-0 shrink-0 items-center gap-2",
-        children: [
-          toolbarOverflow.left && /* @__PURE__ */ jsx5(Button2, {
-            type: "button",
-            variant: "outline",
-            size: "icon-sm",
-            hitArea: "large",
-            density,
-            "aria-label": "Scroll toolbar left",
-            className: "shrink-0",
-            onClick: () => scrollToolbar(-120),
-            children: /* @__PURE__ */ jsx5(ChevronLeftIcon, {})
-          }),
-          /* @__PURE__ */ jsxs5("div", {
-            ref: toolbarRef,
-            "data-slot": "diagram-viewer-toolbar",
-            onScroll: updateToolbarOverflow,
-            style: toolbarMaskImage ? { maskImage: toolbarMaskImage, WebkitMaskImage: toolbarMaskImage } : undefined,
-            className: "flex min-w-0 flex-1 flex-wrap items-center gap-2 *:shrink-0 [@media(max-height:280px)]:flex-nowrap [@media(max-height:280px)]:overflow-x-auto [@media(max-height:280px)]:[scrollbar-width:none] [@media(max-height:280px)]:[&::-webkit-scrollbar]:hidden",
-            children: [
-              showZoomControl && /* @__PURE__ */ jsx5(ImageZoomControl, {
-                zoom: shownZoom,
-                scale,
-                scales,
-                onZoomChange: setZoom,
-                density
-              }),
-              toolbar
-            ]
-          }),
-          toolbarOverflow.right && /* @__PURE__ */ jsx5(Button2, {
-            type: "button",
-            variant: "outline",
-            size: "icon-sm",
-            hitArea: "large",
-            density,
-            "aria-label": "Scroll toolbar right",
-            className: "shrink-0",
-            onClick: () => scrollToolbar(120),
-            children: /* @__PURE__ */ jsx5(ChevronRightIcon, {})
-          })
-        ]
-      }),
-      /* @__PURE__ */ jsx5(ImageViewport, {
-        label,
-        zoom: shownZoom,
-        naturalSize,
-        center,
-        viewportRef: mergedStageRef,
-        onZoomChange: setZoom,
-        onStageKeyDown,
-        stageKeyShortcuts,
-        children: /* @__PURE__ */ jsx5("div", {
-          "data-slot": "diagram-viewer-frame",
-          className: "size-full bg-card",
-          children: /* @__PURE__ */ jsx5(DiagramSurface, {
-            svg,
-            label,
-            description,
-            fit: "fill"
-          })
-        })
-      })
-    ]
-  });
-}
 // src/components/image-viewer/mermaidTheme.ts
 var DARK_FALLBACK = {
   card: "#121417",
@@ -1184,7 +216,7 @@ function getMermaidThemeConfig(element) {
   };
 }
 // src/components/image-viewer/hooks/useMermaidTheme.ts
-import { useContext, useEffect as useEffect2, useState as useState5 } from "react";
+import { useContext, useEffect, useState } from "react";
 function readThemeState(element) {
   const config = getMermaidThemeConfig(element);
   return { themeKey: JSON.stringify(config), config };
@@ -1193,8 +225,8 @@ function useMermaidTheme(element) {
   const theme = useContext(ThemeContext);
   const resolvedTheme = theme?.resolvedTheme;
   const preset = theme?.preset;
-  const [state, setState] = useState5(() => readThemeState(element ?? undefined));
-  useEffect2(() => {
+  const [state, setState] = useState(() => readThemeState(element ?? undefined));
+  useEffect(() => {
     const target = element ?? undefined;
     const sync = () => {
       const next = readThemeState(target);
@@ -1225,8 +257,8 @@ function useMermaidTheme(element) {
   return state;
 }
 // src/components/image-viewer/ImageZoomToggle.tsx
-import { ImageIcon, ScanIcon as ScanIcon2 } from "lucide-react";
-import { jsx as jsx6, jsxs as jsxs6 } from "react/jsx-runtime";
+import { ImageIcon, ScanIcon } from "lucide-react";
+import { jsx, jsxs } from "react/jsx-runtime";
 var zoomOptionFocus = "min-h-6.5 focus-visible:ring-0 focus-visible:ring-offset-0 focus-visible:outline-(length:--focus-line) focus-visible:-outline-offset-2 focus-visible:outline-solid focus-visible:outline-focus forced-colors:focus-visible:-outline-offset-2!";
 function ImageZoomToggle({
   zoom,
@@ -1239,7 +271,7 @@ function ImageZoomToggle({
   className,
   density
 }) {
-  return /* @__PURE__ */ jsxs6(ToggleGroup2, {
+  return /* @__PURE__ */ jsxs(ToggleGroup2, {
     "aria-label": label,
     value: zoom === "fit" ? ["fit"] : zoom === 1 ? ["original"] : [],
     onValueChange: (value) => {
@@ -1255,21 +287,21 @@ function ImageZoomToggle({
     density,
     className: cn2(phoneControlClasses, className),
     children: [
-      /* @__PURE__ */ jsxs6(ToggleGroupItem2, {
+      /* @__PURE__ */ jsxs(ToggleGroupItem2, {
         value: "fit",
         className: zoomOptionFocus,
         children: [
-          /* @__PURE__ */ jsx6(ScanIcon2, {
+          /* @__PURE__ */ jsx(ScanIcon, {
             "data-icon": "inline-start"
           }),
           "Fit to screen"
         ]
       }),
-      /* @__PURE__ */ jsxs6(ToggleGroupItem2, {
+      /* @__PURE__ */ jsxs(ToggleGroupItem2, {
         value: "original",
         className: zoomOptionFocus,
         children: [
-          /* @__PURE__ */ jsx6(ImageIcon, {
+          /* @__PURE__ */ jsx(ImageIcon, {
             "data-icon": "inline-start"
           }),
           "Original size"
@@ -1279,16 +311,16 @@ function ImageZoomToggle({
   });
 }
 // src/components/image-viewer/ImageRegionSelect.tsx
-import { useRef as useRef5, useState as useState6 } from "react";
+import { useRef, useState as useState2 } from "react";
 
 // src/components/image-viewer/getNormalizedImagePoint.ts
-function clampUnit2(value) {
+function clampUnit(value) {
   return Math.min(1, Math.max(0, value));
 }
 function getNormalizedImagePoint(point, box) {
   return {
-    x: box.width > 0 ? clampUnit2((point.clientX - box.left) / box.width) : 0,
-    y: box.height > 0 ? clampUnit2((point.clientY - box.top) / box.height) : 0
+    x: box.width > 0 ? clampUnit((point.clientX - box.left) / box.width) : 0,
+    y: box.height > 0 ? clampUnit((point.clientY - box.top) / box.height) : 0
   };
 }
 
@@ -1296,18 +328,18 @@ function getNormalizedImagePoint(point, box) {
 var IMAGE_REGION_STEP = 0.05;
 var MIN_IMAGE_REGION_SIZE = 0.01;
 var DEFAULT_SIZE = 0.5;
-function clamp2(value, min, max) {
+function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }
 function round(value) {
   return Math.round(value * 1e4) / 1e4;
 }
 function clampImageRegion(region) {
-  const width = clamp2(region.width, MIN_IMAGE_REGION_SIZE, 1);
-  const height = clamp2(region.height, MIN_IMAGE_REGION_SIZE, 1);
+  const width = clamp(region.width, MIN_IMAGE_REGION_SIZE, 1);
+  const height = clamp(region.height, MIN_IMAGE_REGION_SIZE, 1);
   return {
-    x: round(clamp2(region.x, 0, 1 - width)),
-    y: round(clamp2(region.y, 0, 1 - height)),
+    x: round(clamp(region.x, 0, 1 - width)),
+    y: round(clamp(region.y, 0, 1 - height)),
     width: round(width),
     height: round(height)
   };
@@ -1346,7 +378,7 @@ function formatImageRegion(region) {
 
 // src/components/image-viewer/ImageRegionMarker.tsx
 import { cva } from "class-variance-authority";
-import { jsx as jsx7 } from "react/jsx-runtime";
+import { jsx as jsx2 } from "react/jsx-runtime";
 var imageRegionMarkerVariants = cva("pointer-events-none absolute rounded-xs shadow-[0_0_0_4px_var(--background)] ring-1 ring-background outline-2 outline-offset-1 forced-colors:outline-[Highlight]", {
   variants: {
     variant: {
@@ -1365,7 +397,7 @@ function ImageRegionMarker({
   style,
   ...props
 }) {
-  return /* @__PURE__ */ jsx7("div", {
+  return /* @__PURE__ */ jsx2("div", {
     "data-slot": "image-region-marker",
     "data-variant": variant ?? "comment",
     "data-active": active ? "" : undefined,
@@ -1381,7 +413,7 @@ function ImageRegionMarkerBadge({
   style,
   ...props
 }) {
-  return /* @__PURE__ */ jsx7("div", {
+  return /* @__PURE__ */ jsx2("div", {
     "data-slot": "image-region-marker-badge",
     "data-interactive": interactive,
     className: cn2("absolute z-10 rounded-sm shadow-[0_0_0_4px_var(--background)] outline-2 outline-(--region-edge,var(--primary)) forced-colors:outline-[Highlight]", interactive ? "pointer-events-auto" : "pointer-events-none", className),
@@ -1391,7 +423,7 @@ function ImageRegionMarkerBadge({
 }
 
 // src/components/image-viewer/ImageRegionSelect.tsx
-import { jsx as jsx8 } from "react/jsx-runtime";
+import { jsx as jsx3 } from "react/jsx-runtime";
 var MINIMUM_DRAG = 4;
 function toRegion(start, end) {
   return {
@@ -1410,9 +442,9 @@ function toBox(region) {
   };
 }
 function ImageRegionSelect({ region, onRegionChange, onStart }) {
-  const drag = useRef5(null);
-  const pendingClick = useRef5(null);
-  const [draft, setDraft] = useState6();
+  const drag = useRef(null);
+  const pendingClick = useRef(null);
+  const [draft, setDraft] = useState2();
   const point = (event) => getNormalizedImagePoint(event, event.currentTarget.getBoundingClientRect());
   function cancel() {
     drag.current = null;
@@ -1430,7 +462,7 @@ function ImageRegionSelect({ region, onRegionChange, onStart }) {
     onRegionChange(placed);
   }
   const shown = draft ?? region;
-  return /* @__PURE__ */ jsx8("div", {
+  return /* @__PURE__ */ jsx3("div", {
     "data-slot": "image-region-select",
     className: "absolute inset-0 cursor-crosshair touch-none",
     onPointerDown: (event) => {
@@ -1472,7 +504,7 @@ function ImageRegionSelect({ region, onRegionChange, onStart }) {
       onRegionChange(dragged);
     },
     onPointerCancel: cancel,
-    children: shown && /* @__PURE__ */ jsx8(ImageRegionMarker, {
+    children: shown && /* @__PURE__ */ jsx3(ImageRegionMarker, {
       variant: "draft",
       role: draft ? undefined : "img",
       "aria-hidden": draft ? "true" : undefined,
@@ -1483,8 +515,8 @@ function ImageRegionSelect({ region, onRegionChange, onStart }) {
   });
 }
 // src/components/image-viewer/ImageRegionFields.tsx
-import { useId as useId2 } from "react";
-import { jsx as jsx9, jsxs as jsxs7 } from "react/jsx-runtime";
+import { useId } from "react";
+import { jsx as jsx4, jsxs as jsxs2 } from "react/jsx-runtime";
 var FIELDS = [
   ["x", "Left"],
   ["y", "Top"],
@@ -1501,28 +533,28 @@ function ImageRegionFields({
   className,
   density
 }) {
-  const id = useId2();
-  return /* @__PURE__ */ jsxs7("div", {
+  const id = useId();
+  return /* @__PURE__ */ jsxs2("div", {
     role: "group",
     "aria-label": label,
     "data-slot": "image-region-fields",
     "data-density": density,
     className: cn2("flex flex-wrap items-end gap-control-gap", className),
     children: [
-      FIELDS.map(([key, name]) => /* @__PURE__ */ jsxs7(Field2, {
+      FIELDS.map(([key, name]) => /* @__PURE__ */ jsxs2(Field2, {
         className: "w-24",
         children: [
-          /* @__PURE__ */ jsxs7(FieldLabel2, {
+          /* @__PURE__ */ jsxs2(FieldLabel2, {
             htmlFor: `${id}-${key}`,
             children: [
               name,
-              /* @__PURE__ */ jsx9("span", {
+              /* @__PURE__ */ jsx4("span", {
                 className: "sr-only",
                 children: " (%)"
               })
             ]
           }),
-          /* @__PURE__ */ jsx9(NumberField2, {
+          /* @__PURE__ */ jsx4(NumberField2, {
             id: `${id}-${key}`,
             density,
             value: toPercent(region[key]),
@@ -1536,13 +568,13 @@ function ImageRegionFields({
                 return;
               onRegionChange(clampImageRegion({ ...region, [key]: value / 100 }));
             },
-            children: /* @__PURE__ */ jsxs7(NumberFieldGroup2, {
+            children: /* @__PURE__ */ jsxs2(NumberFieldGroup2, {
               children: [
-                /* @__PURE__ */ jsx9(NumberFieldInput2, {
+                /* @__PURE__ */ jsx4(NumberFieldInput2, {
                   className: "pe-1",
                   "aria-describedby": `${id}-unit`
                 }),
-                /* @__PURE__ */ jsx9("span", {
+                /* @__PURE__ */ jsx4("span", {
                   "aria-hidden": "true",
                   "data-slot": "image-region-unit",
                   className: "flex shrink-0 items-center pe-2 text-xs text-muted-foreground select-none",
@@ -1553,7 +585,7 @@ function ImageRegionFields({
           })
         ]
       }, key)),
-      /* @__PURE__ */ jsx9("span", {
+      /* @__PURE__ */ jsx4("span", {
         id: `${id}-unit`,
         className: "sr-only",
         children: "percent of the image"
@@ -1562,13 +594,13 @@ function ImageRegionFields({
   });
 }
 // src/components/image-viewer/ImageGallery.tsx
-import { useControlled as useControlled3 } from "@base-ui/utils/useControlled";
-import { ChevronLeftIcon as ChevronLeftIcon2, ChevronRightIcon as ChevronRightIcon2, LayoutGridIcon } from "lucide-react";
+import { useControlled } from "@base-ui/utils/useControlled";
+import { ChevronLeftIcon, ChevronRightIcon, LayoutGridIcon } from "lucide-react";
 import {
-  useRef as useRef6,
-  useState as useState7
+  useRef as useRef2,
+  useState as useState3
 } from "react";
-import { jsx as jsx10, jsxs as jsxs8, Fragment } from "react/jsx-runtime";
+import { jsx as jsx5, jsxs as jsxs3, Fragment } from "react/jsx-runtime";
 function CompareAllPane({
   item,
   zoom,
@@ -1579,29 +611,29 @@ function CompareAllPane({
   footer
 }) {
   const [image, imageHandlers] = useImageLoad(item.src);
-  return /* @__PURE__ */ jsxs8("section", {
+  return /* @__PURE__ */ jsxs3("section", {
     "aria-label": item.label,
     "data-slot": "image-gallery-compare-pane",
     "data-selected": item.selected ? "" : undefined,
     className: cn2("flex min-w-0 flex-col overflow-hidden rounded-md border bg-background", item.selected ? "border-primary ring-1 ring-primary" : "border-border"),
     children: [
-      /* @__PURE__ */ jsxs8("div", {
+      /* @__PURE__ */ jsxs3("div", {
         "data-slot": "image-gallery-compare-header",
         className: "flex h-control shrink-0 items-center justify-between gap-2 border-b border-border px-control-x text-xs font-medium text-foreground",
         children: [
-          /* @__PURE__ */ jsx10("span", {
+          /* @__PURE__ */ jsx5("span", {
             className: "truncate",
             children: item.label
           }),
-          item.selected && /* @__PURE__ */ jsx10(Badge2, {
+          item.selected && /* @__PURE__ */ jsx5(Badge2, {
             variant: "default",
             children: "Chosen"
           })
         ]
       }),
-      /* @__PURE__ */ jsx10("div", {
+      /* @__PURE__ */ jsx5("div", {
         className: cn2("flex w-full shrink-0 p-2", zoom === "fit" ? "aspect-[16/10]" : "h-[min(60dvh,32rem)]"),
-        children: /* @__PURE__ */ jsx10(ImageViewport, {
+        children: /* @__PURE__ */ jsx5(ImageViewport, {
           label: item.label,
           zoom,
           naturalSize: image.size,
@@ -1610,11 +642,11 @@ function CompareAllPane({
           viewportRef,
           onViewportScroll,
           allowVerticalScroll: true,
-          fallback: image.status === "error" ? /* @__PURE__ */ jsx10("p", {
+          fallback: image.status === "error" ? /* @__PURE__ */ jsx5("p", {
             className: "m-auto p-panel text-center text-sm text-muted-foreground",
             children: "Image could not be loaded."
           }) : undefined,
-          children: /* @__PURE__ */ jsx10("img", {
+          children: /* @__PURE__ */ jsx5("img", {
             src: item.src,
             alt: item.alt,
             draggable: false,
@@ -1625,15 +657,15 @@ function CompareAllPane({
           })
         })
       }),
-      (item.description || footer !== undefined && footer !== null) && /* @__PURE__ */ jsxs8("div", {
+      (item.description || footer !== undefined && footer !== null) && /* @__PURE__ */ jsxs3("div", {
         "data-slot": "image-gallery-compare-footer",
         className: "flex flex-1 shrink-0 flex-col justify-between gap-2 border-t border-border p-panel-sm",
         children: [
-          item.description && /* @__PURE__ */ jsx10("p", {
+          item.description && /* @__PURE__ */ jsx5("p", {
             className: "text-xs text-muted-foreground",
             children: item.description
           }),
-          footer !== undefined && footer !== null && /* @__PURE__ */ jsx10("div", {
+          footer !== undefined && footer !== null && /* @__PURE__ */ jsx5("div", {
             className: "flex items-center justify-between gap-2",
             children: footer
           })
@@ -1667,17 +699,17 @@ function ImageGallery({
   renderItemFooter,
   density
 }) {
-  const [announcement, setAnnouncement] = useState7("");
-  const [compareZoom, setCompareZoom] = useState7("fit");
-  const [isComparingAll, setCompareAllState] = useControlled3({
+  const [announcement, setAnnouncement] = useState3("");
+  const [compareZoom, setCompareZoom] = useState3("fit");
+  const [isComparingAll, setCompareAllState] = useControlled({
     controlled: compareAllProp,
     default: defaultCompareAll,
     name: "ImageGallery",
     state: "compareAll"
   });
-  const compareCenter = useRef6({ x: 0.5, y: 0.5 });
-  const compareViewports = useRef6(new Map);
-  const expectedScrollRef = useRef6(new WeakMap);
+  const compareCenter = useRef2({ x: 0.5, y: 0.5 });
+  const compareViewports = useRef2(new Map);
+  const expectedScrollRef = useRef2(new WeakMap);
   const item = items[index];
   const count = items.length;
   const canCompareAll = count > 1 && (allowCompareAll ?? (compareAllProp !== undefined || onCompareAllChange !== undefined || renderItemFooter !== undefined));
@@ -1720,35 +752,35 @@ function ImageGallery({
     }
   }
   if (!item)
-    return /* @__PURE__ */ jsx10("div", {
+    return /* @__PURE__ */ jsx5("div", {
       "data-slot": "image-gallery",
       "data-density": density
     });
   if (canCompareAll && isComparingAll) {
-    return /* @__PURE__ */ jsxs8("div", {
+    return /* @__PURE__ */ jsxs3("div", {
       "data-slot": "image-gallery",
       "data-mode": "compare-all",
       "data-scroll": "none",
       "data-density": density,
       className: "@container flex size-full min-h-0 min-w-0 flex-1 flex-col gap-2",
       children: [
-        /* @__PURE__ */ jsxs8("div", {
+        /* @__PURE__ */ jsxs3("div", {
           "data-slot": "image-gallery-toolbar",
           className: "flex shrink-0 flex-wrap items-center gap-2 border-b border-border pb-2 *:shrink-0",
           children: [
-            /* @__PURE__ */ jsx10(ImageZoomToggle, {
+            /* @__PURE__ */ jsx5(ImageZoomToggle, {
               zoom: compareZoom,
               onZoomChange: setCompareZoom,
               density
             }),
-            /* @__PURE__ */ jsxs8(Toggle2, {
+            /* @__PURE__ */ jsxs3(Toggle2, {
               variant: "outline",
               size: "sm",
               density,
               pressed: true,
               onPressedChange: setCompareAll,
               children: [
-                /* @__PURE__ */ jsx10(LayoutGridIcon, {
+                /* @__PURE__ */ jsx5(LayoutGridIcon, {
                   "data-icon": "inline-start"
                 }),
                 compareAllLabel
@@ -1756,10 +788,10 @@ function ImageGallery({
             })
           ]
         }),
-        /* @__PURE__ */ jsx10("div", {
+        /* @__PURE__ */ jsx5("div", {
           "data-slot": "image-gallery-compare-grid",
           className: cn2("grid min-h-0 min-w-0 flex-1 auto-rows-max content-start grid-cols-1 gap-3 overflow-y-auto px-0.5 pt-1 pb-2", count === 2 ? "@2xl:grid-cols-2" : "@xl:grid-cols-2 @3xl:grid-cols-3"),
-          children: items.map((entry, entryIndex) => /* @__PURE__ */ jsx10(CompareAllPane, {
+          children: items.map((entry, entryIndex) => /* @__PURE__ */ jsx5(CompareAllPane, {
             item: entry,
             zoom: compareZoom,
             center: compareCenter,
@@ -1774,7 +806,7 @@ function ImageGallery({
             footer: renderItemFooter?.(entry, entryIndex)
           }, entry.key))
         }),
-        /* @__PURE__ */ jsx10("p", {
+        /* @__PURE__ */ jsx5("p", {
           role: "status",
           "data-slot": "image-gallery-status",
           className: "sr-only",
@@ -1783,14 +815,14 @@ function ImageGallery({
       ]
     });
   }
-  return /* @__PURE__ */ jsxs8("div", {
+  return /* @__PURE__ */ jsxs3("div", {
     "data-slot": "image-gallery",
     "data-mode": "single",
     "data-scroll": "none",
     "data-density": density,
     className: "flex size-full min-h-0 min-w-0 flex-1 flex-col",
     children: [
-      /* @__PURE__ */ jsx10(ImageViewer, {
+      /* @__PURE__ */ jsx5(ImageViewer2, {
         src: item.src,
         alt: item.alt,
         label: label ?? item.label,
@@ -1802,15 +834,15 @@ function ImageGallery({
         onStageKeyDown: handleStageKey,
         stageKeyShortcuts,
         density,
-        toolbar: /* @__PURE__ */ jsxs8(Fragment, {
+        toolbar: /* @__PURE__ */ jsxs3(Fragment, {
           children: [
-            /* @__PURE__ */ jsxs8("div", {
+            /* @__PURE__ */ jsxs3("div", {
               role: "group",
               "aria-label": "Images",
               "data-slot": "image-gallery-stepper",
               className: "flex items-center gap-control-gap",
               children: [
-                /* @__PURE__ */ jsx10(Button2, {
+                /* @__PURE__ */ jsx5(Button2, {
                   variant: "outline",
                   size: "icon-sm",
                   hitArea: "large",
@@ -1818,9 +850,9 @@ function ImageGallery({
                   "aria-label": previousLabel,
                   disabledReason: index === 0 ? "This is the first image" : undefined,
                   onClick: () => step(index - 1),
-                  children: /* @__PURE__ */ jsx10(ChevronLeftIcon2, {})
+                  children: /* @__PURE__ */ jsx5(ChevronLeftIcon, {})
                 }),
-                /* @__PURE__ */ jsxs8("span", {
+                /* @__PURE__ */ jsxs3("span", {
                   "data-slot": "image-gallery-position",
                   className: "text-xs text-muted-foreground tabular-nums",
                   children: [
@@ -1829,7 +861,7 @@ function ImageGallery({
                     count
                   ]
                 }),
-                /* @__PURE__ */ jsx10(Button2, {
+                /* @__PURE__ */ jsx5(Button2, {
                   variant: "outline",
                   size: "icon-sm",
                   hitArea: "large",
@@ -1837,18 +869,18 @@ function ImageGallery({
                   "aria-label": nextLabel,
                   disabledReason: index === count - 1 ? "This is the last image" : undefined,
                   onClick: () => step(index + 1),
-                  children: /* @__PURE__ */ jsx10(ChevronRightIcon2, {})
+                  children: /* @__PURE__ */ jsx5(ChevronRightIcon, {})
                 })
               ]
             }),
-            canCompareAll && /* @__PURE__ */ jsxs8(Toggle2, {
+            canCompareAll && /* @__PURE__ */ jsxs3(Toggle2, {
               variant: "outline",
               size: "sm",
               density,
               pressed: false,
               onPressedChange: setCompareAll,
               children: [
-                /* @__PURE__ */ jsx10(LayoutGridIcon, {
+                /* @__PURE__ */ jsx5(LayoutGridIcon, {
                   "data-icon": "inline-start"
                 }),
                 compareAllLabel
@@ -1858,7 +890,7 @@ function ImageGallery({
           ]
         })
       }),
-      /* @__PURE__ */ jsx10("p", {
+      /* @__PURE__ */ jsx5("p", {
         role: "status",
         "data-slot": "image-gallery-status",
         className: "sr-only",
@@ -1868,7 +900,7 @@ function ImageGallery({
   });
 }
 // src/components/image-viewer/MediaShell.tsx
-import { jsx as jsx11, jsxs as jsxs9 } from "react/jsx-runtime";
+import { jsx as jsx6, jsxs as jsxs4 } from "react/jsx-runtime";
 function MediaShell({
   open,
   onOpenChange,
@@ -1877,28 +909,28 @@ function MediaShell({
   children,
   density
 }) {
-  return /* @__PURE__ */ jsx11(Dialog2, {
+  return /* @__PURE__ */ jsx6(Dialog2, {
     open,
     onOpenChange,
-    children: /* @__PURE__ */ jsxs9(DialogContent2, {
+    children: /* @__PURE__ */ jsxs4(DialogContent2, {
       size: "fullscreen",
       density,
       "data-slot": "media-shell",
       className: "[@media(max-height:280px)]:gap-1.5 [@media(max-height:280px)]:[--ag-panel-padding:8px]",
       children: [
-        /* @__PURE__ */ jsxs9(DialogHeader2, {
+        /* @__PURE__ */ jsxs4(DialogHeader2, {
           children: [
-            /* @__PURE__ */ jsx11(DialogTitle2, {
+            /* @__PURE__ */ jsx6(DialogTitle2, {
               className: "truncate",
               children: title
             }),
-            description !== undefined && /* @__PURE__ */ jsx11(DialogDescription2, {
+            description !== undefined && /* @__PURE__ */ jsx6(DialogDescription2, {
               className: "[@media(max-height:280px)]:sr-only",
               children: description
             })
           ]
         }),
-        /* @__PURE__ */ jsx11("div", {
+        /* @__PURE__ */ jsx6("div", {
           "data-slot": "media-shell-stage",
           "data-scroll": "none",
           className: "flex min-h-0 min-w-0 flex-1 flex-col",
@@ -1909,15 +941,15 @@ function MediaShell({
   });
 }
 // src/components/image-viewer/ImageComparison.tsx
-import { useControlled as useControlled4 } from "@base-ui/utils/useControlled";
-import { useMergedRefs as useMergedRefs4 } from "@base-ui/utils/useMergedRefs";
-import { useRef as useRef8, useState as useState9 } from "react";
+import { useControlled as useControlled2 } from "@base-ui/utils/useControlled";
+import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
+import { useRef as useRef4, useState as useState5 } from "react";
 
 // src/components/image-viewer/ImageComparisonToolbar.tsx
 import {
   ArrowLeftRightIcon,
-  ChevronLeftIcon as ChevronLeftIcon3,
-  ChevronRightIcon as ChevronRightIcon3,
+  ChevronLeftIcon as ChevronLeftIcon2,
+  ChevronRightIcon as ChevronRightIcon2,
   Columns2Icon,
   EyeIcon,
   MessageSquarePlusIcon,
@@ -1927,14 +959,14 @@ import {
   SeparatorVerticalIcon,
   SquareSplitHorizontalIcon
 } from "lucide-react";
-import { useId as useId3 } from "react";
-import { jsx as jsx12, jsxs as jsxs10 } from "react/jsx-runtime";
+import { useId as useId2 } from "react";
+import { jsx as jsx7, jsxs as jsxs5 } from "react/jsx-runtime";
 function ToolbarSection({ title, titleId, children }) {
-  return /* @__PURE__ */ jsxs10("div", {
+  return /* @__PURE__ */ jsxs5("div", {
     "data-slot": "image-comparison-toolbar-section",
     className: "flex max-w-full grow items-center @md:grow-0",
     children: [
-      /* @__PURE__ */ jsx12("span", {
+      /* @__PURE__ */ jsx7("span", {
         id: titleId,
         className: "sr-only",
         children: title
@@ -1994,7 +1026,7 @@ function ImageComparisonToolbar({
   toolbar,
   density
 }) {
-  const id = useId3();
+  const id = useId2();
   const isUnavailable = differences.status === "unavailable";
   const regionCount = showDifferences && differences.status === "ready" ? differences.diff.regions.length : 0;
   const hasStepper = regionCount > 0;
@@ -2002,21 +1034,21 @@ function ImageComparisonToolbar({
   const statusText = describeDifferences(differences, showDifferences);
   const sizeMismatch = beforeSize && afterSize && (beforeSize.width !== afterSize.width || beforeSize.height !== afterSize.height) ? `Sizes differ: ${beforeLabel} ${formatSize(beforeSize)}, ${afterLabel} ${formatSize(afterSize)}. ` + `${beforeLabel} is fitted inside the ${afterLabel} image box.` : undefined;
   const holdLabel = `Hold to show ${side === "before" ? "after" : "before"}`;
-  return /* @__PURE__ */ jsxs10("div", {
+  return /* @__PURE__ */ jsxs5("div", {
     role: "group",
     "aria-label": "Comparison controls",
     "data-slot": "image-comparison-toolbar",
     "data-density": density,
     className: "flex shrink-0 flex-wrap items-center gap-x-4 gap-y-2 border-b border-border p-2",
     children: [
-      /* @__PURE__ */ jsxs10("div", {
+      /* @__PURE__ */ jsxs5("div", {
         "data-slot": "image-comparison-toolbar-view",
         className: "flex min-w-0 basis-full flex-col gap-2 @md:flex-row @md:flex-wrap @md:items-center @md:justify-between @5xl:basis-auto @5xl:justify-start",
         children: [
-          /* @__PURE__ */ jsx12(ToolbarSection, {
+          /* @__PURE__ */ jsx7(ToolbarSection, {
             title: "Mode",
             titleId: `${id}-mode`,
-            children: /* @__PURE__ */ jsxs10(ToggleGroup2, {
+            children: /* @__PURE__ */ jsxs5(ToggleGroup2, {
               "aria-labelledby": `${id}-mode`,
               required: true,
               value: [mode],
@@ -2027,28 +1059,28 @@ function ImageComparisonToolbar({
               density,
               className: iconSegmentClasses,
               children: [
-                /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
+                /* @__PURE__ */ jsxs5(ToggleGroupItem2, {
                   value: "toggle",
                   children: [
-                    /* @__PURE__ */ jsx12(ArrowLeftRightIcon, {
+                    /* @__PURE__ */ jsx7(ArrowLeftRightIcon, {
                       "data-icon": "inline-start"
                     }),
                     "Toggle"
                   ]
                 }),
-                /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
+                /* @__PURE__ */ jsxs5(ToggleGroupItem2, {
                   value: "swipe",
                   children: [
-                    /* @__PURE__ */ jsx12(SeparatorVerticalIcon, {
+                    /* @__PURE__ */ jsx7(SeparatorVerticalIcon, {
                       "data-icon": "inline-start"
                     }),
                     "Swipe"
                   ]
                 }),
-                /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
+                /* @__PURE__ */ jsxs5(ToggleGroupItem2, {
                   value: "side-by-side",
                   children: [
-                    /* @__PURE__ */ jsx12(SquareSplitHorizontalIcon, {
+                    /* @__PURE__ */ jsx7(SquareSplitHorizontalIcon, {
                       "data-icon": "inline-start"
                     }),
                     "Side by side"
@@ -2057,13 +1089,13 @@ function ImageComparisonToolbar({
               ]
             })
           }),
-          mode === "toggle" && /* @__PURE__ */ jsxs10("div", {
+          mode === "toggle" && /* @__PURE__ */ jsxs5("div", {
             className: "flex flex-wrap items-center gap-2",
             children: [
-              /* @__PURE__ */ jsx12(ToolbarSection, {
+              /* @__PURE__ */ jsx7(ToolbarSection, {
                 title: "Shown image",
                 titleId: `${id}-side`,
-                children: /* @__PURE__ */ jsxs10(ToggleGroup2, {
+                children: /* @__PURE__ */ jsxs5(ToggleGroup2, {
                   "aria-labelledby": `${id}-side`,
                   "aria-keyshortcuts": "B A",
                   required: true,
@@ -2075,19 +1107,19 @@ function ImageComparisonToolbar({
                   density,
                   className: segmentClasses,
                   children: [
-                    /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
+                    /* @__PURE__ */ jsxs5(ToggleGroupItem2, {
                       value: "before",
                       children: [
-                        /* @__PURE__ */ jsx12(PanelLeftIcon, {
+                        /* @__PURE__ */ jsx7(PanelLeftIcon, {
                           "data-icon": "inline-start"
                         }),
                         beforeLabel
                       ]
                     }),
-                    /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
+                    /* @__PURE__ */ jsxs5(ToggleGroupItem2, {
                       value: "after",
                       children: [
-                        /* @__PURE__ */ jsx12(PanelRightIcon, {
+                        /* @__PURE__ */ jsx7(PanelRightIcon, {
                           "data-icon": "inline-start"
                         }),
                         afterLabel
@@ -2096,7 +1128,7 @@ function ImageComparisonToolbar({
                   ]
                 })
               }),
-              /* @__PURE__ */ jsxs10(Button2, {
+              /* @__PURE__ */ jsxs5(Button2, {
                 variant: "outline",
                 size: "sm",
                 density,
@@ -2121,7 +1153,7 @@ function ImageComparisonToolbar({
                 onBlur: releasePeek,
                 onContextMenu: (event) => event.preventDefault(),
                 children: [
-                  /* @__PURE__ */ jsx12(EyeIcon, {
+                  /* @__PURE__ */ jsx7(EyeIcon, {
                     "data-icon": "inline-start"
                   }),
                   holdLabel
@@ -2129,10 +1161,10 @@ function ImageComparisonToolbar({
               })
             ]
           }),
-          mode === "side-by-side" && /* @__PURE__ */ jsx12(ToolbarSection, {
+          mode === "side-by-side" && /* @__PURE__ */ jsx7(ToolbarSection, {
             title: "Orientation",
             titleId: `${id}-orientation`,
-            children: /* @__PURE__ */ jsxs10(ToggleGroup2, {
+            children: /* @__PURE__ */ jsxs5(ToggleGroup2, {
               "aria-labelledby": `${id}-orientation`,
               required: true,
               value: [orientation],
@@ -2143,19 +1175,19 @@ function ImageComparisonToolbar({
               density,
               className: segmentClasses,
               children: [
-                /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
+                /* @__PURE__ */ jsxs5(ToggleGroupItem2, {
                   value: "horizontal",
                   children: [
-                    /* @__PURE__ */ jsx12(Columns2Icon, {
+                    /* @__PURE__ */ jsx7(Columns2Icon, {
                       "data-icon": "inline-start"
                     }),
                     "Horizontal"
                   ]
                 }),
-                /* @__PURE__ */ jsxs10(ToggleGroupItem2, {
+                /* @__PURE__ */ jsxs5(ToggleGroupItem2, {
                   value: "vertical",
                   children: [
-                    /* @__PURE__ */ jsx12(Rows2Icon, {
+                    /* @__PURE__ */ jsx7(Rows2Icon, {
                       "data-icon": "inline-start"
                     }),
                     "Vertical"
@@ -2164,40 +1196,40 @@ function ImageComparisonToolbar({
               ]
             })
           }),
-          toolbar && /* @__PURE__ */ jsx12("div", {
+          toolbar && /* @__PURE__ */ jsx7("div", {
             "data-slot": "image-comparison-toolbar-extra",
             className: "flex min-w-0 flex-wrap items-center gap-2",
             children: toolbar
           })
         ]
       }),
-      /* @__PURE__ */ jsxs10("div", {
+      /* @__PURE__ */ jsxs5("div", {
         "data-slot": "image-comparison-toolbar-display",
         className: "flex min-w-0 grow basis-full flex-col gap-x-4 gap-y-2 @md:flex-row @md:flex-wrap @md:items-center @md:justify-between @5xl:basis-auto",
         children: [
-          /* @__PURE__ */ jsx12(ToolbarSection, {
+          /* @__PURE__ */ jsx7(ToolbarSection, {
             title: "Zoom",
             titleId: `${id}-zoom`,
-            children: showZoomControl ? /* @__PURE__ */ jsx12(ImageZoomControl, {
+            children: showZoomControl ? /* @__PURE__ */ jsx7(ImageZoomControl2, {
               zoom,
               scale: zoomScale,
               scales: zoomScales,
               onZoomChange,
               density
-            }) : /* @__PURE__ */ jsx12(ImageZoomToggle, {
+            }) : /* @__PURE__ */ jsx7(ImageZoomToggle, {
               zoom,
               onZoomChange,
               density,
               className: iconSegmentClasses
             })
           }),
-          /* @__PURE__ */ jsxs10("div", {
+          /* @__PURE__ */ jsxs5("div", {
             className: "flex min-w-0 flex-col gap-x-4 gap-y-2 @md:flex-row @md:flex-wrap @md:items-center",
             children: [
-              /* @__PURE__ */ jsxs10("div", {
+              /* @__PURE__ */ jsxs5("div", {
                 className: "flex min-w-0 items-start gap-2",
                 children: [
-                  /* @__PURE__ */ jsx12(Switch2, {
+                  /* @__PURE__ */ jsx7(Switch2, {
                     id: `${id}-differences`,
                     "aria-labelledby": `${id}-differences-label`,
                     "aria-describedby": `${id}-differences-status`,
@@ -2205,20 +1237,20 @@ function ImageComparisonToolbar({
                     disabled: isUnavailable,
                     onCheckedChange: onShowDifferencesChange
                   }),
-                  /* @__PURE__ */ jsxs10("div", {
+                  /* @__PURE__ */ jsxs5("div", {
                     className: "flex min-w-0 flex-wrap items-center gap-x-2",
                     children: [
-                      /* @__PURE__ */ jsx12("div", {
+                      /* @__PURE__ */ jsx7("div", {
                         className: "group flex h-(--ag-switch-h) items-center",
                         "data-disabled": isUnavailable,
-                        children: /* @__PURE__ */ jsx12(Label2, {
+                        children: /* @__PURE__ */ jsx7(Label2, {
                           id: `${id}-differences-label`,
                           htmlFor: `${id}-differences`,
                           className: "cursor-pointer whitespace-nowrap",
                           children: "Highlight differences"
                         })
                       }),
-                      /* @__PURE__ */ jsx12("p", {
+                      /* @__PURE__ */ jsx7("p", {
                         id: `${id}-differences-status`,
                         role: "status",
                         className: hasStepper || !statusText ? "sr-only" : "min-w-0 text-xs text-muted-foreground",
@@ -2228,32 +1260,32 @@ function ImageComparisonToolbar({
                   })
                 ]
               }),
-              hasStepper && /* @__PURE__ */ jsxs10("div", {
+              hasStepper && /* @__PURE__ */ jsxs5("div", {
                 role: "group",
                 "aria-label": "Changed regions",
                 "data-slot": "image-comparison-stepper",
                 className: "flex min-w-0 flex-wrap items-center gap-2",
                 children: [
-                  /* @__PURE__ */ jsxs10("span", {
+                  /* @__PURE__ */ jsxs5("span", {
                     "data-slot": "image-comparison-legend",
                     className: "flex items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground",
                     children: [
-                      /* @__PURE__ */ jsx12("span", {
+                      /* @__PURE__ */ jsx7("span", {
                         "aria-hidden": "true",
                         className: "mx-[3px] size-2.5 shrink-0 rounded-xs bg-warning/10 ring-1 ring-background outline-2 outline-offset-1 outline-warning"
                       }),
-                      /* @__PURE__ */ jsx12("span", {
+                      /* @__PURE__ */ jsx7("span", {
                         className: "hidden @md:inline @5xl:hidden @7xl:inline",
                         children: "Changed region"
                       }),
-                      /* @__PURE__ */ jsx12("span", {
+                      /* @__PURE__ */ jsx7("span", {
                         "aria-hidden": "true",
                         className: "hidden @md:inline @5xl:hidden @7xl:inline",
                         children: "·"
                       })
                     ]
                   }),
-                  /* @__PURE__ */ jsxs10("span", {
+                  /* @__PURE__ */ jsxs5("span", {
                     "data-slot": "image-comparison-change-count",
                     className: "me-auto text-xs whitespace-nowrap text-muted-foreground tabular-nums",
                     children: [
@@ -2263,34 +1295,34 @@ function ImageComparisonToolbar({
                       regionCount
                     ]
                   }),
-                  /* @__PURE__ */ jsxs10("div", {
+                  /* @__PURE__ */ jsxs5("div", {
                     className: "flex items-center gap-2",
                     children: [
-                      /* @__PURE__ */ jsx12(Button2, {
+                      /* @__PURE__ */ jsx7(Button2, {
                         variant: "outline",
                         size: "icon-sm",
                         density,
                         "aria-label": "Previous change",
                         "aria-keyshortcuts": "Shift+N",
                         onClick: () => onStepChange(-1),
-                        children: /* @__PURE__ */ jsx12(ChevronLeftIcon3, {
+                        children: /* @__PURE__ */ jsx7(ChevronLeftIcon2, {
                           className: "rtl:rotate-180"
                         })
                       }),
-                      /* @__PURE__ */ jsx12(Button2, {
+                      /* @__PURE__ */ jsx7(Button2, {
                         variant: "outline",
                         size: "icon-sm",
                         density,
                         "aria-label": "Next change",
                         "aria-keyshortcuts": "N",
                         onClick: () => onStepChange(1),
-                        children: /* @__PURE__ */ jsx12(ChevronRightIcon3, {
+                        children: /* @__PURE__ */ jsx7(ChevronRightIcon2, {
                           className: "rtl:rotate-180"
                         })
                       })
                     ]
                   }),
-                  onCommentActiveDifference && /* @__PURE__ */ jsxs10(Button2, {
+                  onCommentActiveDifference && /* @__PURE__ */ jsxs5(Button2, {
                     variant: "outline",
                     className: buttonClasses,
                     size: "sm",
@@ -2298,7 +1330,7 @@ function ImageComparisonToolbar({
                     "aria-label": `Comment on change ${activeRegionIndex + 1} of ${regionCount}`,
                     onClick: onCommentActiveDifference,
                     children: [
-                      /* @__PURE__ */ jsx12(MessageSquarePlusIcon, {
+                      /* @__PURE__ */ jsx7(MessageSquarePlusIcon, {
                         "data-icon": "inline-start"
                       }),
                       "Comment on change"
@@ -2310,7 +1342,7 @@ function ImageComparisonToolbar({
           })
         ]
       }),
-      sizeMismatch && /* @__PURE__ */ jsx12("p", {
+      sizeMismatch && /* @__PURE__ */ jsx7("p", {
         "data-slot": "image-comparison-size-mismatch",
         className: "basis-full text-xs text-muted-foreground",
         children: sizeMismatch
@@ -2320,7 +1352,7 @@ function ImageComparisonToolbar({
 }
 
 // src/components/image-viewer/ImageDifferenceOverlay.tsx
-import { jsx as jsx13 } from "react/jsx-runtime";
+import { jsx as jsx8 } from "react/jsx-runtime";
 var REGION_PADDING_PX = 8;
 var OUTLINE_REACH = "5px";
 function getSpan(start, length, total) {
@@ -2336,7 +1368,7 @@ function padRegion(region, diff) {
   return { x: left, y: top, width: right - left, height: bottom - top };
 }
 function ImageDifferenceOverlay({ diff, activeIndex }) {
-  return /* @__PURE__ */ jsx13("div", {
+  return /* @__PURE__ */ jsx8("div", {
     "data-slot": "image-difference-overlay",
     "aria-hidden": "true",
     className: "pointer-events-none absolute inset-0",
@@ -2344,7 +1376,7 @@ function ImageDifferenceOverlay({ diff, activeIndex }) {
       const padded = padRegion(region, diff);
       const horizontal = getSpan(padded.x, padded.width, diff.width);
       const vertical = getSpan(padded.y, padded.height, diff.height);
-      return /* @__PURE__ */ jsx13(ImageRegionMarker, {
+      return /* @__PURE__ */ jsx8(ImageRegionMarker, {
         "data-slot": "image-difference-region",
         variant: "difference",
         active: index === activeIndex,
@@ -2363,16 +1395,16 @@ function ImageDifferenceOverlay({ diff, activeIndex }) {
 import { DirectionProvider } from "@base-ui/react/direction-provider";
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import { ChevronsLeftRightIcon } from "lucide-react";
-import { jsx as jsx14, jsxs as jsxs11 } from "react/jsx-runtime";
+import { jsx as jsx9, jsxs as jsxs6 } from "react/jsx-runtime";
 function ImageSwipeDivider({
   value,
   onValueChange,
   beforeLabel,
   afterLabel
 }) {
-  return /* @__PURE__ */ jsx14(DirectionProvider, {
+  return /* @__PURE__ */ jsx9(DirectionProvider, {
     direction: "ltr",
-    children: /* @__PURE__ */ jsx14(SliderPrimitive.Root, {
+    children: /* @__PURE__ */ jsx9(SliderPrimitive.Root, {
       dir: "ltr",
       "data-slot": "image-swipe-divider",
       value,
@@ -2382,22 +1414,22 @@ function ImageSwipeDivider({
       step: 1,
       largeStep: 10,
       className: "pointer-events-none absolute inset-0",
-      children: /* @__PURE__ */ jsx14(SliderPrimitive.Control, {
+      children: /* @__PURE__ */ jsx9(SliderPrimitive.Control, {
         className: "pointer-events-none absolute inset-0",
-        children: /* @__PURE__ */ jsxs11(SliderPrimitive.Thumb, {
+        children: /* @__PURE__ */ jsxs6(SliderPrimitive.Thumb, {
           "data-slot": "image-swipe-divider-handle",
           getAriaLabel: () => "Swipe divider",
           getAriaValueText: (_formatted, current) => `${beforeLabel} ${current}%, ${afterLabel} ${100 - current}%`,
           className: "group/divider pointer-events-auto flex h-full w-6 cursor-ew-resize touch-none flex-col items-center justify-center select-none",
           children: [
-            /* @__PURE__ */ jsx14("span", {
+            /* @__PURE__ */ jsx9("span", {
               "aria-hidden": "true",
               className: "absolute inset-y-0 start-1/2 w-0.5 -translate-x-1/2 bg-foreground ring-1 ring-background"
             }),
-            /* @__PURE__ */ jsx14("span", {
+            /* @__PURE__ */ jsx9("span", {
               "aria-hidden": "true",
               className: "relative flex h-8 w-5 items-center justify-center rounded-sm border border-border bg-background text-foreground shadow-frame group-has-[:focus-visible]/divider:border-focus group-has-[:focus-visible]/divider:ring-(length:--focus-extra) group-has-[:focus-visible]/divider:ring-focus group-data-dragging/divider:border-ring",
-              children: /* @__PURE__ */ jsx14(ChevronsLeftRightIcon, {
+              children: /* @__PURE__ */ jsx9(ChevronsLeftRightIcon, {
                 className: "size-3.5"
               })
             })
@@ -2409,7 +1441,7 @@ function ImageSwipeDivider({
 }
 
 // src/components/image-viewer/hooks/useImageDifferences.ts
-import { useEffect as useEffect3, useRef as useRef7, useState as useState8 } from "react";
+import { useEffect as useEffect2, useRef as useRef3, useState as useState4 } from "react";
 
 // src/components/image-viewer/computeImageDiff.ts
 var DEFAULT_THRESHOLD = 32;
@@ -2622,11 +1654,11 @@ function useImageDifferences({
   beforeRef,
   afterRef
 }) {
-  const [entries, setEntries] = useState8(() => new Map);
-  const startedRef = useRef7(new Set);
-  const controllerRef = useRef7(undefined);
-  useEffect3(() => () => controllerRef.current?.abort(), [pairKey]);
-  useEffect3(() => {
+  const [entries, setEntries] = useState4(() => new Map);
+  const startedRef = useRef3(new Set);
+  const controllerRef = useRef3(undefined);
+  useEffect2(() => () => controllerRef.current?.abort(), [pairKey]);
+  useEffect2(() => {
     const before = beforeRef.current;
     const after = afterRef.current;
     if (!loaded || !before || !after)
@@ -2641,7 +1673,7 @@ function useImageDifferences({
       isCurrent = false;
     };
   }, [afterRef, beforeRef, loaded, pairKey]);
-  useEffect3(() => {
+  useEffect2(() => {
     const before = beforeRef.current;
     const after = afterRef.current;
     if (!enabled || !loaded || !before || !after || startedRef.current.has(pairKey))
@@ -2663,14 +1695,14 @@ function useImageDifferences({
 }
 
 // src/components/image-viewer/ImageComparison.tsx
-import { jsx as jsx15, jsxs as jsxs12, Fragment as Fragment2 } from "react/jsx-runtime";
+import { jsx as jsx10, jsxs as jsxs7, Fragment as Fragment2 } from "react/jsx-runtime";
 function ComparisonPane({ header, children }) {
-  return /* @__PURE__ */ jsxs12("div", {
+  return /* @__PURE__ */ jsxs7("div", {
     "data-slot": "image-comparison-pane",
     "data-scroll": "none",
     className: "flex min-h-0 min-w-0 flex-1 flex-col",
     children: [
-      header && /* @__PURE__ */ jsx15("div", {
+      header && /* @__PURE__ */ jsx10("div", {
         "data-slot": "image-comparison-pane-header",
         className: "flex h-control shrink-0 items-center justify-between gap-2 px-2 text-xs font-medium text-muted-foreground",
         children: header
@@ -2718,31 +1750,31 @@ function ImageComparison({
   label = "Image comparison",
   density
 }) {
-  const [mode, setModeState] = useControlled4({
+  const [mode, setModeState] = useControlled2({
     controlled: modeProp,
     default: defaultMode,
     name: "ImageComparison",
     state: "mode"
   });
-  const [side, setSideState] = useControlled4({
+  const [side, setSideState] = useControlled2({
     controlled: sideProp,
     default: defaultSide,
     name: "ImageComparison",
     state: "side"
   });
-  const [chosenOrientation, setOrientationState] = useControlled4({
+  const [chosenOrientation, setOrientationState] = useControlled2({
     controlled: orientationProp,
     default: defaultOrientation,
     name: "ImageComparison",
     state: "orientation"
   });
-  const [zoom, setZoomState] = useControlled4({
+  const [zoom, setZoomState] = useControlled2({
     controlled: zoomProp,
     default: defaultZoom,
     name: "ImageComparison",
     state: "zoom"
   });
-  const [showDifferences, setShowDifferencesState] = useControlled4({
+  const [showDifferences, setShowDifferencesState] = useControlled2({
     controlled: showDifferencesProp,
     default: defaultShowDifferences,
     name: "ImageComparison",
@@ -2750,12 +1782,12 @@ function ImageComparison({
   });
   const pairKey = `${before.src}
 ${after.src}`;
-  const [isPeeking, setIsPeeking] = useState9(false);
-  const [position, setPosition] = useState9(50);
-  const [activeRegionIndex, setActiveRegionIndex] = useState9(0);
-  const [changeAnnouncement, setChangeAnnouncement] = useState9("");
-  const [lastPairKey, setLastPairKey] = useState9(pairKey);
-  const [lastShowDifferences, setLastShowDifferences] = useState9(showDifferences);
+  const [isPeeking, setIsPeeking] = useState5(false);
+  const [position, setPosition] = useState5(50);
+  const [activeRegionIndex, setActiveRegionIndex] = useState5(0);
+  const [changeAnnouncement, setChangeAnnouncement] = useState5("");
+  const [lastPairKey, setLastPairKey] = useState5(pairKey);
+  const [lastShowDifferences, setLastShowDifferences] = useState5(showDifferences);
   if (lastPairKey !== pairKey || lastShowDifferences !== showDifferences) {
     setLastPairKey(pairKey);
     setLastShowDifferences(showDifferences);
@@ -2764,22 +1796,22 @@ ${after.src}`;
   }
   const [beforeImage, beforeHandlers] = useImageLoad(before.src);
   const [afterImage, afterHandlers] = useImageLoad(after.src);
-  const beforeRef = useRef8(null);
-  const afterRef = useRef8(null);
-  const stageRef = useRef8(null);
-  const singleViewportRef = useRef8(null);
-  const beforeViewportRef = useRef8(null);
-  const afterViewportRef = useRef8(null);
-  const [singleViewportElement, setSingleViewportElement] = useState9(null);
-  const [afterViewportElement, setAfterViewportElement] = useState9(null);
-  const mergedSingleViewportRef = useMergedRefs4(singleViewportRef, setSingleViewportElement);
-  const mergedAfterViewportRef = useMergedRefs4(afterViewportRef, setAfterViewportElement);
-  const expectedScrollRef = useRef8(new WeakMap);
-  const center = useRef8({ x: 0.5, y: 0.5 });
+  const beforeRef = useRef4(null);
+  const afterRef = useRef4(null);
+  const stageRef = useRef4(null);
+  const singleViewportRef = useRef4(null);
+  const beforeViewportRef = useRef4(null);
+  const afterViewportRef = useRef4(null);
+  const [singleViewportElement, setSingleViewportElement] = useState5(null);
+  const [afterViewportElement, setAfterViewportElement] = useState5(null);
+  const mergedSingleViewportRef = useMergedRefs(singleViewportRef, setSingleViewportElement);
+  const mergedAfterViewportRef = useMergedRefs(afterViewportRef, setAfterViewportElement);
+  const expectedScrollRef = useRef4(new WeakMap);
+  const center = useRef4({ x: 0.5, y: 0.5 });
   const stageSize = useElementSize(stageRef);
   const activeViewportSize = useElementSize(mode === "side-by-side" ? afterViewportElement : singleViewportElement);
-  const zoomScales = afterImage.size && activeViewportSize ? getImageZoomScales(afterImage.size, activeViewportSize) : undefined;
-  const zoomScale = zoomScales ? resolveImageZoomScale(zoom, zoomScales) : undefined;
+  const zoomScales = afterImage.size && activeViewportSize ? getImageZoomScales2(afterImage.size, activeViewportSize) : undefined;
+  const zoomScale = zoomScales ? resolveImageZoomScale2(zoom, zoomScales) : undefined;
   const autoOrientation = stageSize && stageSize.height > stageSize.width ? "vertical" : "horizontal";
   const orientation = chosenOrientation ?? autoOrientation;
   const failedLabel = afterImage.status === "error" ? afterLabel : beforeImage.status === "error" ? beforeLabel : undefined;
@@ -2795,13 +1827,13 @@ ${after.src}`;
   const clampedActiveIndex = regions.length > 0 ? Math.min(activeRegionIndex, regions.length - 1) : 0;
   const shownSide = mode !== "toggle" ? "after" : isPeeking ? side === "before" ? "after" : "before" : side;
   const isShowingBefore = shownSide === "before";
-  const diffOverlay = showDifferences && differences.status === "ready" ? /* @__PURE__ */ jsx15(ImageDifferenceOverlay, {
+  const diffOverlay = showDifferences && differences.status === "ready" ? /* @__PURE__ */ jsx10(ImageDifferenceOverlay, {
     diff: differences.diff,
     activeIndex: clampedActiveIndex
   }) : null;
   const activeRegion = regions[clampedActiveIndex];
   const handleCommentActiveDifference = onCommentDifference && showDifferences && differences.status === "ready" && activeRegion ? () => onCommentDifference(activeRegion, clampedActiveIndex, differences.diff) : undefined;
-  const fallback = failedLabel ? /* @__PURE__ */ jsxs12("p", {
+  const fallback = failedLabel ? /* @__PURE__ */ jsxs7("p", {
     "data-slot": "image-comparison-error",
     className: "m-auto p-panel text-center text-sm text-muted-foreground",
     children: [
@@ -2904,7 +1936,7 @@ ${after.src}`;
     }
   }
   function renderAfterImage(className) {
-    return /* @__PURE__ */ jsx15("img", {
+    return /* @__PURE__ */ jsx10("img", {
       ref: afterRef,
       src: after.src,
       alt: after.alt,
@@ -2917,7 +1949,7 @@ ${after.src}`;
     });
   }
   function renderBeforeImage(className, style) {
-    return /* @__PURE__ */ jsx15("img", {
+    return /* @__PURE__ */ jsx10("img", {
       ref: beforeRef,
       src: before.src,
       alt: before.alt,
@@ -2934,15 +1966,15 @@ ${after.src}`;
   const toggleStageKeys = ["B A", sharedStageKeys].filter(Boolean).join(" ");
   let content;
   if (mode === "side-by-side") {
-    content = /* @__PURE__ */ jsxs12("div", {
+    content = /* @__PURE__ */ jsxs7("div", {
       "data-slot": "image-comparison-panes",
       className: cn2("flex min-h-0 min-w-0 flex-1", orientation === "vertical" ? "flex-col" : "flex-row"),
       children: [
-        /* @__PURE__ */ jsx15(ComparisonPane, {
-          header: /* @__PURE__ */ jsx15("span", {
+        /* @__PURE__ */ jsx10(ComparisonPane, {
+          header: /* @__PURE__ */ jsx10("span", {
             children: beforeLabel
           }),
-          children: /* @__PURE__ */ jsxs12(ImageViewport, {
+          children: /* @__PURE__ */ jsxs7(ImageViewport, {
             label: beforeLabel,
             zoom,
             naturalSize: afterImage.size,
@@ -2960,14 +1992,14 @@ ${after.src}`;
             ]
           })
         }),
-        /* @__PURE__ */ jsx15(Separator2, {
+        /* @__PURE__ */ jsx10(Separator2, {
           orientation: orientation === "vertical" ? "horizontal" : "vertical"
         }),
-        /* @__PURE__ */ jsx15(ComparisonPane, {
-          header: /* @__PURE__ */ jsx15("span", {
+        /* @__PURE__ */ jsx10(ComparisonPane, {
+          header: /* @__PURE__ */ jsx10("span", {
             children: afterLabel
           }),
-          children: /* @__PURE__ */ jsxs12(ImageViewport, {
+          children: /* @__PURE__ */ jsxs7(ImageViewport, {
             label: afterLabel,
             zoom,
             naturalSize: afterImage.size,
@@ -2989,19 +2021,19 @@ ${after.src}`;
     });
   } else if (mode === "swipe") {
     const hasFittedImage = zoom === "fit" && afterImage.size !== undefined && !fallback;
-    const swipeLabels = /* @__PURE__ */ jsxs12(Fragment2, {
+    const swipeLabels = /* @__PURE__ */ jsxs7(Fragment2, {
       children: [
-        /* @__PURE__ */ jsx15("span", {
+        /* @__PURE__ */ jsx10("span", {
           children: beforeLabel
         }),
-        /* @__PURE__ */ jsx15("span", {
+        /* @__PURE__ */ jsx10("span", {
           children: afterLabel
         })
       ]
     });
-    content = /* @__PURE__ */ jsx15(ComparisonPane, {
+    content = /* @__PURE__ */ jsx10(ComparisonPane, {
       header: hasFittedImage ? null : swipeLabels,
-      children: /* @__PURE__ */ jsxs12(ImageViewport, {
+      children: /* @__PURE__ */ jsxs7(ImageViewport, {
         label: `${beforeLabel} and ${afterLabel}`,
         zoom,
         naturalSize: afterImage.size,
@@ -3014,7 +2046,7 @@ ${after.src}`;
         children: [
           renderAfterImage(),
           renderBeforeImage(undefined, { clipPath: `inset(0 ${100 - position}% 0 0)` }),
-          hasFittedImage && /* @__PURE__ */ jsx15("div", {
+          hasFittedImage && /* @__PURE__ */ jsx10("div", {
             dir: "ltr",
             className: "pointer-events-none absolute inset-x-2 top-2 flex justify-between gap-2 text-xs font-medium [&>span]:min-w-0 [&>span]:truncate [&>span]:rounded-sm [&>span]:border [&>span]:border-frame-edge [&>span]:bg-card [&>span]:px-1.5 [&>span]:py-0.5 [&>span]:text-card-foreground",
             children: swipeLabels
@@ -3022,7 +2054,7 @@ ${after.src}`;
           beforeOverlay,
           afterOverlay,
           diffOverlay,
-          /* @__PURE__ */ jsx15(ImageSwipeDivider, {
+          /* @__PURE__ */ jsx10(ImageSwipeDivider, {
             value: position,
             onValueChange: handlePositionChange,
             beforeLabel,
@@ -3034,8 +2066,8 @@ ${after.src}`;
     });
   } else {
     const showingLabel = isShowingBefore ? beforeLabel : afterLabel;
-    content = /* @__PURE__ */ jsx15(ComparisonPane, {
-      header: /* @__PURE__ */ jsxs12("span", {
+    content = /* @__PURE__ */ jsx10(ComparisonPane, {
+      header: /* @__PURE__ */ jsxs7("span", {
         "data-slot": "image-comparison-showing",
         "aria-live": "polite",
         children: [
@@ -3043,7 +2075,7 @@ ${after.src}`;
           showingLabel
         ]
       }),
-      children: /* @__PURE__ */ jsxs12(ImageViewport, {
+      children: /* @__PURE__ */ jsxs7(ImageViewport, {
         label: showingLabel,
         zoom,
         naturalSize: afterImage.size,
@@ -3064,7 +2096,7 @@ ${after.src}`;
       })
     });
   }
-  return /* @__PURE__ */ jsxs12("div", {
+  return /* @__PURE__ */ jsxs7("div", {
     role: "group",
     "aria-label": label,
     "data-slot": "image-comparison",
@@ -3076,7 +2108,7 @@ ${after.src}`;
     "data-showing": isShowingBefore ? "before" : "after",
     className: "@container flex size-full min-h-0 min-w-0 flex-1 flex-col",
     children: [
-      showToolbar && /* @__PURE__ */ jsx15(ImageComparisonToolbar, {
+      showToolbar && /* @__PURE__ */ jsx10(ImageComparisonToolbar, {
         mode,
         onModeChange: setMode,
         side,
@@ -3102,14 +2134,14 @@ ${after.src}`;
         toolbar,
         density
       }),
-      /* @__PURE__ */ jsx15("div", {
+      /* @__PURE__ */ jsx10("div", {
         ref: stageRef,
         "data-slot": "image-comparison-stage",
         "data-scroll": "none",
         className: "flex min-h-0 min-w-0 flex-1",
         children: content
       }),
-      /* @__PURE__ */ jsx15("p", {
+      /* @__PURE__ */ jsx10("p", {
         role: "status",
         "data-slot": "image-comparison-change-announcement",
         className: "sr-only",
@@ -3119,11 +2151,11 @@ ${after.src}`;
   });
 }
 export {
-  DiagramSurface,
-  DiagramViewer,
+  DiagramSurface2 as DiagramSurface,
+  DiagramViewer2 as DiagramViewer,
   FramedImage2 as FramedImage,
   IMAGE_REGION_STEP,
-  IMAGE_ZOOM_STEPS,
+  IMAGE_ZOOM_STEPS2 as IMAGE_ZOOM_STEPS,
   ImageComparison,
   ImageGallery,
   ImageRegionFields,
@@ -3131,28 +2163,28 @@ export {
   ImageRegionMarkerBadge,
   ImageRegionSelect,
   ImageSwipeDivider,
-  ImageViewer,
-  ImageZoomControl,
+  ImageViewer2 as ImageViewer,
+  ImageZoomControl2 as ImageZoomControl,
   ImageZoomToggle,
-  MAX_IMAGE_ZOOM,
+  MAX_IMAGE_ZOOM2 as MAX_IMAGE_ZOOM,
   MIN_IMAGE_REGION_SIZE,
   MediaShell,
   applyImageRegionKey,
   clampImageRegion,
   computeImageDiff,
   formatImageRegion,
-  formatImageZoom,
-  getDiagramSvgSize,
+  formatImageZoom2 as formatImageZoom,
+  getDiagramSvgSize2 as getDiagramSvgSize,
   getImageRegionFromCorners,
-  getImageZoomScales,
+  getImageZoomScales2 as getImageZoomScales,
   getMermaidThemeConfig,
-  getNextImageZoom,
+  getNextImageZoom2 as getNextImageZoom,
   getNormalizedImagePoint,
-  getOpeningImageZoom,
-  getPreviousImageZoom,
+  getOpeningImageZoom2 as getOpeningImageZoom,
+  getPreviousImageZoom2 as getPreviousImageZoom,
   placeImageRegion,
-  prepareDiagramSvg,
+  prepareDiagramSvg2 as prepareDiagramSvg,
   resolveCssColorToHex,
-  resolveImageZoomScale,
+  resolveImageZoomScale2 as resolveImageZoomScale,
   useMermaidTheme
 };

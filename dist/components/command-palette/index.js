@@ -23,13 +23,11 @@ import"../../chunk-gvm4k787.js";
 import {
   Command2,
   CommandDialog2,
-  CommandInput2,
-  CommandList2,
-  CommandEmpty2,
-  CommandGroup2,
-  CommandItem2,
-  CommandShortcut2
-} from "../../chunk-ee0ez5n5.js";
+  CommandInput2
+} from "../../chunk-h5mf4rer.js";
+import {
+  CommandPaletteList
+} from "../../chunk-mhyyydys.js";
 import"../../chunk-823emc7r.js";
 import {
   Text2
@@ -177,58 +175,52 @@ function PaletteDialog({
             ]
           })
         }),
-        /* @__PURE__ */ jsxs(CommandList2, {
+        /* @__PURE__ */ jsx(CommandPaletteList, {
           label: parent?.label ?? title,
           className: "max-h-[min(28rem,65dvh)]",
-          children: [
-            !isLoading && failedGroups.length === 0 && /* @__PURE__ */ jsx(CommandEmpty2, {
-              children: renderEmpty(query)
-            }),
-            groups.map((group) => /* @__PURE__ */ jsxs(CommandGroup2, {
-              heading: group.heading ?? (groups.length > 1 ? UNGROUPED_HEADING : undefined),
+          empty: !isLoading && failedGroups.length === 0 ? /* @__PURE__ */ jsx(Fragment, {
+            children: renderEmpty(query)
+          }) : undefined,
+          groups: groups.map((group) => ({
+            key: group.heading ?? "",
+            heading: group.heading ?? (groups.length > 1 ? UNGROUPED_HEADING : undefined),
+            items: group.items,
+            footer: group.hiddenCount > 0 ? /* @__PURE__ */ jsxs(Text2, {
+              size: "xs",
+              tone: "muted",
+              className: "px-control-x py-1",
               children: [
-                group.items.map((item) => {
-                  const { entry, key } = item;
-                  const [shortcut] = entry.activeShortcuts;
-                  return /* @__PURE__ */ jsxs(CommandItem2, {
-                    value: key,
-                    touchTarget: true,
-                    "aria-keyshortcuts": getAriaShortcuts(entry, commands.platform),
-                    disabledReason: entry.disabledReason,
-                    onDisabledSelect: () => void model.choose(item)?.(),
-                    onSelect: () => {
-                      const run = model.choose(item);
-                      if (!run)
-                        return;
-                      onClose();
-                      setTimeout(run, 0);
-                    },
-                    children: [
-                      renderItem?.(item) ?? /* @__PURE__ */ jsx(PaletteItemContent, {
-                        item,
-                        icon: renderIcon?.(entry)
-                      }),
-                      shortcut !== undefined && /* @__PURE__ */ jsx(CommandShortcut2, {
-                        children: /* @__PURE__ */ jsx(ShortcutKeys2, {
-                          shortcut,
-                          isDecorative: true
-                        })
-                      })
-                    ]
-                  }, key);
-                }),
-                group.hiddenCount > 0 && /* @__PURE__ */ jsxs(Text2, {
-                  size: "xs",
-                  tone: "muted",
-                  className: "px-control-x py-1",
-                  children: [
-                    group.hiddenCount,
-                    " more, type to narrow"
-                  ]
-                })
+                group.hiddenCount,
+                " more, type to narrow"
               ]
-            }, group.heading ?? ""))
-          ]
+            }) : undefined
+          })),
+          getRow: (item) => {
+            const { entry, key } = item;
+            const [shortcut] = entry.activeShortcuts;
+            return {
+              value: key,
+              touchTarget: true,
+              "aria-keyshortcuts": getAriaShortcuts(entry, commands.platform),
+              disabledReason: entry.disabledReason,
+              onDisabledSelect: () => void model.choose(item)?.(),
+              onSelect: () => {
+                const run = model.choose(item);
+                if (!run)
+                  return;
+                onClose();
+                setTimeout(run, 0);
+              },
+              children: renderItem?.(item) ?? /* @__PURE__ */ jsx(PaletteItemContent, {
+                item,
+                icon: renderIcon?.(entry)
+              }),
+              shortcut: shortcut !== undefined ? /* @__PURE__ */ jsx(ShortcutKeys2, {
+                shortcut,
+                isDecorative: true
+              }) : undefined
+            };
+          }
         }),
         /* @__PURE__ */ jsxs("div", {
           role: "status",

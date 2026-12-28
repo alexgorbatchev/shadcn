@@ -39,4 +39,10 @@ export interface IDiagramViewerProps extends IDensityProps {
  * keyboard shortcuts (`+`, `-`, `0`, `1`, arrows), drag/pinch/Mod+wheel gestures, and `openingWidth` floor as
  * `ImageViewer`. Keeps diagram labels as live vector text rather than rasterizing into an `<img>`.
  */
-export declare function DiagramViewer({ svg, label, description, naturalSize: naturalSizeProp, zoom: zoomProp, defaultZoom, onZoomChange, openingWidth, showZoomControl, toolbar, stageRef, onStageKeyDown, stageKeyShortcuts, density, }: IDiagramViewerProps): ReactElement;
+export declare function DiagramViewer({ svg, description, ...props }: IDiagramViewerProps): ReactElement;
+type DiagramViewerFrameProps = Omit<IDiagramViewerProps, "description"> & {
+    surface: ReactNode;
+};
+/** Shared expanded viewer for diagrams that need their own SVG renderer. */
+export declare function DiagramViewerFrame({ svg, surface, label, naturalSize: naturalSizeProp, zoom: zoomProp, defaultZoom, onZoomChange, openingWidth, showZoomControl, toolbar, stageRef, onStageKeyDown, stageKeyShortcuts, density, }: DiagramViewerFrameProps): ReactElement;
+export {};

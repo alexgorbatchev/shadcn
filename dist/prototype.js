@@ -3135,6 +3135,7 @@ var package_default = {
     registry: "https://registry.npmjs.org/"
   },
   devDependencies: {
+    "@alexgorbatchev/bun-browser-test": "github:alexgorbatchev/bun-browser-test#a69dcff206394cd2b01009e8d1c1341f792b48b5",
     "@alexgorbatchev/storybook-test-runner-bun": "1.1.6",
     "@assistant-ui/ai-sdk": "0.0.26",
     "@assistant-ui/generative-ui": "0.0.20",
@@ -3162,7 +3163,6 @@ var package_default = {
     "@storybook/addon-a11y": "^11.1.0",
     "@storybook/addon-docs": "^11.1.0",
     "@tailwindcss/postcss": "4.3.5",
-    "@tailwindcss/vite": "^4.3.5",
     "@tanstack/hotkeys": "1.1.0",
     "@tanstack/react-store": "0.11.4",
     "@tanstack/react-table": "9.3.8",
@@ -3175,19 +3175,14 @@ var package_default = {
     "@tiptap/starter-kit": "3.35.3",
     "@types/bun": "^1.5.0",
     "@types/cssesc": "3.0.2",
+    "@types/istanbul-lib-coverage": "^2.0.6",
+    "@types/istanbul-lib-instrument": "^1.7.8",
     "@types/leaflet": "^1.9.23",
     "@types/react": "^19.3.4",
     "@types/react-big-calendar": "1.16.3",
     "@types/react-dom": "^19.3.0",
     "@types/react-syntax-highlighter": "^15.5.13",
     "@typescript/native": "npm:typescript@^7.1.2",
-    "@vitejs/plugin-react": "^6.4.0",
-    "@vitest/browser": "5.1.2",
-    "@vitest/browser-playwright": "^5.1.2",
-    "@vitest/coverage-istanbul": "5.1.2",
-    "@vitest/coverage-v8": "^5.1.2",
-    "@vitest/istanbul-lib-coverage": "2.2.0",
-    "@vitest/istanbul-lib-source-maps": "2.2.0",
     anser: "2.4.0",
     "axe-core": "4.14.1",
     "beautiful-mermaid": "^1.1.3",
@@ -3208,6 +3203,7 @@ var package_default = {
     execa: "10.2.1",
     "heat-graph": "0.0.30",
     "input-otp": "1.5.0",
+    "istanbul-lib-coverage": "^3.2.2",
     "istanbul-lib-instrument": "6.0.3",
     leaflet: "^1.9.4",
     "lucide-react": "^1.96.0",
@@ -3216,6 +3212,7 @@ var package_default = {
     oxlint: "^1.99.0",
     "parse-diff": "0.14.0",
     playwright: "1.66.1",
+    postcss: "^8.5.35",
     "react-big-calendar": "1.20.0",
     "react-colorful": "5.9.0",
     "react-dropzone": "20.2.3",
@@ -3237,9 +3234,6 @@ var package_default = {
     "tw-animate-css": "^1.5.0",
     typescript: "npm:@typescript/typescript6@^6.0.2",
     "usehooks-ts": "^3.1.1",
-    vite: "^8.4.6",
-    vitest: "^5.1.2",
-    "vitest-browser-react": "^2.3.0",
     zod: "4.6.7",
     zustand: "5.1.1"
   },
@@ -3523,9 +3517,9 @@ async function createWorkspace(directory, templateDirectory) {
         "usehooks-ts": peers["usehooks-ts"]
       },
       devDependencies: {
-        vite: development.vite,
-        "@vitejs/plugin-react": development["@vitejs/plugin-react"],
-        "@tailwindcss/vite": development["@tailwindcss/vite"],
+        "@rsbuild/core": development["@rsbuild/core"],
+        "@rsbuild/plugin-react": development["@rsbuild/plugin-react"],
+        "@tailwindcss/postcss": development["@tailwindcss/postcss"],
         tailwindcss: development.tailwindcss,
         "@types/react": development["@types/react"],
         "@types/react-dom": development["@types/react-dom"],
@@ -3556,15 +3550,21 @@ function formatOutput(text, home) {
 // cli/runWorkspace.ts
 async function runWorkspace(directory, action, port) {
   const cwd = resolve2(directory);
-  const vite = resolve2(cwd, "node_modules/vite/bin/vite.js");
-  if (!await Bun.file(resolve2(cwd, "vite.config.ts")).exists()) {
+  const rsbuild = resolve2(cwd, "node_modules/@rsbuild/core/bin/rsbuild.js");
+  if (!await Bun.file(resolve2(cwd, "rsbuild.config.ts")).exists()) {
     throw new Error(`No prototype workspace at ${cwd}. Create one with shadcn-prototype workspace create <directory>.`);
   }
-  if (!await Bun.file(vite).exists()) {
+  if (!await Bun.file(rsbuild).exists()) {
     throw new Error(`Dependencies are missing in ${cwd}. Run bun install in that directory first.`);
   }
-  const args = action === "build" ? ["build"] : ["--host", "127.0.0.1", "--port", String(port), "--strictPort"];
-  const child = Bun.spawn([process.execPath, vite, ...args], { cwd, stdin: "inherit", stdout: "pipe", stderr: "pipe" });
+  const args = action === "build" ? ["build"] : ["dev", "--host", "127.0.0.1", "--port", String(port)];
+  const child = Bun.spawn([process.execPath, rsbuild, ...args], {
+    cwd,
+    env: { ...process.env, NODE_ENV: action === "build" ? "production" : "development" },
+    stdin: "inherit",
+    stdout: "pipe",
+    stderr: "pipe"
+  });
   const stop = () => child.kill("SIGTERM");
   process.once("SIGINT", stop);
   process.once("SIGTERM", stop);

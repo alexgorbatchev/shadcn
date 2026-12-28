@@ -91,6 +91,47 @@
 }
 
 @layer base {
+  /* Give click actions one cursor. Utilities can still describe drag and resize handles. */
+  :where(
+    a[href],
+    area[href],
+    button,
+    details > summary:first-of-type,
+    input:is(
+      [type="button"],
+      [type="checkbox"],
+      [type="color"],
+      [type="image"],
+      [type="radio"],
+      [type="reset"],
+      [type="submit"]
+    ),
+    [role="button"],
+    [role="checkbox"],
+    [role="link"],
+    [role="menuitem"],
+    [role="menuitemcheckbox"],
+    [role="menuitemradio"],
+    [role="option"],
+    [role="radio"],
+    [role="switch"],
+    [role="tab"]
+  ):where(
+    :not(
+      :disabled,
+      [aria-disabled="true"],
+      [data-disabled]:not([data-disabled="false"]),
+      [aria-readonly="true"],
+      [data-readonly]:not([data-readonly="false"])
+    )
+  ) {
+    cursor: pointer;
+  }
+
+  :where(a[href][aria-disabled="true"], a[href][data-disabled]:not([data-disabled="false"])) {
+    cursor: default;
+  }
+
   :root {
     --ag-font: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     --ag-font-mono:

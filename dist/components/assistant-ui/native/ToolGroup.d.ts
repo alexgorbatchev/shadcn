@@ -17,7 +17,7 @@ export type ToolGroupRootProps = Omit<ComponentProps<typeof Collapsible>, "open"
     onOpenChange?: (open: boolean) => void;
     defaultOpen?: boolean;
 };
-export declare function ToolGroupRoot({ variant, open: controlledOpen, onOpenChange: controlledOnOpenChange, defaultOpen, children, ...props }: ToolGroupRootProps): ReactElement;
+export declare function ToolGroupRoot({ variant, ...props }: ToolGroupRootProps): ReactElement;
 export declare function ToolGroupTrigger({ count, active, ...props }: ToolGroupTriggerProps): ReactElement;
 export declare function ToolGroupContent({ children, ...props }: ComponentProps<typeof CollapsibleContent>): ReactElement;
 /**
