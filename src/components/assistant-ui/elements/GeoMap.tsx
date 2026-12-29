@@ -15,6 +15,8 @@ export interface IGeoMapPlace {
   lng: number;
   label: string;
   description?: string | undefined;
+  /** Up to four characters drawn on the place's marker, such as a stop's number, instead of a plain dot. */
+  marker?: string | undefined;
 }
 export interface IGeoMapViewport {
   zoom: number;
@@ -53,7 +55,12 @@ export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "
   height?: number | "fill" | undefined;
   /** Show the selectable place list below the map. */
   showPlaces?: boolean | undefined;
-  variant?: "default" | "embedded";
+  /**
+   * - `default`: a framed card that lists each place with its coordinates.
+   * - `embedded`: the framed card at its container's width, without coordinates.
+   * - `flush`: as `embedded` without the frame, for a map that is part of a panel.
+   */
+  variant?: "default" | "embedded" | "flush";
 }
 interface IZoomLimits {
   canZoomIn: boolean;
@@ -118,7 +125,7 @@ export function GeoMap({
         .filter((route) => route.points.length > 1) ?? [];
     return {
       signature: JSON.stringify([
-        places.map((place) => [place.id, place.lat, place.lng, place.label, place.description]),
+        places.map((place) => [place.id, place.lat, place.lng, place.label, place.description, place.marker]),
         routes?.map((route) => [route.id, route.points, route.label]) ?? [],
         circles?.map((circle) => [circle.id, circle.lat, circle.lng, circle.radiusMeters, circle.label]) ?? [],
       ]),
@@ -278,7 +285,7 @@ export function GeoMap({
     for (const place of validPlaces) {
       const marker = leaflet
         .marker([place.lat, place.lng], {
-          icon: markerIcon(leaflet, place.id === activeIdRef.current),
+          icon: markerIcon(leaflet, place.id === activeIdRef.current, place.marker),
           title: place.label,
         })
         .addTo(layer)
@@ -294,7 +301,7 @@ export function GeoMap({
     const leaflet = leafletRef.current;
     if (!leaflet) return;
     for (const place of mapContentRef.current.validPlaces) {
-      markersRef.current.get(place.id)?.setIcon(markerIcon(leaflet, place.id === activeId));
+      markersRef.current.get(place.id)?.setIcon(markerIcon(leaflet, place.id === activeId, place.marker));
     }
   }, [activeId, contentSignature]);
   const isFill = height === "fill";
@@ -350,7 +357,11 @@ export function GeoMap({
       data-testid="GeoMap"
       data-slot="geo-map"
       data-height={isFill ? "fill" : undefined}
-      className={cn(card, "gap-2 overflow-hidden", isFill ? "h-full min-h-0" : variant === "default" && "max-w-sm")}
+      className={cn(
+        variant === "flush" ? "flex w-full flex-col" : card,
+        "gap-2 overflow-hidden",
+        isFill ? "h-full min-h-0" : variant === "default" && "max-w-sm",
+      )}
       {...props}
     >
       {/* Its own stacking context keeps the map library's layers under popups over the page. */}

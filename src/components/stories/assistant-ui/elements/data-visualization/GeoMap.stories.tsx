@@ -86,6 +86,34 @@ export const Selection: Story = {
     await expect(canvas.getByRole("button", { name: /London First stop/ })).toHaveAttribute("aria-current", "true");
   },
 };
+/** Short text on the markers ties each one to the matching entry of a list elsewhere on the page. */
+export const NumberedMarkers: Story = {
+  args: {
+    variant: "flush",
+    showPlaces: false,
+    places: [
+      { id: "london", lat: 51.5, lng: -0.12, label: "London", marker: "1" },
+      { id: "paris", lat: 48.85, lng: 2.35, label: "Paris", marker: "12.3" },
+      { id: "reims", lat: 49.26, lng: 4.03, label: "Reims" },
+    ],
+  },
+  play: async ({ args, canvasElement }) => {
+    const region = await waitForMap(canvasElement, "Map of 3 places");
+    const map = within(region);
+    const first = map.getByRole("button", { name: "London" });
+    await expect(first).toHaveTextContent("1");
+    const wide = map.getByRole("button", { name: "Paris" });
+    await expectInside(map.getByText("12.3"), wide);
+    await expect(wide.getBoundingClientRect().width).toBeGreaterThan(wide.getBoundingClientRect().height);
+    await expect(map.getByRole("button", { name: "Reims" })).toHaveTextContent("");
+    await userEvent.click(wide);
+    await expect(args.onSelect).toHaveBeenLastCalledWith("paris");
+    await expect(map.getByText("12.3")).toHaveAttribute("data-selected", "true");
+    // Without a frame the map reaches the edges of its container.
+    const root = within(canvasElement).getByTestId("GeoMap").getBoundingClientRect();
+    await expect(Math.abs(region.getBoundingClientRect().left - root.left)).toBeLessThanOrEqual(0.5);
+  },
+};
 export const RouteLabel: Story = {
   args: {
     routes: [

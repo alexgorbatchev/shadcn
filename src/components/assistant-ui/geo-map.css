@@ -56,8 +56,24 @@
   height: 16px;
   background: var(--primary);
 }
+[data-slot="assistant-map-marker"][data-labelled] {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: var(--ag-text-xs);
+  font-weight: 600;
+  line-height: 1;
+}
+[data-slot="assistant-map-marker"][data-labelled][data-selected="true"] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
 [data-slot="assistant-map"] .geo-map-marker:focus-visible {
-  border-radius: 50%;
+  border-radius: 999px;
   outline: 2px solid white;
   box-shadow: 0 0 0 4px black;
 }
