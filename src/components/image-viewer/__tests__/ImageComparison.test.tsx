@@ -453,6 +453,10 @@ test("a change that spans the picture keeps a closed outline inside it", async (
       />
     </div>,
   );
+  await expect.element(page.getByRole("button", { name: "Hold to show Old", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Old", exact: true }).click();
+  await expect.element(page.getByRole("button", { name: "Hold to show New", exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "New", exact: true }).click();
   await expect.poll(() => document.querySelector("[data-slot=image-difference-region]")).not.toBeNull();
   const region = document.querySelector("[data-slot=image-difference-region]");
   const picture = region?.parentElement;

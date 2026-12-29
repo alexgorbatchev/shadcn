@@ -149,7 +149,9 @@ export function ImageComparisonToolbar({
         `${beforeLabel} is fitted inside the ${afterLabel} image box.`
       : undefined;
 
-  const holdLabel = `Hold to show ${side === "before" ? "after" : "before"}`;
+  const otherLabel = side === "before" ? afterLabel : beforeLabel;
+  const holdTarget = otherLabel === "Before" || otherLabel === "After" ? otherLabel.toLowerCase() : otherLabel;
+  const holdLabel = `Hold to show ${holdTarget}`;
 
   return (
     <div
