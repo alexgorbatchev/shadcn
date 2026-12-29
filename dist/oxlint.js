@@ -458,10 +458,242 @@ var noHandStylingRule = {
   }
 };
 
+// lint/componentJsx.ts
+function readAttribute(element, name) {
+  for (let index = element.attributes.length - 1;index >= 0; index--) {
+    const attribute = element.attributes[index];
+    if (attribute.type === "JSXSpreadAttribute")
+      return;
+    if (attribute.name.type === "JSXIdentifier" && attribute.name.name === name)
+      return attribute;
+  }
+}
+function attributeValue(attribute) {
+  const value = attribute?.value;
+  return value?.type === "JSXExpressionContainer" ? value.expression : value;
+}
+function findDefinition(context, node, name) {
+  let scope = context.sourceCode.getScope(node);
+  while (scope && !scope.set.has(name))
+    scope = scope.upper;
+  const definitions = scope?.set.get(name)?.defs;
+  return definitions?.length === 1 ? definitions[0] : undefined;
+}
+
+// lint/possibleComponentReimplementationRule.ts
+function keyHandler(context, element) {
+  const handler = attributeValue(readAttribute(element, "onKeyDown") ?? readAttribute(element, "onKeyDownCapture"));
+  if (handler?.type !== "Identifier")
+    return handler;
+  const definition = findDefinition(context, handler, handler.name)?.node;
+  if (definition?.type === "FunctionDeclaration")
+    return definition;
+  if (definition?.type === "VariableDeclarator" && definition.parent?.type === "VariableDeclaration" && definition.parent.kind === "const")
+    return definition.init;
+}
+function isEventKey(node, eventName) {
+  return node.type === "MemberExpression" && node.object.type === "Identifier" && node.object.name === eventName && (!node.computed && node.property.type === "Identifier" && node.property.name === "key" || node.computed && node.property.type === "Literal" && node.property.value === "key");
+}
+function handlesKey(context, element, keys) {
+  const handler = keyHandler(context, element);
+  if (handler?.type !== "ArrowFunctionExpression" && handler?.type !== "FunctionExpression" && handler?.type !== "FunctionDeclaration")
+    return false;
+  const [event] = handler.params;
+  if (event?.type !== "Identifier")
+    return false;
+  const eventName = event.name;
+  function visit(node) {
+    if (node.type === "ArrowFunctionExpression" || node.type === "FunctionExpression" || node.type === "FunctionDeclaration")
+      return false;
+    if (node.type === "Literal" && typeof node.value === "string" && keys.includes(node.value)) {
+      const parent = node.parent;
+      if (parent?.type === "BinaryExpression" && ["===", "!==", "==", "!="].includes(parent.operator))
+        return isEventKey(parent.left === node ? parent.right : parent.left, eventName);
+      if (parent?.type === "SwitchCase" && parent.test === node && parent.parent?.type === "SwitchStatement")
+        return isEventKey(parent.parent.discriminant, eventName);
+    }
+    return (context.sourceCode.visitorKeys[node.type] ?? []).some((key) => {
+      const child = Reflect.get(node, key);
+      return Array.isArray(child) ? child.some((item) => item && visit(item)) : child ? visit(child) : false;
+    });
+  }
+  return handler.body !== null && visit(handler.body);
+}
+function candidate(context, node) {
+  const role = attributeValue(readAttribute(node, "role"));
+  if (role?.type !== "Literal")
+    return;
+  if (role.value === "dialog" || role.value === "alertdialog") {
+    const modal = attributeValue(readAttribute(node, "aria-modal"));
+    if (modal?.type === "Literal" && (modal.value === true || modal.value === "true") && handlesKey(context, node, ["Escape"]))
+      return role.value === "alertdialog" ? "AlertDialog" : "Dialog";
+  }
+  if (role.value === "combobox" && readAttribute(node, "aria-expanded") && readAttribute(node, "aria-controls") && handlesKey(context, node, ["ArrowUp", "ArrowDown"]))
+    return "Combobox";
+  if (role.value === "listbox" && readAttribute(node, "aria-activedescendant") && handlesKey(context, node, ["ArrowUp", "ArrowDown"]))
+    return "Select or Combobox";
+}
+var possibleComponentReimplementationRule = {
+  meta: {
+    type: "suggestion",
+    docs: { description: "Flag native JSX that appears to implement a library component's keyboard behavior." },
+    schema: [],
+    messages: {
+      reimplementation: "This control implements keyboard behavior for a composite widget. Check whether shadcn {{replacement}} can replace it."
+    }
+  },
+  create(context) {
+    return {
+      JSXOpeningElement(node) {
+        if (node.name.type !== "JSXIdentifier" || !/^[a-z][a-z0-9]*$/.test(node.name.name))
+          return;
+        const replacement = candidate(context, node);
+        if (replacement)
+          context.report({ node: node.name, messageId: "reimplementation", data: { replacement } });
+      }
+    };
+  }
+};
+
+// lint/preferLibraryComponentRule.ts
+var PRIMITIVES = new Map([
+  ["accordion", "Accordion"],
+  ["alert-dialog", "AlertDialog"],
+  ["avatar", "Avatar"],
+  ["button", "Button"],
+  ["checkbox", "Checkbox"],
+  ["collapsible", "Collapsible"],
+  ["combobox", "Combobox"],
+  ["context-menu", "ContextMenu"],
+  ["dialog", "Dialog"],
+  ["drawer", "Drawer"],
+  ["dropdown-menu", "DropdownMenu"],
+  ["input", "Input"],
+  ["menu", "DropdownMenu"],
+  ["menubar", "Menubar"],
+  ["navigation-menu", "NavigationMenu"],
+  ["number-field", "NumberField"],
+  ["popover", "Popover"],
+  ["progress", "Progress"],
+  ["radio-group", "RadioGroup"],
+  ["scroll-area", "ScrollArea"],
+  ["select", "Select"],
+  ["separator", "Separator"],
+  ["slider", "Slider"],
+  ["switch", "Switch"],
+  ["tabs", "Tabs"],
+  ["toggle", "Toggle"],
+  ["toggle-group", "ToggleGroup"],
+  ["tooltip", "Tooltip"]
+]);
+var PRIMITIVE_COMPONENTS = new Set(PRIMITIVES.values());
+var TEXT_INPUT_TYPES = new Set(["text", "email", "password", "search", "tel", "url"]);
+function directReplacement(element) {
+  if (element.name.type !== "JSXIdentifier")
+    return;
+  switch (element.name.name) {
+    case "button":
+      return "Button";
+    case "textarea":
+      return "Textarea";
+    case "select":
+      if (element.attributes.some((attribute) => attribute.type === "JSXSpreadAttribute" || attribute.name.type === "JSXIdentifier" && ["multiple", "size"].includes(attribute.name.name)))
+        return;
+      return "Select";
+    case "input": {
+      const type = attributeValue(readAttribute(element, "type"));
+      if (type === undefined && element.attributes.every((attribute) => attribute.type !== "JSXSpreadAttribute"))
+        return "Input";
+      if (type?.type !== "Literal" || typeof type.value !== "string")
+        return;
+      const inputType = type.value.toLowerCase();
+      if (inputType === "checkbox")
+        return "Checkbox";
+      if (TEXT_INPUT_TYPES.has(inputType))
+        return "Input";
+    }
+  }
+}
+function isLibraryRenderTarget(context, element) {
+  let isNavigationRender = false;
+  for (let node = element.parent.parent;node; node = node.parent) {
+    if (node.type === "JSXElement" || node.type === "JSXFragment")
+      return false;
+    if (node.type === "Property" && !node.computed && node.key.type === "Identifier" && node.key.name === "render")
+      isNavigationRender = true;
+    if (node.type !== "JSXAttribute" || node.parent?.type !== "JSXOpeningElement")
+      continue;
+    const owner = node.parent.name;
+    if (owner.type !== "JSXIdentifier" || node.name.type !== "JSXIdentifier")
+      return false;
+    const definition = findDefinition(context, node, owner.name);
+    const specifier = definition?.node;
+    if (specifier?.type !== "ImportSpecifier" || specifier.parent?.type !== "ImportDeclaration" || specifier.parent.source.value !== "@alexgorbatchev/shadcn")
+      return false;
+    if (specifier.imported.type !== "Identifier")
+      return false;
+    return ["Item", "ItemLink"].includes(specifier.imported.name) && node.name.name === "render" || specifier.imported.name === "AppShell" && node.name.name === "navigation" && isNavigationRender;
+  }
+  return false;
+}
+function primitiveReplacement(source) {
+  const subpath = /^(?:@base-ui\/react\/|@base-ui-components\/react\/|@radix-ui\/react-)([^/]+)$/.exec(source)?.[1];
+  return subpath ? PRIMITIVES.get(subpath) : undefined;
+}
+function barrelReplacement(source, imported) {
+  if (imported === "Menu" && source !== "radix-ui")
+    return "DropdownMenu";
+  if (PRIMITIVE_COMPONENTS.has(imported))
+    return imported;
+}
+var preferLibraryComponentRule = {
+  meta: {
+    type: "suggestion",
+    docs: { description: "Use the library component for native controls and headless primitives it already provides." },
+    schema: [],
+    messages: {
+      native: "Use shadcn {{replacement}} for this <{{tag}}> control.",
+      primitive: "Use shadcn {{replacement}} instead of importing the underlying headless primitive."
+    }
+  },
+  create(context) {
+    return {
+      ImportDeclaration(node) {
+        if (node.importKind === "type")
+          return;
+        const source = node.source.value;
+        const fromSubpath = primitiveReplacement(source);
+        for (const specifier of node.specifiers) {
+          if (specifier.type === "ImportSpecifier" && specifier.importKind === "type")
+            continue;
+          const imported = specifier.type === "ImportSpecifier" && specifier.imported.type === "Identifier" ? specifier.imported.name : undefined;
+          const fromBarrel = imported && ["@base-ui/react", "@base-ui-components/react", "radix-ui"].includes(source) ? barrelReplacement(source, imported) : undefined;
+          const replacement = fromSubpath ?? fromBarrel;
+          if (replacement)
+            context.report({ node: specifier, messageId: "primitive", data: { replacement } });
+        }
+      },
+      JSXOpeningElement(node) {
+        if (node.name.type !== "JSXIdentifier")
+          return;
+        const replacement = directReplacement(node);
+        if (!replacement || replacement === "Button" && isLibraryRenderTarget(context, node))
+          return;
+        context.report({ node: node.name, messageId: "native", data: { replacement, tag: node.name.name } });
+      }
+    };
+  }
+};
+
 // lint/index.ts
 var plugin = {
   meta: { name: "shadcn" },
-  rules: { "icon-text": iconTextRule, "no-hand-styling": noHandStylingRule }
+  rules: {
+    "icon-text": iconTextRule,
+    "no-hand-styling": noHandStylingRule,
+    "prefer-library-component": preferLibraryComponentRule,
+    "possible-component-reimplementation": possibleComponentReimplementationRule
+  }
 };
 var index_default = plugin;
 export {
