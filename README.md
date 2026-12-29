@@ -350,9 +350,11 @@ Override tokens after the theme imports. This example uses the existing success 
 
 # Lint rules
 
-The package has a lint plugin with two rules that keep an application on its components:
+The package has a lint plugin with rules that keep an application on its components:
 
 - `shadcn/no-hand-styling` reports an element whose look the application draws itself.
+- `shadcn/prefer-library-component` reports native controls with library equivalents and direct imports of supported Base UI or Radix primitives.
+- `shadcn/possible-component-reimplementation` reports likely dialogs, comboboxes, and listboxes when ARIA attributes and local keyboard handling occur together.
 - `shadcn/icon-text` reports an icon aligned with a text by hand. See [Icon and text alignment](#icon-and-text-alignment).
 
 Bun 1.5 and later run them with `bun lint`, with nothing else to install. Add the plugin to `bunfig.toml`:
@@ -364,10 +366,12 @@ plugins = ["@alexgorbatchev/shadcn/oxlint"]
 [lint.rules]
 "shadcn/icon-text" = "error"
 "shadcn/no-hand-styling" = "error"
+"shadcn/prefer-library-component" = "error"
+"shadcn/possible-component-reimplementation" = "warn"
 
 [[lint.overrides]]
 files = ["**/*.stories.tsx", "**/__tests__/**"]
-rules = { "shadcn/no-hand-styling" = "off" }
+rules = { "shadcn/no-hand-styling" = "off", "shadcn/prefer-library-component" = "off", "shadcn/possible-component-reimplementation" = "off" }
 ```
 
 A project with an oxlint configuration loads the plugin there, for `bun lint` and `oxlint` alike:
@@ -375,13 +379,20 @@ A project with an oxlint configuration loads the plugin there, for `bun lint` an
 ```json
 {
   "jsPlugins": [{ "name": "shadcn", "specifier": "@alexgorbatchev/shadcn/oxlint" }],
-  "rules": { "shadcn/icon-text": "error", "shadcn/no-hand-styling": "error" }
+  "rules": {
+    "shadcn/icon-text": "error",
+    "shadcn/no-hand-styling": "error",
+    "shadcn/prefer-library-component": "error",
+    "shadcn/possible-component-reimplementation": "warn"
+  }
 }
 ```
 
 `shadcn/no-hand-styling` reports classes and `style` properties that set colour, type, borders, corners, shadows, opacity, cursors or motion, on plain elements and on components, including those in props that reach a part inside a component, such as `contentClassName` and `classNames`. It follows `cn`, `cva`, conditions, and constants in the same file; it cannot see a class that another file exports or that a stylesheet defines. Classes that place, size or space an element are fine, and so are `typeset` and the parts of an `<svg>` drawing.
 
 When it reports a part, use the closest component or variant. If none fits, add one to this package.
+
+Run the component rules on application source. The direct rule allows native controls with distinct semantics, such as hidden and file inputs and native multi-selects. It also allows buttons used as the render target for a library Item, ItemLink, or AppShell navigation item. The heuristic rule looks for Escape on a modal dialog or arrow navigation on a combobox or listbox. Its analysis stays within the file. Neither rule applies autofixes.
 
 # Icon and text alignment
 

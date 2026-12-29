@@ -10,7 +10,12 @@ interface ILintReport {
 }
 
 const consumerRoot = await createTestDirectory("lint-consumer");
-const rules = { "shadcn/icon-text": "error", "shadcn/no-hand-styling": "error" };
+const rules = {
+  "shadcn/icon-text": "error",
+  "shadcn/no-hand-styling": "error",
+  "shadcn/prefer-library-component": "error",
+  "shadcn/possible-component-reimplementation": "warn",
+};
 const oxlintConfig = { jsPlugins: [{ name: "shadcn", specifier: "@alexgorbatchev/shadcn/oxlint" }], rules };
 const bunConfig = `[lint]
 plugins = ["@alexgorbatchev/shadcn/oxlint"]
@@ -52,6 +57,15 @@ beforeAll(async () => {
       `${consumerRoot}/styled.tsx`,
       `export const Bar = () => <header className="flex border-b">Saved</header>;\n`,
     ),
+    Bun.write(`${consumerRoot}/native.tsx`, 'export const Save = () => <button type="submit">Save</button>;\n'),
+    Bun.write(
+      `${consumerRoot}/composite.tsx`,
+      'export const Modal = ({close}) => <div role="dialog" aria-modal="true" onKeyDown={event => event.key === "Escape" && close()} />;\n',
+    ),
+    Bun.write(
+      `${consumerRoot}/slot.tsx`,
+      'import { Item as Row } from "@alexgorbatchev/shadcn";\nexport const Action = () => <Row render={<button />} />;\n',
+    ),
     Bun.write(
       `${consumerRoot}/owned.tsx`,
       `${icon}import { IconText } from "@alexgorbatchev/shadcn";\nexport const Row = () => <IconText startEnhancer={<CheckIcon />}>Saved</IconText>;\n`,
@@ -72,6 +86,9 @@ test.each(Object.entries(LINTERS))(
   (_name, command) => {
     expect(lint(command, "manual.tsx")).toEqual(["shadcn(icon-text)"]);
     expect(lint(command, "styled.tsx")).toEqual(["shadcn(no-hand-styling)"]);
+    expect(lint(command, "native.tsx")).toEqual(["shadcn(prefer-library-component)"]);
+    expect(lint(command, "composite.tsx")).toEqual(["shadcn(possible-component-reimplementation)"]);
+    expect(lint(command, "slot.tsx")).toEqual([]);
     expect(lint(command, "owned.tsx")).toEqual([]);
   },
   30_000,
