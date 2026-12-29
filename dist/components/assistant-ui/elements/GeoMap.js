@@ -11,7 +11,7 @@ import"../../../chunk-ee38q7yp.js";
 import"../../../chunk-1cfsr3k6.js";
 import {
   GeoMap2
-} from "../../../chunk-8r0rbhbg.js";
+} from "../../../chunk-npgf6kaa.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   GeoMap2 as GeoMap

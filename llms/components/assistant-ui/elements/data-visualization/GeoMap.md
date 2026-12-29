@@ -59,7 +59,10 @@ Selected props defined by the package. Consult the public TypeScript declaration
   theme?: "auto" | "dark" | "light";
   // Leaflet URL template such as `/api/tiles/{z}/{x}/{y}`; relative same-origin proxy URLs work.
   tileUrl?: string;
-  variant?: "default" | "embedded";
+  // - `default`: a framed card that lists each place with its coordinates.
+  // - `embedded`: the framed card at its container's width, without coordinates.
+  // - `flush`: as `embedded` without the frame, for a map that is part of a panel.
+  variant?: "default" | "embedded" | "flush";
 }
 ```
 
@@ -101,6 +104,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 
 ```tsx
 {}
+```
+
+### NumberedMarkers
+
+```tsx
+{
+    args: {
+        variant: "flush",
+        showPlaces: false,
+        places: [
+            { id: "london", lat: 51.5, lng: -0.12, label: "London", marker: "1" },
+            { id: "paris", lat: 48.85, lng: 2.35, label: "Paris", marker: "12.3" },
+            { id: "reims", lat: 49.26, lng: 4.03, label: "Reims" },
+        ],
+    }
+}
 ```
 
 ### RouteLabel

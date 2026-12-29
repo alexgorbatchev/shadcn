@@ -1,6 +1,6 @@
 import {
   GeoMap2
-} from "./chunk-8r0rbhbg.js";
+} from "./chunk-npgf6kaa.js";
 import {
   MermaidDiagram3
 } from "./chunk-rqczag1t.js";

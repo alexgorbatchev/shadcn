@@ -6,6 +6,8 @@ export interface IGeoMapPlace {
     lng: number;
     label: string;
     description?: string | undefined;
+    /** Up to four characters drawn on the place's marker, such as a stop's number, instead of a plain dot. */
+    marker?: string | undefined;
 }
 export interface IGeoMapViewport {
     zoom: number;
@@ -44,6 +46,11 @@ export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "
     height?: number | "fill" | undefined;
     /** Show the selectable place list below the map. */
     showPlaces?: boolean | undefined;
-    variant?: "default" | "embedded";
+    /**
+     * - `default`: a framed card that lists each place with its coordinates.
+     * - `embedded`: the framed card at its container's width, without coordinates.
+     * - `flush`: as `embedded` without the frame, for a map that is part of a panel.
+     */
+    variant?: "default" | "embedded" | "flush";
 }
 export declare function GeoMap({ places, routes, circles, onViewportChange, selectedId, onSelect, theme, tileUrl, attribution, height, showPlaces, variant, ...props }: IGeoMapProps): JSX.Element;

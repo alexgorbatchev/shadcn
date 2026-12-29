@@ -23,13 +23,24 @@ import { MinusIcon, PlusIcon } from "lucide-react";
 function isCoordinate(lat, lng) {
   return Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
 }
-function markerIcon(leaflet, selected) {
+function markerIcon(leaflet, selected, text) {
+  const marker = document.createElement("span");
+  marker.dataset.slot = "assistant-map-marker";
+  marker.dataset.selected = String(selected);
   const size = selected ? 16 : 10;
+  let iconSize = [size, size];
+  if (text !== undefined) {
+    marker.dataset.labelled = "";
+    marker.ariaHidden = "true";
+    marker.textContent = text;
+    const height = selected ? 26 : 22;
+    iconSize = [Math.max(height, text.length * 8 + 10), height];
+  }
   return leaflet.divIcon({
     className: "geo-map-marker",
-    html: `<span data-slot="assistant-map-marker" data-selected="${selected}"></span>`,
-    iconSize: [size, size],
-    iconAnchor: [size / 2, size / 2]
+    html: marker,
+    iconSize,
+    iconAnchor: [iconSize[0] / 2, iconSize[1] / 2]
   });
 }
 
@@ -82,7 +93,7 @@ function GeoMap2({
     }).filter((route) => route.points.length > 1) ?? [];
     return {
       signature: JSON.stringify([
-        places.map((place) => [place.id, place.lat, place.lng, place.label, place.description]),
+        places.map((place) => [place.id, place.lat, place.lng, place.label, place.description, place.marker]),
         routes?.map((route) => [route.id, route.points, route.label]) ?? [],
         circles?.map((circle) => [circle.id, circle.lat, circle.lng, circle.radiusMeters, circle.label]) ?? []
       ]),
@@ -233,7 +244,7 @@ function GeoMap2({
     }
     for (const place of validPlaces) {
       const marker = leaflet.marker([place.lat, place.lng], {
-        icon: markerIcon(leaflet, place.id === activeIdRef.current),
+        icon: markerIcon(leaflet, place.id === activeIdRef.current, place.marker),
         title: place.label
       }).addTo(layer).on("click", () => selectPlaceRef.current(place));
       markers.set(place.id, marker);
@@ -248,7 +259,7 @@ function GeoMap2({
     if (!leaflet)
       return;
     for (const place of mapContentRef.current.validPlaces) {
-      markersRef.current.get(place.id)?.setIcon(markerIcon(leaflet, place.id === activeId));
+      markersRef.current.get(place.id)?.setIcon(markerIcon(leaflet, place.id === activeId, place.marker));
     }
   }, [activeId, contentSignature]);
   const isFill = height === "fill";
@@ -306,7 +317,7 @@ function GeoMap2({
     "data-testid": "GeoMap",
     "data-slot": "geo-map",
     "data-height": isFill ? "fill" : undefined,
-    className: cn2(card, "gap-2 overflow-hidden", isFill ? "h-full min-h-0" : variant === "default" && "max-w-sm"),
+    className: cn2(variant === "flush" ? "flex w-full flex-col" : card, "gap-2 overflow-hidden", isFill ? "h-full min-h-0" : variant === "default" && "max-w-sm"),
     ...props,
     children: [
       /* @__PURE__ */ jsxs("div", {
