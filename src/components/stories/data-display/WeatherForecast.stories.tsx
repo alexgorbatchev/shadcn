@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
-import { expect, within } from "storybook/test";
+import { expect, waitFor, within } from "storybook/test";
 import { WeatherForecast } from "../../WeatherForecast";
 
 const meta: Meta<typeof WeatherForecast> = {
@@ -10,7 +10,7 @@ const meta: Meta<typeof WeatherForecast> = {
     docs: {
       description: {
         component:
-          'WeatherForecast renders several WeatherSummary days as a list named by `label`. Each day takes an `id` plus the WeatherSummary day fields; `unit` and `locale` apply to every day. `variant="strip"` (default) shows compact days side by side and wraps them to the available width; `variant="list"` shows one detailed day per row.',
+          'WeatherForecast renders several WeatherSummary days as a list named by `label`. Each day takes an `id` plus the WeatherSummary day fields; `unit` and `locale` apply to every day. `variant="strip"` (default) shows compact days side by side and wraps them to the available width; `variant="row"` keeps them on one line that scrolls sideways when it does not fit, for hours; `variant="list"` shows one detailed day per row.',
       },
     },
   },
@@ -23,7 +23,7 @@ const meta: Meta<typeof WeatherForecast> = {
       { id: "sun", label: "Sun", condition: "snow", high: 2, low: -4, precipitationProbability: 80 },
     ],
   },
-  argTypes: { variant: { control: "inline-radio", options: ["strip", "list"] } },
+  argTypes: { variant: { control: "inline-radio", options: ["strip", "row", "list"] } },
 };
 export default meta;
 type Story = StoryObj<typeof WeatherForecast>;
@@ -78,5 +78,51 @@ export const NarrowStripWraps: Story = {
     for (const day of days) {
       await expect(day.getBoundingClientRect().right).toBeLessThanOrEqual(list.getBoundingClientRect().right + 1);
     }
+  },
+};
+
+const HOURS = Array.from({ length: 12 }, (_, index) => ({
+  id: String(index),
+  label: `${index + 1} PM`,
+  condition: index < 6 ? ("cloudy" as const) : ("rain" as const),
+  high: 14 - index / 2,
+  precipitationProbability: index * 8,
+}));
+
+export const HourlyRow: Story = {
+  args: { variant: "row", label: "Hourly forecast", days: HOURS },
+  decorators: [
+    (Story) => (
+      <div className="w-80">
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvasElement }) => {
+    const list = within(canvasElement).getByRole("list", { name: "Hourly forecast" });
+    const hours = within(list).getAllByRole("listitem");
+    await expect(hours[0]).toHaveTextContent("1 PMCloudy14°C0% chance of precipitation");
+    const tops = hours.map((hour) => Math.round(hour.getBoundingClientRect().top));
+    await expect(new Set(tops).size).toBe(1);
+    const viewport = canvasElement.querySelector<HTMLElement>("[data-slot=scroll-area-viewport]")!;
+    await expect(viewport.scrollWidth).toBeGreaterThan(viewport.clientWidth);
+    await waitFor(() => expect(viewport).toHaveAttribute("tabindex", "0"));
+    viewport.scrollLeft = viewport.scrollWidth;
+    await waitFor(() =>
+      expect(hours.at(-1)!.getBoundingClientRect().right).toBeLessThanOrEqual(
+        viewport.getBoundingClientRect().right + 1,
+      ),
+    );
+  },
+};
+
+export const ShortRowFills: Story = {
+  args: { variant: "row", label: "Hourly forecast", days: HOURS.slice(0, 3) },
+  decorators: HourlyRow.decorators,
+  play: async ({ canvasElement }) => {
+    const list = within(canvasElement).getByRole("list");
+    const hours = within(list).getAllByRole("listitem");
+    await expect(list.scrollWidth).toBeLessThanOrEqual(list.clientWidth);
+    await expect(hours.at(-1)!.getBoundingClientRect().right).toBeCloseTo(list.getBoundingClientRect().right, 0);
   },
 };

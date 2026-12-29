@@ -12,7 +12,7 @@ const meta: Meta<typeof WeatherSummary> = {
     docs: {
       description: {
         component:
-          'WeatherSummary shows one day\'s forecast: a `label` such as a date, a `condition` from the closed set clear, partly-cloudy, cloudy, fog, drizzle, rain, snow, and thunderstorm with its icon, `high` and `low` temperatures in `unit` (celsius by default), and an optional `precipitationProbability` from 0 to 100. Numbers are rounded and formatted with Intl for `locale`. `conditionLabel` localizes the condition name. The icon is decorative; screen readers hear the condition, high, low, and precipitation chance. `variant="compact"` hides the condition name visually. Use `render` to choose the element, such as `<li />`.',
+          'WeatherSummary shows the forecast for one day or one hour: a `label` such as a date, a `condition` from the closed set clear, partly-cloudy, cloudy, fog, drizzle, rain, snow, and thunderstorm with its icon, `high` and `low` temperatures in `unit` (celsius by default; leave out `low` for a single hour), and an optional `precipitationProbability` from 0 to 100. Numbers are rounded and formatted with Intl for `locale`. `conditionLabel` localizes the condition name. The icon is decorative; screen readers hear the condition, high, low, and precipitation chance. `variant="compact"` hides the condition name visually. Use `render` to choose the element, such as `<li />`.',
       },
     },
   },
@@ -97,5 +97,13 @@ export const AllConditions: Story = {
     const icons = [...canvasElement.querySelectorAll("[data-slot=weather-summary-icon]")];
     await expect(icons).toHaveLength(CONDITIONS.length);
     await expect(new Set(icons.map((icon) => icon.innerHTML)).size).toBe(CONDITIONS.length);
+  },
+};
+
+export const SingleTemperature: Story = {
+  args: { label: "5 PM", low: undefined, variant: "compact" },
+  play: async ({ canvasElement }) => {
+    const summary = canvasElement.querySelector("[data-slot=weather-summary]")!;
+    await expect(summary).toHaveTextContent("5 PMPartly cloudy18°C30% chance of precipitation");
   },
 };

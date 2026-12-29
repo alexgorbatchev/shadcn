@@ -49,7 +49,8 @@ interface IWeatherDay {
   /** Localized condition text; defaults to an English name for `condition`. */
   conditionLabel?: string;
   high: number;
-  low: number;
+  /** Leave out for a single moment, such as one hour, so `high` reads as the temperature then. */
+  low?: number;
   /** Chance of precipitation from 0 to 100. */
   precipitationProbability?: number;
 }
@@ -74,7 +75,7 @@ function formatProbability(value: number, locale: string | undefined): string {
   return new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 0 }).format(share);
 }
 
-/** One day's forecast: label, condition icon and name, high and low temperatures, and precipitation chance. */
+/** One day's or hour's forecast: label, condition icon and name, temperatures, and precipitation chance. */
 function WeatherSummary({
   label,
   condition,
@@ -92,7 +93,7 @@ function WeatherSummary({
 }: WeatherSummaryProps): ReactElement {
   const ConditionIcon = CONDITION_ICONS[condition];
   const highText = formatTemperature(high, unit, locale);
-  const lowText = formatTemperature(low, unit, locale);
+  const lowText = low === undefined ? undefined : formatTemperature(low, unit, locale);
   const probabilityText =
     precipitationProbability === undefined ? undefined : formatProbability(precipitationProbability, locale);
   const isCompact = variant === "compact";
@@ -133,13 +134,15 @@ function WeatherSummary({
                 )}
               >
                 <span>
-                  <span className="sr-only">High </span>
+                  {lowText !== undefined && <span className="sr-only">High </span>}
                   <span className="font-medium">{highText}</span>
                 </span>
-                <span className="text-muted-foreground">
-                  <span className="sr-only">Low </span>
-                  {lowText}
-                </span>
+                {lowText !== undefined && (
+                  <span className="text-muted-foreground">
+                    <span className="sr-only">Low </span>
+                    {lowText}
+                  </span>
+                )}
               </div>
               {probabilityText !== undefined && (
                 <IconText
