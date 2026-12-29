@@ -143,6 +143,24 @@ export const fixture_groupedMessage: readonly ThreadMessageLike[] = [
   },
 ];
 
+export const fixture_toolsBetweenText: readonly ThreadMessageLike[] = [
+  {
+    role: "assistant",
+    content: [
+      { type: "text", text: "Checking the service first." },
+      {
+        type: "tool-call",
+        toolCallId: "service-scan",
+        toolName: "inspect_service",
+        args: { service: "docs" },
+        argsText: '{"service":"docs"}',
+        result: { healthy: true },
+      },
+      { type: "text", text: "The service is healthy." },
+    ],
+  },
+];
+
 function ThreadReviewGroup({ children, label }: PropsWithChildren<{ label: string }>): ReactElement {
   return (
     <details className="group/review py-1">

@@ -11,6 +11,7 @@ import {
 } from "../fixtures.js";
 import {
   fixture_groupedMessage,
+  fixture_toolsBetweenText,
   fixture_inlineMedia,
   fixture_voiceExchange,
   ThreadReasoningFixture,
@@ -192,6 +193,26 @@ export const CustomPartGroups: Story = {
       const more = canvas.getByRole("button", { name: "More" }).getBoundingClientRect();
       const composer = canvas.getByRole("textbox", { name: "Message input" }).getBoundingClientRect();
       expect(more.bottom).toBeLessThan(composer.top);
+    });
+  },
+};
+
+/** A custom tool group keeps its distance from the text around it. */
+export const CustomToolGroupBetweenText: Story = {
+  render: (args) => (
+    <NativeRuntimeFixture fitContent initialMessages={fixture_toolsBetweenText}>
+      <Thread {...args} components={{ ToolGroup: ThreadToolsFixture }} />
+    </NativeRuntimeFixture>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const before = await canvas.findByText("Checking the service first.");
+    const tools = canvas.getByRole("group");
+    const after = canvas.getByText("The service is healthy.");
+    // The message has no layout until the browser decides it is on screen.
+    await waitFor(() => {
+      expect(tools.getBoundingClientRect().top - before.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(8);
+      expect(after.getBoundingClientRect().top - tools.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(8);
     });
   },
 };

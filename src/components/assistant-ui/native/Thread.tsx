@@ -770,7 +770,15 @@ const AssistantMessage: FC = () => {
           {({ part, children }) => {
             switch (part.type) {
               case "group-chainOfThought":
-                return <div data-slot="aui_chain-of-thought">{children}</div>;
+                return (
+                  <div
+                    data-slot="aui_chain-of-thought"
+                    // The default tool group brings its own spacing; a custom one shows its steps inline with the text.
+                    className={ToolGroup && "my-3 first:mt-0 last:mb-0"}
+                  >
+                    {children}
+                  </div>
+                );
               case "group-task":
                 return TaskGroupComponent ? <TaskGroupComponent group={part} /> : null;
               case "group-tool":
