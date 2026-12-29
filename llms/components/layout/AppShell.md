@@ -9,13 +9,13 @@ Source: src/components/stories/layout/AppShell.stories.tsx
 
 ```tsx
 import { AnalyticsProvider } from "@alexgorbatchev/shadcn/analytics";
-import { AppShell, AppShellDock, AppShellStickyColumn, Button, Grid, PageHeader, Stack, StatCard, Text, WorkspaceSwitcher } from "@alexgorbatchev/shadcn";
+import { AccountMenu, AppShell, AppShellDock, AppShellStickyColumn, Button, Grid, PageHeader, Stack, StatCard, Text, WorkspaceSwitcher } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
-import { ActivityIcon, HomeIcon, PlayIcon, SearchIcon, SettingsIcon, UserIcon } from "lucide-react";
+import { ActivityIcon, HomeIcon, PlayIcon, SearchIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
 ```
 
@@ -255,9 +255,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     args: {
         topBar: false,
         header: undefined,
-        sidebarFooter: (<Button variant="ghost" size="icon-sm" aria-label="Account">
-        <UserIcon />
-      </Button>),
+        sidebarFooter: <AccountMenu name="Sam Rivera" onAction={fn()}/>,
     }
 }
 ```

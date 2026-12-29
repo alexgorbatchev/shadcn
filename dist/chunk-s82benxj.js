@@ -5059,6 +5059,7 @@ function AppShell2({
                   children: hideTextWhenCollapsed(sidebarFooter)
                 }),
                 /* @__PURE__ */ jsx38(SidebarTrigger2, {
+                  size: "icon",
                   className: "ms-auto group-data-[collapsible=icon]:ms-0 max-md:hidden"
                 })
               ]
@@ -6188,7 +6189,8 @@ function AccountMenu2({ name, email, image, onAction, density }) {
       /* @__PURE__ */ jsxs34(DropdownMenuTrigger2, {
         render: /* @__PURE__ */ jsx55(Button2, {
           variant: "ghost",
-          density
+          density,
+          className: "group-data-[collapsible=icon]:w-control group-data-[collapsible=icon]:px-0"
         }),
         "aria-label": `Account menu for ${name}`,
         children: [
@@ -6206,6 +6208,7 @@ function AccountMenu2({ name, email, image, onAction, density }) {
             ]
           }),
           /* @__PURE__ */ jsx55("span", {
+            className: "group-data-[collapsible=icon]:hidden",
             children: name
           })
         ]
