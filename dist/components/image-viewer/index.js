@@ -1033,7 +1033,9 @@ function ImageComparisonToolbar({
   const releasePeek = () => onPeekChange(false);
   const statusText = describeDifferences(differences, showDifferences);
   const sizeMismatch = beforeSize && afterSize && (beforeSize.width !== afterSize.width || beforeSize.height !== afterSize.height) ? `Sizes differ: ${beforeLabel} ${formatSize(beforeSize)}, ${afterLabel} ${formatSize(afterSize)}. ` + `${beforeLabel} is fitted inside the ${afterLabel} image box.` : undefined;
-  const holdLabel = `Hold to show ${side === "before" ? "after" : "before"}`;
+  const otherLabel = side === "before" ? afterLabel : beforeLabel;
+  const holdTarget = otherLabel === "Before" || otherLabel === "After" ? otherLabel.toLowerCase() : otherLabel;
+  const holdLabel = `Hold to show ${holdTarget}`;
   return /* @__PURE__ */ jsxs5("div", {
     role: "group",
     "aria-label": "Comparison controls",
