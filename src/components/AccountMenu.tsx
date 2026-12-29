@@ -22,7 +22,14 @@ function AccountMenu({ name, email, image, onAction, density }: AccountMenuProps
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={<Button variant="ghost" density={density} />}
+        // A sidebar collapsed to icons has room for the avatar only; the button's label still carries the name.
+        render={
+          <Button
+            variant="ghost"
+            density={density}
+            className="group-data-[collapsible=icon]:w-control group-data-[collapsible=icon]:px-0"
+          />
+        }
         aria-label={`Account menu for ${name}`}
       >
         <Avatar size="control">
@@ -32,7 +39,7 @@ function AccountMenu({ name, email, image, onAction, density }: AccountMenuProps
             {name.slice(0, 2).toUpperCase()}
           </AvatarFallback>
         </Avatar>
-        <span>{name}</span>
+        <span className="group-data-[collapsible=icon]:hidden">{name}</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent density={density} align="end">
         <DropdownMenuGroup>

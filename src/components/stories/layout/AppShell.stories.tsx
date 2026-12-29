@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
-import { ActivityIcon, HomeIcon, PlayIcon, SearchIcon, SettingsIcon, UserIcon } from "lucide-react";
+import { ActivityIcon, HomeIcon, PlayIcon, SearchIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
 import { expect, fn, within, waitFor } from "storybook/test";
 import { AnalyticsProvider } from "../../analytics/index.js";
 import { ClientRouterLink } from "../helpers";
+import { AccountMenu } from "../../AccountMenu.js";
 import { AppShell, AppShellDock, AppShellStickyColumn } from "../../AppShell";
 import { Button } from "../../Button";
 import { Grid } from "../../Grid";
@@ -299,11 +300,7 @@ export const WithoutTopBar: Story = {
   args: {
     topBar: false,
     header: undefined,
-    sidebarFooter: (
-      <Button variant="ghost" size="icon-sm" aria-label="Account">
-        <UserIcon />
-      </Button>
-    ),
+    sidebarFooter: <AccountMenu name="Sam Rivera" onAction={fn()} />,
   },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
@@ -315,16 +312,24 @@ export const WithoutTopBar: Story = {
     // the two stack.
     const toggle = canvas.getByRole("button", { name: "Toggle Sidebar" });
     await expect(sidebar).toContainElement(toggle);
-    const account = within(sidebar).getByRole("button", { name: "Account" }).getBoundingClientRect();
+    const account = within(sidebar)
+      .getByRole("button", { name: "Account menu for Sam Rivera" })
+      .getBoundingClientRect();
     const toggleBox = toggle.getBoundingClientRect();
     await expect(toggleBox.left).toBeGreaterThan(account.right);
     await expect(Math.abs(toggleBox.top + toggleBox.height / 2 - (account.top + account.height / 2))).toBeLessThan(1);
+    await expect(toggleBox.height).toBe(account.height);
     await userEvent.click(toggle);
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await waitFor(() => expect(sidebar.getBoundingClientRect().width).toBe(48));
+    // Only the avatar fits beside the page; the account menu keeps its name for assistive technology.
+    await expect(within(sidebar).getByText("Sam Rivera")).not.toBeVisible();
+    await expect(
+      within(sidebar).getByRole("button", { name: "Account menu for Sam Rivera" }).getBoundingClientRect().width,
+    ).toBe(toggle.getBoundingClientRect().width);
     await waitFor(() =>
       expect(toggle.getBoundingClientRect().top).toBeGreaterThanOrEqual(
-        within(sidebar).getByRole("button", { name: "Account" }).getBoundingClientRect().bottom,
+        within(sidebar).getByRole("button", { name: "Account menu for Sam Rivera" }).getBoundingClientRect().bottom,
       ),
     );
     await userEvent.click(toggle);

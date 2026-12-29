@@ -397,7 +397,7 @@ function AppShell({
               className="flex min-w-0 items-center gap-control-gap group-data-[collapsible=icon]:flex-col group-data-[collapsible=icon]:items-stretch"
             >
               {sidebarFooter && <div className="flex min-w-0 items-center">{hideTextWhenCollapsed(sidebarFooter)}</div>}
-              <SidebarTrigger className="ms-auto group-data-[collapsible=icon]:ms-0 max-md:hidden" />
+              <SidebarTrigger size="icon" className="ms-auto group-data-[collapsible=icon]:ms-0 max-md:hidden" />
             </div>
           </SidebarFooter>
         )}
