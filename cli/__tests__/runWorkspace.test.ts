@@ -20,6 +20,14 @@ async function fixtureRunner() {
   );
 }
 
+function isAlive(pid: number): boolean {
+  try {
+    return process.kill(pid, 0);
+  } catch {
+    return false;
+  }
+}
+
 test("commands create a workspace and forward validated preview/build arguments", async () => {
   await fixtureRunner();
   const output: string[] = [];
@@ -68,5 +76,8 @@ test.each(["SIGINT", "SIGTERM"] as const)("%s stops the preview child and remove
   }
   expect([process.listenerCount("SIGINT"), process.listenerCount("SIGTERM")]).toEqual(before);
   const pid = Number(await Bun.file(`${root}/ready`).text());
-  expect(() => process.kill(pid, 0)).toThrow();
+  // The exit is reported before the kernel drops the process, so its id can outlive the runner by a moment.
+  const goneBy = Date.now() + 3000;
+  while (isAlive(pid) && Date.now() < goneBy) await Bun.sleep(5);
+  expect(isAlive(pid)).toBe(false);
 });
