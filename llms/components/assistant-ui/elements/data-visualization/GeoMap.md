@@ -47,6 +47,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   attribution?: string;
   // Geographic radius overlays, in meters; the initial view includes their full bounds.
   circles?: readonly IGeoMapCircle[];
+  // Places the initial view fits, such as a day's stops without a distant start; everything by default.
+  focusIds?: readonly string[];
   // Map height in pixels, or `fill` to fill the parent's height with the place list scrolling below the map.
   height?: number | "fill";
   onSelect?: ((id: string) => void);
@@ -118,6 +120,21 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             { id: "paris", lat: 48.85, lng: 2.35, label: "Paris", marker: "12.3" },
             { id: "reims", lat: 49.26, lng: 4.03, label: "Reims" },
         ],
+    }
+}
+```
+
+### FocusedPlaces
+
+```tsx
+{
+    args: {
+        places: [
+            { id: "london", lat: 51.5, lng: -0.12, label: "London", marker: "1" },
+            { id: "paris", lat: 48.85, lng: 2.35, label: "Paris", marker: "2" },
+            { id: "reims", lat: 49.26, lng: 4.03, label: "Reims", marker: "3" },
+        ],
+        focusIds: ["paris", "reims"],
     }
 }
 ```

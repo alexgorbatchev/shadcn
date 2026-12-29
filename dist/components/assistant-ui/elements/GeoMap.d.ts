@@ -33,6 +33,8 @@ export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "
     routes?: readonly IGeoMapRoute[] | undefined;
     /** Geographic radius overlays, in meters; the initial view includes their full bounds. */
     circles?: readonly IGeoMapCircle[] | undefined;
+    /** Places the initial view fits, such as a day's stops without a distant start; everything by default. */
+    focusIds?: readonly string[] | undefined;
     /** Reports the visible bounds after fitting, panning, or zooming, for viewport attribution. */
     onViewportChange?: ((viewport: IGeoMapViewport) => void) | undefined;
     selectedId?: string | undefined;
@@ -53,4 +55,4 @@ export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "
      */
     variant?: "default" | "embedded" | "flush";
 }
-export declare function GeoMap({ places, routes, circles, onViewportChange, selectedId, onSelect, theme, tileUrl, attribution, height, showPlaces, variant, ...props }: IGeoMapProps): JSX.Element;
+export declare function GeoMap({ places, routes, circles, focusIds, onViewportChange, selectedId, onSelect, theme, tileUrl, attribution, height, showPlaces, variant, ...props }: IGeoMapProps): JSX.Element;

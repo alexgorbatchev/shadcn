@@ -63,6 +63,7 @@ function GeoMap2({
   places,
   routes,
   circles,
+  focusIds,
   onViewportChange,
   selectedId,
   onSelect,
@@ -85,6 +86,7 @@ function GeoMap2({
   const [zoomLimits, setZoomLimits] = useState({ canZoomIn: true, canZoomOut: true });
   const mapContent = useMemo(() => {
     const validPlaces = places.filter((place) => isCoordinate(place.lat, place.lng));
+    const focusPoints = validPlaces.filter((place) => focusIds?.includes(place.id)).map((place) => [place.lat, place.lng]);
     const routePoints = [];
     const validRoutes = routes?.map((route) => {
       const points = route.points.filter(([lat, lng]) => isCoordinate(lat, lng)).map(([lat, lng]) => [lat, lng]);
@@ -95,14 +97,16 @@ function GeoMap2({
       signature: JSON.stringify([
         places.map((place) => [place.id, place.lat, place.lng, place.label, place.description, place.marker]),
         routes?.map((route) => [route.id, route.points, route.label]) ?? [],
-        circles?.map((circle) => [circle.id, circle.lat, circle.lng, circle.radiusMeters, circle.label]) ?? []
+        circles?.map((circle) => [circle.id, circle.lat, circle.lng, circle.radiusMeters, circle.label]) ?? [],
+        focusIds ?? []
       ]),
+      focusPoints,
       validCircles: circles?.filter((circle) => isCoordinate(circle.lat, circle.lng) && Number.isFinite(circle.radiusMeters) && circle.radiusMeters > 0) ?? [],
       validPlaces,
       routePoints,
       validRoutes
     };
-  }, [places, routes, circles]);
+  }, [places, routes, circles, focusIds]);
   const { signature: contentSignature, validPlaces } = mapContent;
   const mapContentRef = useRef(mapContent);
   mapContentRef.current = mapContent;
@@ -189,7 +193,7 @@ function GeoMap2({
     const map = mapRef.current;
     if (!leaflet || !map || !mapReady)
       return;
-    const { routePoints, validPlaces, validRoutes, validCircles } = mapContentRef.current;
+    const { focusPoints, routePoints, validPlaces, validRoutes, validCircles } = mapContentRef.current;
     const markers = markersRef.current;
     const layer = leaflet.layerGroup().addTo(map);
     const points = [
@@ -217,11 +221,12 @@ function GeoMap2({
       const bounds = overlay.getBounds();
       points.push([bounds.getSouth(), bounds.getWest()], [bounds.getNorth(), bounds.getEast()]);
     }
-    const [first] = points;
-    if (points.length === 1 && first) {
+    const viewPoints = focusPoints.length > 0 ? focusPoints : points;
+    const [first] = viewPoints;
+    if (viewPoints.length === 1 && first) {
       map.setView(first, 13, { animate: false });
-    } else if (points.length > 1) {
-      map.fitBounds(leaflet.latLngBounds(points), { ...mapPadding(map, zoomRef.current), animate: false });
+    } else if (viewPoints.length > 1) {
+      map.fitBounds(leaflet.latLngBounds(viewPoints), { ...mapPadding(map, zoomRef.current), animate: false });
     } else {
       map.setView([0, 0], 2, { animate: false });
     }

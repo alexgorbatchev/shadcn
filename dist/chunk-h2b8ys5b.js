@@ -22,7 +22,7 @@ function Timeline2({
   return /* @__PURE__ */ jsx("ol", {
     "data-testid": "Timeline",
     "data-slot": "timeline",
-    className: cn2(paper, "grid w-full gap-x-2 rounded-md p-panel-sm", hasTime ? "grid-cols-[auto_1rem_minmax(0,1fr)]" : "grid-cols-[1rem_minmax(0,1fr)]", !fullWidth && "max-w-sm", className),
+    className: cn2(paper, "grid w-full gap-x-2 rounded-md p-panel-sm", hasTime ? "grid-cols-[1rem_minmax(0,1fr)] sm:grid-cols-[auto_1rem_minmax(0,1fr)]" : "grid-cols-[1rem_minmax(0,1fr)]", !fullWidth && "max-w-sm", className),
     ...props,
     children: shown.map((event, i) => {
       const isLast = i === shown.length - 1;
@@ -31,7 +31,7 @@ function Timeline2({
         className: "fade-in slide-in-from-left-1 animate-in fill-mode-both col-span-full grid grid-cols-subgrid duration-300",
         children: [
           hasTime && /* @__PURE__ */ jsx("span", {
-            className: "text-end text-base whitespace-nowrap",
+            className: "col-start-2 row-start-1 text-base whitespace-nowrap sm:col-start-1 sm:text-end",
             children: /* @__PURE__ */ jsx("span", {
               className: "text-sm text-muted-foreground tabular-nums",
               children: event.time
@@ -39,7 +39,7 @@ function Timeline2({
           }),
           /* @__PURE__ */ jsxs("span", {
             "aria-hidden": "true",
-            className: "flex flex-col items-center",
+            className: cn2("col-start-1 row-start-1 flex flex-col items-center", hasTime && "row-span-2 sm:col-start-2 sm:row-span-1"),
             children: [
               /* @__PURE__ */ jsx("span", {
                 className: cn2("mt-[calc((1lh-0.5rem)/2)] size-2 shrink-0 rounded-full text-base", event.when === "now" && "bg-primary ring-4 ring-primary/15 forced-colors:bg-[Highlight]", event.when === "past" && "bg-muted-foreground forced-colors:bg-[CanvasText]", event.when === "future" && "border-muted-foreground border bg-transparent", event.when === undefined && "bg-foreground forced-colors:bg-[CanvasText]")
@@ -50,7 +50,7 @@ function Timeline2({
             ]
           }),
           /* @__PURE__ */ jsxs("div", {
-            className: cn2("flex min-w-0 items-start gap-2", !isLast && "pb-3"),
+            className: cn2("col-start-2 flex min-w-0 items-start gap-2", hasTime ? "row-start-2 sm:col-start-3 sm:row-start-1" : "row-start-1", !isLast && "pb-3"),
             children: [
               /* @__PURE__ */ jsxs("div", {
                 className: "flex min-w-0 flex-1 flex-col gap-0.5",

@@ -1,6 +1,6 @@
 # Timeline
 
-Timeline renders events as an ordered list. Each event has an `id`, a `title`, and optional `time`, `detail`, `meta` (such as badges), `actions` (such as a menu button), and `connector`, an annotation for the segment to the next visible event, such as travel time. `when` marks past, now (announced as the current step), or future progress; omit it for neutral entries. `visibleCount` reveals only the leading events and defaults to all of them. `fullWidth` spans the container instead of the compact card width. The time column is omitted when no visible event has a time.
+Timeline renders events as an ordered list. Each event has an `id`, a `title`, and optional `time`, `detail`, `meta` (such as badges), `actions` (such as a menu button), and `connector`, an annotation for the segment to the next visible event, such as travel time. `when` marks past, now (announced as the current step), or future progress; omit it for neutral entries. `visibleCount` reveals only the leading events and defaults to all of them. `fullWidth` spans the container instead of the compact card width. On a phone the time sits above the title. The time column is omitted when no visible event has a time.
 
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/Timeline
 Source: src/components/stories/assistant-ui/elements/data-visualization/Timeline.stories.tsx
@@ -145,6 +145,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             { id: "late", time: "10:30 PM", title: "Late show" },
         ],
     }
+}
+```
+
+### Phone
+
+```tsx
+{
+    args: {
+        fullWidth: true,
+        events: [
+            { id: "start", title: "Start", connector: "23 min drive" },
+            { id: "early", time: "9:45 – 11:00 AM", title: "Slow breakfast", detail: "A longtime local diner" },
+            { id: "late", time: "11:15 AM – 12:45 PM", title: "Vintage treasure hunt" },
+        ],
+    },
+    globals: { viewport: { value: "phone", isRotated: false } }
 }
 ```
 
