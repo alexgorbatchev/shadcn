@@ -118,6 +118,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### CustomToolGroupBetweenText
+
+```tsx
+{
+    render: (args) => (<NativeRuntimeFixture fitContent initialMessages={fixture_toolsBetweenText}>
+      <Thread {...args} components={{ ToolGroup: ThreadToolsFixture }}/>
+    </NativeRuntimeFixture>)
+}
+```
+
 ### Empty
 
 ```tsx

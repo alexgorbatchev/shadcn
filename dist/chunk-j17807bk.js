@@ -801,6 +801,7 @@ var AssistantMessage = () => {
                 case "group-chainOfThought":
                   return /* @__PURE__ */ jsx2("div", {
                     "data-slot": "aui_chain-of-thought",
+                    className: ToolGroup && "my-3 first:mt-0 last:mb-0",
                     children
                   });
                 case "group-task":
