@@ -1,6 +1,6 @@
 # WeatherSummary
 
-WeatherSummary shows one day's forecast: a `label` such as a date, a `condition` from the closed set clear, partly-cloudy, cloudy, fog, drizzle, rain, snow, and thunderstorm with its icon, `high` and `low` temperatures in `unit` (celsius by default), and an optional `precipitationProbability` from 0 to 100. Numbers are rounded and formatted with Intl for `locale`. `conditionLabel` localizes the condition name. The icon is decorative; screen readers hear the condition, high, low, and precipitation chance. `variant="compact"` hides the condition name visually. Use `render` to choose the element, such as `<li />`.
+WeatherSummary shows the forecast for one day or one hour: a `label` such as a date, a `condition` from the closed set clear, partly-cloudy, cloudy, fog, drizzle, rain, snow, and thunderstorm with its icon, `high` and `low` temperatures in `unit` (celsius by default; leave out `low` for a single hour), and an optional `precipitationProbability` from 0 to 100. Numbers are rounded and formatted with Intl for `locale`. `conditionLabel` localizes the condition name. The icon is decorative; screen readers hear the condition, high, low, and precipitation chance. `variant="compact"` hides the condition name visually. Use `render` to choose the element, such as `<li />`.
 
 Story: @alexgorbatchev/shadcn/components/data-display/WeatherSummary
 Source: src/components/stories/data-display/WeatherSummary.stories.tsx
@@ -42,12 +42,13 @@ Selected props defined by the package. Consult the public TypeScript declaration
   high: number;
   // Day or period name, such as a formatted date.
   label: ReactNode;
-  low: number;
   // Localized condition text; defaults to an English name for `condition`.
   conditionLabel?: string;
   density?: Density;
   // BCP 47 locale for temperatures and percentages; defaults to the runtime locale.
   locale?: string;
+  // Leave out for a single moment, such as one hour, so `high` reads as the temperature then.
+  low?: number;
   // Chance of precipitation from 0 to 100.
   precipitationProbability?: number;
   unit?: TemperatureUnit;
@@ -142,5 +143,13 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
     render: (args) => (<div className="flex flex-col gap-panel-sm">
       {CONDITIONS.map((condition) => (<WeatherSummary key={condition} {...args} label={condition} condition={condition}/>))}
     </div>)
+}
+```
+
+### SingleTemperature
+
+```tsx
+{
+    args: { label: "5 PM", low: undefined, variant: "compact" }
 }
 ```

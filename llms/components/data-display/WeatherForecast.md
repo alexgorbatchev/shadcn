@@ -1,6 +1,6 @@
 # WeatherForecast
 
-WeatherForecast renders several WeatherSummary days as a list named by `label`. Each day takes an `id` plus the WeatherSummary day fields; `unit` and `locale` apply to every day. `variant="strip"` (default) shows compact days side by side and wraps them to the available width; `variant="list"` shows one detailed day per row.
+WeatherForecast renders several WeatherSummary days as a list named by `label`. Each day takes an `id` plus the WeatherSummary day fields; `unit` and `locale` apply to every day. `variant="strip"` (default) shows compact days side by side and wraps them to the available width; `variant="row"` keeps them on one line that scrolls sideways when it does not fit, for hours; `variant="list"` shows one detailed day per row.
 
 Story: @alexgorbatchev/shadcn/components/data-display/WeatherForecast
 Source: src/components/stories/data-display/WeatherForecast.stories.tsx
@@ -25,8 +25,9 @@ Selected props defined by the package. Consult the public TypeScript declaration
   density?: Density;
   locale?: string;
   unit?: TemperatureUnit;
-  // `strip` shows compact days side by side and wraps them; `list` shows one detailed day per row.
-  variant?: "list" | "strip";
+  // `strip` shows compact days side by side and wraps them; `row` keeps them on one line that scrolls sideways, for
+  // hours; `list` shows one detailed day per row.
+  variant?: "list" | "row" | "strip";
 }
 ```
 
@@ -39,7 +40,7 @@ WeatherForecast
 ## Story controls
 
 ```tsx
-{ variant: { control: "inline-radio", options: ["strip", "list"] } }
+{ variant: { control: "inline-radio", options: ["strip", "row", "list"] } }
 ```
 
 ## Default args
@@ -89,5 +90,27 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         <Story />
       </div>),
     ]
+}
+```
+
+### HourlyRow
+
+```tsx
+{
+    args: { variant: "row", label: "Hourly forecast", days: HOURS },
+    decorators: [
+        (Story) => (<div className="w-80">
+        <Story />
+      </div>),
+    ]
+}
+```
+
+### ShortRowFills
+
+```tsx
+{
+    args: { variant: "row", label: "Hourly forecast", days: HOURS.slice(0, 3) },
+    decorators: HourlyRow.decorators
 }
 ```

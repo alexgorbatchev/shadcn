@@ -10,10 +10,13 @@ type WeatherForecastProps = Omit<ComponentProps<"ul">, "children"> & IDensityPro
     label: string;
     unit?: TemperatureUnit;
     locale?: string;
-    /** `strip` shows compact days side by side and wraps them; `list` shows one detailed day per row. */
-    variant?: "strip" | "list";
+    /**
+     * `strip` shows compact days side by side and wraps them; `row` keeps them on one line that scrolls sideways, for
+     * hours; `list` shows one detailed day per row.
+     */
+    variant?: "strip" | "row" | "list";
 };
-/** Several days of weather as a labelled list. */
+/** Several days or hours of weather as a labelled list. */
 declare function WeatherForecast({ days, label, unit, locale, variant, density, className, ...props }: WeatherForecastProps): ReactElement;
 export { WeatherForecast };
 export type { WeatherForecastDay, WeatherForecastProps };

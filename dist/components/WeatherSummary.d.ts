@@ -10,7 +10,8 @@ interface IWeatherDay {
     /** Localized condition text; defaults to an English name for `condition`. */
     conditionLabel?: string;
     high: number;
-    low: number;
+    /** Leave out for a single moment, such as one hour, so `high` reads as the temperature then. */
+    low?: number;
     /** Chance of precipitation from 0 to 100. */
     precipitationProbability?: number;
 }
@@ -26,7 +27,7 @@ type WeatherSummaryProps = Omit<useRender.ComponentProps<"div", WeatherSummarySt
     /** `compact` keeps the condition name for assistive technology only. */
     variant?: "default" | "compact";
 };
-/** One day's forecast: label, condition icon and name, high and low temperatures, and precipitation chance. */
+/** One day's or hour's forecast: label, condition icon and name, temperatures, and precipitation chance. */
 declare function WeatherSummary({ label, condition, conditionLabel, high, low, precipitationProbability, unit, locale, variant, density, className, render, ...props }: WeatherSummaryProps): ReactElement;
 export { WeatherSummary };
 export type { IWeatherDay, TemperatureUnit, WeatherCondition, WeatherSummaryProps };

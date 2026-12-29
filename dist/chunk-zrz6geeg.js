@@ -64,7 +64,8 @@ import {
 } from "./chunk-19yk085g.js";
 import {
   ScrollViewportContext,
-  ScrollArea2
+  ScrollArea2,
+  ScrollBar2
 } from "./chunk-1cfsr3k6.js";
 import {
   Separator2
@@ -5700,7 +5701,7 @@ function WeatherSummary2({
 }) {
   const ConditionIcon = CONDITION_ICONS[condition];
   const highText = formatTemperature(high, unit, locale);
-  const lowText = formatTemperature(low, unit, locale);
+  const lowText = low === undefined ? undefined : formatTemperature(low, unit, locale);
   const probabilityText = precipitationProbability === undefined ? undefined : formatProbability(precipitationProbability, locale);
   const isCompact = variant === "compact";
   return useRender15({
@@ -5733,7 +5734,7 @@ function WeatherSummary2({
                 children: [
                   /* @__PURE__ */ jsxs28("span", {
                     children: [
-                      /* @__PURE__ */ jsx48("span", {
+                      lowText !== undefined && /* @__PURE__ */ jsx48("span", {
                         className: "sr-only",
                         children: "High "
                       }),
@@ -5743,7 +5744,7 @@ function WeatherSummary2({
                       })
                     ]
                   }),
-                  /* @__PURE__ */ jsxs28("span", {
+                  lowText !== undefined && /* @__PURE__ */ jsxs28("span", {
                     className: "text-muted-foreground",
                     children: [
                       /* @__PURE__ */ jsx48("span", {
@@ -5782,6 +5783,11 @@ function WeatherSummary2({
 }
 // src/components/WeatherForecast.tsx
 import { jsx as jsx49 } from "react/jsx-runtime";
+var VARIANT_CLASSES = {
+  strip: "gap-panel-sm grid-cols-[repeat(auto-fill,minmax(6rem,1fr))]",
+  row: "auto-cols-[minmax(4rem,1fr)] grid-flow-col gap-1",
+  list: "gap-panel-sm grid-cols-[auto_minmax(0,max-content)_minmax(0,1fr)]"
+};
 function WeatherForecast2({
   days,
   label,
@@ -5792,21 +5798,27 @@ function WeatherForecast2({
   className,
   ...props
 }) {
-  return /* @__PURE__ */ jsx49("ul", {
+  const list = /* @__PURE__ */ jsx49("ul", {
     "aria-label": label,
     "data-slot": "weather-forecast",
     "data-density": density,
-    className: cn2("grid min-w-0 gap-panel-sm", variant === "strip" ? "grid-cols-[repeat(auto-fill,minmax(6rem,1fr))]" : "grid-cols-[auto_minmax(0,max-content)_minmax(0,1fr)]", className),
+    className: cn2("grid min-w-0", VARIANT_CLASSES[variant], className),
     ...props,
     children: days.map(({ id, ...day }) => /* @__PURE__ */ jsx49(WeatherSummary2, {
       ...day,
       unit,
       locale,
-      variant: variant === "strip" ? "compact" : "default",
+      variant: variant === "list" ? "default" : "compact",
       className: variant === "list" ? "col-span-full grid-cols-subgrid" : undefined,
       render: /* @__PURE__ */ jsx49("li", {})
     }, id))
   });
+  return variant === "row" ? /* @__PURE__ */ jsx49(ScrollArea2, {
+    scrollbars: /* @__PURE__ */ jsx49(ScrollBar2, {
+      orientation: "horizontal"
+    }),
+    children: list
+  }) : list;
 }
 // src/components/PageBar.tsx
 import { mergeProps as mergeProps15 } from "@base-ui/react/merge-props";
