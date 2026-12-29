@@ -40,7 +40,9 @@ export function Timeline({
       className={cn(
         paper,
         "grid w-full gap-x-2 rounded-md p-panel-sm",
-        hasTime ? "grid-cols-[auto_1rem_minmax(0,1fr)]" : "grid-cols-[1rem_minmax(0,1fr)]",
+        hasTime
+          ? "grid-cols-[1rem_minmax(0,1fr)] sm:grid-cols-[auto_1rem_minmax(0,1fr)]"
+          : "grid-cols-[1rem_minmax(0,1fr)]",
         !fullWidth && "max-w-sm",
         className,
       )}
@@ -55,12 +57,19 @@ export function Timeline({
             className="fade-in slide-in-from-left-1 animate-in fill-mode-both col-span-full grid grid-cols-subgrid duration-300"
           >
             {hasTime && (
-              <span className="text-end text-base whitespace-nowrap">
+              // On a phone the time sits above the title, so it takes no width from the event.
+              <span className="col-start-2 row-start-1 text-base whitespace-nowrap sm:col-start-1 sm:text-end">
                 <span className="text-sm text-muted-foreground tabular-nums">{event.time}</span>
               </span>
             )}
 
-            <span aria-hidden="true" className="flex flex-col items-center">
+            <span
+              aria-hidden="true"
+              className={cn(
+                "col-start-1 row-start-1 flex flex-col items-center",
+                hasTime && "row-span-2 sm:col-start-2 sm:row-span-1",
+              )}
+            >
               <span
                 className={cn(
                   "mt-[calc((1lh-0.5rem)/2)] size-2 shrink-0 rounded-full text-base",
@@ -77,7 +86,13 @@ export function Timeline({
               )}
             </span>
 
-            <div className={cn("flex min-w-0 items-start gap-2", !isLast && "pb-3")}>
+            <div
+              className={cn(
+                "col-start-2 flex min-w-0 items-start gap-2",
+                hasTime ? "row-start-2 sm:col-start-3 sm:row-start-1" : "row-start-1",
+                !isLast && "pb-3",
+              )}
+            >
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <div
                   className={cn(

@@ -114,6 +114,26 @@ export const NumberedMarkers: Story = {
     await expect(Math.abs(region.getBoundingClientRect().left - root.left)).toBeLessThanOrEqual(0.5);
   },
 };
+/** `focusIds` frames the places that matter, so a distant start does not squeeze them together. */
+export const FocusedPlaces: Story = {
+  args: {
+    places: [
+      { id: "london", lat: 51.5, lng: -0.12, label: "London", marker: "1" },
+      { id: "paris", lat: 48.85, lng: 2.35, label: "Paris", marker: "2" },
+      { id: "reims", lat: 49.26, lng: 4.03, label: "Reims", marker: "3" },
+    ],
+    focusIds: ["paris", "reims"],
+  },
+  play: async ({ canvasElement }) => {
+    const region = await waitForMap(canvasElement, "Map of 3 places");
+    const map = within(region);
+    await expectInside(map.getByRole("button", { name: "Paris" }), region);
+    await expectInside(map.getByRole("button", { name: "Reims" }), region);
+    // The start stays on the map, out of view until the reader zooms out.
+    const start = map.getByRole("button", { name: "London" }).getBoundingClientRect();
+    await expect(start.right).toBeLessThan(region.getBoundingClientRect().left);
+  },
+};
 export const RouteLabel: Story = {
   args: {
     routes: [

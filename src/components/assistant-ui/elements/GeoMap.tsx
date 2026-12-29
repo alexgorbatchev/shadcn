@@ -42,6 +42,8 @@ export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "
   routes?: readonly IGeoMapRoute[] | undefined;
   /** Geographic radius overlays, in meters; the initial view includes their full bounds. */
   circles?: readonly IGeoMapCircle[] | undefined;
+  /** Places the initial view fits, such as a day's stops without a distant start; everything by default. */
+  focusIds?: readonly string[] | undefined;
   /** Reports the visible bounds after fitting, panning, or zooming, for viewport attribution. */
   onViewportChange?: ((viewport: IGeoMapViewport) => void) | undefined;
   selectedId?: string | undefined;
@@ -90,6 +92,7 @@ export function GeoMap({
   places,
   routes,
   circles,
+  focusIds,
   onViewportChange,
   selectedId,
   onSelect,
@@ -112,6 +115,9 @@ export function GeoMap({
   const [zoomLimits, setZoomLimits] = useState<IZoomLimits>({ canZoomIn: true, canZoomOut: true });
   const mapContent = useMemo(() => {
     const validPlaces = places.filter((place) => isCoordinate(place.lat, place.lng));
+    const focusPoints = validPlaces
+      .filter((place) => focusIds?.includes(place.id))
+      .map((place) => [place.lat, place.lng] satisfies Coordinate);
     const routePoints: Coordinate[] = [];
     const validRoutes =
       routes
@@ -128,7 +134,9 @@ export function GeoMap({
         places.map((place) => [place.id, place.lat, place.lng, place.label, place.description, place.marker]),
         routes?.map((route) => [route.id, route.points, route.label]) ?? [],
         circles?.map((circle) => [circle.id, circle.lat, circle.lng, circle.radiusMeters, circle.label]) ?? [],
+        focusIds ?? [],
       ]),
+      focusPoints,
       validCircles:
         circles?.filter(
           (circle) =>
@@ -138,7 +146,7 @@ export function GeoMap({
       routePoints,
       validRoutes,
     };
-  }, [places, routes, circles]);
+  }, [places, routes, circles, focusIds]);
   const { signature: contentSignature, validPlaces } = mapContent;
   const mapContentRef = useRef(mapContent);
   mapContentRef.current = mapContent;
@@ -224,7 +232,7 @@ export function GeoMap({
     const leaflet = leafletRef.current;
     const map = mapRef.current;
     if (!leaflet || !map || !mapReady) return;
-    const { routePoints, validPlaces, validRoutes, validCircles } = mapContentRef.current;
+    const { focusPoints, routePoints, validPlaces, validRoutes, validCircles } = mapContentRef.current;
     const markers = markersRef.current;
     const layer = leaflet.layerGroup().addTo(map);
     const points: Coordinate[] = [
@@ -254,11 +262,12 @@ export function GeoMap({
       const bounds = overlay.getBounds();
       points.push([bounds.getSouth(), bounds.getWest()], [bounds.getNorth(), bounds.getEast()]);
     }
-    const [first] = points;
-    if (points.length === 1 && first) {
+    const viewPoints = focusPoints.length > 0 ? focusPoints : points;
+    const [first] = viewPoints;
+    if (viewPoints.length === 1 && first) {
       map.setView(first, 13, { animate: false });
-    } else if (points.length > 1) {
-      map.fitBounds(leaflet.latLngBounds(points), { ...mapPadding(map, zoomRef.current), animate: false });
+    } else if (viewPoints.length > 1) {
+      map.fitBounds(leaflet.latLngBounds(viewPoints), { ...mapPadding(map, zoomRef.current), animate: false });
     } else {
       map.setView([0, 0], 2, { animate: false });
     }
