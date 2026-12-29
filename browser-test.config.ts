@@ -2,11 +2,13 @@ import { defineConfig } from "@alexgorbatchev/bun-browser-test";
 import { emulateColorScheme } from "./.storybook/emulateColorScheme.ts";
 import { emulateContrast } from "./.storybook/emulateContrast.ts";
 import { emulateForcedColors } from "./.storybook/emulateForcedColors.ts";
+import { emulatePrint } from "./.storybook/emulatePrint.ts";
 import { beginResourceRequests, endResourceRequests } from "./.storybook/nativeResourceRequests.js";
 import { nativeScrub } from "./.storybook/nativeScrub.ts";
 import { nativeSwipe } from "./.storybook/nativeSwipe.ts";
 import { nativeTouch } from "./.storybook/nativeTouch.ts";
 import { nativeWheel } from "./.storybook/nativeWheel.ts";
+import { printedPageCount } from "./.storybook/printedPageCount.ts";
 import { treeDropGeometry } from "./.storybook/treeDropGeometry.ts";
 import { treeHoverDrag } from "./.storybook/treeHoverDrag.ts";
 
@@ -34,6 +36,8 @@ const commands = {
   emulateColorScheme: emulateColorScheme as never,
   emulateContrast: emulateContrast as never,
   emulateForcedColors: emulateForcedColors as never,
+  emulatePrint: emulatePrint as never,
+  printedPageCount: printedPageCount as never,
   nativeScrub: nativeScrub as never,
   nativeSwipe: nativeSwipe as never,
   nativeWheel: nativeWheel as never,

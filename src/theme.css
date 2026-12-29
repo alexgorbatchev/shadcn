@@ -1819,3 +1819,26 @@
     outline-offset: 1px;
   }
 }
+
+/* While a PrintDocument is mounted, printing the page prints it alone. An app shell that fills the screen, an open menu
+   and a dialog's scroll lock would otherwise cut the document to one page or paint dark paper; the lock and the theme are
+   inline styles, so these rules are important. */
+@media print {
+  body:has(> [data-slot="print-document"]) > :not([data-slot="print-document"]) {
+    display: none !important;
+  }
+
+  html:has(> body > [data-slot="print-document"]),
+  html > body:has(> [data-slot="print-document"]) {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color-scheme: light !important;
+  }
+}
