@@ -118,7 +118,7 @@ export function ApprovalCard({
       <div
         className={
           state === "request"
-            ? "grid gap-2 @min-[20rem]:grid-flow-col @min-[20rem]:justify-end"
+            ? "grid gap-2 @min-[20rem]:flex @min-[20rem]:flex-wrap @min-[20rem]:justify-end"
             : "flex min-h-5 items-center justify-end"
         }
       >

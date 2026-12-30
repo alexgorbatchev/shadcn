@@ -213,3 +213,31 @@ test("the model list sits as close to its popup's frame as a menu does", async (
   const menuInset = inset(page.getByRole("menuitem", { name: "Rename" }).element(), '[role="menu"]');
   expect(Math.abs(modelInset - menuInset)).toBeLessThanOrEqual(1);
 });
+
+test("approval actions that do not fit on one line continue on the next with their labels whole", async () => {
+  await page.viewport(390, 844);
+  const screen = await render(
+    <DensityProvider density="touch">
+      <div style={{ width: 342 }}>
+        <ApprovalCard
+          state="request"
+          title="Update the selected component"
+          subtitle="Codex requests permission"
+          onDeny={() => undefined}
+          onAlwaysAllow={() => undefined}
+          onAllowOnce={() => undefined}
+        />
+      </div>
+    </DensityProvider>,
+  );
+  const boxes = ["Deny", "Always allow", "Allow once"].map((name) =>
+    screen.getByRole("button", { name }).element().getBoundingClientRect(),
+  );
+  const card = screen.getByTestId("ApprovalCard").element().getBoundingClientRect();
+  for (const box of boxes) {
+    expect(box.height).toBe(boxes[0]!.height);
+    expect(box.height).toBeLessThan(45);
+    expect(box.right).toBeLessThan(card.right);
+  }
+  expect(boxes[2]!.top).toBeGreaterThan(boxes[0]!.top);
+});
