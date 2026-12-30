@@ -7,15 +7,25 @@ import {
   useIsMarkdownCodeBlock,
 } from "@assistant-ui/react-markdown";
 import remarkGfm from "remark-gfm";
-import { useMemo, type ComponentProps, type JSX } from "react";
+import { useContext, useMemo, type ComponentProps, type JSX, type MouseEvent } from "react";
 import type { TextMessagePartProps } from "@assistant-ui/react";
 import { CopyButton } from "../../CopyButton.js";
 import { cn } from "../../../utils/cn.js";
+import { MarkdownLinkContext, type MarkdownLinkHandler } from "./MarkdownLinkContext.js";
 interface IMarkdownTextProps extends Partial<TextMessagePartProps> {
   components?: Parameters<typeof memoizeMarkdownComponents>[0];
   componentsByLanguage?: MarkdownTextPrimitiveProps["componentsByLanguage"];
+  /** Changes the Markdown before it is parsed, for example to link names the app knows. */
+  preprocess?: MarkdownTextPrimitiveProps["preprocess"];
+  /** Runs when a link is followed. Call `event.preventDefault()` for a link the app handles itself. */
+  onLinkClick?: MarkdownLinkHandler | undefined;
 }
-export function MarkdownText({ components, componentsByLanguage }: IMarkdownTextProps): JSX.Element {
+export function MarkdownText({
+  components,
+  componentsByLanguage,
+  preprocess,
+  onLinkClick,
+}: IMarkdownTextProps): JSX.Element {
   const markdownComponents = useMemo(() => {
     if (!components) return defaultComponents;
     return {
@@ -24,13 +34,16 @@ export function MarkdownText({ components, componentsByLanguage }: IMarkdownText
     };
   }, [components]);
   return (
-    <MarkdownTextPrimitive
-      remarkPlugins={[remarkGfm]}
-      containerComponent={MarkdownTextContainer}
-      components={markdownComponents}
-      componentsByLanguage={componentsByLanguage}
-      defer
-    />
+    <MarkdownLinkContext.Provider value={onLinkClick}>
+      <MarkdownTextPrimitive
+        remarkPlugins={[remarkGfm]}
+        containerComponent={MarkdownTextContainer}
+        components={markdownComponents}
+        componentsByLanguage={componentsByLanguage}
+        {...(preprocess ? { preprocess } : {})}
+        defer
+      />
+    </MarkdownLinkContext.Provider>
   );
 }
 export function MarkdownTextContainer(props: MarkdownTextContainerProps): JSX.Element {
@@ -82,13 +95,20 @@ const defaultComponents = memoizeMarkdownComponents({
   p: ({ className, ...props }) => (
     <p className={cn("aui-md-p my-3 leading-relaxed first:mt-0 last:mb-0", className)} {...props} />
   ),
-  a: ({ className, ...props }) => (
-    <AnalyticsLink
-      component="MarkdownTextLink"
-      className={cn("aui-md-a text-primary hover:text-primary/80 underline underline-offset-2", className)}
-      {...props}
-    />
-  ),
+  a: function MarkdownLink({ className, href, ...props }) {
+    const onLinkClick = useContext(MarkdownLinkContext);
+    return (
+      <AnalyticsLink
+        component="MarkdownTextLink"
+        className={cn("aui-md-a text-primary hover:text-primary/80 underline underline-offset-2", className)}
+        href={href}
+        {...props}
+        {...(onLinkClick && href
+          ? { onClick: (event: MouseEvent<HTMLAnchorElement>) => onLinkClick(href, event) }
+          : {})}
+      />
+    );
+  },
   blockquote: ({ className, ...props }) => (
     <blockquote
       className={cn(

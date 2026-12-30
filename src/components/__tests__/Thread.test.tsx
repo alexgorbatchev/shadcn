@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactElement } from "react";
+import type { ReactElement } from "react";
 import { SimpleImageAttachmentAdapter } from "@assistant-ui/react";
 import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { render } from "@alexgorbatchev/bun-browser-test/react";
@@ -424,30 +424,42 @@ test("a phone's message box puts its buttons beside the text and leaves the heig
   expect(Math.abs(lowered.bottom - wrapped.bottom)).toBeLessThanOrEqual(1);
 });
 
-const REPLY_LINKS: ComponentProps<typeof MarkdownText>["components"] = {
-  a: ({ children }) => <button type="button">{children}</button>,
-};
-
-function ReplyTextFixture(): ReactElement {
-  return <MarkdownText components={REPLY_LINKS} />;
+function ReplyTextFixture({ onFollow }: { onFollow: (href: string) => void }): ReactElement {
+  return (
+    <MarkdownText
+      preprocess={(text) => text.replace("lake", "[lake](#stop-lake)")}
+      onLinkClick={(href, event) => {
+        if (!href.startsWith("#stop-")) return;
+        event.preventDefault();
+        onFollow(href);
+      }}
+    />
+  );
 }
 
-test("an app can replace single elements of a reply's text and leaves the member's own message alone", async () => {
+test("an app can link names in a reply and follow those links itself", async () => {
+  const followed: string[] = [];
+  const AssistantText = (): ReactElement => <ReplyTextFixture onFollow={(href) => followed.push(href)} />;
   const screen = await render(
     <ThemeProvider forcedTheme="dark">
       <NativeRuntimeFixture
         initialMessages={[
-          { role: "user", content: "Where to?" },
-          { role: "assistant", content: "Start at the [lake](#lake), **then** walk." },
+          { role: "user", content: "Which lake?" },
+          { role: "assistant", content: "Start at the lake, **then** walk." },
         ]}
       >
         <div style={{ height: 400, width: 400 }}>
-          <Thread autoFocus={false} components={{ AssistantText: ReplyTextFixture }} />
+          <Thread autoFocus={false} components={{ AssistantText }} />
         </div>
       </NativeRuntimeFixture>
     </ThemeProvider>,
   );
-  await expect.element(screen.getByRole("button", { name: "lake" })).toBeVisible();
+  const link = screen.getByRole("link", { name: "lake" });
+  await expect.element(link).toBeVisible();
+  const before = window.location.hash;
+  await link.click();
+  expect(followed).toEqual(["#stop-lake"]);
+  expect(window.location.hash).toBe(before);
   expect(screen.getByText("then").element().tagName).toBe("STRONG");
-  await expect.element(screen.getByText("Where to?")).toBeVisible();
+  await expect.element(screen.getByText("Which lake?")).toBeVisible();
 });
