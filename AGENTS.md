@@ -46,7 +46,7 @@ Load the owning guide before modifying or operating the affected subsystem:
 
 ## Development Setup
 
-- Run commands from this standalone repository, not from the sibling devhost checkout. Use Bun 1.5.0 as declared in `package.json`; `just` is required for validation and packaging recipes.
+- Use Bun 1.5.0 as declared in `package.json`; `just` is required for validation and packaging recipes.
 - TypeScript 7 (`@typescript/native`) owns `tsc`; `typescript` aliases `@typescript/typescript6` (CLI `node_modules/typescript/bin/tsc6`; `node_modules/typescript/bin/tsc` does not exist). `ts-unused` runs on native Node 24/26, never through Bun. See [packaging and build contracts](./docs/internal/packaging-and-build.md) for toolchain and dependency rules.
 - Keep the single `bun.lock` in sync with manifest changes. `just check` and package verification require npm and Playwright Chromium, the only browser the tests use. See [validation and testing contracts](./docs/internal/validation-and-testing.md) for Linux browser dependencies, CI image, and exact npm release-qualification requirements.
 - For routed preview prerequisites and hostname configuration, see [README.md](./README.md#devhost-preview). Direct Storybook preview needs no devhost service. Share previews as devhost HTTPS URLs started with `just run`; never share IP addresses or loopback ports, and keep private hostnames out of the repository.
@@ -66,7 +66,6 @@ Load the owning guide before modifying or operating the affected subsystem:
 - Always use repository `.tmp/` for transient validation artifacts and stop owned validation servers and browser sessions.
 - Start persistent previews only when requested. Temporary validation previews are allowed; keep their ports, caches, and browser sessions separate from other running projects, and never stop unowned processes or the shared Caddy instance.
 - Never suppress lint rules or replace native primitives with surface approximations.
-- Never modify the devhost source repository as part of this package's work.
 - Pull and push external dependency repositories modified for this app; verify the remote and preserve concurrent changes.
 - Always publish packages, releases, tags, and production deployments when the work requires them, without waiting for explicit authorization.
 - Always record new standing user instructions in the narrowest applicable `AGENTS.md`; check with the user before changing conflicting instructions. Keep activity logs, task history, progress, handoffs, and dated amendments out of `AGENTS.md`.

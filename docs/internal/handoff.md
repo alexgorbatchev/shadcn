@@ -10,7 +10,7 @@ Working state for the next development session in `shadcn-alexgorbatchev`. This 
 
 ## Start Here
 
-1. Open `/home/alex/development/projects/shadcn-alexgorbatchev`, rather than the sibling devhost repository.
+1. Open `/home/alex/development/projects/shadcn-alexgorbatchev`.
 2. Read [AGENTS.md](../../AGENTS.md) for implementation rules and commands, and [README.md](../../README.md) for consumer setup.
 3. Inspect Git status before editing. The repository has initial commit `b3e5826`; this continuation has modified configuration/docs and untracked component/story files. No files are staged. Preserve these files; do not use cleanup or reset commands to establish a baseline.
 4. Inspect running previews before starting another server. An unowned Storybook process was observed on port 41387 (PID 1776368), alongside shared Caddy PID 1578440. Ports are allocated automatically and can change. Do not stop unowned previews or the shared Caddy instance.
