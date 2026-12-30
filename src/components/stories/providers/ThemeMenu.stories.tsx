@@ -99,18 +99,28 @@ export const LabelledTrigger: Story = {
   },
 };
 
+/** `label` puts text after the icon of the chosen mode. */
+export const Labelled: Story = {
+  args: { label: "Theme", trigger: <Button variant="outline" /> },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const trigger = canvas.getByRole("button", { name: "Theme" });
+    await expect(trigger.querySelector("svg")).toBeVisible();
+    await userEvent.click(trigger);
+    await userEvent.click(
+      await within(canvasElement.ownerDocument.body).findByRole("menuitemradio", { name: "Light" }),
+    );
+    await expect(trigger).toHaveAccessibleName("Theme");
+  },
+};
+
 /** A sidebar menu button as the trigger, opening beside it. */
 export const InSidebar: Story = {
   args: {
     trigger: <SidebarMenuButton />,
     side: "right",
     align: "end",
-    children: (
-      <>
-        <PaletteIcon />
-        <span>Appearance</span>
-      </>
-    ),
+    label: "Appearance",
   },
   render: function Example(args): ReactElement {
     return (

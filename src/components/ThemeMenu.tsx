@@ -26,12 +26,11 @@ type ThemeMenuProps = IDensityProps &
      * trigger props; leave it unset for a ghost icon button.
      */
     trigger?: ComponentProps<typeof DropdownMenuTrigger>["render"];
-    /**
-     * The trigger's content. Leave it unset for an icon that shows the chosen color mode; pass an icon and a label
-     * for a labelled button.
-     */
+    /** Visible text after the icon of the chosen color mode, for a labelled button. It names the trigger. */
+    label?: string;
+    /** The trigger's whole content, in place of the mode icon and `label`. */
     children?: ReactNode;
-    /** The trigger's accessible name. Defaults to "Color theme" for the icon, and to the visible content when `children` is set. */
+    /** The trigger's accessible name. Defaults to "Color theme" for the bare icon, and to the visible content otherwise. */
     "aria-label"?: string;
     "data-testid"?: string;
   };
@@ -43,8 +42,9 @@ type ThemeMenuProps = IDensityProps &
 function ThemeMenu({
   presets = false,
   trigger,
+  label,
   children,
-  "aria-label": label,
+  "aria-label": ariaLabel,
   "data-testid": testId,
   density,
   align = "end",
@@ -58,10 +58,15 @@ function ThemeMenu({
     <DropdownMenu>
       <DropdownMenuTrigger
         data-testid={testId}
-        aria-label={label ?? (children === undefined ? "Color theme" : undefined)}
-        render={trigger ?? <Button variant="ghost" size="icon" density={density} />}
+        aria-label={ariaLabel ?? (children === undefined && label === undefined ? "Color theme" : undefined)}
+        render={trigger ?? <Button variant="ghost" size={label === undefined ? "icon" : "default"} density={density} />}
       >
-        {children ?? <Current aria-hidden="true" />}
+        {children ?? (
+          <>
+            <Current aria-hidden="true" data-icon={label === undefined ? undefined : "inline-start"} />
+            {label}
+          </>
+        )}
       </DropdownMenuTrigger>
       <DropdownMenuContent
         density={density}
