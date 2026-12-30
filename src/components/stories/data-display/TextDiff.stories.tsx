@@ -130,6 +130,26 @@ export const WrappedProse: Story = {
   },
 };
 
+/** Inside a message, `ghost` drops the frame and `showLegend={false}` the names; the signs still tell the versions apart. */
+export const Embedded: Story = {
+  args: {
+    before: "Quiet rooms",
+    after: "Quiet rooms\nStep-free entrance",
+    showLineNumbers: false,
+    variant: "ghost",
+    showLegend: false,
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const diff = canvas.getByTestId("TextDiff");
+    await expect(canvas.queryByTestId("TextDiff--legend")).not.toBeInTheDocument();
+    await expect(getComputedStyle(diff).boxShadow).toBe("none");
+    await expect(getComputedStyle(diff).borderTopWidth).toBe("0px");
+    const added = canvas.getByText("Step-free entrance").closest("[data-slot=diff-viewer-line]");
+    await expect(added?.querySelector("[data-slot=diff-viewer-indicator]")).toHaveTextContent("+");
+  },
+};
+
 /** Identical versions show every line, with nothing marked. */
 export const Unchanged: Story = {
   args: { after: configBefore },

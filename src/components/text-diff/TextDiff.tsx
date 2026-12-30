@@ -10,7 +10,7 @@ import { DiffViewerLine } from "../assistant-ui/elements/DiffViewerLine.js";
 import { DiffViewerSplitLine } from "../assistant-ui/elements/DiffViewerSplitLine.js";
 import { useElementSize } from "../image-viewer/hooks/useElementSize.js";
 import { groupDiffLines } from "./groupDiffLines.js";
-import type { TextDiffViewMode } from "./types.js";
+import type { TextDiffVariant, TextDiffViewMode } from "./types.js";
 
 export interface ITextDiffProps extends Omit<ComponentProps<"div">, "children"> {
   /** The earlier text. */
@@ -31,6 +31,10 @@ export interface ITextDiffProps extends Omit<ComponentProps<"div">, "children"> 
    */
   contextLines?: number | undefined;
   showLineNumbers?: boolean | undefined;
+  /** `default` frames the diff as a card; `ghost` drops the frame, for a diff inside a message or another card. */
+  variant?: TextDiffVariant | undefined;
+  /** The row that names the two versions. Hide it where the text around the diff already does. Defaults to true. */
+  showLegend?: boolean | undefined;
 }
 
 const SPLIT_MIN_WIDTH = 560;
@@ -75,6 +79,8 @@ export function TextDiff({
   splitMinWidth = SPLIT_MIN_WIDTH,
   contextLines = CONTEXT_LINES,
   showLineNumbers = true,
+  variant = "default",
+  showLegend = true,
   className,
   ...props
 }: ITextDiffProps): JSX.Element {
@@ -109,21 +115,23 @@ export function TextDiff({
       data-view-mode={isSplit ? "split" : "unified"}
       data-scroll="none"
       {...props}
-      className={cn(diffViewerVariants({ variant: "default", size: "sm" }), className)}
+      className={cn(diffViewerVariants({ variant, size: "sm" }), className)}
     >
-      <div
-        data-testid="TextDiff--legend"
-        className={cn(
-          "flex min-h-control-lg items-center border-b border-frame-edge font-sans text-xs font-medium tracking-wide text-muted-foreground",
-          isSplit
-            ? "[&>*]:w-1/2 [&>*:first-child]:border-e [&>*:first-child]:border-frame-edge [&>*:first-child]:ps-control-x [&>*:first-child]:pe-control-x [&>*:last-child]:px-control-x"
-            : "gap-4 px-control-x",
-        )}
-      >
-        <SignLabel sign="-" label={beforeLabel} />
-        <SignLabel sign="+" label={afterLabel} />
-      </div>
-      <div className="py-2">
+      {showLegend && (
+        <div
+          data-testid="TextDiff--legend"
+          className={cn(
+            "flex min-h-control-lg items-center border-b border-frame-edge font-sans text-xs font-medium tracking-wide text-muted-foreground",
+            isSplit
+              ? "[&>*]:w-1/2 [&>*:first-child]:border-e [&>*:first-child]:border-frame-edge [&>*:first-child]:ps-control-x [&>*:first-child]:pe-control-x [&>*:last-child]:px-control-x"
+              : "gap-4 px-control-x",
+          )}
+        >
+          <SignLabel sign="-" label={beforeLabel} />
+          <SignLabel sign="+" label={afterLabel} />
+        </div>
+      )}
+      <div className={cn((variant !== "ghost" || showLegend) && "py-2")}>
         {segments.map((segment, segmentIndex) => {
           if (segment.kind === "lines") return <Fragment key={segmentIndex}>{renderLines(segment.lines)}</Fragment>;
           const isExpanded = expanded.has(segment.start);
