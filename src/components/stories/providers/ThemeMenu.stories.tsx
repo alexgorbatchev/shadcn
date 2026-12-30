@@ -114,6 +114,18 @@ export const Labelled: Story = {
   },
 };
 
+/** A label can hide its text on a narrow screen while `aria-label` keeps the name. */
+export const ResponsiveLabel: Story = {
+  args: {
+    label: <span className="hidden sm:inline">Theme</span>,
+    "aria-label": "Theme",
+    trigger: <Button variant="outline" size="sm" />,
+  },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole("button", { name: "Theme" })).toBeVisible();
+  },
+};
+
 /** A sidebar menu button as the trigger, opening beside it. */
 export const InSidebar: Story = {
   args: {
