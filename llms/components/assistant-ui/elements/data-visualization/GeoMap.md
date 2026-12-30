@@ -16,7 +16,7 @@ import { GeoMap, type IGeoMapViewport } from "@alexgorbatchev/shadcn/assistant-u
 
 ```tsx
 import { ExpandIcon, MapPinIcon, RefreshCwIcon, XIcon } from "lucide-react";
-import { useState, type ComponentProps, type ReactElement } from "react";
+import { useEffect, useState, type ComponentProps, type ReactElement } from "react";
 ```
 
 ## React example
@@ -316,6 +316,15 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         variant: "embedded",
     },
     render: (args) => <ChangingRadiusMap {...args}/>
+}
+```
+
+### SelectedWhileLoading
+
+```tsx
+{
+    args: { showPlaces: false, selectionView: "center" },
+    render: (args) => <EarlySelectionMap {...args}/>
 }
 ```
 
