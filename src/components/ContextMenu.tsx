@@ -7,11 +7,19 @@ import { useHighlightSource } from "../hooks/useHighlightSource.js";
 import { usePortalContainer } from "../hooks/usePortalContainer.js";
 import { usePortalNode } from "../hooks/usePortalNode.js";
 import { PortalProvider } from "./PortalProvider.js";
-import type { ReactElement } from "react";
+import { createContext, use, useRef, useState, type ReactElement } from "react";
 
 import { useDirection } from "@base-ui/react/direction-provider";
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu";
 import { cn } from "../utils/cn.js";
+
+/** The element a keyboard-raised menu belongs to, or null after a pointer opened it. */
+interface IKeyboardTarget {
+  target: Element | null;
+  setTarget: (target: Element | null) => void;
+}
+
+const KeyboardTargetContext = createContext<IKeyboardTarget | null>(null);
 
 function ContextMenu({ analytics, ...props }: ContextMenuPrimitive.Root.Props & IAnalyticsProps): ReactElement {
   const trackedOnOpenChange = useAnalyticsCallback(
@@ -21,7 +29,13 @@ function ContextMenu({ analytics, ...props }: ContextMenuPrimitive.Root.Props & 
     props.onOpenChange,
   );
 
-  return <ContextMenuPrimitive.Root data-slot="context-menu" {...props} onOpenChange={trackedOnOpenChange} />;
+  const [target, setTarget] = useState<Element | null>(null);
+
+  return (
+    <KeyboardTargetContext value={{ target, setTarget }}>
+      <ContextMenuPrimitive.Root data-slot="context-menu" {...props} onOpenChange={trackedOnOpenChange} />
+    </KeyboardTargetContext>
+  );
 }
 
 function ContextMenuPortal({ container, ref, children, ...props }: ContextMenuPrimitive.Portal.Props): ReactElement {
@@ -41,13 +55,32 @@ function ContextMenuPortal({ container, ref, children, ...props }: ContextMenuPr
 
 type ContextMenuTriggerProps = ContextMenuPrimitive.Trigger.Props & IDensityProps;
 
-function ContextMenuTrigger({ density, className, ...props }: ContextMenuTriggerProps): ReactElement {
+function ContextMenuTrigger({
+  density,
+  className,
+  onContextMenu,
+  onTouchStart,
+  ...props
+}: ContextMenuTriggerProps): ReactElement {
+  const keyboard = use(KeyboardTargetContext);
   return (
     <ContextMenuPrimitive.Trigger
       data-density={density}
       data-slot="context-menu-trigger"
       className={(state) => cn("select-none", typeof className === "function" ? className(state) : className)}
       {...props}
+      onContextMenu={(event) => {
+        // Shift+F10 and the Menu key raise `contextmenu` with no pointer behind it, at the middle of the
+        // focused element, where the menu would cover what it acts on.
+        const { button, pointerType } = event.nativeEvent as PointerEvent;
+        const isFromKeyboard = !pointerType && button !== 2;
+        keyboard?.setTarget(isFromKeyboard && event.target instanceof Element ? event.target : null);
+        onContextMenu?.(event);
+      }}
+      onTouchStart={(event) => {
+        keyboard?.setTarget(null);
+        onTouchStart?.(event);
+      }}
     />
   );
 }
@@ -60,11 +93,13 @@ function ContextMenuContent({
   density,
   className,
   align = "start",
-  alignOffset = 4,
-  side = "right",
-  sideOffset = 0,
+  alignOffset,
+  side,
+  sideOffset,
   ...props
 }: ContextMenuContentProps): ReactElement {
+  const target = use(KeyboardTargetContext)?.target;
+  const positioner = useRef<HTMLDivElement>(null);
   const resolvedDensity = useDensity(density);
   const direction = useDirection();
   const highlightSource = useHighlightSource();
@@ -74,10 +109,12 @@ function ContextMenuContent({
         <ContextMenuPrimitive.Positioner
           dir={direction}
           className="isolate  outline-none"
+          ref={positioner}
+          {...(target && { anchor: target })}
           align={align}
-          alignOffset={alignOffset}
-          side={side}
-          sideOffset={sideOffset}
+          alignOffset={alignOffset ?? (target ? 0 : 4)}
+          side={side ?? (target ? "bottom" : "right")}
+          sideOffset={sideOffset ?? (target ? 4 : 0)}
         >
           <ContextMenuPrimitive.Popup
             dir={direction}
@@ -92,6 +129,10 @@ function ContextMenuContent({
                 typeof className === "function" ? className(state) : className,
               )
             }
+            // A keyboard open highlights the first item, as a menu button does.
+            {...(target && {
+              initialFocus: () => positioner.current?.querySelector<HTMLElement>('[role^="menuitem"]') ?? true,
+            })}
             {...props}
           />
         </ContextMenuPrimitive.Positioner>
