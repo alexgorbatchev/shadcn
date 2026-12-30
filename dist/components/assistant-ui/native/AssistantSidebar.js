@@ -14,7 +14,7 @@ import"../../../chunk-z3wcfch9.js";
 import"../../../chunk-751gpw7c.js";
 import"../../../chunk-5fcqm47c.js";
 import"../../../chunk-gthhk560.js";
-import"../../../chunk-znsckp7j.js";
+import"../../../chunk-knq5e9jv.js";
 import"../../../chunk-k1hwr3hr.js";
 import"../../../chunk-zy0f3xeb.js";
 import"../../../chunk-ra5jybhd.js";
@@ -55,7 +55,7 @@ import"../../../chunk-b54mtn38.js";
 import"../../../chunk-y6x1gerz.js";
 import {
   AssistantSidebar2
-} from "../../../chunk-sbyqvbxb.js";
+} from "../../../chunk-cgp0rz3d.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   AssistantSidebar2 as AssistantSidebar

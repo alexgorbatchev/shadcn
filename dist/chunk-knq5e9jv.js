@@ -343,7 +343,7 @@ var ThreadRoot = ({
         }),
         children: /* @__PURE__ */ jsxs("div", {
           ref: contentRef,
-          className: cn2("mx-auto flex min-h-full w-full max-w-(--thread-max-width) flex-none flex-col px-1 pt-4 group-data-short-viewport/thread-viewport:pt-2", isTouch ? "pt-2 @lg:px-4" : "@min-[264px]:px-3 @sm:px-4", isCentered && "justify-center"),
+          className: cn2("mx-auto flex min-h-full w-full max-w-(--thread-max-width) flex-none flex-col px-1 pt-4 group-data-short-viewport/thread-viewport:pt-2", isTouch ? "pt-2 @2xl:px-4" : "@min-[264px]:px-3 @sm:px-4", isCentered && "justify-center"),
           children: [
             /* @__PURE__ */ jsx2(AuiIf, {
               condition: isNewChatView,

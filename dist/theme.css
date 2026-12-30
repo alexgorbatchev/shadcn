@@ -1227,7 +1227,8 @@
     isolation: isolate;
   }
 
-  @media (forced-colors: none) {
+  /* A styled scrollbar takes its width from the page. A touch screen keeps the browser's own, which overlays it. */
+  @media (forced-colors: none) and (pointer: fine) {
     @supports selector(::-webkit-scrollbar) {
       ::-webkit-scrollbar {
         width: 10px;
