@@ -14,9 +14,9 @@ function TableSortButton({
 }) {
   return /* @__PURE__ */ jsxs(Button2, {
     type: "button",
-    variant: compact ? "plain" : "outline",
+    variant: "plain",
     size: "inline",
-    className: compact ? "-mx-1 px-1 gap-0.5 underline decoration-muted-foreground underline-offset-2 hover:decoration-current [&>svg]:size-3 focus-visible:-outline-offset-2" : "-mx-1 border bg-transparent px-[3px] py-px focus-visible:border-input focus-visible:-outline-offset-2",
+    className: compact ? "-mx-1 px-1 gap-0.5 underline decoration-muted-foreground underline-offset-2 hover:decoration-current [&>svg]:size-3 focus-visible:-outline-offset-2" : "-mx-1 px-1 py-0.5 hover:bg-muted focus-visible:-outline-offset-2",
     ...props,
     children: [
       children,
