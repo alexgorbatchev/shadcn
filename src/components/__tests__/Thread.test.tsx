@@ -1,9 +1,10 @@
-import type { ReactElement } from "react";
+import type { ComponentProps, ReactElement } from "react";
 import { SimpleImageAttachmentAdapter } from "@assistant-ui/react";
 import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { commands, page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { THEME_PRESETS } from "../../theme/constants";
+import { MarkdownText } from "../assistant-ui/elements/MarkdownText";
 import { Thread } from "../assistant-ui/native/Thread";
 import { DensityProvider } from "../DensityProvider";
 import { NativeRuntimeFixture } from "../stories/assistant-ui/native/helpers";
@@ -421,4 +422,32 @@ test("a phone's message box puts its buttons beside the text and leaves the heig
     .element()
     .getBoundingClientRect();
   expect(Math.abs(lowered.bottom - wrapped.bottom)).toBeLessThanOrEqual(1);
+});
+
+const REPLY_LINKS: ComponentProps<typeof MarkdownText>["components"] = {
+  a: ({ children }) => <button type="button">{children}</button>,
+};
+
+function ReplyTextFixture(): ReactElement {
+  return <MarkdownText components={REPLY_LINKS} />;
+}
+
+test("an app can replace single elements of a reply's text and leaves the member's own message alone", async () => {
+  const screen = await render(
+    <ThemeProvider forcedTheme="dark">
+      <NativeRuntimeFixture
+        initialMessages={[
+          { role: "user", content: "Where to?" },
+          { role: "assistant", content: "Start at the [lake](#lake), **then** walk." },
+        ]}
+      >
+        <div style={{ height: 400, width: 400 }}>
+          <Thread autoFocus={false} components={{ AssistantText: ReplyTextFixture }} />
+        </div>
+      </NativeRuntimeFixture>
+    </ThemeProvider>,
+  );
+  await expect.element(screen.getByRole("button", { name: "lake" })).toBeVisible();
+  expect(screen.getByText("then").element().tagName).toBe("STRONG");
+  await expect.element(screen.getByText("Where to?")).toBeVisible();
 });

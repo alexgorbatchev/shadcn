@@ -23,7 +23,7 @@ Install the optional peers required by the selected family, as declared in `pack
 
 Native `Thread` centers its composer while the conversation is empty. Set `emptyComposerPosition="bottom"` to keep it docked at the bottom before the first message as well.
 
-`Thread` accepts `components.ComposerActions` for controls beside Send and `components.UserText` for rendering user text parts. These slots retain the native composer and message runtime contexts. `composerInputRef` exposes the native textarea for focus management. `viewportProps` forwards native viewport behavior, events, and its ref, including scroll restoration options; the package owns the viewport's children and rendered structure.
+`Thread` accepts `components.ComposerActions` for controls beside Send and `components.UserText` for rendering user text parts, and `components.AssistantText` for the text of a reply; render `MarkdownText` there with `components` to change single elements, such as links. These slots retain the native composer and message runtime contexts. `composerInputRef` exposes the native textarea for focus management. `viewportProps` forwards native viewport behavior, events, and its ref, including scroll restoration options; the package owns the viewport's children and rendered structure.
 
 Native thread renaming starts after the action menu releases its focus scope, including its exit animation. Enter commits and Escape cancels while restoring focus to the conversation; clicking elsewhere commits without stealing focus. Keyboard completion blurs the editor before its blur handler finishes the operation, so teardown does not remove the active input during key dispatch. All ThreadList interaction stories assert that no console errors occur.
 

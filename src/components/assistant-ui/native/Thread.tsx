@@ -102,6 +102,8 @@ const reasoningDuration = (timing: ThreadGroupPart["timing"]) =>
  */
 export type ThreadComponents = {
   UserText?: TextMessagePartComponent | undefined;
+  /** Replaces the Markdown text of a reply. Render `MarkdownText` with `components` to change single elements. */
+  AssistantText?: TextMessagePartComponent | undefined;
   ComposerActions?: ComponentType | undefined;
   AssistantMessage?: ComponentType | undefined;
   Welcome?: ComponentType | undefined;
@@ -802,6 +804,7 @@ const AssistantMessage: FC = () => {
     ToolGroup,
     ReasoningGroup,
     TaskGroup: TaskGroupComponent,
+    AssistantText,
   } = useContext(ThreadComponentsContext);
   const groupBy = TaskGroupComponent ? taskAwareGroupBy : messageGroupBy;
   const ACTION_BAR_PT = "pt-1.5";
@@ -856,7 +859,7 @@ const AssistantMessage: FC = () => {
                 );
               }
               case "text":
-                return <MarkdownText />;
+                return AssistantText ? <AssistantText {...part} /> : <MarkdownText />;
               case "reasoning":
                 return <Reasoning {...part} />;
               case "tool-call":
