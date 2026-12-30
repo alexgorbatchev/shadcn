@@ -1689,6 +1689,52 @@ var THEME_PRESETS2 = [
   { value: "nord", label: "Nord" }
 ];
 
+// src/hooks/useStoredPreset.ts
+import { useCallback as useCallback2, useState as useState4, useSyncExternalStore } from "react";
+function useStoredPreset(key, fallback) {
+  const [unsaved, setUnsaved] = useState4();
+  const subscribe = useCallback2((onChange) => {
+    if (key === undefined)
+      return () => {};
+    const onStorage = (event) => {
+      if (event instanceof StorageEvent && (event.key === key || event.key === null))
+        onChange();
+    };
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("local-storage", onStorage);
+    return () => {
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("local-storage", onStorage);
+    };
+  }, [key]);
+  const preset = useSyncExternalStore(subscribe, () => {
+    if (key === undefined)
+      return fallback;
+    if (unsaved?.key === key)
+      return unsaved.preset;
+    try {
+      const raw = window.localStorage.getItem(key);
+      const stored = raw === null ? undefined : JSON.parse(raw);
+      return THEME_PRESETS2.find(({ value }) => value === stored)?.value ?? fallback;
+    } catch {
+      return fallback;
+    }
+  }, () => fallback);
+  const setPreset = useCallback2((next) => {
+    if (key === undefined)
+      return;
+    try {
+      window.localStorage.setItem(key, JSON.stringify(next));
+    } catch {
+      setUnsaved({ key, preset: next });
+      return;
+    }
+    setUnsaved(undefined);
+    window.dispatchEvent(new StorageEvent("local-storage", { key }));
+  }, [key]);
+  return [preset, setPreset];
+}
+
 // src/utils/observeScrollGuards.ts
 function throwViolation2(error) {
   throw error;
@@ -1751,25 +1797,23 @@ function ScrollGuard2({ ownerDocument }) {
 
 // src/components/ThemeProvider.tsx
 import { jsx as jsx13, jsxs as jsxs11 } from "react/jsx-runtime";
+var DEFAULT_THEME_STORAGE_KEY = "shadcn-alexgorbatchev-theme";
 function StoredThemeProvider({
-  children,
   defaultTheme = "system",
-  storageKey = "shadcn-alexgorbatchev-theme",
+  storageKey = DEFAULT_THEME_STORAGE_KEY,
   forcedTheme,
-  preset = DEFAULT_THEME_PRESET,
-  focusRing
+  ...palette
 }) {
   const { isDarkMode, ternaryDarkMode, setTernaryDarkMode } = useTernaryDarkMode({
     defaultValue: defaultTheme,
     localStorageKey: storageKey
   });
   return /* @__PURE__ */ jsx13(ThemePalette, {
-    preset,
-    focusRing,
+    ...palette,
+    storageKey,
     theme: forcedTheme ?? ternaryDarkMode,
     resolvedTheme: forcedTheme ?? (isDarkMode ? "dark" : "light"),
-    setTheme: setTernaryDarkMode,
-    children
+    setTheme: setTernaryDarkMode
   });
 }
 function ThemePalette({
@@ -1777,9 +1821,13 @@ function ThemePalette({
   theme,
   resolvedTheme,
   setTheme,
-  preset,
-  focusRing = "quiet"
+  preset: fixedPreset,
+  focusRing = "quiet",
+  storageKey = DEFAULT_THEME_STORAGE_KEY,
+  defaultPreset = DEFAULT_THEME_PRESET,
+  presetStorageKey = `${storageKey}-preset`
 }) {
+  const [preset, setPreset] = useStoredPreset(fixedPreset === undefined ? presetStorageKey : undefined, fixedPreset ?? defaultPreset);
   const root = useContext2(ThemeRootContext);
   useIsomorphicLayoutEffect(() => {
     const target = root ?? document.documentElement;
@@ -1788,7 +1836,7 @@ function ThemePalette({
     target.dataset.focusRing = focusRing;
     target.style.colorScheme = resolvedTheme;
   }, [resolvedTheme, preset, focusRing, root]);
-  const value = useMemo2(() => ({ theme, resolvedTheme, setTheme, preset }), [theme, resolvedTheme, setTheme, preset]);
+  const value = useMemo2(() => ({ theme, resolvedTheme, setTheme, preset, setPreset }), [theme, resolvedTheme, setTheme, preset, setPreset]);
   return /* @__PURE__ */ jsxs11(ThemeContext.Provider, {
     value,
     children: [
@@ -1799,22 +1847,18 @@ function ThemePalette({
   });
 }
 function ControlledThemeProvider({
-  children,
   controlledTheme,
   forcedTheme,
-  preset = DEFAULT_THEME_PRESET,
-  focusRing
+  ...palette
 }) {
   const isDark = useMediaQuery2("(prefers-color-scheme: dark)");
   const { theme, setTheme } = controlledTheme;
   const resolvedTheme = forcedTheme ?? (theme === "system" ? isDark ? "dark" : "light" : theme);
   return /* @__PURE__ */ jsx13(ThemePalette, {
+    ...palette,
     theme: forcedTheme ?? theme,
     resolvedTheme,
-    setTheme,
-    preset,
-    focusRing,
-    children
+    setTheme
   });
 }
 function ThemeProvider2(props) {
@@ -3502,7 +3546,7 @@ function MarkerContent2({ density, className, ...props }) {
   });
 }
 // src/components/Message.tsx
-import { useContext as useContext3, useLayoutEffect as useLayoutEffect3, useMemo as useMemo3, useRef as useRef5, useState as useState4 } from "react";
+import { useContext as useContext3, useLayoutEffect as useLayoutEffect3, useMemo as useMemo3, useRef as useRef5, useState as useState5 } from "react";
 import { useRender as useRender10 } from "@base-ui/react/use-render";
 
 // src/message/MessageContext.ts
@@ -3521,7 +3565,7 @@ function MessageGroup2({ density, className, ...props }) {
   });
 }
 function Message2({ density, className, align = "start", style, ...props }) {
-  const [footerOffset, setFooterOffset] = useState4(0);
+  const [footerOffset, setFooterOffset] = useState5(0);
   const context = useMemo3(() => ({ setFooterOffset }), []);
   const messageStyle = { ...style, "--message-footer-offset": `${footerOffset}px` };
   return /* @__PURE__ */ jsx28(MessageContext.Provider, {
@@ -3751,7 +3795,7 @@ function AttachmentGroup2({ density, className, ...props }) {
   });
 }
 // src/components/InlineEdit.tsx
-import { useEffect as useEffect3, useId as useId7, useRef as useRef6, useState as useState5 } from "react";
+import { useEffect as useEffect3, useId as useId7, useRef as useRef6, useState as useState6 } from "react";
 import { jsx as jsx30, jsxs as jsxs19 } from "react/jsx-runtime";
 function InlineEdit2({
   analytics,
@@ -3772,9 +3816,9 @@ function InlineEdit2({
   const input = useRef6(null);
   const isFinished = useRef6(false);
   const shouldCancel = useRef6(false);
-  const [isSaving, setSaving] = useState5(false);
-  const [error, setError] = useState5(null);
-  const [isErrorOpen, setErrorOpen] = useState5(false);
+  const [isSaving, setSaving] = useState6(false);
+  const [error, setError] = useState6(null);
+  const [isErrorOpen, setErrorOpen] = useState6(false);
   useEffect3(() => {
     input.current?.focus();
     if (shouldSelectOnMount)
@@ -3876,7 +3920,7 @@ function InlineEdit2({
   });
 }
 // src/components/StarRating.tsx
-import { useState as useState6 } from "react";
+import { useState as useState7 } from "react";
 import { Radio } from "@base-ui/react/radio";
 import { StarIcon, CircleOffIcon } from "lucide-react";
 import { jsx as jsx31 } from "react/jsx-runtime";
@@ -3912,12 +3956,12 @@ function StarRating2({
   onValueChange
 }) {
   const density = useDensity(densityProp);
-  const [moved, setMoved] = useState6(null);
+  const [moved, setMoved] = useState7(null);
   const isConfirm = commit === "confirm";
   const draft = moved?.from === value ? moved.star : null;
   const setDraft = (star) => setMoved(star === null ? null : { from: value, star });
   const shown = isConfirm ? draft ?? value : value;
-  const [hovered, setHovered] = useState6(null);
+  const [hovered, setHovered] = useState7(null);
   const onPointerLeave = () => setHovered(null);
   const confirm = (star) => {
     setDraft(null);
@@ -4029,7 +4073,7 @@ function StarRating2({
   });
 }
 // src/components/ReviewList.tsx
-import { useId as useId8, useRef as useRef7, useState as useState7 } from "react";
+import { useId as useId8, useRef as useRef7, useState as useState8 } from "react";
 import { ChevronRightIcon as ChevronRightIcon4 } from "lucide-react";
 import { jsx as jsx32, jsxs as jsxs20, Fragment as Fragment7 } from "react/jsx-runtime";
 var TOGGLE_KEYS = new Set(["x", "X"]);
@@ -4048,8 +4092,8 @@ function ReviewList2({
 }) {
   const reasonId = useId8();
   const isHeld = disabledReason !== undefined;
-  const [cursor, setCursor] = useState7({ row: 0, cell: 0 });
-  const [anchorId, setAnchorId] = useState7();
+  const [cursor, setCursor] = useState8({ row: 0, cell: 0 });
+  const [anchorId, setAnchorId] = useState8();
   const cellsRef = useRef7(new Map);
   const rowIndex = Math.min(cursor.row, Math.max(0, rows.length - 1));
   const cellCount = (row) => 2 + (row?.cells?.length ?? 0);
@@ -4349,9 +4393,9 @@ import { useRef as useRef9 } from "react";
 import { ImageIcon, UploadIcon, XIcon as XIcon3 } from "lucide-react";
 
 // src/hooks/useObjectURL.ts
-import { useEffect as useEffect4, useState as useState8 } from "react";
+import { useEffect as useEffect4, useState as useState9 } from "react";
 function useObjectURL(file) {
-  const [url, setURL] = useState8();
+  const [url, setURL] = useState9();
   useEffect4(() => {
     if (!file) {
       setURL(undefined);
@@ -4698,7 +4742,7 @@ function StepperContent2({ density, className, ...props }) {
 import {
   useEffect as useEffect6,
   useRef as useRef10,
-  useState as useState9
+  useState as useState10
 } from "react";
 import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
 import { ChevronRightIcon as ChevronRightIcon5, EllipsisIcon, XIcon as XIcon4 } from "lucide-react";
@@ -4956,7 +5000,7 @@ function isPlainClick(event) {
   return !event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
 }
 function PhoneTabs({ items, tabs, moreLabel, moreContent }) {
-  const [isMoreOpen, setMoreOpen] = useState9(false);
+  const [isMoreOpen, setMoreOpen] = useState10(false);
   const { isMobile } = useSidebar2();
   if (isMoreOpen && !isMobile) {
     setMoreOpen(false);
@@ -5173,7 +5217,7 @@ function AppShellDock2({ children, ref, ...props }) {
 }
 function AppShellStickyColumn2({ children, ref, ...props }) {
   const viewport = useScrollViewport2();
-  const [column, setColumn] = useState9(null);
+  const [column, setColumn] = useState10(null);
   const mergedRef = useMergedRefs(ref, setColumn);
   useEffect6(() => {
     if (column === null || viewport === null)
@@ -5469,14 +5513,14 @@ function Quote2({ size, clamp, density, className, ...props }) {
   });
 }
 // src/components/ReadMore.tsx
-import { useId as useId11, useLayoutEffect as useLayoutEffect4, useRef as useRef11, useState as useState10 } from "react";
+import { useId as useId11, useLayoutEffect as useLayoutEffect4, useRef as useRef11, useState as useState11 } from "react";
 import { ChevronDownIcon as ChevronDownIcon3 } from "lucide-react";
 import { jsx as jsx44, jsxs as jsxs26 } from "react/jsx-runtime";
 function ReadMore2({ maxHeight, density, className, style, children, ...props }) {
   const id = useId11();
   const ref = useRef11(null);
-  const [isOverflowing, setIsOverflowing] = useState10(false);
-  const [isOpen, setIsOpen] = useState10(false);
+  const [isOverflowing, setIsOverflowing] = useState11(false);
+  const [isOpen, setIsOpen] = useState11(false);
   const shouldFocusContent = useRef11(false);
   useLayoutEffect4(() => {
     if (!isOpen || !shouldFocusContent.current)
@@ -5614,7 +5658,7 @@ function ConnectionStatus2({ state, labels, onRetry, density, ...props }) {
   });
 }
 // src/components/AudioClipButton.tsx
-import { useEffectEvent, useLayoutEffect as useLayoutEffect5, useRef as useRef12, useState as useState11 } from "react";
+import { useEffectEvent, useLayoutEffect as useLayoutEffect5, useRef as useRef12, useState as useState12 } from "react";
 import { PlayIcon, SquareIcon } from "lucide-react";
 import { jsx as jsx47, jsxs as jsxs28 } from "react/jsx-runtime";
 var BLOCKED_MESSAGE = "The browser blocked playback. Press play again.";
@@ -5633,8 +5677,8 @@ function AudioClipButton2({
   ...props
 }) {
   const ownUrl = typeof src === "string" ? src : null;
-  const [status, setStatus] = useState11({ url: ownUrl, phase: "idle" });
-  const [loaded, setLoaded] = useState11(null);
+  const [status, setStatus] = useState12({ url: ownUrl, phase: "idle" });
+  const [loaded, setLoaded] = useState12(null);
   const loadedUrl = useObjectURL(loaded instanceof Blob ? loaded : null);
   const pressCountRef = useRef12(0);
   const { phase, error } = status.url === ownUrl ? status : { phase: "idle", error: undefined };
@@ -6245,13 +6289,13 @@ function PanelHeader3({
   });
 }
 // src/components/PrintDocument.tsx
-import { useContext as useContext5, useId as useId12, useState as useState12 } from "react";
+import { useContext as useContext5, useId as useId12, useState as useState13 } from "react";
 import { createPortal } from "react-dom";
 import { useIsomorphicLayoutEffect as useIsomorphicLayoutEffect2 } from "usehooks-ts";
 import { jsx as jsx54, jsxs as jsxs33 } from "react/jsx-runtime";
 function PrintDocument2({ title, description, children }) {
   const preset = useContext5(ThemeContext)?.preset ?? DEFAULT_THEME_PRESET;
-  const [body, setBody] = useState12(null);
+  const [body, setBody] = useState13(null);
   useIsomorphicLayoutEffect2(() => setBody(document.body), []);
   if (!body)
     return null;
@@ -6614,7 +6658,7 @@ function StatCard2({
   });
 }
 // src/components/AuthForm.tsx
-import { useState as useState13 } from "react";
+import { useState as useState14 } from "react";
 import { LogInIcon, MailIcon, UserPlusIcon } from "lucide-react";
 
 // src/utils/passwordRules.ts
@@ -6646,8 +6690,8 @@ function AuthForm2({
   const id = `${idPrefix}-${mode}`;
   const names = { name: `${id}-name`, email: `${id}-email`, password: `${id}-password` };
   const isSignUp = mode === "sign-up";
-  const [pending, setPending] = useState13(false);
-  const [error, setError] = useState13("");
+  const [pending, setPending] = useState14(false);
+  const [error, setError] = useState14("");
   const isDisabled = disabled || pending;
   const SubmitIcon = SUBMIT_ICONS[mode];
   const title = mode === "sign-up" ? "Create an account" : mode === "reset-password" ? "Reset your password" : "Sign in";
@@ -6786,7 +6830,7 @@ function AuthForm2({
   });
 }
 // src/components/NewPasswordForm.tsx
-import { useState as useState14 } from "react";
+import { useState as useState15 } from "react";
 import { CheckIcon as CheckIcon7 } from "lucide-react";
 import { jsx as jsx60, jsxs as jsxs39 } from "react/jsx-runtime";
 function NewPasswordForm2({
@@ -6801,9 +6845,9 @@ function NewPasswordForm2({
   disabled = false,
   density
 }) {
-  const [pending, setPending] = useState14(false);
-  const [error, setError] = useState14("");
-  const [isMismatched, setIsMismatched] = useState14(false);
+  const [pending, setPending] = useState15(false);
+  const [error, setError] = useState15("");
+  const [isMismatched, setIsMismatched] = useState15(false);
   const formLabel = label ?? (requireCurrentPassword ? "Change password" : "Set password");
   const isBusy = disabled || pending;
   const ids = {
@@ -7395,7 +7439,7 @@ function BillingUsage2({ plan, price, period, metrics, onManage, pending, densit
   });
 }
 // src/components/RelativeTime.tsx
-import { useEffect as useEffect7, useState as useState15 } from "react";
+import { useEffect as useEffect7, useState as useState16 } from "react";
 
 // src/format/describeRelativeTime.ts
 var SECOND = 1000;
@@ -7447,7 +7491,7 @@ import { jsx as jsx69, Fragment as Fragment11 } from "react/jsx-runtime";
 var LONGEST_TIMER = 2 ** 31 - 1;
 var formatExactTime = (date) => date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 function useRelativeText({ time, fixedNow, smallestUnit }) {
-  const [currentTime, setCurrentTime] = useState15(Date.now);
+  const [currentTime, setCurrentTime] = useState16(Date.now);
   const { text, changesIn } = describeRelativeTime(time, fixedNow ?? currentTime, smallestUnit);
   useEffect7(() => {
     if (fixedNow !== undefined)
@@ -7543,7 +7587,7 @@ function formatBytes2(bytes, { system = "decimal" } = {}) {
   return `${(unit === 0 ? wholeNumber : oneDecimal).format(value)} ${units[unit]}`;
 }
 // src/components/SelectionAction.tsx
-import { useLayoutEffect as useLayoutEffect6, useState as useState16 } from "react";
+import { useLayoutEffect as useLayoutEffect6, useState as useState17 } from "react";
 import { createPortal as createPortal2 } from "react-dom";
 var GAP = 6;
 var MARGIN = 8;
@@ -7556,7 +7600,7 @@ function SelectionAction2({
   attributes,
   children
 }) {
-  const [host, setHost] = useState16();
+  const [host, setHost] = useState17();
   useLayoutEffect6(() => {
     const element = anchor.ownerDocument.createElement("div");
     element.dataset.slot = "selection-action";

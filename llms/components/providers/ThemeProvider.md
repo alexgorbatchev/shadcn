@@ -10,7 +10,7 @@ Source: src/components/stories/providers/ThemeProvider.stories.tsx
 ## Public imports
 
 ```tsx
-import { Field, FieldLabel, OptionSelect, ThemeProvider, useTheme, THEME_PRESETS, type ThemeMode, type ThemePreset } from "@alexgorbatchev/shadcn";
+import { Field, FieldLabel, OptionSelect, ThemeProvider, useTheme, THEME_PRESETS, type ThemeMode } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
@@ -27,11 +27,15 @@ Selected props defined by the package. Consult the public TypeScript declaration
 {
   children: ReactNode;
   controlledTheme?: Pick<IThemeContextValue, "theme" | "setTheme">;
+  defaultPreset?: "default" | "monokai" | "nord" | "tokyo-night" | "shadcn" | "blueprint" | "bottle" | "aubergine" | "walnut" | "signal";
   defaultTheme?: TernaryDarkMode;
   // How controls show keyboard focus: a thin neutral edge, or with `bold` the preset's coloured ring.
   focusRing?: FocusRing;
   forcedTheme?: ResolvedTheme;
+  // Overrides the saved design within this provider.
   preset?: "default" | "monokai" | "nord" | "tokyo-night" | "shadcn" | "blueprint" | "bottle" | "aubergine" | "walnut" | "signal";
+  // Defaults to the color mode storage key with a `-preset` suffix.
+  presetStorageKey?: string;
   storageKey?: string;
 }
 ```
@@ -100,19 +104,6 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     globals: { preset: "tokyo-night", theme: "dark" },
-    render: function Example() {
-        const { resolvedTheme } = useTheme();
-        const [preset, setPreset] = useState<ThemePreset>("tokyo-night");
-        return (<ThemeProvider preset={preset} forcedTheme={resolvedTheme}>
-        <Field className="max-w-64 p-4">
-          <FieldLabel htmlFor="preset">Theme</FieldLabel>
-          <OptionSelect id="preset" width="full" options={THEME_PRESETS} value={preset} onValueChange={(value) => {
-                const next = THEME_PRESETS.find((option) => option.value === value);
-                if (next)
-                    setPreset(next.value);
-            }}/>
-        </Field>
-      </ThemeProvider>);
-    }
+    render: () => <DesignPicker />
 }
 ```

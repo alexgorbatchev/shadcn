@@ -29,7 +29,7 @@ For programmatic access to the published version, look up a public export in the
 # How it Really Works
 
 1. The stylesheet supplies semantic tokens and base body styling. Your Tailwind build scans the installed package to generate component utilities. Font loading is optional; importing `fonts.css` serves JetBrains Mono through your app's asset pipeline.
-2. Theme preference persists in browser local storage, and system mode follows the operating system color preference. The theme provider sets `data-theme` and `color-scheme` on the document root, so dialogs and menus share that palette. Use one provider per document. Density also follows components into their portals. A popup's `density` prop also reaches the popups opened from inside it. Any other component's `density` prop overrides its own presentation; nest a `DensityProvider` to change a subtree and its popups together. A provider declares every density token, so its subtree keeps its density whatever an ancestor or a host page declares. It renders a `div` by default; pass `render`, such as `render={<section aria-label="Tools" className="flex gap-2" />}`, to make your own element the density root instead of adding a wrapper. `useTheme()` throws outside `ThemeProvider`.
+2. The design preset and color mode persist in browser local storage, and system mode follows the operating system color preference. The theme provider sets `data-theme` and `color-scheme` on the document root, so dialogs and menus share that palette. Use one provider per document. Density also follows components into their portals. A popup's `density` prop also reaches the popups opened from inside it. Any other component's `density` prop overrides its own presentation; nest a `DensityProvider` to change a subtree and its popups together. A provider declares every density token, so its subtree keeps its density whatever an ancestor or a host page declares. It renders a `div` by default; pass `render`, such as `render={<section aria-label="Tools" className="flex gap-2" />}`, to make your own element the density root instead of adding a wrapper. `useTheme()` throws outside `ThemeProvider`.
 3. Storybook's Theme and Density toolbars change the component examples. Docs backgrounds and example frames follow the selected palette; the preview starts in dark mode with comfortable density.
 
 # Prerequisites
@@ -271,22 +271,24 @@ An independent production Vite consumer installed from the archive verifies RTL 
 
 # Configuration
 
-| Option                          | Type                                                 | Default                         | Description                                                                         |
-| :------------------------------ | :--------------------------------------------------- | :------------------------------ | :---------------------------------------------------------------------------------- |
-| `ThemeProvider.defaultTheme`    | `"light" \| "dark" \| "system"`                      | `"system"`                      | Initial preference when storage has no saved value.                                 |
-| `ThemeProvider.storageKey`      | `string`                                             | `"shadcn-alexgorbatchev-theme"` | Local storage key for the preference.                                               |
-| `ThemeProvider.forcedTheme`     | `"light" \| "dark"`                                  | unset                           | Overrides the displayed palette without changing the saved preference.              |
-| `ThemeProvider.preset`          | `ThemePreset`, one of the names below                | `"default"`                     | Document-wide design preset, independent of color mode and density.                 |
-| `ThemeProvider.focusRing`       | `"quiet"`, `"bold"`                                  | `"quiet"`                       | Keyboard focus on controls: a thin neutral edge, or the preset's 2px coloured ring. |
-| `DensityProvider.density`       | `"compact" \| "comfortable" \| "desktop" \| "touch"` | `"comfortable"`                 | Density for descendants and their portals.                                          |
-| `DensityProvider.touchOnMobile` | `boolean`                                            | `false`                         | Selects touch density below 48rem or when the primary pointer is coarse.            |
-| Component `density`             | `"compact" \| "comfortable" \| "desktop" \| "touch"` | inherited                       | Local override on styled components that expose the prop.                           |
+| Option                           | Type                                                 | Default                         | Description                                                                         |
+| :------------------------------- | :--------------------------------------------------- | :------------------------------ | :---------------------------------------------------------------------------------- |
+| `ThemeProvider.defaultTheme`     | `"light" \| "dark" \| "system"`                      | `"system"`                      | Initial preference when storage has no saved value.                                 |
+| `ThemeProvider.storageKey`       | `string`                                             | `"shadcn-alexgorbatchev-theme"` | Local storage key for the preference.                                               |
+| `ThemeProvider.forcedTheme`      | `"light" \| "dark"`                                  | unset                           | Overrides the displayed palette without changing the saved preference.              |
+| `ThemeProvider.preset`           | `ThemePreset`, one of the names below                | unset                           | Explicit design preset for the document.                                            |
+| `ThemeProvider.defaultPreset`    | `ThemePreset`                                        | `"default"`                     | Initial design preset when storage has no valid choice.                             |
+| `ThemeProvider.presetStorageKey` | `string`                                             | `${storageKey}-preset`          | Local storage key for the design preset.                                            |
+| `ThemeProvider.focusRing`        | `"quiet"`, `"bold"`                                  | `"quiet"`                       | Keyboard focus on controls: a thin neutral edge, or the preset's 2px coloured ring. |
+| `DensityProvider.density`        | `"compact" \| "comfortable" \| "desktop" \| "touch"` | `"comfortable"`                 | Density for descendants and their portals.                                          |
+| `DensityProvider.touchOnMobile`  | `boolean`                                            | `false`                         | Selects touch density below 48rem or when the primary pointer is coarse.            |
+| Component `density`              | `"compact" \| "comfortable" \| "desktop" \| "touch"` | inherited                       | Local override on styled components that expose the prop.                           |
 
 Use `<DensityProvider touchOnMobile>` to select touch density on phones while using comfortable density on wider screens with a fine pointer. Touch uses 16px input text and draws standard controls 38px tall, and each control accepts taps in an area of at least 44px by 44px around its drawn box. Controls that touch each other, such as those in a `ButtonGroup`, a `ToggleGroup`, or a horizontal tab list, extend that area above and below only, so none takes taps from its neighbour. The area also extends past the end edge of the screen for a control placed flush against it, which lets the page scroll sideways by a few pixels: keep at least 3px of padding beside such a control, or set `overflow-x: clip` on the app's root element. Rows of menus, selects, vertical tab lists, and calendars are drawn at 44px.
 
 Use `<DensityProvider density="desktop" touchOnMobile>` for 17px base text, 15px control labels, and 34px standard controls on wider screens with a fine pointer.
 
-`useTheme()` returns `theme`, `resolvedTheme`, `setTheme`, and `preset`. Call `setTheme("light")`, `setTheme("dark")`, or `setTheme("system")` from a component inside the provider. `ThemeToggle` is a ready control for it: a light, dark and system choice shown as icons, or as text with `display="label"`; `size`, `layout` and `spacing` work as on `ToggleGroup`.
+`useTheme()` returns `theme`, `resolvedTheme`, `setTheme`, `preset`, and `setPreset`. Call `setTheme("light")`, `setTheme("dark")`, or `setTheme("system")` from a component inside the provider. `ThemeToggle` is a ready control for it: a light, dark and system choice shown as icons, or as text with `display="label"`; `size`, `layout` and `spacing` work as on `ToggleGroup`.
 
 Choose a theme by name with the `preset` prop. Every preset ships in `theme.css`, so switching needs no other import, and every one supports light, dark, and system modes, including portaled content:
 
@@ -314,26 +316,31 @@ Presets other than `shadcn` change colors only and keep the default font and cor
 `THEME_PRESETS` lists the presets as `{ value, label }` options for a picker, and `ThemePreset` is the type of their names:
 
 ```tsx
-import { OptionSelect, THEME_PRESETS, ThemeProvider, type ThemePreset } from "@alexgorbatchev/shadcn";
+import { OptionSelect, THEME_PRESETS, ThemeProvider, useTheme } from "@alexgorbatchev/shadcn";
 
-const [preset, setPreset] = useState<ThemePreset>("nord");
+function DesignPicker() {
+  const { preset, setPreset } = useTheme();
+  return (
+    <OptionSelect
+      aria-label="Design preset"
+      options={THEME_PRESETS}
+      value={preset}
+      onValueChange={(value) => {
+        const next = THEME_PRESETS.find((option) => option.value === value);
+        if (next) setPreset(next.value);
+      }}
+    />
+  );
+}
 
-<ThemeProvider preset={preset}>
-  <OptionSelect
-    aria-label="Theme"
-    options={THEME_PRESETS}
-    value={preset}
-    onValueChange={(value) => {
-      const next = THEME_PRESETS.find((option) => option.value === value);
-      if (next) setPreset(next.value);
-    }}
-  />
+<ThemeProvider defaultPreset="nord">
+  <DesignPicker />
 </ThemeProvider>;
 ```
 
-Use `<ThemeProvider preset="shadcn" defaultTheme="system">` for the [default shadcn Neutral palette](https://ui.shadcn.com/docs/theming), system sans-serif text, and its rounded corner scale. Omit `preset` or set `preset="default"` to use monospace text and sharp corners. The Neutral preset follows upstream's token values with one exception: its light focus ring is `oklch(0.556 0 0)` instead of upstream's `oklch(0.708 0 0)`, because upstream's measures about 2.6:1 on white and a focus indicator needs at least 3:1 (WCAG 2.2 SC 1.4.11). Code retains the monospace font. Density, component composition, and package-specific status colors do not change with the `shadcn` preset.
+Use `<ThemeProvider preset="shadcn" defaultTheme="system">` for the [default shadcn Neutral palette](https://ui.shadcn.com/docs/theming), system sans-serif text, and its rounded corner scale. Use `preset="default"` to force the monospace design with sharp corners. The Neutral preset follows upstream's token values with one exception: its light focus ring is `oklch(0.556 0 0)` instead of upstream's `oklch(0.708 0 0)`, because upstream's measures about 2.6:1 on white and a focus indicator needs at least 3:1 (WCAG 2.2 SC 1.4.11). Code retains the monospace font. Density, component composition, and package-specific status colors do not change with the `shadcn` preset.
 
-The preset is controlled by the prop; changing it updates the document without changing the saved color-mode preference. Persist that prop in your application if needed. Storybook exposes the same choice in its **Design** toolbar. For a page styled before React mounts, set `data-theme-preset` to the preset's name and `data-theme="light"` or `"dark"` on `<html>` to match the provider, and `data-focus-ring="bold"` if you opt in to the bold focus ring.
+The provider saves changes from `setPreset` and `setTheme` in separate local storage entries. An explicit `preset` prop takes precedence over the saved preset and disables writes from `setPreset`. An explicit `controlledTheme` delegates color-mode state to the caller. Storybook’s **Design** and **Theme** toolbar choices are stored in the URL. For a page styled before React mounts, set `data-theme-preset` to the preset's name and `data-theme="light"` or `"dark"` on `<html>` to match the provider, and `data-focus-ring="bold"` if you opt in to the bold focus ring.
 
 Override tokens after the theme imports. This example uses the existing success palette as the primary accent:
 

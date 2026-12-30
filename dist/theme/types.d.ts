@@ -7,6 +7,7 @@ export type ThemePreset = (typeof THEME_PRESETS)[number]["value"];
 export type FocusRing = "quiet" | "bold";
 export interface IThemeContextValue {
     preset: ThemePreset;
+    setPreset: (preset: ThemePreset) => void;
     theme: ThemeMode;
     resolvedTheme: ResolvedTheme;
     setTheme: (theme: ThemeMode) => void;

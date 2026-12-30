@@ -8,13 +8,13 @@ Source: src/components/stories/providers/ThemeToggle.stories.tsx
 ## Public imports
 
 ```tsx
-import { ThemeProvider, ThemeToggle, Text, useTheme, type ThemeMode } from "@alexgorbatchev/shadcn";
+import { ThemeToggle, Text, useTheme } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
-import { useState, type ReactElement } from "react";
+import type { ReactElement } from "react";
 ```
 
 ## Component props
@@ -47,13 +47,10 @@ ThemeToggle
 
 ```tsx
 function Example(args): ReactElement {
-    const [theme, setTheme] = useState<ThemeMode>("dark");
-    return (<ThemeProvider controlledTheme={{ theme, setTheme }}>
-        <div className="flex w-80 flex-col gap-3">
-          <ThemeToggle {...args}/>
-          <ThemeStatus />
-        </div>
-      </ThemeProvider>);
+    return (<div className="flex w-80 flex-col gap-3">
+        <ThemeToggle {...args}/>
+        <ThemeStatus />
+      </div>);
 }
 ```
 
