@@ -1,6 +1,7 @@
-import { expect, onTestFinished, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { expect, onTestFinished, test, vi } from "@alexgorbatchev/bun-browser-test/runtime";
 import { page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { render } from "@alexgorbatchev/bun-browser-test/react";
+import { AnalyticsProvider } from "../analytics/index.js";
 import { ThemeMenu } from "../ThemeMenu";
 import { ThemeProvider } from "../ThemeProvider";
 import "../../../.storybook/preview.css";
@@ -71,4 +72,24 @@ test("the menu with every preset lies wholly inside a phone viewport without scr
   expect(rect.bottom).toBeLessThanOrEqual(844);
   expect(rect.right).toBeLessThanOrEqual(390);
   expect(element.scrollHeight).toBeLessThanOrEqual(element.clientHeight);
+});
+
+test("a named menu reports opening, the mode choice and the design choice under their own names", async () => {
+  clearStorage();
+  onTestFinished(clearStorage);
+  await page.viewport(1280, 800);
+  const track = vi.fn();
+  const screen = await render(
+    <AnalyticsProvider transport={{ track }}>
+      <ThemeProvider storageKey={storageKey} defaultTheme="light">
+        <ThemeMenu presets analytics={{ id: "theme" }} />
+      </ThemeProvider>
+    </AnalyticsProvider>,
+  );
+  await userEvent.click(screen.getByRole("button", { name: "Color theme" }));
+  await userEvent.click(page.getByRole("menuitemradio", { name: "Dark" }));
+  await userEvent.click(page.getByRole("menuitemradio", { name: "Nord" }));
+  await expect
+    .poll(() => track.mock.calls.map(([event]) => `${event.name} ${event.id}`))
+    .toEqual(["ui.open-request theme.open", "ui.change-request theme.mode", "ui.change-request theme.preset"]);
 });

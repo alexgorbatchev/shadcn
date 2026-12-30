@@ -1,5 +1,6 @@
 "use client";
 import type { ComponentProps, ReactElement, ReactNode } from "react";
+import type { IAnalyticsOptions, IAnalyticsProps } from "../analytics/types.js";
 import type { IDensityProps } from "../density/types.js";
 import { useTheme } from "../hooks/useTheme.js";
 import type { MenuPopupProps } from "../menu/types.js";
@@ -18,6 +19,7 @@ import {
 import { THEME_MODE_CHOICES } from "./themeModeChoices.js";
 
 type ThemeMenuProps = IDensityProps &
+  IAnalyticsProps &
   Pick<MenuPopupProps, "side" | "align" | "sideOffset" | "alignOffset"> & {
     /** Adds a second group that chooses the design preset from `THEME_PRESETS`. */
     presets?: boolean;
@@ -35,6 +37,15 @@ type ThemeMenuProps = IDensityProps &
     "data-testid"?: string;
   };
 
+/** The same feature name with a suffix, so the open, mode and design events of one menu stay distinguishable. */
+function named(
+  analytics: IAnalyticsOptions | false | undefined,
+  suffix: string,
+): IAnalyticsOptions | false | undefined {
+  if (!analytics) return analytics;
+  return { ...analytics, id: analytics.id === undefined ? undefined : `${analytics.id}.${suffix}` };
+}
+
 /**
  * Opens a menu that chooses the light, dark or system color theme of the surrounding `ThemeProvider` and, with
  * `presets`, its design preset. The provider saves both choices.
@@ -47,6 +58,7 @@ function ThemeMenu({
   "aria-label": ariaLabel,
   "data-testid": testId,
   density,
+  analytics,
   align = "end",
   side,
   sideOffset,
@@ -55,11 +67,20 @@ function ThemeMenu({
   const { theme, setTheme, preset, setPreset } = useTheme();
   const Current = THEME_MODE_CHOICES.find(({ mode }) => mode === theme)?.Icon ?? THEME_MODE_CHOICES[0].Icon;
   return (
-    <DropdownMenu>
+    <DropdownMenu analytics={named(analytics, "open")}>
       <DropdownMenuTrigger
         data-testid={testId}
         aria-label={ariaLabel ?? (children === undefined && label === undefined ? "Color theme" : undefined)}
-        render={trigger ?? <Button variant="ghost" size={label === undefined ? "icon" : "default"} density={density} />}
+        render={
+          trigger ?? (
+            <Button
+              variant="ghost"
+              size={label === undefined ? "icon" : "default"}
+              density={density}
+              analytics={false}
+            />
+          )
+        }
       >
         {children ?? (
           <>
@@ -78,6 +99,7 @@ function ThemeMenu({
         <DropdownMenuGroup>
           <DropdownMenuLabel>Color theme</DropdownMenuLabel>
           <DropdownMenuRadioGroup
+            analytics={named(analytics, "mode")}
             value={theme}
             onValueChange={(value) => {
               const choice = THEME_MODE_CHOICES.find(({ mode }) => mode === value);
@@ -98,6 +120,7 @@ function ThemeMenu({
             <DropdownMenuGroup>
               <DropdownMenuLabel>Design</DropdownMenuLabel>
               <DropdownMenuRadioGroup
+                analytics={named(analytics, "preset")}
                 value={preset}
                 onValueChange={(value) => {
                   const choice = THEME_PRESETS.find((option) => option.value === value);
