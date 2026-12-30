@@ -659,6 +659,50 @@ export const InteractiveCurrent: Story = {
   },
 };
 
+/** A current flush row uses a 3 px leading accent bar and primary tint without shifting its text column. */
+export const FlushCurrent: Story = {
+  render: function Render() {
+    const [current, setCurrent] = useState("first");
+    return (
+      <ItemGroup aria-label="Reports">
+        {(["first", "second"] as const).map((id) => (
+          <div key={id} role="listitem">
+            <Item
+              size="xs"
+              variant="flush"
+              aria-current={current === id ? "true" : undefined}
+              render={<button type="button" onClick={() => setCurrent(id)} />}
+            >
+              <ItemContent>
+                <ItemTitle>{id === "first" ? "First report" : "Second report"}</ItemTitle>
+                <ItemDescription>ink-wall · just now</ItemDescription>
+              </ItemContent>
+            </Item>
+          </div>
+        ))}
+      </ItemGroup>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const first = canvas.getByRole("button", { name: /First report/ });
+    const second = canvas.getByRole("button", { name: /Second report/ });
+    await expect(first).toHaveAttribute("aria-current", "true");
+    const firstStyle = getComputedStyle(first);
+    const secondStyle = getComputedStyle(second);
+    await expect(firstStyle.borderLeftWidth).toBe("3px");
+    await expect(secondStyle.borderLeftWidth).toBe("3px");
+    await expect(firstStyle.borderLeftColor).not.toBe(secondStyle.borderLeftColor);
+    await expect(firstStyle.backgroundColor).not.toBe(secondStyle.backgroundColor);
+    const firstLeft = canvas.getByText("First report").getBoundingClientRect().left;
+    const secondLeft = canvas.getByText("Second report").getBoundingClientRect().left;
+    await expect(Math.abs(firstLeft - secondLeft)).toBeLessThanOrEqual(0.5);
+    await userEvent.click(second);
+    await expect(second).toHaveAttribute("aria-current", "true");
+    await expect(first).not.toHaveAttribute("aria-current");
+  },
+};
+
 /** A wrapped title in a button row starts every line at the row's start edge, as in a non-interactive row. */
 export const InteractiveWrappedTitle: Story = {
   render: () => (

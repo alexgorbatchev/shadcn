@@ -48,7 +48,7 @@ const itemVariants = cva(
         outline: "border-border has-data-[slot=item-link]:border-input [&:is(a,button)]:border-input",
         muted: "border-transparent bg-muted/50",
         flush:
-          "rounded-none border-y-0 border-e-0 border-s-2 border-s-transparent aria-[current=true]:border-y-0 aria-[current=true]:border-e-0 aria-[current=true]:border-s-primary aria-[current=true]:bg-muted/60",
+          "rounded-none border-y-0 border-e-0 border-s-[3px] border-s-transparent aria-[current=true]:border-y-0 aria-[current=true]:border-e-0 aria-[current=true]:border-s-primary aria-[current=true]:bg-primary/10 [&:is(a,button)[aria-current=true]]:hover:bg-primary/10 has-[[data-slot=item-link]:hover]:aria-[current=true]:bg-primary/10",
       },
       size: {
         default: "gap-panel p-panel",
@@ -60,7 +60,7 @@ const itemVariants = cva(
       {
         variant: "flush",
         size: "xs",
-        className: "ps-2.5 pe-3 py-2",
+        className: "ps-[9px] pe-3 py-2",
       },
     ],
     defaultVariants: {
