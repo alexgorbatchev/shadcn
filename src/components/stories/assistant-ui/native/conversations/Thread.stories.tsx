@@ -199,7 +199,7 @@ export const OpensAtLatestMessage: Story = {
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
     const viewport = canvasElement.querySelector<HTMLElement>('[data-slot="aui_thread-viewport"]');
-    if (!viewport) throw new Error("The thread has no viewport");
+    if (!viewport) throw new globalThis.Error("The thread has no viewport");
     const fromEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop;
     // Off-screen replies gain their real height only as they render, so wait past the last of those changes.
     await new Promise((resolve) => setTimeout(resolve, 1_000));
