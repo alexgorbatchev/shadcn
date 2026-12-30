@@ -187,10 +187,10 @@ test("a flush row drops its outer box and uses a left accent bar when current", 
   expect(idle.borderTopWidth).toBe("0px");
   expect(idle.borderRightWidth).toBe("0px");
   expect(idle.borderBottomWidth).toBe("0px");
-  expect(idle.borderLeftWidth).toBe("2px");
+  expect(idle.borderLeftWidth).toBe("3px");
   expect(active.borderTopWidth).toBe("0px");
   expect(active.borderRightWidth).toBe("0px");
   expect(active.borderBottomWidth).toBe("0px");
-  expect(active.borderLeftWidth).toBe("2px");
+  expect(active.borderLeftWidth).toBe("3px");
   expect(active.borderLeftColor).toBe(tokenColour("--primary"));
 });
