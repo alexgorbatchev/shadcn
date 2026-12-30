@@ -48,6 +48,12 @@ export const Densities: Story = {
     }
   },
 };
+export const FullName: Story = {
+  args: { name: "Alex Morgan" },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByText("AM")).toBeVisible();
+  },
+};
 export const NameOnly: Story = {
   args: { email: undefined },
   play: async ({ canvasElement, userEvent }) => {

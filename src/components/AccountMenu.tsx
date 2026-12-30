@@ -11,6 +11,7 @@ import {
 } from "./DropdownMenu.js";
 import { Button } from "./Button.js";
 import { Avatar, AvatarImage, AvatarFallback } from "./Avatar.js";
+import { getInitials } from "../utils/getInitials.js";
 type AccountAction = "profile" | "settings" | "sign-out";
 type AccountMenuProps = IDensityProps & {
   name: string;
@@ -36,7 +37,7 @@ function AccountMenu({ name, email, image, onAction, density }: AccountMenuProps
           <AvatarImage src={image} alt="" />
           {/* The button takes the avatar's own fill while it is pointed at or open, so the avatar changes places with it. */}
           <AvatarFallback className="group-hover/button:bg-background group-aria-expanded/button:bg-background">
-            {name.slice(0, 2).toUpperCase()}
+            {getInitials(name)}
           </AvatarFallback>
         </Avatar>
         <span className="group-data-[collapsible=icon]:hidden">{name}</span>
