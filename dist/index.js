@@ -53,6 +53,7 @@ import {
   ThemeProvider2,
   useReducedMotion2,
   ThemeToggle2,
+  ThemeMenu2,
   Heading2,
   Stack2,
   UsageLimitPanel2,
@@ -221,7 +222,7 @@ import {
   formatDuration2,
   formatBytes2,
   SelectionAction2
-} from "./chunk-j892h593.js";
+} from "./chunk-16v8xgb7.js";
 import {
   useCopy2,
   CopyButton2
@@ -1040,6 +1041,7 @@ export {
   TagInput2 as TagInput,
   Text2 as Text,
   Textarea2 as Textarea,
+  ThemeMenu2 as ThemeMenu,
   ThemeProvider2 as ThemeProvider,
   ThemeToggle2 as ThemeToggle,
   Toast2 as Toast,

@@ -290,6 +290,23 @@ Use `<DensityProvider density="desktop" touchOnMobile>` for 17px base text, 15px
 
 `useTheme()` returns `theme`, `resolvedTheme`, `setTheme`, `preset`, and `setPreset`. Call `setTheme("light")`, `setTheme("dark")`, or `setTheme("system")` from a component inside the provider. `ThemeToggle` is a ready control for it: a light, dark and system choice shown as icons, or as text with `display="label"`; `size`, `layout` and `spacing` work as on `ToggleGroup`.
 
+`ThemeMenu` is the same choice in a dropdown menu, for a header, a sidebar footer or anywhere a three-way control takes too much room. It lists Light, Dark and System as a radio group and, with `presets`, the design presets from `THEME_PRESETS` as a second one; `ThemeProvider` saves both. Its trigger is a ghost icon button that shows the chosen mode. Pass `trigger` to supply your own element, such as a `Button` or a `SidebarMenuButton`, and `children` for what it shows; `side`, `align` (default `end`) and their offsets place the menu, and `density` sets the density of the trigger and the menu.
+
+```tsx
+import { Button, SidebarMenuButton, ThemeMenu } from "@alexgorbatchev/shadcn";
+import { PaletteIcon } from "lucide-react";
+
+<ThemeMenu presets />;
+<ThemeMenu presets trigger={<Button variant="outline" />}>
+  <PaletteIcon data-icon="inline-start" />
+  Appearance
+</ThemeMenu>;
+<ThemeMenu trigger={<SidebarMenuButton />} side="top" align="start">
+  <PaletteIcon />
+  <span>Theme</span>
+</ThemeMenu>;
+```
+
 Choose a theme by name with the `preset` prop. Every preset ships in `theme.css`, so switching needs no other import, and every one supports light, dark, and system modes, including portaled content:
 
 ```tsx
@@ -478,7 +495,7 @@ The npm package includes the same index at `llms.txt` in its root and its linked
 | Overlays                 | AlertDialog, ContextMenu, Dialog, Drawer, DropdownMenu, HoverCard, Popover, Sheet, Tooltip                                                                                                                                              |
 | Loading                  | Fade, LoadState, Progress, Skeleton, Spinner                                                                                                                                                                                            |
 | Conversations            | Attachment, Bubble, Marker, Message, MessageScroller                                                                                                                                                                                    |
-| App configuration        | DensityProvider, DirectionProvider, ThemeProvider, ThemeToggle                                                                                                                                                                          |
+| App configuration        | DensityProvider, DirectionProvider, ThemeMenu, ThemeProvider, ThemeToggle                                                                                                                                                               |
 
 Use the composed parts exported from the package root, such as `DialogTrigger`, `DialogContent`, and `DialogTitle`. Storybook provides working compositions, variants, disabled states, and action callbacks. The local preview starts with `just storybook` and binds to `127.0.0.1:6006`.
 

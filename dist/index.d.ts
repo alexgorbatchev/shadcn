@@ -74,6 +74,8 @@ export { useMediaQuery } from "./hooks/useMediaQuery.js";
 export { useReducedMotion } from "./hooks/useReducedMotion.js";
 export { ThemeToggle } from "./components/ThemeToggle.js";
 export type { ThemeToggleProps } from "./components/ThemeToggle.js";
+export { ThemeMenu } from "./components/ThemeMenu.js";
+export type { ThemeMenuProps } from "./components/ThemeMenu.js";
 export { THEME_PRESETS } from "./theme/constants.js";
 export type { FocusRing, ThemeMode, ResolvedTheme, ThemePreset, IThemeContextValue } from "./theme/types.js";
 export { useComboboxAnchor } from "./hooks/useComboboxAnchor.js";
