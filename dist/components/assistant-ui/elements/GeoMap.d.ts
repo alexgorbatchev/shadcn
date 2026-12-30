@@ -1,3 +1,4 @@
+import { type GeoMapLine } from "../utils/geoMap.js";
 import type { JSX, ReactNode } from "react";
 import type { ComponentProps } from "react";
 export interface IGeoMapPlace {
@@ -27,13 +28,22 @@ export interface IGeoMapRoute {
     id: string;
     points: readonly (readonly [lat: number, lng: number])[];
     label?: string | undefined;
+    /** How the line is drawn, so that kinds of routes differ without color; `solid` by default. */
+    line?: GeoMapLine | undefined;
+}
+/** One kind of line in the legend, such as a dotted line for walks. */
+export interface IGeoMapLegendEntry {
+    line: GeoMapLine;
+    label: string;
 }
 export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "onSelect" | "className" | "style"> {
     places: readonly IGeoMapPlace[];
     routes?: readonly IGeoMapRoute[] | undefined;
     /** Geographic radius overlays, in meters; the initial view includes their full bounds. */
     circles?: readonly IGeoMapCircle[] | undefined;
-    /** Places the initial view fits, such as a day's stops without a distant start; everything by default. */
+    /** Says what each kind of line stands for, below the map. */
+    legend?: readonly IGeoMapLegendEntry[] | undefined;
+    /** Places and routes the initial view fits, such as a day's stops without a distant start; everything by default. */
     focusIds?: readonly string[] | undefined;
     /** Reports the visible bounds after fitting, panning, or zooming, for viewport attribution. */
     onViewportChange?: ((viewport: IGeoMapViewport) => void) | undefined;
@@ -69,4 +79,4 @@ export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "
      */
     variant?: "default" | "embedded" | "flush";
 }
-export declare function GeoMap({ places, routes, circles, focusIds, onViewportChange, selectedId, highlightedId, selectionView, resetLabel, onReset, controls, onSelect, theme, tileUrl, attribution, height, showPlaces, variant, ...props }: IGeoMapProps): JSX.Element;
+export declare function GeoMap({ places, routes, circles, legend, focusIds, onViewportChange, selectedId, highlightedId, selectionView, resetLabel, onReset, controls, onSelect, theme, tileUrl, attribution, height, showPlaces, variant, ...props }: IGeoMapProps): JSX.Element;

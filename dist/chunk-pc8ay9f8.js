@@ -23,6 +23,15 @@ import {
 import { MinusIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
 
 // src/components/assistant-ui/utils/geoMap.ts
+var LINE_STROKES = {
+  solid: { weight: 2 },
+  dashed: { weight: 3, dashArray: "10 6", lineCap: "butt" },
+  dotted: { weight: 4, dashArray: "0 8", lineCap: "round" },
+  "dash-dot": { weight: 3, dashArray: "10 5 2 5", lineCap: "butt" }
+};
+function lineStroke(line = "solid") {
+  return LINE_STROKES[line];
+}
 function isCoordinate(lat, lng) {
   return Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
 }
@@ -49,9 +58,44 @@ function markerIcon(leaflet, { selected, highlighted, text }) {
   });
 }
 
+// src/components/assistant-ui/elements/GeoMapLineSample.tsx
+import { jsx, jsxs } from "react/jsx-runtime";
+function GeoMapLineSample({ line }) {
+  const { weight, dashArray, lineCap } = lineStroke(line);
+  const ends = { x1: 4, x2: 36, y1: 4, y2: 4 };
+  return /* @__PURE__ */ jsxs("svg", {
+    "aria-hidden": "true",
+    "data-line": line,
+    viewBox: "0 0 40 8",
+    className: "h-2 w-10 shrink-0",
+    fill: "none",
+    children: [
+      /* @__PURE__ */ jsx("line", {
+        ...ends,
+        stroke: "black",
+        strokeWidth: 6,
+        strokeLinecap: "round"
+      }),
+      /* @__PURE__ */ jsx("line", {
+        ...ends,
+        stroke: "white",
+        strokeWidth: 4,
+        strokeLinecap: "round"
+      }),
+      /* @__PURE__ */ jsx("line", {
+        ...ends,
+        stroke: "var(--primary)",
+        strokeWidth: weight,
+        strokeDasharray: dashArray,
+        strokeLinecap: lineCap
+      })
+    ]
+  });
+}
+
 // src/components/assistant-ui/elements/GeoMap.tsx
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { jsx, jsxs } from "react/jsx-runtime";
+import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
 var DETAIL_ZOOM = 15;
 var CONTROL_FRAME = "rounded-sm ring-1 ring-foreground outline-1 outline-offset-1 outline-background";
 var DEFAULT_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
@@ -71,6 +115,7 @@ function GeoMap2({
   places,
   routes,
   circles,
+  legend,
   focusIds,
   onViewportChange,
   selectedId,
@@ -106,17 +151,20 @@ function GeoMap2({
   const [zoomLimits, setZoomLimits] = useState({ canZoomIn: true, canZoomOut: true });
   const mapContent = useMemo(() => {
     const validPlaces = places.filter((place) => isCoordinate(place.lat, place.lng));
-    const focusPoints = validPlaces.filter((place) => focusIds?.includes(place.id)).map((place) => [place.lat, place.lng]);
     const routePoints = [];
     const validRoutes = routes?.map((route) => {
       const points = route.points.filter(([lat, lng]) => isCoordinate(lat, lng)).map(([lat, lng]) => [lat, lng]);
       routePoints.push(...points);
       return { ...route, points };
     }).filter((route) => route.points.length > 1) ?? [];
+    const focusPoints = [
+      ...validPlaces.filter((place) => focusIds?.includes(place.id)).map((place) => [place.lat, place.lng]),
+      ...validRoutes.filter((route) => focusIds?.includes(route.id)).flatMap((route) => route.points)
+    ];
     return {
       signature: JSON.stringify([
         places.map((place) => [place.id, place.lat, place.lng, place.label, place.description, place.marker]),
-        routes?.map((route) => [route.id, route.points, route.label]) ?? [],
+        routes?.map((route) => [route.id, route.points, route.label, route.line]) ?? [],
         circles?.map((circle) => [circle.id, circle.lat, circle.lng, circle.radiusMeters, circle.label]) ?? [],
         focusIds ?? []
       ]),
@@ -316,7 +364,7 @@ function GeoMap2({
       leaflet.polyline(route.points, { color: "white", weight: 4, interactive: false }).addTo(layer);
       const polyline = leaflet.polyline(route.points, {
         color: "var(--primary)",
-        weight: 2
+        ...lineStroke(route.line)
       }).addTo(layer);
       if (route.label) {
         const label = document.createElement("span");
@@ -355,12 +403,12 @@ function GeoMap2({
     }
   }, [activeId, highlightedId, contentSignature, mapReady]);
   const isFill = height === "fill";
-  const placeList = /* @__PURE__ */ jsx("ol", {
+  const placeList = /* @__PURE__ */ jsx2("ol", {
     className: cn2("flex flex-col gap-0.5", isFill && "p-0.5 pe-3"),
     children: validPlaces.map((place) => {
       const selected = place.id === activeId;
-      return /* @__PURE__ */ jsx("li", {
-        children: /* @__PURE__ */ jsx(Button2, {
+      return /* @__PURE__ */ jsx2("li", {
+        children: /* @__PURE__ */ jsx2(Button2, {
           variant: "ghost",
           align: "start",
           size: "content",
@@ -369,28 +417,28 @@ function GeoMap2({
           type: "button",
           "aria-current": selected || undefined,
           onClick: () => selectPlace(place),
-          children: /* @__PURE__ */ jsxs("span", {
+          children: /* @__PURE__ */ jsxs2("span", {
             className: "flex w-full min-w-0 items-baseline gap-2",
             children: [
-              selected && /* @__PURE__ */ jsx("span", {
+              selected && /* @__PURE__ */ jsx2("span", {
                 "aria-hidden": "true",
                 "data-slot": "geo-map-selection",
                 className: "absolute inset-y-1 start-0.5 w-0.5 bg-foreground"
               }),
-              /* @__PURE__ */ jsxs("span", {
+              /* @__PURE__ */ jsxs2("span", {
                 className: "min-w-0 flex-1",
                 children: [
-                  /* @__PURE__ */ jsx("span", {
+                  /* @__PURE__ */ jsx2("span", {
                     className: "block text-base leading-5 break-words text-foreground",
                     children: place.label
                   }),
-                  place.description ? /* @__PURE__ */ jsx("span", {
+                  place.description ? /* @__PURE__ */ jsx2("span", {
                     className: "block text-sm leading-4 font-normal break-words text-muted-foreground",
                     children: place.description
                   }) : null
                 ]
               }),
-              variant === "default" ? /* @__PURE__ */ jsxs("span", {
+              variant === "default" ? /* @__PURE__ */ jsxs2("span", {
                 "data-slot": "geo-map-coordinates",
                 className: cn2(mono, "shrink-0 font-normal text-muted-foreground tabular-nums"),
                 children: [
@@ -405,17 +453,17 @@ function GeoMap2({
       }, place.id);
     })
   });
-  return /* @__PURE__ */ jsxs("div", {
+  return /* @__PURE__ */ jsxs2("div", {
     "data-testid": "GeoMap",
     "data-slot": "geo-map",
     "data-height": isFill ? "fill" : undefined,
     className: cn2(variant === "flush" ? "flex w-full flex-col" : card, "gap-2 overflow-hidden", isFill ? "h-full min-h-0" : variant === "default" && "max-w-sm"),
     ...props,
     children: [
-      /* @__PURE__ */ jsxs("div", {
+      /* @__PURE__ */ jsxs2("div", {
         className: cn2("relative isolate flex", isFill && "min-h-40 flex-1"),
         children: [
-          /* @__PURE__ */ jsx("div", {
+          /* @__PURE__ */ jsx2("div", {
             "data-slot": "assistant-map",
             "data-native-tiles": tileUrl === undefined || undefined,
             ref: containerRef,
@@ -425,18 +473,18 @@ function GeoMap2({
             style: isFill ? undefined : { height },
             "data-theme": theme,
             className: cn2(field, "relative min-w-0 flex-1 overflow-hidden rounded-md"),
-            children: !mapReady ? /* @__PURE__ */ jsx("span", {
+            children: !mapReady ? /* @__PURE__ */ jsx2("span", {
               className: "text-muted-foreground absolute inset-0 flex items-center justify-center text-sm",
               children: "Loading map"
             }) : null
           }),
-          /* @__PURE__ */ jsxs(ButtonGroup2, {
+          /* @__PURE__ */ jsxs2(ButtonGroup2, {
             ref: zoomRef,
             orientation: "vertical",
             className: cn2("absolute start-2 top-2 z-1000", CONTROL_FRAME),
             "aria-label": "Zoom",
             children: [
-              /* @__PURE__ */ jsx(Button2, {
+              /* @__PURE__ */ jsx2(Button2, {
                 type: "button",
                 variant: "outline",
                 size: "icon",
@@ -444,11 +492,11 @@ function GeoMap2({
                 focusableWhenDisabled: true,
                 disabled: !mapReady || !zoomLimits.canZoomIn,
                 onClick: () => mapRef.current?.zoomIn(),
-                children: /* @__PURE__ */ jsx(PlusIcon, {
+                children: /* @__PURE__ */ jsx2(PlusIcon, {
                   "aria-hidden": "true"
                 })
               }),
-              /* @__PURE__ */ jsx(Button2, {
+              /* @__PURE__ */ jsx2(Button2, {
                 type: "button",
                 variant: "outline",
                 size: "icon",
@@ -456,18 +504,18 @@ function GeoMap2({
                 focusableWhenDisabled: true,
                 disabled: !mapReady || !zoomLimits.canZoomOut,
                 onClick: () => mapRef.current?.zoomOut(),
-                children: /* @__PURE__ */ jsx(MinusIcon, {
+                children: /* @__PURE__ */ jsx2(MinusIcon, {
                   "aria-hidden": "true"
                 })
               })
             ]
           }),
-          /* @__PURE__ */ jsxs("div", {
+          /* @__PURE__ */ jsxs2("div", {
             className: "absolute end-2 top-2 z-1000 flex items-start gap-2",
             children: [
-              resetLabel !== undefined && hasMoved ? /* @__PURE__ */ jsx("div", {
+              resetLabel !== undefined && hasMoved ? /* @__PURE__ */ jsx2("div", {
                 className: cn2("flex", CONTROL_FRAME),
-                children: /* @__PURE__ */ jsxs(Button2, {
+                children: /* @__PURE__ */ jsxs2(Button2, {
                   type: "button",
                   variant: "outline",
                   onClick: () => {
@@ -476,7 +524,7 @@ function GeoMap2({
                     containerRef.current?.focus({ preventScroll: true });
                   },
                   children: [
-                    /* @__PURE__ */ jsx(RotateCcwIcon, {
+                    /* @__PURE__ */ jsx2(RotateCcwIcon, {
                       "aria-hidden": "true",
                       "data-icon": "inline-start"
                     }),
@@ -484,7 +532,7 @@ function GeoMap2({
                   ]
                 })
               }) : null,
-              controls ? /* @__PURE__ */ jsx("div", {
+              controls ? /* @__PURE__ */ jsx2("div", {
                 ref: controlsRef,
                 className: cn2("flex", CONTROL_FRAME),
                 children: controls
@@ -493,7 +541,21 @@ function GeoMap2({
           })
         ]
       }),
-      showPlaces && validPlaces.length > 0 && (isFill ? /* @__PURE__ */ jsx(ScrollArea2, {
+      legend && legend.length > 0 ? /* @__PURE__ */ jsx2("ul", {
+        "aria-label": "Map legend",
+        "data-slot": "geo-map-legend",
+        className: "flex flex-wrap gap-x-4 gap-y-1",
+        children: legend.map((entry) => /* @__PURE__ */ jsxs2("li", {
+          className: "flex items-center gap-2 text-sm text-muted-foreground",
+          children: [
+            /* @__PURE__ */ jsx2(GeoMapLineSample, {
+              line: entry.line
+            }),
+            entry.label
+          ]
+        }, `${entry.line}-${entry.label}`))
+      }) : null,
+      showPlaces && validPlaces.length > 0 && (isFill ? /* @__PURE__ */ jsx2(ScrollArea2, {
         className: "max-h-[40%]",
         children: placeList
       }) : placeList)

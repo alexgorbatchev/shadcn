@@ -9,8 +9,8 @@ import"../../../chunk-n55bgxnb.js";
 import"../../../chunk-qsntnxqv.js";
 import"../../../chunk-ee38q7yp.js";
 import"../../../chunk-1cfsr3k6.js";
+import"../../../chunk-pc8ay9f8.js";
 import"../../../chunk-jy57625a.js";
-import"../../../chunk-g99f345v.js";
 import"../../../chunk-503dszkb.js";
 import"../../../chunk-g9av4m22.js";
 import"../../../chunk-19yk085g.js";
@@ -22,7 +22,7 @@ import"../../../chunk-rqczag1t.js";
 import {
   styledGenerativeUILibrary2,
   GenerativeUi2
-} from "../../../chunk-2aqj05kn.js";
+} from "../../../chunk-v2djrb0w.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   GenerativeUi2 as GenerativeUi,

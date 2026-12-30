@@ -49,12 +49,14 @@ Selected props defined by the package. Consult the public TypeScript declaration
   circles?: readonly IGeoMapCircle[];
   // Controls in the map's top corner opposite the zoom buttons, such as one that opens a larger map.
   controls?: ReactNode;
-  // Places the initial view fits, such as a day's stops without a distant start; everything by default.
+  // Places and routes the initial view fits, such as a day's stops without a distant start; everything by default.
   focusIds?: readonly string[];
   // Map height in pixels, or `fill` to fill the parent's height with the place list scrolling below the map.
   height?: number | "fill";
   // A place to point out without selecting it or moving the map, such as the one hovered in a list.
   highlightedId?: string | null;
+  // Says what each kind of line stands for, below the map.
+  legend?: readonly IGeoMapLegendEntry[];
   // Runs when that button is pressed.
   onReset?: (() => void);
   onSelect?: ((id: string) => void);
@@ -166,6 +168,68 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
                 ],
             },
         ],
+    }
+}
+```
+
+### LineStyles
+
+```tsx
+{
+    args: {
+        places: [
+            { id: "start", lat: 51.51, lng: -0.16, label: "Start" },
+            { id: "station", lat: 51.51, lng: -0.13, label: "Station" },
+            { id: "park", lat: 51.53, lng: -0.13, label: "Park" },
+        ],
+        routes: [
+            {
+                id: "drive",
+                label: "Drive",
+                points: [
+                    [51.51, -0.16],
+                    [51.51, -0.13],
+                ],
+            },
+            {
+                id: "trail",
+                label: "Trail",
+                line: "dashed",
+                points: [
+                    [51.53, -0.13],
+                    [51.56, -0.13],
+                    [51.56, -0.16],
+                    [51.53, -0.13],
+                ],
+            },
+            {
+                id: "walk",
+                label: "Walk",
+                line: "dotted",
+                points: [
+                    [51.51, -0.13],
+                    [51.53, -0.13],
+                ],
+            },
+            {
+                id: "train",
+                label: "Train",
+                line: "dash-dot",
+                points: [
+                    [51.51, -0.16],
+                    [51.53, -0.13],
+                ],
+            },
+        ],
+        legend: [
+            { line: "solid", label: "Drive" },
+            { line: "dotted", label: "Walk" },
+            { line: "dashed", label: "Trail" },
+            { line: "dash-dot", label: "Train" },
+        ],
+        focusIds: ["park", "trail"],
+        showPlaces: false,
+        variant: "embedded",
     }
 }
 ```
