@@ -139,6 +139,14 @@ export { DragDropProvider } from "./components/DragDropProvider.js";
 export { DragDropPreview } from "./components/DragDropPreview.js";
 export { DragSource } from "./components/DragSource.js";
 export { DropTarget } from "./components/DropTarget.js";
+export { Reorder } from "./components/Reorder.js";
+export type { ReorderProps } from "./components/Reorder.js";
+export { ReorderHandle } from "./components/ReorderHandle.js";
+export type { ReorderHandleProps } from "./components/ReorderHandle.js";
+export { ReorderItem } from "./components/ReorderItem.js";
+export type { ReorderItemProps } from "./components/ReorderItem.js";
+export { ReorderList } from "./components/ReorderList.js";
+export type { ReorderListProps } from "./components/ReorderList.js";
 export { useDragDrop } from "./hooks/useDragDrop.js";
 export { useDragSource } from "./hooks/useDragSource.js";
 export { useDropTarget } from "./hooks/useDropTarget.js";
@@ -148,6 +156,10 @@ export type {
   IDragSource,
   IDropTargetOptions,
   IDropTarget,
+  IReorderEntry,
+  IReorderListEntry,
+  IReorderMove,
+  IReorderPlace,
 } from "./drag-drop/types.js";
 export { EmptyState } from "./components/EmptyState.js";
 export { PageMessage } from "./components/PageMessage.js";

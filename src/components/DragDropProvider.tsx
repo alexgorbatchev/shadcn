@@ -4,6 +4,11 @@ import { DragDropContext, DragDropSourceContext } from "../drag-drop/DragDropCon
 import type { IActiveDrag, IDragDropContext, IDragOver } from "../drag-drop/types.js";
 import { DragDropPreview } from "./DragDropPreview.js";
 
+/** How far the labels sit from a finger, in CSS pixels, so it does not cover them. */
+const PREVIEW_OFFSET = 16;
+/** How close the labels may come to the edge of the viewport, in CSS pixels. */
+const PREVIEW_MARGIN = 8;
+
 interface IDragDropProviderProps extends PropsWithChildren {
   maxPreviewItems?: number;
   /**
@@ -23,6 +28,7 @@ export function DragDropProvider({
   const [over, setOver] = useState<IDragOver | null>(null);
   const preview = useRef<HTMLDivElement>(null);
   const end = useCallback((): void => {
+    preview.current?.removeAttribute("style");
     setActive(null);
     setOver(null);
   }, []);
@@ -63,8 +69,25 @@ export function DragDropProvider({
     (id) => setOver((current) => (current?.id === id ? null : current)),
     [],
   );
-  const context = useMemo(() => ({ active, over, start, end, enter, leave }), [active, over, start, end, enter, leave]);
-  const sourceContext = useMemo(() => ({ active, start, end }), [active, start, end]);
+  const movePreview = useCallback<IDragDropContext["movePreview"]>((x, y) => {
+    const element = preview.current;
+    if (!element) return;
+    // A transformed ancestor, such as an open drawer, moves the origin of fixed positions away from the viewport's.
+    element.style.left = "0px";
+    element.style.top = "0px";
+    const origin = element.getBoundingClientRect();
+    const { clientWidth, clientHeight } = document.documentElement;
+    const left = Math.max(PREVIEW_MARGIN, Math.min(x + PREVIEW_OFFSET, clientWidth - PREVIEW_MARGIN - origin.width));
+    const below = y + PREVIEW_OFFSET;
+    const top = below + origin.height > clientHeight - PREVIEW_MARGIN ? y - PREVIEW_OFFSET - origin.height : below;
+    element.style.left = `${left - origin.left}px`;
+    element.style.top = `${top - origin.top}px`;
+  }, []);
+  const context = useMemo(
+    () => ({ active, over, start, end, enter, leave, movePreview }),
+    [active, over, start, end, enter, leave, movePreview],
+  );
+  const sourceContext = useMemo(() => ({ active, start, end, movePreview }), [active, start, end, movePreview]);
   return (
     <DragDropContext value={context}>
       <DragDropSourceContext value={sourceContext}>{children}</DragDropSourceContext>

@@ -1,7 +1,11 @@
-import { useEffect, useRef, type ComponentProps, type JSX, type ReactNode } from "react";
+import { useContext, useEffect, useRef, type ComponentProps, type JSX, type ReactNode } from "react";
+import { findReorderItem } from "../../../drag-drop/reorder.js";
+import { ReorderContext } from "../../../drag-drop/ReorderContext.js";
 import { AnalyticsButton } from "../../analytics/AnalyticsButton.js";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion.js";
 import { cn } from "../../../utils/cn.js";
+import { ReorderHandle } from "../../ReorderHandle.js";
+import { ReorderItem } from "../../ReorderItem.js";
 import { paper } from "./constants.js";
 import { take } from "../utils/range.js";
 export type TimelineWhen = "past" | "now" | "future";
@@ -58,8 +62,10 @@ export function Timeline({
   ...props
 }: TimelineProps): JSX.Element {
   const shown = take(events, visibleCount);
+  const reorder = useContext(ReorderContext);
+  const isReorderable = (id: string) => reorder !== null && findReorderItem(reorder.lists, id) !== undefined;
   const hasTime = shown.some((event) => event.time !== undefined);
-  const itemsRef = useRef(new Map<string, HTMLLIElement>());
+  const itemsRef = useRef(new Map<string, HTMLElement>());
   const revealedRef = useRef(reveal);
   const reducedMotion = usePrefersReducedMotion();
   useEffect(() => {
@@ -91,8 +97,10 @@ export function Timeline({
         const isSelected = event.id === selectedId;
         const isHighlighted = event.id === highlightedId;
         return (
-          <li
+          <ReorderItem
             key={event.id}
+            itemId={event.id}
+            render={<li />}
             ref={(item) => {
               if (item) itemsRef.current.set(event.id, item);
               return () => {
@@ -208,13 +216,14 @@ export function Timeline({
                   </div>
                 )}
               </div>
-              {event.actions !== undefined && (
+              {(event.actions !== undefined || isReorderable(event.id)) && (
                 <div data-slot="timeline-actions" className="flex shrink-0 items-center gap-control-gap">
+                  <ReorderHandle itemId={event.id} />
                   {event.actions}
                 </div>
               )}
             </div>
-          </li>
+          </ReorderItem>
         );
       })}
     </ol>

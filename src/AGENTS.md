@@ -14,7 +14,7 @@ Applies to components, hooks, theme stylesheets, utilities, public entry points,
 - Keep the core API explicit in `src/index.ts` and optional feature APIs in `src/components/<feature>/index.ts`. Never re-export optional features, hooks, or dependency-bearing types from the root.
 - Place components in `src/components/`, shared runtime hooks in `src/hooks/`, feature hooks in their feature folder's `hooks/`, stories in `src/components/stories/`, standalone Tailwind v4 tokens in `src/theme.css`, and optional font imports in `src/fonts.css`.
 - Keep `/command-core` free of React: its built module graph imports only `@tanstack/hotkeys`, which a package test checks. Put behavior every surface shares in `/command-core` and React parts in `/shortcuts` and `/command-palette`. Shortcuts, palette, menus, and buttons run a command only through the registry so they refuse it for the same reason.
-- Keep shared UI patterns in this package. Drag/drop sources, targets, coordination, and badge previews use public `DragDropProvider`, `DragSource`, `DropTarget`, and hooks. Native browser drag tests participate in the main coverage project; consumers supply domain validation and keyboard-accessible equivalent actions.
+- Keep shared UI patterns in this package. Drag/drop sources, targets, coordination, and badge previews use public `DragDropProvider`, `DragSource`, `DropTarget`, and hooks. Native browser drag tests participate in the main coverage project; consumers supply domain validation and keyboard-accessible equivalent actions. To put the items of vertical lists in order, use `Reorder`, `ReorderList`, `ReorderItem` and `ReorderHandle`, which add touch dragging, keys and announcements; `Timeline` supports them itself.
 
 ## Component authoring
 

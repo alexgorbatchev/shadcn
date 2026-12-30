@@ -4,9 +4,13 @@ import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { MapPinIcon, Trash2Icon } from "lucide-react";
 import { Badge } from "../../../../Badge.js";
 import { Button } from "../../../../Button.js";
+import { Reorder } from "../../../../Reorder.js";
+import { ReorderList } from "../../../../ReorderList.js";
 import { Timeline, type ITimelineReveal } from "../../../../assistant-ui/elements/Timeline.js";
 
 const removeStop = fn();
+const moveStop = fn();
+const selectStop = fn();
 
 const meta: Meta<typeof Timeline> = {
   component: Timeline,
@@ -17,7 +21,7 @@ const meta: Meta<typeof Timeline> = {
     docs: {
       description: {
         component:
-          "Timeline renders events as an ordered list. Each event has an `id`, a `title`, and optional `time`, `detail`, `meta` (such as badges), `actions` (such as a menu button), and `connector`, an annotation for the segment to the next visible event, such as travel time. `when` marks past, now (announced as the current step), or future progress; omit it for neutral entries. `visibleCount` reveals only the leading events and defaults to all of them. `fullWidth` spans the container instead of the compact card width. On a phone the time sits above the title. The time column is omitted when no visible event has a time. With `onSelect`, an event that has a `selectionLabel` is a toggle covering the whole event, while its own controls keep their action. `selectedId` marks the pressed event, `onFocusedEventChange` reports the one under the pointer or keyboard focus, and `reveal` scrolls an event into view.",
+          "Timeline renders events as an ordered list. Each event has an `id`, a `title`, and optional `time`, `detail`, `meta` (such as badges), `actions` (such as a menu button), and `connector`, an annotation for the segment to the next visible event, such as travel time. `when` marks past, now (announced as the current step), or future progress; omit it for neutral entries. `visibleCount` reveals only the leading events and defaults to all of them. `fullWidth` spans the container instead of the compact card width. On a phone the time sits above the title. The time column is omitted when no visible event has a time. With `onSelect`, an event that has a `selectionLabel` is a toggle covering the whole event, while its own controls keep their action. `selectedId` marks the pressed event, `onFocusedEventChange` reports the one under the pointer or keyboard focus, and `reveal` scrolls an event into view. Inside a `ReorderList`, events whose ids are in the `lists` of the `Reorder` around it get a handle and can be dragged into a new order; other events stay fixed.",
       },
     },
   },
@@ -276,3 +280,81 @@ export const Selectable: Story = {
 
 export const LightTheme: Story = { ...Default, globals: { theme: "light" }, play: Default.play };
 export const DarkTheme: Story = { ...Default, globals: { theme: "dark" }, play: Default.play };
+
+export const Reorderable: Story = {
+  tags: ["wide"],
+  args: {
+    fullWidth: true,
+    "aria-label": "Saturday",
+    events: [
+      { id: "home", title: "Start", detail: "Home", connector: "8 min walk" },
+      { id: "coffee", time: "10:00", title: "Coffee at the corner café", connector: "12 min walk · 0.8 km" },
+      { id: "museum", time: "11:00", title: "Modern art museum", detail: "2 h" },
+    ],
+  },
+  render: (args) => (
+    <Reorder
+      lists={[
+        {
+          id: "saturday",
+          label: "Saturday",
+          items: [
+            { id: "coffee", label: "Coffee at the corner café" },
+            { id: "museum", label: "Modern art museum" },
+          ],
+        },
+      ]}
+      onMove={moveStop}
+    >
+      <ReorderList listId="saturday">
+        <Timeline {...args} />
+      </ReorderList>
+    </Reorder>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    moveStop.mockClear();
+    await expect(canvas.getAllByRole("button").map((button) => button.getAttribute("aria-label"))).toEqual([
+      "Reorder Coffee at the corner café",
+      "Reorder Modern art museum",
+    ]);
+    canvas.getByRole("button", { name: "Reorder Modern art museum" }).focus();
+    await userEvent.keyboard(" {ArrowUp} ");
+    await expect(moveStop).toHaveBeenCalledWith({
+      itemId: "museum",
+      fromListId: "saturday",
+      listId: "saturday",
+      position: 0,
+    });
+  },
+};
+
+/** An event's handle moves it, and the rest of the event selects it. */
+export const SelectableAndReorderable: Story = {
+  ...Reorderable,
+  args: {
+    ...Reorderable.args,
+    selectedId: "coffee",
+    onSelect: selectStop,
+    events: Reorderable.args?.events?.map((event) =>
+      event.id === "home" ? event : { ...event, selectionLabel: `Select ${event.id}` },
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    moveStop.mockClear();
+    selectStop.mockClear();
+    const handle = canvas.getByRole("button", { name: "Reorder Modern art museum" });
+    const box = handle.getBoundingClientRect();
+    const hit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    await expect(handle.contains(hit)).toBe(true);
+    await userEvent.click(handle);
+    handle.focus();
+    await userEvent.keyboard(" {ArrowUp} ");
+    await expect(moveStop).toHaveBeenCalledOnce();
+    await expect(selectStop).not.toHaveBeenCalled();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Select museum" }));
+    await expect(selectStop).toHaveBeenCalledWith("museum");
+  },
+};
