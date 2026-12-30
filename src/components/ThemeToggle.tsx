@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
-import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 import { useTheme } from "../hooks/useTheme.js";
+import { THEME_MODE_CHOICES as CHOICES } from "./themeModeChoices.js";
 import { ToggleGroup, ToggleGroupItem, type ToggleGroupProps } from "./ToggleGroup.js";
 
 type ThemeToggleProps = Pick<
@@ -13,12 +13,6 @@ type ThemeToggleProps = Pick<
   "aria-label"?: string;
   "data-testid"?: string;
 };
-
-const CHOICES = [
-  { mode: "light", label: "Light", Icon: SunIcon },
-  { mode: "dark", label: "Dark", Icon: MoonIcon },
-  { mode: "system", label: "System", Icon: MonitorIcon },
-] as const;
 
 /** Chooses the light, dark or system color theme of the surrounding `ThemeProvider`. */
 function ThemeToggle({

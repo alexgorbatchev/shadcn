@@ -148,8 +148,8 @@ const preview: Preview = {
       const preset = THEME_PRESETS.find(({ value }) => value === context.globals.preset)?.value ?? DEFAULT_THEME_PRESET;
       const forcedTheme =
         context.globals.theme === "system" ? undefined : context.globals.theme === "light" ? "light" : "dark";
-      const savesPreset = context.parameters.persistTheme === "preset";
-      const savesMode = context.parameters.persistTheme === "mode";
+      const savesPreset = context.parameters.persistTheme === "preset" || context.parameters.persistTheme === "both";
+      const savesMode = context.parameters.persistTheme === "mode" || context.parameters.persistTheme === "both";
       const theme: Omit<IThemeProviderProps, "children"> = {
         preset: savesPreset ? undefined : preset,
         defaultPreset: preset,
