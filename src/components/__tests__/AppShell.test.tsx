@@ -494,6 +494,12 @@ test("pinch zoom, browser toolbars and a shell of its own height leave the shell
   expect(shellBox().height).toBe(480);
 });
 
+function topBar(): HTMLElement {
+  const bar = page.getByRole("main", { name: "Application" }).element().querySelector("header");
+  if (!bar) throw new Error("The shell has no top bar");
+  return bar;
+}
+
 function ShellWithPageHeader({ open, tabs }: { open: boolean; tabs?: readonly string[] }): ReactElement {
   return (
     <ThemeProvider forcedTheme="light">
@@ -520,7 +526,7 @@ function ShellWithPageHeader({ open, tabs }: { open: boolean; tabs?: readonly st
 test("a page's header takes the top bar in place of the shell's own, and gives it back", async () => {
   await page.viewport(412, 761);
   const screen = await render(<ShellWithPageHeader open />);
-  const bar = page.getByRole("banner").element();
+  const bar = topBar();
   const plan = page.getByRole("button", { name: "Plan" });
   await expect.element(plan).toBeVisible();
   expect(bar.contains(plan.element())).toBe(true);
@@ -540,7 +546,7 @@ test("a page's header shows the top bar on a phone whose tabs would leave it out
   await page.viewport(412, 761);
   const screen = await render(<ShellWithPageHeader open={false} tabs={["home"]} />);
   await expect.element(page.getByText("Page", { exact: true })).toBeVisible();
-  await expect.element(page.getByRole("banner")).not.toBeInTheDocument();
+  expect(getComputedStyle(topBar()).display).toBe("none");
   await screen.rerender(<ShellWithPageHeader open tabs={["home"]} />);
   await expect.element(page.getByRole("button", { name: "Plan" })).toBeVisible();
 });

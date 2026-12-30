@@ -378,7 +378,7 @@ export const PageHeaderOnPhone: Story = {
   globals: { viewport: { value: "phone", isRotated: false }, density: "touch" },
   play: async ({ canvasElement, userEvent }) => {
     const canvas = within(canvasElement);
-    const bar = canvas.getByRole("banner");
+    const bar = canvas.getByRole("main", { name: "Application" }).querySelector("header")!;
     const plan = within(bar).getByRole("button", { name: "Plan" });
     const title = within(bar).getByText("A lakeside evening with a very long name");
     // The long title gives way to the action.
