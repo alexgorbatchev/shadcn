@@ -157,6 +157,83 @@ export const RouteLabel: Story = {
     await waitFor(() => expect(canvas.queryByText("London to Paris")).not.toBeInTheDocument());
   },
 };
+/** Line styles tell kinds of routes apart without color, and the legend names them. */
+export const LineStyles: Story = {
+  args: {
+    places: [
+      { id: "start", lat: 51.51, lng: -0.16, label: "Start" },
+      { id: "station", lat: 51.51, lng: -0.13, label: "Station" },
+      { id: "park", lat: 51.53, lng: -0.13, label: "Park" },
+    ],
+    routes: [
+      {
+        id: "drive",
+        label: "Drive",
+        points: [
+          [51.51, -0.16],
+          [51.51, -0.13],
+        ],
+      },
+      {
+        id: "trail",
+        label: "Trail",
+        line: "dashed",
+        points: [
+          [51.53, -0.13],
+          [51.56, -0.13],
+          [51.56, -0.16],
+          [51.53, -0.13],
+        ],
+      },
+      {
+        id: "walk",
+        label: "Walk",
+        line: "dotted",
+        points: [
+          [51.51, -0.13],
+          [51.53, -0.13],
+        ],
+      },
+      {
+        id: "train",
+        label: "Train",
+        line: "dash-dot",
+        points: [
+          [51.51, -0.16],
+          [51.53, -0.13],
+        ],
+      },
+    ],
+    legend: [
+      { line: "solid", label: "Drive" },
+      { line: "dotted", label: "Walk" },
+      { line: "dashed", label: "Trail" },
+      { line: "dash-dot", label: "Train" },
+    ],
+    focusIds: ["park", "trail"],
+    showPlaces: false,
+    variant: "embedded",
+  },
+  play: async ({ canvasElement }) => {
+    const region = await waitForMap(canvasElement, "Map of 3 places");
+    const map = within(region);
+    const dashes = (name: string): string | null =>
+      map.getByRole("graphics-symbol", { name }).getAttribute("stroke-dasharray");
+    await map.findByRole("graphics-symbol", { name: "Train" });
+    await expect(dashes("Drive")).toBeNull();
+    // Four kinds of line, four patterns.
+    await expect(new Set(["Drive", "Walk", "Trail", "Train"].map(dashes)).size).toBe(4);
+    const legend = within(within(canvasElement).getByRole("list", { name: "Map legend" }));
+    await expect(legend.getAllByRole("listitem").map((entry) => entry.textContent)).toEqual([
+      "Drive",
+      "Walk",
+      "Trail",
+      "Train",
+    ]);
+    // The view fits the whole trail, not only the place it starts from.
+    await expectInside(map.getByRole("graphics-symbol", { name: "Trail" }), region);
+  },
+};
 export const InvalidCoordinates: Story = {
   args: {
     places: [

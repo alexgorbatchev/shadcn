@@ -2,7 +2,8 @@ import { MinusIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
 import { Button } from "../../Button.js";
 import { ButtonGroup } from "../../ButtonGroup.js";
 import { ScrollArea } from "../../ScrollArea.js";
-import { isCoordinate, markerIcon } from "../utils/geoMap.js";
+import { isCoordinate, lineStroke, markerIcon, type GeoMapLine } from "../utils/geoMap.js";
+import { GeoMapLineSample } from "./GeoMapLineSample.js";
 import type { JSX, ReactNode } from "react";
 import type { FitBoundsOptions, Map as LeafletMap, Marker as LeafletMarker } from "leaflet";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -37,13 +38,22 @@ export interface IGeoMapRoute {
   id: string;
   points: readonly (readonly [lat: number, lng: number])[];
   label?: string | undefined;
+  /** How the line is drawn, so that kinds of routes differ without color; `solid` by default. */
+  line?: GeoMapLine | undefined;
+}
+/** One kind of line in the legend, such as a dotted line for walks. */
+export interface IGeoMapLegendEntry {
+  line: GeoMapLine;
+  label: string;
 }
 export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "onSelect" | "className" | "style"> {
   places: readonly IGeoMapPlace[];
   routes?: readonly IGeoMapRoute[] | undefined;
   /** Geographic radius overlays, in meters; the initial view includes their full bounds. */
   circles?: readonly IGeoMapCircle[] | undefined;
-  /** Places the initial view fits, such as a day's stops without a distant start; everything by default. */
+  /** Says what each kind of line stands for, below the map. */
+  legend?: readonly IGeoMapLegendEntry[] | undefined;
+  /** Places and routes the initial view fits, such as a day's stops without a distant start; everything by default. */
   focusIds?: readonly string[] | undefined;
   /** Reports the visible bounds after fitting, panning, or zooming, for viewport attribution. */
   onViewportChange?: ((viewport: IGeoMapViewport) => void) | undefined;
@@ -115,6 +125,7 @@ export function GeoMap({
   places,
   routes,
   circles,
+  legend,
   focusIds,
   onViewportChange,
   selectedId,
@@ -150,9 +161,6 @@ export function GeoMap({
   const [zoomLimits, setZoomLimits] = useState<IZoomLimits>({ canZoomIn: true, canZoomOut: true });
   const mapContent = useMemo(() => {
     const validPlaces = places.filter((place) => isCoordinate(place.lat, place.lng));
-    const focusPoints = validPlaces
-      .filter((place) => focusIds?.includes(place.id))
-      .map((place) => [place.lat, place.lng] satisfies Coordinate);
     const routePoints: Coordinate[] = [];
     const validRoutes =
       routes
@@ -164,10 +172,16 @@ export function GeoMap({
           return { ...route, points };
         })
         .filter((route) => route.points.length > 1) ?? [];
+    const focusPoints: Coordinate[] = [
+      ...validPlaces
+        .filter((place) => focusIds?.includes(place.id))
+        .map((place) => [place.lat, place.lng] satisfies Coordinate),
+      ...validRoutes.filter((route) => focusIds?.includes(route.id)).flatMap((route) => route.points),
+    ];
     return {
       signature: JSON.stringify([
         places.map((place) => [place.id, place.lat, place.lng, place.label, place.description, place.marker]),
-        routes?.map((route) => [route.id, route.points, route.label]) ?? [],
+        routes?.map((route) => [route.id, route.points, route.label, route.line]) ?? [],
         circles?.map((circle) => [circle.id, circle.lat, circle.lng, circle.radiusMeters, circle.label]) ?? [],
         focusIds ?? [],
       ]),
@@ -376,7 +390,7 @@ export function GeoMap({
       const polyline = leaflet
         .polyline(route.points, {
           color: "var(--primary)",
-          weight: 2,
+          ...lineStroke(route.line),
         })
         .addTo(layer);
       if (route.label) {
@@ -555,6 +569,17 @@ export function GeoMap({
           ) : null}
         </div>
       </div>
+
+      {legend && legend.length > 0 ? (
+        <ul aria-label="Map legend" data-slot="geo-map-legend" className="flex flex-wrap gap-x-4 gap-y-1">
+          {legend.map((entry) => (
+            <li key={`${entry.line}-${entry.label}`} className="flex items-center gap-2 text-sm text-muted-foreground">
+              <GeoMapLineSample line={entry.line} />
+              {entry.label}
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       {showPlaces &&
         validPlaces.length > 0 &&
