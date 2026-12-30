@@ -404,12 +404,14 @@ test("a phone's message box puts its buttons beside the text and leaves the heig
   // iOS zooms the page into a field whose text is smaller than this.
   expect(getComputedStyle(input.element()).fontSize).toBe("16px");
   // The reply, the message box and the panels of a phone share one 12px margin.
-  const reply = screen
-    .getByText(/^Answer 6/)
-    .element()
-    .getBoundingClientRect();
-  expect(Math.round(reply.left)).toBe(12);
+  const reply = screen.getByText(/^Answer 6/).element();
+  expect(Math.round(reply.getBoundingClientRect().left)).toBe(12);
   expect(Math.round(box.left)).toBe(12);
+
+  // A phone zoomed out in the browser reports a wider page and keeps the same margin.
+  await page.viewport(523, 850);
+  await expect.poll(() => Math.round(reply.getBoundingClientRect().left)).toBe(12);
+  await page.viewport(412, 761);
 
   await input.fill("A longer question that cannot fit on a single line beside the two buttons of a phone");
   await expect.poll(() => input.element().getBoundingClientRect().height).toBeGreaterThan(38);
