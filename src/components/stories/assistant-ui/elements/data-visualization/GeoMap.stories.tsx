@@ -3,7 +3,7 @@ import { ExpandIcon, MapPinIcon, RefreshCwIcon, XIcon } from "lucide-react";
 import { useState, type ComponentProps, type ReactElement } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "../../../../Button.js";
-import { GeoMap } from "../../../../assistant-ui/elements/GeoMap.js";
+import { GeoMap, type IGeoMapViewport } from "../../../../assistant-ui/elements/GeoMap.js";
 import { expectInside } from "../geometry.js";
 
 type GeoMapHarnessProps = ComponentProps<typeof GeoMap>;
@@ -368,5 +368,165 @@ export const Radius: Story = {
     await userEvent.click(canvas.getByRole("button", { name: "Clear radius" }));
     await waitFor(() => expect(canvas.queryByRole("graphics-symbol")).not.toBeInTheDocument());
     await expect(canvas.getByTitle("Origin")).toBeVisible();
+  },
+};
+
+type Followed = "london" | "paris" | null;
+
+function LinkedMap(props: GeoMapHarnessProps): ReactElement {
+  const [selectedId, setSelectedId] = useState<Followed>(null);
+  const [highlightedId, setHighlightedId] = useState<Followed>(null);
+  return (
+    <div className="grid gap-3">
+      <div className="flex flex-wrap gap-2">
+        <Button variant="outline" onClick={() => setSelectedId("london")}>
+          <MapPinIcon data-icon="inline-start" />
+          Pin London
+        </Button>
+        <Button variant="outline" onClick={() => setSelectedId(null)}>
+          <XIcon data-icon="inline-start" />
+          Unpin
+        </Button>
+        <Button variant="outline" onClick={() => setHighlightedId("paris")}>
+          <MapPinIcon data-icon="inline-start" />
+          Point out Paris
+        </Button>
+      </div>
+      <GeoMap {...props} selectedId={selectedId} highlightedId={highlightedId} />
+    </div>
+  );
+}
+
+const resetView = fn();
+const reportView = fn<(viewport: IGeoMapViewport) => void>();
+const expandMap = fn();
+
+/** A map tied to a list elsewhere: it zooms in on the chosen place, and a button brings the first view back. */
+export const FollowsAndResets: Story = {
+  args: {
+    places: [
+      { id: "london", lat: 51.5, lng: -0.12, label: "London", marker: "1" },
+      { id: "paris", lat: 48.85, lng: 2.35, label: "Paris", marker: "2" },
+    ],
+    showPlaces: false,
+    variant: "flush",
+    selectionView: "center",
+    resetLabel: "Reset to full route",
+    onReset: resetView,
+    onViewportChange: reportView,
+    controls: (
+      <Button variant="outline" size="icon" aria-label="Expand map" onClick={expandMap}>
+        <ExpandIcon />
+      </Button>
+    ),
+  },
+  render: (args) => <LinkedMap {...args} />,
+  play: async ({ canvasElement }) => {
+    resetView.mockClear();
+    const canvas = within(canvasElement);
+    const region = await waitForMap(canvasElement);
+    const lastZoom = (): number | undefined => reportView.mock.lastCall?.[0].zoom;
+    await waitFor(() => expect(lastZoom()).toBeDefined());
+    const fitted = lastZoom();
+    const reset = (): HTMLElement | null => canvas.queryByRole("button", { name: "Reset to full route" });
+    await expect(reset()).not.toBeInTheDocument();
+    // Nothing starts out selected, and the markers stay clear of the corner control.
+    await expect(canvas.getByText("1")).toHaveAttribute("data-selected", "false");
+    const expand = canvas.getByRole("button", { name: "Expand map" });
+    await expect(canvas.getByTitle("Paris").getBoundingClientRect().right).toBeLessThanOrEqual(
+      expand.getBoundingClientRect().left,
+    );
+
+    // Pointing a place out marks it without moving the map.
+    await userEvent.click(canvas.getByRole("button", { name: "Point out Paris" }));
+    await expect(canvas.getByText("2")).toHaveAttribute("data-highlighted", "true");
+    await expect(canvas.getByText("2")).toHaveAttribute("data-selected", "false");
+    await expect(reset()).not.toBeInTheDocument();
+
+    await userEvent.click(canvas.getByRole("button", { name: "Pin London" }));
+    await waitFor(() => expect(lastZoom()).toBe(15), MAP_ZOOM);
+    await expect(canvas.getByText("1")).toHaveAttribute("data-selected", "true");
+    await waitFor(() => {
+      const map = region.getBoundingClientRect();
+      const london = canvas.getByTitle("London").getBoundingClientRect();
+      expect(Math.abs(london.left + london.width / 2 - (map.left + map.width / 2))).toBeLessThan(3);
+    }, MAP_ZOOM);
+    const back = await canvas.findByRole("button", { name: "Reset to full route" });
+    await userEvent.click(back);
+    await expect(resetView).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(lastZoom()).toBe(fitted), MAP_ZOOM);
+    await waitFor(() => expect(reset()).not.toBeInTheDocument());
+    await expect(region).toHaveFocus();
+
+    // Clearing the selection brings the full view back as well.
+    await userEvent.click(canvas.getByRole("button", { name: "Unpin" }));
+    await userEvent.click(canvas.getByRole("button", { name: "Pin London" }));
+    await waitFor(() => expect(lastZoom()).toBe(15), MAP_ZOOM);
+    await userEvent.click(canvas.getByRole("button", { name: "Unpin" }));
+    await waitFor(() => expect(lastZoom()).toBe(fitted), MAP_ZOOM);
+    await expect(canvas.getByText("1")).toHaveAttribute("data-selected", "false");
+
+    await userEvent.click(canvas.getByRole("button", { name: "Zoom in" }));
+    await expect(await canvas.findByRole("button", { name: "Reset to full route" }, MAP_ZOOM)).toBeVisible();
+    await userEvent.click(expand);
+    await expect(expandMap).toHaveBeenCalled();
+  },
+};
+
+function ClosableMap(props: GeoMapHarnessProps): ReactElement {
+  const [isOpen, setOpen] = useState(true);
+  return (
+    <div className="grid gap-3">
+      <Button variant="outline" onClick={() => setOpen(!isOpen)}>
+        <XIcon data-icon="inline-start" />
+        Toggle map
+      </Button>
+      {isOpen ? <GeoMap {...props} /> : null}
+    </div>
+  );
+}
+
+/** Closing the map while it zooms ends the zoom quietly. */
+export const ClosesWhileZooming: Story = {
+  render: (args) => <ClosableMap {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const region = await waitForMap(canvasElement);
+    const onError = fn();
+    window.addEventListener("error", onError);
+    try {
+      const pane = region.querySelector(".leaflet-map-pane")!;
+      canvas.getByRole("button", { name: "Zoom in" }).click();
+      await waitFor(() => expect(pane).toHaveClass("leaflet-zoom-anim"), { interval: 5 });
+      canvas.getByRole("button", { name: "Toggle map" }).click();
+      await waitFor(() => expect(canvas.queryByTestId("GeoMap")).not.toBeInTheDocument());
+      // Leaflet's own zoom timer runs for a quarter of a second.
+      await waitFor(() => expect(region.querySelector(".leaflet-map-pane")).toBeNull(), MAP_ZOOM);
+      await userEvent.click(canvas.getByRole("button", { name: "Toggle map" }));
+      await waitForMap(canvasElement);
+      await expect(onError).not.toHaveBeenCalled();
+    } finally {
+      window.removeEventListener("error", onError);
+    }
+  },
+};
+
+/** A view nobody moved keeps fitting its places as the map changes size. */
+export const RefitsOnResize: Story = {
+  args: { height: "fill", showPlaces: false, resetLabel: "Reset view" },
+  decorators: FillResizesMap.decorators,
+  play: async ({ canvasElement }) => {
+    const region = await waitForMap(canvasElement);
+    const canvas = within(canvasElement);
+    const spread = (): number =>
+      canvas.getByTitle("Paris").getBoundingClientRect().left -
+      canvas.getByTitle("London").getBoundingClientRect().left;
+    const before = spread();
+    const frame = canvas.getByTestId("GeoMapFrame");
+    frame.style.height = "720px";
+    frame.style.width = "1100px";
+    await waitFor(() => expect(spread()).toBeGreaterThan(before * 1.5));
+    await expectInside(canvas.getByTitle("Paris"), region);
+    await expect(canvas.queryByRole("button", { name: "Reset view" })).not.toBeInTheDocument();
   },
 };

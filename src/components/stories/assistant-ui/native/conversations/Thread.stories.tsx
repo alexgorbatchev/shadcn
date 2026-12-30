@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, waitFor, within } from "storybook/test";
 
-import { spyOn } from "storybook/test";
+import { fn, spyOn } from "storybook/test";
+import { XIcon } from "lucide-react";
+import { Button } from "../../../../Button.js";
+import { Stack } from "../../../../Stack.js";
+import { Text } from "../../../../Text.js";
 import { Thread } from "../../../../assistant-ui/native/Thread.js";
 import { NativeRuntimeFixture } from "../helpers.js";
 import {
@@ -108,6 +112,40 @@ export const BottomComposer: Story = {
     expect(fixture.getBoundingClientRect().bottom - send.getBoundingClientRect().bottom).toBeLessThan(60);
     await userEvent.type(input, "Keep the composer docked");
     expect(fixture.getBoundingClientRect().bottom - send.getBoundingClientRect().bottom).toBeLessThan(60);
+  },
+};
+
+const clearSubject = fn();
+
+/** What the next message is about sits right above the message box and is not part of the message. */
+export const HeaderAboveComposer: Story = {
+  args: {
+    emptyComposerPosition: "bottom",
+    composerHeader: (
+      <Stack direction="horizontal" justify="between" align="center" gap="control">
+        <Text size="sm">Talking about: Modern art museum</Text>
+        <Button variant="ghost" size="icon-sm" aria-label="Clear subject" onClick={clearSubject}>
+          <XIcon />
+        </Button>
+      </Stack>
+    ),
+  },
+  play: async ({ canvasElement, userEvent }) => {
+    clearSubject.mockClear();
+    const canvas = within(canvasElement);
+    const input = await canvas.findByRole("textbox", { name: "Message input" });
+    const subject = canvas.getByText("Talking about: Modern art museum");
+    const shell = input.closest('[data-slot="aui_composer-shell"]')!.getBoundingClientRect();
+    await expect(subject.getBoundingClientRect().bottom).toBeLessThanOrEqual(shell.top);
+    await expect(subject.getBoundingClientRect().left).toBeGreaterThanOrEqual(shell.left);
+    await userEvent.type(input, "Is it open late?");
+    // Its controls belong to the page: pressing one neither sends nor clears the message.
+    await userEvent.click(canvas.getByRole("button", { name: "Clear subject" }));
+    await expect(clearSubject).toHaveBeenCalledTimes(1);
+    await expect(input).toHaveValue("Is it open late?");
+    await userEvent.click(canvas.getByRole("button", { name: "Send Message" }));
+    await waitFor(() => expect(canvas.getByText("Is it open late?")).toBeVisible());
+    await expect(subject).toBeVisible();
   },
 };
 

@@ -1,9 +1,10 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import { useState, type ComponentProps, type ReactElement } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
-import { Trash2Icon } from "lucide-react";
+import { MapPinIcon, Trash2Icon } from "lucide-react";
 import { Badge } from "../../../../Badge.js";
 import { Button } from "../../../../Button.js";
-import { Timeline } from "../../../../assistant-ui/elements/Timeline.js";
+import { Timeline, type ITimelineReveal } from "../../../../assistant-ui/elements/Timeline.js";
 
 const removeStop = fn();
 
@@ -16,7 +17,7 @@ const meta: Meta<typeof Timeline> = {
     docs: {
       description: {
         component:
-          "Timeline renders events as an ordered list. Each event has an `id`, a `title`, and optional `time`, `detail`, `meta` (such as badges), `actions` (such as a menu button), and `connector`, an annotation for the segment to the next visible event, such as travel time. `when` marks past, now (announced as the current step), or future progress; omit it for neutral entries. `visibleCount` reveals only the leading events and defaults to all of them. `fullWidth` spans the container instead of the compact card width. On a phone the time sits above the title. The time column is omitted when no visible event has a time.",
+          "Timeline renders events as an ordered list. Each event has an `id`, a `title`, and optional `time`, `detail`, `meta` (such as badges), `actions` (such as a menu button), and `connector`, an annotation for the segment to the next visible event, such as travel time. `when` marks past, now (announced as the current step), or future progress; omit it for neutral entries. `visibleCount` reveals only the leading events and defaults to all of them. `fullWidth` spans the container instead of the compact card width. On a phone the time sits above the title. The time column is omitted when no visible event has a time. With `onSelect`, an event that has a `selectionLabel` is a toggle covering the whole event, while its own controls keep their action. `selectedId` marks the pressed event, `onFocusedEventChange` reports the one under the pointer or keyboard focus, and `reveal` scrolls an event into view.",
       },
     },
   },
@@ -160,6 +161,116 @@ export const WithoutTimes: Story = {
     const list = within(canvasElement).getByRole("list");
     const title = within(list).getByText("Picnic in the park").getBoundingClientRect();
     await expect(title.left - list.getBoundingClientRect().left).toBeLessThan(48);
+  },
+};
+
+const removeEvent = fn();
+const highlightEvent = fn();
+
+function SelectableTimeline(props: ComponentProps<typeof Timeline>): ReactElement {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [reveal, setReveal] = useState<ITimelineReveal | null>(null);
+  return (
+    <div className="flex w-[480px] max-w-full flex-col gap-3">
+      <Button variant="outline" onClick={() => setReveal({ id: "late" })}>
+        <MapPinIcon aria-hidden="true" data-icon="inline-start" />
+        Find the late show
+      </Button>
+      <div className="h-56 overflow-auto p-2" role="region" aria-label="Day" tabIndex={0}>
+        <Timeline
+          {...props}
+          selectedId={selectedId}
+          highlightedId={reveal?.id}
+          onSelect={(id) => setSelectedId(selectedId === id ? null : id)}
+          onFocusedEventChange={highlightEvent}
+          reveal={reveal}
+        />
+      </div>
+    </div>
+  );
+}
+
+/** The whole event selects it, by pointer and keyboard, while the event's own controls keep their action. */
+export const Selectable: Story = {
+  args: {
+    fullWidth: true,
+    events: [
+      { id: "start", title: "Start", connector: "10 min walk" },
+      {
+        id: "museum",
+        time: "11:00",
+        title: "Modern art museum",
+        detail: "Ground floor only",
+        selectionLabel: "Modern art museum",
+        meta: (
+          <>
+            <Button variant="outline" size="sm" onClick={() => removeEvent("museum")}>
+              <Trash2Icon aria-hidden="true" data-icon="inline-start" />
+              Remove
+            </Button>
+            <Button variant="outline" size="sm" disabled>
+              <MapPinIcon aria-hidden="true" data-icon="inline-start" />
+              Move
+            </Button>
+          </>
+        ),
+        connector: "12 min walk",
+      },
+      { id: "lunch", time: "13:00", title: "Lunch by the river", selectionLabel: "Lunch by the river" },
+      { id: "late", time: "22:30", title: "Late show", detail: "Doors at ten", selectionLabel: "Late show" },
+    ],
+  },
+  render: (args) => <SelectableTimeline {...args} />,
+  play: async ({ canvasElement }) => {
+    removeEvent.mockClear();
+    highlightEvent.mockClear();
+    const canvas = within(canvasElement);
+    const museum = canvas.getByRole("button", { name: "Modern art museum" });
+    await expect(museum).toHaveAttribute("aria-pressed", "false");
+    // An event that names no selection stays plain.
+    await expect(canvas.queryByRole("button", { name: "Start" })).not.toBeInTheDocument();
+
+    // The control covers the event's text, where a press lands on it.
+    const detail = canvas.getByText("Ground floor only").getBoundingClientRect();
+    const hit = document.elementFromPoint(detail.left + 4, detail.top + detail.height / 2);
+    await expect(hit).toBe(museum);
+    await userEvent.hover(museum);
+    await expect(highlightEvent).toHaveBeenLastCalledWith("museum");
+    await userEvent.click(museum);
+    await expect(museum).toHaveAttribute("aria-pressed", "true");
+
+    const remove = canvas.getByRole("button", { name: "Remove" });
+    await userEvent.click(remove);
+    await expect(removeEvent).toHaveBeenCalledWith("museum");
+    await expect(museum).toHaveAttribute("aria-pressed", "true");
+    // A disabled control takes the press instead of handing it to the event.
+    const move = canvas.getByRole("button", { name: "Move" });
+    const box = move.getBoundingClientRect();
+    const disabledHit = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    await expect(move.contains(disabledHit)).toBe(true);
+
+    await userEvent.unhover(museum);
+    museum.focus();
+    await userEvent.keyboard("{Enter}");
+    await expect(museum).toHaveAttribute("aria-pressed", "false");
+    await userEvent.keyboard(" ");
+    await expect(museum).toHaveAttribute("aria-pressed", "true");
+    // Focus inside the event keeps it pointed out; leaving it ends that.
+    await userEvent.tab();
+    await expect(remove).toHaveFocus();
+    await expect(highlightEvent).toHaveBeenLastCalledWith("museum");
+    await userEvent.tab();
+    await expect(canvas.getByRole("button", { name: "Lunch by the river" })).toHaveFocus();
+    await expect(highlightEvent).toHaveBeenLastCalledWith("lunch");
+    canvas.getByRole("button", { name: "Find the late show" }).focus();
+    await expect(highlightEvent).toHaveBeenLastCalledWith(null);
+
+    const day = canvas.getByRole("region", { name: "Day" });
+    await userEvent.click(canvas.getByRole("button", { name: "Find the late show" }));
+    await waitFor(() => {
+      const late = canvas.getByText("Doors at ten").getBoundingClientRect();
+      expect(late.bottom).toBeLessThanOrEqual(day.getBoundingClientRect().bottom);
+    });
   },
 };
 

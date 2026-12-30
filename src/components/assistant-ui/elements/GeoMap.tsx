@@ -1,13 +1,14 @@
-import { MinusIcon, PlusIcon } from "lucide-react";
+import { MinusIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
 import { Button } from "../../Button.js";
 import { ButtonGroup } from "../../ButtonGroup.js";
 import { ScrollArea } from "../../ScrollArea.js";
 import { isCoordinate, markerIcon } from "../utils/geoMap.js";
-import type { JSX } from "react";
+import type { JSX, ReactNode } from "react";
 import type { FitBoundsOptions, Map as LeafletMap, Marker as LeafletMarker } from "leaflet";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
+import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion.js";
 import { card, field, mono } from "./constants.js";
 export interface IGeoMapPlace {
   id: string;
@@ -46,7 +47,21 @@ export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "
   focusIds?: readonly string[] | undefined;
   /** Reports the visible bounds after fitting, panning, or zooming, for viewport attribution. */
   onViewportChange?: ((viewport: IGeoMapViewport) => void) | undefined;
-  selectedId?: string | undefined;
+  /** The selected place, or `null` for none. Leave it out to let the map keep the selection itself. */
+  selectedId?: string | null | undefined;
+  /** A place to point out without selecting it or moving the map, such as the one hovered in a list. */
+  highlightedId?: string | null | undefined;
+  /**
+   * How the map follows `selectedId`: `visible` moves only when the place is out of view, `center` zooms in on it and
+   * returns to the initial view when the selection is cleared.
+   */
+  selectionView?: "visible" | "center" | undefined;
+  /** Names a button, shown once the view has moved, that returns to the initial view, such as "Reset to full route". */
+  resetLabel?: string | undefined;
+  /** Runs when that button is pressed. */
+  onReset?: (() => void) | undefined;
+  /** Controls in the map's top corner opposite the zoom buttons, such as one that opens a larger map. */
+  controls?: ReactNode;
   onSelect?: ((id: string) => void) | undefined;
   theme?: "light" | "dark" | "auto" | undefined;
   /** Leaflet URL template such as `/api/tiles/{z}/{x}/{y}`; relative same-origin proxy URLs work. */
@@ -70,21 +85,29 @@ interface IZoomLimits {
 }
 type LeafletModule = typeof import("leaflet");
 type Coordinate = [lat: number, lng: number];
+interface IMapView {
+  center: Coordinate;
+  zoom: number;
+}
+const DETAIL_ZOOM = 15;
+const CONTROL_FRAME = "rounded-sm ring-1 ring-foreground outline-1 outline-offset-1 outline-background";
 const DEFAULT_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const DEFAULT_ATTRIBUTION = "© OpenStreetMap contributors";
 
 function mapPadding(
   map: LeafletMap,
   zoom: HTMLElement | null,
+  controls: HTMLElement | null,
 ): Pick<FitBoundsOptions, "paddingTopLeft" | "paddingBottomRight"> {
-  // Keep full markers clear of the map edge, the zoom controls, and the attribution strip.
+  // Keep full markers clear of the map edge, the controls in both top corners, and the attribution strip.
   const edge = 12;
   const attribution = map.attributionControl?.getContainer()?.offsetHeight ?? 0;
-  const side = Math.min(map.getSize().x / 3, (zoom?.offsetWidth ?? 0) + 8 + edge);
+  const start = Math.min(map.getSize().x / 3, (zoom?.offsetWidth ?? 0) + 8 + edge);
+  const end = controls?.offsetWidth ? Math.min(map.getSize().x / 3, controls.offsetWidth + 8 + edge) : edge;
   const isRtl = getComputedStyle(map.getContainer()).direction === "rtl";
   return {
-    paddingTopLeft: [isRtl ? edge : side, edge],
-    paddingBottomRight: [isRtl ? side : edge, attribution + edge],
+    paddingTopLeft: [isRtl ? end : start, edge],
+    paddingBottomRight: [isRtl ? start : end, attribution + edge],
   };
 }
 
@@ -95,6 +118,11 @@ export function GeoMap({
   focusIds,
   onViewportChange,
   selectedId,
+  highlightedId,
+  selectionView = "visible",
+  resetLabel,
+  onReset,
+  controls,
   onSelect,
   theme = "auto",
   tileUrl,
@@ -108,7 +136,14 @@ export function GeoMap({
   viewportCallbackRef.current = onViewportChange;
   const containerRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef<HTMLDivElement>(null);
+  const controlsRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<LeafletMap | null>(null);
+  const closingRef = useRef<Promise<void> | null>(null);
+  const fitRef = useRef<(() => void) | null>(null);
+  const fittedViewRef = useRef<IMapView | null>(null);
+  const hasMovedRef = useRef(false);
+  const [hasMoved, setHasMoved] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
   const leafletRef = useRef<LeafletModule | null>(null);
   const markersRef = useRef(new Map<string, LeafletMarker>());
   const [mapReady, setMapReady] = useState(false);
@@ -153,17 +188,20 @@ export function GeoMap({
   const resolvedTileUrl = tileUrl ?? DEFAULT_TILE_URL;
   const resolvedAttribution = attribution ?? DEFAULT_ATTRIBUTION;
   const [uncontrolledSelectedId, setUncontrolledSelectedId] = useState<string | undefined>(() => validPlaces[0]?.id);
-  const activeId =
-    selectedId ??
-    (validPlaces.some((place) => place.id === uncontrolledSelectedId) ? uncontrolledSelectedId : validPlaces[0]?.id);
+  const ownSelectedId = validPlaces.some((place) => place.id === uncontrolledSelectedId)
+    ? uncontrolledSelectedId
+    : validPlaces[0]?.id;
+  const activeId = selectedId === undefined ? ownSelectedId : selectedId;
   const activeIdRef = useRef(activeId);
   activeIdRef.current = activeId;
+  const highlightedIdRef = useRef(highlightedId);
+  highlightedIdRef.current = highlightedId;
   const selectPlace = useCallback(
     (place: IGeoMapPlace) => {
       if (selectedId === undefined) setUncontrolledSelectedId(place.id);
       onSelect?.(place.id);
       const map = mapRef.current;
-      map?.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current));
+      map?.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current, controlsRef.current));
     },
     [onSelect, selectedId],
   );
@@ -175,19 +213,37 @@ export function GeoMap({
     let cancelled = false;
     let map: LeafletMap | null = null;
     let resizeObserver: ResizeObserver | null = null;
+    let isZooming = false;
     setMapReady(false);
     void (async () => {
       const leaflet = await import("leaflet");
+      await closingRef.current;
       if (cancelled) return;
       leafletRef.current = leaflet;
       map = leaflet.map(container, { keyboard: true, zoomControl: false });
       mapRef.current = map;
       const observedMap = map;
+      map.on("zoomstart", () => {
+        isZooming = true;
+      });
       map.on("zoomend", () => {
+        isZooming = false;
+        if (cancelled) return;
         const zoom = observedMap.getZoom();
         setZoomLimits({ canZoomIn: zoom < observedMap.getMaxZoom(), canZoomOut: zoom > observedMap.getMinZoom() });
       });
       map.on("moveend", () => {
+        if (cancelled) return;
+        const fitted = fittedViewRef.current;
+        if (fitted) {
+          const zoom = observedMap.getZoom();
+          const offset = observedMap
+            .project(observedMap.getCenter(), zoom)
+            .distanceTo(observedMap.project(fitted.center, zoom));
+          // Leaflet rounds a view to whole pixels.
+          hasMovedRef.current = zoom !== fitted.zoom || offset > 2;
+          setHasMoved(hasMovedRef.current);
+        }
         const bounds = observedMap.getBounds();
         viewportCallbackRef.current?.({
           zoom: observedMap.getZoom(),
@@ -200,7 +256,12 @@ export function GeoMap({
       leaflet.tileLayer(resolvedTileUrl).addTo(map);
       // Leaflet only tracks window resizes; a filled or resizable parent resizes the container on its own.
       const resizedMap = map;
-      resizeObserver = new ResizeObserver(() => resizedMap.invalidateSize());
+      resizeObserver = new ResizeObserver(() => {
+        const shouldFit = !hasMovedRef.current;
+        resizedMap.invalidateSize();
+        // A view nobody moved keeps fitting the map as its size changes.
+        if (shouldFit) fitRef.current?.();
+      });
       resizeObserver.observe(container);
       setMapReady(true);
     })();
@@ -208,7 +269,20 @@ export function GeoMap({
       cancelled = true;
       resizeObserver?.disconnect();
       if (mapRef.current === map) mapRef.current = null;
-      map?.remove();
+      fitRef.current = null;
+      fittedViewRef.current = null;
+      const closing = map;
+      if (closing && isZooming) {
+        // Leaflet finishes a running zoom on a timer, which fails on a map that is already gone.
+        closingRef.current = new Promise((resolve) => {
+          closing.once("moveend", () => {
+            closing.remove();
+            resolve();
+          });
+        });
+      } else {
+        closing?.remove();
+      }
     };
   }, [resolvedTileUrl]);
   useEffect(() => {
@@ -220,14 +294,25 @@ export function GeoMap({
       control.removeAttribution(resolvedAttribution);
     };
   }, [mapReady, resolvedAttribution]);
-  const pannedSelectionRef = useRef(selectedId);
+  const followedRef = useRef({ selectedId, selectionView });
   useEffect(() => {
-    if (!mapReady || selectedId === pannedSelectionRef.current) return;
-    pannedSelectionRef.current = selectedId;
-    const place = mapContentRef.current.validPlaces.find((candidate) => candidate.id === selectedId);
+    const previous = followedRef.current;
+    if (!mapReady || (selectedId === previous.selectedId && selectionView === previous.selectionView)) return;
+    followedRef.current = { selectedId, selectionView };
     const map = mapRef.current;
-    if (place && map) map.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current));
-  }, [mapReady, selectedId]);
+    if (!map) return;
+    const place = mapContentRef.current.validPlaces.find((candidate) => candidate.id === selectedId);
+    if (!place) {
+      if (previous.selectionView === "center" && previous.selectedId) fitRef.current?.();
+      return;
+    }
+    if (selectionView === "center") {
+      const zoom = Math.min(map.getMaxZoom(), Math.max(map.getZoom(), DETAIL_ZOOM));
+      map.setView([place.lat, place.lng], zoom, { animate: !reducedMotion });
+    } else {
+      map.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current, controlsRef.current));
+    }
+  }, [mapReady, selectedId, selectionView, reducedMotion]);
   useEffect(() => {
     const leaflet = leafletRef.current;
     const map = mapRef.current;
@@ -264,13 +349,26 @@ export function GeoMap({
     }
     const viewPoints = focusPoints.length > 0 ? focusPoints : points;
     const [first] = viewPoints;
-    if (viewPoints.length === 1 && first) {
-      map.setView(first, 13, { animate: false });
-    } else if (viewPoints.length > 1) {
-      map.fitBounds(leaflet.latLngBounds(viewPoints), { ...mapPadding(map, zoomRef.current), animate: false });
-    } else {
-      map.setView([0, 0], 2, { animate: false });
-    }
+    const fit = (): void => {
+      // A map that is not laid out yet has no size to fit; its first resize fits it.
+      const size = map.getSize();
+      if (size.x === 0 || size.y === 0) {
+        map.setView(first ?? [0, 0], first ? 13 : 2, { animate: false });
+      } else if (viewPoints.length > 1) {
+        map.fitBounds(leaflet.latLngBounds(viewPoints), {
+          ...mapPadding(map, zoomRef.current, controlsRef.current),
+          animate: false,
+        });
+      } else {
+        map.setView(first ?? [0, 0], first ? 13 : 2, { animate: false });
+      }
+      const center = map.getCenter();
+      fittedViewRef.current = { center: [center.lat, center.lng], zoom: map.getZoom() };
+      hasMovedRef.current = false;
+      setHasMoved(false);
+    };
+    fitRef.current = fit;
+    fit();
     for (const route of validRoutes) {
       // Map tiles can change brightness under the same route. Both edges stay distinct from each other.
       leaflet.polyline(route.points, { color: "black", weight: 6, interactive: false }).addTo(layer);
@@ -294,7 +392,11 @@ export function GeoMap({
     for (const place of validPlaces) {
       const marker = leaflet
         .marker([place.lat, place.lng], {
-          icon: markerIcon(leaflet, place.id === activeIdRef.current, place.marker),
+          icon: markerIcon(leaflet, {
+            selected: place.id === activeIdRef.current,
+            highlighted: place.id === highlightedIdRef.current,
+            text: place.marker,
+          }),
           title: place.label,
         })
         .addTo(layer)
@@ -310,9 +412,15 @@ export function GeoMap({
     const leaflet = leafletRef.current;
     if (!leaflet) return;
     for (const place of mapContentRef.current.validPlaces) {
-      markersRef.current.get(place.id)?.setIcon(markerIcon(leaflet, place.id === activeId, place.marker));
+      const selected = place.id === activeId;
+      const highlighted = place.id === highlightedId;
+      markersRef.current
+        .get(place.id)
+        ?.setIcon(markerIcon(leaflet, { selected, highlighted, text: place.marker }))
+        // Neighbouring stops can overlap; the one in question goes on top.
+        .setZIndexOffset(highlighted ? 2000 : selected ? 1000 : 0);
     }
-  }, [activeId, contentSignature]);
+  }, [activeId, highlightedId, contentSignature, mapReady]);
   const isFill = height === "fill";
   const placeList = (
     <ol className={cn("flex flex-col gap-0.5", isFill && "p-0.5 pe-3")}>
@@ -396,7 +504,7 @@ export function GeoMap({
         <ButtonGroup
           ref={zoomRef}
           orientation="vertical"
-          className="absolute start-2 top-2 z-1000 rounded-sm ring-1 ring-foreground outline-1 outline-offset-1 outline-background"
+          className={cn("absolute start-2 top-2 z-1000", CONTROL_FRAME)}
           aria-label="Zoom"
         >
           <Button
@@ -422,6 +530,30 @@ export function GeoMap({
             <MinusIcon aria-hidden="true" />
           </Button>
         </ButtonGroup>
+        <div className="absolute end-2 top-2 z-1000 flex items-start gap-2">
+          {resetLabel !== undefined && hasMoved ? (
+            <div className={cn("flex", CONTROL_FRAME)}>
+              <Button
+                type="button"
+                variant="outline"
+                onClick={() => {
+                  fitRef.current?.();
+                  onReset?.();
+                  // The button goes away with the view it resets, so focus stays on the map.
+                  containerRef.current?.focus({ preventScroll: true });
+                }}
+              >
+                <RotateCcwIcon aria-hidden="true" data-icon="inline-start" />
+                {resetLabel}
+              </Button>
+            </div>
+          ) : null}
+          {controls ? (
+            <div ref={controlsRef} className={cn("flex", CONTROL_FRAME)}>
+              {controls}
+            </div>
+          ) : null}
+        </div>
       </div>
 
       {showPlaces &&

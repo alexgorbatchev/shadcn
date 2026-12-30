@@ -72,6 +72,7 @@ import {
   type ComponentType,
   type FC,
   type PropsWithChildren,
+  type ReactNode,
   type RefObject,
 } from "react";
 
@@ -81,6 +82,7 @@ type ThreadRootContract = {
   emptyComposerPosition: "center" | "bottom";
   viewportProps?: ThreadProps["viewportProps"];
   composerInputRef?: Ref<HTMLTextAreaElement> | undefined;
+  composerHeader?: ReactNode;
 };
 
 export type ThreadGroupPart = MessagePrimitive.GroupedParts.GroupPart;
@@ -148,6 +150,8 @@ export type ThreadProps = {
   /** Ref to the thread composer's native input. */
   composerInputRef?: Ref<HTMLTextAreaElement> | undefined;
   components?: ThreadComponents | undefined;
+  /** Content above the message box, such as what the next message is about. */
+  composerHeader?: ReactNode;
   autoFocus?: boolean | undefined;
   /** Place the composer at the bottom even before the first message. */
   emptyComposerPosition?: "center" | "bottom" | undefined;
@@ -187,6 +191,7 @@ export function Thread({
   emptyComposerPosition = "center",
   viewportProps,
   composerInputRef,
+  composerHeader,
 }: ThreadProps): ReactElement {
   const isEmpty = useAuiState(isNewChatView);
   return (
@@ -197,6 +202,7 @@ export function Thread({
         emptyComposerPosition={emptyComposerPosition}
         viewportProps={viewportProps}
         composerInputRef={composerInputRef}
+        composerHeader={composerHeader}
       />
     </ThreadComponentsContext.Provider>
   );
@@ -207,6 +213,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
   emptyComposerPosition,
   viewportProps,
   composerInputRef,
+  composerHeader,
 }) => {
   const { Welcome = ThreadWelcome } = useContext(ThreadComponentsContext);
   const isCentered = isEmpty && emptyComposerPosition === "center";
@@ -370,7 +377,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
                 !isEmpty && "mx-2 gap-1 has-[>button:enabled]:grid-cols-[minmax(0,1fr)_44px]",
               )}
             >
-              <Composer autoFocus={autoFocus} inputRef={composerInputRef} />
+              <Composer autoFocus={autoFocus} header={composerHeader} inputRef={composerInputRef} />
               {!isEmpty && <ThreadScrollToBottom />}
             </div>
             <AuiIf condition={(s) => isNewChatView(s) && s.composer.isEmpty}>
@@ -598,13 +605,15 @@ const ThreadSuggestionItem: FC = () => {
 };
 const Composer: FC<{
   autoFocus: boolean;
+  header: ReactNode;
   inputRef?: Ref<HTMLTextAreaElement> | undefined;
-}> = ({ autoFocus, inputRef }) => {
+}> = ({ autoFocus, header, inputRef }) => {
   const { ComposerActions } = useContext(ThreadComponentsContext);
   const hasDictation = useAuiState((s) => s.thread.capabilities.dictation);
   const canUseInlineLayout = !ComposerActions && !hasDictation;
   return (
-    <ComposerPrimitive.Root render={<form className="aui-composer-root relative flex w-full flex-col" />}>
+    <ComposerPrimitive.Root render={<form className="aui-composer-root relative flex w-full flex-col gap-2" />}>
+      {header}
       <ComposerPrimitive.AttachmentDropzone
         render={
           <div
