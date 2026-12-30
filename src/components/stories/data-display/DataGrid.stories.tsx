@@ -196,11 +196,13 @@ export const SortableHeaderMatchesPlainHeader: Story = {
     await expect(sortableStyle.fontWeight).toBe("600");
     await expect(plainStyle.fontWeight).toBe("600");
     await expect(sortableStyle.textDecorationLine).toBe("none");
+    await expect(sortableStyle.borderTopWidth).toBe("0px");
     // Sorting still works from the restyled header.
     const checkbox = c.getByRole("checkbox", { name: "Select all filtered rows" });
     checkbox.focus();
     await userEvent.tab();
     await expect(sortable).toHaveFocus();
+    await expect(sortableStyle.outlineStyle).toBe("solid");
     const outline = Math.max(
       0,
       Number.parseFloat(sortableStyle.outlineWidth) + Number.parseFloat(sortableStyle.outlineOffset),
