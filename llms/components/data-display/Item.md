@@ -511,6 +511,26 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### FlushCurrent
+
+```tsx
+{
+    render: function Render() {
+        const [current, setCurrent] = useState("first");
+        return (<ItemGroup aria-label="Reports">
+        {(["first", "second"] as const).map((id) => (<div key={id} role="listitem">
+            <Item size="xs" variant="flush" aria-current={current === id ? "true" : undefined} render={<button type="button" onClick={() => setCurrent(id)}/>}>
+              <ItemContent>
+                <ItemTitle>{id === "first" ? "First report" : "Second report"}</ItemTitle>
+                <ItemDescription>ink-wall · just now</ItemDescription>
+              </ItemContent>
+            </Item>
+          </div>))}
+      </ItemGroup>);
+    }
+}
+```
+
 ### InteractiveWrappedTitle
 
 ```tsx
