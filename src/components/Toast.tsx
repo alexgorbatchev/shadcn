@@ -319,7 +319,7 @@ function ToastViewport({
         data-slot="toast-viewport"
         className={(state) =>
           cn(
-            "group/viewport pointer-events-none fixed right-[var(--toast-mobile-offset-right,1rem)] left-[var(--toast-mobile-offset-left,1rem)] isolate mx-auto max-w-sm outline-none",
+            "group/viewport pointer-events-none fixed z-50 right-[var(--toast-mobile-offset-right,1rem)] left-[var(--toast-mobile-offset-left,1rem)] isolate mx-auto max-w-sm outline-none",
             VIEWPORT_POSITION_CLASSES[position],
             typeof className === "function" ? className(state) : className,
           )

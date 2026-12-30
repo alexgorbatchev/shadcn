@@ -4,6 +4,7 @@ import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { commands, page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { Button } from "../Button";
+import { Drawer, DrawerContent, DrawerTitle, DrawerTrigger } from "../Drawer";
 import { ToastToaster, createToastManager, toast } from "../Toast";
 import { DensityProvider } from "../DensityProvider";
 import { DirectionProvider } from "../DirectionProvider";
@@ -57,6 +58,40 @@ test.each(["ltr", "rtl"] as const)("open Toast stack follows density in %s", asy
   await expect.poll(() => latest.getBoundingClientRect().height).toBe(36);
   manager.close();
   await expect.element(screen.getByRole("heading", { name: "Latest density toast" })).not.toBeInTheDocument();
+});
+
+test("a Toast shows above an open Drawer and closes without closing it", async () => {
+  await page.viewport(390, 760);
+  const manager = createToastManager();
+  const screen = await render(
+    <ToastToaster toastManager={manager} timeout={0} closeButton>
+      <Drawer>
+        <DrawerTrigger>Open plan</DrawerTrigger>
+        <DrawerContent>
+          <DrawerTitle>Plan</DrawerTitle>
+          <div style={{ height: 600 }}>
+            <Button onClick={() => manager.add({ title: "Could not save" })}>Save</Button>
+          </div>
+        </DrawerContent>
+      </Drawer>
+    </ToastToaster>,
+  );
+  await screen.getByRole("button", { name: "Open plan" }).click();
+  await screen.getByRole("button", { name: "Save" }).click();
+  const title = page.getByText("Could not save");
+  await expect.element(title).toBeVisible();
+  const notification = title.element().closest<HTMLElement>('[data-slot="toast"]')!;
+  await expect
+    .poll(() => {
+      const bounds = notification.getBoundingClientRect();
+      return notification.contains(
+        document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2),
+      );
+    })
+    .toBe(true);
+  await userEvent.click(notification.querySelector('[data-slot="toast-close"]')!);
+  await expect.element(title).not.toBeInTheDocument();
+  await expect.element(screen.getByRole("dialog", { name: "Plan" })).toBeVisible();
 });
 
 test("high-priority Toast supports native keyboard entry and dismissal", async () => {
