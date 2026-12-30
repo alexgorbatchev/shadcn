@@ -84,3 +84,15 @@
   outline: 2px solid white;
   box-shadow: 0 0 0 4px black;
 }
+/* The heat fades as place markers take over on zooming in, and back on zooming out. */
+[data-slot="assistant-map"] .leaflet-geo-map-heat-pane {
+  transition: opacity 250ms ease-out;
+}
+[data-slot="assistant-map"][data-heat="hidden"] .leaflet-geo-map-heat-pane {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot="assistant-map"] .leaflet-geo-map-heat-pane {
+    transition: none;
+  }
+}

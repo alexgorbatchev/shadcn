@@ -2,10 +2,24 @@ import { MinusIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
 import { Button } from "../../Button.js";
 import { ButtonGroup } from "../../ButtonGroup.js";
 import { ScrollArea } from "../../ScrollArea.js";
-import { isCoordinate, lineStroke, markerIcon, type GeoMapLine } from "../utils/geoMap.js";
+import {
+  heaviestCell,
+  isCoordinate,
+  lineStroke,
+  markerIcon,
+  type GeoMapLine,
+  type HeatPixel,
+} from "../utils/geoMap.js";
 import { GeoMapLineSample } from "./GeoMapLineSample.js";
 import type { JSX, ReactNode } from "react";
-import type { FitBoundsOptions, Map as LeafletMap, Marker as LeafletMarker } from "leaflet";
+import type {
+  FitBoundsOptions,
+  Layer as LeafletLayer,
+  LayerGroup as LeafletLayerGroup,
+  LayerOptions,
+  Map as LeafletMap,
+  Marker as LeafletMarker,
+} from "leaflet";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ComponentProps } from "react";
 import { cn } from "../../../utils/cn.js";
@@ -41,6 +55,36 @@ export interface IGeoMapRoute {
   /** How the line is drawn, so that kinds of routes differ without color; `solid` by default. */
   line?: GeoMapLine | undefined;
 }
+/** A point of the heat map, such as where something was recorded. */
+export interface IGeoMapHeatPoint {
+  lat: number;
+  lng: number;
+  /** How much the point adds to the heat where it lies; 1 by default. */
+  weight?: number | undefined;
+}
+/** The options the map gives the heat layer. */
+export interface IGeoMapHeatLayerOptions extends LayerOptions {
+  radius: number;
+  blur: number;
+  minOpacity: number;
+  max: number;
+  maxZoom: number;
+  gradient: Record<number, string>;
+}
+/**
+ * A heat layer such as `leaflet.heat`'s `HeatLayer`. The map checks that it is a Leaflet layer before adding it:
+ * `leaflet.heat` types its layer against Leaflet 2, so under Leaflet 1.9 types it does not appear to be one.
+ */
+export interface IGeoMapHeatLayer {
+  setOptions(options: Partial<IGeoMapHeatLayerOptions>): unknown;
+}
+/** The module that provides the heat layer, such as `leaflet.heat`. */
+export interface IGeoMapHeatModule {
+  HeatLayer: new (
+    latlngs: [lat: number, lng: number, weight: number][],
+    options: IGeoMapHeatLayerOptions,
+  ) => IGeoMapHeatLayer;
+}
 /** One kind of line in the legend, such as a dotted line for walks. */
 export interface IGeoMapLegendEntry {
   line: GeoMapLine;
@@ -51,6 +95,16 @@ export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "
   routes?: readonly IGeoMapRoute[] | undefined;
   /** Geographic radius overlays, in meters; the initial view includes their full bounds. */
   circles?: readonly IGeoMapCircle[] | undefined;
+  /**
+   * Points drawn as a heat map while the view is zoomed out further than `heatMaxZoom`. Place markers then hide, except
+   * the selected and highlighted ones. The hottest spot in view saturates the color scale, and every point stays
+   * visible however light it is. Needs `loadHeatLayer`.
+   */
+  heat?: readonly IGeoMapHeatPoint[] | undefined;
+  /** Loads the heat layer, such as `() => import("leaflet.heat")`; maps without heat do not need the module. */
+  loadHeatLayer?: (() => Promise<IGeoMapHeatModule>) | undefined;
+  /** The zoom from which place markers replace the heat map; 13, about a town, by default. */
+  heatMaxZoom?: number | undefined;
   /** Says what each kind of line stands for, below the map. */
   legend?: readonly IGeoMapLegendEntry[] | undefined;
   /** Places and routes the initial view fits, such as a day's stops without a distant start; everything by default. */
@@ -100,6 +154,19 @@ interface IMapView {
   zoom: number;
 }
 const DETAIL_ZOOM = 15;
+const HEAT_MAX_ZOOM = 13;
+const HEAT_PANE = "geo-map-heat";
+// Purple through red to yellow reads as rising heat on both the light and the inverted dark tiles.
+const HEAT_LOOK = {
+  radius: 18,
+  blur: 16,
+  // The faintest spot, such as one visit far from anywhere else, stays visible over the tiles.
+  minOpacity: 0.35,
+  gradient: { 0.2: "#6d28d9", 0.45: "#c026d3", 0.65: "#f43f5e", 0.82: "#fb923c", 1: "#fde047" },
+} as const;
+// The color scale ends at this multiple of the square root of the hottest spot in view, so a hot spot saturates while a
+// spot with a tenth of its weight still shows, rather than the busiest place drowning out every other.
+const HEAT_SCALE = 2.3;
 const CONTROL_FRAME = "rounded-sm ring-1 ring-foreground outline-1 outline-offset-1 outline-background";
 const DEFAULT_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const DEFAULT_ATTRIBUTION = "© OpenStreetMap contributors";
@@ -141,6 +208,9 @@ export function GeoMap({
   height = 260,
   showPlaces = true,
   variant = "default",
+  heat,
+  loadHeatLayer,
+  heatMaxZoom = HEAT_MAX_ZOOM,
   ...props
 }: IGeoMapProps): JSX.Element {
   const viewportCallbackRef = useRef(onViewportChange);
@@ -157,6 +227,22 @@ export function GeoMap({
   const reducedMotion = usePrefersReducedMotion();
   const leafletRef = useRef<LeafletModule | null>(null);
   const markersRef = useRef(new Map<string, LeafletMarker>());
+  const markerLayerRef = useRef<LeafletLayerGroup | null>(null);
+  const [zoom, setZoom] = useState<number | null>(null);
+  const heatPoints = useMemo(
+    () =>
+      heat
+        ?.filter((point) => isCoordinate(point.lat, point.lng) && (point.weight ?? 1) > 0)
+        .map((point): [lat: number, lng: number, weight: number] => [point.lat, point.lng, point.weight ?? 1]) ?? [],
+    [heat],
+  );
+  const heatSignature = JSON.stringify(heatPoints);
+  const heatPointsRef = useRef(heatPoints);
+  heatPointsRef.current = heatPoints;
+  const loadHeatLayerRef = useRef(loadHeatLayer);
+  loadHeatLayerRef.current = loadHeatLayer;
+  const hasHeat = heatPoints.length > 0 && loadHeatLayer !== undefined;
+  const showsHeat = hasHeat && zoom !== null && zoom < heatMaxZoom;
   const [mapReady, setMapReady] = useState(false);
   const [zoomLimits, setZoomLimits] = useState<IZoomLimits>({ canZoomIn: true, canZoomOut: true });
   const mapContent = useMemo(() => {
@@ -244,6 +330,7 @@ export function GeoMap({
         isZooming = false;
         if (cancelled) return;
         const zoom = observedMap.getZoom();
+        setZoom(zoom);
         setZoomLimits({ canZoomIn: zoom < observedMap.getMaxZoom(), canZoomOut: zoom > observedMap.getMinZoom() });
       });
       map.on("moveend", () => {
@@ -268,6 +355,10 @@ export function GeoMap({
         });
       });
       leaflet.tileLayer(resolvedTileUrl).addTo(map);
+      // Over routes and circles, under markers and tooltips; the heat never takes the pointer.
+      const heatPane = map.createPane(HEAT_PANE);
+      heatPane.style.zIndex = "450";
+      heatPane.style.pointerEvents = "none";
       // Leaflet only tracks window resizes; a filled or resizable parent resizes the container on its own.
       const resizedMap = map;
       resizeObserver = new ResizeObserver(() => {
@@ -315,6 +406,8 @@ export function GeoMap({
     const { focusPoints, routePoints, validPlaces, validRoutes, validCircles } = mapContentRef.current;
     const markers = markersRef.current;
     const layer = leaflet.layerGroup().addTo(map);
+    const markerLayer = leaflet.layerGroup().addTo(map);
+    markerLayerRef.current = markerLayer;
     const points: Coordinate[] = [
       ...validPlaces.map((place) => [place.lat, place.lng] satisfies Coordinate),
       ...routePoints,
@@ -359,6 +452,7 @@ export function GeoMap({
       }
       const center = map.getCenter();
       fittedViewRef.current = { center: [center.lat, center.lng], zoom: map.getZoom() };
+      setZoom(map.getZoom());
       hasMovedRef.current = false;
       setHasMoved(false);
     };
@@ -394,15 +488,70 @@ export function GeoMap({
           }),
           title: place.label,
         })
-        .addTo(layer)
+        .addTo(markerLayer)
         .on("click", () => selectPlaceRef.current(place));
       markers.set(place.id, marker);
     }
     return () => {
       markers.clear();
       layer.remove();
+      markerLayer.remove();
+      if (markerLayerRef.current === markerLayer) markerLayerRef.current = null;
     };
   }, [contentSignature, mapReady]);
+  useEffect(() => {
+    const map = mapRef.current;
+    const leaflet = leafletRef.current;
+    const load = loadHeatLayerRef.current;
+    if (!map || !leaflet || !mapReady || !load || heatPointsRef.current.length === 0) return undefined;
+    let cancelled = false;
+    let layer: (IGeoMapHeatLayer & LeafletLayer) | null = null;
+    const pixelsInView = (): HeatPixel[] => {
+      const zoomNow = map.getZoom();
+      const { min, max } = map.getPixelBounds();
+      if (!min || !max) return [];
+      const edge = HEAT_LOOK.radius + HEAT_LOOK.blur;
+      return heatPointsRef.current.flatMap(([lat, lng, weight]) => {
+        const { x, y } = map.project([lat, lng], zoomNow);
+        const isInView = x >= min.x - edge && x <= max.x + edge && y >= min.y - edge && y <= max.y + edge;
+        return isInView ? [[x, y, weight] satisfies HeatPixel] : [];
+      });
+    };
+    // The layer clusters points into cells half its radius wide; the heaviest one in view sets the color scale.
+    const maxInView = (): number =>
+      Math.max(Math.sqrt(heaviestCell(pixelsInView(), (HEAT_LOOK.radius + HEAT_LOOK.blur) / 2)) * HEAT_SCALE, 1e-9);
+    const rescale = (): void => {
+      layer?.setOptions({ max: maxInView() });
+    };
+    void load().then(({ HeatLayer }) => {
+      if (cancelled) return;
+      // `maxZoom` 0 keeps the layer from weakening points as the view zooms out; the scale follows the view instead.
+      const created = new HeatLayer([...heatPointsRef.current], {
+        ...HEAT_LOOK,
+        gradient: { ...HEAT_LOOK.gradient },
+        max: maxInView(),
+        maxZoom: 0,
+        pane: HEAT_PANE,
+      });
+      if (!(created instanceof leaflet.Layer)) return;
+      layer = created.addTo(map);
+      map.on("moveend", rescale);
+    });
+    return () => {
+      cancelled = true;
+      map.off("moveend", rescale);
+      layer?.remove();
+    };
+  }, [heatSignature, mapReady]);
+  useEffect(() => {
+    const markerLayer = markerLayerRef.current;
+    if (!markerLayer) return;
+    for (const [id, marker] of markersRef.current) {
+      const isShown = !showsHeat || id === activeId || id === highlightedId;
+      if (isShown) markerLayer.addLayer(marker);
+      else markerLayer.removeLayer(marker);
+    }
+  }, [showsHeat, activeId, highlightedId, contentSignature, mapReady]);
   const followedRef = useRef({ selectedId, selectionView });
   // Runs after the content effect: a place chosen while the map loads needs the first view to move from.
   useEffect(() => {
@@ -501,6 +650,7 @@ export function GeoMap({
         <div
           data-slot="assistant-map"
           data-native-tiles={tileUrl === undefined || undefined}
+          data-heat={hasHeat ? (showsHeat ? "shown" : "hidden") : undefined}
           ref={containerRef}
           role="region"
           aria-label={`Map of ${validPlaces.length} ${validPlaces.length === 1 ? "place" : "places"}`}

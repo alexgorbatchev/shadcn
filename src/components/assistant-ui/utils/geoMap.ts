@@ -52,3 +52,22 @@ export function markerIcon(leaflet: LeafletModule, { selected, highlighted, text
     iconAnchor: [iconSize[0] / 2, iconSize[1] / 2],
   });
 }
+
+/** A heat point projected to pixels at the current zoom, with its weight. */
+export type HeatPixel = readonly [x: number, y: number, weight: number];
+
+/**
+ * The heaviest square cell of `cellSize` pixels among `pixels`, the sum of the weights that fall in it, or 0 for none.
+ * The heat layer clusters points into cells of about this size, so the heaviest cell is the hottest spot in view.
+ */
+export function heaviestCell(pixels: readonly HeatPixel[], cellSize: number): number {
+  const cells = new Map<string, number>();
+  let heaviest = 0;
+  for (const [x, y, weight] of pixels) {
+    const key = `${Math.floor(x / cellSize)},${Math.floor(y / cellSize)}`;
+    const sum = (cells.get(key) ?? 0) + weight;
+    cells.set(key, sum);
+    heaviest = Math.max(heaviest, sum);
+  }
+  return heaviest;
+}

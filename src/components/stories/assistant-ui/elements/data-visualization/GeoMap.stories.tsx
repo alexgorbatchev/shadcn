@@ -629,3 +629,52 @@ export const RefitsOnResize: Story = {
     await expect(canvas.queryByRole("button", { name: "Reset view" })).not.toBeInTheDocument();
   },
 };
+
+// Visits clustered around each city: many around London, a few around Paris.
+const HEAT_VISITS = [
+  ...Array.from({ length: 24 }, (_, index) => ({
+    lat: 51.5 + Math.sin(index) * 0.04,
+    lng: -0.12 + Math.cos(index * 1.3) * 0.06,
+  })),
+  ...Array.from({ length: 4 }, (_, index) => ({ lat: 48.85 + index * 0.01, lng: 2.35 - index * 0.01, weight: 2 })),
+];
+
+/** Zoomed out, a heat map shows where places cluster; zooming in to `heatMaxZoom` brings the markers back. */
+export const Heat: Story = {
+  args: {
+    heat: HEAT_VISITS,
+    loadHeatLayer: () => import("leaflet.heat"),
+    heatMaxZoom: 8,
+    routes: [],
+    height: 320,
+    variant: "embedded",
+  },
+  play: async ({ canvasElement }) => {
+    const region = await waitForMap(canvasElement);
+    const canvas = within(canvasElement);
+    await waitFor(() => expect(region.querySelector("canvas.leaflet-heatmap-layer")).not.toBeNull(), MAP_LOAD);
+    await expect(region).toHaveAttribute("data-heat", "shown");
+    // The selected place keeps its marker over the heat; the others hide.
+    await expect(canvas.getByTitle("London")).toBeVisible();
+    await expect(canvas.queryByTitle("Paris")).not.toBeInTheDocument();
+    const zoomIn = canvas.getByRole("button", { name: "Zoom in" });
+    await waitFor(async () => {
+      if (region.getAttribute("data-heat") === "shown") await userEvent.click(zoomIn);
+      await expect(region).toHaveAttribute("data-heat", "hidden");
+    }, MAP_ZOOM);
+    await expect(await canvas.findByTitle("Paris")).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole("button", { name: "Zoom out" }));
+    await waitFor(() => expect(region).toHaveAttribute("data-heat", "shown"), MAP_ZOOM);
+    await waitFor(() => expect(canvas.queryByTitle("Paris")).not.toBeInTheDocument());
+  },
+};
+
+/** Heat points without a loader draw nothing, and the markers stay. */
+export const HeatWithoutLoader: Story = {
+  args: { heat: HEAT_VISITS, routes: [] },
+  play: async ({ canvasElement }) => {
+    const region = await waitForMap(canvasElement);
+    await expect(region).not.toHaveAttribute("data-heat");
+    await expect(within(canvasElement).getByTitle("Paris")).toBeInTheDocument();
+  },
+};

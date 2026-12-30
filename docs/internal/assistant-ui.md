@@ -52,6 +52,8 @@ Image actions display native copy, download, and regeneration failures and allow
 
 `GeoMap height="fill"` fills its parent's height, with the place list scrolling below the map; `showPlaces={false}` hides the list. The map follows container resizes. `tileUrl` is a Leaflet URL template, so a same-origin tile proxy such as `/api/map-tiles/{z}/{x}/{y}` works. `attribution` is HTML for Leaflet's attribution control; changing it replaces the text without recreating the map, which suits providers that report attribution per viewport. A controlled `selectedId` change pans the map to that place.
 
+`GeoMap heat` draws weighted points as a heat map while the view is zoomed out further than `heatMaxZoom` (13 by default), hiding the place markers except the selected and highlighted ones; from that zoom the markers return and the heat fades out. The color scale follows the view: it ends at a multiple of the square root of the heaviest cell in view, so a busy place saturates without hiding quieter ones, and every point keeps a minimum opacity. The heat layer is `leaflet.heat`, which the consumer installs and passes as `loadHeatLayer={() => import("leaflet.heat")}`; the package never imports it, so maps without heat need neither the module nor a new peer. The initial view fits the places and routes, not the heat.
+
 ## Portals and injected roots
 
 Wrap an embedded surface with the public `PortalProvider`, passing its real overlay container. Existing Base UI overlays consume that container; assistant-ui adapters resolve its element or shadow root for upstream portal primitives. An explicitly provided container that is not mounted yet defers those overlays. Density follows React context into portals.
