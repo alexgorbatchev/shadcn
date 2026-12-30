@@ -51,12 +51,20 @@ Selected props defined by the package. Consult the public TypeScript declaration
   controls?: ReactNode;
   // Places and routes the initial view fits, such as a day's stops without a distant start; everything by default.
   focusIds?: readonly string[];
+  // Points drawn as a heat map while the view is zoomed out further than `heatMaxZoom`. Place markers then hide, except
+  // the selected and highlighted ones. The hottest spot in view saturates the color scale, and every point stays
+  // visible however light it is. Needs `loadHeatLayer`.
+  heat?: readonly IGeoMapHeatPoint[];
+  // The zoom from which place markers replace the heat map; 13, about a town, by default.
+  heatMaxZoom?: number;
   // Map height in pixels, or `fill` to fill the parent's height with the place list scrolling below the map.
   height?: number | "fill";
   // A place to point out without selecting it or moving the map, such as the one hovered in a list.
   highlightedId?: string | null;
   // Says what each kind of line stands for, below the map.
   legend?: readonly IGeoMapLegendEntry[];
+  // Loads the heat layer, such as `() => import("leaflet.heat")`; maps without heat do not need the module.
+  loadHeatLayer?: (() => Promise<IGeoMapHeatModule>);
   // Runs when that button is pressed.
   onReset?: (() => void);
   onSelect?: ((id: string) => void);
@@ -365,5 +373,28 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: { height: "fill", showPlaces: false, resetLabel: "Reset view" },
     decorators: FillResizesMap.decorators
+}
+```
+
+### Heat
+
+```tsx
+{
+    args: {
+        heat: HEAT_VISITS,
+        loadHeatLayer: () => import("leaflet.heat"),
+        heatMaxZoom: 8,
+        routes: [],
+        height: 320,
+        variant: "embedded",
+    }
+}
+```
+
+### HeatWithoutLoader
+
+```tsx
+{
+    args: { heat: HEAT_VISITS, routes: [] }
 }
 ```

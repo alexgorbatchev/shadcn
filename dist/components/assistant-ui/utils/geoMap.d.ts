@@ -15,4 +15,11 @@ export interface IMarkerLook {
 }
 /** A dot, or a pin wide enough for its short text, such as a stop's number. */
 export declare function markerIcon(leaflet: LeafletModule, { selected, highlighted, text }: IMarkerLook): import("leaflet").DivIcon;
+/** A heat point projected to pixels at the current zoom, with its weight. */
+export type HeatPixel = readonly [x: number, y: number, weight: number];
+/**
+ * The heaviest square cell of `cellSize` pixels among `pixels`, the sum of the weights that fall in it, or 0 for none.
+ * The heat layer clusters points into cells of about this size, so the heaviest cell is the hottest spot in view.
+ */
+export declare function heaviestCell(pixels: readonly HeatPixel[], cellSize: number): number;
 export {};

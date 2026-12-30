@@ -3206,6 +3206,7 @@ var package_default = {
     "istanbul-lib-coverage": "^3.2.2",
     "istanbul-lib-instrument": "6.0.3",
     leaflet: "^1.9.4",
+    "leaflet.heat": "1.0.1",
     "lucide-react": "^1.96.0",
     "monocart-coverage-reports": "3.3.3",
     motion: "15.0.3",

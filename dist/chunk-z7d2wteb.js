@@ -57,6 +57,17 @@ function markerIcon(leaflet, { selected, highlighted, text }) {
     iconAnchor: [iconSize[0] / 2, iconSize[1] / 2]
   });
 }
+function heaviestCell(pixels, cellSize) {
+  const cells = new Map;
+  let heaviest = 0;
+  for (const [x, y, weight] of pixels) {
+    const key = `${Math.floor(x / cellSize)},${Math.floor(y / cellSize)}`;
+    const sum = (cells.get(key) ?? 0) + weight;
+    cells.set(key, sum);
+    heaviest = Math.max(heaviest, sum);
+  }
+  return heaviest;
+}
 
 // src/components/assistant-ui/elements/GeoMapLineSample.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
@@ -97,6 +108,15 @@ function GeoMapLineSample({ line }) {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { jsx as jsx2, jsxs as jsxs2 } from "react/jsx-runtime";
 var DETAIL_ZOOM = 15;
+var HEAT_MAX_ZOOM = 13;
+var HEAT_PANE = "geo-map-heat";
+var HEAT_LOOK = {
+  radius: 18,
+  blur: 16,
+  minOpacity: 0.35,
+  gradient: { 0.2: "#6d28d9", 0.45: "#c026d3", 0.65: "#f43f5e", 0.82: "#fb923c", 1: "#fde047" }
+};
+var HEAT_SCALE = 2.3;
 var CONTROL_FRAME = "rounded-sm ring-1 ring-foreground outline-1 outline-offset-1 outline-background";
 var DEFAULT_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 var DEFAULT_ATTRIBUTION = "© OpenStreetMap contributors";
@@ -131,6 +151,9 @@ function GeoMap2({
   height = 260,
   showPlaces = true,
   variant = "default",
+  heat,
+  loadHeatLayer,
+  heatMaxZoom = HEAT_MAX_ZOOM,
   ...props
 }) {
   const viewportCallbackRef = useRef(onViewportChange);
@@ -147,6 +170,16 @@ function GeoMap2({
   const reducedMotion = usePrefersReducedMotion();
   const leafletRef = useRef(null);
   const markersRef = useRef(new Map);
+  const markerLayerRef = useRef(null);
+  const [zoom, setZoom] = useState(null);
+  const heatPoints = useMemo(() => heat?.filter((point) => isCoordinate(point.lat, point.lng) && (point.weight ?? 1) > 0).map((point) => [point.lat, point.lng, point.weight ?? 1]) ?? [], [heat]);
+  const heatSignature = JSON.stringify(heatPoints);
+  const heatPointsRef = useRef(heatPoints);
+  heatPointsRef.current = heatPoints;
+  const loadHeatLayerRef = useRef(loadHeatLayer);
+  loadHeatLayerRef.current = loadHeatLayer;
+  const hasHeat = heatPoints.length > 0 && loadHeatLayer !== undefined;
+  const showsHeat = hasHeat && zoom !== null && zoom < heatMaxZoom;
   const [mapReady, setMapReady] = useState(false);
   const [zoomLimits, setZoomLimits] = useState({ canZoomIn: true, canZoomOut: true });
   const mapContent = useMemo(() => {
@@ -222,6 +255,7 @@ function GeoMap2({
         if (cancelled)
           return;
         const zoom = observedMap.getZoom();
+        setZoom(zoom);
         setZoomLimits({ canZoomIn: zoom < observedMap.getMaxZoom(), canZoomOut: zoom > observedMap.getMinZoom() });
       });
       map.on("moveend", () => {
@@ -244,6 +278,9 @@ function GeoMap2({
         });
       });
       leaflet.tileLayer(resolvedTileUrl).addTo(map);
+      const heatPane = map.createPane(HEAT_PANE);
+      heatPane.style.zIndex = "450";
+      heatPane.style.pointerEvents = "none";
       const resizedMap = map;
       resizeObserver = new ResizeObserver(() => {
         const shouldFit = !hasMovedRef.current;
@@ -291,6 +328,8 @@ function GeoMap2({
     const { focusPoints, routePoints, validPlaces, validRoutes, validCircles } = mapContentRef.current;
     const markers = markersRef.current;
     const layer = leaflet.layerGroup().addTo(map);
+    const markerLayer = leaflet.layerGroup().addTo(map);
+    markerLayerRef.current = markerLayer;
     const points = [
       ...validPlaces.map((place) => [place.lat, place.lng]),
       ...routePoints
@@ -332,6 +371,7 @@ function GeoMap2({
       }
       const center = map.getCenter();
       fittedViewRef.current = { center: [center.lat, center.lng], zoom: map.getZoom() };
+      setZoom(map.getZoom());
       hasMovedRef.current = false;
       setHasMoved(false);
     };
@@ -362,14 +402,74 @@ function GeoMap2({
           text: place.marker
         }),
         title: place.label
-      }).addTo(layer).on("click", () => selectPlaceRef.current(place));
+      }).addTo(markerLayer).on("click", () => selectPlaceRef.current(place));
       markers.set(place.id, marker);
     }
     return () => {
       markers.clear();
       layer.remove();
+      markerLayer.remove();
+      if (markerLayerRef.current === markerLayer)
+        markerLayerRef.current = null;
     };
   }, [contentSignature, mapReady]);
+  useEffect(() => {
+    const map = mapRef.current;
+    const leaflet = leafletRef.current;
+    const load = loadHeatLayerRef.current;
+    if (!map || !leaflet || !mapReady || !load || heatPointsRef.current.length === 0)
+      return;
+    let cancelled = false;
+    let layer = null;
+    const pixelsInView = () => {
+      const zoomNow = map.getZoom();
+      const { min, max } = map.getPixelBounds();
+      if (!min || !max)
+        return [];
+      const edge = HEAT_LOOK.radius + HEAT_LOOK.blur;
+      return heatPointsRef.current.flatMap(([lat, lng, weight]) => {
+        const { x, y } = map.project([lat, lng], zoomNow);
+        const isInView = x >= min.x - edge && x <= max.x + edge && y >= min.y - edge && y <= max.y + edge;
+        return isInView ? [[x, y, weight]] : [];
+      });
+    };
+    const maxInView = () => Math.max(Math.sqrt(heaviestCell(pixelsInView(), (HEAT_LOOK.radius + HEAT_LOOK.blur) / 2)) * HEAT_SCALE, 1e-9);
+    const rescale = () => {
+      layer?.setOptions({ max: maxInView() });
+    };
+    load().then(({ HeatLayer }) => {
+      if (cancelled)
+        return;
+      const created = new HeatLayer([...heatPointsRef.current], {
+        ...HEAT_LOOK,
+        gradient: { ...HEAT_LOOK.gradient },
+        max: maxInView(),
+        maxZoom: 0,
+        pane: HEAT_PANE
+      });
+      if (!(created instanceof leaflet.Layer))
+        return;
+      layer = created.addTo(map);
+      map.on("moveend", rescale);
+    });
+    return () => {
+      cancelled = true;
+      map.off("moveend", rescale);
+      layer?.remove();
+    };
+  }, [heatSignature, mapReady]);
+  useEffect(() => {
+    const markerLayer = markerLayerRef.current;
+    if (!markerLayer)
+      return;
+    for (const [id, marker] of markersRef.current) {
+      const isShown = !showsHeat || id === activeId || id === highlightedId;
+      if (isShown)
+        markerLayer.addLayer(marker);
+      else
+        markerLayer.removeLayer(marker);
+    }
+  }, [showsHeat, activeId, highlightedId, contentSignature, mapReady]);
   const followedRef = useRef({ selectedId, selectionView });
   useEffect(() => {
     const previous = followedRef.current;
@@ -466,6 +566,7 @@ function GeoMap2({
           /* @__PURE__ */ jsx2("div", {
             "data-slot": "assistant-map",
             "data-native-tiles": tileUrl === undefined || undefined,
+            "data-heat": hasHeat ? showsHeat ? "shown" : "hidden" : undefined,
             ref: containerRef,
             role: "region",
             "aria-label": `Map of ${validPlaces.length} ${validPlaces.length === 1 ? "place" : "places"}`,
