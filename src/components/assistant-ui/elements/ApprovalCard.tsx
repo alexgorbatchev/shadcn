@@ -3,6 +3,7 @@ import { CheckCheckIcon, CheckIcon, TerminalIcon, TimerIcon, XIcon } from "lucid
 
 import { Button } from "../../Button.js";
 import { IconText } from "../../IconText.js";
+import { useDensity } from "../../../hooks/useDensity.js";
 import { useReceiptFocus } from "../hooks/useReceiptFocus.js";
 import type { ILabelValue } from "../../../options/types.js";
 import { cn } from "../../../utils/cn.js";
@@ -61,6 +62,7 @@ export function ApprovalCard({
 }: IApprovalCardProps): JSX.Element {
   const titleId = useId();
   const descriptionId = useId();
+  const isTouch = useDensity() === "touch";
   const { receiptRef, focusHandlers } = useReceiptFocus<HTMLDivElement>(props);
 
   return (
@@ -118,7 +120,11 @@ export function ApprovalCard({
       <div
         className={
           state === "request"
-            ? "grid gap-2 @min-[20rem]:flex @min-[20rem]:flex-wrap @min-[20rem]:justify-end"
+            ? cn(
+                "grid gap-2 @min-[20rem]:justify-end",
+                // Larger labels rarely share one line on a phone, so what does not fit continues on the next.
+                isTouch ? "@min-[20rem]:flex @min-[20rem]:flex-wrap" : "@min-[20rem]:grid-flow-col",
+              )
             : "flex min-h-5 items-center justify-end"
         }
       >
