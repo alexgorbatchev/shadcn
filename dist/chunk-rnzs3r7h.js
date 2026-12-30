@@ -4740,7 +4740,7 @@ function StepperContent2({ density, className, ...props }) {
 }
 // src/components/AppShell.tsx
 import {
-  useEffect as useEffect6,
+  useEffect as useEffect7,
   useRef as useRef10,
   useState as useState10
 } from "react";
@@ -4800,8 +4800,48 @@ function TabBar2({ label, items, sticky = false, density, className, ...props })
   });
 }
 
-// src/hooks/useScrollRestoration.ts
+// src/hooks/useKeyboardFit.ts
 import { useEffect as useEffect5 } from "react";
+var MIN_KEYBOARD_HEIGHT = 60;
+function useKeyboardFit(ref, enabled) {
+  useEffect5(() => {
+    const element = ref.current;
+    const viewport = window.visualViewport;
+    if (!enabled || element === null || viewport === null)
+      return;
+    let shift = 0;
+    const reset = () => {
+      shift = 0;
+      element.style.removeProperty("max-height");
+      element.style.removeProperty("top");
+    };
+    const fit = () => {
+      const visibleHeight = viewport.height * viewport.scale;
+      const pageHeight = Math.max(window.innerHeight, document.documentElement.clientHeight);
+      if (pageHeight - visibleHeight < MIN_KEYBOARD_HEIGHT) {
+        reset();
+        return;
+      }
+      if (viewport.scale <= 1) {
+        const restingTop = element.getBoundingClientRect().top - shift;
+        shift = Math.max(0, viewport.offsetTop - restingTop);
+      }
+      element.style.maxHeight = `${visibleHeight}px`;
+      element.style.top = `${shift}px`;
+    };
+    fit();
+    viewport.addEventListener("resize", fit);
+    viewport.addEventListener("scroll", fit);
+    return () => {
+      viewport.removeEventListener("resize", fit);
+      viewport.removeEventListener("scroll", fit);
+      reset();
+    };
+  }, [ref, enabled]);
+}
+
+// src/hooks/useScrollRestoration.ts
+import { useEffect as useEffect6 } from "react";
 var MAX_STORED_ENTRIES = 200;
 var RESTORE_TIMEOUT_MS = 2000;
 var USER_CANCEL_EVENTS = ["wheel", "touchstart", "pointerdown", "keydown"];
@@ -4867,7 +4907,7 @@ function resolveViewport(root) {
   return root.querySelector('[data-slot="scroll-area-viewport"]') ?? root;
 }
 function useScrollRestoration2(containerRef, enabled = true) {
-  useEffect5(() => {
+  useEffect6(() => {
     if (!enabled) {
       return;
     }
@@ -5183,12 +5223,13 @@ function SidebarNavigation({ groups }) {
     }, group.id))
   });
 }
+var WINDOW_HEIGHTS = new Set(["100dvh", "100svh", "100lvh", "100vh"]);
 var DOCK_HEIGHT = "--app-shell-dock-height";
 function AppShellDock2({ children, ref, ...props }) {
   const viewport = useScrollViewport2();
   const dockRef = useRef10(null);
   const mergedRef = useMergedRefs(ref, dockRef);
-  useEffect6(() => {
+  useEffect7(() => {
     const dock = dockRef.current;
     if (dock === null || viewport === null)
       return;
@@ -5219,7 +5260,7 @@ function AppShellStickyColumn2({ children, ref, ...props }) {
   const viewport = useScrollViewport2();
   const [column, setColumn] = useState10(null);
   const mergedRef = useMergedRefs(ref, setColumn);
-  useEffect6(() => {
+  useEffect7(() => {
     if (column === null || viewport === null)
       return;
     const fit = () => {
@@ -5261,9 +5302,12 @@ function AppShell2({
 }) {
   const groups = groupsOf(navigation);
   const hasTabs = tabs !== undefined;
+  const shellRef = useRef10(null);
   const scrollAreaRef = useRef10(null);
+  useKeyboardFit(shellRef, WINDOW_HEIGHTS.has(height));
   useScrollRestoration2(scrollAreaRef, content === "scroll" && restoreScroll);
   return /* @__PURE__ */ jsxs25(SidebarProvider2, {
+    ref: shellRef,
     density,
     defaultOpen: defaultSidebarOpen,
     className: "relative min-h-0",
@@ -7439,7 +7483,7 @@ function BillingUsage2({ plan, price, period, metrics, onManage, pending, densit
   });
 }
 // src/components/RelativeTime.tsx
-import { useEffect as useEffect7, useState as useState16 } from "react";
+import { useEffect as useEffect8, useState as useState16 } from "react";
 
 // src/format/describeRelativeTime.ts
 var SECOND = 1000;
@@ -7493,7 +7537,7 @@ var formatExactTime = (date) => date.toLocaleString(undefined, { dateStyle: "med
 function useRelativeText({ time, fixedNow, smallestUnit }) {
   const [currentTime, setCurrentTime] = useState16(Date.now);
   const { text, changesIn } = describeRelativeTime(time, fixedNow ?? currentTime, smallestUnit);
-  useEffect7(() => {
+  useEffect8(() => {
     if (fixedNow !== undefined)
       return;
     const delay = currentTime + changesIn - Date.now();

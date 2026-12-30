@@ -238,6 +238,7 @@ var ThreadRoot = ({
       return;
     let previousEnd = 0;
     let previousFooterHeight;
+    let previousHeight = 0;
     let isOpening = !isEmpty && viewportProps?.scrollToBottomOnInitialize !== false;
     let settled;
     const stopOpening = () => {
@@ -253,7 +254,9 @@ var ThreadRoot = ({
       viewport.toggleAttribute("data-composer-docked", isDocked);
       viewport.style.setProperty("--thread-footer-inset", isDocked ? `${footerHeight}px` : "0px");
       const end = viewport.scrollHeight - viewport.clientHeight;
-      if (short && !isEmpty && viewportProps?.autoScroll !== false && previousFooterHeight !== undefined && footerHeight !== previousFooterHeight && Math.abs(viewport.scrollTop - previousEnd) <= 1) {
+      const composerGrew = short && previousFooterHeight !== undefined && footerHeight !== previousFooterHeight;
+      const panelShrank = viewport.clientHeight < previousHeight;
+      if ((composerGrew || panelShrank) && !isEmpty && viewportProps?.autoScroll !== false && viewport.scrollTop >= previousEnd - 1) {
         viewport.scrollTop = end;
       }
       if (isOpening && end !== previousEnd) {
@@ -263,6 +266,7 @@ var ThreadRoot = ({
       }
       previousEnd = end;
       previousFooterHeight = footerHeight;
+      previousHeight = viewport.clientHeight;
     };
     const revealFocus = () => {
       const focused = content.ownerDocument.activeElement;

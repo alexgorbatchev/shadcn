@@ -59,6 +59,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   density?: Density;
   footer?: ReactNode;
   header?: ReactNode;
+  // The shell's height, by default the whole window (`100dvh`). A shell as tall as the window shrinks to the space above
+  // the on-screen keyboard while it is open.
   height?: Property.Height<string | number>;
   label?: string;
   // Shown at the end of the More sheet, after its destinations, such as appearance settings.
