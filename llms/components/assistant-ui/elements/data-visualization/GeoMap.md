@@ -9,7 +9,7 @@ Source: src/components/stories/assistant-ui/elements/data-visualization/GeoMap.s
 
 ```tsx
 import { Button } from "@alexgorbatchev/shadcn";
-import { GeoMap } from "@alexgorbatchev/shadcn/assistant-ui/geo-map";
+import { GeoMap, type IGeoMapViewport } from "@alexgorbatchev/shadcn/assistant-ui/geo-map";
 ```
 
 ## Supporting imports
@@ -47,15 +47,27 @@ Selected props defined by the package. Consult the public TypeScript declaration
   attribution?: string;
   // Geographic radius overlays, in meters; the initial view includes their full bounds.
   circles?: readonly IGeoMapCircle[];
+  // Controls in the map's top corner opposite the zoom buttons, such as one that opens a larger map.
+  controls?: ReactNode;
   // Places the initial view fits, such as a day's stops without a distant start; everything by default.
   focusIds?: readonly string[];
   // Map height in pixels, or `fill` to fill the parent's height with the place list scrolling below the map.
   height?: number | "fill";
+  // A place to point out without selecting it or moving the map, such as the one hovered in a list.
+  highlightedId?: string | null;
+  // Runs when that button is pressed.
+  onReset?: (() => void);
   onSelect?: ((id: string) => void);
   // Reports the visible bounds after fitting, panning, or zooming, for viewport attribution.
   onViewportChange?: ((viewport: IGeoMapViewport) => void);
+  // Names a button, shown once the view has moved, that returns to the initial view, such as "Reset to full route".
+  resetLabel?: string;
   routes?: readonly IGeoMapRoute[];
-  selectedId?: string;
+  // The selected place, or `null` for none. Leave it out to let the map keep the selection itself.
+  selectedId?: string | null;
+  // How the map follows `selectedId`: `visible` moves only when the place is out of view, `center` zooms in on it and
+  // returns to the initial view when the selection is cleared.
+  selectionView?: "center" | "visible";
   // Show the selectable place list below the map.
   showPlaces?: boolean;
   theme?: "auto" | "dark" | "light";
@@ -240,5 +252,45 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         variant: "embedded",
     },
     render: (args) => <ChangingRadiusMap {...args}/>
+}
+```
+
+### FollowsAndResets
+
+```tsx
+{
+    args: {
+        places: [
+            { id: "london", lat: 51.5, lng: -0.12, label: "London", marker: "1" },
+            { id: "paris", lat: 48.85, lng: 2.35, label: "Paris", marker: "2" },
+        ],
+        showPlaces: false,
+        variant: "flush",
+        selectionView: "center",
+        resetLabel: "Reset to full route",
+        onReset: resetView,
+        onViewportChange: reportView,
+        controls: (<Button variant="outline" size="icon" aria-label="Expand map" onClick={expandMap}>
+        <ExpandIcon />
+      </Button>),
+    },
+    render: (args) => <LinkedMap {...args}/>
+}
+```
+
+### ClosesWhileZooming
+
+```tsx
+{
+    render: (args) => <ClosableMap {...args}/>
+}
+```
+
+### RefitsOnResize
+
+```tsx
+{
+    args: { height: "fill", showPlaces: false, resetLabel: "Reset view" },
+    decorators: FillResizesMap.decorators
 }
 ```

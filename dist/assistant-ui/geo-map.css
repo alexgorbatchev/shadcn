@@ -56,6 +56,13 @@
   height: 16px;
   background: var(--primary);
 }
+[data-slot="assistant-map-marker"][data-highlighted="true"] {
+  width: 16px;
+  height: 16px;
+  outline: 2px solid var(--foreground);
+  /* Keeps the ring visible where the tiles are as light or as dark as it is. */
+  box-shadow: 0 0 0 4px var(--background);
+}
 [data-slot="assistant-map-marker"][data-labelled] {
   display: grid;
   place-items: center;

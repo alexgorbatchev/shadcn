@@ -1,4 +1,4 @@
-import type { JSX } from "react";
+import type { JSX, ReactNode } from "react";
 import type { ComponentProps } from "react";
 export interface IGeoMapPlace {
     id: string;
@@ -37,7 +37,21 @@ export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "
     focusIds?: readonly string[] | undefined;
     /** Reports the visible bounds after fitting, panning, or zooming, for viewport attribution. */
     onViewportChange?: ((viewport: IGeoMapViewport) => void) | undefined;
-    selectedId?: string | undefined;
+    /** The selected place, or `null` for none. Leave it out to let the map keep the selection itself. */
+    selectedId?: string | null | undefined;
+    /** A place to point out without selecting it or moving the map, such as the one hovered in a list. */
+    highlightedId?: string | null | undefined;
+    /**
+     * How the map follows `selectedId`: `visible` moves only when the place is out of view, `center` zooms in on it and
+     * returns to the initial view when the selection is cleared.
+     */
+    selectionView?: "visible" | "center" | undefined;
+    /** Names a button, shown once the view has moved, that returns to the initial view, such as "Reset to full route". */
+    resetLabel?: string | undefined;
+    /** Runs when that button is pressed. */
+    onReset?: (() => void) | undefined;
+    /** Controls in the map's top corner opposite the zoom buttons, such as one that opens a larger map. */
+    controls?: ReactNode;
     onSelect?: ((id: string) => void) | undefined;
     theme?: "light" | "dark" | "auto" | undefined;
     /** Leaflet URL template such as `/api/tiles/{z}/{x}/{y}`; relative same-origin proxy URLs work. */
@@ -55,4 +69,4 @@ export interface IGeoMapProps extends Omit<ComponentProps<"div">, "children" | "
      */
     variant?: "default" | "embedded" | "flush";
 }
-export declare function GeoMap({ places, routes, circles, focusIds, onViewportChange, selectedId, onSelect, theme, tileUrl, attribution, height, showPlaces, variant, ...props }: IGeoMapProps): JSX.Element;
+export declare function GeoMap({ places, routes, circles, focusIds, onViewportChange, selectedId, highlightedId, selectionView, resetLabel, onReset, controls, onSelect, theme, tileUrl, attribution, height, showPlaces, variant, ...props }: IGeoMapProps): JSX.Element;

@@ -11,29 +11,34 @@ import {
   ScrollArea2
 } from "./chunk-1cfsr3k6.js";
 import {
+  usePrefersReducedMotion
+} from "./chunk-jy57625a.js";
+import {
   card,
   field,
   mono
 } from "./chunk-fw9zexth.js";
 
 // src/components/assistant-ui/elements/GeoMap.tsx
-import { MinusIcon, PlusIcon } from "lucide-react";
+import { MinusIcon, PlusIcon, RotateCcwIcon } from "lucide-react";
 
 // src/components/assistant-ui/utils/geoMap.ts
 function isCoordinate(lat, lng) {
   return Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
 }
-function markerIcon(leaflet, selected, text) {
+function markerIcon(leaflet, { selected, highlighted, text }) {
   const marker = document.createElement("span");
   marker.dataset.slot = "assistant-map-marker";
   marker.dataset.selected = String(selected);
-  const size = selected ? 16 : 10;
+  marker.dataset.highlighted = String(highlighted);
+  const isLarge = selected || highlighted;
+  const size = isLarge ? 16 : 10;
   let iconSize = [size, size];
   if (text !== undefined) {
     marker.dataset.labelled = "";
     marker.ariaHidden = "true";
     marker.textContent = text;
-    const height = selected ? 26 : 22;
+    const height = isLarge ? 26 : 22;
     iconSize = [Math.max(height, text.length * 8 + 10), height];
   }
   return leaflet.divIcon({
@@ -47,16 +52,19 @@ function markerIcon(leaflet, selected, text) {
 // src/components/assistant-ui/elements/GeoMap.tsx
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
+var DETAIL_ZOOM = 15;
+var CONTROL_FRAME = "rounded-sm ring-1 ring-foreground outline-1 outline-offset-1 outline-background";
 var DEFAULT_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 var DEFAULT_ATTRIBUTION = "© OpenStreetMap contributors";
-function mapPadding(map, zoom) {
+function mapPadding(map, zoom, controls) {
   const edge = 12;
   const attribution = map.attributionControl?.getContainer()?.offsetHeight ?? 0;
-  const side = Math.min(map.getSize().x / 3, (zoom?.offsetWidth ?? 0) + 8 + edge);
+  const start = Math.min(map.getSize().x / 3, (zoom?.offsetWidth ?? 0) + 8 + edge);
+  const end = controls?.offsetWidth ? Math.min(map.getSize().x / 3, controls.offsetWidth + 8 + edge) : edge;
   const isRtl = getComputedStyle(map.getContainer()).direction === "rtl";
   return {
-    paddingTopLeft: [isRtl ? edge : side, edge],
-    paddingBottomRight: [isRtl ? side : edge, attribution + edge]
+    paddingTopLeft: [isRtl ? end : start, edge],
+    paddingBottomRight: [isRtl ? start : end, attribution + edge]
   };
 }
 function GeoMap2({
@@ -66,6 +74,11 @@ function GeoMap2({
   focusIds,
   onViewportChange,
   selectedId,
+  highlightedId,
+  selectionView = "visible",
+  resetLabel,
+  onReset,
+  controls,
   onSelect,
   theme = "auto",
   tileUrl,
@@ -79,7 +92,14 @@ function GeoMap2({
   viewportCallbackRef.current = onViewportChange;
   const containerRef = useRef(null);
   const zoomRef = useRef(null);
+  const controlsRef = useRef(null);
   const mapRef = useRef(null);
+  const closingRef = useRef(null);
+  const fitRef = useRef(null);
+  const fittedViewRef = useRef(null);
+  const hasMovedRef = useRef(false);
+  const [hasMoved, setHasMoved] = useState(false);
+  const reducedMotion = usePrefersReducedMotion();
   const leafletRef = useRef(null);
   const markersRef = useRef(new Map);
   const [mapReady, setMapReady] = useState(false);
@@ -113,15 +133,18 @@ function GeoMap2({
   const resolvedTileUrl = tileUrl ?? DEFAULT_TILE_URL;
   const resolvedAttribution = attribution ?? DEFAULT_ATTRIBUTION;
   const [uncontrolledSelectedId, setUncontrolledSelectedId] = useState(() => validPlaces[0]?.id);
-  const activeId = selectedId ?? (validPlaces.some((place) => place.id === uncontrolledSelectedId) ? uncontrolledSelectedId : validPlaces[0]?.id);
+  const ownSelectedId = validPlaces.some((place) => place.id === uncontrolledSelectedId) ? uncontrolledSelectedId : validPlaces[0]?.id;
+  const activeId = selectedId === undefined ? ownSelectedId : selectedId;
   const activeIdRef = useRef(activeId);
   activeIdRef.current = activeId;
+  const highlightedIdRef = useRef(highlightedId);
+  highlightedIdRef.current = highlightedId;
   const selectPlace = useCallback((place) => {
     if (selectedId === undefined)
       setUncontrolledSelectedId(place.id);
     onSelect?.(place.id);
     const map = mapRef.current;
-    map?.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current));
+    map?.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current, controlsRef.current));
   }, [onSelect, selectedId]);
   const selectPlaceRef = useRef(selectPlace);
   selectPlaceRef.current = selectPlace;
@@ -132,20 +155,37 @@ function GeoMap2({
     let cancelled = false;
     let map = null;
     let resizeObserver = null;
+    let isZooming = false;
     setMapReady(false);
     (async () => {
       const leaflet = await import("leaflet");
+      await closingRef.current;
       if (cancelled)
         return;
       leafletRef.current = leaflet;
       map = leaflet.map(container, { keyboard: true, zoomControl: false });
       mapRef.current = map;
       const observedMap = map;
+      map.on("zoomstart", () => {
+        isZooming = true;
+      });
       map.on("zoomend", () => {
+        isZooming = false;
+        if (cancelled)
+          return;
         const zoom = observedMap.getZoom();
         setZoomLimits({ canZoomIn: zoom < observedMap.getMaxZoom(), canZoomOut: zoom > observedMap.getMinZoom() });
       });
       map.on("moveend", () => {
+        if (cancelled)
+          return;
+        const fitted = fittedViewRef.current;
+        if (fitted) {
+          const zoom = observedMap.getZoom();
+          const offset = observedMap.project(observedMap.getCenter(), zoom).distanceTo(observedMap.project(fitted.center, zoom));
+          hasMovedRef.current = zoom !== fitted.zoom || offset > 2;
+          setHasMoved(hasMovedRef.current);
+        }
         const bounds = observedMap.getBounds();
         viewportCallbackRef.current?.({
           zoom: observedMap.getZoom(),
@@ -157,7 +197,12 @@ function GeoMap2({
       });
       leaflet.tileLayer(resolvedTileUrl).addTo(map);
       const resizedMap = map;
-      resizeObserver = new ResizeObserver(() => resizedMap.invalidateSize());
+      resizeObserver = new ResizeObserver(() => {
+        const shouldFit = !hasMovedRef.current;
+        resizedMap.invalidateSize();
+        if (shouldFit)
+          fitRef.current?.();
+      });
       resizeObserver.observe(container);
       setMapReady(true);
     })();
@@ -166,7 +211,19 @@ function GeoMap2({
       resizeObserver?.disconnect();
       if (mapRef.current === map)
         mapRef.current = null;
-      map?.remove();
+      fitRef.current = null;
+      fittedViewRef.current = null;
+      const closing = map;
+      if (closing && isZooming) {
+        closingRef.current = new Promise((resolve) => {
+          closing.once("moveend", () => {
+            closing.remove();
+            resolve();
+          });
+        });
+      } else {
+        closing?.remove();
+      }
     };
   }, [resolvedTileUrl]);
   useEffect(() => {
@@ -178,16 +235,28 @@ function GeoMap2({
       control.removeAttribution(resolvedAttribution);
     };
   }, [mapReady, resolvedAttribution]);
-  const pannedSelectionRef = useRef(selectedId);
+  const followedRef = useRef({ selectedId, selectionView });
   useEffect(() => {
-    if (!mapReady || selectedId === pannedSelectionRef.current)
+    const previous = followedRef.current;
+    if (!mapReady || selectedId === previous.selectedId && selectionView === previous.selectionView)
       return;
-    pannedSelectionRef.current = selectedId;
-    const place = mapContentRef.current.validPlaces.find((candidate) => candidate.id === selectedId);
+    followedRef.current = { selectedId, selectionView };
     const map = mapRef.current;
-    if (place && map)
-      map.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current));
-  }, [mapReady, selectedId]);
+    if (!map)
+      return;
+    const place = mapContentRef.current.validPlaces.find((candidate) => candidate.id === selectedId);
+    if (!place) {
+      if (previous.selectionView === "center" && previous.selectedId)
+        fitRef.current?.();
+      return;
+    }
+    if (selectionView === "center") {
+      const zoom = Math.min(map.getMaxZoom(), Math.max(map.getZoom(), DETAIL_ZOOM));
+      map.setView([place.lat, place.lng], zoom, { animate: !reducedMotion });
+    } else {
+      map.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current, controlsRef.current));
+    }
+  }, [mapReady, selectedId, selectionView, reducedMotion]);
   useEffect(() => {
     const leaflet = leafletRef.current;
     const map = mapRef.current;
@@ -223,13 +292,25 @@ function GeoMap2({
     }
     const viewPoints = focusPoints.length > 0 ? focusPoints : points;
     const [first] = viewPoints;
-    if (viewPoints.length === 1 && first) {
-      map.setView(first, 13, { animate: false });
-    } else if (viewPoints.length > 1) {
-      map.fitBounds(leaflet.latLngBounds(viewPoints), { ...mapPadding(map, zoomRef.current), animate: false });
-    } else {
-      map.setView([0, 0], 2, { animate: false });
-    }
+    const fit = () => {
+      const size = map.getSize();
+      if (size.x === 0 || size.y === 0) {
+        map.setView(first ?? [0, 0], first ? 13 : 2, { animate: false });
+      } else if (viewPoints.length > 1) {
+        map.fitBounds(leaflet.latLngBounds(viewPoints), {
+          ...mapPadding(map, zoomRef.current, controlsRef.current),
+          animate: false
+        });
+      } else {
+        map.setView(first ?? [0, 0], first ? 13 : 2, { animate: false });
+      }
+      const center = map.getCenter();
+      fittedViewRef.current = { center: [center.lat, center.lng], zoom: map.getZoom() };
+      hasMovedRef.current = false;
+      setHasMoved(false);
+    };
+    fitRef.current = fit;
+    fit();
     for (const route of validRoutes) {
       leaflet.polyline(route.points, { color: "black", weight: 6, interactive: false }).addTo(layer);
       leaflet.polyline(route.points, { color: "white", weight: 4, interactive: false }).addTo(layer);
@@ -249,7 +330,11 @@ function GeoMap2({
     }
     for (const place of validPlaces) {
       const marker = leaflet.marker([place.lat, place.lng], {
-        icon: markerIcon(leaflet, place.id === activeIdRef.current, place.marker),
+        icon: markerIcon(leaflet, {
+          selected: place.id === activeIdRef.current,
+          highlighted: place.id === highlightedIdRef.current,
+          text: place.marker
+        }),
         title: place.label
       }).addTo(layer).on("click", () => selectPlaceRef.current(place));
       markers.set(place.id, marker);
@@ -264,9 +349,11 @@ function GeoMap2({
     if (!leaflet)
       return;
     for (const place of mapContentRef.current.validPlaces) {
-      markersRef.current.get(place.id)?.setIcon(markerIcon(leaflet, place.id === activeId, place.marker));
+      const selected = place.id === activeId;
+      const highlighted = place.id === highlightedId;
+      markersRef.current.get(place.id)?.setIcon(markerIcon(leaflet, { selected, highlighted, text: place.marker })).setZIndexOffset(highlighted ? 2000 : selected ? 1000 : 0);
     }
-  }, [activeId, contentSignature]);
+  }, [activeId, highlightedId, contentSignature, mapReady]);
   const isFill = height === "fill";
   const placeList = /* @__PURE__ */ jsx("ol", {
     className: cn2("flex flex-col gap-0.5", isFill && "p-0.5 pe-3"),
@@ -346,7 +433,7 @@ function GeoMap2({
           /* @__PURE__ */ jsxs(ButtonGroup2, {
             ref: zoomRef,
             orientation: "vertical",
-            className: "absolute start-2 top-2 z-1000 rounded-sm ring-1 ring-foreground outline-1 outline-offset-1 outline-background",
+            className: cn2("absolute start-2 top-2 z-1000", CONTROL_FRAME),
             "aria-label": "Zoom",
             children: [
               /* @__PURE__ */ jsx(Button2, {
@@ -373,6 +460,35 @@ function GeoMap2({
                   "aria-hidden": "true"
                 })
               })
+            ]
+          }),
+          /* @__PURE__ */ jsxs("div", {
+            className: "absolute end-2 top-2 z-1000 flex items-start gap-2",
+            children: [
+              resetLabel !== undefined && hasMoved ? /* @__PURE__ */ jsx("div", {
+                className: cn2("flex", CONTROL_FRAME),
+                children: /* @__PURE__ */ jsxs(Button2, {
+                  type: "button",
+                  variant: "outline",
+                  onClick: () => {
+                    fitRef.current?.();
+                    onReset?.();
+                    containerRef.current?.focus({ preventScroll: true });
+                  },
+                  children: [
+                    /* @__PURE__ */ jsx(RotateCcwIcon, {
+                      "aria-hidden": "true",
+                      "data-icon": "inline-start"
+                    }),
+                    resetLabel
+                  ]
+                })
+              }) : null,
+              controls ? /* @__PURE__ */ jsx("div", {
+                ref: controlsRef,
+                className: cn2("flex", CONTROL_FRAME),
+                children: controls
+              }) : null
             ]
           })
         ]

@@ -1,6 +1,6 @@
 # Timeline
 
-Timeline renders events as an ordered list. Each event has an `id`, a `title`, and optional `time`, `detail`, `meta` (such as badges), `actions` (such as a menu button), and `connector`, an annotation for the segment to the next visible event, such as travel time. `when` marks past, now (announced as the current step), or future progress; omit it for neutral entries. `visibleCount` reveals only the leading events and defaults to all of them. `fullWidth` spans the container instead of the compact card width. On a phone the time sits above the title. The time column is omitted when no visible event has a time.
+Timeline renders events as an ordered list. Each event has an `id`, a `title`, and optional `time`, `detail`, `meta` (such as badges), `actions` (such as a menu button), and `connector`, an annotation for the segment to the next visible event, such as travel time. `when` marks past, now (announced as the current step), or future progress; omit it for neutral entries. `visibleCount` reveals only the leading events and defaults to all of them. `fullWidth` spans the container instead of the compact card width. On a phone the time sits above the title. The time column is omitted when no visible event has a time. With `onSelect`, an event that has a `selectionLabel` is a toggle covering the whole event, while its own controls keep their action. `selectedId` marks the pressed event, `onFocusedEventChange` reports the one under the pointer or keyboard focus, and `reveal` scrolls an event into view.
 
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/Timeline
 Source: src/components/stories/assistant-ui/elements/data-visualization/Timeline.stories.tsx
@@ -11,13 +11,14 @@ Source: src/components/stories/assistant-ui/elements/data-visualization/Timeline
 
 ```tsx
 import { Badge, Button } from "@alexgorbatchev/shadcn";
-import { Timeline } from "@alexgorbatchev/shadcn/assistant-ui/timeline";
+import { Timeline, type ITimelineReveal } from "@alexgorbatchev/shadcn/assistant-ui/timeline";
 ```
 
 ## Supporting imports
 
 ```tsx
-import { Trash2Icon } from "lucide-react";
+import { useState, type ComponentProps, type ReactElement } from "react";
+import { MapPinIcon, Trash2Icon } from "lucide-react";
 ```
 
 ## React example
@@ -54,6 +55,16 @@ Selected props defined by the package. Consult the public TypeScript declaration
   events: readonly ITimelineEvent[];
   // Span the container's width instead of the compact card width.
   fullWidth?: boolean;
+  // An event marked more lightly than the selected one, such as the counterpart of a hovered map marker.
+  highlightedId?: string | null;
+  // Reports the selectable event under the pointer or holding keyboard focus, and `null` once it is left.
+  onFocusedEventChange?: ((id: string | null) => void);
+  // Makes events that have a `selectionLabel` selectable by click and keyboard; their other controls keep their own action.
+  onSelect?: ((id: string) => void);
+  // Scrolls an event into view each time a new object arrives, such as after a click on its map marker.
+  reveal?: ITimelineReveal | null;
+  // The event shown as pressed.
+  selectedId?: string | null;
   // Number of leading events to show; defaults to all of them.
   visibleCount?: number;
 }
@@ -174,6 +185,40 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
             { id: "other", title: "Board game café" },
         ],
     }
+}
+```
+
+### Selectable
+
+```tsx
+{
+    args: {
+        fullWidth: true,
+        events: [
+            { id: "start", title: "Start", connector: "10 min walk" },
+            {
+                id: "museum",
+                time: "11:00",
+                title: "Modern art museum",
+                detail: "Ground floor only",
+                selectionLabel: "Modern art museum",
+                meta: (<>
+            <Button variant="outline" size="sm" onClick={() => removeEvent("museum")}>
+              <Trash2Icon aria-hidden="true" data-icon="inline-start"/>
+              Remove
+            </Button>
+            <Button variant="outline" size="sm" disabled>
+              <MapPinIcon aria-hidden="true" data-icon="inline-start"/>
+              Move
+            </Button>
+          </>),
+                connector: "12 min walk",
+            },
+            { id: "lunch", time: "13:00", title: "Lunch by the river", selectionLabel: "Lunch by the river" },
+            { id: "late", time: "22:30", title: "Late show", detail: "Doors at ten", selectionLabel: "Late show" },
+        ],
+    },
+    render: (args) => <SelectableTimeline {...args}/>
 }
 ```
 

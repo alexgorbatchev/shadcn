@@ -219,6 +219,7 @@ export type { ISubagentItem } from "./elements/SubagentList.js";
 export type { ISuggestionsProps } from "./elements/Suggestions.js";
 export type { IThreadItem } from "./elements/ThreadList.js";
 export type { ITimelineEvent } from "./elements/Timeline.js";
+export type { ITimelineReveal } from "./elements/Timeline.js";
 export type { ITimelineStat } from "./elements/ToolTimeline.js";
 export type { ITimelineStep } from "./elements/ToolTimeline.js";
 export type { ITimingStat } from "./elements/MessageTiming.js";

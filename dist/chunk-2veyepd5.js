@@ -194,7 +194,8 @@ function Thread2({
   autoFocus = true,
   emptyComposerPosition = "center",
   viewportProps,
-  composerInputRef
+  composerInputRef,
+  composerHeader
 }) {
   const isEmpty = useAuiState(isNewChatView);
   return /* @__PURE__ */ jsx2(ThreadComponentsContext.Provider, {
@@ -204,7 +205,8 @@ function Thread2({
       autoFocus,
       emptyComposerPosition,
       viewportProps,
-      composerInputRef
+      composerInputRef,
+      composerHeader
     })
   });
 }
@@ -213,7 +215,8 @@ var ThreadRoot = ({
   autoFocus,
   emptyComposerPosition,
   viewportProps,
-  composerInputRef
+  composerInputRef,
+  composerHeader
 }) => {
   const { Welcome = ThreadWelcome } = useContext(ThreadComponentsContext);
   const isCentered = isEmpty && emptyComposerPosition === "center";
@@ -347,6 +350,7 @@ var ThreadRoot = ({
                   children: [
                     /* @__PURE__ */ jsx2(Composer, {
                       autoFocus,
+                      header: composerHeader,
                       inputRef: composerInputRef
                     }),
                     !isEmpty && /* @__PURE__ */ jsx2(ThreadScrollToBottom, {})
@@ -621,36 +625,39 @@ var ThreadSuggestionItem = () => {
     })
   });
 };
-var Composer = ({ autoFocus, inputRef }) => {
+var Composer = ({ autoFocus, header, inputRef }) => {
   const { ComposerActions } = useContext(ThreadComponentsContext);
   const hasDictation = useAuiState((s) => s.thread.capabilities.dictation);
   const canUseInlineLayout = !ComposerActions && !hasDictation;
-  return /* @__PURE__ */ jsx2(ComposerPrimitive.Root, {
+  return /* @__PURE__ */ jsxs(ComposerPrimitive.Root, {
     render: /* @__PURE__ */ jsx2("form", {
-      className: "aui-composer-root relative flex w-full flex-col"
+      className: "aui-composer-root relative flex w-full flex-col gap-2"
     }),
-    children: /* @__PURE__ */ jsxs(ComposerPrimitive.AttachmentDropzone, {
-      render: /* @__PURE__ */ jsx2("div", {
-        "data-slot": "aui_composer-shell",
-        className: cn2("border-input bg-field ring-focus data-[dragging=true]:border-ring flex w-full cursor-text flex-col gap-2 rounded-(--composer-radius) border p-(--composer-padding) transition-[border-color] has-[>textarea:focus-visible]:border-focus has-[>textarea:focus-visible]:ring-(length:--focus-extra) data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))] motion-reduce:transition-none forced-colors:has-[>textarea:focus-visible]:outline-2 forced-colors:has-[>textarea:focus-visible]:outline-solid", canUseInlineLayout && "group-data-short-viewport/thread-viewport:@min-[240px]:grid group-data-short-viewport/thread-viewport:@min-[240px]:grid-cols-[minmax(0,1fr)_auto] group-data-short-viewport/thread-viewport:@min-[240px]:items-end group-data-short-viewport/thread-viewport:@min-[240px]:[&>.aui-composer-attachments]:col-span-full")
-      }),
-      children: [
-        /* @__PURE__ */ jsx2(ComposerAttachments3, {}),
-        /* @__PURE__ */ jsx2(ComposerPrimitive.Input, {
-          ref: inputRef,
-          placeholder: "Send a message...",
-          rows: 1,
-          autoFocus,
-          enterKeyHint: "send",
-          "aria-label": "Message input",
-          render: /* @__PURE__ */ jsx2(AnalyticsTextarea, {
-            component: "Composer",
-            className: cn2("aui-composer-input caret-primary placeholder:text-muted-foreground field-sizing-content max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-lg leading-6 outline-none placeholder-shown:mt-1 placeholder-shown:min-h-9 placeholder-shown:pt-0", canUseInlineLayout && "group-data-short-viewport/thread-viewport:@min-[240px]:mt-0 group-data-short-viewport/thread-viewport:@min-[240px]:min-h-control group-data-short-viewport/thread-viewport:@min-[240px]:px-1 group-data-short-viewport/thread-viewport:@min-[240px]:py-0 group-data-short-viewport/thread-viewport:@min-[240px]:text-sm group-data-short-viewport/thread-viewport:@min-[240px]:leading-5")
-          })
+    children: [
+      header,
+      /* @__PURE__ */ jsxs(ComposerPrimitive.AttachmentDropzone, {
+        render: /* @__PURE__ */ jsx2("div", {
+          "data-slot": "aui_composer-shell",
+          className: cn2("border-input bg-field ring-focus data-[dragging=true]:border-ring flex w-full cursor-text flex-col gap-2 rounded-(--composer-radius) border p-(--composer-padding) transition-[border-color] has-[>textarea:focus-visible]:border-focus has-[>textarea:focus-visible]:ring-(length:--focus-extra) data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))] motion-reduce:transition-none forced-colors:has-[>textarea:focus-visible]:outline-2 forced-colors:has-[>textarea:focus-visible]:outline-solid", canUseInlineLayout && "group-data-short-viewport/thread-viewport:@min-[240px]:grid group-data-short-viewport/thread-viewport:@min-[240px]:grid-cols-[minmax(0,1fr)_auto] group-data-short-viewport/thread-viewport:@min-[240px]:items-end group-data-short-viewport/thread-viewport:@min-[240px]:[&>.aui-composer-attachments]:col-span-full")
         }),
-        /* @__PURE__ */ jsx2(ComposerAction, {})
-      ]
-    })
+        children: [
+          /* @__PURE__ */ jsx2(ComposerAttachments3, {}),
+          /* @__PURE__ */ jsx2(ComposerPrimitive.Input, {
+            ref: inputRef,
+            placeholder: "Send a message...",
+            rows: 1,
+            autoFocus,
+            enterKeyHint: "send",
+            "aria-label": "Message input",
+            render: /* @__PURE__ */ jsx2(AnalyticsTextarea, {
+              component: "Composer",
+              className: cn2("aui-composer-input caret-primary placeholder:text-muted-foreground field-sizing-content max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-lg leading-6 outline-none placeholder-shown:mt-1 placeholder-shown:min-h-9 placeholder-shown:pt-0", canUseInlineLayout && "group-data-short-viewport/thread-viewport:@min-[240px]:mt-0 group-data-short-viewport/thread-viewport:@min-[240px]:min-h-control group-data-short-viewport/thread-viewport:@min-[240px]:px-1 group-data-short-viewport/thread-viewport:@min-[240px]:py-0 group-data-short-viewport/thread-viewport:@min-[240px]:text-sm group-data-short-viewport/thread-viewport:@min-[240px]:leading-5")
+            })
+          }),
+          /* @__PURE__ */ jsx2(ComposerAction, {})
+        ]
+      })
+    ]
   });
 };
 var ComposerAction = () => {

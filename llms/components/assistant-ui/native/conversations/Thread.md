@@ -8,7 +8,14 @@ Source: src/components/stories/assistant-ui/native/conversations/Thread.stories.
 ## Public imports
 
 ```tsx
+import { Button, Stack, Text } from "@alexgorbatchev/shadcn";
 import { Thread } from "@alexgorbatchev/shadcn/assistant-ui/native/thread";
+```
+
+## Supporting imports
+
+```tsx
+import { XIcon } from "lucide-react";
 ```
 
 ## Component props
@@ -19,6 +26,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
 {
   autoFocus?: boolean;
   components?: ThreadComponents;
+  // Content above the message box, such as what the next message is about.
+  composerHeader?: ReactNode;
   // Ref to the thread composer's native input.
   composerInputRef?: Ref<HTMLTextAreaElement>;
   // Place the composer at the bottom even before the first message.
@@ -79,6 +88,22 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { emptyComposerPosition: "bottom" }
+}
+```
+
+### HeaderAboveComposer
+
+```tsx
+{
+    args: {
+        emptyComposerPosition: "bottom",
+        composerHeader: (<Stack direction="horizontal" justify="between" align="center" gap="control">
+        <Text size="sm">Talking about: Modern art museum</Text>
+        <Button variant="ghost" size="icon-sm" aria-label="Clear subject" onClick={clearSubject}>
+          <XIcon />
+        </Button>
+      </Stack>),
+    }
 }
 ```
 

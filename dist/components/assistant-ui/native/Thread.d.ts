@@ -1,6 +1,6 @@
 import type { ComponentPropsWithRef, ReactElement, Ref } from "react";
 import { MessagePrimitive, ThreadPrimitive, type TextMessagePartComponent, type ToolCallMessagePartComponent } from "@assistant-ui/react";
-import { type ComponentType, type PropsWithChildren } from "react";
+import { type ComponentType, type PropsWithChildren, type ReactNode } from "react";
 export type ThreadGroupPart = MessagePrimitive.GroupedParts.GroupPart;
 /**
  * Optional component overrides for the thread. `AssistantMessage` and
@@ -33,8 +33,10 @@ export type ThreadProps = {
     /** Ref to the thread composer's native input. */
     composerInputRef?: Ref<HTMLTextAreaElement> | undefined;
     components?: ThreadComponents | undefined;
+    /** Content above the message box, such as what the next message is about. */
+    composerHeader?: ReactNode;
     autoFocus?: boolean | undefined;
     /** Place the composer at the bottom even before the first message. */
     emptyComposerPosition?: "center" | "bottom" | undefined;
 };
-export declare function Thread({ components, autoFocus, emptyComposerPosition, viewportProps, composerInputRef, }: ThreadProps): ReactElement;
+export declare function Thread({ components, autoFocus, emptyComposerPosition, viewportProps, composerInputRef, composerHeader, }: ThreadProps): ReactElement;
