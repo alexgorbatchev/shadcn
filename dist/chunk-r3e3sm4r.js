@@ -113,8 +113,8 @@ var HEAT_PANE = "geo-map-heat";
 var HEAT_LOOK = {
   radius: 18,
   blur: 16,
-  minOpacity: 0.35,
-  gradient: { 0.2: "#6d28d9", 0.45: "#c026d3", 0.65: "#f43f5e", 0.82: "#fb923c", 1: "#fde047" }
+  minOpacity: 0.45,
+  gradient: { 0.2: "#a78bfa", 0.45: "#d946ef", 0.65: "#f43f5e", 0.82: "#fb923c", 1: "#fde047" }
 };
 var HEAT_SCALE = 2.3;
 var CONTROL_FRAME = "rounded-sm ring-1 ring-foreground outline-1 outline-offset-1 outline-background";
