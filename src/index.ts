@@ -542,6 +542,8 @@ export { Grid, GridItem } from "./components/Grid.js";
 export type { GridProps, GridItemProps } from "./components/Grid.js";
 export { Container } from "./components/Container.js";
 export type { ContainerProps } from "./components/Container.js";
+export { GridOverlay } from "./components/GridOverlay.js";
+export type { GridOverlayProps } from "./components/GridOverlay.js";
 export type {
   ContainerWidth,
   GridAlign,
