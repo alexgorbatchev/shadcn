@@ -49,7 +49,7 @@ import {
 } from "./chunk-qzdypge8.js";
 import {
   MarkdownText2
-} from "./chunk-gqs1vb61.js";
+} from "./chunk-pt4n0yf8.js";
 import {
   ReasoningTrigger2
 } from "./chunk-qmebmj8z.js";
@@ -62,7 +62,7 @@ import {
 import {
   ReasoningRoot2,
   Reasoning2
-} from "./chunk-0q9pm91b.js";
+} from "./chunk-jt3ek33p.js";
 import {
   ToolFallback2
 } from "./chunk-9qp6ggnj.js";
@@ -70,7 +70,7 @@ import {
   ToolGroupRoot2,
   ToolGroupTrigger2,
   ToolGroupContent2
-} from "./chunk-38vd6zf6.js";
+} from "./chunk-agyq9v6k.js";
 import {
   UserBubble
 } from "./chunk-b54mtn38.js";
@@ -809,12 +809,26 @@ var MessageError = () => {
     })
   });
 };
+var AssistantWorkingDot = () => {
+  const isToolRunning = useAuiState((s) => s.message.parts.some((part) => part.type === "tool-call" && part.status.type === "running"));
+  if (isToolRunning)
+    return null;
+  return /* @__PURE__ */ jsx2("span", {
+    "data-slot": "aui_assistant-message-indicator",
+    className: "animate-pulse",
+    "aria-label": "Assistant is working",
+    children: /* @__PURE__ */ jsx2(StatusDot2, {
+      tone: "muted"
+    })
+  });
+};
 var AssistantMessage = () => {
   const {
     ToolFallback: ToolFallbackComponent = ToolFallback2,
     ToolGroup,
     ReasoningGroup,
-    TaskGroup: TaskGroupComponent
+    TaskGroup: TaskGroupComponent,
+    AssistantText
   } = useContext(ThreadComponentsContext);
   const groupBy = TaskGroupComponent ? taskAwareGroupBy : messageGroupBy;
   const ACTION_BAR_PT = "pt-1.5";
@@ -837,7 +851,7 @@ var AssistantMessage = () => {
                 case "group-chainOfThought":
                   return /* @__PURE__ */ jsx2("div", {
                     "data-slot": "aui_chain-of-thought",
-                    className: ToolGroup && "my-3 first:mt-0 last:mb-0",
+                    className: ToolGroup && "my-3 first:mt-0 last:mb-1.5",
                     children
                   });
                 case "group-task":
@@ -888,7 +902,9 @@ var AssistantMessage = () => {
                   });
                 }
                 case "text":
-                  return /* @__PURE__ */ jsx2(MarkdownText2, {});
+                  return AssistantText ? /* @__PURE__ */ jsx2(AssistantText, {
+                    ...part
+                  }) : /* @__PURE__ */ jsx2(MarkdownText2, {});
                 case "reasoning":
                   return /* @__PURE__ */ jsx2(Reasoning2, {
                     ...part
@@ -916,14 +932,7 @@ var AssistantMessage = () => {
                     })
                   });
                 case "indicator":
-                  return /* @__PURE__ */ jsx2("span", {
-                    "data-slot": "aui_assistant-message-indicator",
-                    className: "animate-pulse",
-                    "aria-label": "Assistant is working",
-                    children: /* @__PURE__ */ jsx2(StatusDot2, {
-                      tone: "muted"
-                    })
-                  });
+                  return /* @__PURE__ */ jsx2(AssistantWorkingDot, {});
                 default:
                   return null;
               }

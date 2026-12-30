@@ -12,7 +12,7 @@ import {
   MarkdownText2,
   MarkdownTextContainer2,
   MarkdownTextCodeHeader2
-} from "../../../chunk-gqs1vb61.js";
+} from "../../../chunk-pt4n0yf8.js";
 import"../../../chunk-7rgee5rs.js";
 export {
   MarkdownText2 as MarkdownText,

@@ -59,6 +59,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### FullName
+
+```tsx
+{
+    args: { name: "Alex Morgan" }
+}
+```
+
 ### NameOnly
 
 ```tsx

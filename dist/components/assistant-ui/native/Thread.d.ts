@@ -13,6 +13,8 @@ export type ThreadGroupPart = MessagePrimitive.GroupedParts.GroupPart;
  */
 export type ThreadComponents = {
     UserText?: TextMessagePartComponent | undefined;
+    /** Replaces the Markdown text of a reply. Render `MarkdownText` with `components` to change single elements. */
+    AssistantText?: TextMessagePartComponent | undefined;
     ComposerActions?: ComponentType | undefined;
     AssistantMessage?: ComponentType | undefined;
     Welcome?: ComponentType | undefined;

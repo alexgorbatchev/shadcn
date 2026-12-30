@@ -15,9 +15,21 @@ import {
   useIsMarkdownCodeBlock
 } from "@assistant-ui/react-markdown";
 import remarkGfm from "remark-gfm";
-import { useMemo } from "react";
+import { useContext, useMemo } from "react";
+
+// src/components/assistant-ui/elements/MarkdownLinkContext.ts
+import { createContext } from "react";
+var MarkdownLinkContext = createContext(undefined);
+
+// src/components/assistant-ui/elements/MarkdownText.tsx
 import { jsx, jsxs } from "react/jsx-runtime";
-function MarkdownText2({ components, componentsByLanguage }) {
+function MarkdownText2({
+  components,
+  componentsByLanguage,
+  preprocess,
+  onLinkClick,
+  size = "sm"
+}) {
   const markdownComponents = useMemo(() => {
     if (!components)
       return defaultComponents;
@@ -26,12 +38,16 @@ function MarkdownText2({ components, componentsByLanguage }) {
       ...memoizeMarkdownComponents(components)
     };
   }, [components]);
-  return /* @__PURE__ */ jsx(MarkdownTextPrimitive, {
-    remarkPlugins: [remarkGfm],
-    containerComponent: MarkdownTextContainer2,
-    components: markdownComponents,
-    componentsByLanguage,
-    defer: true
+  return /* @__PURE__ */ jsx(MarkdownLinkContext.Provider, {
+    value: onLinkClick,
+    children: /* @__PURE__ */ jsx(MarkdownTextPrimitive, {
+      remarkPlugins: [remarkGfm],
+      containerComponent: size === "base" ? BaseMarkdownTextContainer : MarkdownTextContainer2,
+      components: markdownComponents,
+      componentsByLanguage,
+      ...preprocess ? { preprocess } : {},
+      defer: true
+    })
   });
 }
 function MarkdownTextContainer2(props) {
@@ -39,6 +55,13 @@ function MarkdownTextContainer2(props) {
     ...props,
     "data-testid": "MarkdownTextContainer",
     className: "aui-md text-sm"
+  });
+}
+function BaseMarkdownTextContainer(props) {
+  return /* @__PURE__ */ jsx("div", {
+    ...props,
+    "data-testid": "MarkdownTextContainer",
+    className: "aui-md text-base"
   });
 }
 function MarkdownTextCodeHeader2({ language, code }) {
@@ -88,11 +111,16 @@ var defaultComponents = memoizeMarkdownComponents({
     className: cn2("aui-md-p my-3 leading-relaxed first:mt-0 last:mb-0", className),
     ...props
   }),
-  a: ({ className, ...props }) => /* @__PURE__ */ jsx(AnalyticsLink, {
-    component: "MarkdownTextLink",
-    className: cn2("aui-md-a text-primary hover:text-primary/80 underline underline-offset-2", className),
-    ...props
-  }),
+  a: function MarkdownLink({ className, href, ...props }) {
+    const onLinkClick = useContext(MarkdownLinkContext);
+    return /* @__PURE__ */ jsx(AnalyticsLink, {
+      component: "MarkdownTextLink",
+      className: cn2("aui-md-a text-primary hover:text-primary/80 underline underline-offset-2", className),
+      href,
+      ...props,
+      ...onLinkClick && href ? { onClick: (event) => onLinkClick(href, event) } : {}
+    });
+  },
   blockquote: ({ className, ...props }) => /* @__PURE__ */ jsx("blockquote", {
     className: cn2("aui-md-blockquote border-muted-foreground/30 text-muted-foreground my-3 border-s-2 ps-4", className),
     ...props

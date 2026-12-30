@@ -1,4 +1,4 @@
-import type { ReactElement } from "react";
+import type { ReactElement, ReactNode } from "react";
 import { toolGroupVariants } from "./constants.js";
 import { type ComponentProps } from "react";
 import { type PropsWithChildren } from "react";
@@ -7,6 +7,10 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "../../Colla
 type ToolGroupTriggerProps = ComponentProps<typeof CollapsibleTrigger> & {
     count: number;
     active?: boolean;
+    /** Says what the calls did in place of how many there were. */
+    label?: ReactNode;
+    /** Stands before the label while the calls are not running. */
+    icon?: ReactNode;
 };
 type ToolGroupContract = {
     startIndex: number;
@@ -18,7 +22,7 @@ export type ToolGroupRootProps = Omit<ComponentProps<typeof Collapsible>, "open"
     defaultOpen?: boolean;
 };
 export declare function ToolGroupRoot({ variant, ...props }: ToolGroupRootProps): ReactElement;
-export declare function ToolGroupTrigger({ count, active, ...props }: ToolGroupTriggerProps): ReactElement;
+export declare function ToolGroupTrigger({ count, active, label, icon, ...props }: ToolGroupTriggerProps): ReactElement;
 export declare function ToolGroupContent({ children, ...props }: ComponentProps<typeof CollapsibleContent>): ReactElement;
 /**
  * @deprecated This wrapper targets the legacy `components.ToolGroup` prop
@@ -27,7 +31,7 @@ export declare function ToolGroupContent({ children, ...props }: ComponentProps<
  * `ToolGroupTrigger` / `ToolGroupContent` directly. See `thread.tsx`.
  */
 export declare const ToolGroup: import("react").NamedExoticComponent<ToolGroupContract & {
-    children?: import("react").ReactNode | undefined;
+    children?: ReactNode | undefined;
 }> & {
     readonly type: ({ children, startIndex, endIndex }: PropsWithChildren<ToolGroupContract>) => ReactElement;
 } & {

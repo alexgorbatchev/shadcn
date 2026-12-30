@@ -56,6 +56,17 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### WrappingLabel
+
+```tsx
+{
+    args: { label: "Searching places for a kitchen that still serves dinner after eleven at night" },
+    render: (args) => (<div className="w-60">
+      <ThinkingIndicator {...args}/>
+    </div>)
+}
+```
+
 ### LightTheme
 
 ```tsx

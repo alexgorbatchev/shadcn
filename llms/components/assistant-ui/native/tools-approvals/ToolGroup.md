@@ -15,6 +15,7 @@ import { ToolGroupRoot, ToolGroupTrigger, ToolGroupContent } from "@alexgorbatch
 
 ```tsx
 import { ThreadPrimitive } from "@assistant-ui/react";
+import { SearchIcon } from "lucide-react";
 ```
 
 ## Component props
@@ -30,7 +31,7 @@ Selected props defined by the package. Consult the public TypeScript declaration
   defaultOpen?: boolean;
   onOpenChange?: ((open: boolean) => void);
   open?: boolean;
-  variant?: "outline" | "ghost" | "muted" | null;
+  variant?: "outline" | "ghost" | "line" | "muted" | null;
 }
 ```
 
@@ -76,5 +77,26 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { open: true, variant: "muted" }
+}
+```
+
+### LineWithLabel
+
+```tsx
+{
+    args: { variant: "line" },
+    render: (args) => (<NativeRuntimeFixture>
+      <ThreadPrimitive.Root>
+        <ThreadPrimitive.Viewport>
+          <div data-testid="reply" style={{ width: 280 }} className="px-2">
+            <ToolGroupRoot {...args}>
+              <ToolGroupTrigger count={14} icon={<SearchIcon />} label="Checked 9 searches, 2 pages, 3 places and the forecast"/>
+              <ToolGroupContent>night markets Oakland</ToolGroupContent>
+            </ToolGroupRoot>
+            <p>Start at the night market.</p>
+          </div>
+        </ThreadPrimitive.Viewport>
+      </ThreadPrimitive.Root>
+    </NativeRuntimeFixture>)
 }
 ```

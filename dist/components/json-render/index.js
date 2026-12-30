@@ -29,8 +29,9 @@ import {
   PaginationLink2,
   PaginationPrevious2,
   PaginationNext2,
-  PaginationEllipsis2
-} from "../../chunk-56ghsx91.js";
+  PaginationEllipsis2,
+  getInitials
+} from "../../chunk-h9jaxd22.js";
 import"../../chunk-ftbdbe9h.js";
 import"../../chunk-c79b4tq0.js";
 import {
@@ -749,7 +750,6 @@ var JsonImage = ({ props }) => {
 import { jsx as jsx16, jsxs as jsxs10 } from "react/jsx-runtime";
 var JsonAvatar = ({ props }) => {
   const name = props.name || "?";
-  const initials = name.split(" ").map((n) => n[0]).join("").slice(0, 2).toUpperCase();
   const sizeClass = props.size === "lg" ? "h-12 w-12" : props.size === "sm" ? "h-8 w-8" : "h-10 w-10";
   return /* @__PURE__ */ jsxs10(Avatar2, {
     className: sizeClass,
@@ -759,7 +759,7 @@ var JsonAvatar = ({ props }) => {
         alt: name
       }),
       /* @__PURE__ */ jsx16(AvatarFallback2, {
-        children: initials
+        children: getInitials(name)
       })
     ]
   });

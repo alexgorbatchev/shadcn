@@ -19,6 +19,12 @@ Selected props defined by the package. Consult the public TypeScript declaration
 {
   components?: Components;
   componentsByLanguage?: ComponentsByLanguage;
+  // Runs when a link is followed. Call `event.preventDefault()` for a link the app handles itself.
+  onLinkClick?: MarkdownLinkHandler;
+  // Changes the Markdown before it is parsed, for example to link names the app knows.
+  preprocess?: ((text: string) => string);
+  // Size of the running text: `sm` (the default) beside dense content, or `base` where the text is what people came for.
+  size?: MarkdownTextSize;
 }
 ```
 

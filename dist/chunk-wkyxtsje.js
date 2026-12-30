@@ -10,7 +10,7 @@ import {
 } from "./chunk-1s7af44v.js";
 import {
   TaskCard2
-} from "./chunk-n6zgtk8k.js";
+} from "./chunk-j3c3sjty.js";
 
 // src/components/assistant-ui/native/TaskGroup.tsx
 import { useAui, useAuiState } from "@assistant-ui/react";
