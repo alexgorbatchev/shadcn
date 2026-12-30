@@ -1,8 +1,8 @@
 import { createTestDirectory } from "../createTestDirectory";
 import type { Subprocess } from "bun";
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { cp, mkdir, rename, rm } from "node:fs/promises";
-import { chromium, type Browser, type Page } from "playwright";
+import { cp, mkdir, rename, rm, utimes } from "node:fs/promises";
+import { chromium, errors as playwrightErrors, type Browser, type Locator, type Page } from "playwright";
 import manifest from "../../package.json";
 import { copyPackedArchive, runConsumerCommand } from "./helpers";
 
@@ -156,6 +156,21 @@ test.each(["dashboard", "projects", "settings"])(
   30_000,
 );
 
+// macOS drops file events when much of the disk changes at once, as it does while this suite installs its
+// consumers. Save the file again until the preview shows the edit, as a person would.
+async function waitForLiveUpdate(updated: Locator, path: string): Promise<void> {
+  for (let saves = 0; ; saves += 1) {
+    try {
+      await updated.waitFor({ timeout: 5_000 });
+      return;
+    } catch (error) {
+      if (!(error instanceof playwrightErrors.TimeoutError) || saves === 3) throw error;
+      const now = new Date();
+      await utimes(path, now, now);
+    }
+  }
+}
+
 test("direct links reject unknown screens and live edits update the preview", async () => {
   await page.goto(`${origin}/?canvas=1&prototype=missing`);
   expect(await page.getByRole("alert").textContent()).toBe("Unknown prototype: missing");
@@ -163,7 +178,7 @@ test("direct links reject unknown screens and live edits update the preview", as
   await page.getByRole("heading", { name: "Delivery overview", exact: true }).waitFor();
   const path = `${workspace}/src/prototypes/dashboard/components/Dashboard.tsx`;
   await Bun.write(path, (await Bun.file(path).text()).replace("Delivery overview", "Live delivery overview"));
-  await page.getByRole("heading", { name: "Live delivery overview", exact: true }).waitFor();
+  await waitForLiveUpdate(page.getByRole("heading", { name: "Live delivery overview", exact: true }), path);
   expect(errors).toEqual([]);
 }, 30_000);
 
@@ -183,7 +198,7 @@ test("copying a recipe discovers a new screen without host changes", async () =>
   await rename(copy, `${workspace}/src/prototypes/copied`);
   const selection = page.getByLabel("Prototype", { exact: true }).getByText("Copied projects", { exact: true });
   const projects = canvas.getByRole("heading", { name: "Projects", exact: true });
-  await selection.waitFor();
+  await waitForLiveUpdate(selection, `${workspace}/src/prototypes/copied/prototype.ts`);
   await projects.waitFor();
   await choose(page, "Prototype", "Settings");
   await canvas.getByRole("heading", { name: "Workspace settings", exact: true }).waitFor();
