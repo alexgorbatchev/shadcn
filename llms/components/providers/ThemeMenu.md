@@ -46,8 +46,8 @@ Selected props defined by the package. Consult the public TypeScript declaration
   children?: ReactNode;
   "data-testid"?: string;
   density?: Density;
-  // Visible text after the icon of the chosen color mode, for a labelled button. It names the trigger.
-  label?: string;
+  // Visible content after the icon of the chosen color mode, for a labelled button, usually text. It names the trigger.
+  label?: ReactNode;
   // Adds a second group that chooses the design preset from `THEME_PRESETS`.
   presets?: boolean;
   // The element that opens the menu, such as a `Button` or a `SidebarMenuButton`. It receives the menu's
@@ -112,6 +112,18 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { label: "Theme", trigger: <Button variant="outline"/> }
+}
+```
+
+### ResponsiveLabel
+
+```tsx
+{
+    args: {
+        label: <span className="hidden sm:inline">Theme</span>,
+        "aria-label": "Theme",
+        trigger: <Button variant="outline" size="sm"/>,
+    }
 }
 ```
 

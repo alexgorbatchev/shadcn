@@ -10,8 +10,8 @@ type ThemeMenuProps = IDensityProps & Pick<MenuPopupProps, "side" | "align" | "s
      * trigger props; leave it unset for a ghost icon button.
      */
     trigger?: ComponentProps<typeof DropdownMenuTrigger>["render"];
-    /** Visible text after the icon of the chosen color mode, for a labelled button. It names the trigger. */
-    label?: string;
+    /** Visible content after the icon of the chosen color mode, for a labelled button, usually text. It names the trigger. */
+    label?: ReactNode;
     /** The trigger's whole content, in place of the mode icon and `label`. */
     children?: ReactNode;
     /** The trigger's accessible name. Defaults to "Color theme" for the bare icon, and to the visible content otherwise. */
