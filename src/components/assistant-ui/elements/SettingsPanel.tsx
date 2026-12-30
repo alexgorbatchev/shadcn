@@ -58,7 +58,7 @@ export function SettingsPanel({
       data-testid="SettingsPanel"
       data-slot="settings-panel"
       data-scroll="none"
-      className={cn(card, "max-w-sm gap-4", className)}
+      className={cn(card, "max-w-sm gap-panel", className)}
       {...props}
     >
       <div className="flex flex-col gap-1.5">

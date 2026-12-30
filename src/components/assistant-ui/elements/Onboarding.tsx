@@ -22,7 +22,12 @@ export function Onboarding({ steps, index, onNext, onSkip, className, ...props }
   if (!step) return null;
   const last = current >= steps.length - 1;
   return (
-    <div data-testid="Onboarding" data-slot="onboarding" className={cn(card, "max-w-sm gap-4", className)} {...props}>
+    <div
+      data-testid="Onboarding"
+      data-slot="onboarding"
+      className={cn(card, "max-w-sm gap-panel", className)}
+      {...props}
+    >
       <div key={current} className="fade-in animate-in flex flex-col gap-2 duration-300">
         <span className={"text-sm text-muted-foreground tabular-nums"}>
           {current + 1} of {steps.length}

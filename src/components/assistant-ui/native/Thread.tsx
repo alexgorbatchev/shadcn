@@ -220,6 +220,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
 }) => {
   const { Welcome = ThreadWelcome } = useContext(ThreadComponentsContext);
   const isCentered = isEmpty && emptyComposerPosition === "center";
+  const isTouch = useDensity() === "touch";
   const viewportRef = useRef<HTMLDivElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
@@ -363,7 +364,9 @@ const ThreadRoot: FC<ThreadRootContract> = ({
         <div
           ref={contentRef}
           className={cn(
-            "mx-auto flex min-h-full w-full max-w-(--thread-max-width) flex-none flex-col px-1 pt-4 group-data-short-viewport/thread-viewport:pt-2 @min-[264px]:px-3 @sm:px-4",
+            "mx-auto flex min-h-full w-full max-w-(--thread-max-width) flex-none flex-col px-1 pt-4 group-data-short-viewport/thread-viewport:pt-2",
+            // With the 8px each message adds, a phone keeps the text 12px from the edge of the screen, as a panel does.
+            isTouch ? "pt-2 @lg:px-4" : "@min-[264px]:px-3 @sm:px-4",
             isCentered && "justify-center",
           )}
         >
@@ -378,7 +381,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
 
           <div
             data-slot="aui_message-group"
-            className="mb-3 flex flex-col gap-y-6 pb-1 group-data-short-viewport/thread-viewport:mb-0 group-data-short-viewport/thread-viewport:gap-y-2 empty:hidden"
+            className="mb-3 flex flex-col gap-y-turn pb-1 group-data-short-viewport/thread-viewport:mb-0 group-data-short-viewport/thread-viewport:gap-y-2 empty:hidden"
           >
             <ThreadPrimitive.Messages>{() => <ThreadMessage />}</ThreadPrimitive.Messages>
           </div>
@@ -390,6 +393,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
               <div
                 className={cn(
                   "aui-thread-viewport-footer bg-background relative bottom-0 z-10 flex shrink-0 flex-col gap-4 overflow-visible py-1 pb-4 group-data-composer-docked/thread-viewport:sticky group-data-short-viewport/thread-viewport:pb-2 md:pb-6",
+                  isTouch && "gap-2 pb-2",
                   !isCentered && "rounded-t-(--composer-radius)",
                 )}
               />
@@ -637,6 +641,9 @@ const Composer: FC<{
   const { ComposerActions } = useContext(ThreadComponentsContext);
   const hasDictation = useAuiState((s) => s.thread.capabilities.dictation);
   const canUseInlineLayout = !ComposerActions && !hasDictation;
+  const isTouch = useDensity() === "touch";
+  // A phone gives the reply the height that a second row of controls would take. Below 300px the placeholder would wrap.
+  const isInline = isTouch && canUseInlineLayout;
   return (
     <ComposerPrimitive.Root render={<form className="aui-composer-root relative flex w-full flex-col gap-2" />}>
       {header}
@@ -648,6 +655,8 @@ const Composer: FC<{
               "border-input bg-field ring-focus data-[dragging=true]:border-ring flex w-full cursor-text flex-col gap-2 rounded-(--composer-radius) border p-(--composer-padding) transition-[border-color] has-[>textarea:focus-visible]:border-focus has-[>textarea:focus-visible]:ring-(length:--focus-extra) data-[dragging=true]:border-dashed data-[dragging=true]:bg-[color-mix(in_oklab,var(--color-accent)_50%,var(--color-background))] motion-reduce:transition-none forced-colors:has-[>textarea:focus-visible]:outline-2 forced-colors:has-[>textarea:focus-visible]:outline-solid",
               canUseInlineLayout &&
                 "group-data-short-viewport/thread-viewport:@min-[240px]:grid group-data-short-viewport/thread-viewport:@min-[240px]:grid-cols-[minmax(0,1fr)_auto] group-data-short-viewport/thread-viewport:@min-[240px]:items-end group-data-short-viewport/thread-viewport:@min-[240px]:[&>.aui-composer-attachments]:col-span-full",
+              isInline &&
+                "@min-[300px]:grid @min-[300px]:grid-cols-[minmax(0,1fr)_auto] @min-[300px]:items-end @min-[300px]:[&>.aui-composer-attachments]:col-span-full",
             )}
           />
         }
@@ -668,6 +677,11 @@ const Composer: FC<{
                 "aui-composer-input caret-primary placeholder:text-muted-foreground field-sizing-content max-h-48 min-h-10 w-full resize-none bg-transparent px-2.5 py-1 text-lg leading-6 outline-none placeholder-shown:mt-1 placeholder-shown:min-h-9 placeholder-shown:pt-0",
                 canUseInlineLayout &&
                   "group-data-short-viewport/thread-viewport:@min-[240px]:mt-0 group-data-short-viewport/thread-viewport:@min-[240px]:min-h-control group-data-short-viewport/thread-viewport:@min-[240px]:px-1 group-data-short-viewport/thread-viewport:@min-[240px]:py-0 group-data-short-viewport/thread-viewport:@min-[240px]:text-sm group-data-short-viewport/thread-viewport:@min-[240px]:leading-5",
+                // 16px is the smallest text iOS leaves alone; it zooms the page into a field with anything smaller.
+                isTouch && "text-base",
+                // One line of text sits centred beside the buttons: a 24px line and 7px above and below it fill 38px.
+                isInline &&
+                  "@min-[300px]:min-h-control @min-[300px]:py-[7px] @min-[300px]:placeholder-shown:mt-0 @min-[300px]:placeholder-shown:min-h-control @min-[300px]:placeholder-shown:pt-[7px]",
               )}
             />
           }
@@ -1028,8 +1042,10 @@ const UserMessage: FC = () => {
     <MessagePrimitive.Root
       data-slot="aui_user-message-root"
       data-role="user"
+      // Sending scrolls the new message to the top of the panel. The box takes 8px of the gap above it, so the bubble
+      // stops short of the panel's edge.
       render={
-        <div className="fade-in slide-in-from-bottom-1 animate-in grid auto-rows-auto grid-cols-[minmax(72px,1fr)_auto] content-start gap-y-2 px-2 duration-150 [contain-intrinsic-size:auto_200px] [content-visibility:auto] [&:where(>*)]:col-start-2" />
+        <div className="not-first:-mt-2 not-first:pt-2 fade-in slide-in-from-bottom-1 animate-in grid auto-rows-auto grid-cols-[minmax(72px,1fr)_auto] content-start gap-y-2 px-2 duration-150 [contain-intrinsic-size:auto_200px] [content-visibility:auto] [&:where(>*)]:col-start-2" />
       }
     >
       <UserMessageAttachments />

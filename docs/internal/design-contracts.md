@@ -18,6 +18,7 @@ Standing UI, accessibility, layout, portal, theme, density, focus, contrast, and
 
 - `ThemeProvider` owns the document palette and design preset. Keep the `default` preset and every opt-in preset independent of light/dark/system mode and density.
 - `THEME_PRESETS` in `src/theme/constants.ts` names every preset and drives the `preset` type, the Storybook toolbar, and the preset tests. Adding a new color preset requires an entry in `THEME_PRESETS` plus matching dark and light blocks in `src/theme.css`, and changes colors only.
+- Touch density enlarges what a finger or an eye needs (text, controls, 44px tap areas), never the empty space between things: keep its panel, field, section, and chat-turn spacing at or below the `desktop` density's. Space components with the density tokens (`p-panel`, `gap-panel`, `gap-field-gap`, `gap-section`, `gap-turn`), because a fixed `gap-4` or `p-4` stays as wide on a phone as on a desktop.
 - `DensityProvider` supplies both React context and CSS variables; portal content must resolve density through context.
 
 ## Portals and scrolling

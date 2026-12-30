@@ -386,3 +386,37 @@ test("a reader above the end keeps their place when the panel shrinks", async ()
   await settleScroll(viewport);
   expect(viewport.scrollTop).toBe(position);
 });
+
+test("a phone's message box puts its buttons beside the text and leaves the height to the conversation", async () => {
+  await page.viewport(412, 761);
+  const screen = await render(<ResizableThread height={630} />);
+  const input = screen.getByRole("textbox", { name: "Message input" });
+  await expect.element(input).toBeVisible();
+  const box = document.querySelector('[data-slot="aui_composer-shell"]')!.getBoundingClientRect();
+  const send = screen
+    .getByRole("button", { name: /send message/i })
+    .element()
+    .getBoundingClientRect();
+  const field = input.element().getBoundingClientRect();
+  expect(send.left).toBeGreaterThanOrEqual(field.right);
+  expect(Math.abs(send.bottom - field.bottom)).toBeLessThanOrEqual(1);
+  expect(box.height).toBeLessThanOrEqual(52);
+  // iOS zooms the page into a field whose text is smaller than this.
+  expect(getComputedStyle(input.element()).fontSize).toBe("16px");
+  // The reply, the message box and the panels of a phone share one 12px margin.
+  const reply = screen
+    .getByText(/^Answer 6/)
+    .element()
+    .getBoundingClientRect();
+  expect(Math.round(reply.left)).toBe(12);
+  expect(Math.round(box.left)).toBe(12);
+
+  await input.fill("A longer question that cannot fit on a single line beside the two buttons of a phone");
+  await expect.poll(() => input.element().getBoundingClientRect().height).toBeGreaterThan(38);
+  const wrapped = input.element().getBoundingClientRect();
+  const lowered = screen
+    .getByRole("button", { name: /send message/i })
+    .element()
+    .getBoundingClientRect();
+  expect(Math.abs(lowered.bottom - wrapped.bottom)).toBeLessThanOrEqual(1);
+});

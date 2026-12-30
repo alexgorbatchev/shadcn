@@ -2,7 +2,7 @@ import { afterEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtim
 import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { useEffect, useState, type ReactElement, type ReactNode } from "react";
-import { AppShell, AppShellDock, AppShellStickyColumn } from "../AppShell";
+import { AppShell, AppShellDock, AppShellHeader, AppShellStickyColumn } from "../AppShell";
 import { ThemeProvider } from "../ThemeProvider";
 import { DensityProvider } from "../DensityProvider";
 import { Stack } from "../Stack";
@@ -492,4 +492,64 @@ test("pinch zoom, browser toolbars and a shell of its own height leave the shell
   keyboard.change({ height: 449, scale: 1, offsetTop: 312 }, "resize");
   expect(shellBox().top).toBe(0);
   expect(shellBox().height).toBe(480);
+});
+
+function ShellWithPageHeader({ open, tabs }: { open: boolean; tabs?: readonly string[] }): ReactElement {
+  return (
+    <ThemeProvider forcedTheme="light">
+      <DensityProvider density="touch">
+        <AppShell
+          brand="Acme"
+          navigation={[{ id: "home", label: "Home", href: "#home", active: true }]}
+          header={tabs ? undefined : <button type="button">Account</button>}
+          tabs={tabs}
+        >
+          {open && (
+            <AppShellHeader>
+              <span>Lakeside evening</span>
+              <button type="button">Plan</button>
+            </AppShellHeader>
+          )}
+          <p>Page</p>
+        </AppShell>
+      </DensityProvider>
+    </ThemeProvider>
+  );
+}
+
+test("a page's header takes the top bar in place of the shell's own, and gives it back", async () => {
+  await page.viewport(412, 761);
+  const screen = await render(<ShellWithPageHeader open />);
+  const bar = page.getByRole("banner").element();
+  const plan = page.getByRole("button", { name: "Plan" });
+  await expect.element(plan).toBeVisible();
+  expect(bar.contains(plan.element())).toBe(true);
+  expect(bar.contains(page.getByText("Lakeside evening").element())).toBe(true);
+  await expect.element(page.getByRole("button", { name: "Account" })).not.toBeInTheDocument();
+  // One row: the last action ends at the bar's own padding, and 44px tap areas fit in the bar's height.
+  expect(bar.getBoundingClientRect().right - plan.element().getBoundingClientRect().right).toBe(12);
+  expect(bar.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+  expect(bar.getBoundingClientRect().height).toBeLessThanOrEqual(52);
+
+  await screen.rerender(<ShellWithPageHeader open={false} />);
+  await expect.element(page.getByRole("button", { name: "Account" })).toBeVisible();
+  await expect.element(page.getByRole("button", { name: "Plan" })).not.toBeInTheDocument();
+});
+
+test("a page's header shows the top bar on a phone whose tabs would leave it out", async () => {
+  await page.viewport(412, 761);
+  const screen = await render(<ShellWithPageHeader open={false} tabs={["home"]} />);
+  await expect.element(page.getByText("Page", { exact: true })).toBeVisible();
+  await expect.element(page.getByRole("banner")).not.toBeInTheDocument();
+  await screen.rerender(<ShellWithPageHeader open tabs={["home"]} />);
+  await expect.element(page.getByRole("button", { name: "Plan" })).toBeVisible();
+});
+
+test("a page's header renders nothing outside a shell", async () => {
+  await render(
+    <AppShellHeader>
+      <span>Lakeside evening</span>
+    </AppShellHeader>,
+  );
+  await expect.element(page.getByText("Lakeside evening")).not.toBeInTheDocument();
 });

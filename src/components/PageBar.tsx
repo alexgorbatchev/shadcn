@@ -16,7 +16,7 @@ const pageBarVariants = cva("min-w-0 shrink-0 border-border", {
       block: "block",
     },
     padding: {
-      default: "px-4 py-3 md:px-6",
+      default: "px-panel py-panel-sm md:px-6",
       sm: "p-3",
       none: "",
     },

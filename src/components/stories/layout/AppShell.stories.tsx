@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
-import { ActivityIcon, HomeIcon, PlayIcon, SearchIcon, SettingsIcon } from "lucide-react";
+import { ActivityIcon, HomeIcon, MapIcon, PlayIcon, SearchIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
 import { expect, fn, within, waitFor } from "storybook/test";
 import { AnalyticsProvider } from "../../analytics/index.js";
 import { ClientRouterLink } from "../helpers";
 import { AccountMenu } from "../../AccountMenu.js";
-import { AppShell, AppShellDock, AppShellStickyColumn } from "../../AppShell";
+import { AppShell, AppShellDock, AppShellHeader, AppShellStickyColumn } from "../../AppShell";
 import { Button } from "../../Button";
 import { Grid } from "../../Grid";
 import { PageHeader } from "../../PageHeader";
@@ -351,6 +351,48 @@ export const WithoutTopBarOnPhone: Story = {
     await expect(within(dialog).queryByRole("button", { name: "Toggle Sidebar" })).toBeNull();
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(toggle).toHaveFocus());
+  },
+};
+
+// A page puts its title and its main action in the top bar, so a phone spends one row on them instead of two.
+export const PageHeaderOnPhone: Story = {
+  args: {
+    topBar: false,
+    header: <AccountMenu name="Sam Rivera" onAction={fn()} />,
+    sidebarFooter: <AccountMenu name="Sam Rivera" onAction={fn()} />,
+    children: (
+      <>
+        <AppShellHeader>
+          <Text weight="semibold" truncate>
+            A lakeside evening with a very long name
+          </Text>
+          <Button variant="outline" size="sm">
+            <MapIcon data-icon="inline-start" />
+            Plan
+          </Button>
+        </AppShellHeader>
+        <Text>Start with an early dinner by the water.</Text>
+      </>
+    ),
+  },
+  globals: { viewport: { value: "phone", isRotated: false }, density: "touch" },
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const bar = canvas.getByRole("banner");
+    const plan = within(bar).getByRole("button", { name: "Plan" });
+    const title = within(bar).getByText("A lakeside evening with a very long name");
+    // The long title gives way to the action.
+    await expect(title.scrollWidth).toBeGreaterThan(title.clientWidth);
+    await expect(plan.getBoundingClientRect().right).toBeLessThanOrEqual(bar.getBoundingClientRect().right - 12);
+    await expect(canvas.queryByRole("button", { name: "Account menu for Sam Rivera" })).toBeNull();
+    // What the page's header replaces stays in the navigation sheet.
+    await userEvent.click(within(bar).getByRole("button", { name: "Toggle Sidebar" }));
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole("dialog", { name: "Sidebar" });
+    await waitFor(() =>
+      expect(within(dialog).getByRole("button", { name: "Account menu for Sam Rivera" })).toBeVisible(),
+    );
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(within(bar).getByRole("button", { name: "Toggle Sidebar" })).toHaveFocus());
   },
 };
 

@@ -35,7 +35,7 @@ test("touch density enlarges controls and follows the provider through a portal"
   );
   const save = screen.getByRole("button", { name: "Save" }).element();
   expect(save.getBoundingClientRect().height).toBe(38);
-  expect(getComputedStyle(save).paddingLeft).toBe("18px");
+  expect(getComputedStyle(save).paddingLeft).toBe("14px");
   expect(Number.parseFloat(getComputedStyle(save, "::before").height)).toBeGreaterThanOrEqual(44);
   expect(getComputedStyle(screen.getByRole("textbox", { name: "Search" }).element()).fontSize).toBe("16px");
   expect(screen.getByRole("button", { name: "Compact action" }).element().getBoundingClientRect().height).toBe(20);
@@ -235,7 +235,27 @@ test("touch density spends no more width on table cells than the desktop density
   );
   const paddingOf = (name: string): string =>
     getComputedStyle(screen.getByRole("cell", { name }).element()).paddingInlineStart;
-  expect(paddingOf("touch")).toBe(paddingOf("desktop"));
+  expect(Number.parseFloat(paddingOf("touch"))).toBeLessThanOrEqual(Number.parseFloat(paddingOf("desktop")));
+});
+
+test("touch density spends no more room between things than the desktop density", async () => {
+  await render(
+    <>
+      <DensityProvider density="touch" data-testid="touch" />
+      <DensityProvider density="desktop" data-testid="desktop" />
+    </>,
+  );
+  const sizeOf = (density: "touch" | "desktop", token: string): number =>
+    Number.parseFloat(getComputedStyle(page.getByTestId(density).element()).getPropertyValue(token));
+  const spaces = ["--ag-panel-padding", "--ag-panel-padding-sm", "--ag-field-gap", "--ag-section-gap", "--ag-turn-gap"];
+  for (const token of spaces) {
+    expect(sizeOf("touch", token), token).toBeGreaterThan(0);
+    expect(sizeOf("touch", token), token).toBeLessThanOrEqual(sizeOf("desktop", token));
+  }
+  // Two standard controls this far apart keep 44px tap areas that do not meet.
+  expect(sizeOf("touch", "--ag-control-h") + sizeOf("touch", "--ag-control-gap")).toBeGreaterThanOrEqual(
+    sizeOf("touch", "--ag-target-min"),
+  );
 });
 
 test("touch tabs of unequal labels keep every label whole", async () => {

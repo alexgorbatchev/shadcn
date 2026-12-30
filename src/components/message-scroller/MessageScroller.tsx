@@ -47,7 +47,7 @@ function MessageScrollerContent({ density, className, ...props }: MessageScrolle
     <MessageScrollerPrimitive.Content
       data-slot="message-scroller-content"
       data-density={density}
-      className={cn("flex h-max min-h-full flex-col gap-6", className)}
+      className={cn("flex h-max min-h-full flex-col gap-turn", className)}
       {...props}
     />
   );

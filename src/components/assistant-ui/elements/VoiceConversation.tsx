@@ -51,7 +51,7 @@ export function VoiceConversation({
     <div
       data-testid="VoiceConversation"
       data-slot="voice-conversation"
-      className={cn(cn(paper, "flex w-full max-w-xs flex-col items-center gap-4 rounded-md p-panel-sm"), className)}
+      className={cn(cn(paper, "flex w-full max-w-xs flex-col items-center gap-panel rounded-md p-panel-sm"), className)}
       {...props}
     >
       <AnalyticsButton

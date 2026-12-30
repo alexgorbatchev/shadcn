@@ -5,7 +5,7 @@ import { forwardRef, useCallback, useRef, useState } from "react";
 import { useIsomorphicLayoutEffect } from "../hooks/useIsomorphicLayoutEffect.js";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Collapsible } from "../../Collapsible.js";
-const reasoningVariants = cva("aui-reasoning-root mb-4 w-full", {
+const reasoningVariants = cva("aui-reasoning-root mb-panel w-full", {
   variants: {
     variant: {
       outline: "rounded-lg border px-3 py-2",

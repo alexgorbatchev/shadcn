@@ -22,6 +22,7 @@ const mergeClasses = extendTailwindMerge<"text-trim">({
         "panel-sm",
         "field-gap",
         "section",
+        "turn",
       ],
     },
   },

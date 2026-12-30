@@ -1,6 +1,11 @@
 import { AnalyticsLink } from "./analytics/AnalyticsLink.js";
 import {
+  createContext,
+  useCallback,
+  useContext,
   useEffect,
+  useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type ComponentProps,
@@ -9,6 +14,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
 import { ChevronRightIcon, EllipsisIcon, XIcon } from "lucide-react";
 import type { IDensityProps } from "../density/types.js";
@@ -286,6 +292,27 @@ const WINDOW_HEIGHTS: ReadonlySet<CSSProperties["height"]> = new Set(["100dvh", 
 // The docked bar's height, published on the scroll viewport for the columns beside it.
 const DOCK_HEIGHT = "--app-shell-dock-height";
 
+interface IHeaderSlot {
+  node: HTMLElement | null;
+  /** Takes the top bar for a page until the returned function runs. */
+  claim: () => () => void;
+}
+const HeaderSlotContext = createContext<IHeaderSlot | null>(null);
+
+type AppShellHeaderProps = { children: ReactNode };
+
+/**
+ * Puts a page's own title and actions in the shell's top bar, in place of the shell's `header`, while it is rendered.
+ * On a phone this saves the page a second row under the bar. The first child sits at the start of the bar and the last
+ * one at its end.
+ */
+function AppShellHeader({ children }: AppShellHeaderProps): ReactElement | null {
+  const slot = useContext(HeaderSlotContext);
+  const claim = slot?.claim;
+  useLayoutEffect(() => claim?.(), [claim]);
+  return slot?.node ? <>{createPortal(children, slot.node)}</> : null;
+}
+
 type AppShellDockProps = Omit<ComponentProps<"section">, "className" | "style">;
 
 /**
@@ -383,6 +410,14 @@ function AppShell({
   const hasTabs = tabs !== undefined;
   const shellRef = useRef<HTMLDivElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  const [headerNode, setHeaderNode] = useState<HTMLElement | null>(null);
+  const [headerClaims, setHeaderClaims] = useState(0);
+  const claimHeader = useCallback(() => {
+    setHeaderClaims((count) => count + 1);
+    return () => setHeaderClaims((count) => count - 1);
+  }, []);
+  const headerSlot = useMemo(() => ({ node: headerNode, claim: claimHeader }), [headerNode, claimHeader]);
+  const hasPageHeader = headerClaims > 0;
   useKeyboardFit(shellRef, WINDOW_HEIGHTS.has(height));
   useScrollRestoration(scrollAreaRef, content === "scroll" && restoreScroll);
   return (
@@ -414,55 +449,66 @@ function AppShell({
           </SidebarFooter>
         )}
       </Sidebar>
-      <SidebarInset aria-label={label} className="min-h-0 min-w-0" data-scroll="none">
-        <header
-          data-scroll="none"
-          className={cn(
-            "flex shrink-0 items-center gap-control-gap border-b border-border p-panel",
-            !topBar && "md:hidden",
-            hasTabs && header === undefined && "max-md:hidden",
-          )}
-        >
-          <SidebarTrigger size="icon" className={cn(hasTabs && "max-md:hidden")} />
-          {header}
-        </header>
-        {content === "fill" ? (
-          <div data-slot="app-shell-content" data-scroll="none" className="flex min-h-0 min-w-0 flex-1 flex-col">
-            {children}
-          </div>
-        ) : (
-          <ScrollArea
-            ref={scrollAreaRef}
-            className="min-h-0 flex-1 [&>[data-slot=scroll-area-viewport]]:ring-inset [&>[data-slot=scroll-area-scrollbar]]:me-0.5 [&>[data-slot=scroll-area-scrollbar]]:py-0.5"
+      <HeaderSlotContext value={headerSlot}>
+        <SidebarInset aria-label={label} className="min-h-0 min-w-0" data-scroll="none">
+          <header
+            data-scroll="none"
+            className={cn(
+              "flex shrink-0 items-center gap-control-gap border-b border-border p-panel max-md:py-1.5",
+              !topBar && "md:hidden",
+              hasTabs && header === undefined && !hasPageHeader && "max-md:hidden",
+            )}
           >
-            {/* At least as tall as the area, so a short page can push a dock to its bottom edge; under a dock the column
-                drops its bottom padding, which would otherwise show as a band below the dock at the end of the page. */}
-            <div className="flex min-h-full min-w-0 flex-col gap-panel p-panel has-[[data-slot=app-shell-dock]]:pb-0">
+            <SidebarTrigger size="icon" className={cn(hasTabs && "max-md:hidden")} />
+            {!hasPageHeader && header}
+            <div
+              ref={setHeaderNode}
+              data-slot="app-shell-page-header"
+              className={cn(
+                "flex min-w-0 flex-1 items-center justify-between gap-control-gap",
+                !hasPageHeader && "hidden",
+              )}
+            />
+          </header>
+          {content === "fill" ? (
+            <div data-slot="app-shell-content" data-scroll="none" className="flex min-h-0 min-w-0 flex-1 flex-col">
               {children}
             </div>
-          </ScrollArea>
-        )}
-        {footer && (
-          <footer className="shrink-0 border-t border-border p-panel" data-scroll="none">
-            {footer}
-          </footer>
-        )}
-        {hasTabs && (
-          <PhoneTabs
-            items={groups.flatMap((group) => group.items)}
-            tabs={tabs}
-            moreLabel={moreLabel}
-            moreContent={moreContent}
-          />
-        )}
-      </SidebarInset>
+          ) : (
+            <ScrollArea
+              ref={scrollAreaRef}
+              className="min-h-0 flex-1 [&>[data-slot=scroll-area-viewport]]:ring-inset [&>[data-slot=scroll-area-scrollbar]]:me-0.5 [&>[data-slot=scroll-area-scrollbar]]:py-0.5"
+            >
+              {/* At least as tall as the area, so a short page can push a dock to its bottom edge; under a dock the column
+                drops its bottom padding, which would otherwise show as a band below the dock at the end of the page. */}
+              <div className="flex min-h-full min-w-0 flex-col gap-panel p-panel has-[[data-slot=app-shell-dock]]:pb-0">
+                {children}
+              </div>
+            </ScrollArea>
+          )}
+          {footer && (
+            <footer className="shrink-0 border-t border-border p-panel" data-scroll="none">
+              {footer}
+            </footer>
+          )}
+          {hasTabs && (
+            <PhoneTabs
+              items={groups.flatMap((group) => group.items)}
+              tabs={tabs}
+              moreLabel={moreLabel}
+              moreContent={moreContent}
+            />
+          )}
+        </SidebarInset>
+      </HeaderSlotContext>
     </SidebarProvider>
   );
 }
-export { AppShell, AppShellDock, AppShellStickyColumn };
+export { AppShell, AppShellDock, AppShellHeader, AppShellStickyColumn };
 export type {
   AppShellContent,
   AppShellDockProps,
+  AppShellHeaderProps,
   AppShellNavigation,
   AppShellNavigationGroup,
   AppShellNavigationItem,

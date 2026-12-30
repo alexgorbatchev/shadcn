@@ -11,7 +11,7 @@ function Empty({ density, className, ...props }: EmptyProps): ReactElement {
       data-density={density}
       data-slot="empty"
       className={cn(
-        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-md border-dashed p-panel text-center text-balance",
+        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-panel rounded-md border-dashed p-panel text-center text-balance",
         className,
       )}
       {...props}
