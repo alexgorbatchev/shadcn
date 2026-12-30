@@ -798,6 +798,18 @@ const MessageError: FC = () => {
     </MessagePrimitive.Error>
   );
 };
+// A tool call that runs says so itself; the dot is for the time between.
+const AssistantWorkingDot: FC = () => {
+  const isToolRunning = useAuiState((s) =>
+    s.message.parts.some((part) => part.type === "tool-call" && part.status.type === "running"),
+  );
+  if (isToolRunning) return null;
+  return (
+    <span data-slot="aui_assistant-message-indicator" className="animate-pulse" aria-label="Assistant is working">
+      <StatusDot tone="muted" />
+    </span>
+  );
+};
 const AssistantMessage: FC = () => {
   const {
     ToolFallback: ToolFallbackComponent = ToolFallback,
@@ -827,7 +839,7 @@ const AssistantMessage: FC = () => {
                   <div
                     data-slot="aui_chain-of-thought"
                     // The default tool group brings its own spacing; a custom one shows its steps inline with the text.
-                    className={ToolGroup && "my-3 first:mt-0 last:mb-0"}
+                    className={ToolGroup && "my-3 first:mt-0 last:mb-1.5"}
                   >
                     {children}
                   </div>
@@ -879,15 +891,7 @@ const AssistantMessage: FC = () => {
                   </div>
                 );
               case "indicator":
-                return (
-                  <span
-                    data-slot="aui_assistant-message-indicator"
-                    className="animate-pulse"
-                    aria-label="Assistant is working"
-                  >
-                    <StatusDot tone="muted" />
-                  </span>
-                );
+                return <AssistantWorkingDot />;
               default:
                 return null;
             }

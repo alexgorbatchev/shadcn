@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { SimpleImageAttachmentAdapter } from "@assistant-ui/react";
+import { SimpleImageAttachmentAdapter, type ChatModelAdapter } from "@assistant-ui/react";
 import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { commands, page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
@@ -462,4 +462,48 @@ test("an app can link names in a reply and follow those links itself", async () 
   expect(window.location.hash).toBe(before);
   expect(screen.getByText("then").element().tagName).toBe("STRONG");
   await expect.element(screen.getByText("Which lake?")).toBeVisible();
+});
+
+function createWorkingAdapter(finishTool: Promise<void>, finishReply: Promise<void>): ChatModelAdapter {
+  const call = { type: "tool-call", toolCallId: "call-1", toolName: "search", args: {}, argsText: "{}" } as const;
+  return {
+    async *run() {
+      yield { content: [call] };
+      await finishTool;
+      yield { content: [{ ...call, result: "Two places" }] };
+      await finishReply;
+      yield {
+        content: [
+          { ...call, result: "Two places" },
+          { type: "text", text: "Start at the lake." },
+        ],
+      };
+    },
+  };
+}
+
+test("a working reply shows one sign of progress: the running tool, or a dot between tools", async () => {
+  const tool = Promise.withResolvers<void>();
+  const reply = Promise.withResolvers<void>();
+  const screen = await render(
+    <ThemeProvider forcedTheme="dark">
+      <NativeRuntimeFixture adapter={createWorkingAdapter(tool.promise, reply.promise)}>
+        <div style={{ height: 400, width: 400 }}>
+          <Thread autoFocus={false} components={{ ToolFallback: ({ toolName }) => <span>{toolName} step</span> }} />
+        </div>
+      </NativeRuntimeFixture>
+    </ThemeProvider>,
+  );
+  await screen.getByRole("textbox").fill("Which lake?");
+  await userEvent.keyboard("{Enter}");
+  await expect.element(screen.getByText("Which lake?")).toBeVisible();
+  const toolSteps = (): Element | null => screen.container.querySelector('[data-slot="aui_chain-of-thought"]');
+  const dot = (): Element | null => screen.container.querySelector('[data-slot="aui_assistant-message-indicator"]');
+  await expect.poll(() => toolSteps()).not.toBeNull();
+  expect(dot()).toBeNull();
+  tool.resolve();
+  await expect.poll(() => dot()).not.toBeNull();
+  reply.resolve();
+  await expect.element(screen.getByText("Start at the lake.")).toBeVisible();
+  await expect.poll(() => dot()).toBeNull();
 });

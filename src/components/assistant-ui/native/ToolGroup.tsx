@@ -72,7 +72,7 @@ export function ToolGroupTrigger({
         <TaskStateIcon state="working" />
       ) : (
         icon && (
-          <IconSlot aria-hidden="true" className="[&_svg]:size-4">
+          <IconSlot aria-hidden="true" fit className="[&_svg]:size-[1em]">
             {icon}
           </IconSlot>
         )
