@@ -123,6 +123,16 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### OpensAtLatestMessage
+
+```tsx
+{
+    render: (args) => (<NativeRuntimeFixture initialMessages={fixture_longConversation}>
+      <Thread {...args}/>
+    </NativeRuntimeFixture>)
+}
+```
+
 ### InlineFilesAndImages
 
 ```tsx

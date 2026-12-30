@@ -101,6 +101,7 @@ import {
   MessagePrimitive,
   SuggestionPrimitive,
   ThreadPrimitive,
+  useAuiEvent,
   useAuiState
 } from "@assistant-ui/react";
 import {
@@ -144,6 +145,7 @@ var taskAwareGroupBy = (part, context) => {
   return part.type === "tool-call" && part.messages !== undefined && path.length > 0 && !context?.toolUIs?.[part.toolName]?.length ? TASK_GROUP_PATH : path;
 };
 var EMPTY_COMPONENTS = {};
+var OPENING_SETTLE_MS = 300;
 var ThreadComponentsContext = createContext(EMPTY_COMPONENTS);
 var isNewChatView = (s) => s.thread.messages.length === 0 && (!s.thread.isLoading || s.threads.isLoading);
 var isHistoryLoadingView = (s) => s.thread.messages.length === 0 && s.thread.isLoading && !s.thread.isDisabled && !s.threads.isLoading;
@@ -224,6 +226,10 @@ var ThreadRoot = ({
   const contentRef = useRef(null);
   const footerRef = useRef(null);
   const mergedViewportRef = useMergedRefs(viewportRef, viewportProps?.ref);
+  const stopOpeningRef = useRef(() => {
+    return;
+  });
+  useAuiEvent("thread.runStart", () => stopOpeningRef.current());
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
     const content = contentRef.current;
@@ -232,6 +238,13 @@ var ThreadRoot = ({
       return;
     let previousEnd = 0;
     let previousFooterHeight;
+    let isOpening = !isEmpty && viewportProps?.scrollToBottomOnInitialize !== false;
+    let settled;
+    const stopOpening = () => {
+      isOpening = false;
+      clearTimeout(settled);
+    };
+    stopOpeningRef.current = stopOpening;
     const measure = () => {
       const short = viewport.clientHeight <= 160;
       viewport.toggleAttribute("data-short-viewport", short);
@@ -242,6 +255,11 @@ var ThreadRoot = ({
       const end = viewport.scrollHeight - viewport.clientHeight;
       if (short && !isEmpty && viewportProps?.autoScroll !== false && previousFooterHeight !== undefined && footerHeight !== previousFooterHeight && Math.abs(viewport.scrollTop - previousEnd) <= 1) {
         viewport.scrollTop = end;
+      }
+      if (isOpening && end !== previousEnd) {
+        viewport.scrollTop = end;
+        clearTimeout(settled);
+        settled = setTimeout(stopOpening, OPENING_SETTLE_MS);
       }
       previousEnd = end;
       previousFooterHeight = footerHeight;
@@ -272,6 +290,7 @@ var ThreadRoot = ({
       frame = requestAnimationFrame(revealFocus);
     };
     const onScrollGesture = () => {
+      stopOpening();
       trackFocus = false;
       cancelAnimationFrame(frame);
     };
@@ -292,15 +311,18 @@ var ThreadRoot = ({
     content.addEventListener("focusin", onFocus);
     viewport.addEventListener("wheel", onScrollGesture, { passive: true });
     viewport.addEventListener("pointerdown", onScrollGesture);
+    viewport.addEventListener("keydown", stopOpening);
     return () => {
+      stopOpening();
       cancelAnimationFrame(frame);
       observer.disconnect();
       viewportStyles.disconnect();
       content.removeEventListener("focusin", onFocus);
       viewport.removeEventListener("wheel", onScrollGesture);
       viewport.removeEventListener("pointerdown", onScrollGesture);
+      viewport.removeEventListener("keydown", stopOpening);
     };
-  }, [isEmpty, viewportProps?.autoScroll]);
+  }, [isEmpty, viewportProps?.autoScroll, viewportProps?.scrollToBottomOnInitialize]);
   return /* @__PURE__ */ jsxs(ThreadPrimitive.Root, {
     render: /* @__PURE__ */ jsx2("div", {
       className: cn2("aui-root aui-thread-root bg-background @container relative isolate flex h-full min-h-0 flex-col", "[--thread-max-width:704px] [--composer-radius:var(--radius-md)] [--composer-padding:6px]")
