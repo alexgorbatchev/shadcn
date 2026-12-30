@@ -6054,8 +6054,127 @@ function PanelHeader3({
     ]
   });
 }
-// src/components/PageIntro.tsx
+// src/components/PrintDocument.tsx
+import { useContext as useContext4, useId as useId11, useState as useState11 } from "react";
+import { createPortal } from "react-dom";
+import { useIsomorphicLayoutEffect as useIsomorphicLayoutEffect2 } from "usehooks-ts";
 import { jsx as jsx53, jsxs as jsxs32 } from "react/jsx-runtime";
+function PrintDocument2({ title, description, children }) {
+  const preset = useContext4(ThemeContext)?.preset ?? DEFAULT_THEME_PRESET;
+  const [body, setBody] = useState11(null);
+  useIsomorphicLayoutEffect2(() => setBody(document.body), []);
+  if (!body)
+    return null;
+  return createPortal(/* @__PURE__ */ jsx53(DensityContext.Provider, {
+    value: "comfortable",
+    children: /* @__PURE__ */ jsxs32("div", {
+      "data-slot": "print-document",
+      "data-theme": "light",
+      "data-theme-preset": preset,
+      "data-density": "comfortable",
+      className: "hidden font-sans text-base leading-normal text-foreground print:block",
+      children: [
+        /* @__PURE__ */ jsxs32("header", {
+          className: "mb-6",
+          children: [
+            /* @__PURE__ */ jsx53(Heading2, {
+              level: 1,
+              size: "2xl",
+              children: title
+            }),
+            description != null && /* @__PURE__ */ jsx53("div", {
+              className: "mt-1 text-muted-foreground",
+              children: description
+            })
+          ]
+        }),
+        children
+      ]
+    })
+  }), body);
+}
+function PrintSection2({ title, description, children }) {
+  const titleId = useId11();
+  return /* @__PURE__ */ jsxs32("section", {
+    "data-slot": "print-section",
+    "aria-labelledby": titleId,
+    className: "mt-8 first-of-type:mt-0",
+    children: [
+      /* @__PURE__ */ jsxs32("div", {
+        className: "mb-3 break-inside-avoid break-after-avoid border-b border-foreground pb-1.5",
+        children: [
+          /* @__PURE__ */ jsx53(Heading2, {
+            level: 2,
+            size: "lg",
+            id: titleId,
+            children: title
+          }),
+          description != null && /* @__PURE__ */ jsx53("div", {
+            className: "text-sm text-muted-foreground",
+            children: description
+          })
+        ]
+      }),
+      children
+    ]
+  });
+}
+function PrintEntry2({ marker, lead, title, trailing, children }) {
+  return /* @__PURE__ */ jsx53("div", {
+    "data-slot": "print-entry",
+    className: "break-inside-avoid py-2",
+    children: /* @__PURE__ */ jsxs32("div", {
+      className: cn2("grid items-baseline gap-x-4", lead === undefined ? "grid-cols-[2rem_minmax(0,1fr)_auto]" : "grid-cols-[2rem_minmax(0,10rem)_minmax(0,1fr)_auto]"),
+      children: [
+        /* @__PURE__ */ jsx53("div", {
+          className: "font-semibold tabular-nums",
+          children: marker
+        }),
+        lead !== undefined && /* @__PURE__ */ jsx53("div", {
+          className: "tabular-nums",
+          children: lead
+        }),
+        /* @__PURE__ */ jsx53(Heading2, {
+          level: 3,
+          size: "base",
+          children: title
+        }),
+        /* @__PURE__ */ jsx53("div", {
+          className: "text-end tabular-nums",
+          children: trailing
+        }),
+        children != null && /* @__PURE__ */ jsx53("div", {
+          className: cn2("mt-1 flex min-w-0 flex-col gap-1 text-sm wrap-anywhere text-muted-foreground", lead === undefined ? "col-start-2 col-end-4" : "col-start-3 col-end-5"),
+          children
+        })
+      ]
+    })
+  });
+}
+function PrintNote2({ children }) {
+  return /* @__PURE__ */ jsx53("div", {
+    "data-slot": "print-note",
+    className: "ms-12 break-before-avoid break-inside-avoid border-s-2 nth-2:break-after-avoid border-border ps-3 text-sm text-muted-foreground",
+    children
+  });
+}
+function PrintLink2({ label, href }) {
+  return /* @__PURE__ */ jsxs32("div", {
+    "data-slot": "print-link",
+    children: [
+      label,
+      ":",
+      " ",
+      /* @__PURE__ */ jsx53("a", {
+        href,
+        className: "text-foreground",
+        children: href.replace(/^(https?:\/\/|mailto:|tel:)/i, "").replace(/\/$/, "")
+      })
+    ]
+  });
+}
+// src/components/PageIntro.tsx
+import { jsx as jsx54, jsxs as jsxs33 } from "react/jsx-runtime";
 function PageIntro2({
   title,
   titleSize = "2xl",
@@ -6067,47 +6186,47 @@ function PageIntro2({
   highlights,
   density
 }) {
-  return /* @__PURE__ */ jsx53("header", {
+  return /* @__PURE__ */ jsx54("header", {
     "data-density": density,
     "data-slot": "page-intro",
     "data-scroll": "none",
     className: "@container/page-intro min-w-0",
-    children: /* @__PURE__ */ jsxs32(Card2, {
+    children: /* @__PURE__ */ jsxs33(Card2, {
       variant: "hero",
       className: "gap-0 py-0",
       children: [
-        /* @__PURE__ */ jsx53("div", {
+        /* @__PURE__ */ jsx54("div", {
           "aria-hidden": "true",
           "data-slot": "page-intro-wash",
           className: "pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_90%_140%_at_100%_0%,color-mix(in_oklab,var(--primary)_16%,transparent),transparent_65%)]"
         }),
-        /* @__PURE__ */ jsxs32("div", {
+        /* @__PURE__ */ jsxs33("div", {
           className: "flex min-w-0 flex-col gap-panel p-(--card-spacing) @2xl/page-intro:flex-row @2xl/page-intro:items-start @2xl/page-intro:justify-between",
           children: [
-            /* @__PURE__ */ jsxs32("div", {
+            /* @__PURE__ */ jsxs33("div", {
               className: "flex min-w-0 gap-panel",
               children: [
-                icon != null && /* @__PURE__ */ jsx53("div", {
+                icon != null && /* @__PURE__ */ jsx54("div", {
                   "aria-hidden": "true",
                   "data-slot": "page-intro-icon",
                   className: "flex size-12 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary [&_svg]:size-6",
                   children: icon
                 }),
-                /* @__PURE__ */ jsxs32("div", {
+                /* @__PURE__ */ jsxs33("div", {
                   className: "min-w-0",
                   children: [
-                    eyebrow != null && /* @__PURE__ */ jsx53("div", {
+                    eyebrow != null && /* @__PURE__ */ jsx54("div", {
                       className: "mb-1 text-xs font-medium tracking-widest text-muted-foreground",
                       children: eyebrow
                     }),
-                    /* @__PURE__ */ jsx53(Heading2, {
+                    /* @__PURE__ */ jsx54(Heading2, {
                       level: 1,
                       size: titleSize,
                       ...headingProps,
                       className: cn2("outline-none", headingProps?.className),
                       children: title
                     }),
-                    /* @__PURE__ */ jsx53("div", {
+                    /* @__PURE__ */ jsx54("div", {
                       className: "mt-2 max-w-prose text-base text-pretty text-muted-foreground",
                       children: description
                     })
@@ -6115,34 +6234,34 @@ function PageIntro2({
                 })
               ]
             }),
-            actions != null && /* @__PURE__ */ jsx53("div", {
+            actions != null && /* @__PURE__ */ jsx54("div", {
               className: "flex min-w-0 max-w-full shrink-0 flex-wrap items-center gap-control-gap wrap-anywhere",
               children: actions
             })
           ]
         }),
-        highlights != null && highlights.length > 0 && /* @__PURE__ */ jsx53("ul", {
+        highlights != null && highlights.length > 0 && /* @__PURE__ */ jsx54("ul", {
           "aria-label": `What you can do in ${title}`,
           "data-slot": "page-intro-highlights",
           className: "grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-panel border-t border-border p-(--card-spacing)",
-          children: highlights.map((highlight) => /* @__PURE__ */ jsxs32("li", {
+          children: highlights.map((highlight) => /* @__PURE__ */ jsxs33("li", {
             "data-slot": "page-intro-highlight",
             className: "flex min-w-0 items-start gap-2",
             children: [
-              highlight.icon != null && /* @__PURE__ */ jsx53(IconSlot2, {
+              highlight.icon != null && /* @__PURE__ */ jsx54(IconSlot2, {
                 "aria-hidden": "true",
                 text: "sm",
                 className: "text-primary [&_svg]:size-4",
                 children: highlight.icon
               }),
-              /* @__PURE__ */ jsxs32("div", {
+              /* @__PURE__ */ jsxs33("div", {
                 className: "min-w-0",
                 children: [
-                  /* @__PURE__ */ jsx53("div", {
+                  /* @__PURE__ */ jsx54("div", {
                     className: "text-sm font-medium text-foreground",
                     children: highlight.title
                   }),
-                  /* @__PURE__ */ jsx53("div", {
+                  /* @__PURE__ */ jsx54("div", {
                     className: "mt-0.5 text-sm text-muted-foreground",
                     children: highlight.description
                   })
@@ -6156,7 +6275,7 @@ function PageIntro2({
   });
 }
 // src/components/WorkspaceSwitcher.tsx
-import { jsx as jsx54, jsxs as jsxs33 } from "react/jsx-runtime";
+import { jsx as jsx55, jsxs as jsxs34 } from "react/jsx-runtime";
 function WorkspaceSwitcher2({
   workspaces,
   value,
@@ -6166,7 +6285,7 @@ function WorkspaceSwitcher2({
   label = "Workspace",
   density
 }) {
-  return /* @__PURE__ */ jsxs33(Select2, {
+  return /* @__PURE__ */ jsxs34(Select2, {
     items: workspaces,
     value,
     defaultValue: defaultValue ?? workspaces[0]?.value,
@@ -6176,15 +6295,15 @@ function WorkspaceSwitcher2({
     },
     disabled,
     children: [
-      /* @__PURE__ */ jsx54(SelectTrigger2, {
+      /* @__PURE__ */ jsx55(SelectTrigger2, {
         "aria-label": label,
         density,
-        children: /* @__PURE__ */ jsx54(SelectValue2, {})
+        children: /* @__PURE__ */ jsx55(SelectValue2, {})
       }),
-      /* @__PURE__ */ jsx54(SelectContent2, {
+      /* @__PURE__ */ jsx55(SelectContent2, {
         density,
-        children: /* @__PURE__ */ jsx54(SelectGroup2, {
-          children: workspaces.map((workspace) => /* @__PURE__ */ jsx54(SelectItem2, {
+        children: /* @__PURE__ */ jsx55(SelectGroup2, {
+          children: workspaces.map((workspace) => /* @__PURE__ */ jsx55(SelectItem2, {
             value: workspace.value,
             children: workspace.label
           }, workspace.value))
@@ -6194,55 +6313,55 @@ function WorkspaceSwitcher2({
   });
 }
 // src/components/AccountMenu.tsx
-import { jsx as jsx55, jsxs as jsxs34 } from "react/jsx-runtime";
+import { jsx as jsx56, jsxs as jsxs35 } from "react/jsx-runtime";
 function AccountMenu2({ name, email, image, onAction, density }) {
-  return /* @__PURE__ */ jsxs34(DropdownMenu2, {
+  return /* @__PURE__ */ jsxs35(DropdownMenu2, {
     children: [
-      /* @__PURE__ */ jsxs34(DropdownMenuTrigger2, {
-        render: /* @__PURE__ */ jsx55(Button2, {
+      /* @__PURE__ */ jsxs35(DropdownMenuTrigger2, {
+        render: /* @__PURE__ */ jsx56(Button2, {
           variant: "ghost",
           density,
           className: "group-data-[collapsible=icon]:w-control group-data-[collapsible=icon]:px-0"
         }),
         "aria-label": `Account menu for ${name}`,
         children: [
-          /* @__PURE__ */ jsxs34(Avatar2, {
+          /* @__PURE__ */ jsxs35(Avatar2, {
             size: "control",
             children: [
-              /* @__PURE__ */ jsx55(AvatarImage2, {
+              /* @__PURE__ */ jsx56(AvatarImage2, {
                 src: image,
                 alt: ""
               }),
-              /* @__PURE__ */ jsx55(AvatarFallback2, {
+              /* @__PURE__ */ jsx56(AvatarFallback2, {
                 className: "group-hover/button:bg-background group-aria-expanded/button:bg-background",
                 children: name.slice(0, 2).toUpperCase()
               })
             ]
           }),
-          /* @__PURE__ */ jsx55("span", {
+          /* @__PURE__ */ jsx56("span", {
             className: "group-data-[collapsible=icon]:hidden",
             children: name
           })
         ]
       }),
-      /* @__PURE__ */ jsx55(MenuPopup, {
+      /* @__PURE__ */ jsx56(MenuPopup, {
         density,
         align: "end",
-        children: /* @__PURE__ */ jsxs34(MenuGroup2, {
+        children: /* @__PURE__ */ jsxs35(MenuGroup2, {
           children: [
-            /* @__PURE__ */ jsx55(MenuLabel2, {
+            /* @__PURE__ */ jsx56(MenuLabel2, {
               children: email ?? name
             }),
-            /* @__PURE__ */ jsx55(MenuItem2, {
+            /* @__PURE__ */ jsx56(MenuItem2, {
               onClick: () => onAction("profile"),
               children: "Profile"
             }),
-            /* @__PURE__ */ jsx55(MenuItem2, {
+            /* @__PURE__ */ jsx56(MenuItem2, {
               onClick: () => onAction("settings"),
               children: "Settings"
             }),
-            /* @__PURE__ */ jsx55(MenuSeparator2, {}),
-            /* @__PURE__ */ jsx55(MenuItem2, {
+            /* @__PURE__ */ jsx56(MenuSeparator2, {}),
+            /* @__PURE__ */ jsx56(MenuItem2, {
               onClick: () => onAction("sign-out"),
               children: "Sign out"
             })
@@ -6253,7 +6372,7 @@ function AccountMenu2({ name, email, image, onAction, density }) {
   });
 }
 // src/components/StatCard.tsx
-import { jsx as jsx56, jsxs as jsxs35 } from "react/jsx-runtime";
+import { jsx as jsx57, jsxs as jsxs36 } from "react/jsx-runtime";
 function StatCard2({
   label,
   value,
@@ -6264,48 +6383,48 @@ function StatCard2({
   loading = false,
   density
 }) {
-  return /* @__PURE__ */ jsxs35(Card2, {
+  return /* @__PURE__ */ jsxs36(Card2, {
     density,
     "aria-label": label,
     "aria-busy": loading,
     children: [
-      /* @__PURE__ */ jsxs35(CardHeader2, {
+      /* @__PURE__ */ jsxs36(CardHeader2, {
         children: [
-          /* @__PURE__ */ jsx56(CardTitle2, {
+          /* @__PURE__ */ jsx57(CardTitle2, {
             children: label
           }),
-          description && /* @__PURE__ */ jsx56(CardDescription2, {
+          description && /* @__PURE__ */ jsx57(CardDescription2, {
             children: description
           })
         ]
       }),
-      /* @__PURE__ */ jsx56(CardContent2, {
+      /* @__PURE__ */ jsx57(CardContent2, {
         className: "mt-auto",
-        children: /* @__PURE__ */ jsxs35("div", {
+        children: /* @__PURE__ */ jsxs36("div", {
           className: "flex flex-wrap items-center justify-between gap-control-gap",
           children: [
-            loading ? /* @__PURE__ */ jsx56(Skeleton2, {
+            loading ? /* @__PURE__ */ jsx57(Skeleton2, {
               className: "h-8 w-24",
               "aria-label": `Loading ${label}`
-            }) : /* @__PURE__ */ jsx56("div", {
+            }) : /* @__PURE__ */ jsx57("div", {
               className: "min-w-0 text-2xl font-semibold wrap-break-word tabular-nums",
               children: value
             }),
-            change && /* @__PURE__ */ jsx56(Badge2, {
+            change && /* @__PURE__ */ jsx57(Badge2, {
               variant: changeIntent === "positive" ? "success" : changeIntent === "negative" ? "destructive" : "secondary",
               children: change
             })
           ]
         })
       }),
-      children && /* @__PURE__ */ jsx56(CardFooter2, {
+      children && /* @__PURE__ */ jsx57(CardFooter2, {
         children
       })
     ]
   });
 }
 // src/components/AuthForm.tsx
-import { useState as useState11 } from "react";
+import { useState as useState12 } from "react";
 import { LogInIcon, MailIcon, UserPlusIcon } from "lucide-react";
 
 // src/utils/passwordRules.ts
@@ -6317,7 +6436,7 @@ function passwordRules(minLength, maxLength) {
 }
 
 // src/components/AuthForm.tsx
-import { jsx as jsx57, jsxs as jsxs36 } from "react/jsx-runtime";
+import { jsx as jsx58, jsxs as jsxs37 } from "react/jsx-runtime";
 var SUBMIT_ICONS = {
   "sign-in": LogInIcon,
   "sign-up": UserPlusIcon,
@@ -6337,8 +6456,8 @@ function AuthForm2({
   const id = `${idPrefix}-${mode}`;
   const names = { name: `${id}-name`, email: `${id}-email`, password: `${id}-password` };
   const isSignUp = mode === "sign-up";
-  const [pending, setPending] = useState11(false);
-  const [error, setError] = useState11("");
+  const [pending, setPending] = useState12(false);
+  const [error, setError] = useState12("");
   const isDisabled = disabled || pending;
   const SubmitIcon = SUBMIT_ICONS[mode];
   const title = mode === "sign-up" ? "Create an account" : mode === "reset-password" ? "Reset your password" : "Sign in";
@@ -6359,37 +6478,37 @@ function AuthForm2({
       setPending(false);
     }
   }
-  return /* @__PURE__ */ jsxs36(Card2, {
+  return /* @__PURE__ */ jsxs37(Card2, {
     density,
     children: [
-      /* @__PURE__ */ jsxs36(CardHeader2, {
+      /* @__PURE__ */ jsxs37(CardHeader2, {
         children: [
-          /* @__PURE__ */ jsx57(CardTitle2, {
+          /* @__PURE__ */ jsx58(CardTitle2, {
             children: title
           }),
-          /* @__PURE__ */ jsx57(CardDescription2, {
+          /* @__PURE__ */ jsx58(CardDescription2, {
             children: mode === "reset-password" ? "Enter your email to request a password reset." : "Enter your details to continue."
           })
         ]
       }),
-      /* @__PURE__ */ jsx57(CardContent2, {
-        children: /* @__PURE__ */ jsx57("form", {
+      /* @__PURE__ */ jsx58(CardContent2, {
+        children: /* @__PURE__ */ jsx58("form", {
           id,
           name: id,
           method: "post",
           onSubmit: submit,
           "aria-label": title,
           "aria-busy": pending,
-          children: /* @__PURE__ */ jsxs36(FieldGroup2, {
+          children: /* @__PURE__ */ jsxs37(FieldGroup2, {
             children: [
-              isSignUp && /* @__PURE__ */ jsxs36(Field2, {
+              isSignUp && /* @__PURE__ */ jsxs37(Field2, {
                 "data-disabled": isDisabled,
                 children: [
-                  /* @__PURE__ */ jsx57(FieldLabel2, {
+                  /* @__PURE__ */ jsx58(FieldLabel2, {
                     htmlFor: names.name,
                     children: "Name"
                   }),
-                  /* @__PURE__ */ jsx57(Input2, {
+                  /* @__PURE__ */ jsx58(Input2, {
                     id: names.name,
                     name: names.name,
                     autoComplete: "name",
@@ -6398,14 +6517,14 @@ function AuthForm2({
                   })
                 ]
               }),
-              /* @__PURE__ */ jsxs36(Field2, {
+              /* @__PURE__ */ jsxs37(Field2, {
                 "data-disabled": isDisabled,
                 children: [
-                  /* @__PURE__ */ jsx57(FieldLabel2, {
+                  /* @__PURE__ */ jsx58(FieldLabel2, {
                     htmlFor: names.email,
                     children: "Email"
                   }),
-                  /* @__PURE__ */ jsx57(Input2, {
+                  /* @__PURE__ */ jsx58(Input2, {
                     id: names.email,
                     name: names.email,
                     type: "email",
@@ -6415,14 +6534,14 @@ function AuthForm2({
                   })
                 ]
               }),
-              mode !== "reset-password" && /* @__PURE__ */ jsxs36(Field2, {
+              mode !== "reset-password" && /* @__PURE__ */ jsxs37(Field2, {
                 "data-disabled": isDisabled,
                 children: [
-                  /* @__PURE__ */ jsx57(FieldLabel2, {
+                  /* @__PURE__ */ jsx58(FieldLabel2, {
                     htmlFor: names.password,
                     children: "Password"
                   }),
-                  /* @__PURE__ */ jsx57(Input2, {
+                  /* @__PURE__ */ jsx58(Input2, {
                     id: names.password,
                     name: names.password,
                     type: "password",
@@ -6433,7 +6552,7 @@ function AuthForm2({
                     disabled: isDisabled,
                     ...isSignUp ? passwordRules(passwordMinLength, passwordMaxLength) : {}
                   }),
-                  isSignUp && /* @__PURE__ */ jsxs36(FieldDescription2, {
+                  isSignUp && /* @__PURE__ */ jsxs37(FieldDescription2, {
                     children: [
                       "Use at least ",
                       passwordMinLength,
@@ -6442,23 +6561,23 @@ function AuthForm2({
                   })
                 ]
               }),
-              error && /* @__PURE__ */ jsxs36(Alert2, {
+              error && /* @__PURE__ */ jsxs37(Alert2, {
                 variant: "destructive",
                 children: [
-                  /* @__PURE__ */ jsx57(AlertTitle2, {
+                  /* @__PURE__ */ jsx58(AlertTitle2, {
                     children: "Request failed"
                   }),
-                  /* @__PURE__ */ jsx57(AlertDescription2, {
+                  /* @__PURE__ */ jsx58(AlertDescription2, {
                     children: error
                   })
                 ]
               }),
-              /* @__PURE__ */ jsxs36(Button2, {
+              /* @__PURE__ */ jsxs37(Button2, {
                 type: "submit",
                 disabled,
                 loading: pending,
                 children: [
-                  /* @__PURE__ */ jsx57(SubmitIcon, {
+                  /* @__PURE__ */ jsx58(SubmitIcon, {
                     "aria-hidden": "true",
                     "data-icon": "inline-start"
                   }),
@@ -6470,16 +6589,16 @@ function AuthForm2({
           })
         })
       }),
-      footer && /* @__PURE__ */ jsx57(CardFooter2, {
+      footer && /* @__PURE__ */ jsx58(CardFooter2, {
         children: footer
       })
     ]
   });
 }
 // src/components/NewPasswordForm.tsx
-import { useState as useState12 } from "react";
+import { useState as useState13 } from "react";
 import { CheckIcon as CheckIcon7 } from "lucide-react";
-import { jsx as jsx58, jsxs as jsxs37 } from "react/jsx-runtime";
+import { jsx as jsx59, jsxs as jsxs38 } from "react/jsx-runtime";
 function NewPasswordForm2({
   username,
   requireCurrentPassword = false,
@@ -6492,9 +6611,9 @@ function NewPasswordForm2({
   disabled = false,
   density
 }) {
-  const [pending, setPending] = useState12(false);
-  const [error, setError] = useState12("");
-  const [isMismatched, setIsMismatched] = useState12(false);
+  const [pending, setPending] = useState13(false);
+  const [error, setError] = useState13("");
+  const [isMismatched, setIsMismatched] = useState13(false);
   const formLabel = label ?? (requireCurrentPassword ? "Change password" : "Set password");
   const isBusy = disabled || pending;
   const ids = {
@@ -6534,24 +6653,24 @@ function NewPasswordForm2({
     onChange: () => setIsMismatched(false),
     ...passwordRules(minLength, maxLength)
   };
-  return /* @__PURE__ */ jsx58("form", {
+  return /* @__PURE__ */ jsx59("form", {
     id: idPrefix,
     name: idPrefix,
     method: "post",
     onSubmit: submit,
     "aria-label": formLabel,
     "aria-busy": pending,
-    children: /* @__PURE__ */ jsxs37(FieldGroup2, {
+    children: /* @__PURE__ */ jsxs38(FieldGroup2, {
       density,
       children: [
-        /* @__PURE__ */ jsxs37(Field2, {
+        /* @__PURE__ */ jsxs38(Field2, {
           "data-disabled": isBusy,
           children: [
-            /* @__PURE__ */ jsx58(FieldLabel2, {
+            /* @__PURE__ */ jsx59(FieldLabel2, {
               htmlFor: ids.username,
               children: "Email"
             }),
-            /* @__PURE__ */ jsx58(Input2, {
+            /* @__PURE__ */ jsx59(Input2, {
               id: ids.username,
               name: "username",
               type: "email",
@@ -6562,14 +6681,14 @@ function NewPasswordForm2({
             })
           ]
         }),
-        requireCurrentPassword && /* @__PURE__ */ jsxs37(Field2, {
+        requireCurrentPassword && /* @__PURE__ */ jsxs38(Field2, {
           "data-disabled": isBusy,
           children: [
-            /* @__PURE__ */ jsx58(FieldLabel2, {
+            /* @__PURE__ */ jsx59(FieldLabel2, {
               htmlFor: ids.currentPassword,
               children: "Current password"
             }),
-            /* @__PURE__ */ jsx58(Input2, {
+            /* @__PURE__ */ jsx59(Input2, {
               id: ids.currentPassword,
               name: ids.currentPassword,
               type: "password",
@@ -6579,20 +6698,20 @@ function NewPasswordForm2({
             })
           ]
         }),
-        /* @__PURE__ */ jsxs37(Field2, {
+        /* @__PURE__ */ jsxs38(Field2, {
           "data-disabled": isBusy,
           children: [
-            /* @__PURE__ */ jsx58(FieldLabel2, {
+            /* @__PURE__ */ jsx59(FieldLabel2, {
               htmlFor: ids.password,
               children: "New password"
             }),
-            /* @__PURE__ */ jsx58(Input2, {
+            /* @__PURE__ */ jsx59(Input2, {
               id: ids.password,
               name: ids.password,
               "aria-describedby": ids.hint,
               ...newPasswordProps
             }),
-            /* @__PURE__ */ jsxs37(FieldDescription2, {
+            /* @__PURE__ */ jsxs38(FieldDescription2, {
               id: ids.hint,
               children: [
                 "Use at least ",
@@ -6602,44 +6721,44 @@ function NewPasswordForm2({
             })
           ]
         }),
-        /* @__PURE__ */ jsxs37(Field2, {
+        /* @__PURE__ */ jsxs38(Field2, {
           "data-disabled": isBusy,
           "data-invalid": isMismatched || undefined,
           children: [
-            /* @__PURE__ */ jsx58(FieldLabel2, {
+            /* @__PURE__ */ jsx59(FieldLabel2, {
               htmlFor: ids.confirmation,
               children: "Repeat the password"
             }),
-            /* @__PURE__ */ jsx58(Input2, {
+            /* @__PURE__ */ jsx59(Input2, {
               id: ids.confirmation,
               name: ids.confirmation,
               "aria-invalid": isMismatched || undefined,
               "aria-describedby": isMismatched ? ids.mismatch : undefined,
               ...newPasswordProps
             }),
-            isMismatched && /* @__PURE__ */ jsx58(FieldError2, {
+            isMismatched && /* @__PURE__ */ jsx59(FieldError2, {
               id: ids.mismatch,
               children: "The passwords do not match"
             })
           ]
         }),
-        error && /* @__PURE__ */ jsxs37(Alert2, {
+        error && /* @__PURE__ */ jsxs38(Alert2, {
           variant: "destructive",
           children: [
-            /* @__PURE__ */ jsx58(AlertTitle2, {
+            /* @__PURE__ */ jsx59(AlertTitle2, {
               children: "Request failed"
             }),
-            /* @__PURE__ */ jsx58(AlertDescription2, {
+            /* @__PURE__ */ jsx59(AlertDescription2, {
               children: error
             })
           ]
         }),
-        /* @__PURE__ */ jsxs37(Button2, {
+        /* @__PURE__ */ jsxs38(Button2, {
           type: "submit",
           disabled,
           loading: pending,
           children: [
-            /* @__PURE__ */ jsx58(CheckIcon7, {
+            /* @__PURE__ */ jsx59(CheckIcon7, {
               "aria-hidden": "true",
               "data-icon": "inline-start"
             }),
@@ -6652,7 +6771,7 @@ function NewPasswordForm2({
 }
 // src/components/SettingsSection.tsx
 import { CheckIcon as CheckIcon8, Trash2Icon } from "lucide-react";
-import { jsx as jsx59, jsxs as jsxs38 } from "react/jsx-runtime";
+import { jsx as jsx60, jsxs as jsxs39 } from "react/jsx-runtime";
 function SettingsSection2({
   title,
   description,
@@ -6665,52 +6784,52 @@ function SettingsSection2({
   destructive = false,
   density
 }) {
-  return /* @__PURE__ */ jsx59("form", {
+  return /* @__PURE__ */ jsx60("form", {
     "aria-label": title,
     onSubmit,
     "aria-busy": pending,
-    children: /* @__PURE__ */ jsxs38(Card2, {
+    children: /* @__PURE__ */ jsxs39(Card2, {
       density,
       children: [
-        /* @__PURE__ */ jsxs38(CardHeader2, {
+        /* @__PURE__ */ jsxs39(CardHeader2, {
           children: [
-            /* @__PURE__ */ jsx59(CardTitle2, {
+            /* @__PURE__ */ jsx60(CardTitle2, {
               children: title
             }),
-            description && /* @__PURE__ */ jsx59(CardDescription2, {
+            description && /* @__PURE__ */ jsx60(CardDescription2, {
               children: description
             })
           ]
         }),
-        /* @__PURE__ */ jsx59(CardContent2, {
-          children: /* @__PURE__ */ jsxs38("fieldset", {
+        /* @__PURE__ */ jsx60(CardContent2, {
+          children: /* @__PURE__ */ jsxs39("fieldset", {
             disabled: disabled || pending,
             className: "min-w-0 border-0 p-0",
             children: [
-              /* @__PURE__ */ jsx59("legend", {
+              /* @__PURE__ */ jsx60("legend", {
                 className: "sr-only",
                 children: title
               }),
-              /* @__PURE__ */ jsx59(FieldGroup2, {
+              /* @__PURE__ */ jsx60(FieldGroup2, {
                 children
               })
             ]
           })
         }),
-        /* @__PURE__ */ jsxs38(CardFooter2, {
+        /* @__PURE__ */ jsxs39(CardFooter2, {
           className: "flex flex-wrap items-center justify-between gap-control-gap",
           children: [
             footer,
-            /* @__PURE__ */ jsxs38(Button2, {
+            /* @__PURE__ */ jsxs39(Button2, {
               type: "submit",
               variant: destructive ? "destructive" : "default",
               disabled,
               loading: pending,
               children: [
-                destructive ? /* @__PURE__ */ jsx59(Trash2Icon, {
+                destructive ? /* @__PURE__ */ jsx60(Trash2Icon, {
                   "aria-hidden": "true",
                   "data-icon": "inline-start"
-                }) : /* @__PURE__ */ jsx59(CheckIcon8, {
+                }) : /* @__PURE__ */ jsx60(CheckIcon8, {
                   "aria-hidden": "true",
                   "data-icon": "inline-start"
                 }),
@@ -6724,7 +6843,7 @@ function SettingsSection2({
   });
 }
 // src/components/TagInput.tsx
-import { jsx as jsx60, jsxs as jsxs39 } from "react/jsx-runtime";
+import { jsx as jsx61, jsxs as jsxs40 } from "react/jsx-runtime";
 function TagInput2({
   label,
   options,
@@ -6737,7 +6856,7 @@ function TagInput2({
   density
 }) {
   const anchor = useComboboxAnchor2();
-  return /* @__PURE__ */ jsxs39(Combobox2, {
+  return /* @__PURE__ */ jsxs40(Combobox2, {
     items: options,
     multiple: true,
     value,
@@ -6746,33 +6865,33 @@ function TagInput2({
     disabled,
     name,
     children: [
-      /* @__PURE__ */ jsxs39(ComboboxChips2, {
+      /* @__PURE__ */ jsxs40(ComboboxChips2, {
         ref: anchor,
         density,
         children: [
-          /* @__PURE__ */ jsx60(ComboboxValue2, {
-            children: (values) => values.map((item) => /* @__PURE__ */ jsx60(ComboboxChip2, {
+          /* @__PURE__ */ jsx61(ComboboxValue2, {
+            children: (values) => values.map((item) => /* @__PURE__ */ jsx61(ComboboxChip2, {
               removeLabel: `Remove ${item}`,
               children: item
             }, item))
           }),
-          /* @__PURE__ */ jsx60(ComboboxChipsInput2, {
+          /* @__PURE__ */ jsx61(ComboboxChipsInput2, {
             "aria-label": label,
             placeholder
           })
         ]
       }),
-      /* @__PURE__ */ jsxs39(ComboboxContent2, {
+      /* @__PURE__ */ jsxs40(ComboboxContent2, {
         anchor,
         density,
         children: [
-          /* @__PURE__ */ jsx60(ComboboxEmpty2, {
+          /* @__PURE__ */ jsx61(ComboboxEmpty2, {
             children: "No matching tags."
           }),
-          /* @__PURE__ */ jsx60(ComboboxList2, {
-            children: /* @__PURE__ */ jsx60(ComboboxGroup2, {
-              children: /* @__PURE__ */ jsx60(ComboboxCollection2, {
-                children: (item) => /* @__PURE__ */ jsx60(ComboboxItem2, {
+          /* @__PURE__ */ jsx61(ComboboxList2, {
+            children: /* @__PURE__ */ jsx61(ComboboxGroup2, {
+              children: /* @__PURE__ */ jsx61(ComboboxCollection2, {
+                children: (item) => /* @__PURE__ */ jsx61(ComboboxItem2, {
                   value: item,
                   children: item
                 }, item)
@@ -6785,9 +6904,9 @@ function TagInput2({
   });
 }
 // src/components/FilterChip.tsx
-import { useId as useId11 } from "react";
+import { useId as useId12 } from "react";
 import { XIcon as XIcon5 } from "lucide-react";
-import { jsx as jsx61, jsxs as jsxs40 } from "react/jsx-runtime";
+import { jsx as jsx62, jsxs as jsxs41 } from "react/jsx-runtime";
 function FilterChip2({
   density,
   className,
@@ -6797,8 +6916,8 @@ function FilterChip2({
   onKeyDown,
   ...props
 }) {
-  const labelId = useId11();
-  return /* @__PURE__ */ jsxs40("div", {
+  const labelId = useId12();
+  return /* @__PURE__ */ jsxs41("div", {
     role: "group",
     "aria-labelledby": labelId,
     "data-density": density,
@@ -6814,20 +6933,20 @@ function FilterChip2({
     },
     ...props,
     children: [
-      /* @__PURE__ */ jsx61("span", {
+      /* @__PURE__ */ jsx62("span", {
         id: labelId,
         "data-slot": "filter-chip-label",
         className: "min-w-0 py-1 break-words",
         children
       }),
-      /* @__PURE__ */ jsxs40(Button2, {
+      /* @__PURE__ */ jsxs41(Button2, {
         type: "button",
         variant: "ghost",
         size: "xs",
         "aria-keyshortcuts": "Escape",
         onClick: onClear,
         children: [
-          /* @__PURE__ */ jsx61(XIcon5, {
+          /* @__PURE__ */ jsx62(XIcon5, {
             "aria-hidden": "true",
             "data-icon": "inline-start"
           }),
@@ -6839,7 +6958,7 @@ function FilterChip2({
 }
 // src/components/FilterBar.tsx
 import { XIcon as XIcon6 } from "lucide-react";
-import { jsx as jsx62, jsxs as jsxs41 } from "react/jsx-runtime";
+import { jsx as jsx63, jsxs as jsxs42 } from "react/jsx-runtime";
 function FilterBar2({
   label,
   search,
@@ -6851,26 +6970,26 @@ function FilterBar2({
   disabled,
   density
 }) {
-  return /* @__PURE__ */ jsxs41("fieldset", {
+  return /* @__PURE__ */ jsxs42("fieldset", {
     "aria-label": label,
     disabled,
     "data-density": density,
     className: "@container/filter-bar flex min-w-0 flex-wrap items-center gap-2",
     children: [
-      /* @__PURE__ */ jsx62(SearchField2, {
+      /* @__PURE__ */ jsx63(SearchField2, {
         className: "w-auto min-w-0 grow basis-full @lg/filter-bar:basis-52",
         label: `Search ${label}`,
         placeholder: searchPlaceholder,
         value: search,
         onValueChange: onSearchChange
       }),
-      filters.map((filter) => /* @__PURE__ */ jsx62(OptionSelect2, {
+      filters.map((filter) => /* @__PURE__ */ jsx63(OptionSelect2, {
         "aria-label": filter.label,
         value: value[filter.id] ?? "",
         onValueChange: (next) => onValueChange({ ...value, [filter.id]: next }),
         options: [{ value: "", label: filter.allLabel ?? `All ${filter.label.toLowerCase()}` }, ...filter.options]
       }, filter.id)),
-      /* @__PURE__ */ jsxs41(Button2, {
+      /* @__PURE__ */ jsxs42(Button2, {
         type: "button",
         variant: "ghost",
         disabled: !search && !Object.values(value).some(Boolean),
@@ -6879,7 +6998,7 @@ function FilterBar2({
           onValueChange({});
         },
         children: [
-          /* @__PURE__ */ jsx62(XIcon6, {
+          /* @__PURE__ */ jsx63(XIcon6, {
             "aria-hidden": "true",
             "data-icon": "inline-start"
           }),
@@ -6890,7 +7009,7 @@ function FilterBar2({
   });
 }
 // src/components/BarList.tsx
-import { jsx as jsx63, jsxs as jsxs42 } from "react/jsx-runtime";
+import { jsx as jsx64, jsxs as jsxs43 } from "react/jsx-runtime";
 function BarList2({
   label,
   items,
@@ -6900,14 +7019,14 @@ function BarList2({
   density
 }) {
   const max = fullValue ?? Math.max(1, ...items.map((item) => item.value));
-  return /* @__PURE__ */ jsxs42("section", {
+  return /* @__PURE__ */ jsxs43("section", {
     "aria-label": label,
     "data-density": density,
     children: [
-      /* @__PURE__ */ jsx63("ul", {
+      /* @__PURE__ */ jsx64("ul", {
         className: "grid gap-3",
-        children: items.map((item) => /* @__PURE__ */ jsx63("li", {
-          children: /* @__PURE__ */ jsxs42(Meter2, {
+        children: items.map((item) => /* @__PURE__ */ jsx64("li", {
+          children: /* @__PURE__ */ jsxs43(Meter2, {
             min: 0,
             max,
             value: item.value,
@@ -6915,11 +7034,11 @@ function BarList2({
             format: { maximumFractionDigits: 2 },
             className: "gap-y-1",
             children: [
-              /* @__PURE__ */ jsxs42("div", {
+              /* @__PURE__ */ jsxs43("div", {
                 className: "flex w-full items-center justify-between gap-3 text-sm",
                 children: [
-                  /* @__PURE__ */ jsx63(MeterLabel2, {
-                    children: onItemSelect ? /* @__PURE__ */ jsx63(Button2, {
+                  /* @__PURE__ */ jsx64(MeterLabel2, {
+                    children: onItemSelect ? /* @__PURE__ */ jsx64(Button2, {
                       type: "button",
                       variant: "link",
                       className: "h-auto min-h-6 px-0 py-1 underline",
@@ -6927,19 +7046,19 @@ function BarList2({
                       children: item.label
                     }) : item.label
                   }),
-                  /* @__PURE__ */ jsx63(MeterValue2, {
+                  /* @__PURE__ */ jsx64(MeterValue2, {
                     children: () => valueFormatter(item.value)
                   })
                 ]
               }),
-              /* @__PURE__ */ jsx63(MeterTrack2, {
-                children: /* @__PURE__ */ jsx63(MeterIndicator2, {})
+              /* @__PURE__ */ jsx64(MeterTrack2, {
+                children: /* @__PURE__ */ jsx64(MeterIndicator2, {})
               })
             ]
           })
         }, item.id))
       }),
-      !items.length && /* @__PURE__ */ jsx63("p", {
+      !items.length && /* @__PURE__ */ jsx64("p", {
         role: "status",
         className: "text-sm text-muted-foreground",
         children: "No data available."
@@ -6948,7 +7067,7 @@ function BarList2({
   });
 }
 // src/components/StatusTracker.tsx
-import { jsx as jsx64, jsxs as jsxs43 } from "react/jsx-runtime";
+import { jsx as jsx65, jsxs as jsxs44 } from "react/jsx-runtime";
 var statusClasses = {
   success: "bg-success",
   warning: "bg-warning",
@@ -6956,20 +7075,20 @@ var statusClasses = {
   unknown: "border border-input bg-muted"
 };
 function StatusTracker2({ label, items, onItemSelect, density }) {
-  return /* @__PURE__ */ jsx64(TooltipProvider2, {
-    children: /* @__PURE__ */ jsx64("div", {
+  return /* @__PURE__ */ jsx65(TooltipProvider2, {
+    children: /* @__PURE__ */ jsx65("div", {
       role: "group",
       "aria-label": label,
       "data-density": density,
       className: "flex min-w-0 gap-1",
-      children: items.map((item) => /* @__PURE__ */ jsxs43(Tooltip2, {
+      children: items.map((item) => /* @__PURE__ */ jsxs44(Tooltip2, {
         children: [
-          /* @__PURE__ */ jsx64(TooltipTrigger2, {
+          /* @__PURE__ */ jsx65(TooltipTrigger2, {
             "aria-label": `${item.label}: ${item.status}`,
             onClick: () => onItemSelect?.(item),
             className: cn2("h-8 min-w-2 flex-1 rounded-sm outline-none focus-visible:ring-(length:--focus-line) focus-visible:ring-focus", statusClasses[item.status])
           }),
-          /* @__PURE__ */ jsxs43(TooltipContent2, {
+          /* @__PURE__ */ jsxs44(TooltipContent2, {
             children: [
               item.label,
               ": ",
@@ -6982,7 +7101,7 @@ function StatusTracker2({ label, items, onItemSelect, density }) {
   });
 }
 // src/components/DashboardLayout.tsx
-import { jsx as jsx65, jsxs as jsxs44 } from "react/jsx-runtime";
+import { jsx as jsx66, jsxs as jsxs45 } from "react/jsx-runtime";
 function DashboardLayout2({
   title,
   description,
@@ -6993,27 +7112,27 @@ function DashboardLayout2({
   footer,
   density
 }) {
-  return /* @__PURE__ */ jsxs44("div", {
+  return /* @__PURE__ */ jsxs45("div", {
     "data-density": density,
     "data-scroll": "none",
     className: "grid min-w-0 gap-6",
     children: [
-      /* @__PURE__ */ jsx65(PageHeader2, {
+      /* @__PURE__ */ jsx66(PageHeader2, {
         title,
         description,
         actions
       }),
       filters,
-      stats.length > 0 && /* @__PURE__ */ jsx65("div", {
+      stats.length > 0 && /* @__PURE__ */ jsx66("div", {
         className: "@container min-w-0",
-        children: /* @__PURE__ */ jsx65("div", {
+        children: /* @__PURE__ */ jsx66("div", {
           className: "grid gap-4 @sm:grid-cols-2 @3xl:grid-cols-4",
-          children: stats.map(({ id, ...stat }) => /* @__PURE__ */ jsx65(StatCard2, {
+          children: stats.map(({ id, ...stat }) => /* @__PURE__ */ jsx66(StatCard2, {
             ...stat
           }, id))
         })
       }),
-      /* @__PURE__ */ jsx65("div", {
+      /* @__PURE__ */ jsx66("div", {
         className: "grid min-w-0 gap-4",
         children
       }),
@@ -7023,18 +7142,18 @@ function DashboardLayout2({
 }
 // src/components/BillingUsage.tsx
 import { CreditCardIcon } from "lucide-react";
-import { jsx as jsx66, jsxs as jsxs45 } from "react/jsx-runtime";
+import { jsx as jsx67, jsxs as jsxs46 } from "react/jsx-runtime";
 function BillingUsage2({ plan, price, period, metrics, onManage, pending, density }) {
-  return /* @__PURE__ */ jsxs45(Card2, {
+  return /* @__PURE__ */ jsxs46(Card2, {
     density,
     "aria-label": "Billing and usage",
     children: [
-      /* @__PURE__ */ jsxs45(CardHeader2, {
+      /* @__PURE__ */ jsxs46(CardHeader2, {
         children: [
-          /* @__PURE__ */ jsx66(CardTitle2, {
+          /* @__PURE__ */ jsx67(CardTitle2, {
             children: plan
           }),
-          /* @__PURE__ */ jsxs45(CardDescription2, {
+          /* @__PURE__ */ jsxs46(CardDescription2, {
             children: [
               price,
               " · ",
@@ -7043,38 +7162,38 @@ function BillingUsage2({ plan, price, period, metrics, onManage, pending, densit
           })
         ]
       }),
-      /* @__PURE__ */ jsx66(CardContent2, {
+      /* @__PURE__ */ jsx67(CardContent2, {
         className: "grid gap-4",
-        children: metrics.map((metric) => /* @__PURE__ */ jsxs45(Meter2, {
+        children: metrics.map((metric) => /* @__PURE__ */ jsxs46(Meter2, {
           value: metric.used,
           max: metric.limit,
           "aria-label": metric.label,
           children: [
-            /* @__PURE__ */ jsxs45("div", {
+            /* @__PURE__ */ jsxs46("div", {
               className: "flex w-full items-center justify-between gap-3 text-sm",
               children: [
-                /* @__PURE__ */ jsx66(MeterLabel2, {
+                /* @__PURE__ */ jsx67(MeterLabel2, {
                   children: metric.label
                 }),
-                /* @__PURE__ */ jsx66(MeterValue2, {
+                /* @__PURE__ */ jsx67(MeterValue2, {
                   children: () => `${metric.used.toLocaleString()} / ${metric.limit.toLocaleString()}${metric.unit ? ` ${metric.unit}` : ""}`
                 })
               ]
             }),
-            /* @__PURE__ */ jsx66(MeterTrack2, {
-              children: /* @__PURE__ */ jsx66(MeterIndicator2, {})
+            /* @__PURE__ */ jsx67(MeterTrack2, {
+              children: /* @__PURE__ */ jsx67(MeterIndicator2, {})
             })
           ]
         }, metric.id))
       }),
-      /* @__PURE__ */ jsx66(CardFooter2, {
-        children: /* @__PURE__ */ jsxs45(Button2, {
+      /* @__PURE__ */ jsx67(CardFooter2, {
+        children: /* @__PURE__ */ jsxs46(Button2, {
           type: "button",
           variant: "outline",
           onClick: onManage,
           disabled: pending,
           children: [
-            /* @__PURE__ */ jsx66(CreditCardIcon, {
+            /* @__PURE__ */ jsx67(CreditCardIcon, {
               "aria-hidden": "true",
               "data-icon": "inline-start"
             }),
@@ -7086,7 +7205,7 @@ function BillingUsage2({ plan, price, period, metrics, onManage, pending, densit
   });
 }
 // src/components/RelativeTime.tsx
-import { useEffect as useEffect6, useState as useState13 } from "react";
+import { useEffect as useEffect6, useState as useState14 } from "react";
 
 // src/format/describeRelativeTime.ts
 var SECOND = 1000;
@@ -7134,11 +7253,11 @@ function parseTime(value) {
 }
 
 // src/components/RelativeTime.tsx
-import { jsx as jsx67, Fragment as Fragment11 } from "react/jsx-runtime";
+import { jsx as jsx68, Fragment as Fragment11 } from "react/jsx-runtime";
 var LONGEST_TIMER = 2 ** 31 - 1;
 var formatExactTime = (date) => date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 function useRelativeText({ time, fixedNow, smallestUnit }) {
-  const [currentTime, setCurrentTime] = useState13(Date.now);
+  const [currentTime, setCurrentTime] = useState14(Date.now);
   const { text, changesIn } = describeRelativeTime(time, fixedNow ?? currentTime, smallestUnit);
   useEffect6(() => {
     if (fixedNow !== undefined)
@@ -7150,7 +7269,7 @@ function useRelativeText({ time, fixedNow, smallestUnit }) {
   return text;
 }
 function RelativeTimeText({ time, fixedNow, smallestUnit, ...props }) {
-  return /* @__PURE__ */ jsx67("time", {
+  return /* @__PURE__ */ jsx68("time", {
     "data-slot": "relative-time",
     ...props,
     dateTime: new Date(time).toISOString(),
@@ -7167,10 +7286,10 @@ function RelativeTime2({
 }) {
   const time = parseTime(value);
   if (time === undefined)
-    return /* @__PURE__ */ jsx67(Fragment11, {
+    return /* @__PURE__ */ jsx68(Fragment11, {
       children: fallback
     });
-  return /* @__PURE__ */ jsx67(RelativeTimeText, {
+  return /* @__PURE__ */ jsx68(RelativeTimeText, {
     ...props,
     time,
     fixedNow: parseTime(now),
@@ -7234,8 +7353,8 @@ function formatBytes2(bytes, { system = "decimal" } = {}) {
   return `${(unit === 0 ? wholeNumber : oneDecimal).format(value)} ${units[unit]}`;
 }
 // src/components/SelectionAction.tsx
-import { useLayoutEffect as useLayoutEffect5, useState as useState14 } from "react";
-import { createPortal } from "react-dom";
+import { useLayoutEffect as useLayoutEffect5, useState as useState15 } from "react";
+import { createPortal as createPortal2 } from "react-dom";
 var GAP = 6;
 var MARGIN = 8;
 function clamp(value, low, high) {
@@ -7247,7 +7366,7 @@ function SelectionAction2({
   attributes,
   children
 }) {
-  const [host, setHost] = useState14();
+  const [host, setHost] = useState15();
   useLayoutEffect5(() => {
     const element = anchor.ownerDocument.createElement("div");
     element.dataset.slot = "selection-action";
@@ -7326,6 +7445,6 @@ function SelectionAction2({
     place();
     return () => view.cancelAnimationFrame(frame);
   }, [anchor, host]);
-  return host ? createPortal(children, host) : null;
+  return host ? createPortal2(children, host) : null;
 }
-export { ButtonLink2, FormDialog2, LinkDialog2, Accordion2, AccordionItem2, AccordionTrigger2, AccordionContent2, OptionCardGroup2, OptionCheckboxGroup2, OptionCard2, OptionCheckboxCard2, PageMessage2, ActionBar2, ActionBarRow2, ErrorSummary2, ErrorSummaryItem2, Outline2, OutlineSection2, OutlineItem2, TreeDiagram2, JsonViewer2, DensityProvider2, collectLayoutViolations2, LayoutGuard2, THEME_PRESETS2, ScrollGuard2, ThemeProvider2, useReducedMotion2, ThemeToggle2, Heading2, Stack2, UsageLimitPanel2, AspectRatio2, annotationMarkerVariants2, AnnotationMarker2, FocusTarget2, LoadState2, Avatar2, AvatarImage2, AvatarFallback2, AvatarBadge2, AvatarGroup2, AvatarGroupCount2, Breadcrumb2, BreadcrumbList2, BreadcrumbItem2, BreadcrumbLink2, BreadcrumbPage2, BreadcrumbSeparator2, BreadcrumbEllipsis2, codeBlockVariants2, CodeBlock2, ItemGroup2, ItemSeparator2, Item2, ItemMedia2, ItemContent2, ItemTitle2, ItemDescription2, ItemActions2, ItemLink2, ItemHeader2, ItemFooter2, Pagination2, PaginationContent2, PaginationItem2, PaginationLink2, PaginationPrevious2, PaginationNext2, PaginationEllipsis2, Menubar2, MenubarMenu2, MenubarGroup2, MenubarPortal2, MenubarTrigger2, MenubarContent2, MenubarItem2, MenubarCheckboxItem2, MenubarRadioGroup2, MenubarRadioItem2, MenubarLabel2, MenubarSeparator2, MenubarShortcut2, MenubarSub2, MenubarSubTrigger2, MenubarSubContent2, NavigationMenu2, NavigationMenuList2, NavigationMenuItem2, navigationMenuTriggerStyle2, NavigationMenuTrigger2, NavigationMenuContent2, NavigationMenuPositioner2, NavigationMenuLink2, NavigationMenuIndicator2, toast2, ToastProvider2, ToastPortal2, ToastViewport2, Toast2, ToastContent2, ToastTitle2, ToastDescription2, ToastAction2, ToastClose2, ToastFooter2, ToastToaster2, createToastManager2, useToastManager2, markerVariants2, Marker2, MarkerIcon2, MarkerContent2, MessageGroup2, Message2, MessageAvatar2, MessageContent2, MessageHeader2, MessageFooter2, MessageThread2, MessageThreadSummary2, MessageThreadReplies2, Attachment2, AttachmentMedia2, AttachmentContent2, AttachmentTitle2, AttachmentDescription2, AttachmentActions2, AttachmentAction2, AttachmentTrigger2, AttachmentGroup2, InlineEdit2, StarRating2, ReviewList2, ChoiceTable2, ImagePicker2, ColorSwatch2, ToolbarToggleChip2, Stepper2, StepperList2, StepperTrigger2, StepperIndicator2, StepperContent2, TabBar2, useScrollRestoration2, useScrollViewport2, AppShellDock2, AppShellStickyColumn2, AppShell2, Grid2, GridItem2, Container2, HarnessIcon2, HarnessName2, HighlightedText2, quoteVariants2, Quote2, ReadMore2, SkipLink2, ConnectionStatus2, AudioClipButton2, Fade2, List2, MediaFrame2, WeatherSummary2, WeatherForecast2, pageBarVariants2, PageBar2, PaceMeter2, PageHeader2, PanelHeader3, PageIntro2, WorkspaceSwitcher2, AccountMenu2, StatCard2, AuthForm2, NewPasswordForm2, SettingsSection2, TagInput2, FilterChip2, FilterBar2, BarList2, StatusTracker2, DashboardLayout2, BillingUsage2, RelativeTime2, formatRelativeTime2, formatDuration2, formatBytes2, SelectionAction2 };
+export { ButtonLink2, FormDialog2, LinkDialog2, Accordion2, AccordionItem2, AccordionTrigger2, AccordionContent2, OptionCardGroup2, OptionCheckboxGroup2, OptionCard2, OptionCheckboxCard2, PageMessage2, ActionBar2, ActionBarRow2, ErrorSummary2, ErrorSummaryItem2, Outline2, OutlineSection2, OutlineItem2, TreeDiagram2, JsonViewer2, DensityProvider2, collectLayoutViolations2, LayoutGuard2, THEME_PRESETS2, ScrollGuard2, ThemeProvider2, useReducedMotion2, ThemeToggle2, Heading2, Stack2, UsageLimitPanel2, AspectRatio2, annotationMarkerVariants2, AnnotationMarker2, FocusTarget2, LoadState2, Avatar2, AvatarImage2, AvatarFallback2, AvatarBadge2, AvatarGroup2, AvatarGroupCount2, Breadcrumb2, BreadcrumbList2, BreadcrumbItem2, BreadcrumbLink2, BreadcrumbPage2, BreadcrumbSeparator2, BreadcrumbEllipsis2, codeBlockVariants2, CodeBlock2, ItemGroup2, ItemSeparator2, Item2, ItemMedia2, ItemContent2, ItemTitle2, ItemDescription2, ItemActions2, ItemLink2, ItemHeader2, ItemFooter2, Pagination2, PaginationContent2, PaginationItem2, PaginationLink2, PaginationPrevious2, PaginationNext2, PaginationEllipsis2, Menubar2, MenubarMenu2, MenubarGroup2, MenubarPortal2, MenubarTrigger2, MenubarContent2, MenubarItem2, MenubarCheckboxItem2, MenubarRadioGroup2, MenubarRadioItem2, MenubarLabel2, MenubarSeparator2, MenubarShortcut2, MenubarSub2, MenubarSubTrigger2, MenubarSubContent2, NavigationMenu2, NavigationMenuList2, NavigationMenuItem2, navigationMenuTriggerStyle2, NavigationMenuTrigger2, NavigationMenuContent2, NavigationMenuPositioner2, NavigationMenuLink2, NavigationMenuIndicator2, toast2, ToastProvider2, ToastPortal2, ToastViewport2, Toast2, ToastContent2, ToastTitle2, ToastDescription2, ToastAction2, ToastClose2, ToastFooter2, ToastToaster2, createToastManager2, useToastManager2, markerVariants2, Marker2, MarkerIcon2, MarkerContent2, MessageGroup2, Message2, MessageAvatar2, MessageContent2, MessageHeader2, MessageFooter2, MessageThread2, MessageThreadSummary2, MessageThreadReplies2, Attachment2, AttachmentMedia2, AttachmentContent2, AttachmentTitle2, AttachmentDescription2, AttachmentActions2, AttachmentAction2, AttachmentTrigger2, AttachmentGroup2, InlineEdit2, StarRating2, ReviewList2, ChoiceTable2, ImagePicker2, ColorSwatch2, ToolbarToggleChip2, Stepper2, StepperList2, StepperTrigger2, StepperIndicator2, StepperContent2, TabBar2, useScrollRestoration2, useScrollViewport2, AppShellDock2, AppShellStickyColumn2, AppShell2, Grid2, GridItem2, Container2, HarnessIcon2, HarnessName2, HighlightedText2, quoteVariants2, Quote2, ReadMore2, SkipLink2, ConnectionStatus2, AudioClipButton2, Fade2, List2, MediaFrame2, WeatherSummary2, WeatherForecast2, pageBarVariants2, PageBar2, PaceMeter2, PageHeader2, PanelHeader3, PrintDocument2, PrintSection2, PrintEntry2, PrintNote2, PrintLink2, PageIntro2, WorkspaceSwitcher2, AccountMenu2, StatCard2, AuthForm2, NewPasswordForm2, SettingsSection2, TagInput2, FilterChip2, FilterBar2, BarList2, StatusTracker2, DashboardLayout2, BillingUsage2, RelativeTime2, formatRelativeTime2, formatDuration2, formatBytes2, SelectionAction2 };

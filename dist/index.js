@@ -193,6 +193,11 @@ import {
   PaceMeter2,
   PageHeader2,
   PanelHeader3,
+  PrintDocument2,
+  PrintSection2,
+  PrintEntry2,
+  PrintNote2,
+  PrintLink2,
   PageIntro2,
   WorkspaceSwitcher2,
   AccountMenu2,
@@ -212,7 +217,7 @@ import {
   formatDuration2,
   formatBytes2,
   SelectionAction2
-} from "./chunk-zrz6geeg.js";
+} from "./chunk-4b4knat9.js";
 import {
   useCopy2,
   CopyButton2
@@ -920,6 +925,11 @@ export {
   PopoverTitle2 as PopoverTitle,
   PopoverTrigger2 as PopoverTrigger,
   PortalProvider2 as PortalProvider,
+  PrintDocument2 as PrintDocument,
+  PrintEntry2 as PrintEntry,
+  PrintLink2 as PrintLink,
+  PrintNote2 as PrintNote,
+  PrintSection2 as PrintSection,
   Progress2 as Progress,
   ProgressIndicator2 as ProgressIndicator,
   ProgressLabel2 as ProgressLabel,

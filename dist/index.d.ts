@@ -203,6 +203,8 @@ export { PageHeader } from "./components/PageHeader.js";
 export type { PageHeaderProps } from "./components/PageHeader.js";
 export { PanelHeader } from "./components/PanelHeader.js";
 export type { PanelHeaderProps } from "./components/PanelHeader.js";
+export { PrintDocument, PrintEntry, PrintLink, PrintNote, PrintSection } from "./components/PrintDocument.js";
+export type { IPrintDocumentProps, IPrintEntryProps, IPrintLinkProps } from "./components/PrintDocument.js";
 export { PageIntro } from "./components/PageIntro.js";
 export type { PageIntroHighlight, PageIntroProps } from "./components/PageIntro.js";
 export { WorkspaceSwitcher } from "./components/WorkspaceSwitcher.js";
