@@ -4807,7 +4807,7 @@ function useKeyboardFit(ref, enabled) {
   useEffect5(() => {
     const element = ref.current;
     const viewport = window.visualViewport;
-    if (!enabled || element === null || viewport === null)
+    if (!enabled || !element || !viewport)
       return;
     let shift = 0;
     const reset = () => {
