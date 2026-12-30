@@ -308,25 +308,6 @@ export function GeoMap({
       control.removeAttribution(resolvedAttribution);
     };
   }, [mapReady, resolvedAttribution]);
-  const followedRef = useRef({ selectedId, selectionView });
-  useEffect(() => {
-    const previous = followedRef.current;
-    if (!mapReady || (selectedId === previous.selectedId && selectionView === previous.selectionView)) return;
-    followedRef.current = { selectedId, selectionView };
-    const map = mapRef.current;
-    if (!map) return;
-    const place = mapContentRef.current.validPlaces.find((candidate) => candidate.id === selectedId);
-    if (!place) {
-      if (previous.selectionView === "center" && previous.selectedId) fitRef.current?.();
-      return;
-    }
-    if (selectionView === "center") {
-      const zoom = Math.min(map.getMaxZoom(), Math.max(map.getZoom(), DETAIL_ZOOM));
-      map.setView([place.lat, place.lng], zoom, { animate: !reducedMotion });
-    } else {
-      map.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current, controlsRef.current));
-    }
-  }, [mapReady, selectedId, selectionView, reducedMotion]);
   useEffect(() => {
     const leaflet = leafletRef.current;
     const map = mapRef.current;
@@ -422,6 +403,26 @@ export function GeoMap({
       layer.remove();
     };
   }, [contentSignature, mapReady]);
+  const followedRef = useRef({ selectedId, selectionView });
+  // Runs after the content effect: a place chosen while the map loads needs the first view to move from.
+  useEffect(() => {
+    const previous = followedRef.current;
+    if (!mapReady || (selectedId === previous.selectedId && selectionView === previous.selectionView)) return;
+    followedRef.current = { selectedId, selectionView };
+    const map = mapRef.current;
+    if (!map) return;
+    const place = mapContentRef.current.validPlaces.find((candidate) => candidate.id === selectedId);
+    if (!place) {
+      if (previous.selectionView === "center" && previous.selectedId) fitRef.current?.();
+      return;
+    }
+    if (selectionView === "center") {
+      const zoom = Math.min(map.getMaxZoom(), Math.max(map.getZoom(), DETAIL_ZOOM));
+      map.setView([place.lat, place.lng], zoom, { animate: !reducedMotion });
+    } else {
+      map.panInside([place.lat, place.lng], mapPadding(map, zoomRef.current, controlsRef.current));
+    }
+  }, [mapReady, selectedId, selectionView, reducedMotion]);
   useEffect(() => {
     const leaflet = leafletRef.current;
     if (!leaflet) return;

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { ExpandIcon, MapPinIcon, RefreshCwIcon, XIcon } from "lucide-react";
-import { useState, type ComponentProps, type ReactElement } from "react";
+import { useEffect, useState, type ComponentProps, type ReactElement } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Button } from "../../../../Button.js";
 import { GeoMap, type IGeoMapViewport } from "../../../../assistant-ui/elements/GeoMap.js";
@@ -32,6 +32,13 @@ function ControlledSelectionMap(props: GeoMapHarnessProps): ReactElement {
       <GeoMap {...props} selectedId={selectedId} onSelect={setSelectedId} />
     </div>
   );
+}
+
+function EarlySelectionMap(props: GeoMapHarnessProps): ReactElement {
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  // The map library is still loading at this point.
+  useEffect(() => setSelectedId("paris"), []);
+  return <GeoMap {...props} selectedId={selectedId} />;
 }
 
 /** The first map on a page also loads the map library, which can take seconds on a busy machine. */
@@ -477,6 +484,21 @@ function LinkedMap(props: GeoMapHarnessProps): ReactElement {
 const resetView = fn();
 const reportView = fn<(viewport: IGeoMapViewport) => void>();
 const expandMap = fn();
+
+/** A place chosen before the map has loaded is the one it opens on. */
+export const SelectedWhileLoading: Story = {
+  args: { showPlaces: false, selectionView: "center" },
+  render: (args) => <EarlySelectionMap {...args} />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const region = await waitForMap(canvasElement);
+    await waitFor(() => {
+      const map = region.getBoundingClientRect();
+      const paris = canvas.getByTitle("Paris").getBoundingClientRect();
+      expect(Math.abs(paris.left + paris.width / 2 - (map.left + map.width / 2))).toBeLessThan(3);
+    }, MAP_ZOOM);
+  },
+};
 
 /** A map tied to a list elsewhere: it zooms in on the chosen place, and a button brings the first view back. */
 export const FollowsAndResets: Story = {
