@@ -1917,8 +1917,9 @@ import { jsx as jsx15, jsxs as jsxs12, Fragment as Fragment5 } from "react/jsx-r
 function ThemeMenu2({
   presets = false,
   trigger,
+  label,
   children,
-  "aria-label": label,
+  "aria-label": ariaLabel,
   "data-testid": testId,
   density,
   align = "end",
@@ -1932,14 +1933,20 @@ function ThemeMenu2({
     children: [
       /* @__PURE__ */ jsx15(DropdownMenuTrigger2, {
         "data-testid": testId,
-        "aria-label": label ?? (children === undefined ? "Color theme" : undefined),
+        "aria-label": ariaLabel ?? (children === undefined && label === undefined ? "Color theme" : undefined),
         render: trigger ?? /* @__PURE__ */ jsx15(Button2, {
           variant: "ghost",
-          size: "icon",
+          size: label === undefined ? "icon" : "default",
           density
         }),
-        children: children ?? /* @__PURE__ */ jsx15(Current, {
-          "aria-hidden": "true"
+        children: children ?? /* @__PURE__ */ jsxs12(Fragment5, {
+          children: [
+            /* @__PURE__ */ jsx15(Current, {
+              "aria-hidden": "true",
+              "data-icon": label === undefined ? undefined : "inline-start"
+            }),
+            label
+          ]
         })
       }),
       /* @__PURE__ */ jsxs12(MenuPopup, {

@@ -10,12 +10,11 @@ type ThemeMenuProps = IDensityProps & Pick<MenuPopupProps, "side" | "align" | "s
      * trigger props; leave it unset for a ghost icon button.
      */
     trigger?: ComponentProps<typeof DropdownMenuTrigger>["render"];
-    /**
-     * The trigger's content. Leave it unset for an icon that shows the chosen color mode; pass an icon and a label
-     * for a labelled button.
-     */
+    /** Visible text after the icon of the chosen color mode, for a labelled button. It names the trigger. */
+    label?: string;
+    /** The trigger's whole content, in place of the mode icon and `label`. */
     children?: ReactNode;
-    /** The trigger's accessible name. Defaults to "Color theme" for the icon, and to the visible content when `children` is set. */
+    /** The trigger's accessible name. Defaults to "Color theme" for the bare icon, and to the visible content otherwise. */
     "aria-label"?: string;
     "data-testid"?: string;
 };
@@ -23,6 +22,6 @@ type ThemeMenuProps = IDensityProps & Pick<MenuPopupProps, "side" | "align" | "s
  * Opens a menu that chooses the light, dark or system color theme of the surrounding `ThemeProvider` and, with
  * `presets`, its design preset. The provider saves both choices.
  */
-declare function ThemeMenu({ presets, trigger, children, "aria-label": label, "data-testid": testId, density, align, side, sideOffset, alignOffset, }: ThemeMenuProps): ReactElement;
+declare function ThemeMenu({ presets, trigger, label, children, "aria-label": ariaLabel, "data-testid": testId, density, align, side, sideOffset, alignOffset, }: ThemeMenuProps): ReactElement;
 export { ThemeMenu };
 export type { ThemeMenuProps };

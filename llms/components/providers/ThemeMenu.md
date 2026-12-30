@@ -40,13 +40,14 @@ Selected props defined by the package. Consult the public TypeScript declaration
 
 ```tsx
 {
-  // The trigger's accessible name. Defaults to "Color theme" for the icon, and to the visible content when `children` is set.
+  // The trigger's accessible name. Defaults to "Color theme" for the bare icon, and to the visible content otherwise.
   "aria-label"?: string;
-  // The trigger's content. Leave it unset for an icon that shows the chosen color mode; pass an icon and a label
-  // for a labelled button.
+  // The trigger's whole content, in place of the mode icon and `label`.
   children?: ReactNode;
   "data-testid"?: string;
   density?: Density;
+  // Visible text after the icon of the chosen color mode, for a labelled button. It names the trigger.
+  label?: string;
   // Adds a second group that chooses the design preset from `THEME_PRESETS`.
   presets?: boolean;
   // The element that opens the menu, such as a `Button` or a `SidebarMenuButton`. It receives the menu's
@@ -106,6 +107,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 }
 ```
 
+### Labelled
+
+```tsx
+{
+    args: { label: "Theme", trigger: <Button variant="outline"/> }
+}
+```
+
 ### InSidebar
 
 ```tsx
@@ -114,10 +123,7 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         trigger: <SidebarMenuButton />,
         side: "right",
         align: "end",
-        children: (<>
-        <PaletteIcon />
-        <span>Appearance</span>
-      </>),
+        label: "Appearance",
     },
     render: function Example(args): ReactElement {
         return (<SidebarProvider className="min-h-0 w-64">

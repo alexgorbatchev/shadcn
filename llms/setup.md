@@ -290,20 +290,18 @@ Use `<DensityProvider density="desktop" touchOnMobile>` for 17px base text, 15px
 
 `useTheme()` returns `theme`, `resolvedTheme`, `setTheme`, `preset`, and `setPreset`. Call `setTheme("light")`, `setTheme("dark")`, or `setTheme("system")` from a component inside the provider. `ThemeToggle` is a ready control for it: a light, dark and system choice shown as icons, or as text with `display="label"`; `size`, `layout` and `spacing` work as on `ToggleGroup`.
 
-`ThemeMenu` is the same choice in a dropdown menu, for a header, a sidebar footer or anywhere a three-way control takes too much room. It lists Light, Dark and System as a radio group and, with `presets`, the design presets from `THEME_PRESETS` as a second one; `ThemeProvider` saves both. Its trigger is a ghost icon button that shows the chosen mode. Pass `trigger` to supply your own element, such as a `Button` or a `SidebarMenuButton`, and `children` for what it shows; `side`, `align` (default `end`) and their offsets place the menu, and `density` sets the density of the trigger and the menu.
+`ThemeMenu` is the same choice in a dropdown menu, for a header, a sidebar footer or anywhere a three-way control takes too much room. It lists Light, Dark and System as a radio group and, with `presets`, the design presets from `THEME_PRESETS` as a second one; `ThemeProvider` saves both. Its trigger is a ghost icon button that shows the chosen mode. Pass `trigger` to supply your own element, such as a `Button` or a `SidebarMenuButton`; `label` adds visible text after the mode icon, and `children` replaces the whole content; `side`, `align` (default `end`) and their offsets place the menu, and `density` sets the density of the trigger and the menu.
 
 ```tsx
 import { Button, SidebarMenuButton, ThemeMenu } from "@alexgorbatchev/shadcn";
 import { PaletteIcon } from "lucide-react";
 
 <ThemeMenu presets />;
+<ThemeMenu presets label="Theme" trigger={<Button variant="outline" />} />;
+<ThemeMenu label="Theme" trigger={<SidebarMenuButton />} side="top" align="start" />;
 <ThemeMenu presets trigger={<Button variant="outline" />}>
   <PaletteIcon data-icon="inline-start" />
   Appearance
-</ThemeMenu>;
-<ThemeMenu trigger={<SidebarMenuButton />} side="top" align="start">
-  <PaletteIcon />
-  <span>Theme</span>
 </ThemeMenu>;
 ```
 
