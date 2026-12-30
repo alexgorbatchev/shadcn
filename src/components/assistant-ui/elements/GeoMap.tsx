@@ -161,8 +161,9 @@ const HEAT_LOOK = {
   radius: 18,
   blur: 16,
   // The faintest spot, such as one visit far from anywhere else, stays visible over the tiles.
-  minOpacity: 0.35,
-  gradient: { 0.2: "#6d28d9", 0.45: "#c026d3", 0.65: "#f43f5e", 0.82: "#fb923c", 1: "#fde047" },
+  minOpacity: 0.45,
+  // The light violet start keeps sparse spots visible on near-black dark tiles too.
+  gradient: { 0.2: "#a78bfa", 0.45: "#d946ef", 0.65: "#f43f5e", 0.82: "#fb923c", 1: "#fde047" },
 } as const;
 // The color scale ends at this multiple of the square root of the hottest spot in view, so a hot spot saturates while a
 // spot with a tenth of its weight still shows, rather than the busiest place drowning out every other.
