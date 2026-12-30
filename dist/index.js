@@ -177,6 +177,7 @@ import {
   Grid2,
   GridItem2,
   Container2,
+  GridOverlay2,
   HarnessIcon2,
   HarnessName2,
   HighlightedText2,
@@ -220,7 +221,7 @@ import {
   formatDuration2,
   formatBytes2,
   SelectionAction2
-} from "./chunk-h9jaxd22.js";
+} from "./chunk-j892h593.js";
 import {
   useCopy2,
   CopyButton2
@@ -803,6 +804,7 @@ export {
   FormDialog2 as FormDialog,
   Grid2 as Grid,
   GridItem2 as GridItem,
+  GridOverlay2 as GridOverlay,
   HarnessIcon2 as HarnessIcon,
   HarnessName2 as HarnessName,
   Heading2 as Heading,

@@ -157,6 +157,8 @@ export { Grid, GridItem } from "./components/Grid.js";
 export type { GridProps, GridItemProps } from "./components/Grid.js";
 export { Container } from "./components/Container.js";
 export type { ContainerProps } from "./components/Container.js";
+export { GridOverlay } from "./components/GridOverlay.js";
+export type { GridOverlayProps } from "./components/GridOverlay.js";
 export type { ContainerWidth, GridAlign, GridColumns, GridMinColumnWidth, GridSpan, LayoutBreakpoint, LayoutHeight, LayoutSpacing, ResponsiveValue, StackAlign, StackDirection, StackJustify, } from "./layout/types.js";
 export { Text } from "./components/Text.js";
 export type { TextLines, TextProps, TextSize, TextTone, TextWeight } from "./components/Text.js";
