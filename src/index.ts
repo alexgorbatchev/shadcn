@@ -530,7 +530,6 @@ export { useScrollViewport } from "./hooks/useScrollViewport.js";
 export type {
   AppShellContent,
   AppShellDockProps,
-  AppShellHeaderProps,
   AppShellNavigation,
   AppShellNavigationGroup,
   AppShellNavigationItem,

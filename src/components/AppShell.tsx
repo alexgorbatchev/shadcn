@@ -299,14 +299,12 @@ interface IHeaderSlot {
 }
 const HeaderSlotContext = createContext<IHeaderSlot | null>(null);
 
-type AppShellHeaderProps = Pick<AppShellProps, "children">;
-
 /**
  * Puts a page's own title and actions in the shell's top bar, in place of the shell's `header`, while it is rendered.
  * On a phone this saves the page a second row under the bar. The first child sits at the start of the bar and the last
  * one at its end.
  */
-function AppShellHeader({ children }: AppShellHeaderProps): ReactElement | null {
+function AppShellHeader({ children }: Pick<AppShellProps, "children">): ReactElement | null {
   const slot = useContext(HeaderSlotContext);
   const claim = slot?.claim;
   useLayoutEffect(() => claim?.(), [claim]);
@@ -508,7 +506,6 @@ export { AppShell, AppShellDock, AppShellHeader, AppShellStickyColumn };
 export type {
   AppShellContent,
   AppShellDockProps,
-  AppShellHeaderProps,
   AppShellNavigation,
   AppShellNavigationGroup,
   AppShellNavigationItem,
