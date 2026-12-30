@@ -320,3 +320,69 @@ test.each(combinations)(
     expect(toolbar.ring).toBeLessThan(1.1);
   },
 );
+
+function ResizableThread({ height }: { height: number }): ReactElement {
+  return (
+    <ThemeProvider forcedTheme="dark">
+      <DensityProvider density="touch">
+        <NativeRuntimeFixture
+          fitContent
+          initialMessages={Array.from({ length: 6 }, (_, index) => [
+            { role: "user" as const, content: `Question ${index + 1}` },
+            {
+              role: "assistant" as const,
+              content: `Answer ${index + 1}. ${"The lake loop is flat and shaded. ".repeat(6)}`,
+            },
+          ]).flat()}
+        >
+          <div style={{ height }}>
+            <Thread autoFocus={false} />
+          </div>
+        </NativeRuntimeFixture>
+      </DensityProvider>
+    </ThemeProvider>
+  );
+}
+
+// An on-screen keyboard takes this much from a phone's chat panel.
+test("the latest reply stays above the composer when the panel shrinks and grows back", async () => {
+  await page.viewport(412, 761);
+  const screen = await render(<ResizableThread height={630} />);
+  const viewport = threadViewport(document);
+  const end = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop;
+  await expect.poll(end).toBeLessThanOrEqual(1);
+  await settleScroll(viewport);
+  // Pressing the composer, which opens the keyboard, also ends the phase in which an opening thread follows its end.
+  await screen.getByRole("textbox", { name: "Message input" }).click();
+  await settleScroll(viewport);
+  const reply = screen.getByText(/^Answer 6/).element();
+  const composerTop = () =>
+    screen.getByRole("textbox", { name: "Message input" }).element().getBoundingClientRect().top;
+
+  await screen.rerender(<ResizableThread height={318} />);
+  await expect.poll(() => viewport.clientHeight).toBe(318);
+  await settleScroll(viewport);
+  expect(end()).toBeLessThanOrEqual(1);
+  expect(reply.getBoundingClientRect().bottom).toBeLessThanOrEqual(composerTop());
+
+  await screen.rerender(<ResizableThread height={630} />);
+  await expect.poll(() => viewport.clientHeight).toBe(630);
+  await settleScroll(viewport);
+  expect(end()).toBeLessThanOrEqual(1);
+});
+
+test("a reader above the end keeps their place when the panel shrinks", async () => {
+  await page.viewport(412, 761);
+  const screen = await render(<ResizableThread height={630} />);
+  const viewport = threadViewport(document);
+  await expect.poll(() => viewport.scrollTop).toBeGreaterThan(300);
+  await settleScroll(viewport);
+  await commands.nativeWheel('[data-slot="aui_thread-viewport"]', -300);
+  await settleScroll(viewport);
+  const position = viewport.scrollTop;
+  expect(viewport.scrollHeight - viewport.clientHeight - position).toBeGreaterThan(100);
+  await screen.rerender(<ResizableThread height={318} />);
+  await expect.poll(() => viewport.clientHeight).toBe(318);
+  await settleScroll(viewport);
+  expect(viewport.scrollTop).toBe(position);
+});

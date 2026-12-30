@@ -234,6 +234,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
 
     let previousEnd = 0;
     let previousFooterHeight: number | undefined;
+    let previousHeight = 0;
     // Off-screen messages take an estimated height until they render, so the end moves while a saved thread opens.
     // Follow it until the layout settles, the reader takes over, or a reply starts and anchors its own turn.
     let isOpening = !isEmpty && viewportProps?.scrollToBottomOnInitialize !== false;
@@ -252,16 +253,17 @@ const ThreadRoot: FC<ThreadRootContract> = ({
       const isDocked = viewport.clientHeight - footerHeight >= (isEmpty ? 0 : 52);
       viewport.toggleAttribute("data-composer-docked", isDocked);
       viewport.style.setProperty("--thread-footer-inset", isDocked ? `${footerHeight}px` : "0px");
-      // In a short panel the composer can cover the entire reply on a density change.
-      // Preserve the actual end position only if the reader was already there.
+      // The composer can cover the end of the reply when it grows in a short panel, or when the panel shrinks, as it does
+      // above an on-screen keyboard. Keep the end in view only if the reader was already there; the browser may have
+      // scrolled further down by now to reveal the focused input.
       const end = viewport.scrollHeight - viewport.clientHeight;
+      const composerGrew = short && previousFooterHeight !== undefined && footerHeight !== previousFooterHeight;
+      const panelShrank = viewport.clientHeight < previousHeight;
       if (
-        short &&
+        (composerGrew || panelShrank) &&
         !isEmpty &&
         viewportProps?.autoScroll !== false &&
-        previousFooterHeight !== undefined &&
-        footerHeight !== previousFooterHeight &&
-        Math.abs(viewport.scrollTop - previousEnd) <= 1
+        viewport.scrollTop >= previousEnd - 1
       ) {
         viewport.scrollTop = end;
       }
@@ -272,6 +274,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
       }
       previousEnd = end;
       previousFooterHeight = footerHeight;
+      previousHeight = viewport.clientHeight;
     };
 
     const revealFocus = () => {

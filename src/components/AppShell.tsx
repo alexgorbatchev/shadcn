@@ -33,6 +33,7 @@ import { ScrollArea } from "./ScrollArea.js";
 import { Button } from "./Button.js";
 import { Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "./Sheet.js";
 import { BAR_CLASS_NAME, hasBadge, TAB_CLASS_NAME, TabBadge, TabLink, type TabBarItem } from "./TabBar.js";
+import { useKeyboardFit } from "../hooks/useKeyboardFit.js";
 import { useScrollRestoration } from "../hooks/useScrollRestoration.js";
 import { useScrollViewport } from "../hooks/useScrollViewport.js";
 import { useSidebar } from "../hooks/useSidebar.js";
@@ -62,6 +63,10 @@ type AppShellProps = IDensityProps & {
   header?: ReactNode;
   sidebarFooter?: ReactNode;
   footer?: ReactNode;
+  /**
+   * The shell's height, by default the whole window (`100dvh`). A shell as tall as the window shrinks to the space above
+   * the on-screen keyboard while it is open.
+   */
   height?: CSSProperties["height"];
   defaultSidebarOpen?: boolean;
   label?: string;
@@ -274,6 +279,10 @@ function SidebarNavigation({ groups }: SidebarNavigationProps): ReactElement {
   );
 }
 
+// The heights that fill the browser window. The keyboard covers part of such a shell; a shell of another height belongs to
+// a page that scrolls, where the browser brings the focused field into view on its own.
+const WINDOW_HEIGHTS: ReadonlySet<CSSProperties["height"]> = new Set(["100dvh", "100svh", "100lvh", "100vh"]);
+
 // The docked bar's height, published on the scroll viewport for the columns beside it.
 const DOCK_HEIGHT = "--app-shell-dock-height";
 
@@ -372,10 +381,13 @@ function AppShell({
 }: AppShellProps): ReactElement {
   const groups = groupsOf(navigation);
   const hasTabs = tabs !== undefined;
+  const shellRef = useRef<HTMLDivElement>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+  useKeyboardFit(shellRef, WINDOW_HEIGHTS.has(height));
   useScrollRestoration(scrollAreaRef, content === "scroll" && restoreScroll);
   return (
     <SidebarProvider
+      ref={shellRef}
       density={density}
       defaultOpen={defaultSidebarOpen}
       className="relative min-h-0"

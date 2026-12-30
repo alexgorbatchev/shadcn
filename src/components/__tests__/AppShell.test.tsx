@@ -1,4 +1,4 @@
-import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { afterEach, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { page, userEvent } from "@alexgorbatchev/bun-browser-test/browser";
 import { useEffect, useState, type ReactElement, type ReactNode } from "react";
@@ -380,4 +380,108 @@ test("restoreScroll={false} leaves scroll position untouched across navigations"
   } finally {
     window.history.replaceState(null, "", initialUrl);
   }
+});
+
+// Desktop Chromium has no on-screen keyboard. This stands in for the visual viewport that Android and iOS shrink and pan
+// while the keyboard lies over the page, which keeps its own size.
+class KeyboardViewport extends EventTarget {
+  height = window.innerHeight;
+  offsetTop = 0;
+  scale = 1;
+
+  change(next: Partial<Pick<KeyboardViewport, "height" | "offsetTop" | "scale">>, type: "resize" | "scroll"): void {
+    Object.assign(this, next);
+    this.dispatchEvent(new Event(type));
+  }
+}
+
+function installKeyboardViewport(): KeyboardViewport {
+  const viewport = new KeyboardViewport();
+  Object.defineProperty(window, "visualViewport", { configurable: true, value: viewport });
+  return viewport;
+}
+
+afterEach(() => {
+  // Uncovers the browser's own getter.
+  Reflect.deleteProperty(window, "visualViewport");
+});
+
+function renderChatShell(height?: string | number, before?: ReactNode) {
+  return render(
+    <ThemeProvider forcedTheme="light">
+      {before}
+      <AppShell brand="Acme" header="Workspace" content="fill" height={height} navigation={[]}>
+        <Stack grow>
+          <p>Latest message</p>
+        </Stack>
+        <textarea aria-label="Message" />
+      </AppShell>
+    </ThemeProvider>,
+  );
+}
+
+function shellBox(): DOMRect {
+  const shell = page.getByRole("main", { name: "Application" }).element().closest("[data-slot=sidebar-wrapper]");
+  if (shell === null) throw new Error("The shell has no wrapper");
+  return shell.getBoundingClientRect();
+}
+
+test.each([undefined, "100dvh", "100vh"])(
+  "a shell as tall as the window (%s) fits the space above the on-screen keyboard",
+  async (height) => {
+    await page.viewport(412, 761);
+    const keyboard = installKeyboardViewport();
+    const screen = await renderChatShell(height);
+    const message = screen.getByRole("textbox", { name: "Message" });
+    await expect.element(message).toBeVisible();
+    expect(shellBox().height).toBe(761);
+
+    // The browser shrinks the visible area, then pans down to the focused field.
+    keyboard.change({ height: 449 }, "resize");
+    keyboard.change({ offsetTop: 312 }, "scroll");
+    expect(shellBox().top).toBe(312);
+    expect(shellBox().bottom).toBe(761);
+    expect(screen.getByText("Workspace").element().getBoundingClientRect().top).toBeGreaterThanOrEqual(312);
+    expect(message.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(761);
+
+    keyboard.change({ offsetTop: 0 }, "scroll");
+    expect(shellBox().top).toBe(0);
+    expect(shellBox().bottom).toBe(449);
+    expect(message.element().getBoundingClientRect().bottom).toBeLessThanOrEqual(449);
+
+    keyboard.change({ height: 761 }, "resize");
+    expect(shellBox().top).toBe(0);
+    expect(shellBox().height).toBe(761);
+  },
+);
+
+test("a shell below a banner stays there until the keyboard pans past it", async () => {
+  await page.viewport(412, 761);
+  const keyboard = installKeyboardViewport();
+  await renderChatShell(undefined, <div style={{ height: 40 }}>Banner</div>);
+  keyboard.change({ height: 449 }, "resize");
+  expect(shellBox().top).toBe(40);
+  keyboard.change({ offsetTop: 312 }, "scroll");
+  expect(shellBox().top).toBe(312);
+});
+
+test("pinch zoom, browser toolbars and a shell of its own height leave the shell alone", async () => {
+  await page.viewport(412, 761);
+  const keyboard = installKeyboardViewport();
+  const screen = await renderChatShell();
+  keyboard.change({ height: 761 / 2, scale: 2, offsetTop: 200 }, "resize");
+  expect(shellBox().top).toBe(0);
+  expect(shellBox().height).toBe(761);
+  keyboard.change({ height: 721, scale: 1, offsetTop: 0 }, "resize");
+  expect(shellBox().height).toBe(761);
+  // Zoomed in with the keyboard open, the shell fits above it, and the reader's own panning does not drag it along.
+  keyboard.change({ height: 449 / 2, scale: 2, offsetTop: 100 }, "resize");
+  expect(shellBox().top).toBe(0);
+  expect(shellBox().height).toBe(449);
+  await screen.unmount();
+
+  await renderChatShell(480);
+  keyboard.change({ height: 449, scale: 1, offsetTop: 312 }, "resize");
+  expect(shellBox().top).toBe(0);
+  expect(shellBox().height).toBe(480);
 });
