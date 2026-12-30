@@ -28,6 +28,16 @@ export const fixture_voiceExchange: readonly ThreadMessageLike[] = [
   { role: "assistant", content: "Spoken summary complete.", metadata: { modality: "voice" } },
 ];
 
+const longReply = Array.from({ length: 12 }, (_, line) => `Paragraph ${line + 1} of a long saved reply.`).join("\n\n");
+
+export const fixture_longConversation: readonly ThreadMessageLike[] = Array.from(
+  { length: 12 },
+  (_, turn) => turn + 1,
+).flatMap((turn): ThreadMessageLike[] => [
+  { role: "user", content: `Question ${turn}` },
+  { role: "assistant", content: `${longReply}\n\nEnd of reply ${turn}.` },
+]);
+
 export const fixture_inlineMedia: readonly ThreadMessageLike[] = [
   {
     role: "user",

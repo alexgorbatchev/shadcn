@@ -41,6 +41,7 @@ import {
   type ImageMessagePartComponent,
   type TextMessagePartComponent,
   type ToolCallMessagePartComponent,
+  useAuiEvent,
   useAuiState,
 } from "@assistant-ui/react";
 import {
@@ -157,6 +158,8 @@ export type ThreadProps = {
   emptyComposerPosition?: "center" | "bottom" | undefined;
 };
 const EMPTY_COMPONENTS: ThreadComponents = {};
+// How long the end of an opening thread must hold still before its position is the reader's own.
+const OPENING_SETTLE_MS = 300;
 const ThreadComponentsContext = createContext<ThreadComponents>(EMPTY_COMPONENTS);
 // Startup exposes a loading placeholder thread; treat it as a new chat so
 // the composer mounts centered. Loads after startup keep the docked layout.
@@ -221,6 +224,8 @@ const ThreadRoot: FC<ThreadRootContract> = ({
   const contentRef = useRef<HTMLDivElement>(null);
   const footerRef = useRef<HTMLDivElement>(null);
   const mergedViewportRef = useMergedRefs(viewportRef, viewportProps?.ref);
+  const stopOpeningRef = useRef<() => void>(() => undefined);
+  useAuiEvent("thread.runStart", () => stopOpeningRef.current());
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
     const content = contentRef.current;
@@ -229,6 +234,15 @@ const ThreadRoot: FC<ThreadRootContract> = ({
 
     let previousEnd = 0;
     let previousFooterHeight: number | undefined;
+    // Off-screen messages take an estimated height until they render, so the end moves while a saved thread opens.
+    // Follow it until the layout settles, the reader takes over, or a reply starts and anchors its own turn.
+    let isOpening = !isEmpty && viewportProps?.scrollToBottomOnInitialize !== false;
+    let settled: ReturnType<typeof setTimeout> | undefined;
+    const stopOpening = () => {
+      isOpening = false;
+      clearTimeout(settled);
+    };
+    stopOpeningRef.current = stopOpening;
     const measure = () => {
       // A shallow panel can fit the reply and a single-row composer together.
       const short = viewport.clientHeight <= 160;
@@ -250,6 +264,11 @@ const ThreadRoot: FC<ThreadRootContract> = ({
         Math.abs(viewport.scrollTop - previousEnd) <= 1
       ) {
         viewport.scrollTop = end;
+      }
+      if (isOpening && end !== previousEnd) {
+        viewport.scrollTop = end;
+        clearTimeout(settled);
+        settled = setTimeout(stopOpening, OPENING_SETTLE_MS);
       }
       previousEnd = end;
       previousFooterHeight = footerHeight;
@@ -284,6 +303,7 @@ const ThreadRoot: FC<ThreadRootContract> = ({
       frame = requestAnimationFrame(revealFocus);
     };
     const onScrollGesture = () => {
+      stopOpening();
       trackFocus = false;
       cancelAnimationFrame(frame);
     };
@@ -304,15 +324,18 @@ const ThreadRoot: FC<ThreadRootContract> = ({
     content.addEventListener("focusin", onFocus);
     viewport.addEventListener("wheel", onScrollGesture, { passive: true });
     viewport.addEventListener("pointerdown", onScrollGesture);
+    viewport.addEventListener("keydown", stopOpening);
     return () => {
+      stopOpening();
       cancelAnimationFrame(frame);
       observer.disconnect();
       viewportStyles.disconnect();
       content.removeEventListener("focusin", onFocus);
       viewport.removeEventListener("wheel", onScrollGesture);
       viewport.removeEventListener("pointerdown", onScrollGesture);
+      viewport.removeEventListener("keydown", stopOpening);
     };
-  }, [isEmpty, viewportProps?.autoScroll]);
+  }, [isEmpty, viewportProps?.autoScroll, viewportProps?.scrollToBottomOnInitialize]);
 
   return (
     <ThreadPrimitive.Root

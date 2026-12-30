@@ -17,6 +17,7 @@ import {
   fixture_groupedMessage,
   fixture_toolsBetweenText,
   fixture_inlineMedia,
+  fixture_longConversation,
   fixture_voiceExchange,
   ThreadReasoningFixture,
   ThreadToolsFixture,
@@ -186,6 +187,31 @@ export const SpokenExchange: Story = {
     } finally {
       write.mockRestore();
     }
+  },
+};
+
+export const OpensAtLatestMessage: Story = {
+  render: (args) => (
+    <NativeRuntimeFixture initialMessages={fixture_longConversation}>
+      <Thread {...args} />
+    </NativeRuntimeFixture>
+  ),
+  play: async ({ canvasElement, userEvent }) => {
+    const canvas = within(canvasElement);
+    const viewport = canvasElement.querySelector<HTMLElement>('[data-slot="aui_thread-viewport"]');
+    if (!viewport) throw new Error("The thread has no viewport");
+    const fromEnd = () => viewport.scrollHeight - viewport.clientHeight - viewport.scrollTop;
+    // Off-screen replies gain their real height only as they render, so wait past the last of those changes.
+    await new Promise((resolve) => setTimeout(resolve, 1_000));
+    await expect(viewport.scrollTop).toBeGreaterThan(viewport.clientHeight);
+    await expect(fromEnd()).toBeLessThanOrEqual(1);
+    await expect(canvas.getByText("End of reply 12.")).toBeVisible();
+
+    // Reading back stays where the reader put it, even as earlier replies render.
+    await userEvent.click(canvas.getByText("End of reply 12."));
+    viewport.scrollTop = 0;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    await expect(viewport.scrollTop).toBe(0);
   },
 };
 
