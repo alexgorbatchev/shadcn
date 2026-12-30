@@ -299,7 +299,7 @@ interface IHeaderSlot {
 }
 const HeaderSlotContext = createContext<IHeaderSlot | null>(null);
 
-type AppShellHeaderProps = { children: ReactNode };
+type AppShellHeaderProps = Pick<AppShellProps, "children">;
 
 /**
  * Puts a page's own title and actions in the shell's top bar, in place of the shell's `header`, while it is rendered.
