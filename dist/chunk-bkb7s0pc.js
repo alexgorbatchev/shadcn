@@ -28,19 +28,25 @@ import {
 } from "./chunk-7rgee5rs.js";
 
 // src/components/ActionsMenu.tsx
-import { createContext, use } from "react";
+import { createContext as createContext2, use as use2 } from "react";
 import { EllipsisIcon } from "lucide-react";
 
 // src/components/ContextMenu.tsx
+import { createContext, use, useRef, useState } from "react";
 import { useDirection } from "@base-ui/react/direction-provider";
 import { ContextMenu as ContextMenuPrimitive } from "@base-ui/react/context-menu";
 import { jsx } from "react/jsx-runtime";
+var KeyboardTargetContext = createContext(null);
 function ContextMenu2({ analytics, ...props }) {
   const trackedOnOpenChange = useAnalyticsCallback("ContextMenu", analytics, (open, _details) => ({ name: "ui.open-request", open }), props.onOpenChange);
-  return /* @__PURE__ */ jsx(ContextMenuPrimitive.Root, {
-    "data-slot": "context-menu",
-    ...props,
-    onOpenChange: trackedOnOpenChange
+  const [target, setTarget] = useState(null);
+  return /* @__PURE__ */ jsx(KeyboardTargetContext, {
+    value: { target, setTarget },
+    children: /* @__PURE__ */ jsx(ContextMenuPrimitive.Root, {
+      "data-slot": "context-menu",
+      ...props,
+      onOpenChange: trackedOnOpenChange
+    })
   });
 }
 function ContextMenuPortal2({ container, ref, children, ...props }) {
@@ -57,23 +63,42 @@ function ContextMenuPortal2({ container, ref, children, ...props }) {
     })
   });
 }
-function ContextMenuTrigger2({ density, className, ...props }) {
+function ContextMenuTrigger2({
+  density,
+  className,
+  onContextMenu,
+  onTouchStart,
+  ...props
+}) {
+  const keyboard = use(KeyboardTargetContext);
   return /* @__PURE__ */ jsx(ContextMenuPrimitive.Trigger, {
     "data-density": density,
     "data-slot": "context-menu-trigger",
     className: (state) => cn2("select-none", typeof className === "function" ? className(state) : className),
-    ...props
+    ...props,
+    onContextMenu: (event) => {
+      const { button, pointerType } = event.nativeEvent;
+      const isFromKeyboard = !pointerType && button !== 2;
+      keyboard?.setTarget(isFromKeyboard && event.target instanceof Element ? event.target : null);
+      onContextMenu?.(event);
+    },
+    onTouchStart: (event) => {
+      keyboard?.setTarget(null);
+      onTouchStart?.(event);
+    }
   });
 }
 function ContextMenuContent2({
   density,
   className,
   align = "start",
-  alignOffset = 4,
-  side = "right",
-  sideOffset = 0,
+  alignOffset,
+  side,
+  sideOffset,
   ...props
 }) {
+  const target = use(KeyboardTargetContext)?.target;
+  const positioner = useRef(null);
   const resolvedDensity = useDensity(density);
   const direction = useDirection();
   const highlightSource = useHighlightSource();
@@ -83,10 +108,12 @@ function ContextMenuContent2({
       children: /* @__PURE__ */ jsx(ContextMenuPrimitive.Positioner, {
         dir: direction,
         className: "isolate  outline-none",
+        ref: positioner,
+        ...target && { anchor: target },
         align,
-        alignOffset,
-        side,
-        sideOffset,
+        alignOffset: alignOffset ?? (target ? 0 : 4),
+        side: side ?? (target ? "bottom" : "right"),
+        sideOffset: sideOffset ?? (target ? 4 : 0),
         children: /* @__PURE__ */ jsx(ContextMenuPrimitive.Popup, {
           dir: direction,
           "data-density": resolvedDensity,
@@ -94,6 +121,9 @@ function ContextMenuContent2({
           ...highlightSource,
           "data-scroll": "none",
           className: (state) => cn2("   max-h-(--available-height) min-w-36 origin-(--transform-origin) overflow-x-hidden overflow-y-auto rounded-md bg-popover p-1 text-popover-foreground  border border-frame-edge shadow-frame duration-100 outline-none       data-open:animate-in data-open:fade-in-0  data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none ", typeof className === "function" ? className(state) : className),
+          ...target && {
+            initialFocus: () => positioner.current?.querySelector('[role^="menuitem"]') ?? true
+          },
           ...props
         })
       })
@@ -103,9 +133,9 @@ function ContextMenuContent2({
 
 // src/components/ActionsMenu.tsx
 import { jsx as jsx2, jsxs, Fragment } from "react/jsx-runtime";
-var ActionsMenuContext = createContext(null);
+var ActionsMenuContext = createContext2(null);
 function useActionsMenu() {
-  const context = use(ActionsMenuContext);
+  const context = use2(ActionsMenuContext);
   if (!context)
     throw new Error("ActionsMenu parts require ActionsMenu.");
   return context;
