@@ -1,6 +1,6 @@
 # Timeline
 
-Timeline renders events as an ordered list. Each event has an `id`, a `title`, and optional `time`, `detail`, `meta` (such as badges), `actions` (such as a menu button), and `connector`, an annotation for the segment to the next visible event, such as travel time. `when` marks past, now (announced as the current step), or future progress; omit it for neutral entries. `visibleCount` reveals only the leading events and defaults to all of them. `fullWidth` spans the container instead of the compact card width. On a phone the time sits above the title. The time column is omitted when no visible event has a time. With `onSelect`, an event that has a `selectionLabel` is a toggle covering the whole event, while its own controls keep their action. `selectedId` marks the pressed event, `onFocusedEventChange` reports the one under the pointer or keyboard focus, and `reveal` scrolls an event into view.
+Timeline renders events as an ordered list. Each event has an `id`, a `title`, and optional `time`, `detail`, `meta` (such as badges), `actions` (such as a menu button), and `connector`, an annotation for the segment to the next visible event, such as travel time. `when` marks past, now (announced as the current step), or future progress; omit it for neutral entries. `visibleCount` reveals only the leading events and defaults to all of them. `fullWidth` spans the container instead of the compact card width. On a phone the time sits above the title. The time column is omitted when no visible event has a time. With `onSelect`, an event that has a `selectionLabel` is a toggle covering the whole event, while its own controls keep their action. `selectedId` marks the pressed event, `onFocusedEventChange` reports the one under the pointer or keyboard focus, and `reveal` scrolls an event into view. Inside a `ReorderList`, events whose ids are in the `lists` of the `Reorder` around it get a handle and can be dragged into a new order; other events stay fixed.
 
 Story: @alexgorbatchev/shadcn/components/assistant-ui/elements/data-visualization/Timeline
 Source: src/components/stories/assistant-ui/elements/data-visualization/Timeline.stories.tsx
@@ -10,7 +10,7 @@ Source: src/components/stories/assistant-ui/elements/data-visualization/Timeline
 ## Public imports
 
 ```tsx
-import { Badge, Button } from "@alexgorbatchev/shadcn";
+import { Badge, Button, Reorder, ReorderList } from "@alexgorbatchev/shadcn";
 import { Timeline, type ITimelineReveal } from "@alexgorbatchev/shadcn/assistant-ui/timeline";
 ```
 
@@ -251,5 +251,62 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         visibleCount: 2,
     },
     globals: { theme: "dark" }
+}
+```
+
+### Reorderable
+
+```tsx
+{
+    args: {
+        fullWidth: true,
+        "aria-label": "Saturday",
+        events: [
+            { id: "home", title: "Start", detail: "Home", connector: "8 min walk" },
+            { id: "coffee", time: "10:00", title: "Coffee at the corner café", connector: "12 min walk · 0.8 km" },
+            { id: "museum", time: "11:00", title: "Modern art museum", detail: "2 h" },
+        ],
+    },
+    render: (args) => (<Reorder lists={[
+            {
+                id: "saturday",
+                label: "Saturday",
+                items: [
+                    { id: "coffee", label: "Coffee at the corner café" },
+                    { id: "museum", label: "Modern art museum" },
+                ],
+            },
+        ]} onMove={moveStop}>
+      <ReorderList listId="saturday">
+        <Timeline {...args}/>
+      </ReorderList>
+    </Reorder>)
+}
+```
+
+### SelectableAndReorderable
+
+```tsx
+{
+    args: {
+        ...Reorderable.args,
+        selectedId: "coffee",
+        onSelect: selectStop,
+        events: Reorderable.args?.events?.map((event) => event.id === "home" ? event : { ...event, selectionLabel: `Select ${event.id}` }),
+    },
+    render: (args) => (<Reorder lists={[
+            {
+                id: "saturday",
+                label: "Saturday",
+                items: [
+                    { id: "coffee", label: "Coffee at the corner café" },
+                    { id: "museum", label: "Modern art museum" },
+                ],
+            },
+        ]} onMove={moveStop}>
+      <ReorderList listId="saturday">
+        <Timeline {...args}/>
+      </ReorderList>
+    </Reorder>)
 }
 ```

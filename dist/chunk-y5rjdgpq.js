@@ -1,4 +1,10 @@
 import {
+  ReorderContext,
+  findReorderItem,
+  ReorderHandle2,
+  ReorderItem2
+} from "./chunk-gxj8ktkr.js";
+import {
   AnalyticsButton
 } from "./chunk-5fcqm47c.js";
 import {
@@ -15,7 +21,7 @@ import {
 } from "./chunk-fw9zexth.js";
 
 // src/components/assistant-ui/elements/Timeline.tsx
-import { useEffect, useRef } from "react";
+import { useContext, useEffect, useRef } from "react";
 import { jsx, jsxs } from "react/jsx-runtime";
 var RAISED = "pointer-events-none relative z-1 [&_:is(a,button,input,select,textarea,label,summary,[role=button])]:pointer-events-auto!";
 function Timeline2({
@@ -31,6 +37,8 @@ function Timeline2({
   ...props
 }) {
   const shown = take(events, visibleCount);
+  const reorder = useContext(ReorderContext);
+  const isReorderable = (id) => reorder !== null && findReorderItem(reorder.lists, id) !== undefined;
   const hasTime = shown.some((event) => event.time !== undefined);
   const itemsRef = useRef(new Map);
   const revealedRef = useRef(reveal);
@@ -53,7 +61,9 @@ function Timeline2({
       const isSelectable = onSelect !== undefined && event.selectionLabel !== undefined;
       const isSelected = event.id === selectedId;
       const isHighlighted = event.id === highlightedId;
-      return /* @__PURE__ */ jsxs("li", {
+      return /* @__PURE__ */ jsxs(ReorderItem2, {
+        itemId: event.id,
+        render: /* @__PURE__ */ jsx("li", {}),
         ref: (item) => {
           if (item)
             itemsRef.current.set(event.id, item);
@@ -124,10 +134,15 @@ function Timeline2({
                   })
                 ]
               }),
-              event.actions !== undefined && /* @__PURE__ */ jsx("div", {
+              (event.actions !== undefined || isReorderable(event.id)) && /* @__PURE__ */ jsxs("div", {
                 "data-slot": "timeline-actions",
                 className: "flex shrink-0 items-center gap-control-gap",
-                children: event.actions
+                children: [
+                  /* @__PURE__ */ jsx(ReorderHandle2, {
+                    itemId: event.id
+                  }),
+                  event.actions
+                ]
               })
             ]
           })

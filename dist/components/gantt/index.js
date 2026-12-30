@@ -4,6 +4,9 @@ import {
 import {
   cn2
 } from "../../chunk-sz57pn6b.js";
+import"../../chunk-s691tkj6.js";
+import"../../chunk-311evavt.js";
+import"../../chunk-w325a1hj.js";
 import {
   Tabs2,
   TabsList2,
@@ -13,9 +16,7 @@ import {
   DragSource2,
   DropTarget2,
   Kanban2
-} from "../../chunk-01jjzrk4.js";
-import"../../chunk-311evavt.js";
-import"../../chunk-w325a1hj.js";
+} from "../../chunk-dgzrq2a0.js";
 import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
 import"../../chunk-rjjwytbx.js";

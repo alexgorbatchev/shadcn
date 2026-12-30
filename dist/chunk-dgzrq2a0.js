@@ -8,6 +8,11 @@ import {
   wrapControlText
 } from "./chunk-311evavt.js";
 import {
+  DragDropContext,
+  DragDropSourceContext,
+  useDragSource2
+} from "./chunk-s691tkj6.js";
+import {
   Badge2
 } from "./chunk-w325a1hj.js";
 import {
@@ -82,11 +87,6 @@ function TabsContent2({ density, className, ...props }) {
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
-// src/drag-drop/DragDropContext.ts
-import { createContext } from "react";
-var DragDropContext = createContext(null);
-var DragDropSourceContext = createContext(null);
-
 // src/components/DragDropPreview.tsx
 import { jsx as jsx2, jsxs } from "react/jsx-runtime";
 var overflowCount = new Intl.NumberFormat;
@@ -119,6 +119,8 @@ function DragDropPreview2({ labels, maxItems = 5 }) {
 
 // src/components/DragDropProvider.tsx
 import { jsx as jsx3, jsxs as jsxs2 } from "react/jsx-runtime";
+var PREVIEW_OFFSET = 16;
+var PREVIEW_MARGIN = 8;
 function DragDropProvider2({
   children,
   maxPreviewItems = 5,
@@ -128,6 +130,7 @@ function DragDropProvider2({
   const [over, setOver] = useState(null);
   const preview = useRef(null);
   const end = useCallback(() => {
+    preview.current?.removeAttribute("style");
     setActive(null);
     setOver(null);
   }, []);
@@ -153,8 +156,22 @@ function DragDropProvider2({
   }, []);
   const enter = useCallback((next) => setOver((current) => current?.id === next.id && current.type === next.type && current.isAlt === next.isAlt && current.effect === next.effect && current.announcement === next.announcement ? current : next), []);
   const leave = useCallback((id) => setOver((current) => current?.id === id ? null : current), []);
-  const context = useMemo(() => ({ active, over, start, end, enter, leave }), [active, over, start, end, enter, leave]);
-  const sourceContext = useMemo(() => ({ active, start, end }), [active, start, end]);
+  const movePreview = useCallback((x, y) => {
+    const element = preview.current;
+    if (!element)
+      return;
+    element.style.left = "0px";
+    element.style.top = "0px";
+    const origin = element.getBoundingClientRect();
+    const { clientWidth, clientHeight } = document.documentElement;
+    const left = Math.max(PREVIEW_MARGIN, Math.min(x + PREVIEW_OFFSET, clientWidth - PREVIEW_MARGIN - origin.width));
+    const below = y + PREVIEW_OFFSET;
+    const top = below + origin.height > clientHeight - PREVIEW_MARGIN ? y - PREVIEW_OFFSET - origin.height : below;
+    element.style.left = `${left - origin.left}px`;
+    element.style.top = `${top - origin.top}px`;
+  }, []);
+  const context = useMemo(() => ({ active, over, start, end, enter, leave, movePreview }), [active, over, start, end, enter, leave, movePreview]);
+  const sourceContext = useMemo(() => ({ active, start, end, movePreview }), [active, start, end, movePreview]);
   return /* @__PURE__ */ jsxs2(DragDropContext, {
     value: context,
     children: [
@@ -185,42 +202,6 @@ function DragDropProvider2({
 // src/components/DragSource.tsx
 import { useRender } from "@base-ui/react/use-render";
 import { mergeProps } from "@base-ui/react/merge-props";
-
-// src/hooks/useDragSource.ts
-import { useContext, useId } from "react";
-function useDragSource2({
-  type,
-  data,
-  labels,
-  effectAllowed = "copyMove",
-  disabled = false
-}) {
-  const context = useContext(DragDropSourceContext);
-  if (!context)
-    throw new Error("Drag and drop requires DragDropProvider.");
-  const { active, start, end } = context;
-  const sourceId = useId();
-  return {
-    isDragging: active?.sourceId === sourceId,
-    props: {
-      draggable: !disabled,
-      onDragStart: (event) => {
-        if (event.defaultPrevented)
-          return;
-        event.stopPropagation();
-        const dragged = disabled ? [] : typeof labels === "function" ? labels() : labels;
-        if (dragged.length === 0) {
-          event.preventDefault();
-          return;
-        }
-        start(event, { sourceId, type, data, labels: dragged }, effectAllowed);
-      },
-      onDragEnd: end
-    }
-  };
-}
-
-// src/components/DragSource.tsx
 function DragSource2({
   type,
   data,
@@ -244,12 +225,12 @@ import { useRender as useRender2 } from "@base-ui/react/use-render";
 import { mergeProps as mergeProps2 } from "@base-ui/react/merge-props";
 
 // src/hooks/useDropTarget.ts
-import { useId as useId2, useState as useState2 } from "react";
+import { useId, useState as useState2 } from "react";
 
 // src/hooks/useDragDrop.ts
-import { useContext as useContext2 } from "react";
+import { useContext } from "react";
 function useDragDrop2() {
-  const context = useContext2(DragDropContext);
+  const context = useContext(DragDropContext);
   if (!context)
     throw new Error("Drag and drop requires DragDropProvider.");
   return context;
@@ -266,7 +247,7 @@ function useDropTarget2({
 }) {
   const track = useAnalytics2("DropTarget", analytics);
   const { active, over, enter, leave, end } = useDragDrop2();
-  const id = useId2();
+  const id = useId();
   const [feedback, setFeedback] = useState2(null);
   return {
     feedback,
@@ -348,9 +329,9 @@ function DropTarget2({
 
 // src/components/Kanban.tsx
 import {
-  useContext as useContext3,
+  useContext as useContext2,
   useEffect as useEffect2,
-  useId as useId3,
+  useId as useId2,
   useLayoutEffect,
   useRef as useRef2,
   useState as useState3
@@ -373,7 +354,7 @@ var fillGridClassName = "@3xl:min-h-full";
 var cardClassName = "grid gap-3 rounded-sm border border-input bg-card p-3 text-sm";
 var flashClassName = "data-flash:kanban-flash";
 function useCardDescriptions(describeItem) {
-  const prefix = useId3();
+  const prefix = useId2();
   return (item, key) => {
     const description = describeItem?.(item);
     if (description === undefined || description === null || description === false || description === "")
@@ -539,7 +520,7 @@ function isSamePlace(cards, item, target) {
   return target.beforeId === undefined ? index === cards.length - 1 : cards[index + 1]?.id === target.beforeId;
 }
 function useBoardDrop({ getRefusal, accept, onRefused, onAccepted, onDrop }) {
-  const drag = useContext3(DragDropContext);
+  const drag = useContext2(DragDropContext);
   const target = useDropTarget2({
     accept: [accept],
     canDrop: (dragged) => {
@@ -652,8 +633,8 @@ function Board({
   const cards = columns.map((column) => items.filter((item) => item.columnId === column.id));
   const getDescription = useCardDescriptions(describeItem);
   const tooltips = useCardTooltips();
-  const drag = useContext3(DragDropContext);
-  const boardId = useId3();
+  const drag = useContext2(DragDropContext);
+  const boardId = useId2();
   const type = `application/x-kanban-${boardId.replaceAll(":", "").toLowerCase()}`;
   const [currentId, setCurrentId] = useState3();
   const [refusal, setRefusal] = useState3();
@@ -905,7 +886,7 @@ function Kanban2(props) {
     fill = false,
     moveControls = true
   } = props;
-  const boardId = useId3();
+  const boardId = useId2();
   const getDescription = useCardDescriptions(describeItem);
   if (!onItemsChange)
     return /* @__PURE__ */ jsx4(Board, {
@@ -1053,4 +1034,4 @@ function Kanban2(props) {
   });
 }
 
-export { Tabs2, tabsListVariants2, TabsList2, TabsTrigger2, TabsContent2, DragDropPreview2, DragDropProvider2, useDragSource2, DragSource2, useDragDrop2, useDropTarget2, DropTarget2, Kanban2 };
+export { Tabs2, tabsListVariants2, TabsList2, TabsTrigger2, TabsContent2, DragDropPreview2, DragDropProvider2, DragSource2, useDragDrop2, useDropTarget2, DropTarget2, Kanban2 };

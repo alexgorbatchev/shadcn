@@ -30,7 +30,7 @@ import {
   PaginationPrevious2,
   PaginationNext2,
   PaginationEllipsis2
-} from "../../chunk-eeexg4c9.js";
+} from "../../chunk-hgpv5py9.js";
 import"../../chunk-6c9gcx12.js";
 import"../../chunk-39ym64ta.js";
 import {
@@ -115,7 +115,9 @@ import {
   TabsList2,
   TabsTrigger2,
   TabsContent2
-} from "../../chunk-01jjzrk4.js";
+} from "../../chunk-dgzrq2a0.js";
+import"../../chunk-s691tkj6.js";
+import"../../chunk-gxj8ktkr.js";
 import"../../chunk-1n9ja3gc.js";
 import"../../chunk-7rb1cjs0.js";
 import"../../chunk-fsemjvmp.js";
