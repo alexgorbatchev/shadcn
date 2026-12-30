@@ -3135,7 +3135,7 @@ var package_default = {
     registry: "https://registry.npmjs.org/"
   },
   devDependencies: {
-    "@alexgorbatchev/bun-browser-test": "github:alexgorbatchev/bun-browser-test#a69dcff206394cd2b01009e8d1c1341f792b48b5",
+    "@alexgorbatchev/bun-browser-test": "github:alexgorbatchev/bun-browser-test#95ec74fd14d14abc8bb84744fd58500ebd6ef318",
     "@alexgorbatchev/storybook-test-runner-bun": "1.1.6",
     "@assistant-ui/ai-sdk": "0.0.26",
     "@assistant-ui/generative-ui": "0.0.20",
@@ -3157,11 +3157,10 @@ var package_default = {
     "@json-render/react": "0.24.0",
     "@oxlint/plugins": "1.99.0",
     "@playwright/test": "1.66.1",
-    "@rsbuild/core": "2.3.10",
-    "@rsbuild/plugin-react": "2.1.1",
     "@shadcn/react": "0.3.1",
     "@storybook/addon-a11y": "^11.1.0",
     "@storybook/addon-docs": "^11.1.0",
+    "@storybook/react": "11.1.0",
     "@tailwindcss/postcss": "4.3.5",
     "@tanstack/hotkeys": "1.1.0",
     "@tanstack/react-store": "0.11.4",
@@ -3227,7 +3226,6 @@ var package_default = {
     "remark-gfm": "^4.0.1",
     shiki: "^4.8.2",
     storybook: "^11.1.0",
-    "storybook-react-rsbuild": "4.1.0",
     "strip-ansi": "8.0.0",
     "tailwind-merge": "^3.7.3",
     tailwindcss: "^4.3.5",
@@ -3518,9 +3516,7 @@ async function createWorkspace(directory, templateDirectory) {
         "usehooks-ts": peers["usehooks-ts"]
       },
       devDependencies: {
-        "@rsbuild/core": development["@rsbuild/core"],
-        "@rsbuild/plugin-react": development["@rsbuild/plugin-react"],
-        "@tailwindcss/postcss": development["@tailwindcss/postcss"],
+        "bun-plugin-tailwind": development["bun-plugin-tailwind"],
         tailwindcss: development.tailwindcss,
         "@types/react": development["@types/react"],
         "@types/react-dom": development["@types/react-dom"],
@@ -3551,15 +3547,18 @@ function formatOutput(text, home) {
 // cli/runWorkspace.ts
 async function runWorkspace(directory, action, port) {
   const cwd = resolve2(directory);
-  const rsbuild = resolve2(cwd, "node_modules/@rsbuild/core/bin/rsbuild.js");
-  if (!await Bun.file(resolve2(cwd, "rsbuild.config.ts")).exists()) {
+  const launcher = resolve2(cwd, "workspace.ts");
+  if (!await Bun.file(launcher).exists()) {
+    if (await Bun.file(resolve2(cwd, "rsbuild.config.ts")).exists()) {
+      throw new Error(`This prototype uses the previous workspace template. Create a new workspace and copy your prototype recipes from ${cwd}.`);
+    }
     throw new Error(`No prototype workspace at ${cwd}. Create one with shadcn-prototype workspace create <directory>.`);
   }
-  if (!await Bun.file(rsbuild).exists()) {
+  if (!await Bun.file(resolve2(cwd, "node_modules/bun-plugin-tailwind/package.json")).exists()) {
     throw new Error(`Dependencies are missing in ${cwd}. Run bun install in that directory first.`);
   }
-  const args = action === "build" ? ["build"] : ["dev", "--host", "127.0.0.1", "--port", String(port)];
-  const child = Bun.spawn([process.execPath, rsbuild, ...args], {
+  const args = action === "build" ? ["build"] : ["start", "--port", String(port)];
+  const child = Bun.spawn([process.execPath, launcher, ...args], {
     cwd,
     env: { ...process.env, NODE_ENV: action === "build" ? "production" : "development" },
     stdin: "inherit",
