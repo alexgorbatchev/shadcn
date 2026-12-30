@@ -247,7 +247,7 @@ test.each(densities)(
   },
 );
 
-test("sortable headers show control boundaries and align with the cells below", async () => {
+test("sortable headers have no border and align with the cells below", async () => {
   const screen = await render(
     <Table aria-label="Files">
       <TableHeader>
@@ -269,7 +269,7 @@ test("sortable headers show control boundaries and align with the cells below", 
     </Table>,
   );
   const name = screen.getByRole("button", { name: "Name" }).element();
-  expect(getComputedStyle(name).borderInlineStartWidth).toBe("1px");
+  expect(getComputedStyle(name).borderInlineStartWidth).toBe("0px");
   expect(textBox(name).left).toBeCloseTo(textBox(screen.getByRole("cell", { name: "README.md" }).element()).left, 1);
   const size = screen.getByRole("button", { name: "Size" }).element();
   expect(size.closest("th")?.getAttribute("aria-sort")).toBe("descending");
