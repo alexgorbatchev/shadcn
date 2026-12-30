@@ -9,13 +9,13 @@ Source: src/components/stories/layout/AppShell.stories.tsx
 
 ```tsx
 import { AnalyticsProvider } from "@alexgorbatchev/shadcn/analytics";
-import { AccountMenu, AppShell, AppShellDock, AppShellStickyColumn, Button, Grid, PageHeader, Stack, StatCard, Text, WorkspaceSwitcher } from "@alexgorbatchev/shadcn";
+import { AccountMenu, AppShell, AppShellDock, AppShellHeader, AppShellStickyColumn, Button, Grid, PageHeader, Stack, StatCard, Text, WorkspaceSwitcher } from "@alexgorbatchev/shadcn";
 ```
 
 ## Supporting imports
 
 ```tsx
-import { ActivityIcon, HomeIcon, PlayIcon, SearchIcon, SettingsIcon } from "lucide-react";
+import { ActivityIcon, HomeIcon, MapIcon, PlayIcon, SearchIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
 ```
 
@@ -268,6 +268,31 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {
     args: { topBar: false, header: undefined },
     globals: { viewport: { value: "phone", isRotated: false } }
+}
+```
+
+### PageHeaderOnPhone
+
+```tsx
+{
+    args: {
+        topBar: false,
+        header: <AccountMenu name="Sam Rivera" onAction={fn()}/>,
+        sidebarFooter: <AccountMenu name="Sam Rivera" onAction={fn()}/>,
+        children: (<>
+        <AppShellHeader>
+          <Text weight="semibold" truncate>
+            A lakeside evening with a very long name
+          </Text>
+          <Button variant="outline" size="sm">
+            <MapIcon data-icon="inline-start"/>
+            Plan
+          </Button>
+        </AppShellHeader>
+        <Text>Start with an early dinner by the water.</Text>
+      </>),
+    },
+    globals: { viewport: { value: "phone", isRotated: false }, density: "touch" }
 }
 ```
 

@@ -6,7 +6,7 @@ import {
 } from "../../chunk-sngtcwn2.js";
 import {
   cn2
-} from "../../chunk-sz57pn6b.js";
+} from "../../chunk-0crpymmr.js";
 
 // src/components/image-crop/ImageCrop.tsx
 import { ReactCrop } from "react-image-crop";

@@ -1,6 +1,6 @@
 import"../../chunk-r4m2rwnx.js";
 import"../../chunk-sngtcwn2.js";
-import"../../chunk-sz57pn6b.js";
+import"../../chunk-0crpymmr.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-rjjwytbx.js";
 import"../../chunk-y27kesza.js";
@@ -10,7 +10,7 @@ import {
   TooltipTrigger2,
   TooltipContent2,
   Button2
-} from "../../chunk-n55bgxnb.js";
+} from "../../chunk-9b8pb1x0.js";
 import {
   formatShortcut2,
   foldText,
@@ -28,9 +28,9 @@ import {
   useCommand2,
   ShortcutKeys2,
   ShortcutHint2
-} from "../../chunk-ct1srwqv.js";
-import"../../chunk-0be540y0.js";
-import"../../chunk-39ym64ta.js";
+} from "../../chunk-jfr6eyyd.js";
+import"../../chunk-6zmerw5z.js";
+import"../../chunk-c79b4tq0.js";
 import {
   MenuItem2,
   MenuSub2,
@@ -42,20 +42,20 @@ import {
   MenuEmpty2,
   MenuSeparator2,
   MenuShortcut2
-} from "../../chunk-htfsy15q.js";
-import"../../chunk-fsemjvmp.js";
-import"../../chunk-823emc7r.js";
+} from "../../chunk-ejjzevht.js";
+import"../../chunk-hf8tp1xr.js";
+import"../../chunk-z3wcfch9.js";
 import {
   Text2
-} from "../../chunk-ymjxet4d.js";
+} from "../../chunk-ae9x09s7.js";
 import {
   ConfirmationDialog2
-} from "../../chunk-4exxd904.js";
-import"../../chunk-ytpzqt7t.js";
+} from "../../chunk-18322xcz.js";
+import"../../chunk-h8abahaf.js";
 import {
   ScrollArea2
-} from "../../chunk-1cfsr3k6.js";
-import"../../chunk-57kv1tft.js";
+} from "../../chunk-7wk38yar.js";
+import"../../chunk-zy0f3xeb.js";
 import {
   Dialog2,
   DialogClose2,
@@ -64,27 +64,27 @@ import {
   DialogFooter2,
   DialogTitle2,
   DialogDescription2
-} from "../../chunk-19yk085g.js";
-import"../../chunk-p5gzdj91.js";
-import"../../chunk-ee38q7yp.js";
+} from "../../chunk-b537a5gj.js";
+import"../../chunk-ah9xxbrf.js";
+import"../../chunk-3s49awc5.js";
 import {
   Field2,
   FieldContent2,
   FieldLabel2,
   FieldDescription2
-} from "../../chunk-98vx5kr6.js";
+} from "../../chunk-55283vv2.js";
 import"../../chunk-gthhk560.js";
 import {
   Input2
-} from "../../chunk-egzwdh32.js";
-import"../../chunk-6sf3hmc9.js";
-import"../../chunk-gvm4k787.js";
+} from "../../chunk-psyx0tcy.js";
+import"../../chunk-yesgb9c1.js";
+import"../../chunk-8ntb708w.js";
 import {
   SearchField2
-} from "../../chunk-3wfpjnga.js";
+} from "../../chunk-aetbpadq.js";
 import {
   OptionSelect2
-} from "../../chunk-hn328epw.js";
+} from "../../chunk-t8c4e6ah.js";
 import {
   isCharacterShortcut2,
   isReservedShortcut2,
@@ -95,10 +95,10 @@ import {
   DescriptionListItem2,
   DescriptionTerm2,
   DescriptionDetails2
-} from "../../chunk-kbnp0a1p.js";
+} from "../../chunk-fm0a3sk6.js";
 import {
   Switch2
-} from "../../chunk-dzxfzpmc.js";
+} from "../../chunk-1ndzncnd.js";
 import"../../chunk-7rgee5rs.js";
 
 // src/components/shortcuts/CommandButton.tsx

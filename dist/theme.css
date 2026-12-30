@@ -87,6 +87,7 @@
   --spacing-panel-sm: var(--ag-panel-padding-sm);
   --spacing-field-gap: var(--ag-field-gap);
   --spacing-section: var(--ag-section-gap);
+  --spacing-turn: var(--ag-turn-gap);
   --shadow-frame: 0 0 0 1px var(--frame-halo), var(--ag-shadow);
 }
 
@@ -166,6 +167,7 @@
     --ag-panel-padding-sm: 12px;
     --ag-field-gap: 20px;
     --ag-section-gap: 32px;
+    --ag-turn-gap: 24px;
     /* A list row never shrinks below one carrying a 16px icon, so a trimmed text-only label keeps the same row
        height as its icon-bearing neighbours. */
     --ag-item-min-h: 24px;
@@ -1075,6 +1077,7 @@
     --ag-panel-padding-sm: 12px;
     --ag-field-gap: 20px;
     --ag-section-gap: 32px;
+    --ag-turn-gap: 24px;
     /* A list row never shrinks below one carrying a 16px icon, so a trimmed text-only label keeps the same row
        height as its icon-bearing neighbours. */
     --ag-item-min-h: 24px;
@@ -1106,6 +1109,7 @@
     --ag-panel-padding-sm: 6px;
     --ag-field-gap: 14px;
     --ag-section-gap: 16px;
+    --ag-turn-gap: 24px;
     /* A list row never shrinks below one carrying a 16px icon, so a trimmed text-only label keeps the same row
        height as its icon-bearing neighbours. */
     --ag-item-min-h: 24px;
@@ -1137,9 +1141,12 @@
     --ag-panel-padding-sm: 8px;
     --ag-field-gap: 16px;
     --ag-section-gap: 24px;
+    --ag-turn-gap: 24px;
     --ag-item-min-h: var(--ag-control-h);
   }
 
+  /* Phones are short of space, not of precision: controls and text stay large, and the room between them is small. The
+     control gap stays at 8px so the 44px tap areas of neighbouring 38px controls never meet. */
   [data-density="touch"] {
     --ag-text-xs: 12px;
     --ag-control-text: 14px;
@@ -1147,13 +1154,13 @@
     --ag-heading: 20px;
     --ag-leading: 1.5;
     --ag-cell-leading: 1.5;
-    --ag-cell-x: 12px;
+    --ag-cell-x: 10px;
     --ag-target-min: 44px;
     --ag-target-min-width: var(--ag-target-min);
     --ag-target-basis: auto;
     --ag-control-h: 38px;
     --ag-slider-thumb: 24px;
-    --ag-control-x: 18px;
+    --ag-control-x: 14px;
     --ag-control-y: 8px;
     --ag-switch-w: 40px;
     --ag-switch-h: 24px;
@@ -1162,10 +1169,11 @@
     --ag-control-gap: 8px;
     --ag-tag-h: 22px;
     --ag-tag-x: 6px;
-    --ag-panel-padding: 16px;
-    --ag-panel-padding-sm: 12px;
-    --ag-field-gap: 20px;
-    --ag-section-gap: 32px;
+    --ag-panel-padding: 12px;
+    --ag-panel-padding-sm: 8px;
+    --ag-field-gap: 14px;
+    --ag-section-gap: 20px;
+    --ag-turn-gap: 14px;
     --ag-item-min-h: var(--ag-target-min);
   }
 

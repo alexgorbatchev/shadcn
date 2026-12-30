@@ -57,6 +57,12 @@ type AppShellProps = IDensityProps & {
      */
     restoreScroll?: boolean;
 };
+/**
+ * Puts a page's own title and actions in the shell's top bar, in place of the shell's `header`, while it is rendered.
+ * On a phone this saves the page a second row under the bar. The first child sits at the start of the bar and the last
+ * one at its end.
+ */
+declare function AppShellHeader({ children }: Pick<AppShellProps, "children">): ReactElement | null;
 type AppShellDockProps = Omit<ComponentProps<"section">, "className" | "style">;
 /**
  * A bar the page docks on the bottom edge of the scrolling content area, such as a media player: it rests there when the
@@ -73,5 +79,5 @@ type AppShellStickyColumnProps = Omit<ComponentProps<"div">, "className" | "styl
  */
 declare function AppShellStickyColumn({ children, ref, ...props }: AppShellStickyColumnProps): ReactElement;
 declare function AppShell({ navigation, brand, children, header, sidebarFooter, footer, height, defaultSidebarOpen, label, content, topBar, tabs, moreLabel, moreContent, restoreScroll, density, }: AppShellProps): ReactElement;
-export { AppShell, AppShellDock, AppShellStickyColumn };
+export { AppShell, AppShellDock, AppShellHeader, AppShellStickyColumn };
 export type { AppShellContent, AppShellDockProps, AppShellNavigation, AppShellNavigationGroup, AppShellNavigationItem, AppShellProps, AppShellStickyColumnProps, };

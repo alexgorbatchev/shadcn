@@ -1,11 +1,11 @@
-import"../../../chunk-sz57pn6b.js";
-import"../../../chunk-fsemjvmp.js";
+import"../../../chunk-0crpymmr.js";
+import"../../../chunk-hf8tp1xr.js";
 import {
   QuoteBlockRoot2,
   QuoteBlockIcon2,
   QuoteBlockText2,
   QuoteBlock2
-} from "../../../chunk-nfc567q6.js";
+} from "../../../chunk-g5xpdtcy.js";
 export {
   QuoteBlock2 as QuoteBlock,
   QuoteBlockIcon2 as QuoteBlockIcon,

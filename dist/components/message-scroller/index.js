@@ -7,14 +7,14 @@ import {
 } from "../../chunk-z1fy613d.js";
 import {
   cn2
-} from "../../chunk-sz57pn6b.js";
+} from "../../chunk-0crpymmr.js";
 import"../../chunk-311evavt.js";
 import"../../chunk-rjjwytbx.js";
 import"../../chunk-y27kesza.js";
 import"../../chunk-jpvw9xqy.js";
 import {
   Button2
-} from "../../chunk-n55bgxnb.js";
+} from "../../chunk-9b8pb1x0.js";
 import {
   useAnalyticsCallback
 } from "../../chunk-7rgee5rs.js";
@@ -542,7 +542,7 @@ function MessageScrollerContent({ density, className, ...props }) {
   return /* @__PURE__ */ jsx2(er.Content, {
     "data-slot": "message-scroller-content",
     "data-density": density,
-    className: cn2("flex h-max min-h-full flex-col gap-6", className),
+    className: cn2("flex h-max min-h-full flex-col gap-turn", className),
     ...props
   });
 }
