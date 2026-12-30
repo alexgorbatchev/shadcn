@@ -40,13 +40,14 @@ Selected props defined by the package. Consult the public TypeScript declaration
 
 ```tsx
 {
+  analytics?: false | IAnalyticsOptions;
   // The trigger's accessible name. Defaults to "Color theme" for the bare icon, and to the visible content otherwise.
   "aria-label"?: string;
   // The trigger's whole content, in place of the mode icon and `label`.
   children?: ReactNode;
   "data-testid"?: string;
   density?: Density;
-  // Visible content after the icon of the chosen color mode, for a labelled button, usually text. It names the trigger.
+  // Visible content after the icon of the chosen color mode, for a labelled button, usually text. It names the trigger. Plain text also pads the icon as a leading icon; any other content, such as one that hides on a phone, leaves the button's padding even.
   label?: ReactNode;
   // Adds a second group that chooses the design preset from `THEME_PRESETS`.
   presets?: boolean;

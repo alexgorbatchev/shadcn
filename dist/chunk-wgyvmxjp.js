@@ -1914,6 +1914,11 @@ function ThemeToggle2({
 }
 // src/components/ThemeMenu.tsx
 import { jsx as jsx15, jsxs as jsxs12, Fragment as Fragment5 } from "react/jsx-runtime";
+function named(analytics, suffix) {
+  if (!analytics)
+    return analytics;
+  return { ...analytics, id: analytics.id === undefined ? undefined : `${analytics.id}.${suffix}` };
+}
 function ThemeMenu2({
   presets = false,
   trigger,
@@ -1922,6 +1927,7 @@ function ThemeMenu2({
   "aria-label": ariaLabel,
   "data-testid": testId,
   density,
+  analytics,
   align = "end",
   side,
   sideOffset,
@@ -1930,6 +1936,7 @@ function ThemeMenu2({
   const { theme, setTheme, preset, setPreset } = useTheme2();
   const Current = THEME_MODE_CHOICES.find(({ mode }) => mode === theme)?.Icon ?? THEME_MODE_CHOICES[0].Icon;
   return /* @__PURE__ */ jsxs12(DropdownMenu2, {
+    analytics: named(analytics, "open"),
     children: [
       /* @__PURE__ */ jsx15(DropdownMenuTrigger2, {
         "data-testid": testId,
@@ -1937,13 +1944,14 @@ function ThemeMenu2({
         render: trigger ?? /* @__PURE__ */ jsx15(Button2, {
           variant: "ghost",
           size: label === undefined ? "icon" : "default",
-          density
+          density,
+          analytics: false
         }),
         children: children ?? /* @__PURE__ */ jsxs12(Fragment5, {
           children: [
             /* @__PURE__ */ jsx15(Current, {
               "aria-hidden": "true",
-              "data-icon": label === undefined ? undefined : "inline-start"
+              "data-icon": typeof label === "string" ? "inline-start" : undefined
             }),
             label
           ]
@@ -1962,6 +1970,7 @@ function ThemeMenu2({
                 children: "Color theme"
               }),
               /* @__PURE__ */ jsx15(MenuRadioGroup2, {
+                analytics: named(analytics, "mode"),
                 value: theme,
                 onValueChange: (value) => {
                   const choice = THEME_MODE_CHOICES.find(({ mode }) => mode === value);
@@ -1989,6 +1998,7 @@ function ThemeMenu2({
                     children: "Design"
                   }),
                   /* @__PURE__ */ jsx15(MenuRadioGroup2, {
+                    analytics: named(analytics, "preset"),
                     value: preset,
                     onValueChange: (value) => {
                       const choice = THEME_PRESETS2.find((option) => option.value === value);
