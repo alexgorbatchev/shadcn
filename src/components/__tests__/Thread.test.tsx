@@ -14,6 +14,7 @@ import {
   ThreadToolsFixture,
 } from "../stories/assistant-ui/native/fixtures/thread";
 import { NativeTaskFixture } from "../stories/assistant-ui/native/fixtures/nz/NativeTaskFixture";
+import { Text } from "../Text";
 import { ThemeProvider } from "../ThemeProvider";
 import "../../../.storybook/preview.css";
 
@@ -506,4 +507,26 @@ test("a working reply shows one sign of progress: the running tool, or a dot bet
   reply.resolve();
   await expect.element(screen.getByText("Start at the lake.")).toBeVisible();
   await expect.poll(() => dot()).toBeNull();
+});
+
+test("an app can set the text of a reply larger than the text around it", async () => {
+  const AssistantText = (): ReactElement => <MarkdownText size="base" />;
+  const UserText = ({ text }: { text: string }): ReactElement => <Text>{text}</Text>;
+  const screen = await render(
+    <ThemeProvider forcedTheme="dark">
+      <NativeRuntimeFixture
+        initialMessages={[
+          { role: "user", content: "Which lake?" },
+          { role: "assistant", content: "Start at the lake." },
+        ]}
+      >
+        <div style={{ height: 400, width: 400 }}>
+          <Thread autoFocus={false} components={{ AssistantText, UserText }} />
+        </div>
+      </NativeRuntimeFixture>
+    </ThemeProvider>,
+  );
+  const sizeOf = (text: string): string => getComputedStyle(screen.getByText(text).element()).fontSize;
+  await expect.element(screen.getByText("Start at the lake.")).toBeVisible();
+  expect(sizeOf("Start at the lake.")).toBe(sizeOf("Which lake?"));
 });

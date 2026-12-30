@@ -12,6 +12,7 @@ import type { TextMessagePartProps } from "@assistant-ui/react";
 import { CopyButton } from "../../CopyButton.js";
 import { cn } from "../../../utils/cn.js";
 import { MarkdownLinkContext, type MarkdownLinkHandler } from "./MarkdownLinkContext.js";
+type MarkdownTextSize = "sm" | "base";
 interface IMarkdownTextProps extends Partial<TextMessagePartProps> {
   components?: Parameters<typeof memoizeMarkdownComponents>[0];
   componentsByLanguage?: MarkdownTextPrimitiveProps["componentsByLanguage"];
@@ -19,12 +20,15 @@ interface IMarkdownTextProps extends Partial<TextMessagePartProps> {
   preprocess?: MarkdownTextPrimitiveProps["preprocess"];
   /** Runs when a link is followed. Call `event.preventDefault()` for a link the app handles itself. */
   onLinkClick?: MarkdownLinkHandler | undefined;
+  /** Size of the running text: `sm` (the default) beside dense content, or `base` where the text is what people came for. */
+  size?: MarkdownTextSize;
 }
 export function MarkdownText({
   components,
   componentsByLanguage,
   preprocess,
   onLinkClick,
+  size = "sm",
 }: IMarkdownTextProps): JSX.Element {
   const markdownComponents = useMemo(() => {
     if (!components) return defaultComponents;
@@ -37,7 +41,7 @@ export function MarkdownText({
     <MarkdownLinkContext.Provider value={onLinkClick}>
       <MarkdownTextPrimitive
         remarkPlugins={[remarkGfm]}
-        containerComponent={MarkdownTextContainer}
+        containerComponent={size === "base" ? BaseMarkdownTextContainer : MarkdownTextContainer}
         components={markdownComponents}
         componentsByLanguage={componentsByLanguage}
         {...(preprocess ? { preprocess } : {})}
@@ -48,6 +52,9 @@ export function MarkdownText({
 }
 export function MarkdownTextContainer(props: MarkdownTextContainerProps): JSX.Element {
   return <div {...props} data-testid="MarkdownTextContainer" className="aui-md text-sm" />;
+}
+function BaseMarkdownTextContainer(props: MarkdownTextContainerProps): JSX.Element {
+  return <div {...props} data-testid="MarkdownTextContainer" className="aui-md text-base" />;
 }
 type MarkdownTextContainerProps = Omit<ComponentProps<"div">, "className" | "style">;
 export function MarkdownTextCodeHeader({ language, code }: CodeHeaderProps): JSX.Element {
