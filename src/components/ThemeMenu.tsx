@@ -26,7 +26,7 @@ type ThemeMenuProps = IDensityProps &
      * trigger props; leave it unset for a ghost icon button.
      */
     trigger?: ComponentProps<typeof DropdownMenuTrigger>["render"];
-    /** Visible content after the icon of the chosen color mode, for a labelled button, usually text. It names the trigger. */
+    /** Visible content after the icon of the chosen color mode, for a labelled button, usually text. It names the trigger. Plain text also pads the icon as a leading icon; any other content, such as one that hides on a phone, leaves the button's padding even. */
     label?: ReactNode;
     /** The trigger's whole content, in place of the mode icon and `label`. */
     children?: ReactNode;
@@ -63,7 +63,7 @@ function ThemeMenu({
       >
         {children ?? (
           <>
-            <Current aria-hidden="true" data-icon={label === undefined ? undefined : "inline-start"} />
+            <Current aria-hidden="true" data-icon={typeof label === "string" ? "inline-start" : undefined} />
             {label}
           </>
         )}
