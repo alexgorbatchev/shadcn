@@ -663,8 +663,12 @@ export const Heat: Story = {
       await expect(region).toHaveAttribute("data-heat", "hidden");
     }, MAP_ZOOM);
     await expect(await canvas.findByTitle("Paris")).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Zoom out" }));
-    await waitFor(() => expect(region).toHaveAttribute("data-heat", "shown"), MAP_ZOOM);
+    // Zooming in above can click again while the map still animates, so one step back out may not be enough.
+    const zoomOut = canvas.getByRole("button", { name: "Zoom out" });
+    await waitFor(async () => {
+      if (region.getAttribute("data-heat") === "hidden") await userEvent.click(zoomOut);
+      await expect(region).toHaveAttribute("data-heat", "shown");
+    }, MAP_ZOOM);
     await waitFor(() => expect(canvas.queryByTitle("Paris")).not.toBeInTheDocument());
   },
 };
