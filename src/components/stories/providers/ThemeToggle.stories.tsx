@@ -1,11 +1,9 @@
 import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { expect, within } from "storybook/test";
-import { useState, type ReactElement } from "react";
-import { ThemeProvider } from "../../ThemeProvider";
+import type { ReactElement } from "react";
 import { ThemeToggle } from "../../ThemeToggle";
 import { Text } from "../../Text";
 import { useTheme } from "../../../hooks/useTheme";
-import type { ThemeMode } from "../../../theme/types";
 
 function ThemeStatus(): ReactElement {
   const { theme } = useTheme();
@@ -20,16 +18,16 @@ const meta: Meta<typeof ThemeToggle> = {
   title: "@alexgorbatchev/shadcn/components/providers/ThemeToggle",
   component: ThemeToggle,
   tags: ["autodocs", "test"],
-  parameters: { docs: { story: { inline: false, iframeHeight: 120 } } },
+  parameters: {
+    docs: { story: { inline: false, iframeHeight: 120 } },
+    persistTheme: "mode",
+  },
   render: function Example(args): ReactElement {
-    const [theme, setTheme] = useState<ThemeMode>("dark");
     return (
-      <ThemeProvider controlledTheme={{ theme, setTheme }}>
-        <div className="flex w-80 flex-col gap-3">
-          <ThemeToggle {...args} />
-          <ThemeStatus />
-        </div>
-      </ThemeProvider>
+      <div className="flex w-80 flex-col gap-3">
+        <ThemeToggle {...args} />
+        <ThemeStatus />
+      </div>
     );
   },
 };

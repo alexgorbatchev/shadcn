@@ -1,6 +1,7 @@
 import { INTERNAL_DEFAULT_PROJECT_ANNOTATIONS, type Preview } from "storybook-react-rsbuild";
 import { isValidElement } from "react";
 import { ThemeRootContext } from "../src/theme/ThemeContext";
+import type { IThemeProviderProps } from "../src/components/ThemeProvider";
 import { PreviewFrame } from "./PreviewFrame";
 import { DocsCodeBlock } from "./components/DocsCodeBlock";
 import { DocsControls } from "./components/DocsControls";
@@ -143,30 +144,43 @@ const preview: Preview = {
     },
   },
   decorators: [
-    (Story, context) => (
-      <ThemeRootContext.Provider value={context.viewMode === "docs" ? context.canvasElement : null}>
-        <PreviewFrame
-          embedded={isEmbedded()}
-          wide={context.tags.includes("landing") || context.tags.includes("wide")}
-          preset={THEME_PRESETS.find(({ value }) => value === context.globals.preset)?.value}
-          focusRing={context.globals.focusRing === "bold" ? "bold" : "quiet"}
-          theme={context.globals.theme === "light" ? "light" : context.globals.theme === "system" ? "system" : "dark"}
-          density={
-            context.globals.density === "compact" || context.globals.density === "touch"
-              ? context.globals.density
-              : "comfortable"
-          }
-        >
-          {context.viewMode === "docs" ? (
-            <PortalProvider container={context.canvasElement}>
+    (Story, context) => {
+      const preset = THEME_PRESETS.find(({ value }) => value === context.globals.preset)?.value ?? DEFAULT_THEME_PRESET;
+      const forcedTheme =
+        context.globals.theme === "system" ? undefined : context.globals.theme === "light" ? "light" : "dark";
+      const savesPreset = context.parameters.persistTheme === "preset";
+      const savesMode = context.parameters.persistTheme === "mode";
+      const theme: Omit<IThemeProviderProps, "children"> = {
+        preset: savesPreset ? undefined : preset,
+        defaultPreset: preset,
+        forcedTheme: savesMode ? undefined : forcedTheme,
+        defaultTheme: savesMode ? "dark" : "system",
+        focusRing: context.globals.focusRing === "bold" ? "bold" : "quiet",
+        storageKey: savesPreset || savesMode ? context.id : "shadcn-alexgorbatchev-preview",
+      };
+      return (
+        <ThemeRootContext.Provider value={context.viewMode === "docs" ? context.canvasElement : null}>
+          <PreviewFrame
+            embedded={isEmbedded()}
+            wide={context.tags.includes("landing") || context.tags.includes("wide")}
+            theme={theme}
+            density={
+              context.globals.density === "compact" || context.globals.density === "touch"
+                ? context.globals.density
+                : "comfortable"
+            }
+          >
+            {context.viewMode === "docs" ? (
+              <PortalProvider container={context.canvasElement}>
+                <Story />
+              </PortalProvider>
+            ) : (
               <Story />
-            </PortalProvider>
-          ) : (
-            <Story />
-          )}
-        </PreviewFrame>
-      </ThemeRootContext.Provider>
-    ),
+            )}
+          </PreviewFrame>
+        </ThemeRootContext.Provider>
+      );
+    },
   ],
 };
 

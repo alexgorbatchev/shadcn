@@ -335,6 +335,25 @@ test("the showcase changes the real chart, controls, date and palette and fits a
   });
 }, 30_000);
 
+test("embedded theme controls restore their selections and the rendered palette after reload", async () => {
+  const story = "storybook/iframe.html?viewMode=story&embed=true&id=alexgorbatchev-shadcn-components-providers-";
+  await check(story + "themeprovider--preset-picker", async (page) => {
+    const picker = page.getByRole("combobox", { name: "Theme" });
+    await picker.getByText("Tokyo Night").waitFor();
+    await picker.click();
+    await page.getByRole("option", { name: "Nord" }).click();
+    await page.reload();
+    await picker.getByText("Nord").waitFor();
+    await page.locator('html[data-theme-preset="nord"]').waitFor();
+  });
+  await check(story + "themetoggle--icons", async (page) => {
+    await page.getByRole("button", { name: "Light theme" }).click();
+    await page.reload();
+    await page.getByRole("button", { name: "Light theme", pressed: true }).waitFor();
+    await page.locator('html[data-theme="light"]').waitFor();
+  });
+}, 30_000);
+
 test("live examples edit data, calculate prices, validate codes and link to their references", async () => {
   await check("", async (page) => {
     await page.getByRole("button", { name: /Search docs/, disabled: false }).waitFor();

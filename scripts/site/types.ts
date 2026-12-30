@@ -1,4 +1,3 @@
-import type { ThemePreset } from "../../src/theme/types";
 import type { ComponentType } from "react";
 import type { ComponentProp, StoryExample } from "../llm-docs/types";
 
@@ -73,5 +72,4 @@ export interface ISiteProps {
 
 export interface IHomeProps {
   site: ISite;
-  onPresetChange: (value: ThemePreset) => void;
 }

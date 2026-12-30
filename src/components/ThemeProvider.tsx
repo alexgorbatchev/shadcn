@@ -5,11 +5,18 @@ import { DEFAULT_THEME_PRESET } from "../theme/constants.js";
 import { ThemeContext, ThemeRootContext } from "../theme/ThemeContext.js";
 import type { FocusRing, IThemeContextValue, ResolvedTheme, ThemeMode, ThemePreset } from "../theme/types.js";
 import { useMediaQuery } from "../hooks/useMediaQuery.js";
+import { useStoredPreset } from "../hooks/useStoredPreset.js";
 import { ScrollGuard } from "./ScrollGuard.js";
+
+const DEFAULT_THEME_STORAGE_KEY = "shadcn-alexgorbatchev-theme";
 
 export interface IThemeProviderProps {
   children: ReactNode;
+  /** Overrides the saved design within this provider. */
   preset?: ThemePreset;
+  defaultPreset?: ThemePreset;
+  /** Defaults to the color mode storage key with a `-preset` suffix. */
+  presetStorageKey?: string;
   /** How controls show keyboard focus: a thin neutral edge, or with `bold` the preset's coloured ring. */
   focusRing?: FocusRing;
   defaultTheme?: ThemeMode;
@@ -19,12 +26,10 @@ export interface IThemeProviderProps {
 }
 
 function StoredThemeProvider({
-  children,
   defaultTheme = "system",
-  storageKey = "shadcn-alexgorbatchev-theme",
+  storageKey = DEFAULT_THEME_STORAGE_KEY,
   forcedTheme,
-  preset = DEFAULT_THEME_PRESET,
-  focusRing,
+  ...palette
 }: IThemeProviderProps): ReactElement {
   const { isDarkMode, ternaryDarkMode, setTernaryDarkMode } = useTernaryDarkMode({
     defaultValue: defaultTheme,
@@ -32,14 +37,12 @@ function StoredThemeProvider({
   });
   return (
     <ThemePalette
-      preset={preset}
-      focusRing={focusRing}
+      {...palette}
+      storageKey={storageKey}
       theme={forcedTheme ?? ternaryDarkMode}
       resolvedTheme={forcedTheme ?? (isDarkMode ? "dark" : "light")}
       setTheme={setTernaryDarkMode}
-    >
-      {children}
-    </ThemePalette>
+    />
   );
 }
 
@@ -48,9 +51,16 @@ function ThemePalette({
   theme,
   resolvedTheme,
   setTheme,
-  preset,
+  preset: fixedPreset,
   focusRing = "quiet",
-}: IThemeContextValue & Pick<IThemeProviderProps, "children" | "focusRing">): ReactElement {
+  storageKey = DEFAULT_THEME_STORAGE_KEY,
+  defaultPreset = DEFAULT_THEME_PRESET,
+  presetStorageKey = `${storageKey}-preset`,
+}: IThemeProviderProps & Pick<IThemeContextValue, "theme" | "resolvedTheme" | "setTheme">): ReactElement {
+  const [preset, setPreset] = useStoredPreset(
+    fixedPreset === undefined ? presetStorageKey : undefined,
+    fixedPreset ?? defaultPreset,
+  );
   const root = useContext(ThemeRootContext);
   useIsomorphicLayoutEffect(() => {
     const target = root ?? document.documentElement;
@@ -61,8 +71,8 @@ function ThemePalette({
   }, [resolvedTheme, preset, focusRing, root]);
 
   const value = useMemo<IThemeContextValue>(
-    () => ({ theme, resolvedTheme, setTheme, preset }),
-    [theme, resolvedTheme, setTheme, preset],
+    () => ({ theme, resolvedTheme, setTheme, preset, setPreset }),
+    [theme, resolvedTheme, setTheme, preset, setPreset],
   );
 
   return (
@@ -75,26 +85,14 @@ function ThemePalette({
 }
 
 function ControlledThemeProvider({
-  children,
   controlledTheme,
   forcedTheme,
-  preset = DEFAULT_THEME_PRESET,
-  focusRing,
+  ...palette
 }: IThemeProviderProps & Required<Pick<IThemeProviderProps, "controlledTheme">>): ReactElement {
   const isDark = useMediaQuery("(prefers-color-scheme: dark)");
   const { theme, setTheme } = controlledTheme;
   const resolvedTheme = forcedTheme ?? (theme === "system" ? (isDark ? "dark" : "light") : theme);
-  return (
-    <ThemePalette
-      theme={forcedTheme ?? theme}
-      resolvedTheme={resolvedTheme}
-      setTheme={setTheme}
-      preset={preset}
-      focusRing={focusRing}
-    >
-      {children}
-    </ThemePalette>
-  );
+  return <ThemePalette {...palette} theme={forcedTheme ?? theme} resolvedTheme={resolvedTheme} setTheme={setTheme} />;
 }
 
 export function ThemeProvider(props: IThemeProviderProps): ReactElement {

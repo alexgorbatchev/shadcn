@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
+import { expect, onTestFinished, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { render } from "@alexgorbatchev/bun-browser-test/react";
 import { page } from "@alexgorbatchev/bun-browser-test/browser";
 import { ThemeProvider, type IThemeProviderProps } from "../ThemeProvider";
@@ -108,6 +108,73 @@ test("keeps the shadcn preset when controlled mode and density change", async ()
     window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
   expect(document.documentElement.dataset.themePreset).toBe("shadcn");
+});
+
+function PreferenceControls(): ReactElement {
+  const { setPreset, setTheme } = useTheme();
+  return (
+    <>
+      <PresetStatus />
+      <Button onClick={() => setPreset("nord")}>Use Nord</Button>
+      <Button onClick={() => setTheme("dark")}>Use dark mode</Button>
+    </>
+  );
+}
+
+test("restores preset and color mode independently after remounting", async () => {
+  const storageKey = "theme-provider-preferences";
+  const presetKey = `${storageKey}-preset`;
+  onTestFinished(() => {
+    localStorage.removeItem(storageKey);
+    localStorage.removeItem(presetKey);
+  });
+  localStorage.setItem(presetKey, JSON.stringify("unknown-preset"));
+  const provider = (
+    <ThemeProvider storageKey={storageKey} defaultPreset="blueprint" defaultTheme="light">
+      <PreferenceControls />
+    </ThemeProvider>
+  );
+  const screen = await render(provider);
+  await expect.element(screen.getByRole("status")).toHaveTextContent("blueprint / light");
+  await screen.getByRole("button", { name: "Use Nord" }).click();
+  await expect.element(screen.getByRole("status")).toHaveTextContent("nord / light");
+  await screen.getByRole("button", { name: "Use dark mode" }).click();
+  await expect.element(screen.getByRole("status")).toHaveTextContent("nord / dark");
+  await screen.unmount();
+
+  const restored = await render(provider);
+  await expect.element(restored.getByRole("status")).toHaveTextContent("nord / dark");
+  await restored.rerender(
+    <ThemeProvider storageKey={storageKey} preset="shadcn" forcedTheme="light">
+      <PreferenceControls />
+    </ThemeProvider>,
+  );
+  await expect.element(restored.getByRole("status")).toHaveTextContent("shadcn / light");
+  await restored.rerender(provider);
+  await expect.element(restored.getByRole("status")).toHaveTextContent("nord / dark");
+});
+
+test("allows changing the design when browser storage is unavailable", async () => {
+  const descriptor = Object.getOwnPropertyDescriptor(window, "localStorage");
+  Object.defineProperty(window, "localStorage", {
+    configurable: true,
+    get() {
+      throw new DOMException("Storage is disabled", "SecurityError");
+    },
+  });
+  onTestFinished(() => {
+    Reflect.deleteProperty(window, "localStorage");
+    if (descriptor) Object.defineProperty(window, "localStorage", descriptor);
+  });
+
+  const screen = await render(
+    <ThemeProvider defaultPreset="blueprint" controlledTheme={{ theme: "light", setTheme: () => {} }}>
+      <PreferenceControls />
+    </ThemeProvider>,
+  );
+  await expect.element(screen.getByRole("status")).toHaveTextContent("blueprint / light");
+  await screen.getByRole("button", { name: "Use Nord" }).click();
+  await expect.element(screen.getByRole("status")).toHaveTextContent("nord / light");
 });
 
 const colorPresets = THEME_PRESETS.map(({ value }) => value);

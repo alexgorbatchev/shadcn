@@ -7,7 +7,7 @@ import { ThemeControlsExample } from "../helpers";
 import { useState } from "react";
 import { useTheme } from "../../../hooks/useTheme";
 import { THEME_PRESETS } from "../../../theme/constants";
-import type { ThemeMode, ThemePreset } from "../../../theme/types";
+import type { ThemeMode } from "../../../theme/types";
 
 const meta: Meta<typeof ThemeProvider> = {
   title: "@alexgorbatchev/shadcn/components/providers/ThemeProvider",
@@ -109,30 +109,30 @@ export const Controlled: Story = {
   },
 };
 
-/** `THEME_PRESETS` lists every design by name, so an app can offer the choice and pass it to `preset`. */
+function DesignPicker() {
+  const { preset, setPreset } = useTheme();
+  return (
+    <Field className="max-w-64 p-4">
+      <FieldLabel htmlFor="preset">Theme</FieldLabel>
+      <OptionSelect
+        id="preset"
+        width="full"
+        options={THEME_PRESETS}
+        value={preset}
+        onValueChange={(value) => {
+          const next = THEME_PRESETS.find((option) => option.value === value);
+          if (next) setPreset(next.value);
+        }}
+      />
+    </Field>
+  );
+}
+
+/** The provider saves the selected design independently of the color mode. */
 export const PresetPicker: Story = {
   globals: { preset: "tokyo-night", theme: "dark" },
-  render: function Example() {
-    const { resolvedTheme } = useTheme();
-    const [preset, setPreset] = useState<ThemePreset>("tokyo-night");
-    return (
-      <ThemeProvider preset={preset} forcedTheme={resolvedTheme}>
-        <Field className="max-w-64 p-4">
-          <FieldLabel htmlFor="preset">Theme</FieldLabel>
-          <OptionSelect
-            id="preset"
-            width="full"
-            options={THEME_PRESETS}
-            value={preset}
-            onValueChange={(value) => {
-              const next = THEME_PRESETS.find((option) => option.value === value);
-              if (next) setPreset(next.value);
-            }}
-          />
-        </Field>
-      </ThemeProvider>
-    );
-  },
+  parameters: { persistTheme: "preset" },
+  render: () => <DesignPicker />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const root = canvasElement.ownerDocument.documentElement;

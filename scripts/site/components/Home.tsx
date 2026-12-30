@@ -84,8 +84,8 @@ function DateSelection(): ReactElement {
   );
 }
 
-export function Home({ site, onPresetChange }: IHomeProps): ReactElement {
-  const { preset } = useTheme();
+export function Home({ site }: IHomeProps): ReactElement {
+  const { preset, setPreset } = useTheme();
   // Hydrate the static picker's label before showing the saved selection.
   const hydrated = useIsClient();
   const [density, setDensity] = useState("comfortable");
@@ -131,7 +131,7 @@ export function Home({ site, onPresetChange }: IHomeProps): ReactElement {
                 options={THEME_PRESETS}
                 value={hydrated ? preset : DEFAULT_THEME_PRESET}
                 onValueChange={(value) =>
-                  onPresetChange(THEME_PRESETS.find((item) => item.value === value)?.value ?? DEFAULT_THEME_PRESET)
+                  setPreset(THEME_PRESETS.find((item) => item.value === value)?.value ?? DEFAULT_THEME_PRESET)
                 }
               />
             </div>

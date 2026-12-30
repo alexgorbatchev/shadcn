@@ -1,37 +1,20 @@
 import type { ReactElement, ReactNode } from "react";
-import { ThemeProvider } from "../src/components/ThemeProvider";
+import { ThemeProvider, type IThemeProviderProps } from "../src/components/ThemeProvider";
 import { DensityProvider } from "../src/components/DensityProvider";
 import { TooltipProvider } from "../src/components/Tooltip";
 import type { Density } from "../src/density/types";
-import type { FocusRing, ThemePreset } from "../src/theme/types";
 
 interface IPreviewFrameProps {
   children: ReactNode;
-  theme: "light" | "dark" | "system";
+  theme: Omit<IThemeProviderProps, "children">;
   density: Density;
-  preset?: ThemePreset;
-  focusRing: FocusRing;
   embedded: boolean;
   wide?: boolean;
 }
 
-export function PreviewFrame({
-  children,
-  theme,
-  density,
-  preset,
-  focusRing,
-  embedded,
-  wide,
-}: IPreviewFrameProps): ReactElement {
+export function PreviewFrame({ children, theme, density, embedded, wide }: IPreviewFrameProps): ReactElement {
   return (
-    <ThemeProvider
-      preset={preset}
-      focusRing={focusRing}
-      forcedTheme={theme === "system" ? undefined : theme}
-      defaultTheme="system"
-      storageKey="shadcn-alexgorbatchev-preview"
-    >
+    <ThemeProvider {...theme}>
       <DensityProvider density={density}>
         <TooltipProvider>
           <div

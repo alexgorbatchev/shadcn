@@ -1,5 +1,4 @@
 import { type ReactElement } from "react";
-import { useLocalStorage } from "usehooks-ts";
 import { ArrowUpRightIcon, LayersIcon, MoonIcon, SunIcon } from "lucide-react";
 import { GitHubIcon } from "../../../src/components/assistant-ui/elements/GitHubIcon";
 import { Button } from "../../../src/components/Button";
@@ -8,8 +7,6 @@ import { DensityProvider } from "../../../src/components/DensityProvider";
 import { ThemeProvider } from "../../../src/components/ThemeProvider";
 import { TooltipProvider } from "../../../src/components/Tooltip";
 import { useTheme } from "../../../src/hooks/useTheme";
-import { DEFAULT_THEME_PRESET, THEME_PRESETS } from "../../../src/theme/constants";
-import type { ThemePreset } from "../../../src/theme/types";
 import type { ISiteProps } from "../types";
 import { NAVIGATION, PRESET_STORAGE_KEY, THEME_STORAGE_KEY } from "../constants";
 import { Search } from "./Search";
@@ -35,11 +32,9 @@ function ThemeButton(): ReactElement {
 }
 
 export function Site({ root, page, site, Home, DemoChat }: ISiteProps): ReactElement {
-  const [stored, setPreset] = useLocalStorage<ThemePreset>(PRESET_STORAGE_KEY, DEFAULT_THEME_PRESET);
-  const preset = THEME_PRESETS.find((item) => item.value === stored)?.value ?? DEFAULT_THEME_PRESET;
   const section = page.kind === "reference" ? "components" : page.kind;
   return (
-    <ThemeProvider storageKey={THEME_STORAGE_KEY} preset={preset}>
+    <ThemeProvider storageKey={THEME_STORAGE_KEY} presetStorageKey={PRESET_STORAGE_KEY}>
       <DensityProvider touchOnMobile className="site">
         <TooltipProvider>
           <a className="skip" href="#main">
@@ -76,7 +71,7 @@ export function Site({ root, page, site, Home, DemoChat }: ISiteProps): ReactEle
             </div>
           </header>
           <main id="main" className="frame">
-            {page.kind === "home" && Home && <Home site={site} onPresetChange={setPreset} />}
+            {page.kind === "home" && Home && <Home site={site} />}
             {page.kind === "docs" && <Guide root={root} page={page} />}
             {page.kind === "components" && <Catalog root={root} site={site} />}
             {page.kind === "reference" && <Reference root={root} site={site} page={page} />}
