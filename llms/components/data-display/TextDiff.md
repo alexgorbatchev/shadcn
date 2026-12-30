@@ -11,6 +11,28 @@ Source: src/components/stories/data-display/TextDiff.stories.tsx
 import { TextDiff } from "@alexgorbatchev/shadcn/text-diff";
 ```
 
+## React example
+
+```tsx
+import { TextDiff } from "@alexgorbatchev/shadcn/text-diff";
+
+export function Example() {
+  return (
+    <div className="w-[390px]">
+      <TextDiff
+        before="Quiet rooms"
+        after={"Quiet rooms\nStep-free entrance"}
+        beforeLabel="Current"
+        afterLabel="Proposed"
+        showLineNumbers={false}
+        variant="ghost"
+        showLegend={false}
+      />
+    </div>
+  );
+}
+```
+
 ## Component props
 
 Selected props defined by the package. Consult the public TypeScript declarations for inherited props, overloads and type definitions.
@@ -28,9 +50,13 @@ Selected props defined by the package. Consult the public TypeScript declaration
   // Unchanged lines kept around each change; longer unchanged runs fold behind a button. Defaults to 3. `Infinity` keeps
   // every line, so nothing folds and no button shows.
   contextLines?: number;
+  // The row that names the two versions. Hide it where the text around the diff already does. Defaults to true.
+  showLegend?: boolean;
   showLineNumbers?: boolean;
   // The narrowest own width, in pixels, that shows the versions side by side in `auto` mode; defaults to 560.
   splitMinWidth?: number;
+  // `default` frames the diff as a card; `ghost` drops the frame, for a diff inside a message or another card.
+  variant?: TextDiffVariant;
   // `auto` (default) shows the versions side by side from `splitMinWidth` of its own width and stacked below it.
   viewMode?: TextDiffViewMode;
 }
@@ -109,6 +135,20 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
         beforeLabel: undefined,
         afterLabel: undefined,
         showLineNumbers: false,
+    }
+}
+```
+
+### Embedded
+
+```tsx
+{
+    args: {
+        before: "Quiet rooms",
+        after: "Quiet rooms\nStep-free entrance",
+        showLineNumbers: false,
+        variant: "ghost",
+        showLegend: false,
     }
 }
 ```

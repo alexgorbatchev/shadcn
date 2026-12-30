@@ -95,6 +95,8 @@ function TextDiff({
   splitMinWidth = SPLIT_MIN_WIDTH,
   contextLines = CONTEXT_LINES,
   showLineNumbers = true,
+  variant = "default",
+  showLegend = true,
   className,
   ...props
 }) {
@@ -124,9 +126,9 @@ function TextDiff({
     "data-view-mode": isSplit ? "split" : "unified",
     "data-scroll": "none",
     ...props,
-    className: cn2(diffViewerVariants2({ variant: "default", size: "sm" }), className),
+    className: cn2(diffViewerVariants2({ variant, size: "sm" }), className),
     children: [
-      /* @__PURE__ */ jsxs("div", {
+      showLegend && /* @__PURE__ */ jsxs("div", {
         "data-testid": "TextDiff--legend",
         className: cn2("flex min-h-control-lg items-center border-b border-frame-edge font-sans text-xs font-medium tracking-wide text-muted-foreground", isSplit ? "[&>*]:w-1/2 [&>*:first-child]:border-e [&>*:first-child]:border-frame-edge [&>*:first-child]:ps-control-x [&>*:first-child]:pe-control-x [&>*:last-child]:px-control-x" : "gap-4 px-control-x"),
         children: [
@@ -141,7 +143,7 @@ function TextDiff({
         ]
       }),
       /* @__PURE__ */ jsx("div", {
-        className: "py-2",
+        className: cn2((variant !== "ghost" || showLegend) && "py-2"),
         children: segments.map((segment, segmentIndex) => {
           if (segment.kind === "lines")
             return /* @__PURE__ */ jsx(Fragment, {

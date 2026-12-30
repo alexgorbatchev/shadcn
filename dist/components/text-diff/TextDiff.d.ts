@@ -1,5 +1,5 @@
 import type { ComponentProps, JSX } from "react";
-import type { TextDiffViewMode } from "./types.js";
+import type { TextDiffVariant, TextDiffViewMode } from "./types.js";
 export interface ITextDiffProps extends Omit<ComponentProps<"div">, "children"> {
     /** The earlier text. */
     before: string;
@@ -19,10 +19,14 @@ export interface ITextDiffProps extends Omit<ComponentProps<"div">, "children"> 
      */
     contextLines?: number | undefined;
     showLineNumbers?: boolean | undefined;
+    /** `default` frames the diff as a card; `ghost` drops the frame, for a diff inside a message or another card. */
+    variant?: TextDiffVariant | undefined;
+    /** The row that names the two versions. Hide it where the text around the diff already does. Defaults to true. */
+    showLegend?: boolean | undefined;
 }
 /**
  * Two versions of a text as a line diff: removed lines carry "-" and added lines "+" in a sign gutter as well as colour,
  * long lines wrap, and long unchanged runs fold behind a button. In `auto` mode the versions sit side by side once the
  * diff is `splitMinWidth` wide and stack below that.
  */
-export declare function TextDiff({ before, after, beforeLabel, afterLabel, viewMode, splitMinWidth, contextLines, showLineNumbers, className, ...props }: ITextDiffProps): JSX.Element;
+export declare function TextDiff({ before, after, beforeLabel, afterLabel, viewMode, splitMinWidth, contextLines, showLineNumbers, variant, showLegend, className, ...props }: ITextDiffProps): JSX.Element;
