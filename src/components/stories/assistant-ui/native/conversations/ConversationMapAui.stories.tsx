@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor, within } from "storybook/test";
 import { ConversationMapAui } from "../../../../assistant-ui/native/ConversationMapAui.js";
 import { ConversationMapFixture } from "../fixtures/conversationMap.js";

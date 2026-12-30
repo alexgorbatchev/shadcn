@@ -49,7 +49,7 @@ test("reports missing workspaces and dependencies", async () => {
     `No prototype workspace at ${root}/missing. Create one with shadcn-prototype workspace create <directory>.`,
   );
   await mkdir(`${root}/incomplete`, { recursive: true });
-  await Bun.write(`${root}/incomplete/rsbuild.config.ts`, "export default {};");
+  await Bun.write(`${root}/incomplete/workspace.ts`, "export default {};");
   await expect(runWorkspace(`${root}/incomplete`, "start", 0)).rejects.toThrow(
     `Dependencies are missing in ${root}/incomplete. Run bun install in that directory first.`,
   );

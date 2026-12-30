@@ -1,5 +1,5 @@
 import { ArrowUpIcon, PlusIcon, XIcon } from "lucide-react";
-import type { Meta, ReactRenderer } from "storybook-react-rsbuild";
+import type { Meta, ReactRenderer } from "@storybook/react";
 import type { StoryAnnotations } from "storybook/internal/types";
 import { expect, fireEvent, waitFor, within } from "storybook/test";
 import { useEffect, useRef, useState } from "react";

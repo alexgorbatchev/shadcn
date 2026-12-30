@@ -1,3 +1,4 @@
+import { buildPrototypeCatalog } from "./templates/prototype/buildPrototypeCatalog";
 import { defineConfig } from "@alexgorbatchev/bun-browser-test";
 import { emulateColorScheme } from "./.storybook/emulateColorScheme.ts";
 import { emulateContrast } from "./.storybook/emulateContrast.ts";
@@ -53,12 +54,8 @@ const aliases = {
   "@alexgorbatchev/shadcn/theme.css": "src/theme.css",
 };
 
-function transformPrototypeWorkbench(code: string, filePath: string): string {
-  if (!filePath.endsWith("/templates/prototype/src/components/Workbench.tsx")) return code;
-  return code.replace(
-    /const prototypeContext = import\.meta\.webpackContext\([\s\S]*?\}\);/,
-    `const __globs = import.meta.glob("../prototypes/*/prototype.ts", { eager: true });\nconst prototypeContext = Object.assign((k: string) => __globs[k], { keys: () => Object.keys(__globs) });`,
-  );
+function transformPrototypeCatalog(code: string, filePath: string): string {
+  return filePath.endsWith("/templates/prototype/src/prototypeCatalog.ts") ? buildPrototypeCatalog(filePath) : code;
 }
 
 export default defineConfig({
@@ -70,7 +67,7 @@ export default defineConfig({
       reducedMotion: ["src/components/__tests__/Carousel.test.tsx"],
       aliases,
       commands,
-      transform: transformPrototypeWorkbench,
+      transform: transformPrototypeCatalog,
       staticDirs: ["src"],
       coverage: {
         root: "src",
@@ -82,7 +79,7 @@ export default defineConfig({
       css: ".storybook/preview.css",
       aliases,
       commands,
-      transform: transformPrototypeWorkbench,
+      transform: transformPrototypeCatalog,
       staticDirs: ["src"],
       coverage: {
         root: "templates/prototype/src",

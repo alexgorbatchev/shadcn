@@ -1,10 +1,8 @@
 import { cp, rm } from "node:fs/promises";
-import { resolve } from "node:path";
+import { relative, resolve } from "node:path";
 import { LayersIcon } from "lucide-react";
 import { renderToStaticMarkup, renderToString } from "react-dom/server";
-import { createRsbuild } from "@rsbuild/core";
-import { pluginReact } from "@rsbuild/plugin-react";
-import tailwindcss from "@tailwindcss/postcss";
+import tailwind from "bun-plugin-tailwind";
 import manifest from "../../package.json";
 import { THEME_PRESETS } from "../../src/theme/constants";
 import { PRESET_STORAGE_KEY, THEME_STORAGE_KEY } from "./constants";
@@ -41,46 +39,25 @@ const site: ISite = {
 };
 
 // The client needs only names and routes for search. Story code stays on the page that uses it.
-const rsbuild = await createRsbuild({
-  cwd: import.meta.dirname,
-  rsbuildConfig: {
-    plugins: [pluginReact()],
-    source: {
-      entry: { main: resolve(import.meta.dirname, "main.tsx") },
-      define: { __SITE__: JSON.stringify(site) },
-    },
-    output: {
-      assetPrefix: "auto",
-      distPath: { root: output },
-      cleanDistPath: true,
-      manifest: true,
-    },
-    html: { mountId: "root" },
-    splitChunks: {
-      cacheGroups: {
-        charts: { name: "charts", test: /node_modules[\\/]recharts[\\/]/, chunks: "all" },
-      },
-    },
-    tools: {
-      htmlPlugin: false,
-      postcss: { postcssOptions: { plugins: [tailwindcss()] } },
-      rspack: {
-        resolve: {
-          extensionAlias: {
-            ".js": [".ts", ".tsx", ".js"],
-          },
-        },
-      },
-    },
+await rm(output, { force: true, recursive: true });
+const { outputs } = await Bun.build({
+  entrypoints: [resolve(import.meta.dirname, "main.tsx")],
+  outdir: output,
+  target: "browser",
+  splitting: true,
+  minify: true,
+  naming: {
+    entry: "assets/[name]-[hash].[ext]",
+    chunk: "assets/[name]-[hash].[ext]",
+    asset: "assets/[name]-[hash].[ext]",
   },
+  define: { __SITE__: JSON.stringify(site) },
+  plugins: [tailwind],
 });
-await rsbuild.build();
-interface IRsbuildManifest {
-  entries?: { main?: { initial?: { js?: string[]; css?: string[] } } };
-}
-const rsbuildManifest: IRsbuildManifest = await Bun.file(resolve(output, "manifest.json")).json();
-const clientJs = (rsbuildManifest.entries?.main?.initial?.js ?? []).map((file) => file.replace(/^\.\//, ""));
-const clientCss = (rsbuildManifest.entries?.main?.initial?.css ?? []).map((file) => file.replace(/^\.\//, ""));
+const clientJs = outputs
+  .filter((file) => file.kind === "entry-point" && file.path.endsWith(".js"))
+  .map((file) => relative(output, file.path));
+const clientCss = outputs.filter((file) => file.path.endsWith(".css")).map((file) => relative(output, file.path));
 if (!clientJs.length || !clientCss.length) throw new Error("Documentation assets missing");
 // Apply the saved palette before styles load. ThemeProvider takes over at hydration.
 const initialPalette = `<script>
@@ -92,7 +69,6 @@ try {
   if (${JSON.stringify(THEME_PRESETS.map(({ value }) => value))}.includes(preset)) root.dataset.themePreset = preset;
 } catch { /* With storage blocked, the stylesheet follows the system. */ }
 </script>`;
-await rm(resolve(output, "manifest.json"), { force: true });
 await Promise.all([
   cp(storybook, resolve(output, "storybook"), { recursive: true }),
   cp(resolve(storybook, "llms"), resolve(output, "llms"), { recursive: true }),

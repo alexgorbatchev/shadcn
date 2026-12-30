@@ -1,12 +1,12 @@
-import type { StorybookConfig } from "storybook-react-rsbuild";
-import { createStorybookRsbuildConfig } from "./createStorybookRsbuildConfig.ts";
+import { defineStorybookConfig } from "@alexgorbatchev/bun-browser-test/storybook";
+import { configureStorybookBuild } from "./configureStorybookBuild.ts";
 
-const storybookAllowedHosts = (process.env.__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS ?? "")
+const storybookAllowedHosts = (process.env.STORYBOOK_ALLOWED_HOSTS ?? "")
   .split(",")
   .map((host) => host.trim())
   .filter(Boolean);
 
-const config: StorybookConfig = {
+export default defineStorybookConfig({
   stories: ["../src/components/stories/**/!(__screenshots__)/*.stories.tsx", "./*.mdx"],
   storySorts: [
     // Storybook opens the first entry. Only the showcase puts its canvas before Docs.
@@ -25,18 +25,10 @@ const config: StorybookConfig = {
         { from: "../llms", to: "/llms" },
       ],
   addons: ["@storybook/addon-docs", "@storybook/addon-a11y"],
-  framework: "storybook-react-rsbuild",
   core: { disableTelemetry: true, allowedHosts: storybookAllowedHosts },
   features: process.env.STORYBOOK_SUITE ? { docgenServer: false } : undefined,
-  typescript: process.env.STORYBOOK_SUITE ? { reactDocgen: false } : undefined,
-  async rsbuildFinal(rsbuildConfig, options) {
-    return createStorybookRsbuildConfig(rsbuildConfig, {
-      configType: options.configType as "DEVELOPMENT" | "PRODUCTION" | undefined,
-      port: options.port,
-      rootDirectory: `${import.meta.dirname}/..`,
-      testSuite: process.env.STORYBOOK_SUITE,
-    });
+  bunDev: { isolateAssetsByPort: true, reloadOnRebuild: false },
+  bunFinal(config) {
+    return configureStorybookBuild(config, process.env.STORYBOOK_SUITE);
   },
-};
-
-export default config;
+});

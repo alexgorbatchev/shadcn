@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor, within } from "storybook/test";
 import { AssistantSidebar } from "../../../../assistant-ui/native/AssistantSidebar.js";
 import { NativeRuntimeFixture } from "../helpers.js";

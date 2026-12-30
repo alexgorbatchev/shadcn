@@ -9,7 +9,7 @@ export type PaintedPixels = (x: number, y: number) => Rgb;
 // Screenshots antialias and colour-manage a little differently per engine; distinct palette colours differ far more.
 const channelTolerance = 12;
 
-/** Vitest shrinks a test page that is taller than the browser window; this one fits, so its pixels are exact. */
+/** Keep this fixture within the browser viewport so screenshot pixels map directly to the page. */
 export async function fitViewport(): Promise<void> {
   await page.viewport(640, 600);
 }

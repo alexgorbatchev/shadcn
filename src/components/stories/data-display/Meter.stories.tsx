@@ -1,5 +1,5 @@
 import { PlusIcon } from "lucide-react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { useState, type ReactElement } from "react";
 import { expect, within } from "storybook/test";
 import { Meter, MeterLabel, MeterValue, MeterTrack, MeterIndicator } from "../../Meter";

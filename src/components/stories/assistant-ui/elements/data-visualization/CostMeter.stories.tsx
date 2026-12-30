@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within, waitFor } from "storybook/test";
 import { CostMeter } from "../../../../assistant-ui/elements/CostMeter.js";
 const meta: Meta<typeof CostMeter> = {

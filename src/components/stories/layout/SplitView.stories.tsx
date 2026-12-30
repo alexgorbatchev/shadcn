@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { useId, useRef, useState } from "react";
 import type { LayoutStorage } from "react-resizable-panels";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { SplitView } from "../../resizable/SplitView";
 import { Button } from "../../Button";

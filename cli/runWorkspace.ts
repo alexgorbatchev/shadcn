@@ -5,15 +5,20 @@ import { formatOutput } from "./formatOutput";
 
 export async function runWorkspace(directory: string, action: "start" | "build", port: number): Promise<number> {
   const cwd = resolve(directory);
-  const rsbuild = resolve(cwd, "node_modules/@rsbuild/core/bin/rsbuild.js");
-  if (!(await Bun.file(resolve(cwd, "rsbuild.config.ts")).exists())) {
+  const launcher = resolve(cwd, "workspace.ts");
+  if (!(await Bun.file(launcher).exists())) {
+    if (await Bun.file(resolve(cwd, "rsbuild.config.ts")).exists()) {
+      throw new Error(
+        `This prototype uses the previous workspace template. Create a new workspace and copy your prototype recipes from ${cwd}.`,
+      );
+    }
     throw new Error(`No prototype workspace at ${cwd}. Create one with shadcn-prototype workspace create <directory>.`);
   }
-  if (!(await Bun.file(rsbuild).exists())) {
+  if (!(await Bun.file(resolve(cwd, "node_modules/bun-plugin-tailwind/package.json")).exists())) {
     throw new Error(`Dependencies are missing in ${cwd}. Run bun install in that directory first.`);
   }
-  const args = action === "build" ? ["build"] : ["dev", "--host", "127.0.0.1", "--port", String(port)];
-  const child = Bun.spawn([process.execPath, rsbuild, ...args], {
+  const args = action === "build" ? ["build"] : ["start", "--port", String(port)];
+  const child = Bun.spawn([process.execPath, launcher, ...args], {
     cwd,
     env: { ...process.env, NODE_ENV: action === "build" ? "production" : "development" },
     stdin: "inherit",

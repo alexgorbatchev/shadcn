@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
 import { ShortcutHint } from "../../shortcuts/ShortcutHint";
 import { CommandStory } from "./helpers";

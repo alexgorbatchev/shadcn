@@ -1,4 +1,4 @@
-import { composeStory } from "storybook-react-rsbuild";
+import { composeStory } from "@storybook/react";
 import { afterEach as auditAccessibility } from "@storybook/addon-a11y/preview";
 import { createPortal } from "react-dom";
 import { expect, test } from "@alexgorbatchev/bun-browser-test/runtime";

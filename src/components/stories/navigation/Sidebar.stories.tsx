@@ -3,7 +3,7 @@ import { assertLayoutContained } from "../../../../.storybook/assertLayoutContai
 import { boundaryContrast, minimumBoundaryContrast } from "../../../../.storybook/controlBoundary";
 import type { Input } from "@base-ui/react/input";
 import type { ComponentProps, ReactElement } from "react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { useId, useRef, useState } from "react";
 import { expect, fn, waitFor, within } from "storybook/test";
 import {

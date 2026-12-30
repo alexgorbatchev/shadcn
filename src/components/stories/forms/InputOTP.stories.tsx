@@ -1,5 +1,5 @@
 import { CheckIcon, PencilIcon, RotateCcwIcon, Undo2Icon } from "lucide-react";
-import type { Meta, ReactRenderer } from "storybook-react-rsbuild";
+import type { Meta, ReactRenderer } from "@storybook/react";
 import type { StoryAnnotations } from "storybook/internal/types";
 import type { ComponentProps } from "react";
 import { useId, useRef, useState } from "react";

@@ -1,5 +1,5 @@
 import { Maximize2Icon, MessageSquarePlusIcon, SquareDashedMousePointerIcon } from "lucide-react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { useState, type ReactElement } from "react";
 import {

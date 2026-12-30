@@ -1,6 +1,6 @@
 import { ArrowRightIcon, CheckIcon, InfoIcon, Rows3Icon } from "lucide-react";
 import { useId, useState } from "react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { DensityProvider } from "../../DensityProvider";
 import { Badge } from "../../Badge";

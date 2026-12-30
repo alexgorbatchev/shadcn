@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, within, waitFor } from "storybook/test";
 import { FileIcon } from "lucide-react";
 import { DirectiveText, type IDirectiveTextFormatter } from "../../../../assistant-ui/elements/DirectiveText.js";

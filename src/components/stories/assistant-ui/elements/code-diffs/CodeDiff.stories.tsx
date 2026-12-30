@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within, waitFor } from "storybook/test";
 import { CodeDiff } from "../../../../assistant-ui/elements/CodeDiff.js";
 import Color from "colorjs.io";

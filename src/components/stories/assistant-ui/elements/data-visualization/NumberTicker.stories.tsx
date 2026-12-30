@@ -1,6 +1,6 @@
 import { within } from "storybook/test";
 import { NumberTickerFixture } from "../fixtures/nz/NumberTickerFixture.js";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor, userEvent } from "storybook/test";
 import { NumberTicker } from "../../../../assistant-ui/elements/NumberTicker.js";
 const meta: Meta<typeof NumberTicker> = {

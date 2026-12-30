@@ -8,16 +8,8 @@ import {
   OptionSelect,
   ThemeProvider,
 } from "@alexgorbatchev/shadcn";
-import type { PrototypeDefinition, Scenario } from "../types";
-
-const prototypeContext = import.meta.webpackContext("../prototypes", {
-  recursive: true,
-  regExp: /^\.\/[^/]+\/prototype\.ts$/,
-});
-const prototypes = prototypeContext.keys().map((path) => {
-  const mod = prototypeContext(path) as { default: PrototypeDefinition };
-  return { ...mod.default, id: path.split("/").at(-2) ?? "" };
-});
+import type { Scenario } from "../types";
+import { prototypes } from "../prototypeCatalog";
 
 export function Workbench(): ReactElement {
   const parameters = new URLSearchParams(window.location.search);

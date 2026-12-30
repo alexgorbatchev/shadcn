@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { BookmarkIcon, CalendarIcon, HeartIcon, PlusIcon, SparklesIcon } from "lucide-react";
 import { expect, fn, within } from "storybook/test";
 import { PageIntro } from "../../PageIntro";

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { TaskTray } from "../../../../assistant-ui/native/TaskTray.js";
 import { TaskTrayFixture } from "../fixtures/taskTray.js";

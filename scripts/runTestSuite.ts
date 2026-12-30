@@ -28,7 +28,7 @@ await withTestController(async (controller) => {
     ".storybook/__tests__/PrototypeWorkbench.test.tsx",
   ]);
 
-  const buildStorybook = llmDocs.then(() => runStage("build-storybook", ["bun", "run", "storybook", "build"]));
+  const buildStorybook = llmDocs.then(() => runStage("build-storybook", ["bun", "run", "--bun", "storybook", "build"]));
   const previewPipeline = buildStorybook.then(() =>
     runStage("test-preview", ["bun", "test", "scripts/storybookPreview.test.ts"]),
   );

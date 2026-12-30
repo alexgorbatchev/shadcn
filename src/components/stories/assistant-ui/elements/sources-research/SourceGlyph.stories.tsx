@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor } from "storybook/test";
 import { SourceGlyph } from "../../../../assistant-ui/elements/SourceGlyph.js";
 const meta: Meta<typeof SourceGlyph> = {

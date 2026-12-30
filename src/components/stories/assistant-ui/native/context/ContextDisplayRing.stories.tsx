@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, within } from "storybook/test";
 import { ContextDisplayRing } from "../../../../assistant-ui/native/ContextDisplayRing.js";
 import { NativeRuntimeFixture } from "../helpers.js";

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, within } from "storybook/test";
 import { useState } from "react";
 import { ImageZoomToggle, type ImageZoom } from "../../image-viewer";

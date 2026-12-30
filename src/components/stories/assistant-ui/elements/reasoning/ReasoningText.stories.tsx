@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, waitFor } from "storybook/test";
 import { ReasoningRoot } from "../../../../assistant-ui/elements/ReasoningRoot.js";
 import { ReasoningTrigger } from "../../../../assistant-ui/elements/ReasoningTrigger.js";

@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, fn } from "storybook/test";
 import { ScheduleCard } from "../../../../assistant-ui/elements/ScheduleCard.js";
 import { expectCentredOn } from "../geometry.js";

@@ -13,7 +13,7 @@ import {
   XIcon,
 } from "lucide-react";
 import type { Separator } from "@base-ui/react/separator";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ButtonGroup, ButtonGroupSeparator, ButtonGroupText } from "../../ButtonGroup";
 import { Button } from "../../Button";

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, spyOn, waitFor, within } from "storybook/test";
 import audio from "../assistant-ui/elements/fixtures/sample.wav?url";
 import { AudioClipButton } from "../../AudioClipButton";

@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, waitFor } from "storybook/test";
 import { boundaryContrast, minimumBoundaryContrast } from "../../../../../../.storybook/controlBoundary";
 import { RegenerateMenu } from "../../../../assistant-ui/elements/RegenerateMenu.js";

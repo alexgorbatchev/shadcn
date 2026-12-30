@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor } from "storybook/test";
 import { EmptyStateSuggestions } from "../../../../assistant-ui/elements/EmptyStateSuggestions.js";
 import { EmptyStateSuggestion } from "../../../../assistant-ui/elements/EmptyStateSuggestion.js";

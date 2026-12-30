@@ -10,7 +10,7 @@ Standing test-runner, browser environment, coverage, regression, package-verific
 
 ## Runners and browser prerequisites
 
-- Use `@alexgorbatchev/storybook-test-runner-bun` with Playwright Chromium for Storybook interactions; keep Vitest for native browser tests.
+- Use `@alexgorbatchev/storybook-test-runner-bun` for Storybook interactions and `@alexgorbatchev/bun-browser-test` for native browser tests. Both use Playwright Chromium.
 - Enable tested stories with the `test` tag; stories carrying `!test` are excluded.
 - Every suite runs in Chromium only. The iOS-only touch-callout CSS feature stays untested.
 - Package verification and `just check` require npm and Playwright Chromium.

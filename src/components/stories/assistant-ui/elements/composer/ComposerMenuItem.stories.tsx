@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { ComposerMenuItem } from "../../../../assistant-ui/elements/ComposerMenuItem.js";
 const meta: Meta<typeof ComposerMenuItem> = {

@@ -1,5 +1,5 @@
 import { Columns3Icon } from "lucide-react";
-import type { Meta, ReactRenderer } from "storybook-react-rsbuild";
+import type { Meta, ReactRenderer } from "@storybook/react";
 import type { StoryAnnotations } from "storybook/internal/types";
 import { expect, within } from "storybook/test";
 import { createColumnHelper, useTable } from "@tanstack/react-table";

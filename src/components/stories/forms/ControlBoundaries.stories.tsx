@@ -18,7 +18,7 @@ import {
   SendIcon,
   XIcon,
 } from "lucide-react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
 import { Button } from "../../Button";
 import { ButtonGroup } from "../../ButtonGroup";

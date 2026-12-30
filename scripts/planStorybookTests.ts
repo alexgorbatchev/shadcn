@@ -18,7 +18,7 @@ export function selectStoryFiles(
   entries: { id: string; importPath: string; type: string }[],
   filters: string[],
 ): string[] {
-  // Vitest file filters are alternatives, rather than an intersection.
+  // Select stories that match any supplied file filter.
   const matches = entries.filter(
     (entry) =>
       entry.type === "story" && (!filters.length || filters.some((filter) => entry.importPath.includes(filter))),

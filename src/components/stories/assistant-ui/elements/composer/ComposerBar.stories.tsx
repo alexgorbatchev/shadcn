@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, within } from "storybook/test";
 import { ComposerBar } from "../../../../assistant-ui/elements/ComposerBar.js";
 import { ComposerInput } from "../../../../assistant-ui/elements/ComposerInput.js";

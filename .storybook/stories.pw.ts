@@ -55,8 +55,7 @@ for (const { theme, density, preset } of matrix) {
     request,
   }) => {
     if (!baseURL) throw new Error("Storybook URL is missing");
-    // The first load against storybook dev makes Vite bundle the preview, which can outlast a story's limit on a busy
-    // machine; prebuilt static test bundles are already ready to serve.
+    // Allow the development preview to finish its initial build before starting timed interactions.
     if (!process.env.STORYBOOK_TEST_URL) {
       await page.goto(`${baseURL}/iframe.html`, { timeout: 180_000 });
       await page.waitForFunction(() => Boolean(window.__STORYBOOK_PREVIEW__), undefined, { timeout: 180_000 });

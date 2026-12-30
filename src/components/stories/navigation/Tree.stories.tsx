@@ -1,4 +1,4 @@
-import type { Meta, ReactRenderer } from "storybook-react-rsbuild";
+import type { Meta, ReactRenderer } from "@storybook/react";
 import { EllipsisIcon, InfoIcon, PencilIcon, ScanSearchIcon } from "lucide-react";
 import type { StoryAnnotations } from "storybook/internal/types";
 import { expect, within, waitFor, fn } from "storybook/test";

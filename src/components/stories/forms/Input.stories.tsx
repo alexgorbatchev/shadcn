@@ -2,7 +2,7 @@ import { SubmissionResult } from "./helpers";
 import { BanIcon, PaperclipIcon, RotateCcwIcon, SaveIcon, SearchIcon } from "lucide-react";
 import { useId, useState } from "react";
 import type { InputState } from "@base-ui/react/input";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Input } from "../../Input";
 import { Field, FieldGroup, FieldLabel, FieldDescription, FieldError } from "../../Field";
 import { Button } from "../../Button";

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { useState, type ReactElement } from "react";
 import type { IReorderListEntry, IReorderMove } from "../../../drag-drop/types";

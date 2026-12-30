@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent } from "storybook/test";
 import { VoiceConversation } from "../../../../assistant-ui/elements/VoiceConversation.js";
 const meta: Meta<typeof VoiceConversation> = {

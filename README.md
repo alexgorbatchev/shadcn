@@ -461,7 +461,7 @@ The package includes `shadcn-prototype`, a local runner for editable React mocku
 
 4. Run `just check` in the generated workspace to typecheck and build. `dist/` contains the static site. Preview requires Bun 1.5.0 or newer; the `just` recipes require [just](https://just.systems).
 
-The runner creates a new directory and rejects existing destinations. It does not install dependencies automatically. The generated manifest pins this package to the runner's version and declares the libraries used by the recipes and preview. The component package's dependency-installation contract is unchanged. State is in memory and resets when the canvas reloads; the recipes do not contact real services.
+For a workspace created with the older builder, generate a fresh workspace and copy your recipes and custom source into it. The runner creates a new directory and rejects existing destinations. It does not install dependencies automatically. The generated manifest pins this package to the runner's version and declares the libraries used by the recipes and preview. The component package's dependency-installation contract is unchanged. State is in memory and resets when the canvas reloads; the recipes do not contact real services.
 
 | Command                        | Options                                            | Behavior                                                                            |
 | ------------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------------------- |

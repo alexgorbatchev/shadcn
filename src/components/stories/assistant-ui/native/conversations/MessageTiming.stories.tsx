@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor, within } from "storybook/test";
 import { MessageTiming } from "../../../../assistant-ui/native/MessageTiming.js";
 import { MessageMetadataFixture } from "../fixtures/metadata.js";

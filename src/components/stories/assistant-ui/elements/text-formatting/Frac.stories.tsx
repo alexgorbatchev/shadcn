@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
 import { Frac } from "../../../../assistant-ui/elements/Frac.js";
 const meta: Meta<typeof Frac> = {

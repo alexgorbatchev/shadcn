@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { ChartPieIcon } from "lucide-react";
 import { expect, userEvent, within } from "storybook/test";
 import { ContextDisplayRuntimeRoot } from "../../../../assistant-ui/native/ContextDisplayRuntimeRoot.js";

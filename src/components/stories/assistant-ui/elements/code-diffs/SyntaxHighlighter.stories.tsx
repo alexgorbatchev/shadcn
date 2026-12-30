@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor } from "storybook/test";
 import { SyntaxHighlighter } from "../../../../assistant-ui/elements/SyntaxHighlighter.js";
 import { NativeMarkdownFixture } from "../../native/helpers.js";

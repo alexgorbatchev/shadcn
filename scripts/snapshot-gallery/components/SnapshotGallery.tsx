@@ -7,19 +7,8 @@ import { SnapshotComponentFilter } from "./SnapshotComponentFilter";
 import { SnapshotThumbnail } from "./SnapshotThumbnail";
 import "../gallery.css";
 
+declare const __SNAPSHOT_PATHS__: string[];
 declare const __SNAPSHOT_SOURCES__: string[];
-
-const imageContext = import.meta.webpackContext("../../../src/components/stories", {
-  recursive: true,
-  regExp: /__screenshots__\/.+\.png$/,
-});
-const images: Record<string, string> = Object.fromEntries(
-  imageContext.keys().map((key) => {
-    const mod = imageContext(key) as string | { default: string };
-    return [`../../../src/components/stories/${key.replace(/^\.\//, "")}`, typeof mod === "string" ? mod : mod.default];
-  }),
-);
-const sources = __SNAPSHOT_SOURCES__;
 
 interface Snapshot {
   name: string;
@@ -34,15 +23,16 @@ interface GalleryRow {
   isHeader: boolean;
 }
 
-const snapshots: Snapshot[] = Object.entries(images)
-  .map(([path, url]) => {
-    const relativePath = path.replace("../../../", "");
+const snapshots: Snapshot[] = __SNAPSHOT_PATHS__
+  .map((path) => {
+    const relativePath = `src/components/stories/${path}`;
+    const url = "./images/" + path.split("/").map(encodeURIComponent).join("/");
     const [storyDirectory, snapshotPath = ""] = relativePath.split("/__screenshots__/");
     const [storyFile = "", name = ""] = snapshotPath.split("/");
     const componentName = storyFile.replace(/\.stories\.tsx$/, "");
-    const source = sources.find((candidate) => candidate.endsWith(`/${componentName}.tsx`));
+    const source = __SNAPSHOT_SOURCES__.find((candidate) => candidate.endsWith(`/${componentName}.tsx`));
     const storyPath = `${storyDirectory}/${storyFile}`;
-    return { name, url, storyPath, componentPath: source?.replace("../../../", "") ?? storyPath };
+    return { name, url, storyPath, componentPath: source ?? storyPath };
   })
   .sort((left, right) => left.componentPath.localeCompare(right.componentPath) || left.name.localeCompare(right.name));
 

@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor, userEvent } from "storybook/test";
 import Color from "colorjs.io";
 import { TerminalBlock } from "../../../../assistant-ui/elements/TerminalBlock.js";

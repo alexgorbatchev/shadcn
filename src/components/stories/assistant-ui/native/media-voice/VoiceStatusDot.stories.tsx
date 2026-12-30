@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor, within } from "storybook/test";
 import { VoiceStatusDot } from "../../../../assistant-ui/native/VoiceStatusDot.js";
 import { NativeVoiceFixture } from "../fixtures/nz/NativeVoiceFixture.js";

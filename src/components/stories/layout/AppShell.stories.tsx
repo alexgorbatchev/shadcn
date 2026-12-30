@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { ActivityIcon, HomeIcon, MapIcon, PlayIcon, SearchIcon, SettingsIcon } from "lucide-react";
 import { useState } from "react";
 import { expect, fn, within, waitFor } from "storybook/test";

@@ -1,27 +1,21 @@
 import { gzipSync } from "node:zlib";
-import type { RsbuildPlugin } from "@rsbuild/core";
 import { STORYBOOK_BUNDLE_BUDGET } from "../constants.ts";
 
-export function createStorybookRsbuildBundleBudgetPlugin(): RsbuildPlugin {
+export function storybookBundleBudget(): Bun.BunPlugin {
   return {
     name: "storybook:bundle-budget",
-    setup(api) {
-      api.processAssets({ stage: "report" }, ({ assets, compilation }) => {
-        if (api.context.action !== "build") return;
-        const entryFiles = new Set<string>();
-        for (const entrypoint of compilation.entrypoints.values()) {
-          for (const file of entrypoint.getFiles()) entryFiles.add(file);
-        }
+    setup(builder) {
+      builder.onEnd(async ({ outputs, success }) => {
+        if (!success) return;
         let largestRawBytes = 0;
         let largestEntryGzipBytes = 0;
         let largestChunkGzipBytes = 0;
-        for (const [fileName, asset] of Object.entries(assets)) {
+        for (const asset of outputs) {
+          const fileName = asset.path;
           if (!fileName.endsWith(".js") && !fileName.endsWith(".mjs")) continue;
-          const source = asset.source();
-          const buffer = Buffer.isBuffer(source) ? source : Buffer.from(source);
-          const rawBytes = buffer.byteLength;
-          const gzipBytes = gzipSync(buffer).byteLength;
-          const isEntry = entryFiles.has(fileName);
+          const rawBytes = asset.size;
+          const gzipBytes = gzipSync(Buffer.from(await asset.arrayBuffer())).byteLength;
+          const isEntry = asset.kind === "entry-point";
           const maxGzipBytes = isEntry
             ? STORYBOOK_BUNDLE_BUDGET.maxEntryGzipBytes
             : STORYBOOK_BUNDLE_BUDGET.maxChunkGzipBytes;

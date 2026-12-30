@@ -1,5 +1,5 @@
 import { DownloadIcon } from "lucide-react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, waitFor, within } from "storybook/test";
 import { DashboardLayout } from "../../DashboardLayout";
 import { Card, CardHeader, CardTitle, CardContent } from "../../Card";

@@ -1,5 +1,5 @@
 import { CheckIcon, DownloadIcon, RefreshCwIcon, UserPlusIcon } from "lucide-react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { Badge } from "../../Badge";
 import { Button } from "../../Button";

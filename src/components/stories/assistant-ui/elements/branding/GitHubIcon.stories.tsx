@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, within, waitFor } from "storybook/test";
 import { Button } from "../../../../Button.js";
 import { GitHubIcon } from "../../../../assistant-ui/elements/GitHubIcon.js";

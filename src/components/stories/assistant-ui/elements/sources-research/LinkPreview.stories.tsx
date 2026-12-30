@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor, within } from "storybook/test";
 import image from "../fixtures/sample.svg?url";
 import { LinkPreview } from "../../../../assistant-ui/elements/LinkPreview.js";

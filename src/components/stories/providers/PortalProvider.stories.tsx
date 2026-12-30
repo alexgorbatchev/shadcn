@@ -1,5 +1,5 @@
 import { CheckIcon, ExternalLinkIcon, EyeIcon, InfoIcon, PanelLeftOpenIcon, Trash2Icon, XIcon } from "lucide-react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import type { ReactElement, ReactNode } from "react";
 import { useState } from "react";
 import { expect, within, waitFor } from "storybook/test";

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
 import { DirectiveText } from "../../../../assistant-ui/native/DirectiveText.js";
 import { MessageMetadataFixture } from "../fixtures/metadata.js";

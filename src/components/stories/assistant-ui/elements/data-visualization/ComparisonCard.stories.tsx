@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "storybook/test";
 import { ComparisonCard } from "../../../../assistant-ui/elements/ComparisonCard.js";
 const meta: Meta<typeof ComparisonCard> = {

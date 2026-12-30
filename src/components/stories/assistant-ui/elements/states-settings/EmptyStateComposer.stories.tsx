@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { EmptyStateComposer } from "../../../../assistant-ui/elements/EmptyStateComposer.js";
 import { EmptyStateComposerFixture } from "../fixtures/nz/EmptyStateComposerFixture.js";

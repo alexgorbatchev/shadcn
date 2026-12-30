@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { ThreadPrimitive } from "@assistant-ui/react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ToolGroupRoot, ToolGroupTrigger, ToolGroupContent } from "../../../../assistant-ui/native/ToolGroup.js";

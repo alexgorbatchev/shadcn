@@ -9,18 +9,14 @@ host = "shadcn"
 watch = ["src/", ".storybook/"]
 
 [services.storybook.env]
-__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS = "{{ services.storybook.host }}"
+STORYBOOK_ALLOWED_HOSTS = "{{ services.storybook.host }}"
 
 [services.snapshots]
-command = [
-  "sh",
-  "-c",
-  "exec bun ./node_modules/.bin/rsbuild dev --root scripts/snapshot-gallery --config rsbuild.config.ts --port \"$PORT\"",
-]
+command = ["sh", "-c", "exec bun scripts/snapshot-gallery/gallery.ts dev --port \"$PORT\""]
 port = "auto"
 bindHost = "127.0.0.1"
 host = "shadcn-snapshots"
 watch = ["scripts/snapshot-gallery/"]
 
 [services.snapshots.env]
-__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS = "{{ services.snapshots.host }}"
+SNAPSHOT_GALLERY_ALLOWED_HOSTS = "{{ services.snapshots.host }}"

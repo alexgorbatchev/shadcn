@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, waitFor } from "storybook/test";
 import { Citation } from "../../../../assistant-ui/elements/Citation.js";
 import { CitationFixture } from "../fixtures/nz/CitationFixture.js";

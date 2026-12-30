@@ -10,7 +10,7 @@ This reference describes the maintained Storybook configuration and its regressi
 
 ## Mobile manager and cached add-ons
 
-Storybook 10.6.1 and 11.1.0 serve different manager add-ons at the same default URLs. Loading the older common add-on with the newer manager can leave `core/review` unregistered. The Storybook patch adds esbuild's content hash to each add-on filename in development and static builds. The manager preloads and imports the same generated file. The preview iframe has its own Vite asset URLs.
+Storybook 10.6.1 and 11.1.0 serve different manager add-ons at the same default URLs. Loading the older common add-on with the newer manager can leave `core/review` unregistered. The Storybook patch adds esbuild's content hash to each add-on filename in development and static builds. The manager preloads and imports the same generated file. The preview iframe has its own Bun asset URLs.
 
 On phones, the manager and its error screen fit the visible viewport with the browser controls open. The error panel grows with its content and scrolls internally when details exceed the available space. The standalone preview tests exercise a stale add-on URL, a failed registration, resizing, contrast, expanding details and reloading the catalog.
 
@@ -40,23 +40,23 @@ Verify the actual config with deprecations treated as errors:
 node --throw-deprecation --input-type=module -e 'import { importModule } from "storybook/internal/common"; import { pathToFileURL } from "node:url"; await importModule(pathToFileURL(".storybook/main.ts").href);'
 ```
 
-The command should complete without `DEP0205`. Run `bun test ./.storybook/__tests__/createStorybookRsbuildConfig.test.ts` to check concurrent imports under Node and Bun.
+The command should complete without `DEP0205`. Run `bun test ./.storybook/__tests__/createStorybookBuild.test.ts` to check concurrent imports under Node and Bun.
 
 Storybook resolves its project root through `import.meta.dirname`, which Node and Bun both support. Node does not expose Bun's `import.meta.dir` alias. The regression builds a source import through the real `@` alias and executes the generated module.
 
 ## React and Tailwind pipeline
 
-`createStorybookRsbuildConfig` registers `@rsbuild/plugin-react` alongside `@tailwindcss/postcss` via Rsbuild's PostCSS tool config, and sets `splitChunks: { maxSize: 1_000_000 }` for production builds so large vendor chunks stay within the preview transfer budgets. The package's source directives and public build are unchanged.
+`configureStorybookBuild` configures asset imports, coverage instrumentation, and the production budget for the shared Bun builder. Bun compiles JSX and splits shared modules; the Tailwind plugin scans the preview and component sources.
 
 ## Production bundle budgets
 
-Build with Node deprecations treated as errors:
+Build the static preview with Bun:
 
 ```sh
-NODE_OPTIONS=--throw-deprecation just build-storybook
+just build-storybook
 ```
 
-The preview intentionally includes substantial upstream tools and lazily imported grammars. The largest emitted JavaScript module is approximately 1.53 MB raw. Merely moving these modules between chunks does not shrink them. The configuration retains automatic splitting and all supported features.
+The preview intentionally includes substantial upstream tools and lazily imported grammars. The largest emitted JavaScript module is approximately 1.58 MB raw. The builder uses automatic chunk splitting.
 
 `.storybook/constants.ts` declares the preview's measured size budgets:
 
@@ -66,7 +66,7 @@ The preview intentionally includes substantial upstream tools and lazily importe
 | Each entry chunk, gzip              | 384 KiB         |
 | Each shared or lazy chunk, gzip     | 512 KiB         |
 
-`createStorybookRsbuildBundleBudgetPlugin` measures the generated JavaScript and fails the build when either its raw or gzip budget is exceeded. The gzip limits are per chunk, not a combined page-load or network budget. Each successful build reports its largest measured values. This changes the preview's explicit budget; it does not claim a reduction in bundle size.
+`storybookBundleBudget` measures each generated JavaScript chunk and fails the build when it exceeds the raw or gzip limit. Each successful build reports its largest measured values.
 
 The regression builds an incompressible exported payload below the raw ceiling and confirms that the transfer budget rejects it. Removing the budget plugin makes that test fail because the oversized build succeeds.
 
@@ -74,15 +74,13 @@ The regression builds an incompressible exported payload below the raw ceiling a
 
 The preview registers `src` and `.storybook` as its explicit Tailwind sources. Storybook 11 generates component metadata under `services/core/docgen/`. The preview tests check the generated source path, scan public assets for local checkout paths, and verify that the Docs table renders the Button component’s `fullWidth` prop.
 
-Rolldown's [plugin timing diagnostic](https://rolldown.rs/reference/InputOptions.checks#bundlertimings) remains enabled. Cold builds can still emit this performance advisory for Tailwind and TypeScript docgen; the verified warm build emitted none. This advisory is separate from the resolved Node deprecation, React directive, and default chunk-size warnings.
-
 ## Validation
 
 ```sh
-bun test ./.storybook/__tests__/createStorybookRsbuildConfig.test.ts
+bun test ./.storybook/__tests__/createStorybookBuild.test.ts
 just fix
 just check
 just test-coverage
 ```
 
-The toolchain tests exercise concurrent TypeScript config loading under Node and Bun, real alias resolution, React directive handling, unrelated warning forwarding, and production size enforcement. Each corresponding regression fails when its fix is temporarily removed. `just check` includes these tests in package verification and opens the standalone production preview in Chromium.
+The toolchain tests exercise concurrent TypeScript config loading under Node and Bun, real alias resolution, coverage mode, and production size enforcement. Each corresponding regression fails when its fix is temporarily removed. `just check` includes these tests in package verification and opens the standalone production preview in Chromium.

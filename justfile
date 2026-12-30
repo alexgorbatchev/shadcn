@@ -9,7 +9,7 @@ default:
     @just --list
 
 storybook *args: llm-docs
-    bun run storybook dev --host 127.0.0.1 -p 6006 "$@"
+    bun run --bun storybook dev --host 127.0.0.1 -p 6006 "$@"
 
 build:
     bun scripts/runValidation.ts bun scripts/build.ts
@@ -63,7 +63,7 @@ typecheck:
 lint: lint-source fmt-check unused
 
 lint-source:
-    bun lint --no-script src lint .storybook scripts cli templates/prototype/src templates/prototype/rsbuild.config.ts
+    bun lint --no-script src lint .storybook scripts cli templates/prototype/src templates/prototype/workspace.ts templates/prototype/prototypePlugin.ts templates/prototype/buildPrototypeCatalog.ts
 
 test-lint-rules:
     bun test ./lint
@@ -93,7 +93,7 @@ test-package *args: build
     bun scripts/runPackageTests.ts "$@"
 
 build-storybook: llm-docs
-    bun scripts/runValidation.ts bun run storybook build
+    bun scripts/runValidation.ts bun run --bun storybook build
 
 # Build the GitHub Pages artifact with the documentation at the root and Storybook under storybook/
 build-site: build build-storybook
@@ -101,7 +101,7 @@ build-site: build build-storybook
 
 # Serve the complete release site locally
 preview-site *args: build-site
-    bun run rsbuild preview --root .tmp/site --host 127.0.0.1 "$@"
+    bun scripts/site/serveSite.ts "$@"
 
 # Check the built site under a GitHub Pages project path
 test-site:
@@ -126,7 +126,7 @@ test-visual-update:
     just test-visual --update
 
 build-gallery:
-    bun run rsbuild build --root scripts/snapshot-gallery --config rsbuild.config.ts
+    bun scripts/snapshot-gallery/gallery.ts build
 
 fix:
     bun fmt --no-script .

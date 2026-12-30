@@ -8,7 +8,7 @@ import {
   RotateCcwIcon,
   XIcon,
 } from "lucide-react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import type { ComponentProps, ReactElement } from "react";
 import { useId, useRef, useState } from "react";
 import { Popover as PopoverPrimitive } from "@base-ui/react/popover";

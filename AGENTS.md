@@ -7,7 +7,7 @@ Standalone Bun/TypeScript React component package with a local Storybook preview
 Load the owning guide before modifying or operating the affected subsystem:
 
 - Components, hooks, theme CSS, public entry points, or stories under `src/`: read [src/AGENTS.md](./src/AGENTS.md).
-- Storybook configuration, Vite/Vitest configs, preview plugins, Docs theming, or `devhost.toml` preview routing: read [.storybook/AGENTS.md](./.storybook/AGENTS.md).
+- Storybook configuration, Bun browser-test configuration, preview plugins, Docs theming, or `devhost.toml` preview routing: read [.storybook/AGENTS.md](./.storybook/AGENTS.md).
 - `shadcn-prototype` CLI (`cli/`), workspace template (`templates/prototype/`), or `skills/shadcn-prototype/`: read [cli/AGENTS.md](./cli/AGENTS.md).
 - Lint plugin under `lint/` or the exported browser checks under `src/testing/`: read [packaging and build contracts](./docs/internal/packaging-and-build.md) and [validation and testing contracts](./docs/internal/validation-and-testing.md).
 - Build, LLM docs, validation/test runners, site builder, or snapshot gallery under `scripts/`: read [scripts/AGENTS.md](./scripts/AGENTS.md).

@@ -1,6 +1,6 @@
 import { CheckIcon, PlayIcon } from "lucide-react";
 import { useId } from "react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { AnalyticsProvider, AnalyticsScope } from "../../analytics/index.js";
 import { Button } from "../../Button.js";

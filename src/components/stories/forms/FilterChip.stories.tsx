@@ -1,5 +1,5 @@
 import { useState } from "react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, within } from "storybook/test";
 import { FilterChip } from "../../FilterChip";
 

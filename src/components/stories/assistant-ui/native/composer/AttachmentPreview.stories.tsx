@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor, within } from "storybook/test";
 import { UserMessageAttachments } from "../../../../assistant-ui/native/AttachmentPreview.js";
 import { ComposerAttachmentFixture, MessageAttachmentFixture } from "../fixtures/attachments.js";

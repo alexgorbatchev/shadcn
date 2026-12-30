@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import {
   CheckIcon,
   CircleAlertIcon,

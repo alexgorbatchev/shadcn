@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { CalendarIcon, CheckIcon, ChevronRightIcon, InfoIcon, SparklesIcon, TagIcon } from "lucide-react";
 import { expect, within } from "storybook/test";
 import { IconText } from "../../IconText";

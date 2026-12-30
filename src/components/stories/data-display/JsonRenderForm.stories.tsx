@@ -1,6 +1,6 @@
 import { ArrowRightIcon } from "lucide-react";
 import { useEffect, useState, type ReactElement } from "react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { createStateStore, defineCatalog, type Spec } from "@json-render/core";
 import { JSONUIProvider, Renderer, defineRegistry } from "@json-render/react";
 import { schema } from "@json-render/react/schema";

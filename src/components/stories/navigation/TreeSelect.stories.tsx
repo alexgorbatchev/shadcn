@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { ShieldBanIcon } from "lucide-react";
 import { Button } from "../../Button";
 import { useState, type ReactElement } from "react";

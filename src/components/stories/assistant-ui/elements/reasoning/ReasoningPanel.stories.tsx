@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, waitFor } from "storybook/test";
 import { ReasoningPanel } from "../../../../assistant-ui/elements/ReasoningPanel.js";
 const meta: Meta<typeof ReasoningPanel> = {

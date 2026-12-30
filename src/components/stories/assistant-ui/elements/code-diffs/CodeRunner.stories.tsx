@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { CodeRunner } from "../../../../assistant-ui/elements/CodeRunner.js";
 const meta: Meta<typeof CodeRunner> = {

@@ -1,6 +1,5 @@
 import { afterAll, beforeAll, expect, test } from "bun:test";
-import { resolve } from "node:path";
-import { createRsbuild, loadConfig } from "@rsbuild/core";
+import { serveGallery } from "../snapshot-gallery/gallery";
 import { chromium, type Browser } from "playwright";
 
 let closeServer: (() => Promise<void>) | undefined;
@@ -8,23 +7,9 @@ let browser: Browser;
 let origin: string;
 
 beforeAll(async () => {
-  const galleryRoot = resolve("scripts/snapshot-gallery");
-  const { content } = await loadConfig({
-    cwd: galleryRoot,
-    path: "rsbuild.config.ts",
-  });
-  const rsbuild = await createRsbuild({
-    cwd: galleryRoot,
-    rsbuildConfig: {
-      ...content,
-      mode: "development",
-      logLevel: "silent",
-      server: { ...content.server, port: 0, strictPort: false, open: false },
-    },
-  });
-  const started = await rsbuild.startDevServer();
-  closeServer = () => started.server.close();
-  origin = started.urls[0] ?? `http://127.0.0.1:${started.port}`;
+  const server = serveGallery(0);
+  closeServer = () => server.stop();
+  origin = server.url.origin;
   browser = await chromium.launch({ headless: true });
   const page = await browser.newPage();
   try {

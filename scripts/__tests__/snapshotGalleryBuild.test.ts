@@ -16,25 +16,13 @@ let origin: string;
 let scripts: string[];
 
 beforeAll(async () => {
-  command = runTestCommand(
-    [
-      process.execPath,
-      "run",
-      "rsbuild",
-      "build",
-      "--root",
-      "scripts/snapshot-gallery",
-      "--config",
-      "rsbuild.config.ts",
-    ],
-    {
-      env: { NODE_ENV: "production", SNAPSHOT_GALLERY_OUT_DIR: output },
-      cancelSignal: controller.signal,
-      timeout: 60_000,
-    },
-  );
+  command = runTestCommand([process.execPath, "scripts/snapshot-gallery/gallery.ts", "build"], {
+    env: { NODE_ENV: "production", SNAPSHOT_GALLERY_OUT_DIR: output },
+    cancelSignal: controller.signal,
+    timeout: 60_000,
+  });
   await command;
-  scripts = await Array.fromAsync(new Bun.Glob("assets/*.js").scan(output));
+  scripts = await Array.fromAsync(new Bun.Glob("**/*.js").scan(output));
   server = Bun.serve({
     hostname: "127.0.0.1",
     port: 0,

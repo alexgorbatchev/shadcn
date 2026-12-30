@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor, within } from "storybook/test";
 import Color from "colorjs.io";
 import { TerminalAnsiFragment } from "../../../../assistant-ui/elements/TerminalAnsiFragment.js";

@@ -1,6 +1,6 @@
 import type { ComponentProps } from "react";
 import type { DateRange } from "@daypicker/react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { enUS } from "@daypicker/persian";
 import { useState } from "react";
 import { expect, userEvent, waitFor, within } from "storybook/test";

@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { Rows3Icon, RulerIcon } from "lucide-react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";

@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor } from "storybook/test";
 import { ShikiHighlighter } from "../../../../assistant-ui/elements/ShikiHighlighter.js";
 import { fixture_reviewLanguage, fixture_reviewLanguageLoader } from "../fixtures/highlighter.js";

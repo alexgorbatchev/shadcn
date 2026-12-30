@@ -1,6 +1,6 @@
 import { LogInIcon } from "lucide-react";
 import { ButtonLink } from "../../ButtonLink";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { EmailCodeAuthForm } from "../../input-otp/EmailCodeAuthForm";
 

@@ -1,5 +1,5 @@
 import { within } from "storybook/test";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, waitFor } from "storybook/test";
 import { ToolCall } from "../../../../assistant-ui/elements/ToolCall.js";
 const meta: Meta<typeof ToolCall> = {

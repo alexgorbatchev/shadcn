@@ -13,7 +13,7 @@ import {
   UploadIcon,
   XIcon,
 } from "lucide-react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import type { ComponentProps } from "react";
 import { useRef, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";

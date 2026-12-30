@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { ComposerAttachmentChip } from "../../../../assistant-ui/elements/ComposerAttachmentChip.js";
 import { fixture_composerAttachment } from "../fixtures.js";

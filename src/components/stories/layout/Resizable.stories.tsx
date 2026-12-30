@@ -1,5 +1,5 @@
 import { Maximize2Icon, Minimize2Icon, MoveHorizontalIcon } from "lucide-react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { useMediaQuery } from "../../../hooks/useMediaQuery";
 import { usePanelRef } from "react-resizable-panels";

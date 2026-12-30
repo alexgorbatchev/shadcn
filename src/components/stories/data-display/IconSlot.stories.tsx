@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { CheckIcon, CircleAlertIcon, ClockIcon } from "lucide-react";
 import { expect } from "storybook/test";
 import { IconSlot } from "../../IconSlot";

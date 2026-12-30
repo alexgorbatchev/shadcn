@@ -15,7 +15,7 @@ import {
   XIcon,
 } from "lucide-react";
 import type { ComponentProps, ReactElement } from "react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import type { DialogRootChangeEventDetails } from "@base-ui/react/dialog";
 import { expect, fn, waitFor, within } from "storybook/test";

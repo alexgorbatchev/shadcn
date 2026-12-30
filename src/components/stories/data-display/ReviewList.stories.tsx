@@ -1,6 +1,6 @@
 import { InfoIcon, PlayIcon, SquareIcon } from "lucide-react";
 import { useState, type ReactElement } from "react";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { expect, waitFor, within } from "storybook/test";
 import { ReviewList, type IReviewListRow } from "../../ReviewList";
 import { Button } from "../../Button";

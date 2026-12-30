@@ -1,6 +1,6 @@
 import type { ComponentProps, FormEvent, MouseEvent, ReactElement } from "react";
 import type { Button as ButtonPrimitive } from "@base-ui/react/button";
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
 import { CheckIcon, FileIcon, PlayIcon, RotateCcwIcon, XIcon } from "lucide-react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
