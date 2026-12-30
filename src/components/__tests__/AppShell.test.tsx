@@ -455,6 +455,14 @@ test.each([undefined, "100dvh", "100vh"])(
   },
 );
 
+test("a shell renders where there is no visual viewport, such as a DOM emulation", async () => {
+  await page.viewport(412, 761);
+  Object.defineProperty(window, "visualViewport", { configurable: true, value: undefined });
+  const screen = await renderChatShell();
+  await expect.element(screen.getByRole("textbox", { name: "Message" })).toBeVisible();
+  expect(shellBox().height).toBe(761);
+});
+
 test("a shell below a banner stays there until the keyboard pans past it", async () => {
   await page.viewport(412, 761);
   const keyboard = installKeyboardViewport();

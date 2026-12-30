@@ -12,8 +12,9 @@ const MIN_KEYBOARD_HEIGHT = 60;
 export function useKeyboardFit(ref: RefObject<HTMLElement | null>, enabled: boolean): void {
   useEffect(() => {
     const element = ref.current;
+    // A DOM emulation in tests may leave the visual viewport undefined rather than null.
     const viewport = window.visualViewport;
-    if (!enabled || element === null || viewport === null) return undefined;
+    if (!enabled || !element || !viewport) return undefined;
     let shift = 0;
     const reset = (): void => {
       shift = 0;
