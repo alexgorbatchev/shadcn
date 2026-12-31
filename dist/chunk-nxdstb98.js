@@ -19,7 +19,7 @@ import {
 } from "./chunk-hf8tp1xr.js";
 import {
   ThreadList3
-} from "./chunk-k69bmvhc.js";
+} from "./chunk-4ax3v2fc.js";
 
 // src/components/assistant-ui/native/ThreadListSidebar.tsx
 import { MessagesSquare } from "lucide-react";

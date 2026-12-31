@@ -92,15 +92,15 @@ import {
   ThreadListItems2,
   ThreadListNew2,
   ThreadListItem2
-} from "../../../chunk-k69bmvhc.js";
+} from "../../../chunk-4ax3v2fc.js";
 import"../../../chunk-psyx0tcy.js";
 import"../../../chunk-c79b4tq0.js";
-import"../../../chunk-ejjzevht.js";
+import"../../../chunk-12nqdhta.js";
 import"../../../chunk-8ntb708w.js";
 import"../../../chunk-aetbpadq.js";
 import {
   AssistantModal2
-} from "../../../chunk-g4vx03xs.js";
+} from "../../../chunk-evg9aq83.js";
 import"../../../chunk-gmz2cx04.js";
 import"../../../chunk-82hwz31e.js";
 import"../../../chunk-6a7mjjx1.js";
@@ -233,7 +233,7 @@ import"../../../chunk-4bjqbky7.js";
 import"../../../chunk-z7w448g0.js";
 import {
   ThreadListSidebar2
-} from "../../../chunk-y5r10tsp.js";
+} from "../../../chunk-nxdstb98.js";
 import {
   useVoiceTranscript2,
   VoiceConversation2

@@ -7,7 +7,7 @@ import {
 import {
   Toolbar2,
   ToolbarButton2
-} from "./chunk-j3r860ab.js";
+} from "./chunk-svbf21gh.js";
 
 // src/components/assistant-ui/elements/MobileComposer.tsx
 import { useRef } from "react";

@@ -17,7 +17,7 @@ import {
   ThreadListSearch2,
   ThreadListRoot2,
   ThreadListItems2
-} from "./chunk-k69bmvhc.js";
+} from "./chunk-4ax3v2fc.js";
 
 // src/components/assistant-ui/native/AssistantModal.tsx
 import { BotIcon, HistoryIcon, PlusIcon, XIcon } from "lucide-react";
