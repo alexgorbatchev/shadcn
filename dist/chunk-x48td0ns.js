@@ -78,7 +78,7 @@ function ContextMenuTrigger2({
     ...props,
     onContextMenu: (event) => {
       const { button, pointerType } = event.nativeEvent;
-      const isFromKeyboard = !pointerType && button !== 2;
+      const isFromKeyboard = pointerType ? pointerType === "mouse" && button === -1 : button !== 2;
       keyboard?.setTarget(isFromKeyboard && event.target instanceof Element ? event.target : null);
       onContextMenu?.(event);
     },
