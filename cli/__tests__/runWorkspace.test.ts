@@ -62,7 +62,10 @@ test.each(["SIGINT", "SIGTERM"] as const)("%s stops the preview child and remove
   await rm(`${root}/ready`, { force: true });
   await Bun.write(
     `${root}/workspace.ts`,
-    'await Bun.write("ready", String(process.pid)); setInterval(() => {}, 1000);',
+    `import { rename } from "node:fs/promises";
+    await Bun.write("ready.tmp", String(process.pid));
+    await rename("ready.tmp", "ready");
+    setInterval(() => {}, 1000);`,
   );
   const before = [process.listenerCount("SIGINT"), process.listenerCount("SIGTERM")];
   const running = runWorkspace(root, "start", 0);
@@ -76,6 +79,7 @@ test.each(["SIGINT", "SIGTERM"] as const)("%s stops the preview child and remove
   }
   expect([process.listenerCount("SIGINT"), process.listenerCount("SIGTERM")]).toEqual(before);
   const pid = Number(await Bun.file(`${root}/ready`).text());
+  expect(pid).toBeGreaterThan(0);
   // The exit is reported before the kernel drops the process, so its id can outlive the runner by a moment.
   const goneBy = Date.now() + 3000;
   while (isAlive(pid) && Date.now() < goneBy) await Bun.sleep(5);
