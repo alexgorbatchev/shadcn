@@ -32,9 +32,9 @@ const MIN_TILE_SIZE = 28;
  */
 const CENTRED =
   "[data-slot=icon-text][data-align=center], [data-slot=item-media]:last-child:not(:first-child), [data-slot=item-actions] > svg, [data-slot=tree-item-status-marker]";
-/** Controls that stand in the row beside a text, not in its line. */
+/** Controls whose icons belong to the control itself, including select scroll arrows over the list. */
 const CONTROL =
-  "button, a, input, select, textarea, summary, [role=button], [role=checkbox], [role=radio], [role=switch]";
+  "button, a, input, select, textarea, summary, [role=button], [role=checkbox], [role=radio], [role=switch], [data-slot=select-scroll-up-button], [data-slot=select-scroll-down-button]";
 /** Controls whose label is not the text of an icon outside them. A link is left out: it is often the text of a row. */
 const LABELLED_CONTROL = "button, select, textarea, [role=button]";
 

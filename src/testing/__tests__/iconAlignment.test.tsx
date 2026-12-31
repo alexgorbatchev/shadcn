@@ -1,6 +1,6 @@
 import "../../../.storybook/preview.css";
 import type { ReactElement } from "react";
-import { CheckIcon, ChevronRightIcon } from "lucide-react";
+import { CheckIcon, ChevronDownIcon, ChevronRightIcon, ChevronUpIcon } from "lucide-react";
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, describe, expect, test } from "@alexgorbatchev/bun-browser-test/runtime";
 import { Alert, AlertDescription, AlertTitle } from "../../components/Alert.js";
@@ -229,6 +229,27 @@ test("the arrow at the end of an item is centred on purpose, a button there is m
   );
   const [arrow, button] = [...container.children].map((child) => findMisalignedIcons(child).length);
   expect([arrow, button]).toEqual([0, 1]);
+});
+
+test("select scroll arrows belong to their own controls above the options", () => {
+  const { container } = render(
+    <div className="relative h-32 w-48 overflow-hidden">
+      <div data-slot="select-scroll-up-button" className="absolute inset-x-0 top-5 flex h-6 justify-center">
+        <ChevronUpIcon size={16} />
+      </div>
+      <div role="listbox" aria-label="Select values">
+        {["One", "Two", "Three", "Four", "Five"].map((label) => (
+          <div key={label} role="option" aria-selected={false} className="h-10">
+            {label}
+          </div>
+        ))}
+      </div>
+      <div data-slot="select-scroll-down-button" className="absolute inset-x-0 bottom-0 flex h-6 justify-center">
+        <ChevronDownIcon size={16} />
+      </div>
+    </div>,
+  );
+  expect(findMisalignedIcons(container)).toEqual([]);
 });
 
 test("a control around the text sets the size of its icons", () => {
