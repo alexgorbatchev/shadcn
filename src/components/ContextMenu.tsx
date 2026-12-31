@@ -70,10 +70,11 @@ function ContextMenuTrigger({
       className={(state) => cn("select-none", typeof className === "function" ? className(state) : className)}
       {...props}
       onContextMenu={(event) => {
-        // Shift+F10 and the Menu key raise `contextmenu` with no pointer behind it, at the middle of the
-        // focused element, where the menu would cover what it acts on.
+        // Shift+F10 and the Menu key raise `contextmenu` at the middle of the focused element, where the menu
+        // would cover what it acts on. Chrome sends its own as a mouse event with no button; a script-raised
+        // one has no pointer type. A touch long press also has no button.
         const { button, pointerType } = event.nativeEvent as PointerEvent;
-        const isFromKeyboard = !pointerType && button !== 2;
+        const isFromKeyboard = pointerType ? pointerType === "mouse" && button === -1 : button !== 2;
         keyboard?.setTarget(isFromKeyboard && event.target instanceof Element ? event.target : null);
         onContextMenu?.(event);
       }}

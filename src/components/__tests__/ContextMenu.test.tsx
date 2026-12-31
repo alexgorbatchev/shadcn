@@ -23,26 +23,35 @@ const pad = (): Element => document.querySelector("button") as Element;
 const menu = (): Element => page.getByRole("menu", { name: "Pad actions" }).element();
 const first = (): Element => page.getByRole("menuitem", { name: "Play" }).element();
 
-// Shift+F10 and the Menu key raise `contextmenu` with no pointer type, at the middle of the focused element.
-function raiseFromKeyboard(): void {
+// The app-raised event for macOS carries no pointer type. Chrome raises its own for Shift+F10 and the Menu key
+// elsewhere, as a mouse event with no button.
+const KEYBOARD_EVENTS = {
+  "a script": (init: MouseEventInit) => new MouseEvent("contextmenu", init),
+  Chrome: (init: MouseEventInit) => new PointerEvent("contextmenu", { ...init, button: -1, pointerType: "mouse" }),
+};
+
+function raiseFromKeyboard(create = KEYBOARD_EVENTS["a script"]): void {
   const { left, top, width, height } = pad().getBoundingClientRect();
   const init = { bubbles: true, cancelable: true, clientX: left + width / 2, clientY: top + height / 2 };
-  pad().dispatchEvent(new MouseEvent("contextmenu", init));
+  pad().dispatchEvent(create(init));
 }
 
-test("a menu raised from the keyboard opens below its element with the first item highlighted", async () => {
-  await page.viewport(1280, 800);
-  await render(<Menu />);
-  raiseFromKeyboard();
-  await expect.poll(() => document.activeElement === first()).toBe(true);
-  expect(first()).toHaveAttribute("data-highlighted");
-  await expect
-    .poll(() => menu().getBoundingClientRect().top)
-    .toBeGreaterThanOrEqual(pad().getBoundingClientRect().bottom);
-  expect(Math.round(menu().getBoundingClientRect().left)).toBe(Math.round(pad().getBoundingClientRect().left));
-  await userEvent.keyboard("{ArrowDown}");
-  await expect.element(page.getByRole("menuitem", { name: "Clear" })).toHaveFocus();
-});
+test.each(Object.entries(KEYBOARD_EVENTS))(
+  "a menu raised from the keyboard by %s opens below its element with the first item highlighted",
+  async (_source, create) => {
+    await page.viewport(1280, 800);
+    await render(<Menu />);
+    raiseFromKeyboard(create);
+    await expect.poll(() => document.activeElement === first()).toBe(true);
+    expect(first()).toHaveAttribute("data-highlighted");
+    await expect
+      .poll(() => menu().getBoundingClientRect().top)
+      .toBeGreaterThanOrEqual(pad().getBoundingClientRect().bottom);
+    expect(Math.round(menu().getBoundingClientRect().left)).toBe(Math.round(pad().getBoundingClientRect().left));
+    await userEvent.keyboard("{ArrowDown}");
+    await expect.element(page.getByRole("menuitem", { name: "Clear" })).toHaveFocus();
+  },
+);
 
 test("a right-click after a keyboard open still opens at the pointer with no item highlighted", async () => {
   await page.viewport(1280, 800);
