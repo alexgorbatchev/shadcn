@@ -832,7 +832,10 @@ export const DisabledReasons: Story = {
     const move = menu.getByRole("menuitem", { name: /Move audio file/ });
     await expect(move).toHaveAttribute("aria-disabled", "true");
     await expect(move).toHaveAccessibleDescription("One track only");
-    await waitFor(() => expect(menu.getByText("One track only")).toBeVisible());
+    const reason = menu.getByText("One track only");
+    await waitFor(() => expect(reason).toBeVisible());
+    const icon = move.querySelector("svg")!;
+    await expect(reason.getBoundingClientRect().top - icon.getBoundingClientRect().bottom).toBeGreaterThanOrEqual(8);
     await userEvent.keyboard("{ArrowDown}");
     await expect(menu.getByRole("menuitem", { name: /Edit track info/ })).toHaveFocus();
     await userEvent.keyboard("{ArrowDown}");
