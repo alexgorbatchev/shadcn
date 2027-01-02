@@ -15,7 +15,7 @@ import {
   Button2
 } from "../../chunk-9b8pb1x0.js";
 import"../../chunk-c79b4tq0.js";
-import"../../chunk-nn6sca13.js";
+import"../../chunk-0jqgcy52.js";
 import"../../chunk-gthhk560.js";
 import"../../chunk-psyx0tcy.js";
 import"../../chunk-yesgb9c1.js";
@@ -24,10 +24,10 @@ import {
   Command2,
   CommandDialog2,
   CommandInput2
-} from "../../chunk-ffr2nb83.js";
+} from "../../chunk-q3kbsk6t.js";
 import {
   CommandPaletteList
-} from "../../chunk-686hba9p.js";
+} from "../../chunk-z9ktmtan.js";
 import"../../chunk-z3wcfch9.js";
 import {
   Text2
@@ -134,7 +134,7 @@ function PaletteDialog({
     open: true,
     size: "wide",
     density,
-    className: "top-[10dvh] bottom-auto my-0 max-h-[80dvh]",
+    className: "top-[calc(var(--visible-top,0px)+0.1*var(--visible-height,100dvh))] bottom-auto my-0 max-h-[calc(0.8*var(--visible-height,100dvh))]",
     onOpenChange: (isOpen) => {
       if (!isOpen)
         onClose();
@@ -177,7 +177,7 @@ function PaletteDialog({
         }),
         /* @__PURE__ */ jsx(CommandPaletteList, {
           label: parent?.label ?? title,
-          className: "max-h-[min(28rem,65dvh)]",
+          className: "max-h-[min(28rem,calc(0.65*var(--visible-height,100dvh)))]",
           empty: !isLoading && failedGroups.length === 0 ? /* @__PURE__ */ jsx(Fragment, {
             children: renderEmpty(query)
           }) : undefined,

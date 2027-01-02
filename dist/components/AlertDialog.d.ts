@@ -11,7 +11,7 @@ declare function AlertDialogOverlay({ density, className, ...props }: AlertDialo
 type AlertDialogContentProps = AlertDialogPrimitive.Popup.Props & {
     size?: "default" | "sm";
 } & IDensityProps;
-declare function AlertDialogContent({ density, className, size, ...props }: AlertDialogContentProps): ReactElement;
+declare function AlertDialogContent({ density, className, size, ref, ...props }: AlertDialogContentProps): ReactElement;
 type AlertDialogHeaderProps = ComponentProps<"div"> & IDensityProps;
 declare function AlertDialogHeader({ density, className, ...props }: AlertDialogHeaderProps): ReactElement;
 type AlertDialogFooterProps = ComponentProps<"div"> & IDensityProps;

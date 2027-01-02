@@ -12,7 +12,7 @@ type DialogContentProps = DialogPrimitive.Popup.Props & {
     showCloseButton?: boolean;
     size?: "default" | "wide" | "narrow" | "fullscreen";
 } & IDensityProps;
-declare function DialogContent({ density, className, children, showCloseButton, size, ...props }: DialogContentProps): ReactElement;
+declare function DialogContent({ density, className, children, showCloseButton, size, ref, ...props }: DialogContentProps): ReactElement;
 type DialogHeaderProps = ComponentProps<"div"> & IDensityProps;
 declare function DialogHeader({ density, className, ...props }: DialogHeaderProps): ReactElement;
 type DialogFooterProps = ComponentProps<"div"> & {

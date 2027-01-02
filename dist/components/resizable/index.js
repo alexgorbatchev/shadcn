@@ -28,7 +28,7 @@ import {
   DrawerClose2,
   DrawerContent2,
   DrawerTitle2
-} from "../../chunk-pbbszpc9.js";
+} from "../../chunk-n5ta595h.js";
 import"../../chunk-7rgee5rs.js";
 // src/components/resizable/SplitView.tsx
 import {
@@ -327,7 +327,7 @@ function SplitView({
         children: /* @__PURE__ */ jsxs(DrawerContent2, {
           "aria-label": sidebarLabel,
           finalFocus: sidebarFinalFocus,
-          className: cn2(narrowLayout === "sheet" && "data-[swipe-axis=x]:[--drawer-content-width:min(calc(100vw-2.5rem),24rem)]", narrowLayout === "drawer" && "data-[swipe-axis=y]:[--drawer-content-max-height:100dvh] data-[swipe-axis=y]:rounded-t-none", narrowLayout === "drawer" && (sidebarExpanded ? "h-dvh" : drawerTopInset ? "h-[calc(100dvh-var(--split-view-drawer-top))]" : drawerHeight === "half" ? "h-[50dvh]" : "h-[85dvh]")),
+          className: cn2(narrowLayout === "sheet" && "data-[swipe-axis=x]:[--drawer-content-width:min(calc(100vw-2.5rem),24rem)]", narrowLayout === "drawer" && "data-[swipe-axis=y]:[--drawer-content-max-height:var(--visible-height,100dvh)] data-[swipe-axis=y]:rounded-t-none", narrowLayout === "drawer" && (sidebarExpanded ? "h-dvh" : drawerTopInset ? "h-[calc(100dvh-var(--split-view-drawer-top))]" : drawerHeight === "half" ? "h-[50dvh]" : "h-[85dvh]")),
           style: drawerTopInset ? { ["--split-view-drawer-top"]: drawerTopInset } : undefined,
           children: [
             narrowLayout === "sheet" && /* @__PURE__ */ jsxs("div", {

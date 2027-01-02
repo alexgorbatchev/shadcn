@@ -15,7 +15,7 @@ type SheetContentProps = SheetPrimitive.Popup.Props & {
      */
     width?: number | string;
 } & IDensityProps;
-declare function SheetContent({ density, className, children, side, showCloseButton, width, style, ...props }: SheetContentProps): ReactElement;
+declare function SheetContent({ density, className, children, side, showCloseButton, width, style, ref, ...props }: SheetContentProps): ReactElement;
 type SheetHeaderProps = ComponentProps<"div"> & IDensityProps;
 declare function SheetHeader({ density, className, ...props }: SheetHeaderProps): ReactElement;
 type SheetFooterProps = ComponentProps<"div"> & IDensityProps;

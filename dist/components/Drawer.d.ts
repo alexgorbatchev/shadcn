@@ -14,7 +14,7 @@ declare function DrawerOverlay({ density, className, ...props }: DrawerOverlayPr
 type DrawerSwipeHandleProps = ComponentProps<"div"> & IDensityProps;
 declare function DrawerSwipeHandle({ density, className, ...props }: DrawerSwipeHandleProps): ReactElement;
 type DrawerContentProps = DrawerPrimitive.Popup.Props & IDensityProps;
-declare function DrawerContent({ density, className, children, ...props }: DrawerContentProps): ReactElement;
+declare function DrawerContent({ density, className, children, ref, ...props }: DrawerContentProps): ReactElement;
 type DrawerHeaderProps = ComponentProps<"div"> & IDensityProps;
 declare function DrawerHeader({ density, className, ...props }: DrawerHeaderProps): ReactElement;
 type DrawerFooterProps = ComponentProps<"div"> & IDensityProps;
