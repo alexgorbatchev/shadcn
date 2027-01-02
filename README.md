@@ -379,7 +379,18 @@ The package has a lint plugin with rules that keep an application on its compone
 - `shadcn/possible-component-reimplementation` reports likely dialogs, comboboxes, and listboxes when ARIA attributes and local keyboard handling occur together.
 - `shadcn/icon-text` reports an icon aligned with a text by hand. See [Icon and text alignment](#icon-and-text-alignment).
 
-Bun 1.5 and later run them with `bun lint`, with nothing else to install. Add the plugin to `bunfig.toml`:
+Choose one way to run the rules:
+
+- **`shadcn-cli lint`** runs them with no configuration in projects where the [CLI](https://github.com/alexgorbatchev/shadcn-cli) is installed.
+- **The plugin in your lint configuration** runs them inside your own `bun lint` or oxlint run, such as CI without the CLI.
+
+Never use both in one project: `shadcn-cli lint` refuses to run when it finds the plugin or `shadcn/*` rules in a lint configuration and names the lines to remove.
+
+Rule options, such as the `icon-text` `media` list below, and ignore patterns need the plugin configuration.
+
+### Plugin configuration
+
+Bun 1.5 and later run the plugin with `bun lint`, with nothing else to install. Add the plugin to `bunfig.toml`:
 
 ```toml
 [lint]
@@ -420,14 +431,14 @@ Run the component rules on application source. The direct rule allows native con
 
 `IconText` puts an icon beside a text and keeps it on the first line when the text wraps. Use `IconSlot` for the icon of a row with more columns. Two checks keep an application on them.
 
-The lint rule `shadcn/icon-text` reports a flex or grid row that aligns an icon with a text by hand, and an icon moved with a margin or an offset. [Lint rules](#lint-rules) shows how to turn it on.
+The lint rule `shadcn/icon-text` reports a flex or grid row that aligns an icon with a text by hand, and an icon moved with a margin or an offset. [Lint rules](#lint-rules) shows both ways to run it.
 
 An icon in `IconText` is as large as the text. Give it a size of its own with `size={14}` or a `size-*` class; `size={24}` is the icon library's default and counts as no size.
 
 The rule recognises `lucide-react` icons, components whose name ends in `Icon`, and values named `icon` or `glyph`. It accepts two exceptions:
 
 - To centre an icon on a whole block of text, write `<IconText align="center">`.
-- To leave out a picture whose name ends in `Icon`, such as a coin logo, list it: `["error", { "media": ["CoinIcon"] }]`.
+- To leave out a picture whose name ends in `Icon`, such as a coin logo, list it: `["error", { "media": ["CoinIcon"] }]`. This option and ignore patterns need the plugin configuration.
 
 `assertIconAlignment` measures the rendered page, in any browser test with your real styles. It throws when an icon is more than 1.25px off the first line of its text:
 
