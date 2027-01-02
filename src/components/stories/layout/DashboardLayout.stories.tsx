@@ -17,7 +17,13 @@ const meta: Meta<typeof DashboardLayout> = {
   title: "@alexgorbatchev/shadcn/components/layout/DashboardLayout",
   component: DashboardLayout,
   tags: ["autodocs", "test"],
-  argTypes: { actions: { control: false }, children: { control: false }, footer: { control: false } },
+  argTypes: {
+    actions: { control: false },
+    children: { control: false },
+    footer: { control: false },
+    header: { control: false },
+    sidebar: { control: false },
+  },
   parameters: { layout: "padded" },
   args: {
     title: "Overview",
@@ -131,4 +137,51 @@ export const EmptyStats: Story = {
   play: async ({ canvasElement }) => {
     await expect(within(canvasElement).getByRole("heading", { name: "Overview" })).toBeVisible();
   },
+};
+
+export const Split: Story = {
+  args: {
+    variant: "split",
+    title: "Import records",
+    actions: undefined,
+    description: "Choose a file to import.",
+    stats: [],
+    children: (
+      <section aria-label="Import options" className="border-y border-border py-panel">
+        <h2>Import options</h2>
+        <p>Review the file before saving its records.</p>
+      </section>
+    ),
+    sidebar: (
+      <aside aria-label="Import activity" className="border-y border-border py-panel">
+        <h2>Import activity</h2>
+        <p>No imports yet.</p>
+      </aside>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const content = canvas.getByRole("region", { name: "Import options" });
+    const activity = canvas.getByRole("complementary", { name: "Import activity" });
+    const contentBox = content.getBoundingClientRect();
+    const activityBox = activity.getBoundingClientRect();
+    const sidebar = activity.closest<HTMLElement>("[data-slot=dashboard-sidebar]")!;
+    const wide = window.matchMedia("(min-width: 1024px)").matches;
+
+    await expect(canvas.getByRole("heading", { name: "Import records" })).toBeVisible();
+    await expect(activity).toBeVisible();
+    await expect(getComputedStyle(sidebar).borderInlineStartWidth).toBe(wide ? "1px" : "0px");
+    if (wide) {
+      await expect(activityBox.top).toBeCloseTo(contentBox.top, 0);
+      await expect(activityBox.left).toBeGreaterThan(contentBox.right);
+    } else {
+      await expect(activityBox.left).toBeCloseTo(contentBox.left, 0);
+      await expect(activityBox.top).toBeGreaterThanOrEqual(contentBox.bottom);
+    }
+  },
+};
+
+export const SplitMobile: Story = {
+  ...Split,
+  globals: { viewport: { value: "phone", isRotated: false } },
 };
