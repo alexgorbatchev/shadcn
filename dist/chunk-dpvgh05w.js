@@ -106,7 +106,7 @@ function AlertDialogFooter2({ density, className, ...props }) {
   return /* @__PURE__ */ jsx("div", {
     "data-density": density,
     "data-slot": "alert-dialog-footer",
-    className: cn2("-mx-panel -mb-panel flex shrink-0 flex-col-reverse gap-2 rounded-b-md border-t bg-muted/50 p-panel group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2 sm:flex-row sm:justify-end", className),
+    className: cn2("-mx-panel -mb-panel flex shrink-0 flex-wrap justify-end gap-2 rounded-b-md border-t bg-muted/50 p-panel group-data-[size=sm]/alert-dialog-content:grid group-data-[size=sm]/alert-dialog-content:grid-cols-2", className),
     ...props
   });
 }

@@ -1,16 +1,16 @@
 import {
   CommandList2,
   CommandGroup2
-} from "./chunk-dxsszpfq.js";
+} from "./chunk-ffr2nb83.js";
 import {
   useModelSelectorContext
 } from "./chunk-ydfx8r6d.js";
 import {
   ModelSelectorEmpty2
-} from "./chunk-sq9dwz2d.js";
+} from "./chunk-jcfj96nh.js";
 import {
   ModelSelectorItem2
-} from "./chunk-bgev8jvt.js";
+} from "./chunk-qzk8aq1s.js";
 
 // src/components/assistant-ui/elements/ModelSelectorList.tsx
 import { jsx, jsxs, Fragment } from "react/jsx-runtime";

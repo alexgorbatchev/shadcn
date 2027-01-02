@@ -211,6 +211,14 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 {}
 ```
 
+### Phone
+
+```tsx
+{
+    globals: { viewport: { value: "phone", isRotated: false } }
+}
+```
+
 ### WideForm
 
 ```tsx

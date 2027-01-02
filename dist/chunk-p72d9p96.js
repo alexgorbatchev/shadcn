@@ -3,7 +3,7 @@ import {
 } from "./chunk-zh75v79c.js";
 import {
   MermaidDiagram3
-} from "./chunk-f6rdpaff.js";
+} from "./chunk-ep5z41rr.js";
 
 // src/components/assistant-ui/elements/GenerativeUi.tsx
 import ReactMarkdown from "react-markdown";

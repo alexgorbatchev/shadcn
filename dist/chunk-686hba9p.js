@@ -4,7 +4,7 @@ import {
   CommandGroup2,
   CommandItem2,
   CommandShortcut2
-} from "./chunk-dxsszpfq.js";
+} from "./chunk-ffr2nb83.js";
 
 // src/components/command/CommandPaletteList.tsx
 import { jsx, jsxs } from "react/jsx-runtime";

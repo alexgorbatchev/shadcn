@@ -1,6 +1,6 @@
 import {
   CommandEmpty2
-} from "./chunk-dxsszpfq.js";
+} from "./chunk-ffr2nb83.js";
 
 // src/components/assistant-ui/elements/ModelSelectorEmpty.tsx
 import { jsx } from "react/jsx-runtime";

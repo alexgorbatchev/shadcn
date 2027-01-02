@@ -1,6 +1,6 @@
 import {
   CommandSeparator2
-} from "./chunk-dxsszpfq.js";
+} from "./chunk-ffr2nb83.js";
 
 // src/components/assistant-ui/elements/ModelSelectorSeparator.tsx
 import { jsx } from "react/jsx-runtime";

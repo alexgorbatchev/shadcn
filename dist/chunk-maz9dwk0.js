@@ -36,7 +36,7 @@ import {
   UserMessageAttachments2,
   ComposerAttachments3,
   ComposerAddAttachment2
-} from "./chunk-zfbt6r78.js";
+} from "./chunk-2etfw7bd.js";
 import {
   getFileHref,
   File2
@@ -46,7 +46,7 @@ import {
 } from "./chunk-773vgg68.js";
 import {
   Image2
-} from "./chunk-qzdypge8.js";
+} from "./chunk-9c7e1d2b.js";
 import {
   MarkdownText2
 } from "./chunk-pt4n0yf8.js";

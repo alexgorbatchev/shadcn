@@ -131,7 +131,7 @@ function DialogFooter2({
   return /* @__PURE__ */ jsxs("div", {
     "data-density": density,
     "data-slot": "dialog-footer",
-    className: cn2("-mx-panel -mb-panel flex shrink-0 flex-col-reverse gap-2 rounded-b-md border-t bg-muted/50 p-panel sm:flex-row sm:justify-end", className),
+    className: cn2("-mx-panel -mb-panel flex shrink-0 flex-wrap justify-end gap-2 rounded-b-md border-t bg-muted/50 p-panel", className),
     ...props,
     children: [
       children,

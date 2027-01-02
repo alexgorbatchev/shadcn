@@ -12,31 +12,31 @@ import {
 } from "./chunk-ewrsd5s6.js";
 import {
   ModelSelectorFocusAnchor2
-} from "./chunk-z1bbrpdv.js";
+} from "./chunk-c3124ev7.js";
 import {
   ModelSelectorSearch2
-} from "./chunk-6r0vbzkb.js";
+} from "./chunk-h1n6pc8s.js";
 import {
   ModelSelectorEmpty2
-} from "./chunk-sq9dwz2d.js";
+} from "./chunk-jcfj96nh.js";
 import {
   ModelSelectorItem2
-} from "./chunk-bgev8jvt.js";
+} from "./chunk-qzk8aq1s.js";
 import {
   ModelSelectorList2
-} from "./chunk-tzpbgb7r.js";
+} from "./chunk-dea712hr.js";
 import {
   ModelSelectorEffort2
 } from "./chunk-ec485wv5.js";
 import {
   ModelSelectorContent2
-} from "./chunk-0maw089b.js";
+} from "./chunk-htwejbe0.js";
 import {
   ModelSelectorGroup2
-} from "./chunk-v3n7d4v7.js";
+} from "./chunk-8sbbt3bz.js";
 import {
   ModelSelectorSeparator2
-} from "./chunk-34s1ghxv.js";
+} from "./chunk-4bqceqk3.js";
 
 // src/components/assistant-ui/native/ModelSelector.tsx
 import { memo, useEffect } from "react";

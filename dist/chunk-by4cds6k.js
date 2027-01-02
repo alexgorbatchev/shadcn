@@ -1,10 +1,10 @@
 import {
   Command2,
   CommandInput2
-} from "./chunk-dxsszpfq.js";
+} from "./chunk-ffr2nb83.js";
 import {
   CommandPaletteList
-} from "./chunk-jn4gs5vn.js";
+} from "./chunk-686hba9p.js";
 import {
   Kbd2,
   KbdGroup2
