@@ -163,7 +163,7 @@ function DialogFooter({
       data-density={density}
       data-slot="dialog-footer"
       className={cn(
-        "-mx-panel -mb-panel flex shrink-0 flex-col-reverse gap-2 rounded-b-md border-t bg-muted/50 p-panel sm:flex-row sm:justify-end",
+        "-mx-panel -mb-panel flex shrink-0 flex-wrap justify-end gap-2 rounded-b-md border-t bg-muted/50 p-panel",
         className,
       )}
       {...props}

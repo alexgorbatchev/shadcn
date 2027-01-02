@@ -60,6 +60,10 @@ export const Default: Story = {
     await expect(getComputedStyle(dialog).animationName === "none").toBe(
       canvasElement.ownerDocument.defaultView?.matchMedia("(prefers-reduced-motion: reduce)").matches,
     );
+    const cancelBounds = within(dialog).getByRole("button", { name: "Cancel" }).getBoundingClientRect();
+    const primaryBounds = within(dialog).getByRole("button", { name: "Delete" }).getBoundingClientRect();
+    await expect(primaryBounds.top).toBeCloseTo(cancelBounds.top, 0);
+    await expect(primaryBounds.left).toBeGreaterThan(cancelBounds.right);
     const overlay = canvasElement.ownerDocument.querySelector("[data-slot=alert-dialog-overlay]") as HTMLElement;
     await expect(getComputedStyle(overlay).animationName === "none").toBe(
       canvasElement.ownerDocument.defaultView?.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -71,6 +75,13 @@ export const Default: Story = {
     await expect(within(canvasElement).queryByRole("status")).not.toBeInTheDocument();
   },
 };
+
+/** The actions share a row on a phone, in the same order as on desktop. */
+export const Phone: Story = {
+  ...Default,
+  globals: { viewport: { value: "phone", isRotated: false } },
+};
+
 export const Open: Story = {
   args: { defaultOpen: true },
   parameters: { docs: { story: { inline: false, height: "420px" } } },
