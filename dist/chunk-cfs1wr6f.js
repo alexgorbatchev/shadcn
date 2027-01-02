@@ -7559,18 +7559,23 @@ function DashboardLayout2({
   title,
   description,
   actions,
+  header,
   filters,
-  stats,
+  stats = [],
   children,
   footer,
-  density
+  density,
+  variant = "default",
+  sidebar
 }) {
+  const split = variant === "split";
   return /* @__PURE__ */ jsxs47("div", {
     "data-density": density,
+    "data-slot": "dashboard-layout",
     "data-scroll": "none",
-    className: "grid min-w-0 gap-6",
+    className: cn2("grid min-w-0", split ? "gap-7" : "gap-6"),
     children: [
-      /* @__PURE__ */ jsx69(PageHeader2, {
+      title === undefined ? header : /* @__PURE__ */ jsx69(PageHeader2, {
         title,
         description,
         actions
@@ -7585,7 +7590,21 @@ function DashboardLayout2({
           }, id))
         })
       }),
-      /* @__PURE__ */ jsx69("div", {
+      split ? /* @__PURE__ */ jsxs47("div", {
+        "data-slot": "dashboard-columns",
+        className: "grid min-w-0 items-start lg:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)] lg:gap-x-panel-sm",
+        children: [
+          /* @__PURE__ */ jsx69("div", {
+            className: "min-w-0",
+            children
+          }),
+          /* @__PURE__ */ jsx69("div", {
+            "data-slot": "dashboard-sidebar",
+            className: "min-w-0 lg:self-stretch lg:border-s lg:border-solid lg:border-border lg:ps-panel-sm",
+            children: sidebar
+          })
+        ]
+      }) : /* @__PURE__ */ jsx69("div", {
         className: "grid min-w-0 gap-4",
         children
       }),

@@ -25,13 +25,16 @@ Selected props defined by the package. Consult the public TypeScript declaration
 ```tsx
 {
   children: ReactNode;
-  stats: readonly DashboardStat[];
-  title: string;
   actions?: ReactNode;
   density?: Density;
   description?: ReactNode;
   filters?: ReactNode;
   footer?: ReactNode;
+  header?: ReactNode;
+  sidebar?: ReactNode;
+  stats?: readonly DashboardStat[];
+  title?: string;
+  variant?: "default" | "split";
 }
 ```
 
@@ -44,7 +47,13 @@ DashboardLayout
 ## Story controls
 
 ```tsx
-{ actions: { control: false }, children: { control: false }, footer: { control: false } }
+{
+    actions: { control: false },
+    children: { control: false },
+    footer: { control: false },
+    header: { control: false },
+    sidebar: { control: false },
+}
 ```
 
 ## Default args
@@ -112,5 +121,50 @@ Storybook CSF excerpts. Default args and render apply unless overridden. Local h
 ```tsx
 {
     args: { stats: [], description: undefined, actions: undefined, footer: undefined }
+}
+```
+
+### Split
+
+```tsx
+{
+    args: {
+        variant: "split",
+        title: "Import records",
+        actions: undefined,
+        description: "Choose a file to import.",
+        stats: [],
+        children: (<section aria-label="Import options" className="border-y border-border py-panel">
+        <h2>Import options</h2>
+        <p>Review the file before saving its records.</p>
+      </section>),
+        sidebar: (<aside aria-label="Import activity" className="border-y border-border py-panel">
+        <h2>Import activity</h2>
+        <p>No imports yet.</p>
+      </aside>),
+    }
+}
+```
+
+### SplitMobile
+
+```tsx
+{
+    args: {
+        variant: "split",
+        title: "Import records",
+        actions: undefined,
+        description: "Choose a file to import.",
+        stats: [],
+        children: (<section aria-label="Import options" className="border-y border-border py-panel">
+        <h2>Import options</h2>
+        <p>Review the file before saving its records.</p>
+      </section>),
+        sidebar: (<aside aria-label="Import activity" className="border-y border-border py-panel">
+        <h2>Import activity</h2>
+        <p>No imports yet.</p>
+      </aside>),
+    },
+    globals: { viewport: { value: "phone", isRotated: false } }
 }
 ```

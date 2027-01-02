@@ -31,7 +31,7 @@ import {
   PaginationNext2,
   PaginationEllipsis2,
   getInitials
-} from "../../chunk-fb4w9cvf.js";
+} from "../../chunk-cfs1wr6f.js";
 import"../../chunk-ftbdbe9h.js";
 import"../../chunk-c79b4tq0.js";
 import {
