@@ -655,7 +655,8 @@ export const FullscreenDialog: Story = {
       dialog.getBoundingClientRect().bottom - parseFloat(style.paddingBottom) - parseFloat(style.borderBottomWidth);
     await expect(comparison.getBoundingClientRect().bottom).toBeCloseTo(contentBottom, 0);
     await userEvent.click(content.getByRole("button", { name: "Swipe" }));
-    await expect(await content.findByRole("slider", { name: "Swipe divider" })).toBeVisible();
+    const divider = await content.findByRole("slider", { name: "Swipe divider" });
+    await expect(divider.closest("[data-slot=image-swipe-divider-handle]")).toBeVisible();
     await userEvent.keyboard("{Escape}");
     await waitFor(() => expect(dialog).not.toBeInTheDocument());
   },

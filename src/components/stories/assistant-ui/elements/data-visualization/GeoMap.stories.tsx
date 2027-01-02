@@ -617,6 +617,8 @@ export const RefitsOnResize: Story = {
   play: async ({ canvasElement }) => {
     const region = await waitForMap(canvasElement);
     const canvas = within(canvasElement);
+    await canvas.findByTitle("Paris", {}, MAP_LOAD);
+    await canvas.findByTitle("London", {}, MAP_LOAD);
     const spread = (): number =>
       canvas.getByTitle("Paris").getBoundingClientRect().left -
       canvas.getByTitle("London").getBoundingClientRect().left;
@@ -624,7 +626,7 @@ export const RefitsOnResize: Story = {
     const frame = canvas.getByTestId("GeoMapFrame");
     frame.style.height = "720px";
     frame.style.width = "1100px";
-    await waitFor(() => expect(spread()).toBeGreaterThan(before * 1.5));
+    await waitFor(() => expect(spread()).toBeGreaterThan(before * 1.5), MAP_ZOOM);
     await expectInside(canvas.getByTitle("Paris"), region);
     await expect(canvas.queryByRole("button", { name: "Reset view" })).not.toBeInTheDocument();
   },
