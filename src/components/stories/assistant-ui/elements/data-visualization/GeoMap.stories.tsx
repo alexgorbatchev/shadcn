@@ -107,7 +107,7 @@ export const NumberedMarkers: Story = {
   play: async ({ args, canvasElement }) => {
     const region = await waitForMap(canvasElement, "Map of 3 places");
     const map = within(region);
-    const first = map.getByRole("button", { name: "London" });
+    const first = await map.findByRole("button", { name: "London" }, MAP_LOAD);
     await expect(first).toHaveTextContent("1");
     const wide = map.getByRole("button", { name: "Paris" });
     await expectInside(map.getByText("12.3"), wide);
@@ -134,7 +134,7 @@ export const FocusedPlaces: Story = {
   play: async ({ canvasElement }) => {
     const region = await waitForMap(canvasElement, "Map of 3 places");
     const map = within(region);
-    await expectInside(map.getByRole("button", { name: "Paris" }), region);
+    await expectInside(await map.findByRole("button", { name: "Paris" }, MAP_LOAD), region);
     await expectInside(map.getByRole("button", { name: "Reims" }), region);
     // The start stays on the map, out of view until the reader zooms out.
     const start = map.getByRole("button", { name: "London" }).getBoundingClientRect();

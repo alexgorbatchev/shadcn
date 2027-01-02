@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { ModelSelectorSearch } from "../../../../assistant-ui/elements/ModelSelectorSearch.js";
 import { ModelSelectorFixture } from "../fixtures/modelSelector.js";
 import { ModelSelectorList } from "../../../../assistant-ui/elements/ModelSelectorList.js";
@@ -22,7 +22,7 @@ const Default: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole("combobox", { name: "Choose model" }));
     await userEvent.type(await canvas.findByRole("combobox", { name: "Model" }), "missing");
-    await expect(await canvas.findByText("No models found.")).toBeVisible();
+    await waitFor(() => expect(canvas.getByText("No models found.")).toBeVisible());
     await expect(canvas.queryByRole("option")).not.toBeInTheDocument();
   },
 };
