@@ -453,7 +453,7 @@ export function SplitView({
           className={cn(
             narrowLayout === "sheet" && "data-[swipe-axis=x]:[--drawer-content-width:min(calc(100vw-2.5rem),24rem)]",
             narrowLayout === "drawer" &&
-              "data-[swipe-axis=y]:[--drawer-content-max-height:100dvh] data-[swipe-axis=y]:rounded-t-none",
+              "data-[swipe-axis=y]:[--drawer-content-max-height:var(--visible-height,100dvh)] data-[swipe-axis=y]:rounded-t-none",
             narrowLayout === "drawer" &&
               (sidebarExpanded
                 ? "h-dvh"

@@ -86,7 +86,7 @@ export function FormDialog({
       {/* Outside the scrolling body, so a failed submission shows beside the button that caused it however tall the form
           is. A very long message scrolls in place instead of pushing the footer out. */}
       {error && (
-        <ScrollArea density={density} className="max-h-[30dvh] shrink-0">
+        <ScrollArea density={density} className="max-h-[calc(0.3*var(--visible-height,100dvh))] shrink-0">
           <Alert variant="destructive" density={density}>
             <CircleAlertIcon aria-hidden="true" />
             <AlertDescription>{error}</AlertDescription>

@@ -236,7 +236,7 @@ function CommandList({ className, ...props }: ComponentProps<typeof CommandPrimi
     <CommandPrimitive.List
       data-slot="command-list"
       className={cn(
-        "max-h-[min(28rem,60dvh)] scroll-py-1 overflow-x-hidden overflow-y-auto pt-1 pb-1 outline-none",
+        "max-h-[min(28rem,calc(0.6*var(--visible-height,100dvh)))] scroll-py-1 overflow-x-hidden overflow-y-auto pt-1 pb-1 outline-none",
         className,
       )}
       {...props}

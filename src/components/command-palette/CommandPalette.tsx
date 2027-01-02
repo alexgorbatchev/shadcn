@@ -113,7 +113,7 @@ function PaletteDialog({
       size="wide"
       density={density}
       // Held at the top, so the field stays put while the list below it grows and shrinks.
-      className="top-[10dvh] bottom-auto my-0 max-h-[80dvh]"
+      className="top-[calc(var(--visible-top,0px)+0.1*var(--visible-height,100dvh))] bottom-auto my-0 max-h-[calc(0.8*var(--visible-height,100dvh))]"
       onOpenChange={(isOpen) => {
         if (!isOpen) onClose();
       }}
@@ -151,7 +151,7 @@ function PaletteDialog({
         )}
         <CommandPaletteList
           label={parent?.label ?? title}
-          className="max-h-[min(28rem,65dvh)]"
+          className="max-h-[min(28rem,calc(0.65*var(--visible-height,100dvh)))]"
           empty={!isLoading && failedGroups.length === 0 ? <>{renderEmpty(query)}</> : undefined}
           groups={groups.map((group) => ({
             key: group.heading ?? "",

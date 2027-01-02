@@ -9,7 +9,9 @@ import type { IDensityProps } from "../density/types.js";
 import type { ComponentProps, ReactElement } from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { useDirection } from "@base-ui/react/direction-provider";
+import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
 import { cn } from "../utils/cn.js";
+import { keepAboveKeyboard } from "../utils/keepAboveKeyboard.js";
 
 import { Button } from "./Button.js";
 import { XIcon } from "lucide-react";
@@ -76,16 +78,19 @@ function DialogContent({
   children,
   showCloseButton = true,
   size = "default",
+  ref,
   ...props
 }: DialogContentProps): ReactElement {
   const resolvedDensity = useDensity(density);
   const direction = useDirection();
+  const popupRef = useMergedRefs(ref, keepAboveKeyboard);
 
   return (
     <DensityContext.Provider value={resolvedDensity}>
       <DialogPortal>
         <DialogOverlay />
         <DialogPrimitive.Popup
+          ref={popupRef}
           dir={direction}
           data-density={resolvedDensity}
           data-slot="dialog-content"
@@ -93,12 +98,14 @@ function DialogContent({
           data-close-button={showCloseButton ? "" : undefined}
           className={(state) =>
             cn(
-              "fixed flex min-h-0 w-full flex-col gap-panel overscroll-contain bg-popover p-panel text-sm text-popover-foreground border border-frame-edge shadow-frame duration-120 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
+              // `duration-120` times the opening and closing animations. Without `transition-none` it would also make the
+              // popup trail the on-screen keyboard.
+              "fixed inset-x-0 top-(--visible-top,0px) bottom-(--visible-bottom,0px) flex min-h-0 w-full flex-col gap-panel overscroll-contain bg-popover p-panel text-sm text-popover-foreground border border-frame-edge shadow-frame transition-none duration-120 outline-none data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
               "data-close-button:[&>[data-slot=dialog-title]:first-child]:min-h-control-sm data-close-button:[&>[data-slot=dialog-title]:first-child]:pt-[max(0px,calc((var(--ag-control-h)-2px-1lh)/2))] data-close-button:[&>[data-slot=dialog-title]:first-child]:pe-[calc(var(--ag-control-h)+0.75rem)]",
               size === "fullscreen"
-                ? "inset-0 h-dvh max-h-dvh max-w-none rounded-none"
+                ? "h-(--visible-height,100dvh) max-h-(--visible-height,100dvh) max-w-none rounded-none"
                 : cn(
-                    "inset-0 m-auto h-fit max-h-[calc(100dvh-2rem)] max-w-[calc(100%-2rem)] rounded-md",
+                    "m-auto h-fit max-h-[calc(var(--visible-height,100dvh)-2rem)] max-w-[calc(100%-2rem)] rounded-md",
                     size === "wide" ? "sm:max-w-xl" : size === "narrow" ? "sm:max-w-48" : "sm:max-w-sm",
                   ),
               typeof className === "function" ? className(state) : className,

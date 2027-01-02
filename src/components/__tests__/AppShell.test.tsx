@@ -6,6 +6,7 @@ import { AppShell, AppShellDock, AppShellHeader, AppShellStickyColumn } from "..
 import { ThemeProvider } from "../ThemeProvider";
 import { DensityProvider } from "../DensityProvider";
 import { Stack } from "../Stack";
+import { installKeyboardViewport, removeKeyboardViewport } from "./helpers";
 import "../../../.storybook/preview.css";
 
 function renderShell(children: ReactNode) {
@@ -382,29 +383,7 @@ test("restoreScroll={false} leaves scroll position untouched across navigations"
   }
 });
 
-// Desktop Chromium has no on-screen keyboard. This stands in for the visual viewport that Android and iOS shrink and pan
-// while the keyboard lies over the page, which keeps its own size.
-class KeyboardViewport extends EventTarget {
-  height = window.innerHeight;
-  offsetTop = 0;
-  scale = 1;
-
-  change(next: Partial<Pick<KeyboardViewport, "height" | "offsetTop" | "scale">>, type: "resize" | "scroll"): void {
-    Object.assign(this, next);
-    this.dispatchEvent(new Event(type));
-  }
-}
-
-function installKeyboardViewport(): KeyboardViewport {
-  const viewport = new KeyboardViewport();
-  Object.defineProperty(window, "visualViewport", { configurable: true, value: viewport });
-  return viewport;
-}
-
-afterEach(() => {
-  // Uncovers the browser's own getter.
-  Reflect.deleteProperty(window, "visualViewport");
-});
+afterEach(removeKeyboardViewport);
 
 function renderChatShell(height?: string | number, before?: ReactNode) {
   return render(

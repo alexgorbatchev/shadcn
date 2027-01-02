@@ -1,7 +1,5 @@
 import { useEffect, type RefObject } from "react";
-
-/** Browser toolbars and zoom rounding change the visible height by less than this; every on-screen keyboard by more. */
-const MIN_KEYBOARD_HEIGHT = 60;
+import { getKeyboardArea } from "../utils/getKeyboardArea.js";
 
 /**
  * Keeps an element that fills the browser window above the on-screen keyboard. iOS Safari, and Android browsers without
@@ -22,10 +20,8 @@ export function useKeyboardFit(ref: RefObject<HTMLElement | null>, enabled: bool
       element.style.removeProperty("top");
     };
     const fit = (): void => {
-      // Pinch zoom shrinks the visual viewport too; multiplied by the scale, only the keyboard's part remains.
-      const visibleHeight = viewport.height * viewport.scale;
-      const pageHeight = Math.max(window.innerHeight, document.documentElement.clientHeight);
-      if (pageHeight - visibleHeight < MIN_KEYBOARD_HEIGHT) {
+      const area = getKeyboardArea(viewport);
+      if (!area) {
         reset();
         return;
       }
@@ -34,7 +30,7 @@ export function useKeyboardFit(ref: RefObject<HTMLElement | null>, enabled: bool
         const restingTop = element.getBoundingClientRect().top - shift;
         shift = Math.max(0, viewport.offsetTop - restingTop);
       }
-      element.style.maxHeight = `${visibleHeight}px`;
+      element.style.maxHeight = `${area.visibleHeight}px`;
       element.style.top = `${shift}px`;
     };
     fit();

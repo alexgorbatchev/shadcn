@@ -12,7 +12,9 @@ import type { IDensityProps } from "../density/types.js";
 import type { ComponentProps, ReactElement } from "react";
 import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog";
 import { useDirection } from "@base-ui/react/direction-provider";
+import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
 import { cn } from "../utils/cn.js";
+import { keepAboveKeyboard } from "../utils/keepAboveKeyboard.js";
 
 import { Button } from "./Button.js";
 
@@ -75,15 +77,23 @@ type AlertDialogContentProps = AlertDialogPrimitive.Popup.Props & {
   size?: "default" | "sm";
 } & IDensityProps;
 
-function AlertDialogContent({ density, className, size = "default", ...props }: AlertDialogContentProps): ReactElement {
+function AlertDialogContent({
+  density,
+  className,
+  size = "default",
+  ref,
+  ...props
+}: AlertDialogContentProps): ReactElement {
   const resolvedDensity = useDensity(density);
   const direction = useDirection();
+  const popupRef = useMergedRefs(ref, keepAboveKeyboard);
 
   return (
     <DensityContext.Provider value={resolvedDensity}>
       <AlertDialogPortal>
         <AlertDialogOverlay />
         <AlertDialogPrimitive.Popup
+          ref={popupRef}
           dir={direction}
           data-density={resolvedDensity}
           data-slot="alert-dialog-content"
@@ -91,7 +101,7 @@ function AlertDialogContent({ density, className, size = "default", ...props }: 
           data-size={size}
           className={(state) =>
             cn(
-              "group/alert-dialog-content fixed inset-0 m-auto flex h-fit min-h-0 max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col gap-panel rounded-md bg-popover p-panel text-sm text-popover-foreground border border-frame-edge shadow-frame duration-120 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
+              "group/alert-dialog-content fixed inset-x-0 top-(--visible-top,0px) bottom-(--visible-bottom,0px) m-auto flex h-fit min-h-0 max-h-[calc(var(--visible-height,100dvh)-2rem)] w-[calc(100%-2rem)] flex-col gap-panel rounded-md bg-popover p-panel text-sm text-popover-foreground border border-frame-edge shadow-frame transition-none duration-120 outline-none data-[size=default]:max-w-xs data-[size=sm]:max-w-xs data-[size=default]:sm:max-w-sm data-open:animate-in data-open:fade-in-0 data-closed:animate-out data-closed:fade-out-0 motion-reduce:data-open:animate-none motion-reduce:data-closed:animate-none",
               typeof className === "function" ? className(state) : className,
             )
           }

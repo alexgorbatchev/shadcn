@@ -10,7 +10,9 @@ import type { ComponentProps, CSSProperties, ReactElement } from "react";
 import { XIcon } from "lucide-react";
 
 import { Dialog as SheetPrimitive } from "@base-ui/react/dialog";
+import { useMergedRefs } from "@base-ui/utils/useMergedRefs";
 import { cn } from "../utils/cn.js";
+import { keepAboveKeyboard } from "../utils/keepAboveKeyboard.js";
 
 import { Button } from "./Button.js";
 import { useDirection } from "./DirectionProvider.js";
@@ -85,10 +87,12 @@ function SheetContent({
   showCloseButton = true,
   width,
   style,
+  ref,
   ...props
 }: SheetContentProps): ReactElement {
   const resolvedDensity = useDensity(density);
   const direction = useDirection();
+  const popupRef = useMergedRefs(ref, keepAboveKeyboard);
   const sheetWidth = typeof width === "number" ? `${width}px` : width;
 
   return (
@@ -96,6 +100,7 @@ function SheetContent({
       <SheetPortal>
         <SheetOverlay />
         <SheetPrimitive.Popup
+          ref={popupRef}
           dir={direction}
           data-density={resolvedDensity}
           data-slot="sheet-content"
@@ -116,7 +121,7 @@ function SheetContent({
           }
           className={(state) =>
             cn(
-              "fixed  flex flex-col gap-panel bg-popover bg-clip-padding text-sm text-popover-foreground shadow-frame border border-frame-edge transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem] data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-[side=left]:data-sized:w-[min(var(--sheet-width),100%)] data-[side=left]:data-sized:max-w-none data-[side=right]:data-sized:w-[min(var(--sheet-width),100%)] data-[side=right]:data-sized:max-w-none",
+              "fixed flex max-h-(--visible-height,none) flex-col gap-panel bg-popover bg-clip-padding text-sm text-popover-foreground shadow-frame border border-frame-edge transition duration-200 ease-in-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-(--visible-bottom,0px) data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:top-(--visible-top,0px) data-[side=left]:bottom-(--visible-bottom,0px) data-[side=left]:left-0 data-[side=left]:h-(--visible-height,100%) data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:top-(--visible-top,0px) data-[side=right]:bottom-(--visible-bottom,0px) data-[side=right]:right-0 data-[side=right]:h-(--visible-height,100%) data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:inset-x-0 data-[side=top]:top-(--visible-top,0px) data-[side=top]:h-auto data-[side=top]:border-b data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem] data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm data-[side=left]:data-sized:w-[min(var(--sheet-width),100%)] data-[side=left]:data-sized:max-w-none data-[side=right]:data-sized:w-[min(var(--sheet-width),100%)] data-[side=right]:data-sized:max-w-none",
               typeof className === "function" ? className(state) : className,
             )
           }

@@ -1,6 +1,6 @@
 ---
 created_on: 2026-12-26 05:23
-last_modified: 2026-12-26 05:23
+last_modified: 2027-01-02 08:40
 status: current
 ---
 
@@ -26,6 +26,7 @@ Standing UI, accessibility, layout, portal, theme, density, focus, contrast, and
 - A `PortalProvider` container applies to the outermost popup. Every portaled component attaches `usePortalNode` to its Base UI portal and provides that node to its content through `PortalProvider`, so nested popups render inside their parent's portal, where Base UI places them without a container and a modal popup counts them as inside it.
 - Keep `@base-ui/utils` pinned to the version `@base-ui/react` requires.
 - Scrolling must be intentional. Mark non-scrolling cards, panels, dialogs, modals, and floating surfaces with `data-scroll="none"`; put scrolling content in a nested `ScrollArea` or an explicit native scroll viewport.
+- Keep every popup with a fixed position above the on-screen keyboard: give its element the `keepAboveKeyboard` ref callback, and write its position and size with `--visible-top`, `--visible-bottom` and `var(--visible-height,100dvh)` instead of `inset-y-0` and `100dvh`. Leave those properties out of its transitions, so it does not trail the keyboard. `KeyboardFit.test.tsx` checks each such popup; add new ones there.
 - Preserve the generic development-only `ScrollGuard` checks, including portal discovery, and keep them disabled in consuming production builds.
 
 ## Geometry, surfaces, and motion
